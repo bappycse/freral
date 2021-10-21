@@ -21,4 +21,7 @@ Route::get('/dashboard', function () {
     return view('admin.pages.example.dashboard');
 })->middleware(['auth'])->name('dashboard');
 
+Route::get('/index', function () {
+    return view('admin.pages.example.index');
+})->middleware(['auth'])->name('index');
 require __DIR__.'/auth.php';

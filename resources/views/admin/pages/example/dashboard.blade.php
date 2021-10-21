@@ -691,273 +691,11 @@ Azan Wholesale
 
         </div>
 
-        <script type="text/javascript">
-            $(document).ready(function () {
-                $('.order').click(function () {
-                    window.location.href = 'admin/orders/view/' + $(
-                        this).attr('id') + '#comments';
-                });
-                $('.invoice').click(function () {
-                    window.location.href = 'admin/orders/view/' + $(
-                        this).attr('id');
-                });
-                $('.quote').click(function () {
-                    window.location.href = 'admin/quotes/view/' + $(
-                        this).attr('id');
-                });
-            });
 
-        </script>
 
-        <style type="text/css" media="screen">
-            .tooltip-inner {
-                max-width: 500px;
-            }
 
-        </style>
-        <script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
-        <script type="text/javascript">
-            $(function () {
-                Highcharts.getOptions().colors = Highcharts.map(Highcharts
-                    .getOptions().colors,
-                    function (color) {
-                        return {
-                            radialGradient: {
-                                cx: 0.5,
-                                cy: 0.3,
-                                r: 0.7
-                            },
-                            stops: [
-                                [0, color],
-                                [1, Highcharts.Color(color).brighten(-
-                                    0.3).get('rgb')]
-                            ]
-                        };
-                    });
-                $('#ov-chart').highcharts({
-                    chart: {},
-                    credits: {
-                        enabled: false
-                    },
-                    title: {
-                        text: ''
-                    },
-                    xAxis: {
-                        categories: ["Dec-2020", "Jan-2021", "Feb-2021",
-                            "Mar-2021", "Apr-2021", "May-2021",
-                            "Jun-2021", "Jul-2021", "Aug-2021",
-                            "Sep-2021"
-                        ]
-                    },
-                    yAxis: {
-                        min: 0,
-                        title: ""
-                    },
-                    tooltip: {
-                        shared: true,
-                        followPointer: true,
-                        formatter: function () {
-                            if (this.key) {
-                                return '<div class="tooltip-inner hc-tip" style="margin-bottom:0;">' +
-                                    this.key + '<br><strong>' +
-                                    currencyFormat(this.y) +
-                                    '</strong> (' + formatNumber(
-                                        this.percentage) + '%)';
-                            } else {
-                                var s =
-                                    '<div class="well well-sm hc-tip" style="margin-bottom:0;"><h2 style="margin-top:0;">' +
-                                    this.x +
-                                    '</h2><table class="table table-striped"  style="margin-bottom:0;">';
-                                $.each(this.points, function () {
-                                    s += '<tr><td style="color:{series.color};padding:0">' +
-                                        this.series.name +
-                                        ': </td><td style="color:{series.color};padding:0;text-align:right;"> <b>' +
-                                        currencyFormat(this
-                                            .y) +
-                                        '</b></td></tr>';
-                                });
-                                s += '</table></div>';
-                                return s;
-                            }
-                        },
-                        useHTML: true,
-                        borderWidth: 0,
-                        shadow: false,
-                        valueDecimals: site.settings.decimals,
-                        style: {
-                            fontSize: '14px',
-                            padding: '0',
-                            color: '#000000'
-                        }
-                    },
-                    series: [{
-                            type: 'column',
-                            name: 'Sold Product Tax',
-                            data: [0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000
-                            ]
-                        },
-                        {
-                            type: 'column',
-                            name: 'Order Tax',
-                            data: [0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000
-                            ]
-                        },
-                        {
-                            type: 'column',
-                            name: 'Sales',
-                            data: [49985.0000, 4353350.0000,
-                                10506901.0000, 12496475.0000,
-                                10486091.0000, 6758717.0000,
-                                12110552.0000, 10238845.0000,
-                                13883329.0000, 20915888.0000
-                            ]
-                        }, {
-                            type: 'spline',
-                            name: 'Purchases',
-                            data: [3716484.0000, 53281936.0000,
-                                33478450.0000, 17329905.0000,
-                                22857807.6000, 18041743.0000,
-                                33487072.0000, 14003601.0000,
-                                21375450.0000, 30931766.2500
-                            ],
-                            marker: {
-                                lineWidth: 2,
-                                states: {
-                                    hover: {
-                                        lineWidth: 4
-                                    }
-                                },
-                                lineColor: Highcharts.getOptions()
-                                    .colors[3],
-                                fillColor: 'white'
-                            }
-                        }, {
-                            type: 'spline',
-                            name: 'Purchased Product Tax',
-                            data: [0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000, 0.0000, 0.0000,
-                                0.0000, 0.0000
-                            ],
-                            marker: {
-                                lineWidth: 2,
-                                states: {
-                                    hover: {
-                                        lineWidth: 4
-                                    }
-                                },
-                                lineColor: Highcharts.getOptions()
-                                    .colors[3],
-                                fillColor: 'white'
-                            }
-                        }, {
-                            type: 'pie',
-                            name: 'Stock Value',
-                            data: [
-                                ['', 0],
-                                ['', 0],
-                                ['Stock Value by Price',
-                                    1168126923.00000000
-                                ],
-                                ['Stock Value by Cost',
-                                    90305162.50000000
-                                ],
-                            ],
-                            center: [80, 42],
-                            size: 80,
-                            showInLegend: false,
-                            dataLabels: {
-                                enabled: false
-                            }
-                        }
-                    ]
-                });
-            });
 
-        </script>
 
-        <script type="text/javascript">
-            $(function () {
-                $('#lmbschart').highcharts({
-                    chart: {
-                        type: 'column'
-                    },
-                    title: {
-                        text: ''
-                    },
-                    credits: {
-                        enabled: false
-                    },
-                    xAxis: {
-                        type: 'category',
-                        labels: {
-                            rotation: -60,
-                            style: {
-                                fontSize: '13px'
-                            }
-                        }
-                    },
-                    yAxis: {
-                        min: 0,
-                        title: {
-                            text: ''
-                        }
-                    },
-                    legend: {
-                        enabled: false
-                    },
-                    series: [{
-                        name: 'Sold',
-                        data: [
-                            ['Nior No Transfer Matte Lipstick 18<br>(8985442145)',
-                                774.0000
-                            ],
-                            ['Nior No Transfer Matte Lipstick 02<br>(8715654284)',
-                                725.0000
-                            ],
-                            ['The Body Shop Vitamin C Glow Boosting Moisturising Cream 50ml<br>(5028197880477)',
-                                628.0000
-                            ],
-                            ['The Body Shop Strawberry Lip Balm 10ml<br>(5028197551827)',
-                                542.0000
-                            ],
-                            ['Nior No Transfer Matte Lipstick 10<br>(6584825145)',
-                                461.0000
-                            ],
-                            ['Nior No Transfer Matte Lipstick 19<br>(1245854158)',
-                                458.0000
-                            ],
-                            ['The Body Shop Raspberry Lip Balm 10ml<br>(5028197558338)',
-                                418.0000
-                            ],
-                            ['Nior No Transfer Matte Lipstick 40<br>(1500122207)',
-                                414.0000
-                            ],
-                            ['Nior No Transfer Matte Lipstick 25<br>(1248145300)',
-                                409.0000
-                            ],
-                            ['Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel 300ml<br>(8806173420377)',
-                                409.0000
-                            ],
-                        ],
-                        dataLabels: {
-                            enabled: true,
-                            rotation: -90,
-                            color: '#000',
-                            align: 'right',
-                            y: -25,
-                            style: {
-                                fontSize: '12px'
-                            }
-                        }
-                    }]
-                });
-            });
-
-        </script>
         <div class="row" style="margin-bottom: 15px;">
             <div class="col-sm-6">
                 <div class="box">
@@ -996,3 +734,278 @@ Azan Wholesale
     </div>
 </div>
 @endsection
+@push('scripts')
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.order').click(function () {
+            window.location.href = 'admin/orders/view/' + $(
+                this).attr('id') + '#comments';
+        });
+        $('.invoice').click(function () {
+            window.location.href = 'admin/orders/view/' + $(
+                this).attr('id');
+        });
+        $('.quote').click(function () {
+            window.location.href = 'admin/quotes/view/' + $(
+                this).attr('id');
+        });
+    });
+
+</script>
+
+<style type="text/css" media="screen">
+    .tooltip-inner {
+        max-width: 500px;
+    }
+
+</style>
+<script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
+<script type="text/javascript">
+    $(function () {
+        Highcharts.getOptions().colors = Highcharts.map(Highcharts
+            .getOptions().colors,
+            function (color) {
+                return {
+                    radialGradient: {
+                        cx: 0.5,
+                        cy: 0.3,
+                        r: 0.7
+                    },
+                    stops: [
+                        [0, color],
+                        [1, Highcharts.Color(color).brighten(-
+                            0.3).get('rgb')]
+                    ]
+                };
+            });
+        $('#ov-chart').highcharts({
+            chart: {},
+            credits: {
+                enabled: false
+            },
+            title: {
+                text: ''
+            },
+            xAxis: {
+                categories: ["Dec-2020", "Jan-2021", "Feb-2021",
+                    "Mar-2021", "Apr-2021", "May-2021",
+                    "Jun-2021", "Jul-2021", "Aug-2021",
+                    "Sep-2021"
+                ]
+            },
+            yAxis: {
+                min: 0,
+                title: ""
+            },
+            tooltip: {
+                shared: true,
+                followPointer: true,
+                formatter: function () {
+                    if (this.key) {
+                        return '<div class="tooltip-inner hc-tip" style="margin-bottom:0;">' +
+                            this.key + '<br><strong>' +
+                            currencyFormat(this.y) +
+                            '</strong> (' + formatNumber(
+                                this.percentage) + '%)';
+                    } else {
+                        var s =
+                            '<div class="well well-sm hc-tip" style="margin-bottom:0;"><h2 style="margin-top:0;">' +
+                            this.x +
+                            '</h2><table class="table table-striped"  style="margin-bottom:0;">';
+                        $.each(this.points, function () {
+                            s += '<tr><td style="color:{series.color};padding:0">' +
+                                this.series.name +
+                                ': </td><td style="color:{series.color};padding:0;text-align:right;"> <b>' +
+                                currencyFormat(this
+                                    .y) +
+                                '</b></td></tr>';
+                        });
+                        s += '</table></div>';
+                        return s;
+                    }
+                },
+                useHTML: true,
+                borderWidth: 0,
+                shadow: false,
+                valueDecimals: site.settings.decimals,
+                style: {
+                    fontSize: '14px',
+                    padding: '0',
+                    color: '#000000'
+                }
+            },
+            series: [{
+                    type: 'column',
+                    name: 'Sold Product Tax',
+                    data: [0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000
+                    ]
+                },
+                {
+                    type: 'column',
+                    name: 'Order Tax',
+                    data: [0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000
+                    ]
+                },
+                {
+                    type: 'column',
+                    name: 'Sales',
+                    data: [49985.0000, 4353350.0000,
+                        10506901.0000, 12496475.0000,
+                        10486091.0000, 6758717.0000,
+                        12110552.0000, 10238845.0000,
+                        13883329.0000, 20915888.0000
+                    ]
+                }, {
+                    type: 'spline',
+                    name: 'Purchases',
+                    data: [3716484.0000, 53281936.0000,
+                        33478450.0000, 17329905.0000,
+                        22857807.6000, 18041743.0000,
+                        33487072.0000, 14003601.0000,
+                        21375450.0000, 30931766.2500
+                    ],
+                    marker: {
+                        lineWidth: 2,
+                        states: {
+                            hover: {
+                                lineWidth: 4
+                            }
+                        },
+                        lineColor: Highcharts.getOptions()
+                            .colors[3],
+                        fillColor: 'white'
+                    }
+                }, {
+                    type: 'spline',
+                    name: 'Purchased Product Tax',
+                    data: [0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000, 0.0000, 0.0000,
+                        0.0000, 0.0000
+                    ],
+                    marker: {
+                        lineWidth: 2,
+                        states: {
+                            hover: {
+                                lineWidth: 4
+                            }
+                        },
+                        lineColor: Highcharts.getOptions()
+                            .colors[3],
+                        fillColor: 'white'
+                    }
+                }, {
+                    type: 'pie',
+                    name: 'Stock Value',
+                    data: [
+                        ['', 0],
+                        ['', 0],
+                        ['Stock Value by Price',
+                            1168126923.00000000
+                        ],
+                        ['Stock Value by Cost',
+                            90305162.50000000
+                        ],
+                    ],
+                    center: [80, 42],
+                    size: 80,
+                    showInLegend: false,
+                    dataLabels: {
+                        enabled: false
+                    }
+                }
+            ]
+        });
+    });
+
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        $('#lmbschart').highcharts({
+            chart: {
+                type: 'column'
+            },
+            title: {
+                text: ''
+            },
+            credits: {
+                enabled: false
+            },
+            xAxis: {
+                type: 'category',
+                labels: {
+                    rotation: -60,
+                    style: {
+                        fontSize: '13px'
+                    }
+                }
+            },
+            yAxis: {
+                min: 0,
+                title: {
+                    text: ''
+                }
+            },
+            legend: {
+                enabled: false
+            },
+            series: [{
+                name: 'Sold',
+                data: [
+                    ['Nior No Transfer Matte Lipstick 18<br>(8985442145)',
+                        774.0000
+                    ],
+                    ['Nior No Transfer Matte Lipstick 02<br>(8715654284)',
+                        725.0000
+                    ],
+                    ['The Body Shop Vitamin C Glow Boosting Moisturising Cream 50ml<br>(5028197880477)',
+                        628.0000
+                    ],
+                    ['The Body Shop Strawberry Lip Balm 10ml<br>(5028197551827)',
+                        542.0000
+                    ],
+                    ['Nior No Transfer Matte Lipstick 10<br>(6584825145)',
+                        461.0000
+                    ],
+                    ['Nior No Transfer Matte Lipstick 19<br>(1245854158)',
+                        458.0000
+                    ],
+                    ['The Body Shop Raspberry Lip Balm 10ml<br>(5028197558338)',
+                        418.0000
+                    ],
+                    ['Nior No Transfer Matte Lipstick 40<br>(1500122207)',
+                        414.0000
+                    ],
+                    ['Nior No Transfer Matte Lipstick 25<br>(1248145300)',
+                        409.0000
+                    ],
+                    ['Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel 300ml<br>(8806173420377)',
+                        409.0000
+                    ],
+                ],
+                dataLabels: {
+                    enabled: true,
+                    rotation: -90,
+                    color: '#000',
+                    align: 'right',
+                    y: -25,
+                    style: {
+                        fontSize: '12px'
+                    }
+                }
+            }]
+        });
+    });
+
+</script>
+
+<!-- dashboard chart -->
+<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/chart.js"></script>
+
+<!-- unkown js -->
+<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8">
+    @endpush
