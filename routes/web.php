@@ -1,5 +1,18 @@
 <?php
 
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FrontendController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PeopleController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReturnController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,11 +30,22 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('admin.pages.example.dashboard');
-})->middleware(['auth'])->name('dashboard');
-
-Route::get('/index', function () {
-    return view('admin.pages.example.index');
-})->middleware(['auth'])->name('index');
 require __DIR__.'/auth.php';
+
+Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function() {
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    Route::resource('products', ProductController::class);
+    Route::resource('sales', SaleController::class);
+    Route::resource('quotes', QuoteController::class);
+    Route::resource('purchases', PurchaseController::class);
+    Route::resource('transfers', TransferController::class);
+    Route::resource('returns', ReturnController::class);
+    Route::resource('people', PeopleController::class);
+    Route::resource('notifications', NotificationController::class);
+    Route::resource('calendar', CalendarController::class);
+    Route::resource('settings', SettingController::class);
+    Route::resource('reports', ReportController::class);
+    Route::resource('frontend', FrontendController::class);
+});
+
+
