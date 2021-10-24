@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\belongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+
+class Product extends Model
+{
+    use HasFactory;
+    protected $guarded = [];
+
+    public function categories(): belongsToMany
+    {
+        return $this->belongsToMany(Category::class);
+    }
+
+    public function productImages(): HasMany
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class,'brand_id');
+    }
+
+    public function productPrices(): HasMany
+    {
+        return $this->hasMany(ProductPrice::class);
+    }
+
+    public function productQuantity(): HasOne
+    {
+        return $this->hasOne(ProductQuantity::class);
+    }
+
+    public function productColor(): BelongsTo
+    {
+      return $this->belongsTo(ProductColor::class,'product_color_id');
+    }
+
+    public function productSize(): BelongsTo
+    {
+      return $this->belongsTo(ProductSize::class,'product_size_id');
+    }
+
+    public function productRelateds(): HasMany
+    {
+      return $this->hasMany(RelatedProduct::class,'product_id');
+    }
+
+    public function groupProducts(): HasMany
+    {
+      return $this->hasMany(GroupProduct::class,'group_product_id');
+    }
+
+    public function wishlistProduct(): HasMany
+    {
+      return $this->hasMany(ProductWishlist::class);
+    }
+    
+    public function manufactureCountry(): BelongsTo
+    {
+      return $this->belongsTo(ManufactureCountry::class,'manufacture_country_id');
+    }
+
+    public function productAvailability(): BelongsTo
+    {
+      return $this->belongsTo(ProductAvailability::class,'product_availability_id');
+    }
+
+}
