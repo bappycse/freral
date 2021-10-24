@@ -8,6 +8,27 @@
                 </a>
             </li>
 
+            <li class="mm_products">
+                <a class="dropmenu" href="#">
+                    <i class="fa fa-list-alt"></i>
+                    <span class="text"> Category </span>
+                    <span class="chevron closed"></span>
+                </a>
+                <ul>
+                    <li id="products_index">
+                        <a class="submenu" href="{{ route('admin.category.index') }}">
+                            <i class="fa fa-barcode"></i>
+                            <span class="text">Category List</span>
+                        </a>
+                    </li>
+                    <li id="products_add">
+                        <a class="submenu" href="{{ route('admin.category.create') }}">
+                            <i class="fa fa-plus-circle"></i>
+                            <span class="text"> Add Category</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
             <li class="mm_products">
                 <a class="dropmenu" href="#">
