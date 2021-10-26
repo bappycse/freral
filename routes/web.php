@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CatagoryController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FrontendController;
@@ -35,8 +36,7 @@ require __DIR__.'/auth.php';
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function() {
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-
-    // Products
+    Route::resource('category', CatagoryController::class);
     Route::resource('products', ProductController::class);
     Route::get('/import_csv', [ProductController::class, 'import_csv'])->name('import_csv');
     Route::get('/print_barcodes', [ProductController::class, 'print_barcodes'])->name('print_barcodes');

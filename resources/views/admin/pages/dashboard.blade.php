@@ -750,14 +750,12 @@ Azan Wholesale
                 this).attr('id');
         });
     });
-
 </script>
 
 <style type="text/css" media="screen">
     .tooltip-inner {
         max-width: 500px;
     }
-
 </style>
 <script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
 <script type="text/javascript">
@@ -920,7 +918,6 @@ Azan Wholesale
             ]
         });
     });
-
 </script>
 
 <script type="text/javascript">
@@ -1000,7 +997,6 @@ Azan Wholesale
             }]
         });
     });
-
 </script>
 
 <!-- dashboard chart -->

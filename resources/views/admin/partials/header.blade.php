@@ -38,7 +38,8 @@
                                 <i class="fa fa-user"></i> Profile </a>
                         </li>
                         <li>
-                            <a href="{{ asset('admin') }}/admin/users/profile/42/#cpassword"><i class="fa fa-key"></i>
+                            <a href="{{ asset('admin') }}/admin/users/profile/42/#cpassword"><i
+                                    class="fa fa-key"></i>
                                 Change Password </a>
                         </li>
                         <li class="divider"></li>
@@ -71,7 +72,8 @@
                     </a>
                 </li>
                 <li class="dropdown hidden-xs">
-                    <a class="btn tip" title="Calculator" data-placement="bottom" href="#" data-toggle="dropdown">
+                    <a class="btn tip" title="Calculator" data-placement="bottom" href="#"
+                        data-toggle="dropdown">
                         <i class="fa fa-calculator"></i>
                     </a>
                     <ul class="dropdown-menu pull-right calc">
