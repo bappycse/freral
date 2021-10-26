@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
@@ -70,4 +71,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/printers', [PosController::class, 'printers'])->name('printers');
     Route::get('/add_printer', [PosController::class, 'add_printer'])->name('add_printer');
     Route::get('/add_printer', [PosController::class, 'add_printer'])->name('add_printer');
+
+    // Brands
+    Route::resource('brands', BrandController::class);
 });

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use Illuminate\Http\Request;
 
 class SettingController extends Controller
@@ -82,8 +83,5 @@ class SettingController extends Controller
         //
     }
 
-    public function brands()
-    {
-        return view('admin.pages.settings.brands.index');
-    }
+
 }

@@ -347,7 +347,7 @@
                         </a>
                     </li>
                     <li id="system_settings_brands">
-                        <a href="{{route('admin.system_setting.brands')}}">
+                        <a href="{{route('admin.brands.index')}}">
                             <i class="fa fa-th-list"></i><span class="text"> Brands</span>
                         </a>
                     </li>

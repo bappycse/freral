@@ -14,7 +14,6 @@ Route::resource('system_settings', SettingController::class);
     Route::get('/system_setting/expense_categories', [SettingController::class, 'expense_categories'])->name('system_setting.expense_categories');
     Route::get('/system_setting/expense_categories', [SettingController::class, 'expense_categories'])->name('system_setting.expense_categories');
     Route::get('/system_setting/units', [SettingController::class, 'units'])->name('system_setting.units');
-    Route::get('/system_setting/brands', [SettingController::class, 'brands'])->name('system_setting.brands');
     Route::get('/system_setting/variants', [SettingController::class, 'variants'])->name('system_setting.variants');
     Route::get('/system_setting/tax_rates', [SettingController::class, 'tax_rates'])->name('system_setting.tax_rates');
     Route::get('/system_setting/warehouses', [SettingController::class, 'warehouses'])->name('system_setting.warehouses');
