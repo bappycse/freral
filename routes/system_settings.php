@@ -10,7 +10,6 @@ Route::resource('system_settings', SettingController::class);
     Route::get('/system_setting/promos', [SettingController::class, 'promos'])->name('system_setting.promos');
     Route::get('/system_setting/currencies', [SettingController::class, 'currencies'])->name('system_setting.currencies');
     Route::get('/system_setting/price_groups', [SettingController::class, 'price_groups'])->name('system_setting.price_groups');
-    Route::get('/system_setting/categories', [SettingController::class, 'categories'])->name('system_setting.categories');
     Route::get('/system_setting/expense_categories', [SettingController::class, 'expense_categories'])->name('system_setting.expense_categories');
     Route::get('/system_setting/expense_categories', [SettingController::class, 'expense_categories'])->name('system_setting.expense_categories');
     Route::get('/system_setting/units', [SettingController::class, 'units'])->name('system_setting.units');

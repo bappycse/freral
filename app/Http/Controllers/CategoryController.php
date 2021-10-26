@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 
-class CatagoryController extends Controller
+class CategoryController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,7 +15,7 @@ class CatagoryController extends Controller
     public function index()
     {
         $categories = Category::where('parent_id',1)->get();
-        return view('admin.pages.category.index',compact('categories'));
+        return view('admin.pages.settings.category.index',compact('categories'));
     }
 
     /**

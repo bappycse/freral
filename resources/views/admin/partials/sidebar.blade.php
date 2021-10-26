@@ -332,7 +332,7 @@
                         </a>
                     </li>
                     <li id="system_settings_categories">
-                        <a href="#">
+                        <a href="{{route('admin.categories.index')}}">
                             <i class="fa fa-folder-open"></i><span class="text"> Categories</span>
                         </a>
                     </li>
