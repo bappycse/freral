@@ -17,7 +17,7 @@
                 </a>
                 <ul>
                     <li id="products_index">
-                        <a class="submenu" href="{{ route('admin.products.index') }}">
+                        <a class="submenu" href="{{ route('admin.products.store') }}">
                             <i class="fa fa-barcode"></i>
                             <span class="text"> List Products</span>
                         </a>
@@ -29,7 +29,7 @@
                         </a>
                     </li>
                     <li id="products_import_csv">
-                        <a class="submenu" href="admin/products/import_csv">
+                        <a class="submenu" href="{{route('admin.import_csv')}}">
                             <i class="fa fa-file-text"></i>
                             <span class="text"> Import Products</span>
                         </a>
@@ -74,7 +74,7 @@
                 </a>
                 <ul>
                     <li id="sales_index">
-                        <a class="submenu" href="{{ route('admin.sales.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-heart"></i>
                             <span class="text"> List Sales</span>
                         </a>
@@ -120,7 +120,7 @@
                 </a>
                 <ul>
                     <li id="quotes_index">
-                        <a class="submenu" href="{{ route('admin.products.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-heart-o"></i>
                             <span class="text"> List Quotation</span>
                         </a>
@@ -141,7 +141,7 @@
                 </a>
                 <ul>
                     <li id="purchases_index">
-                        <a class="submenu" href="{{ route('admin.purchases.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-star"></i>
                             <span class="text"> List Purchases</span>
                         </a>
@@ -182,7 +182,7 @@
                 </a>
                 <ul>
                     <li id="transfers_index">
-                        <a class="submenu" href="{{ route('admin.transfers.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-star-o"></i><span class="text"> List Transfers</span>
                         </a>
                     </li>
@@ -207,7 +207,7 @@
                 </a>
                 <ul>
                     <li id="returns_index">
-                        <a class="submenu" href="{{ route('admin.returns.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-random"></i><span class="text"> List Returns</span>
                         </a>
                     </li>
@@ -227,7 +227,7 @@
                 </a>
                 <ul>
                     <li id="auth_users">
-                        <a class="submenu" href="{{ route('admin.people.index') }}">
+                        <a class="submenu" href="">
                             <i class="fa fa-users"></i><span class="text"> List Users</span>
                         </a>
                     </li>
@@ -271,12 +271,12 @@
                 </ul>
             </li>
             <li class="mm_notifications">
-                <a class="submenu" href="{{ route('admin.notifications.index') }}">
+                <a class="submenu" href="">
                     <i class="fa fa-info-circle"></i><span class="text"> Notifications</span>
                 </a>
             </li>
             <li class="mm_calendar">
-                <a class="submenu" href="{{ route('admin.calendar.index') }}">
+                <a class="submenu" href="">
                     <i class="fa fa-calendar"></i><span class="text"> Calendar</span>
                 </a>
             </li>
@@ -287,7 +287,7 @@
                 </a>
                 <ul>
                     <li id="system_settings_index">
-                        <a href="{{ route('admin.settings.index') }}">
+                        <a href="">
                             <i class="fa fa-cogs"></i><span class="text"> System Settings</span>
                         </a>
                     </li>
@@ -520,7 +520,7 @@
                 </a>
                 <ul>
                     <li id="shop_settings_index">
-                        <a href="{{ route('admin.frontend.index') }}">
+                        <a href="">
                             <i class="fa fa-cog"></i><span class="text"> Shop Settings</span>
                         </a>
                     </li>

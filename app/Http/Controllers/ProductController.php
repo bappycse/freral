@@ -24,7 +24,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        return 'Ok';
     }
 
     /**
@@ -81,5 +81,10 @@ class ProductController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function import_csv()
+    {
+        return 'Ok';
     }
 }
