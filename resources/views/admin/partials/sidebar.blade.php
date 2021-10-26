@@ -17,7 +17,7 @@
                 </a>
                 <ul>
                     <li id="products_index">
-                        <a class="submenu" href="{{ route('admin.products.store') }}">
+                        <a class="submenu" href="{{ route('admin.products.index') }}">
                             <i class="fa fa-barcode"></i>
                             <span class="text"> List Products</span>
                         </a>
@@ -29,7 +29,7 @@
                         </a>
                     </li>
                     <li id="products_import_csv">
-                        <a class="submenu" href="{{route('admin.import_csv')}}">
+                        <a class="submenu" href="{{ route('admin.product.import_csv') }}">
                             <i class="fa fa-file-text"></i>
                             <span class="text"> Import Products</span>
                         </a>
@@ -332,7 +332,7 @@
                         </a>
                     </li>
                     <li id="system_settings_categories">
-                        <a href="{{ route('admin.category.index') }}">
+                        <a href="#">
                             <i class="fa fa-folder-open"></i><span class="text"> Categories</span>
                         </a>
                     </li>
@@ -347,7 +347,7 @@
                         </a>
                     </li>
                     <li id="system_settings_brands">
-                        <a href="admin/system_settings/brands">
+                        <a href="{{route('admin.system_setting.brands')}}">
                             <i class="fa fa-th-list"></i><span class="text"> Brands</span>
                         </a>
                     </li>

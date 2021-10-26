@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-Index
+Add Category
 @endsection
 @section('content')
 @endsection

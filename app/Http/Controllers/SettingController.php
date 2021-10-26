@@ -81,4 +81,9 @@ class SettingController extends Controller
     {
         //
     }
+
+    public function brands()
+    {
+        return view('admin.pages.settings.brands.index');
+    }
 }

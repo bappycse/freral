@@ -58,6 +58,7 @@ class CatagoryController extends Controller
 		// return response()->json([
 		// 	'status' => 200,
 		// ]);
+        
     }
 
     /**
