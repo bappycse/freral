@@ -381,6 +381,11 @@
                             <i class="fa fa-file-text"></i><span class="text"> Site Logs</span>
                         </a>
                     </li>
+                    <li id="site_logs_index">
+                        <a href="{{route('admin.siteSettings.index')}}">
+                            <i class="fa fa-file-text"></i><span class="text"> Site Settings</span>
+                        </a>
+                    </li>
                     <!-- <li id="system_settings_backups">
                                             <a href="admin/system_settings/backups">
                                                 <i class="fa fa-database"></i><span class="text"> Backups</span>

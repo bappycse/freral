@@ -11,6 +11,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\TransferController;
+use App\Http\Controllers\SiteSettingDetailsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -77,4 +78,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Brands
     Route::resource('brands', BrandController::class);
     Route::resource('categories', CategoryController::class);
+    Route::resource('siteSettings', SiteSettingDetailsController::class);
+    Route::get('siteSettings_details/{id}', [SiteSettingDetailsController::class,'siteSettingsDetails'])->name('site-settings.details');
+    Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
+    Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
 });
