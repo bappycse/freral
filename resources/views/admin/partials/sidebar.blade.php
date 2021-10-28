@@ -362,7 +362,7 @@
                         </a>
                     </li>
                     <li id="system_settings_warehouses">
-                        <a href="admin/system_settings/warehouses">
+                        <a href="{{route('admin.warehouses.index')}}">
                             <i class="fa fa-building-o"></i><span class="text"> Warehouses</span>
                         </a>
                     </li>

@@ -15,7 +15,6 @@ Route::resource('system_settings', SettingController::class);
     Route::get('/system_setting/units', [SettingController::class, 'units'])->name('system_setting.units');
     Route::get('/system_setting/variants', [SettingController::class, 'variants'])->name('system_setting.variants');
     Route::get('/system_setting/tax_rates', [SettingController::class, 'tax_rates'])->name('system_setting.tax_rates');
-    Route::get('/system_setting/warehouses', [SettingController::class, 'warehouses'])->name('system_setting.warehouses');
     Route::get('/system_setting/email_templates', [SettingController::class, 'email_templates'])->name('system_setting.email_templates');
     Route::get('/system_setting/user_groups', [SettingController::class, 'user_groups'])->name('system_setting.user_groups');
     Route::get('/system_setting/site_logs', [SettingController::class, 'site_logs'])->name('system_setting.site_logs');
