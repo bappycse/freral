@@ -11,6 +11,7 @@ use App\Http\Controllers\PosController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ReturnController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
@@ -42,6 +43,9 @@ require __DIR__ . '/reports.php';
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+    /// for role and user
+    Route::resource('roles', RoleController::class);
+    Route::resource('users', UserController::class);
 
     // Quotations
     Route::resource('quotes', QuoteController::class);
