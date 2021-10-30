@@ -21,8 +21,9 @@ class SiteSettingDetailsController extends Controller
     }
     public function siteSettingsDetails($id)
     {
+        $siteSetting = SiteSetting::find($id); 
          $siteSettingsDetials = SiteSettingDetails::where('site_setting_id',$id)->get(); 
-         return view('admin.pages.settings.siteSetting.siteSettingDetails',compact('siteSettingsDetials'));
+         return view('admin.pages.settings.siteSetting.siteSettingDetails',compact('siteSettingsDetials','siteSetting'));
     }
 
     /**

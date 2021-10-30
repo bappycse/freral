@@ -12,6 +12,7 @@ use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\SiteSettingDetailsController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -75,11 +76,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/add_printer', [PosController::class, 'add_printer'])->name('add_printer');
     Route::get('/add_printer', [PosController::class, 'add_printer'])->name('add_printer');
 
-    // Brands
+    // System Settings
     Route::resource('brands', BrandController::class);
     Route::resource('categories', CategoryController::class);
     Route::resource('siteSettings', SiteSettingDetailsController::class);
     Route::get('siteSettings_details/{id}', [SiteSettingDetailsController::class,'siteSettingsDetails'])->name('site-settings.details');
     Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
     Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
+
+    //People 
+    Route::resource('suppliers', SupplierController::class);
+    Route::get('product_list', [SupplierController::class,'product_list'])->name('product_list');
 });

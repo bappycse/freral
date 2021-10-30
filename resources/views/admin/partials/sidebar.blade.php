@@ -2,7 +2,7 @@
     <div class="sidebar-nav nav-collapse collapse navbar-collapse" id="sidebar_menu">
         <ul class="nav main-menu">
             <li class="mm_welcome">
-                <a href="admin/">
+                <a href="{{route('admin.dashboard')}}">
                     <i class="fa fa-dashboard"></i>
                     <span class="text"> Dashboard</span>
                 </a>
@@ -258,7 +258,7 @@
                         </a>
                     </li>
                     <li id="suppliers_index">
-                        <a class="submenu" href="admin/suppliers">
+                        <a class="submenu" href="{{route('admin.suppliers.index')}}">
                             <i class="fa fa-users"></i><span class="text"> List Suppliers</span>
                         </a>
                     </li>
