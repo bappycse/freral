@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Brand;
+use App\Models\Customer;
 use Illuminate\Http\Request;
 
-class SettingController extends Controller
+class CustomerController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +14,8 @@ class SettingController extends Controller
      */
     public function index()
     {
-        //
+        $customers = Customer::all();
+        return view('admin.pages.people.customer.index', compact('customers'));
     }
 
     /**
@@ -33,9 +34,32 @@ class SettingController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, Customer $customer)
     {
-        //
+        $this->validate($request, [
+            // 'company' => 'required',
+            'name' => 'required',
+            'phone' => 'required',
+            // 'email' => 'required',
+            // 'Price Group' => 'required',
+            // 'Customer Group' => 'required',
+            // 'Vat Number' => 'required',
+            // 'GST Number' => 'required',
+            // 'Deposit' => 'required',
+            // 'Award Points' => 'required',
+        ]);
+        $customerData = [
+            // 'company' => $request->company,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email, 
+            // 'address' => $request->address,
+        ];
+
+        // $customer->save();
+
+        return Customer::create($customerData);
+        // return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
     }
 
     /**
@@ -69,7 +93,7 @@ class SettingController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        // 
     }
 
     /**
@@ -82,6 +106,4 @@ class SettingController extends Controller
     {
         //
     }
-
-
 }

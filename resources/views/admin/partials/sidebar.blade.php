@@ -23,43 +23,43 @@
                         </a>
                     </li>
                     <li id="products_add">
-                        <a class="submenu" href="{{ route('admin.products.create') }}">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Product</span>
                         </a>
                     </li>
                     <li id="products_import_csv">
-                        <a class="submenu" href="{{ route('admin.product.import_csv') }}">
+                        <a class="submenu" href="#">
                             <i class="fa fa-file-text"></i>
                             <span class="text"> Import Products</span>
                         </a>
                     </li>
                     <li id="products_print_barcodes">
-                        <a class="submenu" href="admin/products/print_barcodes">
+                        <a class="submenu" href="#">
                             <i class="fa fa-tags"></i>
                             <span class="text"> Print Barcode/Label</span>
                         </a>
                     </li>
                     <li id="products_quantity_adjustments">
-                        <a class="submenu" href="admin/products/quantity_adjustments">
+                        <a class="submenu" href="#">
                             <i class="fa fa-filter"></i>
                             <span class="text"> Quantity Adjustments</span>
                         </a>
                     </li>
                     <li id="products_add_adjustment">
-                        <a class="submenu" href="admin/products/add_adjustment">
+                        <a class="submenu" href="#">
                             <i class="fa fa-filter"></i>
                             <span class="text"> Add Adjustment</span>
                         </a>
                     </li>
                     <li id="products_stock_counts">
-                        <a class="submenu" href="admin/products/stock_counts">
+                        <a class="submenu" href="#">
                             <i class="fa fa-list-ol"></i>
                             <span class="text"> Stock Counts</span>
                         </a>
                     </li>
                     <li id="products_count_stock">
-                        <a class="submenu" href="admin/products/count_stock">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Count Stock</span>
                         </a>
@@ -74,37 +74,37 @@
                 </a>
                 <ul>
                     <li id="sales_index">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="#">
                             <i class="fa fa-heart"></i>
                             <span class="text"> List Sales</span>
                         </a>
                     </li>
                     <li id="pos_sales">
-                        <a class="submenu" href="admin/pos/sales">
+                        <a class="submenu" href="#">
                             <i class="fa fa-heart"></i>
                             <span class="text"> POS Sales</span>
                         </a>
                     </li>
                     <li id="sales_add">
-                        <a class="submenu" href="admin/sales/add">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Sale</span>
                         </a>
                     </li>
                     <li id="sales_sale_by_csv">
-                        <a class="submenu" href="admin/sales/sale_by_csv">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Sale by CSV</span>
                         </a>
                     </li>
                     <li id="sales_deliveries">
-                        <a class="submenu" href="admin/sales/deliveries">
+                        <a class="submenu" href="#">
                             <i class="fa fa-truck"></i>
                             <span class="text"> Deliveries</span>
                         </a>
                     </li>
                     <li id="sales_gift_cards">
-                        <a class="submenu" href="admin/sales/gift_cards">
+                        <a class="submenu" href="#">
                             <i class="fa fa-gift"></i>
                             <span class="text"> List Gift Cards</span>
                         </a>
@@ -120,13 +120,13 @@
                 </a>
                 <ul>
                     <li id="quotes_index">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="#">
                             <i class="fa fa-heart-o"></i>
                             <span class="text"> List Quotation</span>
                         </a>
                     </li>
                     <li id="quotes_add">
-                        <a class="submenu" href="admin/quotes/add">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Quotation</span>
                         </a>
@@ -141,31 +141,31 @@
                 </a>
                 <ul>
                     <li id="purchases_index">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="#">
                             <i class="fa fa-star"></i>
                             <span class="text"> List Purchases</span>
                         </a>
                     </li>
                     <li id="purchases_add">
-                        <a class="submenu" href="admin/purchases/add">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Purchase</span>
                         </a>
                     </li>
                     <li id="purchases_purchase_by_csv">
-                        <a class="submenu" href="admin/purchases/purchase_by_csv">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Purchase by CSV</span>
                         </a>
                     </li>
                     <li id="purchases_expenses">
-                        <a class="submenu" href="admin/purchases/expenses">
+                        <a class="submenu" href="#">
                             <i class="fa fa-dollar"></i>
                             <span class="text"> List Expenses</span>
                         </a>
                     </li>
                     <li id="purchases_add_expense">
-                        <a class="submenu" href="admin/purchases/add_expense" data-toggle="modal"
+                        <a class="submenu" href="#" data-toggle="modal"
                             data-target="#myModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Expense</span>
@@ -182,17 +182,17 @@
                 </a>
                 <ul>
                     <li id="transfers_index">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="#">
                             <i class="fa fa-star-o"></i><span class="text"> List Transfers</span>
                         </a>
                     </li>
                     <li id="transfers_add">
-                        <a class="submenu" href="admin/transfers/add">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Transfer</span>
                         </a>
                     </li>
                     <li id="transfers_purchase_by_csv">
-                        <a class="submenu" href="admin/transfers/transfer_by_csv">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Transfer by CSV</span>
                         </a>
                     </li>
@@ -207,12 +207,12 @@
                 </a>
                 <ul>
                     <li id="returns_index">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="#">
                             <i class="fa fa-random"></i><span class="text"> List Returns</span>
                         </a>
                     </li>
                     <li id="returns_add">
-                        <a class="submenu" href="admin/returns/add">
+                        <a class="submenu" href="#">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Return</span>
                         </a>
                     </li>
@@ -232,28 +232,28 @@
                         </a>
                     </li>
                     <li id="auth_create_user">
-                        <a class="submenu" href="admin/users/create_user">
+                        <a class="submenu" href="#">
                             <i class="fa fa-user-plus"></i><span class="text"> Add User</span>
                         </a>
                     </li>
                     <li id="billers_index">
-                        <a class="submenu" href="admin/billers">
+                        <a class="submenu" href="#">
                             <i class="fa fa-users"></i><span class="text"> List Billers</span>
                         </a>
                     </li>
                     <li id="billers_index">
-                        <a class="submenu" href="admin/billers/add" data-toggle="modal" data-target="#myModal">
+                        <a class="submenu" href="#" data-toggle="modal" data-target="#myModal">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Biller</span>
                         </a>
                     </li>
                     <li id="customers_index">
-                        <a class="submenu" href="admin/customers">
+                        <a class="submenu" href="{{route('admin.customers.index')}}">
                             <i class="fa fa-users"></i><span class="text"> List Customers</span>
                         </a>
                     </li>
                     <li id="customers_index">
                         <a class="submenu" href="admin/customers/add" data-toggle="modal"
-                            data-target="#myModal">
+                            data-target="#modalSubscriptionForm">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Customer</span>
                         </a>
                     </li>

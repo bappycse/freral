@@ -1,0 +1,242 @@
+@extends('admin.layouts.master')
+@section('title')
+    Customer List
+@endsection
+@section('content')
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Customers
+            </h2>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                    <i class="fa fa-plus"></i> Add Customers </a>
+                            </li>
+                            <li>
+                                <a href="#" data-toggle="modal" data-target="#">
+                                    <i class="fa fa-plus"></i> Add/Update Customers by CSV </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel" data-action="export_excel">
+                                    <i class="fa fa-file-excel-o"></i> Export to
+                                    Excel file </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="#" id="delete" data-action="delete">
+                                    <i class="fa fa-trash-o"></i> Delete
+                                    Customers </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="box-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="introtext">Please use the table below to navigate
+                        or filter the results. You can download the table as
+                        excel and pdf.
+                    </p>
+                    @include('admin.alert_message')
+                    <div class="table-responsive">
+                        <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width:30px; width: 30px; text-align: center;">
+                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                    </th>
+                                    <th>Company</th>
+                                    <th>Name</th>
+                                    <th>Email Address</th>
+                                    <th>Phone</th>
+                                    <th>Price Group</th>
+                                    <th>Customer Group</th>
+                                    <th>Vat Number</th>
+                                    <th>GST Number</th>
+                                    <th>Deposit</th>
+                                    <th>Award Points</th>
+                                    <th style="width:100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                @foreach ($customers as $customer)
+                                    <tr onclick="window.location='{{route('admin.customers.index')}}'">
+                                        <td class="">
+                                            <div class="text-center">
+                                                <div class="icheckbox_square-blue" style="position: relative;"
+                                                    aria-checked="false" aria-disabled="false">
+                                                    <input class="checkbox multi-select input-xs" type="checkbox"
+                                                        name="val[]" value="110"
+                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
+                                                    <ins class="iCheck-helper"
+                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
+                                                    </ins>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="">Ambrela</td></a>
+                                        <td class="">{{ $customer->name }}</td>
+                                        <td class="">{{ $customer->email }}</td>
+                                        <td class="">{{ $customer->phone }}</td>
+                                        <td class="">Retailer</td>
+                                        <td class="">Gold</td>
+                                        <td class="">12345</td>
+                                        <td class="">54321</td>
+                                        <td class="">1 Cr</td>
+                                        <td class="">500 points</td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="" onclick="" data-toggle="modal" data-target="#modalEditForm"
+                                                    class="tip" data-original-title="Edit Warehouse"><i
+                                                        class="fa fa-edit"></i>
+                                                </a>
+
+                                                <a class="" href="#" onclick="">
+                                                    <i class="fa fa-trash-o"></i>
+                                                </a>
+                                                <form method="POST" id="delete-form" action="#">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Start Insert Modal --}}
+    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Warehouse</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+                <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    {{--  --}}
+                        <div class="modal-body mx-3 col-md-6">
+
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Group</label>
+                                <select name="" id="type" class="form-control">
+                                    <option value="retailer">Gold</option>
+                                    <option value="wholesaler">Sliver</option>
+                                    <option value="shop">Platinum</option>
+                                </select>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Company</label>
+                                <input type="text" id="" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="name">Name</label>
+                                <input type="text" name="name" id="name" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Vat Number</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">GST Number</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                                <input type="email" name="email" id="email" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                <input type="text" name="phone" id="phone" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="address">Address</label>
+                                <input type="text" name="address" id="address" Class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="city">City</label>
+                                <input type="text" name="city" id="city" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="state">State</label>
+                                <input type="text" name="state" id="state" class="form-control validate">
+                            </div>
+
+                        </div>
+
+                        <div class="modal-body mx-3 col-md-6">
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="type">Price Group</label>
+                                <select name="type" id="type" class="form-control">
+                                    <option value="retailer">Retailer</option>
+                                    <option value="wholesaler">Wholesaler</option>
+                                    <option value="shop">Shop</option>
+                                </select>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="country">Country</label>
+                                <input type="text" name="country" class="form-control validate" value="Bangladesh" readonly>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+
+                        </div>
+                    <div class="modal-footer">
+                        
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button class="btn btn-primary">Add Customer</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
+
+@endsection

@@ -41,8 +41,9 @@
                         or filter the results. You can download the table as
                         excel and pdf.
                     </p>
+                    @include('admin.alert_message')
                     <div class="table-responsive">
-                        <table id="CategoryTable" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
@@ -80,23 +81,32 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">{{ $warehouse->code }}</td>
+                                        <td class="">99</td>
                                         <td class=" sorting_1">{{ $warehouse->name }}</td>
-                                        <td class=" sorting_1">{{ $warehouse->type }}</td>
+                                        <td class="">{{ $warehouse->type }}</td>
                                         <td class="">01674428800</td>
                                         <td class="">ibappy0030@gmail.com</td>
                                         <td class="">15/nio/3</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="" data-toggle="modal" data-target="#modalEditForm"
-                                                    class="tip" data-original-title="Edit Category"><i
-                                                        class="fa fa-edit"></i></a>
-                                                <a class="" href="#" onclick="">
-                                                    <i class="fa fa-trash-o"></i>
+                                                <a href="" onclick="editWarehouseModal({{ $warehouse->id }})" data-toggle="modal"
+                                                    data-target="#modalEditForm" class="tip"
+                                                    data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
-                                                <form method="POST" id="" action="">
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+
+                                                <a class="" href="#" onclick="
+                                                var result = confirm('Are you sure you want to delete this record?');
+                                                if(result){
+                                                event.preventDefault();
+                                                document.getElementById('delete-form-{{ $warehouse->id }}').submit();
+                                                }">
+                                             <i class="fa fa-trash-o"></i>
+                                             </a>
+                                             <form method="POST" id="delete-form-{{ $warehouse->id }}"
+                                                action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
+                                                {{ csrf_field() }}
+                                                <input type="hidden" name="_method" value="DELETE">
+                                             </form>
                                             </div>
                                         </td>
                                     </tr>
@@ -124,50 +134,107 @@
                 <div class="modal-body mx-6">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.warehouses.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    {{-- {{ route('admin.warehouse.store') }} --}}
+                    {{--  --}}
                     <div class="modal-body mx-3">
 
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="code">Code</label>
-                            <input type="text" id="code" name="code" id="code" class="form-control validate" required>
+                            <input type="text" id="code" name="code" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="name">Name</label>
-														<input type="text" name="name" id="name" class="form-control validate" required>
+                            <input type="text" name="name" id="name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="type">Price Group</label>
-														<select type="text" name="type" id="type" class="form-control">
-															<option value="">Default</option>
-														</select>
+                            <select name="type" id="type" class="form-control">
+                                <option value="retailer">Retailer</option>
+                                <option value="wholesaler">Wholesaler</option>
+                                <option value="shop">Shop</option>
+                            </select>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="type">Phone</label>
-                            <input type="text" name="type" class="form-control validate">
+                            <input type="text" name="phone" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="type">Email</label>
-                            <input type="text" name="type" class="form-control validate">
+                            <input type="email" name="email" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="logo_description">Address</label>
                             <textarea name="address" id="address" cols="30" rows="10"></textarea>
                         </div>
-                    <div class="md-form mb-4">
-                        <label for="map">Warehouse Map</label>
-                        <input type="file" id="map" name="map" class="form-control">
+                        <div class="md-form mb-4">
+                            <label for="map">Warehouse Map</label>
+                            <input type="file" id="map" name="map" class="form-control">
+                        </div>
+
                     </div>
-										
-									</div>
-									<div class="modal-footer d-flex justify-content-center">
-											<button class="btn btn-primary">Add Brand</button>
-									</div>
-            </form>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary">Add Brand</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    </div>
     </div>
     {{-- End Insert Modal --}}
 
+    {{-- Start Edit Modal --}}
+    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Warehouse</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+
+                {{-- Start Update Modal --}}
+                <div id="UpdateFormModal">
+                </div>
+
+                {{-- End Update Modal --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Edit Modal --}}
+
 @endsection
+
+@push('scripts')
+    <script>
+        function editWarehouseModal(warehouseId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.warehouses.edit', 'warehouseId') }}',
+                    type: 'GET',
+                    data: {
+                        id: warehouseId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    // $("#slug").val(data.slug);
+                    // $("#show_image").html(
+                    //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
+
+                    $("#UpdateFormModal").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
+@endpush

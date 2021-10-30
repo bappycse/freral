@@ -8,20 +8,22 @@
         </div>
 
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="name">Name<span
-                    style="color: red">*</span></label>
+            <label data-error="wrong" data-success="right" for="brand_name">Name</label>
             <input type="text" name="brand_name" value="{{$brand->brand_name}}" id="brand_name" class="form-control validate" required>
         </div>
 
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="slug">Slug<span
-                    style="color: red">*</span></label>
+            <label data-error="wrong" data-success="right" for="slug">Slug</label>
             <input type="text" name="slug" value="{{$brand->slug}}" id="slug" class="form-control validate" required>
         </div>
 
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="description">Description</label>
-            <input type="text" name="logo_description" value="{{$brand->logo_description}}" id="description" class="form-control validate">
+            <input type="text" name="logo_description"  id="description" class="form-control validate">
+            <div class="md-form mb-4">
+                <label data-error="wrong" data-success="right" for="logo_description">Description</label>
+                <textarea name="logo_description" id="logo_description" style="min-width: 100%" class="form-control">{{$brand->logo_description}}</textarea>
+            </div>
         </div>
 
         <div class="md-form mb-4">

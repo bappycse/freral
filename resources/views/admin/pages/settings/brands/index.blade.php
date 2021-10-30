@@ -90,15 +90,17 @@ Brand List
                         <td class="">78</td>
                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
                         <td class="">{{ $brand->slug }}</td>
-                        <td class="">{{ $brand->logo_description }}</td>
+                        <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                         <td class="">
                            <div class="text-center">
-                              <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
+                              <a href=""
                                  title="" class="tip" data-original-title="Print Barcodes"><i
-                                 class="fa fa-print"></i></a>
+                                 class="fa fa-print"></i>
+                              </a>
                               <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
                                  data-target="#modalEditForm" class="tip"
-                                 data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
+                                 data-original-title="Edit Category"><i class="fa fa-edit"></i>
+                              </a>
                               <a class="" href="#" onclick="
                                  var result = confirm('Are you sure you want to delete this record?');
                                  if(result){
@@ -138,6 +140,7 @@ Brand List
          <div class="modal-body mx-6">
             <p>Please update the information below. The field labels marked with * are required input fields.</p>
          </div>
+         
          <form action="{{ route('admin.brands.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="modal-body mx-3">
@@ -155,8 +158,8 @@ Brand List
                </div>
                <div class="md-form mb-4">
                   <label data-error="wrong" data-success="right" for="logo_description">Description</label>
-                  <input type="text" name="logo_description" class="form-control validate">
-               </div>
+                  <textarea name="logo_description" id="logo_description" cols="30" rows="10"></textarea>
+              </div>
                <div class="md-form mb-4">
                   {{-- <label data-error="wrong" data-success="right" for="form2">Image</label>
                   <input type="file" name="image" class="form-control"> --}}

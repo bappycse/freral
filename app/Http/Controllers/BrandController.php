@@ -49,7 +49,7 @@ class BrandController extends Controller
         ]);
         $file = $request->file('logo');
 		$fileName = time() . '.' . $file->getClientOriginalExtension();
-		$file->storeAs('images/brand/', $fileName);
+		$file->storeAs('public/images/brand/', $fileName);
 
 		$brandData = [
             // 'code' => $request->code,
@@ -103,9 +103,9 @@ class BrandController extends Controller
         if ($request->hasFile('logo')) {
 			$file = $request->file('logo');
 			$fileName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('images/brand/', $fileName);
+			$file->storeAs('public/images/brand/', $fileName);
 			if ($img->logo) {
-				Storage::delete('images/brand/' . $img->logo);
+				Storage::delete('public/images/brand/' . $img->logo);
 			}
 		} else {
 			$fileName = $request->logo;
@@ -130,7 +130,7 @@ class BrandController extends Controller
     {
 		$brand = Brand::find($id);
 		if ($brand->logo) {
-			Storage::delete('images/brand/' . $brand->logo);
+			Storage::delete('public/images/brand/' . $brand->logo);
 		}
         Brand::destroy($id);
         return redirect()->back()->with('error','Brand Deleted successfully!');
