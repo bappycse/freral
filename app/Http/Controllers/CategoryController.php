@@ -50,12 +50,6 @@ class CategoryController extends Controller
         $file = $request->file('cover_photo');
 		$fileName = time() . '.' . $file->getClientOriginalExtension();
 		$file->storeAs('public/images/category/', $fileName);
-
-    //  if($request->parent_id != '' || $request->parent_id != null){
-    //     $parent_id =  $request->parent_id;
-    //  }else{
-    //     $parent_id = NULL;
-    //  }
 		$catData = [
             'code' => $request->code,
             'name' => $request->name,
@@ -163,7 +157,7 @@ class CategoryController extends Controller
 			Storage::delete('public/images/category/' . $cat->cover_photo);
 		}
         Category::destroy($id);
-        return redirect()->back()->with('error', 'Delete Successfully');;
+        return redirect()->back()->with('error', 'Delete Successfully');
 
     }
 }

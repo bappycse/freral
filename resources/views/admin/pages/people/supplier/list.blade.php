@@ -35,7 +35,6 @@
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     <tr>
-                                       
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="icheckbox_square-blue" style="position: relative;"
