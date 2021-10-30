@@ -15,7 +15,7 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::all();
-        return view('admin.pages.settings.product.index', compact('products'));
+        return view('admin.pages.product.index', compact('products'));
     }
 
     /**
