@@ -18,7 +18,9 @@ class Category extends Model
     {
         return $this->hasMany('App\Models\Category', 'parent_id');
     }
-
+    public function parent() {
+        return $this->belongsTo('App\Models\Category','parent_id');
+    }
     public function products(): BelongsToMany
     {
         return $this->belongsToMany(Product::class);
