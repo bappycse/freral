@@ -16,8 +16,8 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" onclick="setRoleData(array($roles))" data-toggle="modal"
-                                    data-target="#modalSubscriptionForm">
+
+                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
                                     <i class="fa fa-plus"></i> Add Users </a>
                             </li>
                             <li>
@@ -57,13 +57,13 @@
                                     </th>
                                     <th>Name</th>
                                     <th>Email Address</th>
-                                    <th>Phone</th>
+                                    <th>Role</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($users as $user)
-                                    <tr onclick="window.location='{{ route('admin.users.index') }}'">
+                                    <tr>
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="icheckbox_square-blue" style="position: relative;"
@@ -79,18 +79,30 @@
                                         </td>
                                         <td class="">{{ $user->name }}</td>
                                         <td class="">{{ $user->email }}</td>
-                                        <td class="">Phone</td>
+                                        <td class="">
+                                            @if (!empty($user->getRoleNames()))
+                                                @foreach ($user->getRoleNames() as $v)
+                                                    <label class="badge badge-info">{{ $v }}</label>
+                                                @endforeach
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="" data-toggle="modal" data-target="#modalEditForm"
-                                                    class="tip" data-original-title="Edit Warehouse"><i
-                                                        class="fa fa-edit"></i>
+                                                <a href="" onclick="editUser({{ $user->id }})" data-toggle="modal"
+                                                    data-target="#modalEditForm" class="tip"
+                                                    data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="">
+                                                <a class="" href="#" onclick="
+                                                     var result = confirm('Are you sure you want to delete this record?');
+                                                     if(result){
+                                                     event.preventDefault();
+                                                     document.getElementById('delete-form-{{ $user->id }}').submit();
+                                                     }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
-                                                <form method="POST" id="delete-form" action="#">
+                                                <form method="POST" id="delete-form-{{ $user->id }}"
+                                                    action="{{ route('admin.users.destroy', [$user->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
                                                 </form>
@@ -135,19 +147,27 @@
                             <input type="email" name="email" id="email" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                            <input type="text" name="phone" id="phone" class="form-control validate" required>
-                        </div>
-                        <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="password">Password</label>
                             <input type="password" name="password" id="password" Class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="password_confirmation">Confirm
+                                Password</label>
+                            <input type="password" name="confirm-password" id="password_confirmation"
+                                class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="">User Roles</label>
 
                             <span id="selectRole">
                                 <select name="role" id="" class="form-control">
-                                    <option value="">(: Select One :)</option>
+                                    <option value="" aria-readonly="">Select One</option>
+                                    @forelse ($roles as $role)
+
+                                        <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                    @empty
+                                        <option value="">Data not fund</option>
+                                    @endforelse
                                 </select>
                             </span>
                         </div>
@@ -166,24 +186,51 @@
         </div>
     </div>
     {{-- End Insert Modal --}}
+
+    {{-- start edit Modal --}}
+    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Update User</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+                <div id="UpdateFormModal">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- end edit Modal --}}
 @endsection
 @push('scripts')
     <script>
-        function setRoleData(roles) {
-            $('#selectRole').empty();
-            var ht = '<select name="role" id="" class="form-control"><option selected="selected">(: Select One :)</option>';
+        function editUser(userId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.users.edit', 'userId') }}',
+                    type: 'GET',
+                    data: {
+                        id: userId
+                    },
 
+                })
 
-            $.each(roles, function(key, value) {
+                .done(function(data) {
 
+                    $("#UpdateFormModal").html(data.html);
+                    // console.log(data);
 
-                ht += '<option  value="' + value.id + '">' + value.name + '</option>';
-
-            });
-
-            ht += '</select>';
-            $('#selectRole').html(ht);
-            console.log(roles);
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
         }
     </script>
 @endpush

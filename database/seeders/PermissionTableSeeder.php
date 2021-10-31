@@ -76,7 +76,7 @@ class PermissionTableSeeder extends Seeder
             for ($p = 0; $p < count($permissions[$i]['permissions']); $p++) {
 
                 // Create Permissions
-                $permission = Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
+                Permission::create(['name' => $permissions[$i]['permissions'][$p], 'group_name' => $permissionGroup]);
                 
             }
         }

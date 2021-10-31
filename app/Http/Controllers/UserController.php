@@ -18,8 +18,9 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $users = User::orderBy('id','DESC')->paginate(5);
-        return view('admin.pages.people.users.index',compact('users'))
+        $roles = Role::all();
+        $users = User::orderBy('id', 'DESC')->paginate(5);
+        return view('admin.pages.people.users.index', compact('users', 'roles'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -30,8 +31,8 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles = Role::pluck('name','name')->all();
-        return view('admin.pages.people.users.create',compact('roles'));
+        $roles = Role::pluck('name', 'name')->all();
+        return view('admin.pages.people.users.create', compact('roles'));
     }
 
     /**
@@ -46,17 +47,17 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'roles' => 'required'
+            'role' => 'required'
         ]);
 
         $input = $request->all();
         $input['password'] = Hash::make($input['password']);
 
         $user = User::create($input);
-        $user->assignRole($request->input('roles'));
+        $user->assignRole($request->input('role'));
 
-        return redirect()->route('users.index')
-                        ->with('success','User created successfully');
+        return redirect()->route('admin.users.index')
+            ->with('success', 'User created successfully');
     }
 
     /**
@@ -68,7 +69,7 @@ class UserController extends Controller
     public function show($id)
     {
         $user = User::find($id);
-        return view('admin.pages.people.users.show',compact('user'));
+        return view('admin.pages.people.users.show', compact('user'));
     }
 
     /**
@@ -77,13 +78,20 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
-        $user = User::find($id);
-        $roles = Role::pluck('name','name')->all();
-        $userRole = $user->roles->pluck('name','name')->all();
+        // $user = User::find($id);
+        // $roles = Role::pluck('name', 'name')->all();
+        // $userRole = $user->roles->pluck('name', 'name')->all();
+        // return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole'));
 
-        return view('admin.pages.people.users.edit',compact('user','roles','userRole'));
+        if ($request->ajax()) {
+            $id = $request->id;
+            $user = User::find($id);
+            $roles = Role::all();
+            $view = view('admin.pages.people.users.updateform', compact('user','roles'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     /**
@@ -97,26 +105,26 @@ class UserController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required|email|unique:users,email,'.$id,
-            'password' => 'same:confirm-password',
-            'roles' => 'required'
+            // 'email' => 'required|email|unique:users,email,'.$id,
+            // 'password' => 'same:confirm-password',
+            'role' => 'required'
         ]);
 
         $input = $request->all();
-        if(!empty($input['password'])){
-            $input['password'] = Hash::make($input['password']);
-        }else{
-            $input = Arr::except($input,array('password'));
-        }
+        // if(!empty($input['password'])){
+        //     $input['password'] = Hash::make($input['password']);
+        // }else{
+        //     $input = Arr::except($input,array('password'));
+        // }
 
         $user = User::find($id);
         $user->update($input);
-        DB::table('model_has_roles')->where('model_id',$id)->delete();
+        DB::table('model_has_roles')->where('model_id', $id)->delete();
 
-        $user->assignRole($request->input('roles'));
+        $user->assignRole($request->input('role'));
 
-        return redirect()->route('users.index')
-                        ->with('success','User updated successfully');
+        return redirect()->route('admin.users.index')
+            ->with('info', 'User updated successfully');
     }
 
     /**
@@ -128,7 +136,7 @@ class UserController extends Controller
     public function destroy($id)
     {
         User::find($id)->delete();
-        return redirect()->route('users.index')
-                        ->with('success','User deleted successfully');
+        return redirect()->route('admin.users.index')
+            ->with('error', 'User deleted successfully');
     }
 }
