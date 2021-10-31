@@ -227,13 +227,23 @@
                 </a>
                 <ul>
                     <li id="auth_users">
-                        <a class="submenu" href="">
+                        <a class="submenu" href="{{ route('admin.users.index') }}">
                             <i class="fa fa-users"></i><span class="text"> List Users</span>
                         </a>
                     </li>
                     <li id="auth_create_user">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{ route('admin.users.create') }}">
                             <i class="fa fa-user-plus"></i><span class="text"> Add User</span>
+                        </a>
+                    </li>
+                    <li id="auth_roles">
+                        <a class="submenu" href="{{ route('admin.roles.index') }}">
+                            <i class="fa fa-users"></i><span class="text"> List Roles</span>
+                        </a>
+                    </li>
+                    <li id="auth_create_roles">
+                        <a class="submenu" href="{{ route('admin.roles.create') }}">
+                            <i class="fa fa-user-plus"></i><span class="text"> Add Roles</span>
                         </a>
                     </li>
                     <li id="billers_index">

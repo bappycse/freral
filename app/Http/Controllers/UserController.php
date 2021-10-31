@@ -18,8 +18,8 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $data = User::orderBy('id','DESC')->paginate(5);
-        return view('users.index',compact('data'))
+        $users = User::orderBy('id','DESC')->paginate(5);
+        return view('admin.pages.people.users.index',compact('users'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -31,7 +31,7 @@ class UserController extends Controller
     public function create()
     {
         $roles = Role::pluck('name','name')->all();
-        return view('users.create',compact('roles'));
+        return view('admin.pages.people.users.create',compact('roles'));
     }
 
     /**
@@ -68,7 +68,7 @@ class UserController extends Controller
     public function show($id)
     {
         $user = User::find($id);
-        return view('users.show',compact('user'));
+        return view('admin.pages.people.users.show',compact('user'));
     }
 
     /**
@@ -83,7 +83,7 @@ class UserController extends Controller
         $roles = Role::pluck('name','name')->all();
         $userRole = $user->roles->pluck('name','name')->all();
 
-        return view('users.edit',compact('user','roles','userRole'));
+        return view('admin.pages.people.users.edit',compact('user','roles','userRole'));
     }
 
     /**
