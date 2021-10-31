@@ -53,13 +53,14 @@ class CustomerController extends Controller
             'name' => $request->name,
             'phone' => $request->phone,
             'email' => $request->email, 
+            'password' => $request->password,
             // 'address' => $request->address,
         ];
 
         // $customer->save();
 
-        return Customer::create($customerData);
-        // return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
+        Customer::create($customerData);
+        return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
     }
 
     /**
@@ -79,9 +80,14 @@ class CustomerController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(request $request)
     {
-        //
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $customer = Customer::find($id);
+            $view = view('admin.pages.people.customer.updateform', compact('customer'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     /**
@@ -93,7 +99,31 @@ class CustomerController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // 
+        $this->validate($request, [
+            // 'company' => 'required',
+            'name' => 'required',
+            'phone' => 'required',
+            'email' => 'required',
+            // 'Price Group' => 'required',
+            // 'Customer Group' => 'required',
+            // 'Vat Number' => 'required',
+            // 'GST Number' => 'required',
+            // 'Deposit' => 'required',
+            // 'Award Points' => 'required',
+        ]);
+
+
+		$customerData = [
+            // 'company' => $request->company,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email, 
+            'password' => $request->password,
+            // 'address' => $request->address,
+        ];
+
+        Customer::where('id', $id)->update($customerData);
+        return redirect()->route('admin.customers.index')->with('info','Customer Updated Successfully!');
     }
 
     /**
@@ -104,6 +134,12 @@ class CustomerController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $customer = Customer::find($id);
+		// if ($warehouse->logo) {
+		// 	Storage::delete('public/images/brand/' . $warehouse->logo);
+		// }
+        Customer::destroy($id);
+        return redirect()->back()->with('error','Customer Deleted successfully!');
+
     }
 }

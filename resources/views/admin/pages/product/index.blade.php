@@ -107,28 +107,21 @@ Brand List
                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                         <td class="">
                            <div class="text-center">
-                              OK
-                              {{-- <a href=""
-                                 title="" class="tip" data-original-title="Print Barcodes"><i
-                                 class="fa fa-print"></i>
-                              </a>
-                              <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
-                                 data-target="#modalEditForm" class="tip"
-                                 data-original-title="Edit Category"><i class="fa fa-edit"></i>
-                              </a>
-                              <a class="" href="#" onclick="
-                                 var result = confirm('Are you sure you want to delete this record?');
-                                 if(result){
-                                 event.preventDefault();
-                                 document.getElementById('delete-form-{{ $brand->id }}').submit();
-                                 }">
+                              <div class="text-center">
+                                 <a href="" onclick="3" data-toggle="modal"
+                                     data-target="#modalEditForm" class="tip"
+                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
+                                 </a>
+
+                                 <a class="" href="#" onclick="#">
                               <i class="fa fa-trash-o"></i>
                               </a>
-                              <form method="POST" id="delete-form-{{ $brand->id }}"
-                                 action="{{ route('admin.brands.destroy', [$brand->id]) }}">
+                              {{-- <form method="POST" id="delete-form-{{ $warehouse->id }}"
+                                 action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
                                  {{ csrf_field() }}
                                  <input type="hidden" name="_method" value="DELETE">
                               </form> --}}
+                             </div>
                            </div>
                         </td>
                      </tr>
