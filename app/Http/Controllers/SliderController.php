@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Slider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SliderController extends Controller
 {
@@ -13,7 +15,8 @@ class SliderController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.frontend.slider.index');
+        $sliders = Slider::all();
+        return view('admin.pages.frontend.slider.index', compact('sliders'));
     }
 
     /**
@@ -34,7 +37,21 @@ class SliderController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       
+        $file = $request->file('photo');
+        $fileName = time() . '.' . $file->getClientOriginalExtension();
+        $file->storeAs('public/images/slider/', $fileName);
+
+        $slider = [
+            'title' => $request->title,
+            'photo' => $request->photo,
+            'photo_alt' => $request->photo_alt,
+            'photo_description' => $request->photo_description,
+            'url' => $request->url,
+        ];
+
+        Slider::create($slider);
+        return redirect()->route('admin.sliders.index')->with('success', 'Slider Created successfully!');
     }
 
     /**
@@ -54,9 +71,14 @@ class SliderController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $id = $request->id;
+            $slider = Slider::find($id);
+            $view = view('admin.pages.frontend.slider.updateform', compact('slider'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     /**
@@ -68,7 +90,40 @@ class SliderController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'title' => 'required',
+            'photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'photo_alt' => 'required',
+            'url' => 'required',
+            'phone' => 'required',
+        ]);
+
+        $fileName = '';
+        $img = Slider::find($id);
+        if ($request->hasFile('slider')) {
+            $file = $request->file('slider');
+            $fileName = time() . '.' . $file->getClientOriginalExtension();
+            $file->storeAs('public/images/slider/', $fileName);
+            if ($img->slider) {
+                Storage::delete('public/images/slider/' . $img->slider);
+            }
+        } else {
+            $fileName = $request->slider;
+        }
+
+        $slider = [
+            'title' => $request->title,
+            'photo' => $request->photo,
+            'photo_alt' => $request->photo_alt,
+            'photo_description' => $request->photo_description,
+            'url' => $request->url,
+        ];
+
+        return $slider;
+
+        // Slider::where('id', $id)->update($slider);
+
+        // return redirect()->route('admin.sliders.index')->with('info','Slider Updated Successfully!');
     }
 
     /**

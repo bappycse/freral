@@ -5,238 +5,195 @@
 @section('content')
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Slider
-            </h2>
+            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Slider</h2>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="" data-toggle="modal" data-target="#modalSliderADD">
+                                    <i class="fa fa-plus"></i> Add Slider </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
-
                     <p class="introtext">Please update the information below. The field labels marked with * are
                         required input fields.
                     </p>
-
-                    <form action="http://localhost/azanwholesale/admin/shop_settings/slider" data-toggle="validator"
-                        role="form" enctype="multipart/form-data" method="post" accept-charset="utf-8"
-                        novalidate="novalidate" class="bv-form">
-                        <button type="submit" class="bv-hidden-submit"
-                            style="display: none; width: 0px; height: 0px;"></button>
-                        <input type="hidden" name="token" value="e44e2cf5fbfee31d0aba61c9d792097e">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="image1">Image</label> 1
-                                            <span class="file-input file-input-new">
-                                                <div class="input-group ">
-                                                    <div tabindex="-1"
-                                                        class="form-control file-caption  kv-fileinput-caption" title="">
-                                                        <div class="file-caption-name"></div>
-                                                    </div>
-                                                    <div class="input-group-btn">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"><i
-                                                                class="fa fa-ban-circle"></i> Remove</button>
-
-                                                        <div class="btn btn-primary btn-file"> 
-                                                            <i class="fa fa-folder-open"></i>
-                                                            &nbsp;Browse ... <input id="image1" type="file"
-                                                                data-browse-label="Browse ..." name="image1"
-                                                                data-show-upload="false" data-show-preview="false"
-                                                                class="form-control file"></div>
-                                                    </div>
+                    @include('admin.alert_message')
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width:30px; width: 30px; text-align: center;">
+                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                    </th>
+                                    <th>Title</th>
+                                    <th>Image</th>
+                                    <th>Link</th>
+                                    <th>Caption</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th style="width:100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                @foreach ($sliders as $slider)
+                                    <tr>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <div class="icheckbox_square-blue" style="position: relative;"
+                                                    aria-checked="false" aria-disabled="false">
+                                                    <input class="checkbox multi-select input-xs" type="checkbox"
+                                                        name="val[]" value="110"
+                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
+                                                    <ins class="iCheck-helper"
+                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
+                                                    </ins>
                                                 </div>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="link1">Link</label> 1
-                                            <input type="text" name="link1" value=""
-                                                class="form-control tip" id="link1" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="caption1">Caption</label> 1
-                                            <input type="text" name="caption1" value="" class="form-control tip"
-                                                id="caption1" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="image2">Image</label> 2
-                                            <span class="file-input file-input-new">
-                                                <div class="input-group ">
-                                                    <div tabindex="-1"
-                                                        class="form-control file-caption  kv-fileinput-caption">
-                                                        <div class="file-caption-name"></div>
-                                                    </div>
-                                                    <div class="input-group-btn">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"><i
-                                                                class="fa fa-ban-circle"></i> Remove</button>
+                                            </div>
+                                        </td>
+                                        <td class="">{{ $slider->title }}</td></a>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
+                                            </div>
+                                        </td>
+                                        <td class="">{{ $slider->url }}</td>
+                                        <td class="">{{ $slider->photo_alt }}</td>
+                                        <td class="">{{ $slider->photo_description }}</td>
+                                        <td class="">{{ $slider->status }}</td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="" onclick="editSliderModal({{ $slider->id }})"
+                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                                                        <div class="btn btn-primary btn-file"> <i
-                                                                class="fa fa-folder-open"></i>
-                                                            &nbsp;Browse ... <input id="image2" type="file"
-                                                                data-browse-label="Browse ..." name="image2"
-                                                                data-show-upload="false" data-show-preview="false"
-                                                                class="form-control file"></div>
-                                                    </div>
-                                                </div>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="link2">Link</label> 2
-                                            <input type="text" name="link2" value="" class="form-control tip" id="link2"
-                                                data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="caption2">Caption</label> 2
-                                            <input type="text" name="caption2" value="" class="form-control tip"
-                                                id="caption2" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="image3">Image</label> 3
-                                            <span class="file-input file-input-new">
-                                                <div class="input-group ">
-                                                    <div tabindex="-1"
-                                                        class="form-control file-caption  kv-fileinput-caption">
-                                                        <div class="file-caption-name"></div>
-                                                    </div>
-                                                    <div class="input-group-btn">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"><i
-                                                                class="fa fa-ban-circle"></i> Remove</button>
+        {{-- Start Insert Modal --}}
+        <div class="modal fade" id="modalSliderADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add Slider</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        @csrf
 
-                                                        <div class="btn btn-primary btn-file"> <i
-                                                                class="fa fa-folder-open"></i>
-                                                            &nbsp;Browse ... <input id="image3" type="file"
-                                                                data-browse-label="Browse ..." name="image3"
-                                                                data-show-upload="false" data-show-preview="false"
-                                                                class="form-control file"></div>
-                                                    </div>
-                                                </div>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="link3">Link</label> 3
-                                            <input type="text" name="link3" value="" class="form-control tip" id="link3"
-                                                data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="caption3">Caption</label> 3
-                                            <input type="text" name="caption3" value="" class="form-control tip"
-                                                id="caption3" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="image4">Image</label> 4
-                                            <span class="file-input file-input-new">
-                                                <div class="input-group ">
-                                                    <div tabindex="-1"
-                                                        class="form-control file-caption  kv-fileinput-caption">
-                                                        <div class="file-caption-name"></div>
-                                                    </div>
-                                                    <div class="input-group-btn">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"><i
-                                                                class="fa fa-ban-circle"></i> Remove</button>
+                        <div class="modal-body mx-3 col-md-12">
 
-                                                        <div class="btn btn-primary btn-file"> <i
-                                                                class="fa fa-folder-open"></i>
-                                                            &nbsp;Browse ... <input id="image4" type="file"
-                                                                data-browse-label="Browse ..." name="image4"
-                                                                data-show-upload="false" data-show-preview="false"
-                                                                class="form-control file"></div>
-                                                    </div>
-                                                </div>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="link4">Link</label> 4
-                                            <input type="text" name="link4" value="" class="form-control tip" id="link4"
-                                                data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="caption4">Caption</label> 4
-                                            <input type="text" name="caption4" value="" class="form-control tip"
-                                                id="caption4" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="image5">Image</label> 5
-                                            <span class="file-input file-input-new">
-                                                <div class="input-group ">
-                                                    <div tabindex="-1"
-                                                        class="form-control file-caption  kv-fileinput-caption">
-                                                        <div class="file-caption-name"></div>
-                                                    </div>
-                                                    <div class="input-group-btn">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"><i
-                                                                class="fa fa-ban-circle"></i> Remove</button>
+                            <div class="md-form mb-4">
+                                <label for="title1">Title 1</label>
+                                <input type="text" name="title" id="title1" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="photo_1">Image 1</label>
+                                <input type="file" id="photo_1" name="photo" class="form-control">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="url1">Link 1</label>
+                                <input type="text" name="url" id="url1" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="photo_alt1">Caption 1</label>
+                                <input type="text" name="photo_alt" id="photo_alt2" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="photo_description1">Description 1</label>
+                                <input type="text" name="photo_description" id="photo_description1"
+                                    class="form-control validate" required>
+                            </div>
 
-                                                        <div class="btn btn-primary btn-file"> <i
-                                                                class="fa fa-folder-open"></i>
-                                                            &nbsp;Browse ... <input id="image5" type="file"
-                                                                data-browse-label="Browse ..." name="image5"
-                                                                data-show-upload="false" data-show-preview="false"
-                                                                class="form-control file"></div>
-                                                    </div>
-                                                </div>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group">
-                                            <label for="link5">Link</label> 5
-                                            <input type="text" name="link5" value="" class="form-control tip" id="link5"
-                                                data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="caption5">Caption</label> 5
-                                            <input type="text" name="caption5" value="" class="form-control tip"
-                                                id="caption5" data-original-title="" title="">
-                                        </div>
-                                    </div>
-                                </div>
+                        </div>
 
-                                <input type="submit" name="update" value="Update" class="btn btn-primary">
+                        <div class="modal-footer">
+
+                            <div class="modal-footer d-flex justify-content-center">
+                                <button class="btn btn-primary">Add Slider</button>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
-    </div>
+        {{-- End Insert Modal --}}
 
-@endsection
+
+        {{-- Start Edit Modal --}}
+        <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Update Slider</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+
+                    {{-- Start Update Modal --}}
+                    <div id="UpdateFormModal">
+                    </div>
+
+                    {{-- End Update Modal --}}
+                </div>
+            </div>
+        </div>
+        {{-- End Edit Modal --}}
+
+    @endsection
+
+    @push('scripts')
+        <script>
+            function editSliderModal(sliderId) {
+                // console.log(brandId);
+                $.ajax({
+                        url: '{{ URL::route('admin.sliders.edit', 'sliderId') }}',
+                        type: 'GET',
+                        data: {
+                            id: sliderId
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#UpdateFormModal").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
+        </script>
+    @endpush

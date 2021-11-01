@@ -253,7 +253,7 @@
                     </li>
                     <li id="customers_index">
                         <a class="submenu" href="admin/customers/add" data-toggle="modal"
-                            data-target="#modalSubscriptionForm">
+                            data-target="#modalCustomerADD">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Customer</span>
                         </a>
                     </li>
@@ -264,7 +264,7 @@
                     </li>
                     <li id="suppliers_index">
                         <a class="submenu" href="admin/suppliers/add" data-toggle="modal"
-                            data-target="#myModal">
+                            data-target="#modalSubscriptionForm">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Supplier</span>
                         </a>
                     </li>
@@ -532,6 +532,11 @@
                     <li id="shop_settings_slider">
                         <a href="{{ route('admin.sliders.index') }}">
                             <i class="fa fa-file"></i><span class="text"> Slider Settings</span>
+                        </a>
+                    </li>
+                    <li id="shop_settings_slider">
+                        <a href="#" data-toggle="modal" data-target="#"> 
+                            <i class="fa fa-file"></i><span class="text"> Add Slider</span>
                         </a>
                     </li>
                     <li id="shop_settings_pages">
