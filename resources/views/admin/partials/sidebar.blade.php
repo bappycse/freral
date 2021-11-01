@@ -530,7 +530,7 @@
                         </a>
                     </li>
                     <li id="shop_settings_slider">
-                        <a href="admin/shop_settings/slider">
+                        <a href="{{ route('admin.sliders.index') }}">
                             <i class="fa fa-file"></i><span class="text"> Slider Settings</span>
                         </a>
                     </li>
