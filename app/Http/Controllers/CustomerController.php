@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Customer;
+use Illuminate\Http\Request;
+
+class CustomerController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $customers = Customer::all();
+        return view('admin.pages.people.customer.index', compact('customers'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request, Customer $customer)
+    {
+        $this->validate($request, [
+            // 'company' => 'required',
+            'name' => 'required',
+            'phone' => 'required',
+            // 'email' => 'required',
+            // 'Price Group' => 'required',
+            // 'Customer Group' => 'required',
+            // 'Vat Number' => 'required',
+            // 'GST Number' => 'required',
+            // 'Deposit' => 'required',
+            // 'Award Points' => 'required',
+        ]);
+        $customerData = [
+            // 'company' => $request->company,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email, 
+            'password' => $request->password,
+            // 'address' => $request->address,
+        ];
+
+        // $customer->save();
+
+        Customer::create($customerData);
+        return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $customer = Customer::find($id);
+            $view = view('admin.pages.people.customer.updateform', compact('customer'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            // 'company' => 'required',
+            'name' => 'required',
+            'phone' => 'required',
+            'email' => 'required',
+            // 'Price Group' => 'required',
+            // 'Customer Group' => 'required',
+            // 'Vat Number' => 'required',
+            // 'GST Number' => 'required',
+            // 'Deposit' => 'required',
+            // 'Award Points' => 'required',
+        ]);
+
+
+		$customerData = [
+            // 'company' => $request->company,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email, 
+            'password' => $request->password,
+            // 'address' => $request->address,
+        ];
+
+        Customer::where('id', $id)->update($customerData);
+        return redirect()->route('admin.customers.index')->with('info','Customer Updated Successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $customer = Customer::find($id);
+		// if ($warehouse->logo) {
+		// 	Storage::delete('public/images/brand/' . $warehouse->logo);
+		// }
+        Customer::destroy($id);
+        return redirect()->back()->with('error','Customer Deleted successfully!');
+
+    }
+}

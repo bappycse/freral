@@ -41,8 +41,10 @@
 	</noscript>
 	<div id="loading"></div>
 	<div id="app_wrapper">
-		@include('admin.partials.header')
 
+		
+		@include('admin.partials.header')
+	
 		<div class="container" id="container">
 			<div class="row" id="main-con">
 				<table class="lt">
@@ -95,12 +97,24 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
-	
-     <!-- unkown js -->
+	{{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> --}}
+     
+	<!-- unkown js -->
 	<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8">
 	
 	</script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
+
+	{{-- DataTable --}}
+	<script>
+		$(document).ready(function() {
+    var table = $('#datatable').DataTable( {
+        responsive: true
+    } );
+ 
+    new $.fn.dataTable.FixedHeader( table );
+} );
+	</script>
 	@stack('scripts')
 </body>
 

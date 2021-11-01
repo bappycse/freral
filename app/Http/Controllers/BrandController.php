@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class BrandController extends Controller
 {
@@ -25,7 +27,8 @@ class BrandController extends Controller
      */
     public function create()
     {
-        //
+        // $brands = Brand::all();
+        // return view('admin.pages.settings.brands.create', compact('brands'));
     }
 
     /**
@@ -36,7 +39,31 @@ class BrandController extends Controller
      */
     public function store(Request $request)
     {
-        return $request -> all();
+
+        $this->validate($request, [
+            // 'code' => 'required',
+            'brand_name' => 'required',
+            'slug' => 'required',
+            'logo_description' => 'required',
+            'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+        $file = $request->file('logo');
+		$fileName = time() . '.' . $file->getClientOriginalExtension();
+		$file->storeAs('public/images/brand/', $fileName);
+
+		$brandData = [
+            // 'code' => $request->code,
+            'brand_name' => $request->brand_name,
+            'slug' => $request->slug, 
+            'logo_description' => $request->logo_description,  
+            'logo' => $fileName,
+        ];
+		Brand::create($brandData);
+
+        return redirect()->route('admin.brands.index')->with('success','Brand Created successfully!');
+
+        // return $brandData;
+        // return $request->all();
     }
 
     /**
@@ -50,37 +77,63 @@ class BrandController extends Controller
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+    
+    public function edit(Request $request) {
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $brand = Brand::find($id);
+            $view = view('admin.pages.settings.brands.updateform', compact('brand'))->render();
+            return response()->json(['html' => $view]);
+        }
+	}
+    
+
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            // 'code'=> 'required',
+            'brand_name' => 'required',
+            'slug' => 'required',
+            'logo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $fileName = '';
+		$img = Brand::find($id);
+        if ($request->hasFile('logo')) {
+			$file = $request->file('logo');
+			$fileName = time() . '.' . $file->getClientOriginalExtension();
+			$file->storeAs('public/images/brand/', $fileName);
+			if ($img->logo) {
+				Storage::delete('public/images/brand/' . $img->logo);
+			}
+		} else {
+			$fileName = $request->logo;
+		}
+
+		$brandData = [
+            // 'code' => $request->code,
+            'brand_name' => $request->brand_name,
+            'slug' => $request->slug, 
+            'logo_description' => $request->logo_description,  
+            'logo' => $fileName,
+        ];
+
+        // return $brandData;
+        Brand::where('id', $id)->update($brandData);
+
+        return redirect()->route('admin.brands.index')->with('info','Brand Updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    
     public function destroy($id)
     {
-        //
+		$brand = Brand::find($id);
+		if ($brand->logo) {
+			Storage::delete('public/images/brand/' . $brand->logo);
+		}
+        Brand::destroy($id);
+        return redirect()->back()->with('error','Brand Deleted successfully!');
+
     }
 }

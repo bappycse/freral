@@ -14,7 +14,8 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return $products = Product::all();
+        $products = Product::all();
+        return view('admin.pages.product.index', compact('products'));
     }
 
     /**
@@ -24,7 +25,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return 'Ok';
+        
     }
 
     /**
