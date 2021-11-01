@@ -15,6 +15,8 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\SiteSettingDetailsController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,9 +45,6 @@ require __DIR__ . '/reports.php';
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-    /// for role and user
-    Route::resource('roles', RoleController::class);
-    Route::resource('users', UserController::class);
 
     // Quotations
     Route::resource('quotes', QuoteController::class);
@@ -69,6 +68,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('warehouses', WarehouseController::class);
 
     // People
-    Route::resource('users', UserController::class);
+    Route::resource('roles', RoleController::class); /// for role 
+    Route::resource('users', UserController::class); /// for  user
+
     Route::resource('customers', CustomerController::class);
+    Route::resource('siteSettings', SiteSettingDetailsController::class);
+    Route::get('siteSettings_details/{id}', [SiteSettingDetailsController::class,'siteSettingsDetails'])->name('site-settings.details');
+    Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
+    Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
+
+    //People 
+    Route::resource('suppliers', SupplierController::class);
+    Route::get('product_list', [SupplierController::class,'product_list'])->name('product_list');
 });

@@ -2,7 +2,7 @@
     <div class="sidebar-nav nav-collapse collapse navbar-collapse" id="sidebar_menu">
         <ul class="nav main-menu">
             <li class="mm_welcome">
-                <a href="admin/">
+                <a href="{{route('admin.dashboard')}}">
                     <i class="fa fa-dashboard"></i>
                     <span class="text"> Dashboard</span>
                 </a>
@@ -268,7 +268,7 @@
                         </a>
                     </li>
                     <li id="suppliers_index">
-                        <a class="submenu" href="admin/suppliers">
+                        <a class="submenu" href="{{route('admin.suppliers.index')}}">
                             <i class="fa fa-users"></i><span class="text"> List Suppliers</span>
                         </a>
                     </li>
@@ -389,6 +389,11 @@
                     <li id="site_logs_index">
                         <a href="admin/site_logs">
                             <i class="fa fa-file-text"></i><span class="text"> Site Logs</span>
+                        </a>
+                    </li>
+                    <li id="site_logs_index">
+                        <a href="{{route('admin.siteSettings.index')}}">
+                            <i class="fa fa-file-text"></i><span class="text"> Site Settings</span>
                         </a>
                     </li>
                     <!-- <li id="system_settings_backups">

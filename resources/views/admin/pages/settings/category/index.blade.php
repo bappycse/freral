@@ -3,1328 +3,281 @@
     Category List
 @endsection
 @section('content')
-<form action="" id="action-form"
-method="post" accept-charset="utf-8" enctype="multipart/form-data">
-<input type="hidden" name="token"
-    value="703495a7e93dc89aca952a1eb5d7910e" />
-<div class="box">
-    <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Categories
-        </h2>
 
-        <div class="box-icon">
-            <ul class="btn-tasks">
-                <li class="dropdown">
-                    <a data-toggle="dropdown" class="dropdown-toggle"
-                        href="#">
-                        <i class="icon fa fa-tasks tip"
-                            data-placement="left" title="Actions"></i>
-                    </a>
-                    <ul class="dropdown-menu pull-right tasks-menus"
-                        role="menu" aria-labelledby="dLabel">
-                        <li>
-                            <a href="#" data-toggle="modal"
-                                data-target="#myModal">
-                                <i class="fa fa-plus"></i> Add Category </a>
-                        </li>
-                        <li>
-                            <a href="admin/system_settings/import_categories"
-                                data-toggle="modal" data-target="#myModal">
-                                <i class="fa fa-plus"></i> Import Categories
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" id="excel"
-                                data-action="export_excel">
-                                <i class="fa fa-file-excel-o"></i> Export to
-                                Excel file </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#" id="delete" data-action="delete">
-                                <i class="fa fa-trash-o"></i> Delete
-                                Category </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Categories
+            </h2>
+
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                    <i class="fa fa-plus"></i> Add Category </a>
+                            </li>
+                            <li>
+                                <a href="admin/system_settings/import_categories" data-toggle="modal"
+                                    data-target="#myModal">
+                                    <i class="fa fa-plus"></i> Import Brands
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel" data-action="export_excel">
+                                    <i class="fa fa-file-excel-o"></i> Export to
+                                    Excel file </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="#" id="delete" data-action="delete">
+                                    <i class="fa fa-trash-o"></i> Delete
+                                    Category </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
-    </div>
-    <div class="box-content">
-        <div class="row">
-            <div class="col-lg-12">
-                <p class="introtext">Please use the table below to navigate
-                    or filter the results. You can download the table as
-                    excel and pdf.</p>
-                <div class="table-responsive">
-                    <table id="CategoryTable"
-                        class="table table-bordered table-hover table-striped reports-table">
-                        <thead>
-                            <tr>
-                                <th
-                                    style="min-width:30px; width: 30px; text-align: center;">
-                                    <input class="checkbox checkth"
-                                        type="checkbox" name="check" />
-                                </th>
-                                <th
-                                    style="min-width:40px; width: 40px; text-align: center;">
-                                    Image </th>
-                                <th>Category Code</th>
-                                <th>Category Name</th>
-                                <th>Slug</th>
-                                <th>Parent Category</th>
-                                <th style="width:100px;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody role="alert" aria-live="polite"
-                            aria-relevant="all">
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="110"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">78</td>
-                                <td class=" sorting_1">After Shave &amp;
-                                    Balm</td>
-                                <td class="">after-shave-balm</td>
-                                <td class="">Men's</td>
-                                <td class="">
-                                    <div class="text-center">
-                                        <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/110"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/110'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="117"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">85</td>
-                                <td class=" sorting_1">Baby Bath and Body
-                                    Wash</td>
-                                <td class="">baby-bath-and-body-wash</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=117"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/117"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/117'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="167"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">10203040</td>
-                                <td class=" sorting_1">Baby Care</td>
-                                <td class="">baby-care</td>
-                                <td class=""></td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=167"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/167"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/167'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="113"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">81</td>
-                                <td class=" sorting_1">Baby Cream</td>
-                                <td class="">Baby-Cream</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=113"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/113"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/113'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="122"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">90</td>
-                                <td class=" sorting_1">Baby Detergent</td>
-                                <td class="">Baby-Detergent</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=122"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/122"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/122'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="121"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">89</td>
-                                <td class=" sorting_1">Baby Gift Set</td>
-                                <td class="">Baby-Gift-Set</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=121"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/121"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/121'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="114"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">82</td>
-                                <td class=" sorting_1">Baby Lotion</td>
-                                <td class="">baby-lotion</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=114"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/114"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/114'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="125"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">93</td>
-                                <td class=" sorting_1">Baby Milk</td>
-                                <td class="">Baby-Milk</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=125"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/125"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/125'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="119"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">87</td>
-                                <td class=" sorting_1">Baby Nappy</td>
-                                <td class="">Baby-Nappy</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=119"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/119"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/119'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="116"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">84</td>
-                                <td class=" sorting_1">Baby Oil</td>
-                                <td class="">Baby-Oil</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=116"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/116"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/116'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="159"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">129</td>
-                                <td class=" sorting_1">Baby Petroleum Jelly
-                                </td>
-                                <td class="">baby-petroleum-jelly</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=159"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/159"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/159'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="115"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">83</td>
-                                <td class=" sorting_1">Baby Powder</td>
-                                <td class="">Baby-Powder</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=115"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/115"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/115'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="112"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">80</td>
-                                <td class=" sorting_1">Baby Shampoo &amp;
-                                    Conditioner</td>
-                                <td class="">Baby-Shampoo-and-Conditioner
-                                </td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=112"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/112"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/112'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="138"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">120</td>
-                                <td class=" sorting_1">Baby Soap</td>
-                                <td class="">baby-soap</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=138"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/138"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/138'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="193"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">159</td>
-                                <td class=" sorting_1">Baby Sun Protect</td>
-                                <td class="">baby-sun-protect</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=193"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/193"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/193'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="123"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">91</td>
-                                <td class=" sorting_1">Baby Toothbrush</td>
-                                <td class="">baby-toothbrush</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=123"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/123"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/123'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="124"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">92</td>
-                                <td class=" sorting_1">Baby Toothpaste</td>
-                                <td class="">baby-toothpaste</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=124"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/124"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/124'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="118"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">86</td>
-                                <td class=" sorting_1">Baby Wipes</td>
-                                <td class="">Baby-Wipes</td>
-                                <td class="">Baby Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=118"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/118"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/118'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="135"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">110</td>
-                                <td class=" sorting_1">Bath Lily</td>
-                                <td class="">bath-lily</td>
-                                <td class="">Body Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=135"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/135"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/135'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="47"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">15</td>
-                                <td class=" sorting_1">BB and CC Cream</td>
-                                <td class="">bb-and-cc-cream</td>
-                                <td class="">Beauty Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=47"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/47"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/47'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="181"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">147</td>
-                                <td class=" sorting_1">Beard Cream</td>
-                                <td class="">beard-cream</td>
-                                <td class="">Men's</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=181"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/181"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/181'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="93"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">61</td>
-                                <td class=" sorting_1">Beard Oil</td>
-                                <td class="">Beard-Oil</td>
-                                <td class="">Men's</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=93"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/93"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/93'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="173"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">100080</td>
-                                <td class=" sorting_1">Beauty Care</td>
-                                <td class="">beauty-care</td>
-                                <td class=""></td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=173"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/173"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/173'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="even">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="48"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">16</td>
-                                <td class=" sorting_1">Blush</td>
-                                <td class="">Blush</td>
-                                <td class="">Beauty Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=48"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/48"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/48'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue"
-                                            style="position: relative;"
-                                            aria-checked="false"
-                                            aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs"
-                                                type="checkbox" name="val[]"
-                                                value="40"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="{{ asset('admin') }}/table_asset/uploads/thumbs/no_image.png"
-                                            data-toggle="lightbox"><img
-                                                src="http://localhost/azanholesale/assets/uploads/thumbs/no_image.png"
-                                                alt=""
-                                                style="width:30px; height:30px;"></a>
-                                    </div>
-                                </td>
-                                <td class="">8</td>
-                                <td class=" sorting_1">Body and Face Lotion
-                                </td>
-                                <td class="">body-and-face-lotion</td>
-                                <td class="">Body Care</td>
-                                <td class="">
-                                    <div class="text-center"><a
-                                            href="http://localhost/azanholesale/admin/products/print_barcodes/?category=40"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="http://localhost/azanholesale/admin/system_settings/edit_category/40"
-                                            data-toggle="modal"
-                                            data-target="#myModal"
-                                            class="tip" title=""
-                                            data-original-title="Edit Category"><i
-                                                class="fa fa-edit"></i></a>
-                                        <a href="#" class="tip po" title=""
-                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/system_settings/delete_category/40'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                            rel="popover"
-                                            data-original-title="<b>Delete Category</b>"><i
-                                                class="fa fa-trash-o"></i></a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+        <div class="box-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="introtext">Please use the table below to navigate
+                        or filter the results. You can download the table as
+                        excel and pdf.</p>
+                        @include('admin.alert_message')
+                    <div class="table-responsive">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width:30px; width: 30px; text-align: center;">
+                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                    </th>
+                                    <th style="min-width:40px; width: 40px; text-align: center;">
+                                        Image </th>
+                                    <th>Category Code</th>
+                                    <th>Category Name</th>
+                                    <th>Slug</th>
+                                    <th>Parent Category</th>
+                                    <th style="width:100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                @foreach ($categories as $category)
+                                    <tr>
+                                        <div class="odd">
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <div class="icheckbox_square-blue" style="position: relative;"
+                                                        aria-checked="false" aria-disabled="false"><input
+                                                            class="checkbox multi-select input-xs" type="checkbox"
+                                                            name="val[]" value="110"
+                                                            style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
+                                                            class="iCheck-helper"
+                                                            style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="text-center">
+                                                   <a href="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
+                                                      data-toggle="lightbox"><img
+                                                      src="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
+                                                      alt="" style="width:30px; height:30px;"></a>
+                                                </div>
+                                             </td>
+                                            <td class="">{{ $category->code }}</td>
+                                            <td class=" sorting_1">{{ $category->name }}</td>
+                                            <td class="">{{ $category->slug }}</td>
+                                            @if ($category->parent_id != null)
+                                                <td>{{ $category->parent->name }}</td>
+                                            @else
+                                                <td> </td>
+                                            @endif
 
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
+                                                        title="" class="tip"
+                                                        data-original-title="Print Barcodes"><i
+                                                            class="fa fa-print"></i></a>
+                                                    <a href="" onclick="editCatModal({{ $category->id }})"
+                                                        data-toggle="modal" data-target="#modalEditForm"
+                                                        class="tip" data-original-title="Edit Category"><i
+                                                            class="fa fa-edit"></i></a>
 
-                    </table>
+                                                    <a class="" href="#" onclick="
+                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                
+                                                                                if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $category->id }}').submit();
+                                                                                }">
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+
+                                                    <form method="POST" id="delete-form-{{ $category->id }}"
+                                                        action="{{ route('admin.categories.destroy', [$category->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </div>
+                                    </tr>
+
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div style="display: none;">
-    <input type="hidden" name="form_action" value="" id="form_action" />
-    <input type="submit" name="submit" value="submit"
-        id="action-form-submit" />
-</div>
-</form>
+    <div style="display: none;">
+        <input type="hidden" name="form_action" value="" id="form_action" />
+        <input type="submit" name="submit" value="submit" id="action-form-submit" />
+    </div>
 
+
+    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Categories</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please fill in the information below. The field labels marked with * are required input fields.
+                    </p>
+                </div>
+                <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body mx-3">
+                        <div class="md-form mb-5">
+                            <label data-error="wrong" data-success="right" for="form3">Category Code</label>
+                            <input type="text" id="form3" name="code" class="form-control validate">
+                        </div>
+
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="name">Category Name<span
+                                    style="color: red">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control validate">
+                            @error('name')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="slug">Slug<span
+                                    style="color: red">*</span></label>
+                            <input type="text" id="slug" name="slug" class="form-control validate">
+                            @error('slug')
+                                <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="cover_photo_description">Description</label>
+                            <input type="text" id="cover_photo_description" name="cover_photo_description"
+                                class="form-control validate">
+                        </div>
+
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="cover_photo">Image</label>
+                            <input type="file" value="" id="cover_photo" name="cover_photo" class="form-control validate">
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
+                            <select id="parent_id" name="parent_id" class="form-control">
+                                <option disabled selected>Select Category</option>
+                                @foreach ($parent_categories as $parent_category)
+                                    <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
+                                    </option>
+                                @endforeach
+
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary">Add Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {{-- Start Edit Modal --}}
+    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Brand</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
+
+                <div id="UpdateFormModal">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {{-- End Edit Modal --}}
 
 @endsection
+@push('scripts')
+
+    <script>
+        function editCatModal(catId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.categories.edit', 'catId') }}',
+                    type: 'GET',
+                    data: {
+                        id: catId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    // $("#slug").val(data.slug);
+                    // $("#show_image").html(
+                    //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
+
+                    $("#UpdateFormModal").html(data.html);
+                    //console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        
+		$(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+            new $.fn.dataTable.FixedHeader(table);
+        });
+	
+    </script>
+@endpush
