@@ -15,7 +15,7 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = Slider::all();
+        $sliders = Slider::orderBy('id','DESC')->get();
         return view('admin.pages.frontend.slider.index', compact('sliders'));
     }
 

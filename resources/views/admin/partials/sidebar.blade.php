@@ -285,12 +285,7 @@
                     <i class="fa fa-cog"></i><span class="text"> Settings </span>
                     <span class="chevron opened"></span>
                 </a>
-                <style>
-                    .active{
-                        display: block !important;
-                    }
-                </style>
-                <ul  class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}">
+                <ul>
                     <li id="system_settings_index">
                         <a href="">
                             <i class="fa fa-cogs"></i><span class="text"> System Settings</span>
@@ -339,6 +334,11 @@
                     <li id="system_settings_categories">
                         <a href="{{route('admin.categories.index')}}">
                             <i class="fa fa-folder-open"></i><span class="text"> Categories</span>
+                        </a>
+                    </li>
+                    <li id="system_settings_categories">
+                        <a href="{{route('admin.special')}}">
+                            <i class="fa fa-folder-open"></i><span class="text">Special Categories</span>
                         </a>
                     </li>
                     <li id="system_settings_expense_categories">

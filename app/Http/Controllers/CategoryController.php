@@ -77,7 +77,7 @@ class CategoryController extends Controller
 
         return redirect(route('admin.categories.index'))->with('success', 'Category Insert Successfully');
 
-       // return $catData;
+    //    return $catData;
         // return $request->all(); 
     }
 
@@ -192,5 +192,45 @@ class CategoryController extends Controller
         Category::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
 
+    }
+    public function special()
+    {
+        $specials = Category::where('special',1)->get();
+        return view('admin.pages.settings.category.special',compact('specials'));
+    }
+    public function special_edit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $special = Category::find($id);
+            $view = view('admin.pages.settings.category.updatesepial', compact('special'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+    public function special_update(Request $request, $id)
+    {
+        $category = Category::find($id);
+        if ($request->hasFile('special_category_image')) {
+			$file = $request->file('special_category_image');
+			$bannerName = time() . '.' . $file->getClientOriginalExtension();
+			$file->storeAs('public/images/offer/', $bannerName);
+			if ($category->special_category_image) {
+				Storage::delete('public/images/offer/' . $category->special_category_image);
+			}
+		} else {
+			$bannerName = $category->special_category_image;
+		}
+
+		$catData = [
+            'name' => $request->neme,
+            'name' => $request->name,
+            'special_category_image' => $bannerName,
+            'special' => $request->special, 
+            'status' =>1, 
+        ];
+        // return $catData;
+        Category::where('id', $id)->update($catData);
+
+        return redirect(route('admin.special'))->with('info', 'Update Successfully');
     }
 }

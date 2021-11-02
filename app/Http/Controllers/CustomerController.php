@@ -14,7 +14,7 @@ class CustomerController extends Controller
      */
     public function index()
     {
-        $customers = Customer::all();
+        $customers = Customer::orderBy('id','DESC')->get();
         return view('admin.pages.people.customer.index', compact('customers'));
     }
 
