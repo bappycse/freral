@@ -291,9 +291,9 @@
                 </a>
             </li>
             <li class="mm_system_settings mm_pos">
-                <a class="dropmenu" href="#">
+                <a class="dropmenu " href="">
                     <i class="fa fa-cog"></i><span class="text"> Settings </span>
-                    <span class="chevron closed"></span>
+                    <span class="chevron opened"></span>
                 </a>
                 <ul>
                     <li id="system_settings_index">
@@ -344,6 +344,11 @@
                     <li id="system_settings_categories">
                         <a href="{{route('admin.categories.index')}}">
                             <i class="fa fa-folder-open"></i><span class="text"> Categories</span>
+                        </a>
+                    </li>
+                    <li id="system_settings_categories">
+                        <a href="{{route('admin.special')}}">
+                            <i class="fa fa-folder-open"></i><span class="text">Special Categories</span>
                         </a>
                     </li>
                     <li id="system_settings_expense_categories">

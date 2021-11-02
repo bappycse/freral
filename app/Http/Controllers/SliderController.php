@@ -15,7 +15,7 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = Slider::all();
+        $sliders = Slider::orderBy('id','DESC')->get();
         return view('admin.pages.frontend.slider.index', compact('sliders'));
     }
 
@@ -44,12 +44,12 @@ class SliderController extends Controller
 
         $slider = [
             'title' => $request->title,
-            'photo' => $request->photo,
+            'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
             'url' => $request->url,
         ];
-
+       //return $slider;
         Slider::create($slider);
         return redirect()->route('admin.sliders.index')->with('success', 'Slider Created successfully!');
     }
@@ -91,39 +91,39 @@ class SliderController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'title' => 'required',
-            'photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'photo_alt' => 'required',
-            'url' => 'required',
-            'phone' => 'required',
+            // 'title' => 'required',
+            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            // 'photo_alt' => 'required',
+            // 'url' => 'required',
+            // 'phone' => 'required',
         ]);
 
         $fileName = '';
-        $img = Slider::find($id);
-        if ($request->hasFile('slider')) {
-            $file = $request->file('slider');
+        $slider = Slider::find($id);
+        if ($request->hasFile('photo')) {
+            $file = $request->file('photo');
             $fileName = time() . '.' . $file->getClientOriginalExtension();
             $file->storeAs('public/images/slider/', $fileName);
-            if ($img->slider) {
-                Storage::delete('public/images/slider/' . $img->slider);
+            if ($slider->photo) {
+                Storage::delete('public/images/slider/' . $slider->photo);
             }
         } else {
-            $fileName = $request->slider;
+            $fileName = $request->photo;
         }
 
-        $slider = [
+        $sliderData = [
             'title' => $request->title,
-            'photo' => $request->photo,
+            'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
             'url' => $request->url,
         ];
 
-        return $slider;
+        //return $sliderData;
 
-        // Slider::where('id', $id)->update($slider);
+        Slider::where('id', $id)->update($sliderData);
 
-        // return redirect()->route('admin.sliders.index')->with('info','Slider Updated Successfully!');
+        return redirect()->route('admin.sliders.index')->with('info','Slider Updated Successfully!');
     }
 
     /**

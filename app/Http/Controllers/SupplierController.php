@@ -14,7 +14,7 @@ class SupplierController extends Controller
      */
     public function index()
     {
-        $suppliers = Supplier::orderBy('name','ASC')->get();
+        $suppliers = Supplier::orderBy('id','DESC')->get();
         return view('admin.pages.people.supplier.index',compact('suppliers'));
     }
 

@@ -27,15 +27,12 @@
         </div>
 
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="cover_photo_description">Description</label>
+            <label data-error="wrong" data-success="right" for="cover_photo_description">Cover Description</label>
             <input type="text" name="cover_photo_description" value="{{ $cat->cover_photo_description }}"
                 id="cover_photo_description" class="form-control validate">
         </div>
 
         <div class="md-form mb-4">
-
-            {{-- <label data-error="wrong" data-success="right" for="form2">Image</label>
-                            <input type="file" name="image" class="form-control"> --}}
             <label for="cover_photo">Cover Photo</label>
             <input type="file" id="cover_photo" name="cover_photo" class="form-control">
             <div class="mt-2">
@@ -44,14 +41,44 @@
 
             </div>
             <div class="md-form mb-4">
-                <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
-                <select id="parent_id" name="parent_id" class="form-control">
-                    <option disabled selected>Select Category</option>
-                    @foreach ($parent_categories as $parent_category)
-                        <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
-                        </option>
-                    @endforeach
+                <label data-error="wrong" data-success="right" for="banner_photo_description">Banner Description</label>
+                <input type="text" name="banner_photo_description" value="{{ $cat->banner_photo_description }}"
+                    id="banner_photo_description" class="form-control validate">
+            </div>
+            <label for="banner_photo">Banner Photo</label>
+            <input type="file" id="banner_photo" name="banner_photo" class="form-control">
+            <div class="mt-2">
+                <img src="{{ asset('storage/images/category') }}/{{ $cat->banner_photo }}" width="100"
+                    class="img-fluid img-thumbnail">
 
+            </div>
+            <div class="md-form mb-4">
+                <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
+                <select name="parent_id" class="form-control">
+                    <option value="">Select Category</option>
+
+                    @forelse($parent_categories as $category)
+                        <option  value="{{ $category->id }}">  {{ Str::upper($category->name) }}</option>
+                        
+                        
+                            @forelse($category->subcategories as $subcategory)
+
+                                <option value="{{ $subcategory->id }}">--{{ $subcategory->name }}
+                                </option>
+                            @empty
+                            @endforelse
+                        
+                    @empty
+                    @endforelse
+
+                </select>
+
+            </div>
+            <div class="md-form mb-4">
+                <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
+                <select id="top_menu" name="top_menu" class="form-control">
+                    <option value="0" selected>No</option>
+                    <option value="1">Yes</option>
                 </select>
             </div>
         </div>

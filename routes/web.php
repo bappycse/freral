@@ -42,6 +42,7 @@ require __DIR__ . '/reports.php';
 
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     // Quotations
@@ -63,6 +64,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // System Settings
     Route::resource('brands', BrandController::class);
     Route::resource('categories', CategoryController::class);
+    Route::get('special', [CategoryController::class,'special'])->name('special');
+    Route::get('special_edit/{id}', [CategoryController::class,'special_edit'])->name('special_edit');
+    Route::put('special_update/{id}', [CategoryController::class,'special_update'])->name('special_update');
     Route::resource('warehouses', WarehouseController::class);
 
     // People

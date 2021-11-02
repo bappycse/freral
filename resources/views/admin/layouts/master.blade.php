@@ -105,16 +105,7 @@
 	</script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
 
-	{{-- DataTable --}}
-	<script>
-		$(document).ready(function() {
-    var table = $('#datatable').DataTable( {
-        responsive: true
-    } );
- 
-    new $.fn.dataTable.FixedHeader( table );
-} );
-	</script>
+	
 	@stack('scripts')
 </body>
 

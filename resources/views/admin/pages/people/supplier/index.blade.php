@@ -80,14 +80,14 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{$supplier->company}}</td> </a>
-                                        <td class="">{{$supplier->name}}</td>
-                                        <td class="">{{$supplier->email}}</td>
-                                        <td class="">{{$supplier->phone}}</td>
-                                        <td class="">{{$supplier->city}}</td>
-                                        <td class="">{{$supplier->country}}</td>
-                                        <td class="">{{$supplier->vat}}</td>
-                                        <td class="">{{$supplier->gst}}</td>
+                                        <td class="">{{ $supplier->company }}</td> </a>
+                                        <td class="">{{ $supplier->name }}</td>
+                                        <td class="">{{ $supplier->email }}</td>
+                                        <td class="">{{ $supplier->phone }}</td>
+                                        <td class="">{{ $supplier->city }}</td>
+                                        <td class="">{{ $supplier->country }}</td>
+                                        <td class="">{{ $supplier->vat }}</td>
+                                        <td class="">{{ $supplier->gst }}</td>
                                         <td class="">
                                             <div class="text-center">
 
@@ -107,24 +107,24 @@
                                                     data-target="#modalAddUser" class="tip"
                                                     data-original-title="Add User"> <i class="fa fa-plus-circle"> </i></a>
 
-                                                <a href="" onclick="editSupplier({{$supplier->id}})" data-toggle="modal"
+                                                <a href="" onclick="editSupplier({{ $supplier->id }})" data-toggle="modal"
                                                     data-target="#modalEditSupplier" class="tip"
                                                     data-original-title="Edit Supplier"> <i class="fa fa-edit"></i></a>
 
-                                                    <a class="" href="#" onclick="
-                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                    
-                                                    if(result){
-                                                        event.preventDefault();
-                                                        document.getElementById('delete-form-{{ $supplier->id }}').submit();
-                                                    }">
-                            <i class="fa fa-trash-o"></i>
-                        </a>
-                        <form method="POST" id="delete-form-{{ $supplier->id }}"
-                            action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
-                            {{ csrf_field() }}
-                            <input type="hidden" name="_method" value="DELETE">
-                        </form>
+                                                <a class="" href="#" onclick="
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        
+                                                        if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $supplier->id }}').submit();
+                                                        }">
+                                                    <i class="fa fa-trash-o"></i>
+                                                </a>
+                                                <form method="POST" id="delete-form-{{ $supplier->id }}"
+                                                    action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form>
                                             </div>
                                         </td>
                                     </tr>
@@ -151,7 +151,7 @@
                 <div class="modal-body mx-6">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
-                <form action="{{route('admin.suppliers.store')}}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body mx-3 col-md-6">
                         <div class="md-form mb-4">
@@ -317,7 +317,7 @@
     <script>
         //Edit Supplier
         function editSupplier(supId) {
-             //console.log(supId);
+            //console.log(supId);
             $.ajax({
                     url: '{{ URL::route('admin.suppliers.edit', 'supId') }}',
                     type: 'GET',
