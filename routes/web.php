@@ -62,26 +62,29 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
 
     // System Settings
-    Route::resource('brands', BrandController::class);
-    Route::resource('categories', CategoryController::class);
-    Route::get('special', [CategoryController::class,'special'])->name('special');
-    Route::get('special_edit/{id}', [CategoryController::class,'special_edit'])->name('special_edit');
-    Route::put('special_update/{id}', [CategoryController::class,'special_update'])->name('special_update');
-    Route::resource('warehouses', WarehouseController::class);
+    Route::group(['prefix' => 'system_settings'], function () {
+
+        Route::resource('brands', BrandController::class);
+        Route::resource('categories', CategoryController::class);
+        Route::get('special', [CategoryController::class, 'special'])->name('special');
+        Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
+        Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
+        Route::resource('warehouses', WarehouseController::class);
+        Route::resource('sitesettings', SiteSettingDetailsController::class);
+        Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class, 'sitesettingsDetails'])->name('site-settings.details');
+        Route::get('site', [SiteSettingDetailsController::class, 'site'])->name('site');
+        Route::post('siteupdate/{id}', [SiteSettingDetailsController::class, 'siteupdate'])->name('siteupdate');
+    });
 
     // People
     Route::resource('roles', RoleController::class); /// for role 
     Route::resource('users', UserController::class); /// for  user
 
     Route::resource('customers', CustomerController::class);
-    Route::resource('siteSettings', SiteSettingDetailsController::class);
-    Route::get('siteSettings_details/{id}', [SiteSettingDetailsController::class,'siteSettingsDetails'])->name('site-settings.details');
-    Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
-    Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
-
-    //People 
     Route::resource('suppliers', SupplierController::class);
-    Route::get('product_list', [SupplierController::class,'product_list'])->name('product_list');
+
+    // Product
+    Route::get('product_list', [SupplierController::class, 'product_list'])->name('product_list');
 
     // Frontend
     Route::resource('sliders', SliderController::class);

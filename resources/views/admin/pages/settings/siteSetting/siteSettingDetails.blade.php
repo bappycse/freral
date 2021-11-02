@@ -139,7 +139,7 @@
         function editSiteSettingModal(setitngId) {
             console.log(setitngId);
             $.ajax({
-                    url: '{{ URL::route('admin.siteSettings.edit', 'setitngId') }}',
+                    url: '{{ URL::route('admin.sitesettings.edit', 'setitngId') }}',
                     type: 'GET',
                     data: {
                         id: setitngId

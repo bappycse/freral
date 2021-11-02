@@ -17,7 +17,7 @@
                 </a>
                 <ul>
                     <li id="products_index">
-                        <a class="submenu" href="{{ route('admin.products.index') }}">
+                        <a class="submenu " href="{{ route('admin.products.index') }}">
                             <i class="fa fa-barcode"></i>
                             <span class="text"> List Products</span>
                         </a>
@@ -397,7 +397,7 @@
                         </a>
                     </li>
                     <li id="site_logs_index">
-                        <a href="{{route('admin.siteSettings.index')}}">
+                        <a href="{{route('admin.sitesettings.index')}}">
                             <i class="fa fa-file-text"></i><span class="text"> Site Settings</span>
                         </a>
                     </li>
