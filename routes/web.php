@@ -60,20 +60,23 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
 
     // System Settings
+Route::group(['prefix' => 'system_settings'], function () {
+
     Route::resource('brands', BrandController::class);
     Route::resource('categories', CategoryController::class);
     Route::resource('warehouses', WarehouseController::class);
+    Route::resource('sitesettings', SiteSettingDetailsController::class);
+    Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class,'sitesettingsDetails'])->name('site-settings.details');
+    Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
+    Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
+});
 
     // People
     Route::resource('users', UserController::class);
     Route::resource('customers', CustomerController::class);
-    Route::resource('siteSettings', SiteSettingDetailsController::class);
-    Route::get('siteSettings_details/{id}', [SiteSettingDetailsController::class,'siteSettingsDetails'])->name('site-settings.details');
-    Route::get('site', [SiteSettingDetailsController::class,'site'])->name('site');
-    Route::post('siteupdate/{id}', [SiteSettingDetailsController::class,'siteupdate'])->name('siteupdate');
-
-    //People 
     Route::resource('suppliers', SupplierController::class);
+
+    // Product
     Route::get('product_list', [SupplierController::class,'product_list'])->name('product_list');
 
     // Frontend

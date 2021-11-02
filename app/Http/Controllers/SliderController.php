@@ -91,11 +91,11 @@ class SliderController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'title' => 'required',
+            // 'title' => 'required',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'photo_alt' => 'required',
-            'url' => 'required',
-            'phone' => 'required',
+            // 'photo_alt' => 'required',
+            // 'url' => 'required',
+            // 'phone' => 'required',
         ]);
 
         $fileName = '';

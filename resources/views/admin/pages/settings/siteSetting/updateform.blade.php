@@ -1,4 +1,4 @@
-<form action="{{ route('admin.siteSettings.update', $siteSettings->id) }}" method="POST"
+<form action="{{ route('admin.sitesettings.update', $siteSettings->id) }}" method="POST"
     enctype="multipart/form-data">
     @csrf
     @method('PATCH')
@@ -8,13 +8,12 @@
      
         <div class="md-form mb-5">
             <label data-error="wrong" data-success="right" for="code">Title</label>
-            <input type="text" id="title" value="{{ $siteSettings->title }}" name="title" class="form-control validate"
-                value="">
+            <input type="text" id="title" value="{{ $siteSettings->title }}" name="title" class="form-control validate" required>
         </div>
         @endif
         @if ($siteSettings->image)
             <label for="image">Image</label>
-            <input type="file" id="image" name="image" value="{{ $siteSettings->image }}" class="form-control">
+            <input type="file" id="image" name="image" value="{{ $siteSettings->image }}" class="form-control" required>
             <div class="mt-2">
                 <img src="{{ asset('storage/images/setting') }}/{{ $siteSettings->image }}" width="100"
                     class="img-fluid img-thumbnail">
@@ -23,7 +22,7 @@
 
         @if ($siteSettings->icon)
         <label for="icon">Icon</label>
-        <input type="file" id="icon" name="icon" value="{{ $siteSettings->icon }}" class="form-control">
+        <input type="file" id="icon" name="icon" value="{{ $siteSettings->icon }}" class="form-control" required>
         <div class="mt-2">
             <img src="{{ asset('storage/images/icon') }}/{{ $siteSettings->icon }}" width="100"
                 class="img-fluid img-thumbnail">
@@ -32,17 +31,16 @@
 
         @if ($siteSettings->url)
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="url">URL<span style="color: red">*</span></label>
-            <input type="text" name="url" value="{{ $siteSettings->url }}" id="url" class="form-control validate">
+            <label data-error="wrong" data-success="right" for="url">URL</label>
+            <input type="text" name="url" value="{{ $siteSettings->url }}" id="url" class="form-control validate" required>
         </div>
         @endif
         
         @if ($siteSettings->short_info)
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="short_info">Short Info<span
-                    style="color: red">*</span></label>
+            <label data-error="wrong" data-success="right" for="short_info">Short Info</label>
             <input type="text" name="short_info" value="{{ $siteSettings->short_info }}" id="short_info"
-                class="form-control validate">
+                class="form-control validate" required>
         </div>
         @endif
 
