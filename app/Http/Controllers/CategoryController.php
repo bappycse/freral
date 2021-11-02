@@ -46,24 +46,38 @@ class CategoryController extends Controller
             'slug' => 'required',
             'cover_photo_description' => 'required',
             'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'banner_photo_description' => 'required',
+            'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        $file = $request->file('cover_photo');
-		$fileName = time() . '.' . $file->getClientOriginalExtension();
-		$file->storeAs('public/images/category/', $fileName);
+
+        // Cover Photo
+        $file_cover = $request->file('cover_photo');
+		$coverName = time() . '-c.' . $file_cover->getClientOriginalExtension();
+		$file_cover->storeAs('public/images/category/', $coverName);
+
+       // Banner Photo
+        $file_banner = $request->file('banner_photo');
+		$bannerName = time() . '-b.' . $file_banner->getClientOriginalExtension();
+		$file_banner->storeAs('public/images/category/', $bannerName);
+
 		$catData = [
             'code' => $request->code,
             'name' => $request->name,
             'slug' => $request->slug, 
             'cover_photo_description' => $request->cover_photo_description,  
-            'cover_photo' => $fileName,
+            'cover_photo' => $coverName,
+            'banner_photo_description' => $request->banner_photo_description,  
+            'banner_photo' => $bannerName,
+            'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id, 
-            'status' =>0, 
+            'status' =>1, 
         ];
+        
 		Category::create($catData);
 
         return redirect(route('admin.categories.index'))->with('success', 'Category Insert Successfully');
 
-        // return $catData;
+       // return $catData;
         // return $request->all(); 
     }
 
@@ -91,7 +105,7 @@ class CategoryController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
 		    $cat = Category::find($id);
-            $parent_categories = Category::whereNotNull('parent_id')->get();
+            $parent_categories = Category::whereNull('parent_id')->get();
             $view = view('admin.pages.settings.category.updateform', compact('cat','parent_categories'))->render();
             return response()->json(['html' => $view]);
         }
@@ -110,21 +124,37 @@ class CategoryController extends Controller
            // 'code' => 'required',
            'name' => 'required',
            'slug' => 'required',
-        //    'cover_photo_description' => 'required',
-           'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:10048',
+           'cover_photo_description' => 'required',
+           'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+           'banner_photo_description' => 'required',
+           'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $fileName = '';
-		$img = Category::find($id);
+        $coverName = '';
+        $bannerName = '';
+		$category = Category::find($id);
+        // Cover Photo
         if ($request->hasFile('cover_photo')) {
 			$file = $request->file('cover_photo');
-			$fileName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/category/', $fileName);
-			if ($img->cover_photo) {
-				Storage::delete('public/images/category/' . $img->cover_photo);
+			$coverName = time() . '-c.' . $file->getClientOriginalExtension();
+			$file->storeAs('public/images/category/', $coverName);
+			if ($category->cover_photo) {
+				Storage::delete('public/images/category/' . $category->cover_photo);
 			}
 		} else {
-			$fileName = $img->cover_photo;
+			$coverName = $category->cover_photo;
+		}
+
+        // Banner Photo
+        if ($request->hasFile('banner_photo')) {
+			$file = $request->file('banner_photo');
+			$bannerName = time() . '-b.' . $file->getClientOriginalExtension();
+			$file->storeAs('public/images/category/', $bannerName);
+			if ($category->banner_photo) {
+				Storage::delete('public/images/category/' . $category->banner_photo);
+			}
+		} else {
+			$bannerName = $category->banner_photo;
 		}
 
 		$catData = [
@@ -132,12 +162,15 @@ class CategoryController extends Controller
             'name' => $request->name,
             'slug' => $request->slug, 
             'cover_photo_description' => $request->cover_photo_description,  
-            'cover_photo' => $fileName,
+            'cover_photo' => $coverName,
+            'banner_photo_description' => $request->banner_photo_description,  
+            'banner_photo' => $bannerName,
+            'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id, 
-            'status' =>0, 
+            'status' =>1, 
         ];
 
-        // return $brandData;
+        //return $catData;
         Category::where('id', $id)->update($catData);
 
         return redirect(route('admin.categories.index'))->with('info', 'Update Successfully');

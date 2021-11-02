@@ -23,7 +23,7 @@
                             <li>
                                 <a href="admin/system_settings/import_categories" data-toggle="modal"
                                     data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Brands
+                                    <i class="fa fa-plus"></i> Import Category
                                 </a>
                             </li>
                             <li>
@@ -48,7 +48,7 @@
                     <p class="introtext">Please use the table below to navigate
                         or filter the results. You can download the table as
                         excel and pdf.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     <div class="table-responsive">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
@@ -57,7 +57,9 @@
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
-                                        Image </th>
+                                        Cover Image </th>
+                                    <th style="min-width:40px; width: 40px; text-align: center;">
+                                        Banner Image </th>
                                     <th>Category Code</th>
                                     <th>Category Name</th>
                                     <th>Slug</th>
@@ -83,12 +85,20 @@
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
-                                                   <a href="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
-                                                      data-toggle="lightbox"><img
-                                                      src="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
-                                                      alt="" style="width:30px; height:30px;"></a>
+                                                    <a href="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
+                                                        data-toggle="lightbox"><img
+                                                            src="{{ asset('storage/images/category') }}/{{ $category->cover_photo }}"
+                                                            alt="" style="width:30px; height:30px;"></a>
                                                 </div>
-                                             </td>
+                                            </td>
+                                            <td>
+                                                <div class="text-center">
+                                                    <a href="{{ asset('storage/images/category') }}/{{ $category->banner_photo }}"
+                                                        data-toggle="lightbox"><img
+                                                            src="{{ asset('storage/images/category') }}/{{ $category->banner_photo }}"
+                                                            alt="" style="width:30px; height:30px;"></a>
+                                                </div>
+                                            </td>
                                             <td class="">{{ $category->code }}</td>
                                             <td class=" sorting_1">{{ $category->name }}</td>
                                             <td class="">{{ $category->slug }}</td>
@@ -110,12 +120,12 @@
                                                             class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#" onclick="
-                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                
-                                                                                if(result){
-                                                                                    event.preventDefault();
-                                                                                    document.getElementById('delete-form-{{ $category->id }}').submit();
-                                                                                }">
+                                                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                                                            
+                                                                                            if(result){
+                                                                                                event.preventDefault();
+                                                                                                document.getElementById('delete-form-{{ $category->id }}').submit();
+                                                                                            }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
 
@@ -185,24 +195,65 @@
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="cover_photo_description">Description</label>
+                            <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
+                                Description</label>
                             <input type="text" id="cover_photo_description" name="cover_photo_description"
                                 class="form-control validate">
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="cover_photo">Image</label>
+                            <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo</label>
                             <input type="file" value="" id="cover_photo" name="cover_photo" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
-                            <select id="parent_id" name="parent_id" class="form-control">
+                            <label data-error="wrong" data-success="right" for="banner_photo_description">Banner
+                                Description</label>
+                            <input type="text" id="banner_photo_description" name="banner_photo_description"
+                                class="form-control validate">
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo</label>
+                            <input type="file" value="" id="banner_photo" name="banner_photo" class="form-control validate">
+                        </div>
+                        <div class="md-form mb-4">
+                            <label for="parent_id">Parent Category</label>
+                            {{-- <select id="parent_id" name="parent_id" class="form-control">
                                 <option disabled selected>Select Category</option>
                                 @foreach ($parent_categories as $parent_category)
                                     <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
                                     </option>
                                 @endforeach
 
+                            </select> --}}
+
+                            <select name="parent_id" class="form-control">
+                                <option value="">Select Category</option>
+
+                                @forelse($parent_categories as $category)
+                                    <option  value="{{ $category->id }}"> <strong> {{ Str::upper($category->name) }}</strong></option>
+                                    
+                                    <optgroup label="Sub For {{ Str::upper($category->name) }}">
+
+                                        @forelse($category->subcategories as $subcategory)
+
+                                            <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
+                                            </option>
+                                        @empty
+                                        @endforelse
+                                    </optgroup>
+                                    
+                                @empty
+                                @endforelse
+
+                            </select>
+
+
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
+                            <select id="top_menu" name="top_menu" class="form-control">
+                                <option value="0" selected>No</option>
+                                <option value="1">Yes</option>
                             </select>
                         </div>
 
@@ -270,14 +321,13 @@
                     alert("server not responding....");
                 })
         }
-        
-		$(document).ready(function() {
+
+        $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
             new $.fn.dataTable.FixedHeader(table);
         });
-	
     </script>
 @endpush

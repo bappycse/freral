@@ -281,11 +281,16 @@
                 </a>
             </li>
             <li class="mm_system_settings mm_pos">
-                <a class="dropmenu" href="#">
+                <a class="dropmenu " href="">
                     <i class="fa fa-cog"></i><span class="text"> Settings </span>
-                    <span class="chevron closed"></span>
+                    <span class="chevron opened"></span>
                 </a>
-                <ul>
+                <style>
+                    .active{
+                        display: block !important;
+                    }
+                </style>
+                <ul  class="{{ request()->routeIs('admin.categories*') ? 'active' : '' }}">
                     <li id="system_settings_index">
                         <a href="">
                             <i class="fa fa-cogs"></i><span class="text"> System Settings</span>

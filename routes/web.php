@@ -41,6 +41,7 @@ require __DIR__ . '/reports.php';
 
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+    
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     // Quotations
