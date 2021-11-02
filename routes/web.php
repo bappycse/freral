@@ -2,13 +2,10 @@
 
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
-use App\Http\Controllers\CatagoryController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\PosController;
-use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
@@ -16,6 +13,7 @@ use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
+use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
@@ -80,4 +78,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     //People 
     Route::resource('suppliers', SupplierController::class);
     Route::get('product_list', [SupplierController::class,'product_list'])->name('product_list');
+
+    // Frontend
+    Route::resource('sliders', SliderController::class);
 });

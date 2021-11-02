@@ -15,7 +15,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#modalCustomerADD">
                                     <i class="fa fa-plus"></i> Add Customers </a>
                             </li>
                             <li>
@@ -125,7 +125,7 @@
     </div>
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">

@@ -1,0 +1,64 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateProductsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('brand_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_size_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_color_id')->constrained()->onDelete('cascade');
+            $table->boolean('publish')->default(1);
+            $table->integer('product_type')->default(1);
+            $table->integer('showing_order')->nullable();
+            $table->string('sku')->nullable();
+            $table->string('name')->nullable();
+            $table->string('slug')->nullable();
+            $table->string('manual')->nullable();
+            $table->string('weight')->nullable();
+            $table->string('length')->nullable();
+            $table->string('width')->nullable();
+            $table->string('height')->nullable();
+            $table->string('group_display_type')->nullable();
+            $table->dateTime('product_created_date')->nullable();
+            $table->longText('description');
+            $table->text('short_description');
+            $table->longText('specifications');
+            $table->longText('warning');
+            $table->string('packaging')->nullable();
+            $table->string('mfr_part_number')->nullable();
+            $table->string('upc')->nullable();
+            $table->boolean('top_selling')->default(0);
+            $table->enum('shipping_type',['flat rate', 'free shipping', 'no free shipping'])->nullable();
+            $table->integer('flat_rate_value')->nullable();
+            $table->enum('visibility',['CatalogSearch', 'Catalog'])->default('CatalogSearch');
+            $table->boolean('stock_avilability')->default(1);
+            $table->foreignId('product_availability_id')->constrained()->onDelete('cascade')->nullable();
+            $table->foreignId('manufacture_country_id')->constrained()->onDelete('cascade')->nullable();
+            $table->boolean('status')->default(1);
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('products');
+    }
+}

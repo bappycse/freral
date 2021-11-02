@@ -80,7 +80,7 @@
                                                     class="tip" data-original-title="Edit Warehouse"><i
                                                         class="fa fa-edit"></i>
                                                 </a>
-                                                <a class="" href="#" onclick="
+                                                {{-- <a class="" href="#" onclick="
                                                      var result = confirm('Are you sure you want to delete this record?');
                                                      if(result){
                                                      event.preventDefault();
@@ -92,7 +92,7 @@
                                                     action="{{ route('admin.roles.destroy', [$role->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                </form> --}}
 
                                             </div>
                                         </td>
