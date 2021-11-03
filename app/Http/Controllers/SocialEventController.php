@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\SocialEvent;
 use Illuminate\Http\Request;
-use App\Traits\ImageUploadLocalTrait;
+use App\Traits\ImageUpload;
 
 class SocialEventController extends Controller
 {
-    use ImageUploadLocalTrait;
+   use ImageUpload;
     /**
      * Display a listing of the resource.
      *
@@ -38,7 +38,7 @@ class SocialEventController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       //
     }
 
     /**

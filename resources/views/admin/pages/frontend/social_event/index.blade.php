@@ -1,11 +1,11 @@
 @extends('admin.layouts.master')
 @section('title')
-    Sliders List
+Social Events List
 @endsection
 @section('content')
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Slider</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Social Events</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -15,7 +15,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="" data-toggle="modal" data-target="#modalSliderADD">
-                                    <i class="fa fa-plus"></i> Add Slider </a>
+                                    <i class="fa fa-plus"></i> Add Social Events </a>
                             </li>
                         </ul>
                     </li>
@@ -36,17 +36,15 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
-                                    <th>Title</th>
+                                    <th>Name</th>
                                     <th>Image</th>
                                     <th>Link</th>
-                                    <th>Caption</th>
-                                    <th>Description</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @foreach ($sliders as $slider)
+                                @foreach ($socialEvents as $event)
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
@@ -61,22 +59,20 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{ $slider->title }}</td></a>
+                                        <td class="">{{ $event->name }}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                <a href="{{ asset('storage/images/event') }}/{{  $event->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                        src="{{ asset('storage/images/event') }}/{{  $event->image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">{{ $slider->url }}</td>
-                                        <td class="">{{ $slider->photo_alt }}</td>
-                                        <td class="">{{ $slider->photo_description }}</td>
-                                        <td class="">{{ $slider->status }}</td>
+                                        <td class="">{{ $event->url }}</td>
+                                        <td class="">{{ $event->status }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editSliderModal({{ $slider->id }})"
+                                                <a href="" onclick="editEventModal({{ $event->id }})"
                                                     data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
@@ -92,12 +88,12 @@
         </div>
 
         {{-- Start Insert Modal --}}
-        <div class="modal fade" id="modalSliderADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        <div class="modal fade" id="modalEventsADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title w-100 font-weight-bold">Add Slider</h4>
+                        <h4 class="modal-title w-100 font-weight-bold">Add Social Events</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -154,7 +150,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title w-100 font-weight-bold">Update Slider</h4>
+                        <h4 class="modal-title w-100 font-weight-bold">Update</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>

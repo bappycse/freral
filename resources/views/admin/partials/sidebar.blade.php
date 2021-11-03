@@ -544,6 +544,11 @@
                             <i class="fa fa-cog"></i><span class="text"> Shop Settings</span>
                         </a>
                     </li>
+                    <li id="shop_settings_index">
+                        <a href="{{ route('admin.social_events.index') }}">
+                            <i class="fa fa-cog"></i><span class="text"> Social Events</span>
+                        </a>
+                    </li>
                     <li id="shop_settings_slider">
                         <a href="{{ route('admin.sliders.index') }}">
                             <i class="fa fa-file"></i><span class="text"> Slider Settings</span>
