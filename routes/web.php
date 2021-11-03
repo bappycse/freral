@@ -77,15 +77,20 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     });
 
     // People
-    Route::resource('roles', RoleController::class); /// for role 
-    Route::resource('users', UserController::class); /// for  user
+    Route::group(['prefix' => 'people'], function () {
 
-    Route::resource('customers', CustomerController::class);
-    Route::resource('suppliers', SupplierController::class);
+        Route::resource('roles', RoleController::class); /// for role 
+        Route::resource('users', UserController::class); /// for  user
 
+        Route::resource('customers', CustomerController::class);
+        Route::resource('suppliers', SupplierController::class);
+    });
     // Product
     Route::get('product_list', [SupplierController::class, 'product_list'])->name('product_list');
 
     // Frontend
-    Route::resource('sliders', SliderController::class);
+    Route::group(['prefix' => 'frontend'], function () {
+
+        Route::resource('sliders', SliderController::class);
+    });
 });
