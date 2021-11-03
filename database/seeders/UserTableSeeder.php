@@ -22,6 +22,16 @@ class UserTableSeeder extends Seeder
             'email' => 'jahidiu21111@gmail.com',
             'password' => Hash::make('12345678')
         ]);
+        $user1 = User::create([
+            'name' => 'Abul',
+            'email' => 'abul@email.com',
+            'password' => Hash::make('abul@email.com')
+        ]);
+        $user2 = User::create([
+            'name' => 'Mazaharul Islam',
+            'email' => 'mazaharul@gmail.com',
+            'password' => Hash::make('12345678')
+        ]);
 
         $role = Role::create(['name' => 'SuperAdmin']);
 
@@ -30,6 +40,8 @@ class UserTableSeeder extends Seeder
         $role->syncPermissions($permissions);
 
         $user->assignRole([$role->id]);
+        $user1->assignRole([$role->id]);
+        $user2->assignRole([$role->id]);
        
     }
 }

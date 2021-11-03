@@ -14,7 +14,7 @@ Social Events List
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="" data-toggle="modal" data-target="#modalSliderADD">
+                                <a href="" data-toggle="modal" data-target="#modalEventsADD">
                                     <i class="fa fa-plus"></i> Add Social Events </a>
                             </li>
                         </ul>
@@ -62,9 +62,9 @@ Social Events List
                                         <td class="">{{ $event->name }}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/event') }}/{{  $event->image }}"
+                                                <a href="{{ asset('storage/images/social_event') }}/{{  $event->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/event') }}/{{  $event->image }}"
+                                                        src="{{ asset('storage/images/social_event') }}/{{  $event->image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
@@ -102,31 +102,22 @@ Social Events List
                         <p>Please update the information below. The field labels marked with * are required input fields.
                         </p>
                     </div>
-                    <form action="#" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.social_events.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="modal-body mx-3 col-md-12">
 
                             <div class="md-form mb-4">
-                                <label for="title1">Title 1</label>
-                                <input type="text" name="title" id="title1" class="form-control validate" required>
+                                <label for="title1">Name</label>
+                                <input type="text" name="name" id="title1" class="form-control validate" required>
                             </div>
                             <div class="md-form mb-4">
-                                <label for="photo_1">Image 1</label>
-                                <input type="file" id="photo_1" name="photo" class="form-control">
+                                <label for="image_1">Image</label>
+                                <input type="file" id="image_1" name="image" class="form-control">
                             </div>
                             <div class="md-form mb-4">
-                                <label for="url1">Link 1</label>
+                                <label for="url1">Link</label>
                                 <input type="text" name="url" id="url1" class="form-control validate" required>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="photo_alt1">Caption 1</label>
-                                <input type="text" name="photo_alt" id="photo_alt2" class="form-control validate" required>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label for="photo_description1">Description 1</label>
-                                <input type="text" name="photo_description" id="photo_description1"
-                                    class="form-control validate" required>
                             </div>
 
                         </div>

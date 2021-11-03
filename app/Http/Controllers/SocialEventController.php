@@ -38,7 +38,21 @@ class SocialEventController extends Controller
      */
     public function store(Request $request)
     {
-       //
+       
+        if ($request->has('image')) {
+            $image = $request->file('image');
+            $folder = 'images/social_event';
+            $imageName = $this->uploadLocal($image, $folder, 'public');
+        }
+        $socialEvent = [
+            'name' => $request->name,
+            'image' => $imageName,
+            'url' => $request->url,
+            'status' =>1,
+        ];
+        // return $socialEvent;
+        SocialEvent::create($socialEvent);
+        return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 
     /**

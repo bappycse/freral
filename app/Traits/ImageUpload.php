@@ -8,12 +8,13 @@ use Illuminate\Support\Str;
 
 trait ImageUpload
 {
-    public function uploadOne(UploadedFile $uploadedFile, $folder = null, $disk = 'public', $filename = null)
+    public function uploadLocal(UploadedFile $uploadedFile, $folder = null, $disk = 'public', $filename = null)
     {
         $name = !is_null($filename) ? $filename : Str::random(25);
+        $ext = strtolower($uploadedFile->getClientOriginalExtension());
+        $imageName = $name.'.'.$ext;
+        $file = $uploadedFile->storeAs($folder, $imageName, $disk);
 
-        $file = $uploadedFile->storeAs($folder, $name.'.'.$uploadedFile->getClientOriginalExtension(), $disk);
-
-        return $file;
+        return $imageName;
     }
 }
