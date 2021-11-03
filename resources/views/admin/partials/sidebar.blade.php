@@ -307,7 +307,7 @@
                         </a>
                     </li>
                     <li id="promos_index">
-                        <a href="admin/promos">
+                        <a href="{{route('admin.promo.index')}}">
                             <i class="fa fa-cogs"></i><span class="text"> Promos</span>
                         </a>
                     </li>
