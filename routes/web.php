@@ -18,6 +18,7 @@ use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\PromoadsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -81,8 +82,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('siteupdate/{id}', [SiteSettingDetailsController::class, 'siteupdate'])->name('siteupdate');
 
         Route::resource('logo', LogoController::class);
+        Route::resource('promo', PromoadsController::class);
     });
-
+    
     // People
     Route::group(['prefix' => 'people'], function () {
 

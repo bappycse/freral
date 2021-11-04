@@ -17,7 +17,7 @@ class BlogSeeder extends Seeder
         DB::table('blogs')->insert([
             'title'=> '3DAMO',
             'url' => 'https://www.contentharmony.com/blog/ecommerce-blog-examples/',
-            'image' => 'http://127.0.0.1:8000/images/blog/04.png',
+            'image' => '04.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -27,7 +27,7 @@ class BlogSeeder extends Seeder
         DB::table('blogs')->insert([
             'title'=> '3DAMO',
             'url' => 'https://www.contentharmony.com/blog/ecommerce-blog-examples/',
-            'image' => 'http://127.0.0.1:8000/images/blog/03.png',
+            'image' => '03.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -36,7 +36,7 @@ class BlogSeeder extends Seeder
         DB::table('blogs')->insert([
             'title'=> '3DAMO',
             'url' => 'https://www.contentharmony.com/blog/ecommerce-blog-examples/',
-            'image' => 'http://127.0.0.1:8000/images/blog/02.png',
+            'image' => '02.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -45,7 +45,7 @@ class BlogSeeder extends Seeder
         DB::table('blogs')->insert([
             'title'=> '3DAMO',
             'url' => 'https://www.contentharmony.com/blog/ecommerce-blog-examples/',
-            'image' => 'http://127.0.0.1:8000/images/blog/01.png',
+            'image' => '01.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -54,7 +54,7 @@ class BlogSeeder extends Seeder
         DB::table('blogs')->insert([
             'title'=> '3DAMO',
             'url' => 'https://www.contentharmony.com/blog/ecommerce-blog-examples/',
-            'image' => 'http://127.0.0.1:8000/images/blog/04.png',
+            'image' => '04.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,

@@ -222,7 +222,7 @@ Brand List
                //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
    
                $("#UpdateFormModal").html(data.html);
-               // console.log(data);
+               console.log(data);
    
            })
            .fail(function(jqXHR, ajaxOptions, thrownError) {

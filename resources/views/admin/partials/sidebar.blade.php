@@ -23,7 +23,7 @@
                         </a>
                     </li>
                     <li id="products_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.products.create')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Product</span>
                         </a>
@@ -307,7 +307,7 @@
                         </a>
                     </li>
                     <li id="promos_index">
-                        <a href="admin/promos">
+                        <a href="{{route('admin.promo.index')}}">
                             <i class="fa fa-cogs"></i><span class="text"> Promos</span>
                         </a>
                     </li>

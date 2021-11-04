@@ -17,7 +17,7 @@ class SocialEventSeeder extends Seeder
         DB::table('social_events')->insert([
             'name'=> 'facebook',
             'url' => 'https://www.facebook.com/juliush.ahmed/',
-            'image' => 'http://127.0.0.1:8000/images/update/01.png',
+            'image' => '01.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -26,7 +26,7 @@ class SocialEventSeeder extends Seeder
         DB::table('social_events')->insert([
             'name'=> 'faceboo',
             'url' => 'https://www.facebook.com/juliush.ahmed/',
-            'image' => 'http://127.0.0.1:8000/images/update/02.png',
+            'image' => '02.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -35,7 +35,7 @@ class SocialEventSeeder extends Seeder
         DB::table('social_events')->insert([
             'name'=> 'faceboo',
             'url' => 'https://www.facebook.com/juliush.ahmed/',
-            'image' => 'http://127.0.0.1:8000/images/update/03.png',
+            'image' => '03.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -44,7 +44,7 @@ class SocialEventSeeder extends Seeder
         DB::table('social_events')->insert([
             'name'=> 'faceboo',
             'url' => 'https://www.facebook.com/juliush.ahmed/',
-            'image' => 'http://127.0.0.1:8000/images/update/04.png',
+            'image' => '04.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
@@ -53,7 +53,7 @@ class SocialEventSeeder extends Seeder
         DB::table('social_events')->insert([
             'name'=> 'faceboo',
             'url' => 'https://www.facebook.com/juliush.ahmed/',
-            'image' => 'http://127.0.0.1:8000/images/update/05.png',
+            'image' => '05.png',
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
