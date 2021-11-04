@@ -554,6 +554,16 @@
                             <i class="fa fa-file"></i><span class="text"> Add Slider</span>
                         </a>
                     </li>
+                    <li id="shop_settings_slider">
+                        <a href="{{ route('admin.blogs.index') }}">
+                            <i class="fa fa-cogs"></i><span class="text"> Blog</span>
+                        </a>
+                    </li>
+                    <li id="shop_settings_slider">
+                        <a href="{{ route('admin.eutube.index') }}">
+                            <i class="fa fa-video-camera"></i><span class="text"> EuTube</span>
+                        </a>
+                    </li>
                     <li id="shop_settings_pages">
                         <a href="admin/shop_settings/pages">
                             <i class="fa fa-file"></i><span class="text"> List Pages</span>

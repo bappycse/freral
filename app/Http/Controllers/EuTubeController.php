@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\EurTube;
+use Illuminate\Http\Request;
+
+class EuTubeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $eutubes = EurTube::all();
+        return view('admin.pages.frontend.eutube.index', compact('eutubes'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'embeded_code' => 'required',
+        ]);
+
+        $eutube = [
+            'embeded_code' => $request->embeded_code,
+        ];
+        // return $blog;
+        EurTube::create($eutube);
+        return redirect()->route('admin.eutube.index')->with('success', 'EuTube Created successfully!');
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $eutube = EurTube::find($id);
+            $view = view('admin.pages.frontend.eutube.updateform',compact('eutube'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            'embeded_code' => 'required',
+        ]);
+
+		$eutube = [
+            'embeded_code' => $request->embeded_code,
+        ];
+
+        // return $warehouseData;
+
+        EurTube::where('id', $id)->update($eutube);
+
+        return redirect()->route('admin.eutube.index')->with('info','EuTube Updated Successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $blog = EurTube::find($id);
+        EurTube::destroy($id);
+        return redirect()->back()->with('error','EuTube Deleted successfully!');
+    }
+}
