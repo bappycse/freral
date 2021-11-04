@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\SocialEvent;
 use Illuminate\Http\Request;
 use App\Traits\ImageUpload;
+use Illuminate\Support\Facades\Storage;
 
 class SocialEventController extends Controller
 {
-   use ImageUpload;
+    use ImageUpload;
     /**
      * Display a listing of the resource.
      *
@@ -17,7 +18,7 @@ class SocialEventController extends Controller
     public function index()
     {
         $socialEvents = SocialEvent::orderBy('id', 'DESC')->get();
-        return view('admin.pages.frontend.social_event.index',compact('socialEvents'));
+        return view('admin.pages.frontend.social_event.index', compact('socialEvents'));
     }
 
     /**
@@ -38,17 +39,22 @@ class SocialEventController extends Controller
      */
     public function store(Request $request)
     {
-       
+        $this->validate($request, [
+            'name' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'url' => 'required',
+        ]);
+
         if ($request->has('image')) {
             $image = $request->file('image');
             $folder = 'images/social_event';
-            $imageName = $this->uploadLocal($image, $folder, 'public');
+            $imageName = $this->uploadLocal($image, null, $folder);
         }
         $socialEvent = [
             'name' => $request->name,
             'image' => $imageName,
             'url' => $request->url,
-            'status' =>1,
+            'status' => 1,
         ];
         // return $socialEvent;
         SocialEvent::create($socialEvent);
@@ -72,9 +78,14 @@ class SocialEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $id = $request->id;
+            $event = SocialEvent::find($id);
+            $view = view('admin.pages.frontend.social_event.updateform', compact('event'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     /**
@@ -86,7 +97,29 @@ class SocialEventController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'name' => 'required',
+            'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'url' => 'required',
+        ]);
+        $event = SocialEvent::find($id);
+        if ($request->has('image')) {
+            $image = $request->file('image');
+            $folder = 'images/social_event';
+            $oldfile = $event->image;
+
+            $imageName = $this->uploadLocal($image, $oldfile, $folder);
+        }
+        $socialEvent = [
+            'name' => $request->name,
+            'image' => $imageName,
+            'url' => $request->url,
+            'status' => 1,
+        ];
+        // return $socialEvent;
+
+        SocialEvent::where('id', $id)->update($socialEvent);
+        return redirect()->route('admin.social_events.index')->with('info', 'Social Event Updated Successfully!');
     }
 
     /**

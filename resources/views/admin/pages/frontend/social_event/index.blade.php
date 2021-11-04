@@ -73,7 +73,7 @@ Social Events List
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editEventModal({{ $event->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                    data-toggle="modal" data-target="#editEventModal" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
                                             </div>
@@ -136,7 +136,7 @@ Social Events List
 
 
         {{-- Start Edit Modal --}}
-        <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        <div class="modal fade" id="editEventModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -146,7 +146,10 @@ Social Events List
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
                     {{-- Start Update Modal --}}
                     <div id="UpdateFormModal">
                     </div>
@@ -161,13 +164,13 @@ Social Events List
 
     @push('scripts')
         <script>
-            function editSliderModal(sliderId) {
+            function editEventModal(eventId) {
                 // console.log(brandId);
                 $.ajax({
-                        url: '{{ URL::route('admin.sliders.edit', 'sliderId') }}',
+                        url: '{{ URL::route('admin.social_events.edit', 'eventId') }}',
                         type: 'GET',
                         data: {
-                            id: sliderId
+                            id: eventId
                         },
 
                     })
