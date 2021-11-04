@@ -91,6 +91,7 @@ class EuTubeController extends Controller
 
 		$eutube = [
             'embeded_code' => $request->embeded_code,
+            'status' => $request->status,
         ];
 
         // return $warehouseData;
