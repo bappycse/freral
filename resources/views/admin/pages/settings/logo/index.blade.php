@@ -1,11 +1,11 @@
 @extends('admin.layouts.master')
 @section('title')
-    EuTube List
+    Logo List
 @endsection
 @section('content')
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>EuTube</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Logo</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -15,7 +15,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="" data-toggle="modal" data-target="#modalEutubeADD">
-                                    <i class="fa fa-plus"></i> Add EuTube </a>
+                                    <i class="fa fa-plus"></i> Add Logo </a>
                             </li>
                         </ul>
                     </li>
@@ -36,13 +36,14 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
-                                    <th>Embeded_Code</th>
+                                    <th>Title</th>
+                                    <th>Logo</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @foreach ($eutubes as $eutube)
+                                {{-- @foreach ($eutubes as $eutube) --}}
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
@@ -57,16 +58,17 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{$eutube->embeded_code}}</td></a>
-                                        <td class="">{{$eutube->status}}</td>
+                                        <td class="">111</td></a>
+                                        <td class="">111</td>
+                                        <td class="">1111</td>
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editEuTubeModal({{$eutube->id}})"
+                                                <a href="" onclick="editEuTubeModal"
                                                     data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                     data-original-title="Edit EuTube"><i class="fa fa-edit"></i>
                                                 </a>
-
+{{-- 
                                                 <a class="" href="#" onclick="
                                                     var result = confirm('Are you sure you want to delete this record?');
                                                     if(result){
@@ -79,11 +81,11 @@
                                                     action="{{ route('admin.eutube.destroy', [$eutube->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>
-                                @endforeach
+                                {{-- @endforeach --}}
                             </tbody>
                         </table>
                     </div>
@@ -92,7 +94,7 @@
         </div>
 
 {{-- Start Insert Modal --}}
-<div class="modal fade" id="modalEutubeADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+{{-- <div class="modal fade" id="modalEutubeADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -106,7 +108,7 @@ aria-hidden="true">
             <p>Please update the information below. The field labels marked with * are required input fields.
             </p>
         </div>
-        <form action="{{route('admin.eutube.store')}}" method="POST" enctype="multipart/form-data">
+        <form action="#" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="modal-body mx-3 col-md-12">
@@ -128,11 +130,11 @@ aria-hidden="true">
         </form>
     </div>
 </div>
-</div>
+</div> --}}
 {{-- End Insert Modal --}}
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+{{-- <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -144,16 +146,16 @@ aria-hidden="true">
         </div>
         <div class="modal-body mx-6">
             <p>Please update the information below. The field labels marked with * are required input fields.</p>
-        </div>
+        </div> --}}
 
         {{-- Start Update Modal --}}
-        <div id="UpdateFormModal">
-        </div>
+        {{-- <div id="UpdateFormModal">
+        </div> --}}
 
         {{-- End Update Modal --}}
-    </div>
+    {{-- </div>
 </div>
-</div>
+</div> --}}
 {{-- End Edit Modal --}}
 
 @endsection

@@ -13,7 +13,7 @@ class LogoController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.pages.settings.logo.index');
     }
 
     /**

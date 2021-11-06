@@ -322,7 +322,7 @@
                         </a>
                     </li>
                     <li id="system_settings_change_logo">
-                        <a href="admin/system_settings/change_logo" data-toggle="modal" data-target="#myModal">
+                        <a href="{{route('admin.logo.index')}}" >
                             <i class="fa fa-upload"></i><span class="text"> Change Logo</span>
                         </a>
                     </li>
