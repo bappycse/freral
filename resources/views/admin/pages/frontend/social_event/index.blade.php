@@ -76,6 +76,20 @@ Social Events List
                                                     data-toggle="modal" data-target="#editEventModal" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
+                                                <a class="" href="#" onclick="
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        
+                                                        if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $event->id }}').submit();
+                                                        }">
+                                                    <i class="fa fa-trash-o"></i>
+                                                </a>
+                                                <form method="POST" id="delete-form-{{ $event->id }}"
+                                                    action="{{ route('admin.social_events.destroy', [$event->id]) }}">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form>
                                             </div>
                                         </td>
                                     </tr>

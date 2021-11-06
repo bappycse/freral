@@ -130,6 +130,11 @@ class SocialEventController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $event = SocialEvent::find($id);
+		if ($event->image) {
+			Storage::delete('public/images/social_event/' . $event->image);
+		}
+        SocialEvent::destroy($id);
+        return redirect()->back()->with('error', 'Delete Successfully');
     }
 }
