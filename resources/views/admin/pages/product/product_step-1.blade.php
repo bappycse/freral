@@ -1,0 +1,191 @@
+@extends('admin.layouts.master')
+
+@section('title')
+    Add Product
+@endsection
+@push('styles')
+
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
+        type="text/css" />
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
+    </script>
+
+
+@endpush
+@section('content')
+    <div class="box-header">
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
+        <div class="box-icon">
+        </div>
+    </div>
+    <div id="smartwizard" style="width: 70%; margin: 0px auto;">
+        <ul class="nav">
+            <li>
+                <a class="nav-link" href="#step-1">
+                    Product Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-2">
+                    Category Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-3">
+                    Product Unit Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-4">
+                    Product TAX Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-5">
+                    Supplier Information
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div id="step-1" class="tab-pane" role="tabpanel">
+                <form action="">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="product_type">Product Type</label>
+                            <select class="form-control" name="product_type" id="product_type" required>
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                            <label for="productt_name">Product Name </label>
+                            <input class="form-control" type="text" name="productt_name" id="productt_name" required>
+                            <label for="product_sku">SKU </label>
+                            <input class="form-control" type="text" name="product_sku" id="product_sku" required>
+                            <label for="product_slug">Slug </label>
+                            <input class="form-control" type="text" name="product_slug" id="product_slug" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Secondary Name</label>
+                            <input class="form-control" type="text" name="product_secondary_name" id="">
+                            <label for="">Weight (kg)</label>
+                            <input class="form-control" type="text" name="product_kg" id="">
+                            <label for="barcode">Barcode Symbology </label>
+                            <select class="form-control" name="barcode" id="barcode">
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                            <label for="brand">Brand</label>
+                            <select class="form-control" name="brand" id="brand">
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+@endsection
+
+
+@push('scripts')
+
+
+    <!-- Include SmartWizard JavaScript source -->
+    <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            // Toolbar extra buttons
+            var btnFinish = $('<button></button>').text('Finish')
+                .addClass('btn btn-info')
+                .on('click', function() {
+                    alert('Finish Clicked');
+                });
+            var btnCancel = $('<button></button>').text('Cancel')
+                .addClass('btn btn-danger')
+                .on('click', function() {
+                    $('#smartwizard').smartWizard("reset");
+                });
+
+            // Step show event
+            $("#smartwizard #smartwizard2").on("showStep", function(e, anchorObject, stepNumber, stepDirection,
+                stepPosition) {
+                $("#prev-btn").removeClass('disabled');
+                $("#next-btn").removeClass('disabled');
+                if (stepPosition === 'first') {
+                    $("#prev-btn").addClass('disabled');
+                } else if (stepPosition === 'last') {
+                    $("#next-btn").addClass('disabled');
+                } else {
+                    $("#prev-btn").removeClass('disabled');
+                    $("#next-btn").removeClass('disabled');
+                }
+            });
+
+            // Smart Wizard
+            $('#smartwizard').smartWizard({
+                selected: 0,
+                theme: 'arrows',
+                transition: {
+                    animation: 'slide-horizontal', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
+                },
+                toolbarSettings: {
+                    toolbarPosition: 'bottom', // both bottom
+                    toolbarExtraButtons: [btnFinish, btnCancel]
+                }
+            });
+            $("#prev-btn").on("click", function() {
+                // Navigate previous
+                $('#smartwizard').smartWizard("prev");
+                return true;
+            });
+
+            $("#next-btn").on("click", function() {
+                // Navigate next
+                $('#smartwizard').smartWizard("next");
+                return true;
+            });
+            $("#animation").on("change", function() {
+                // Change theme
+                var options = {
+                    transition: {
+                        animation: $(this).val()
+                    },
+                };
+                $('#smartwizard').smartWizard("setOptions", options);
+                return true;
+            });
+
+            $("#theme_selector").on("change", function() {
+                // Change theme
+                var options = {
+                    theme: $(this).val()
+                };
+                $('#smartwizard').smartWizard("setOptions", options);
+                return true;
+            });
+
+            // Smart Wizard 2nd
+            $('#smartwizard2').smartWizard({
+                selected: 0,
+                theme: 'dots',
+                enableURLhash: false,
+                transition: {
+                    animation: 'slide-horizontal', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
+                },
+                toolbarSettings: {
+                    toolbarPosition: 'both', // both bottom
+                    toolbarExtraButtons: [btnFinish, btnCancel]
+                }
+            });
+        });
+    </script>
+@endpush
