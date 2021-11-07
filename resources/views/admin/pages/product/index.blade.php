@@ -16,7 +16,8 @@ Brand List
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
 
                   <li>
-                     <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                     <a href="{{route('admin.products.create')}}"
+                     >
                      <i class="fa fa-plus"></i> Add Products </a>
                   </li>
                   <li>
