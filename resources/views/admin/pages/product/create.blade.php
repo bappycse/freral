@@ -19,6 +19,7 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
         </div>
+        
     </div>
     <div id="smartwizard" style="width: 70%; margin:0px auto;">
         <ul class="nav">
@@ -38,7 +39,7 @@
                 </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-6">
+                <a class="nav-link" href="#step-4">
                     Product TAX Information
                 </a>
             </li>
@@ -52,6 +53,8 @@
         <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_1">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
@@ -60,7 +63,7 @@
                                 <option value="1">Group</option>
                             </select>
                             <label for="productt_name">Product Name </label>
-                            <input class="form-control" type="text" name="productt_name" id="productt_name" required>
+                            <input class="form-control" type="text" name="product_name" id="product_name" required>
                             <label for="product_sku">SKU </label>
                             <input class="form-control" type="text" name="product_sku" id="product_sku" required>
                             <label for="product_slug">Slug </label>
@@ -68,9 +71,9 @@
                         </div>
                         <div class="col-md-6">
                             <label for="">Secondary Name</label>
-                            <input class="form-control" type="text" name="product_secondary_name" id="">
+                            <input class="form-control" type="text" name="product_secondary_name" id="product_secondary_name">
                             <label for="">Weight (kg)</label>
-                            <input class="form-control" type="text" name="product_kg" id="">
+                            <input class="form-control" type="text" name="product_kg" id="product_kg">
                             <label for="barcode">Barcode Symbology </label>
                             <select class="form-control" name="barcode" id="barcode">
                                 <option value="0">Single</option>
@@ -90,6 +93,8 @@
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_2">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="category">Category</label>
@@ -117,6 +122,8 @@
             </div>
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_3">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
@@ -148,6 +155,8 @@
             </div>
             <div id="step-6" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="tax">Product Tax</label>
@@ -196,6 +205,8 @@
             </div>
             <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="checkbox">
@@ -235,6 +246,7 @@
                 .addClass('btn btn-info')
                 .on('click', function() {
                     alert('Finish Clicked');
+                    // console.log('ok'); 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
                 .addClass('btn btn-danger')
@@ -277,6 +289,18 @@
 
             $("#next-btn").on("click", function() {
                 // Navigate next
+                //    console.log('ok'); 
+                // $.ajax({
+                //     type: 'POST',
+                //     url: 'admin/products',
+                //     data: $('#classEditForm').serialize(),
+                //     cache: false,
+                //     success: function() {
+                //         alert("successful post");
+                //         /*$("#editPage").jqmHide();*/
+                //     }
+
+                // });
 
                 $('#smartwizard').smartWizard("next");
                 return true;
@@ -333,41 +357,33 @@
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
                 // Read data value from the anchor element
-                var repo = anchorObject.data('repo');
-                var ajaxURL = "https://api.npms.io/v2/package/" + repo;
+                // var repo = anchorObject.data('repo');
+                // var ajaxURL = "https://api.npms.io/v2/package/" + repo;
 
+                // var data = $('#step-' + stepIndex + ' form').serializeArray();
+
+                var result = {};
+                $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
+                    result[this.name] = this.value;
+                });
+                   
                 // Return a promise object
                 return new Promise((resolve, reject) => {
 
                     // Ajax call to fetch your content
-                    method: "GET",
+                    method: "POST",
                     $.ajax({
-                        url: ajaxURL,
-                        beforeSend: function(xhr) {
-                            // Show the loader
-                            $('#smartwizard').smartWizard("loader", "show");
-                            alert('ok')
+                        type: 'POST',
+                        url: "{{ route('admin.products.store') }}",
+                        data: result,
+                        cache: false,
+                        success: function(res) {
+                            // alert("successful post");
+                            /*$("#editPage").jqmHide();*/
+                            console.log(res);
                         }
-                    }).done(function(res) {
-                        var html = 'Ajax data about ' + repo + ' loaded from GitHub';
-                        html += 'URL:' + ajaxURL;
-                        html += 'Name:' + res.collected.metadata.name;
-                        console.log(repo);
 
-                        // Resolve the Promise with the content
-                        resolve(html);
-
-                        // Hide the loader
-                        $('#smartwizard').smartWizard("loader", "hide");
-                    }).fail(function(err) {
-
-                        // Reject the Promise with error message to show as content
-                        reject("An error loading the resource");
-
-                        // Hide the loader
-                        $('#smartwizard').smartWizard("loader", "hide");
                     });
-
                 });
             });
 

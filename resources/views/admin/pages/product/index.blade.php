@@ -51,6 +51,7 @@ Brand List
             </p>
             @include('admin.alert_message')
             <div class="table-responsive">
+              
                <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                   <thead>
                      <tr>

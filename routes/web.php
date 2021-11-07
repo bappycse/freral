@@ -17,6 +17,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
 use App\Http\Controllers\SliderController;
+use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use Illuminate\Support\Facades\Route;
@@ -102,5 +103,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('sliders', SliderController::class);
         Route::resource('blogs', BlogController::class);
         Route::resource('eutube', EuTubeController::class);
+        Route::resource('social_events', SocialEventController::class);
     });
 });
