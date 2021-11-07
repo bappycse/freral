@@ -19,8 +19,9 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
         </div>
+        
     </div>
-    <div id="smartwizard" style="width: 80%; margin: 0px auto;">
+    <div id="smartwizard" style="width: 70%; margin:0px auto;">
         <ul class="nav">
             <li>
                 <a class="nav-link" href="#step-1">
@@ -52,6 +53,8 @@
         <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_1">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
@@ -60,7 +63,7 @@
                                 <option value="1">Group</option>
                             </select>
                             <label for="productt_name">Product Name </label>
-                            <input class="form-control" type="text" name="productt_name" id="productt_name" required>
+                            <input class="form-control" type="text" name="product_name" id="product_name" required>
                             <label for="product_sku">SKU </label>
                             <input class="form-control" type="text" name="product_sku" id="product_sku" required>
                             <label for="product_slug">Slug </label>
@@ -68,9 +71,9 @@
                         </div>
                         <div class="col-md-6">
                             <label for="">Secondary Name</label>
-                            <input class="form-control" type="text" name="product_secondary_name" id="">
+                            <input class="form-control" type="text" name="product_secondary_name" id="product_secondary_name">
                             <label for="">Weight (kg)</label>
-                            <input class="form-control" type="text" name="product_kg" id="">
+                            <input class="form-control" type="text" name="product_kg" id="product_kg">
                             <label for="barcode">Barcode Symbology </label>
                             <select class="form-control" name="barcode" id="barcode">
                                 <option value="0">Single</option>
@@ -78,8 +81,11 @@
                             </select>
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand" id="brand">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
+                                @forelse ($brands as $brand)
+                                    <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
+                                @empty
+
+                                @endforelse
                             </select>
                         </div>
                     </div>
@@ -87,20 +93,37 @@
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
                 <form action="">
-                    <label for="category">Category</label>
-                    <select class="form-control" name="category" id="category" required>
-                        <option value="0">Single</option>
-                        <option value="1">Group</option>
-                    </select>
-                    <label for="">Sub Category</label>
-                    <select class="form-control" name="sub_category" id="sub_category" required>
-                        <option value="0">Single</option>
-                        <option value="1">Group</option>
-                    </select>
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_2">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="category">Category</label>
+                            <select class="form-control" name="category" id="category" required>
+                                @forelse ($catgories as $catgory)
+
+                                    <option value="{{ $catgory->id }}">{{ $catgory->name }}</option>
+                                @empty
+
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="">Sub Category</label>
+                            <select class="form-control" name="sub_category" id="sub_category" required>
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
                 </form>
             </div>
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_3">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
@@ -118,20 +141,22 @@
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
-                            
                         </div>
                         <div class="col-md-6">
                             <label for="product_cost">Product Cost </label>
                             <input class="form-control" type="text" name="product_cost" id="product_cost" required>
                             <label for="product_price">Product Price </label>
                             <input class="form-control" type="text" name="product_price" id="product_price" required>
-                            <label><input type="checkbox" value="">Promotion</label>
+                            <label><input name="promotion" type="checkbox" id="" value="">Promotion</label>
+
                         </div>
                     </div>
                 </form>
             </div>
-            <div id="step-4" class="tab-pane" role="tabpanel">
+            <div id="step-6" class="tab-pane" role="tabpanel">
                 <form action="">
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="tax">Product Tax</label>
@@ -146,59 +171,58 @@
                             </select>
                             <label for="alert">Alert Quantity</label>
                             <input class="form-control" type="text" name="alert" id="alert">
-                        </div>
-                        <div class="col-md-6">
                             <label for="product_image">Product Image</label>
                             <input class="form-control" type="file" name="product_image" id="product_image">
                             <label for="product_gallery_image">Product Gallery Images</label>
                             <input class="form-control" type="file" name="product_gallery_image"
                                 id="product_gallery_image">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label><input type="checkbox" value=""> <strong>Featured (Shop homepage
-                                            listing)</strong></label>
-
-                                    <label><input type="checkbox" value=""> <strong>Hide in POS Module</strong></label>
-                                </div>
-                                <div class="col-md-6">
-                                    <label><input type="checkbox" value=""> <strong>Hide in Shop Module</strong></label>
-
-
-                                    <label><input type="checkbox" value=""> <strong>Custom Fields</strong></label>
-                                </div>
-                            </div>
-                            {{-- <div class="checkbox">
+                            <div class="checkbox">
                                 <label><input type="checkbox" value=""> <strong>Featured (Shop homepage
                                         listing)</strong></label>
-
+                            </div>
+                            <div class="checkbox">
                                 <label><input type="checkbox" value=""> <strong>Hide in POS Module</strong></label>
 
-
+                            </div>
+                            <div class="checkbox">
                                 <label><input type="checkbox" value=""> <strong>Hide in Shop Module</strong></label>
-
-
+                            </div>
+                            <div class="checkbox">
                                 <label><input type="checkbox" value=""> <strong>Custom Fields</strong></label>
-                            </div> --}}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="product_details">Product Details</label>
+                            <textarea name="product_details" id="product_details" cols="30" rows="10"></textarea>
+                            <label for="product_details_for_invoice">Product details for invoice</label>
+                            <textarea name="product_details_for_invoice" id="product_details_for_invoice" cols="30"
+                                rows="10"></textarea>
                         </div>
                     </div>
-                    <label for="product_details">Product Details</label>
-                    <textarea name="" id="" cols="30" rows="10"></textarea>
-                    <label for="product_details_for_invoice">Product details for invoice</label>
-                    <textarea name="" id="" cols="30" rows="10"></textarea>
+
 
                 </form>
             </div>
             <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
-                    <div class="checkbox">
-                        <label><input type="checkbox" value=""> <strong>This product has multiple variants</strong> e.g.
-                            Multiple Sizes and/or Colors</label>
+                    @csrf
+                    <input type="hidden" name="step" id="step" value="step_5">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="checkbox">
+                                <label><input type="checkbox" value=""> <strong>This product has multiple variants</strong>
+                                    e.g.
+                                    Multiple Sizes and/or Colors</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="supplie">Supplier</label>
+                            <select class="form-control" name="supplie" id="supplie">
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                        </div>
                     </div>
-                    <label for="">Supplier</label>
-                    <select class="form-control" name="method" id="method">
-                        <option value="0">Single</option>
-                        <option value="1">Group</option>
-                    </select>
                 </form>
             </div>
         </div>
@@ -222,6 +246,7 @@
                 .addClass('btn btn-info')
                 .on('click', function() {
                     alert('Finish Clicked');
+                    // console.log('ok'); 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
                 .addClass('btn btn-danger')
@@ -249,7 +274,7 @@
                 selected: 0,
                 theme: 'arrows',
                 transition: {
-                    animation: 'slide-horizontal', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
+                    animation: 'slide-bottom', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
                 },
                 toolbarSettings: {
                     toolbarPosition: 'bottom', // both bottom
@@ -264,9 +289,37 @@
 
             $("#next-btn").on("click", function() {
                 // Navigate next
+                //    console.log('ok'); 
+                // $.ajax({
+                //     type: 'POST',
+                //     url: 'admin/products',
+                //     data: $('#classEditForm').serialize(),
+                //     cache: false,
+                //     success: function() {
+                //         alert("successful post");
+                //         /*$("#editPage").jqmHide();*/
+                //     }
+
+                // });
+
                 $('#smartwizard').smartWizard("next");
                 return true;
+
             });
+
+            function onFinishCallback() {
+                $.ajax({
+                    type: 'POST',
+                    url: 'index.cfm?action=addClassData&nolayout',
+                    data: $('#classEditForm').serialize(),
+                    cache: false,
+                    success: function() {
+                        alert("successful post");
+                        /*$("#editPage").jqmHide();*/
+                    }
+
+                });
+            }
             $("#animation").on("change", function() {
                 // Change theme
                 var options = {
@@ -300,6 +353,45 @@
                     toolbarExtraButtons: [btnFinish, btnCancel]
                 }
             });
+            // Ajax content loading with "stepContent" event
+            $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
+
+                // Read data value from the anchor element
+                // var repo = anchorObject.data('repo');
+                // var ajaxURL = "https://api.npms.io/v2/package/" + repo;
+
+                // var data = $('#step-' + stepIndex + ' form').serializeArray();
+
+                var result = {};
+                $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
+                    result[this.name] = this.value;
+                });
+                   
+                // Return a promise object
+                return new Promise((resolve, reject) => {
+
+                    // Ajax call to fetch your content
+                    method: "POST",
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('admin.products.store') }}",
+                        data: result,
+                        cache: false,
+                        success: function(res) {
+                            // alert("successful post");
+                            /*$("#editPage").jqmHide();*/
+                            console.log(res);
+                        }
+
+                    });
+                });
+            });
+
+
+            // SmartWizard initialize
+            $('#smartwizard').smartWizard();
+
+
         });
     </script>
 @endpush

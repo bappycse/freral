@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\Brand;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -14,6 +16,7 @@ class ProductController extends Controller
      */
     public function index()
     {
+
         $products = Product::all();
         return view('admin.pages.product.index', compact('products'));
     }
@@ -23,9 +26,13 @@ class ProductController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        return view('admin.pages.product.create');
+        $product = $request->session()->get('product');
+
+        $catgories = Category::orderBy('name', 'ASC')->get();
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        return view('admin.pages.product.create', compact('brands', 'catgories'));
     }
 
     /**
@@ -36,9 +43,40 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $product = $request->all();
+        // if ($request->step === 'step_1') {
+        //     $validatedData = $request->validate([
+        //         'product_type' => 'required',
+        //         'product_name' => 'required',
+        //         'product_sku' => 'required',
+        //         'product_slug' => 'required',
+        //         'product_secondary_name' => 'required',
+        //         'product_kg' => 'required',
+        //         'barcode' => 'required',
+        //         'brand' => 'required',
+        //     ]);
+        // }
+       
+           
+            $request->session()->put('product', $product);
+       
 
+        // if(empty($request->session()->get('product'))){
+        //     $product = new Product();
+        //     $product->fill($validatedData);
+        //     $request->session()->put('product', $product);
+        // }else{
+        //     $product = $request->session()->get('product');
+        //     $product->fill($validatedData);
+        //     $request->session()->put('product', $product);
+        // }
+
+        // $data = $request->all();
+
+        // print_r($data);
+        $data = $request->session()->all();
+        return $data;
+    }
     /**
      * Display the specified resource.
      *
