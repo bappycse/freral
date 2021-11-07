@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\Brand;
+use App\Models\Category;
 
 class ProductController extends Controller
 {
@@ -14,6 +16,7 @@ class ProductController extends Controller
      */
     public function index()
     {
+        
         $products = Product::all();
         return view('admin.pages.product.index', compact('products'));
     }
@@ -25,7 +28,9 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.product.create');
+        $catgories = Category::orderBy('name','ASC')->get();
+        $brands = Brand::orderBy('brand_name','ASC')->get();
+        return view('admin.pages.product.create',compact('brands','catgories'));
     }
 
     /**
@@ -38,7 +43,6 @@ class ProductController extends Controller
     {
         //
     }
-
     /**
      * Display the specified resource.
      *
