@@ -58,7 +58,7 @@ class ProductController extends Controller
         // }
        
            
-            $request->session()->put('product', $product);
+            // $request->session()->put('product', $product);
        
 
         // if(empty($request->session()->get('product'))){
@@ -74,8 +74,8 @@ class ProductController extends Controller
         // $data = $request->all();
 
         // print_r($data);
-        $data = $request->session()->all();
-        return $data;
+        // $data = $request->session()->all();
+        return $product;
     }
     /**
      * Display the specified resource.

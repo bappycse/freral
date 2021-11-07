@@ -19,7 +19,8 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
         </div>
-        
+        {{-- <pre>@php print_r(Session::get('product')); @endphp </pre> --}}
+
     </div>
     <div id="smartwizard" style="width: 70%; margin:0px auto;">
         <ul class="nav">
@@ -54,7 +55,7 @@
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     @csrf
-                    <input type="hidden" name="step" id="step" value="step_1">
+                    {{-- <input type="hidden" name="step" id="step" value="step_1"> --}}
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
@@ -71,7 +72,8 @@
                         </div>
                         <div class="col-md-6">
                             <label for="">Secondary Name</label>
-                            <input class="form-control" type="text" name="product_secondary_name" id="product_secondary_name">
+                            <input class="form-control" type="text" name="product_secondary_name"
+                                id="product_secondary_name">
                             <label for="">Weight (kg)</label>
                             <input class="form-control" type="text" name="product_kg" id="product_kg">
                             <label for="barcode">Barcode Symbology </label>
@@ -289,19 +291,6 @@
 
             $("#next-btn").on("click", function() {
                 // Navigate next
-                //    console.log('ok'); 
-                // $.ajax({
-                //     type: 'POST',
-                //     url: 'admin/products',
-                //     data: $('#classEditForm').serialize(),
-                //     cache: false,
-                //     success: function() {
-                //         alert("successful post");
-                //         /*$("#editPage").jqmHide();*/
-                //     }
-
-                // });
-
                 $('#smartwizard').smartWizard("next");
                 return true;
 
@@ -356,17 +345,13 @@
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
-                // Read data value from the anchor element
-                // var repo = anchorObject.data('repo');
-                // var ajaxURL = "https://api.npms.io/v2/package/" + repo;
-
                 // var data = $('#step-' + stepIndex + ' form').serializeArray();
 
                 var result = {};
                 $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
                     result[this.name] = this.value;
                 });
-                   
+
                 // Return a promise object
                 return new Promise((resolve, reject) => {
 
@@ -380,7 +365,7 @@
                         success: function(res) {
                             // alert("successful post");
                             /*$("#editPage").jqmHide();*/
-                            console.log(res);
+                            // console.log(res);
                         }
 
                     });
