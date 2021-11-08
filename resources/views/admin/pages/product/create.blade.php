@@ -69,12 +69,12 @@
                             <label for="product_slug">Slug </label>
                             <input class="form-control" type="text" name="product_slug" id="product_slug" required>
                             <label for="product_size">Product Size </label>
-                            <select class="form-control" name="product_size" id="product_size" required>
+                            <select class="form-control" name="product_size_id" id="product_size" required>
                                 <option value="0">XL</option>
                                 <option value="1">XXL</option>
                             </select>
                             <label for="product_color">Product Color</label>
-                            <select class="form-control" name="product_color" id="product_color" required>
+                            <select class="form-control" name="product_color_id" id="product_color" required>
                                 <option value="0">Red</option>
                                 <option value="1">Green</option>
                             </select>
@@ -96,8 +96,8 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="category">Category</label>
-                            <select class="form-control" name="category" id="category" required>
+                            <label for="category_id">Category</label>
+                            <select class="form-control" name="category_id" id="category_id" required>
 
                                 <option value="">Select Category</option>
 
@@ -131,7 +131,7 @@
                                 <option value="1">Group</option>
                             </select>
                             <label for="brand">Brand</label>
-                            <select class="form-control" name="brand" id="brand">
+                            <select class="form-control" name="brand_id" id="brand">
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
                                 @empty
