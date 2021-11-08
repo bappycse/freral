@@ -15,7 +15,14 @@ class CreateProductReceivedsTable extends Migration
     {
         Schema::create('product_receiveds', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('brand_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+            $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
+            $table->integer('product_cost');
+            $table->integer('product_quantity');
+            $table->string('unit')->nullable();
+            $table->boolean('status')->default(1);
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
         });
     }

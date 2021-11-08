@@ -30,21 +30,16 @@
             </li>
             <li>
                 <a class="nav-link" href="#step-2">
-                    Category Information
-                </a>
-            </li>
-            <li>
-                <a class="nav-link" href="#step-3">
                     Product Unit Information
                 </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-4">
+                <a class="nav-link" href="#step-3">
                     Product TAX Information
                 </a>
             </li>
             <li>
-                <a class="nav-link" href="#step-5">
+                <a class="nav-link" href="#step-4">
                     Supplier Information
                 </a>
             </li>
@@ -70,9 +65,33 @@
                             <input class="form-control" type="text" name="product_slug" id="product_slug" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="product_secondary_name">Secondary Name</label>
-                            <input class="form-control" type="text" name="product_secondary_name"
-                                id="product_secondary_name">
+                            <label for="category">Category</label>
+                            <select class="form-control" name="category" id="category" required>
+                               
+                                <option value="" >Select Category</option>
+
+                                @forelse($catgories as $category)
+                                    {{-- <option value="{{ $category->id }}"> <strong>
+                                            {{ Str::upper($category->name) }}</strong></option> --}}
+
+                                    <optgroup label="Sub For {{ Str::upper($category->name) }}">
+
+                                        @forelse($category->subcategories as $subcategory)
+
+                                            <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
+                                            </option>
+                                        @empty
+                                        @endforelse
+                                    </optgroup>
+
+                                @empty
+                                @endforelse
+                            </select>
+                            <label for="sub_category">Sub Category</label>
+                            <select class="form-control" name="sub_category" id="sub_category" required>
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
                             <label for="product_kg">Weight (kg)</label>
                             <input class="form-control" type="text" name="product_kg" id="product_kg">
                             <label for="barcode">Barcode Symbology </label>
@@ -93,35 +112,6 @@
                 </form>
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
-                <form action="">
-                    @csrf
-                    <input type="hidden" name="step" value="step_2">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label for="category">Category</label>
-                            <select class="form-control" name="category" id="category" required>
-                                @forelse ($catgories as $catgory)
-
-                                    <option value="{{ $catgory->id }}">{{ $catgory->name }}</option>
-                                @empty
-
-                                @endforelse
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label for="sub_category">Sub Category</label>
-                            <select class="form-control" name="sub_category" id="sub_category" required>
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-
-                </form>
-            </div>
-            <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="step" value="step_3">
@@ -154,7 +144,7 @@
                     </div>
                 </form>
             </div>
-            <div id="step-4" class="tab-pane" role="tabpanel">
+            <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="step" value="step_4">
@@ -204,7 +194,7 @@
 
                 </form>
             </div>
-            <div id="step-5" class="tab-pane" role="tabpanel">
+            <div id="step-4" class="tab-pane" role="tabpanel">
                 <form action="">
                     @csrf
                     <input type="hidden" name="step" value="step_5">

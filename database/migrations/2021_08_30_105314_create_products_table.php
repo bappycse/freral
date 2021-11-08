@@ -19,8 +19,10 @@ class CreateProductsTable extends Migration
             $table->foreignId('product_size_id')->constrained()->onDelete('cascade');
             $table->foreignId('product_color_id')->constrained()->onDelete('cascade');
             $table->boolean('publish')->default(1);
+            $table->string('bar_code')->unique();
             $table->integer('product_type')->default(1);
             $table->integer('showing_order')->nullable();
+            $table->string('unit')->nullable();
             $table->string('sku')->nullable();
             $table->string('name')->nullable();
             $table->string('slug')->nullable();
@@ -36,6 +38,12 @@ class CreateProductsTable extends Migration
             $table->longText('specifications');
             $table->longText('warning');
             $table->string('packaging')->nullable();
+            $table->integer('tax_rate')->nullable();
+            $table->integer('featured')->nullable();
+            $table->integer('hsn_code')->nullable();
+            $table->integer('views')->nullable();
+            $table->integer('hide')->nullable();
+            $table->integer('hide_pos')->nullable();
             $table->string('mfr_part_number')->nullable();
             $table->string('upc')->nullable();
             $table->boolean('top_selling')->default(0);

@@ -30,7 +30,7 @@ class ProductController extends Controller
     {
         $product = $request->session()->get('product');
 
-        $catgories = Category::orderBy('name', 'ASC')->get();
+        $catgories = Category::orderBy('name', 'ASC')->whereNull('parent_id')->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         return view('admin.pages.product.create', compact('brands', 'catgories'));
     }

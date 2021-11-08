@@ -75,4 +75,9 @@ class Product extends Model
       return $this->belongsTo(ProductAvailability::class,'product_availability_id');
     }
 
+    public function productReceiveds(): HasMany
+    {
+        return $this->hasMany(ProductReceived::class);
+    }
+
 }
