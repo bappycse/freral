@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-Brand List
+Product List
 @endsection
 @section('content')
 <div class="box">

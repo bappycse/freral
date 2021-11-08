@@ -26,16 +26,10 @@ class CreateSuppliersTable extends Migration
             $table->string('state');
             $table->string('postal');
             $table->string('country');
-            $table->string('field_1');
-            $table->string('field_2');
-            $table->string('field_3');
-            $table->string('field_4');
-            $table->string('field_5');
-            $table->string('field_6');
-            $table->timestamps();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
+            $table->timestamps();
         });
     }
 

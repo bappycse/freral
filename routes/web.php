@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EuTubeController;
+use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\ReturnController;
@@ -71,11 +74,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('special', [CategoryController::class, 'special'])->name('special');
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
+
         Route::resource('warehouses', WarehouseController::class);
+
         Route::resource('sitesettings', SiteSettingDetailsController::class);
         Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class, 'sitesettingsDetails'])->name('site-settings.details');
         Route::get('site', [SiteSettingDetailsController::class, 'site'])->name('site');
         Route::post('siteupdate/{id}', [SiteSettingDetailsController::class, 'siteupdate'])->name('siteupdate');
+
+        Route::resource('logo', LogoController::class);
         Route::resource('promo', PromoadsController::class);
     });
     
@@ -84,7 +91,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('roles', RoleController::class); /// for role 
         Route::resource('users', UserController::class); /// for  user
-
         Route::resource('customers', CustomerController::class);
         Route::resource('suppliers', SupplierController::class);
     });
@@ -95,6 +101,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'frontend'], function () {
 
         Route::resource('sliders', SliderController::class);
+        Route::resource('blogs', BlogController::class);
+        Route::resource('eutube', EuTubeController::class);
         Route::resource('social_events', SocialEventController::class);
     });
 });

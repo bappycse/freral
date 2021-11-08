@@ -8,11 +8,12 @@ use Illuminate\Database\Eloquent\Relations\belongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $guarded = [];
 
     public function categories(): belongsToMany
@@ -73,6 +74,11 @@ class Product extends Model
     public function productAvailability(): BelongsTo
     {
       return $this->belongsTo(ProductAvailability::class,'product_availability_id');
+    }
+
+    public function productReceiveds(): HasMany
+    {
+        return $this->hasMany(ProductReceived::class);
     }
 
 }

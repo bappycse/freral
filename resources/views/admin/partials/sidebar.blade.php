@@ -322,7 +322,7 @@
                         </a>
                     </li>
                     <li id="system_settings_change_logo">
-                        <a href="admin/system_settings/change_logo" data-toggle="modal" data-target="#myModal">
+                        <a href="{{route('admin.logo.index')}}" >
                             <i class="fa fa-upload"></i><span class="text"> Change Logo</span>
                         </a>
                     </li>
@@ -557,6 +557,16 @@
                     <li id="shop_settings_slider">
                         <a href="#" data-toggle="modal" data-target="#"> 
                             <i class="fa fa-file"></i><span class="text"> Add Slider</span>
+                        </a>
+                    </li>
+                    <li id="shop_settings_slider">
+                        <a href="{{ route('admin.blogs.index') }}">
+                            <i class="fa fa-cogs"></i><span class="text"> Blog</span>
+                        </a>
+                    </li>
+                    <li id="shop_settings_slider">
+                        <a href="{{ route('admin.eutube.index') }}">
+                            <i class="fa fa-video-camera"></i><span class="text"> EuTube</span>
                         </a>
                     </li>
                     <li id="shop_settings_pages">

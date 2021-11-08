@@ -112,35 +112,32 @@
                         <div class="modal-body mx-3 col-md-12">
 
                             <div class="md-form mb-4">
-                                <label for="title1">Title 1</label>
-                                <input type="text" name="title" id="title1" class="form-control validate" required>
+                                <label for="title">Title</label>
+                                <input type="text" name="title" id="title" class="form-control validate" required>
                             </div>
                             <div class="md-form mb-4">
-                                <label for="photo_1">Image 1</label>
-                                <input type="file" id="photo_1" name="photo" class="form-control">
+                                <label for="photo">Image</label>
+                                <input type="file" id="photo" name="photo" class="form-control">
                             </div>
                             <div class="md-form mb-4">
-                                <label for="url1">Link 1</label>
-                                <input type="text" name="url" id="url1" class="form-control validate" required>
+                                <label for="url">Link</label>
+                                <input type="text" name="url" id="url" class="form-control validate" required>
                             </div>
                             <div class="md-form mb-4">
-                                <label for="photo_alt1">Caption 1</label>
-                                <input type="text" name="photo_alt" id="photo_alt2" class="form-control validate" required>
+                                <label for="photo_alt">Caption</label>
+                                <input type="text" name="photo_alt" id="photo_alt" class="form-control validate" required>
                             </div>
                             <div class="md-form mb-4">
-                                <label for="photo_description1">Description 1</label>
-                                <input type="text" name="photo_description" id="photo_description1"
+                                <label for="photo_description">Description</label>
+                                <input type="text" name="photo_description" id="photo_description"
                                     class="form-control validate" required>
                             </div>
 
                         </div>
 
-                        <div class="modal-footer">
-
                             <div class="modal-footer d-flex justify-content-center">
                                 <button class="btn btn-primary">Add Slider</button>
                             </div>
-                        </div>
                     </form>
                 </div>
             </div>
