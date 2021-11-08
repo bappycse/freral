@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ProductImage;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
@@ -43,6 +46,7 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        
         if($request->step === 'step_1')
         {
              $data['product_type'] = $request->product_type;
@@ -87,8 +91,24 @@ class ProductController extends Controller
         $data['variants'] = $request->variants;
         $data['supplier'] = $request->supplier;
        }
-        // return  $data;
-        Product::create($data);
+    //    $productArr = Arr::only($data,[
+    //     'product_type',
+    //     'product_name',
+    //     'product_sku',
+    //     'product_secondary_name',
+    //     'product_slug',
+    //     'product_kg',
+    //     'barcode',
+    //     'brand',
+    //     'category',
+        
+    //    ]);
+    Log::info($data);
+        return  $data;
+//         $product = Product::create($productArr);
+//         Product::create($product);
+//         ProductImage::create();
+// $product->prices()->createMany($productPrices);
 
 
     }
