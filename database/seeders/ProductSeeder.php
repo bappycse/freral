@@ -39,7 +39,6 @@ class ProductSeeder extends Seeder
             'warning' => 'Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Code',
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -75,7 +74,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -111,7 +110,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -147,7 +146,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -183,7 +182,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -219,7 +218,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 0,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -255,7 +254,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 0,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -291,7 +290,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 0,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -327,7 +326,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -363,7 +362,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -399,7 +398,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -435,7 +434,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -471,7 +470,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -507,7 +506,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -543,7 +542,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -579,7 +578,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -615,7 +614,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -651,7 +650,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -687,7 +686,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,
@@ -723,7 +722,7 @@ class ProductSeeder extends Seeder
             'warning' => 'please stop. Consequatur delectus impedit ullam veniam quia quaerat voluptas',
             'packaging' => 'Vel et adipisci commodi suscipit eveniet voluptatibus.',
             'mfr_part_number' => 'mfr_part_number',
-            'upc' => 'Universal Product Type',
+            
             'top_selling' => 1,
             'shipping_type' => 'flat rate',
             'flat_rate_value' => 1,

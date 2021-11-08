@@ -120,12 +120,12 @@
                                                             class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#" onclick="
-                                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                                            
-                                                                                            if(result){
-                                                                                                event.preventDefault();
-                                                                                                document.getElementById('delete-form-{{ $category->id }}').submit();
-                                                                                            }">
+                                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                                
+                                                                                                if(result){
+                                                                                                    event.preventDefault();
+                                                                                                    document.getElementById('delete-form-{{ $category->id }}').submit();
+                                                                                                }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
 
@@ -177,18 +177,16 @@
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Category Name<span
-                                    style="color: red">*</span></label>
-                            <input type="text" id="name" name="name" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="name">Category Name</label>
+                            <input type="text" id="name" name="name" class="form-control validate" required>
                             @error('name')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="slug">Slug<span
-                                    style="color: red">*</span></label>
-                            <input type="text" id="slug" name="slug" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="slug">Slug</label>
+                            <input type="text" id="slug" name="slug" class="form-control validate" required>
                             @error('slug')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -230,8 +228,9 @@
                                 <option value="">Select Category</option>
 
                                 @forelse($parent_categories as $category)
-                                    <option  value="{{ $category->id }}"> <strong> {{ Str::upper($category->name) }}</strong></option>
-                                    
+                                    <option value="{{ $category->id }}"> <strong>
+                                            {{ Str::upper($category->name) }}</strong></option>
+
                                     <optgroup label="Sub For {{ Str::upper($category->name) }}">
 
                                         @forelse($category->subcategories as $subcategory)
@@ -241,7 +240,7 @@
                                         @empty
                                         @endforelse
                                     </optgroup>
-                                    
+
                                 @empty
                                 @endforelse
 

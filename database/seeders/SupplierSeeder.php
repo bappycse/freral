@@ -26,12 +26,6 @@ class SupplierSeeder extends Seeder
             'state' => 'Dhaka',
             'postal' => '1122',
             'country' =>'Bangladesh',
-            'field_1' =>'1',
-            'field_2' =>'2',
-            'field_3' =>'3',
-            'field_4' =>'4',
-            'field_5' =>'5',
-            'field_6' =>'6',
 
         ]);
     }

@@ -19,7 +19,7 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
         </div>
-        
+
     </div>
     <div id="smartwizard" style="width: 70%; margin:0px auto;">
         <ul class="nav">
@@ -30,21 +30,26 @@
             </li>
             <li>
                 <a class="nav-link" href="#step-2">
-                    Product Unit Information
+                    Price & Quantity Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-3">
-                    Product TAX Information
+                    Product Unit Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-4">
+                    Product Additional Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-5">
                     Supplier Information
                 </a>
             </li>
         </ul>
-
+        
         <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
@@ -63,16 +68,42 @@
                             <input class="form-control" type="text" name="product_sku" id="product_sku" required>
                             <label for="product_slug">Slug </label>
                             <input class="form-control" type="text" name="product_slug" id="product_slug" required>
+                            <label for="product_size">Product Size </label>
+                            <select class="form-control" name="product_size" id="product_size" required>
+                                <option value="0">XL</option>
+                                <option value="1">XXL</option>
+                            </select>
+                            <label for="product_color">Product Color</label>
+                            <select class="form-control" name="product_color" id="product_color" required>
+                                <option value="0">Red</option>
+                                <option value="1">Green</option>
+                            </select>
+                            <label for="visibility">Visibility</label>
+                            <select class="form-control" name="visibility" id="visibility" required>
+                                <option value="0">CatalogSearch</option>
+                                <option value="1">Catalog</option>
+                            </select>
+                            <label for="top_selling">Top Selling</label>
+                            <select class="form-control" name="top_selling" id="top_selling" required>
+                                <option value="0">Yes</option>
+                                <option value="1">No</option>
+                            </select>
+                            <label for="stock_avilability">Stock Avilability</label>
+                            <select class="form-control" name="stock_avilability" id="stock_avilability" required>
+                                <option value="0">Yes</option>
+                                <option value="1">No</option>
+                            </select>
                         </div>
+
                         <div class="col-md-6">
                             <label for="category">Category</label>
                             <select class="form-control" name="category" id="category" required>
-                               
-                                <option value="" >Select Category</option>
+
+                                <option value="">Select Category</option>
 
                                 @forelse($catgories as $category)
                                     {{-- <option value="{{ $category->id }}"> <strong>
-                                            {{ Str::upper($category->name) }}</strong></option> --}}
+    {{ Str::upper($category->name) }}</strong></option> --}}
 
                                     <optgroup label="Sub For {{ Str::upper($category->name) }}">
 
@@ -107,11 +138,50 @@
 
                                 @endforelse
                             </select>
+                            <label for="shipping_type">Shipping Type</label>
+                            <select class="form-control" name="shipping_type" id="shipping_type" required>
+                                <option value="0">flat rate</option>
+                                <option value="1">free shipping</option>
+                                <option value="2">no free shipping</option>
+                            </select>
+                            <label for="flat_rate_value">Flat Rate Value</label>
+                            <input class="form-control" type="text" name="flat_rate_value" id="flat_rate_value">
+                            <label for="product_availability">Product Availability</label>
+                            <select class="form-control" name="product_availability" id="product_availability" required>
+                                <option value="0">Yes</option>
+                                <option value="1">NO</option>
+                            </select>
+                            <label for="manufacture_country">Manufacture Country</label>
+                            <select class="form-control" name="manufacture_country" id="manufacture_country" required>
+                                <option value="0">Bangladesh</option>
+                                <option value="1">India</option>
+                                <option value="2">England</option>
+                            </select>
                         </div>
                     </div>
                 </form>
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    @csrf
+                    <input type="hidden" name="step" value="step_2">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="price">Price</label>
+                            <select class="form-control" name="price" id="price" required>
+                                <option value="0">Single</option>
+                                <option value="1">Group</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="quantity">Quantity</label>
+                            <input class="form-control" type="text" name="quantity" id="quantity" required>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="step" value="step_3">
@@ -122,96 +192,127 @@
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
-                            <label for="sale_unit">Default Sale Unit</label>
-                            <select class="form-control" name="sale_unit" id="sale_unit" required>
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
-                            <label for="purchase_unit">Default Purchase Unit</label>
-                            <select class="form-control" name="purchase_unit" id="purchase_unit" required>
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
+                            <label for="weight">Weight</label>
+                            <input class="form-control" type="text" name="weight" id="weight" required>
+                            <label for="length">length</label>
+                            <input class="form-control" type="text" name="length" id="length" required>
+                            <label for="width">Width</label>
+                            <input class="form-control" type="text" name="width" id="width" required>
+                            <label for="height">Height</label>
+                            <input class="form-control" type="text" name="height" id="height" required>
                         </div>
                         <div class="col-md-6">
-                            <label for="product_cost">Product Cost </label>
-                            <input class="form-control" type="text" name="product_cost" id="product_cost" required>
-                            <label for="product_price">Product Price </label>
-                            <input class="form-control" type="text" name="product_price" id="product_price" required>
-                            <label><input name="promotion" type="checkbox" id="promotion" value="1">Promotion</label>
+                            <label for="packaging">Packaging</label>
+                            <input class="form-control" type="text" name="packaging" id="packaging" required>
+                            <label for="tax_rate">Tax Rate </label>
+                            <input class="form-control" type="text" name="tax_rate" id="tax_rate" required>
+                            <label for="featured">Featured</label>
+                            <input class="form-control" type="text" name="featured" id="featured" required>
+                            <label for="hsn_code">HSN Code</label>
+                            <input class="form-control" type="text" name="hsn_code" id="hsn_code" required>
 
                         </div>
                     </div>
                 </form>
             </div>
-            <div id="step-3" class="tab-pane" role="tabpanel">
+            <div id="step-4" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
-                            <label for="tax">Product Tax</label>
-                            <select class="form-control" name="tax" id="tax">
+                            <label for="group_display_type">Group Display Type</label>
+                            <select class="form-control" name="group_display_type" id="group_display_type">
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
-                            <label for="method">Tax Method</label>
-                            <select class="form-control" name="method" id="method">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
-                            <label for="alert">Alert Quantity</label>
-                            <input class="form-control" type="text" name="alert" id="alert">
+                            <label for="product_created_date">Product Created Date</label>
+                            <input class="form-control" type="date" name="product_created_date" id="product_created_date">
+                            
+                            <label for="mfr_part_number">MFR Part Number</label>
+                            <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                            <label for="warning">Warning</label>
+                            <input class="form-control" type="text" name="warning" id="warning">
+                            <label for="manual">Manual</label>
+                            <input class="form-control" type="file" name="manual" id="manual">
                             <label for="product_image">Product Image</label>
                             <input class="form-control" type="file" name="product_image" id="product_image">
-                            <label for="product_gallery_image">Product Gallery Images</label>
-                            <input class="form-control" type="file" name="product_gallery_image"
-                                id="product_gallery_image">
+                            
                             <div class="checkbox">
-                                <label><input type="checkbox" name="homepage"   id="homepage" value=""> <strong>Featured (Shop homepage
+                                <label><input type="checkbox" name="homepage" id="homepage" value=""> <strong>Featured (Shop
+                                        homepage
                                         listing)</strong></label>
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="module" id="module" value=""> <strong>Hide in POS Module</strong></label>
+                                <label><input type="checkbox" name="module" id="module" value=""> <strong>Hide in POS
+                                        Module</strong></label>
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="shop_module" value=""> <strong>Hide in Shop Module</strong></label>
+                                <label><input type="checkbox" name="shop_module" value=""> <strong>Hide in Shop
+                                        Module</strong></label>
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="fields" id="fields" value=""> <strong>Custom Fields</strong></label>
+                                <label>
+                                    <input type="checkbox" name="fields" id="fields" value=""> <strong>Custom Fields</strong>
+                                </label>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="product_details">Product Details</label>
+                            <label for="method">Description</label>
                             <textarea name="product_details" id="product_details" cols="30" rows="10"></textarea>
-                            <label for="product_details_for_invoice">Product details for invoice</label>
-                            <textarea name="product_details_for_invoice" id="product_details_for_invoice" cols="30"
-                                rows="10"></textarea>
+                            <label for="short_description">Short Description</label>
+                            <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
+                            <label for="specifications">Specifications</label>
+                            <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
                         </div>
                     </div>
 
 
                 </form>
             </div>
-            <div id="step-4" class="tab-pane" role="tabpanel">
+            <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
                     @csrf
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="checkbox">
-                                <label><input type="checkbox" value="" name="variants"> <strong>This product has multiple variants</strong>
-                                    e.g.
-                                    Multiple Sizes and/or Colors</label>
+                                <label>
+                                    <input type="checkbox" value="" name="variants"> 
+                                    <strong>This product has multiple variants</strong>
+                                    e.g. Multiple Sizes and/or Colors
+                                </label>
                             </div>
+                            <label for="company">Company</label>
+                            <input class="form-control" type="text" name="company" id="company">
+                            <label for="name">Name</label>
+                            <input class="form-control" type="text" name="name" id="name">
+                            <label for="vat">Vat</label>
+                            <input class="form-control" type="text" name="vat" id="vat">
+                            <label for="gst">GST</label>
+                            <input class="form-control" type="text" name="gst" id="gst">
+                            <label for="email">Email</label>
+                            <input class="form-control" type="email" name="email" id="email">
+                            <label for="phone">Phone</label>
+                            <input class="form-control" type="phone" name="phone" id="phone">
                         </div>
                         <div class="col-md-6">
                             <label for="supplie">Supplier</label>
-                            <select class="form-control" name="supplier" id="supplie" >
+                            <select class="form-control" name="supplier" id="supplie">
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
+                            <label for="address">Address</label>
+                            <textarea name="address" id="address" cols="30" rows="10"></textarea>
+                            <label for="city">City</label>
+                            <input class="form-control" type="text" name="city" id="city">
+                            <label for="state">State</label>
+                            <input class="form-control" type="text" name="state" id="state">
+                            <label for="postal">Postal Code</label>
+                            <input class="form-control" type="text" name="postal" id="postal">
+                            <label for="country">Country</label>
+                            <input class="form-control" type="text" name="country" id="country">
                         </div>
                     </div>
                 </form>
@@ -355,16 +456,16 @@
                 });
 
                 // Ajax call to fetch your content
-                    $.ajax({
-                        type: "POST",
-                        url: "{{ route('admin.products.store') }}",
-                        data: result,
-                        success: function(res) {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.products.store') }}",
+                    data: result,
+                    success: function(res) {
                         // alert("successful post");
                         console.log(res);
                         /*$("#editPage").jqmHide();*/
                     }
-                    });
+                });
             });
 
 
