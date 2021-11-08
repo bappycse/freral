@@ -74,8 +74,10 @@ class ProductController extends Controller
         // $data = $request->all();
 
         // print_r($data);
-        // $data = $request->session()->all();
-        return $product;
+        $data = $request->session()->all();
+        // Product::create($data);
+        // return back();
+        return $data;
     }
     /**
      * Display the specified resource.
