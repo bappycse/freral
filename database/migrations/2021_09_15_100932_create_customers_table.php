@@ -28,6 +28,7 @@ class CreateCustomersTable extends Migration
             $table->integer('updated_by')->nullable();
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

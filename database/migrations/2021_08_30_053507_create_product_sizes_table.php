@@ -20,6 +20,7 @@ class CreateProductSizesTable extends Migration
             $table->string('created_by');
             $table->string('updated_by');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

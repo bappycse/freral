@@ -27,6 +27,7 @@ class CreateProductCartListsTable extends Migration
             $table->integer('product_quantity')->nullable();
             $table->integer('product_totalprice')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

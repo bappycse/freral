@@ -22,6 +22,7 @@ class CreateSiteSettingDetailsTable extends Migration
             $table->string('url')->nullable();
             $table->string('short_info')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -23,6 +23,7 @@ class CreateSiteSettingsTable extends Migration
             $table->integer('created_by');
             $table->integer('updated_by');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

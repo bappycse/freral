@@ -18,6 +18,7 @@ class CreateProductWishlistsTable extends Migration
             $table->foreignId('customer_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('product_id')->constrained()->onDelete('cascade')->nullable();
             $table->boolean('status')->default(1);
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -16,10 +16,11 @@ class CreateNewsletersTable extends Migration
         Schema::create('newsleters', function (Blueprint $table) {
             $table->id();
             $table->string('email');
-            $table->timestamps();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
+            $table->softDeletes();
+            $table->timestamps();
         });
     }
 

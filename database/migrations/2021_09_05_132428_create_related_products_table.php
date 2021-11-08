@@ -18,6 +18,7 @@ class CreateRelatedProductsTable extends Migration
             $table->unsignedBigInteger('related_product_id');
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->timestamps();
+            $table->softDeletes();
             $table->index('related_product_id');
         });
     }

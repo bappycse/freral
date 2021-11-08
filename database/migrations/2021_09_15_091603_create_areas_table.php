@@ -21,6 +21,7 @@ class CreateAreasTable extends Migration
             $table->integer('updated_by');
             $table->integer('created_by');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

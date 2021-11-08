@@ -31,6 +31,7 @@ class CreateCategoriesTable extends Migration
             $table->boolean('home_view')->default(0);
             $table->boolean('status')->default(1);
             $table->timestamps();
+            $table->softDeletes();
             $table->index('slug');
         });
     }
