@@ -43,41 +43,54 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $product = $request->all();
-        // if ($request->step === 'step_1') {
-        //     $validatedData = $request->validate([
-        //         'product_type' => 'required',
-        //         'product_name' => 'required',
-        //         'product_sku' => 'required',
-        //         'product_slug' => 'required',
-        //         'product_secondary_name' => 'required',
-        //         'product_kg' => 'required',
-        //         'barcode' => 'required',
-        //         'brand' => 'required',
-        //     ]);
-        // }
-       
-           
-            // $request->session()->put('product', $product);
-       
+        if($request->step === 'step_1')
+        {
+             $data['product_type'] = $request->product_type;
+             $data['product_name'] = $request->product_name;
+             $data['product_sku'] = $request->product_sku;
+             $data['product_slug'] = $request->product_slug;
+             $data['product_secondary_name'] = $request->product_secondary_name;
+             $data['product_kg'] = $request->product_kg;
+             $data['barcode'] = $request->barcode;
+             $data['brand'] = $request->brand;
+        }
+        if($request->step === 'step_2')
+        {
+            $data['category'] = $request->category;
+            $data['sub_category'] = $request->sub_category;
+       }
+        if($request->step === 'step_3')
+        {
+            $data['unit'] = $request->unit;
+            $data['sale_unit'] = $request->sale_unit;
+            $data['purchase_unit'] = $request->purchase_unit;
+            $data['product_cost'] = $request->product_cost;
+            $data['product_price'] = $request->product_price;
+            $data['promotion'] = $request->promotion;
+        }
+        if($request->step === 'step_4')
+        {
+            $data['tax'] = $request->tax;
+            $data['method'] = $request->method;
+            $data['alert'] = $request->method;
+            $data['product_image'] = $request->product_image;
+            $data['product_gallery_image'] = $request->product_gallery_image;
+            $data['homepage'] = $request->homepage;
+            $data['module'] = $request->module;
+            $data['shop_module'] = $request->shop_module;
+            $data['fields'] = $request->fields;
+            $data['product_details'] = $request->product_details;
+            $data['product_details_for_invoice'] = $request->product_details_for_invoice;
+       }
+       if($request->step === 'step_5')
+       {
+        $data['variants'] = $request->variants;
+        $data['supplier'] = $request->supplier;
+       }
+        // return  $data;
+        Product::create($data);
 
-        // if(empty($request->session()->get('product'))){
-        //     $product = new Product();
-        //     $product->fill($validatedData);
-        //     $request->session()->put('product', $product);
-        // }else{
-        //     $product = $request->session()->get('product');
-        //     $product->fill($validatedData);
-        //     $request->session()->put('product', $product);
-        // }
 
-        // $data = $request->all();
-
-        // print_r($data);
-        $data = $request->session()->all();
-        // Product::create($data);
-        // return back();
-        return $data;
     }
     /**
      * Display the specified resource.
