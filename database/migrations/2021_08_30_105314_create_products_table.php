@@ -15,14 +15,14 @@ class CreateProductsTable extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('brand_id')->constrained()->onDelete('cascade');
+            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_size_id')->constrained()->onDelete('cascade');
             $table->foreignId('product_color_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_unit_id')->constrained('product_units');
             $table->boolean('publish')->default(1);
             $table->string('bar_code')->unique()->nullable();
             $table->integer('product_type')->default(1);
             $table->integer('showing_order')->nullable();
-            $table->string('unit')->nullable();
             $table->string('sku')->nullable();
             $table->string('name')->nullable();
             $table->string('slug')->nullable();

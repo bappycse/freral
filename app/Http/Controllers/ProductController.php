@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ManufactureCountry;
+use App\Models\ProductColor;
+use App\Models\ProductSize;
 use Session;
 
 class ProductController extends Controller
@@ -37,7 +40,10 @@ class ProductController extends Controller
 
         $catgories = Category::orderBy('name', 'ASC')->whereNull('parent_id')->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
-        return view('admin.pages.product.create', compact('brands', 'catgories', 'product'));
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::orderBy('name', 'ASC')->get();
+        return view('admin.pages.product.create', compact('brands', 'catgories', 'product', 'colors','sizes','m_countries'));
     }
 
     /**
