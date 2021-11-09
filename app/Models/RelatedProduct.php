@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RelatedProduct extends Model
 {
+    
     use HasFactory;
     protected $guarded = [];
 
