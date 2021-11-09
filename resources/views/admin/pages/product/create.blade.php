@@ -43,11 +43,11 @@
                     Product Additional Information
                 </a>
             </li>
-            <li>
+            {{-- <li>
                 <a class="nav-link" href="#step-5">
                     Supplier Information
                 </a>
-            </li>
+            </li> --}}
         </ul>
 
         <div class="tab-content">
@@ -120,13 +120,13 @@
                                 @empty
                                 @endforelse
                             </select>
-                            <label for="sub_category">Sub Category</label>
-                            <select class="form-control" name="sub_category" id="sub_category" required>
+                            {{-- <label for="sub_category">Sub Category</label>
+                            <select class="form-control" name="sub_category_id" id="sub_category" required>
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
-                            </select>
-                            <label for="product_kg">Weight (kg)</label>
-                            <input class="form-control" type="text" name="product_kg" id="product_kg">
+                            </select> --}}
+                            {{-- <label for="product_kg">Weight (kg)</label>
+                            <input class="form-control" type="text" name="product_kg" id="product_kg"> --}}
                             <label for="barcode">Barcode Symbology </label>
                             <select class="form-control" name="barcode" id="barcode">
                                 <option value="0">Single</option>
@@ -274,9 +274,8 @@
 
                 </form>
             </div>
-            <div id="step-5" class="tab-pane" role="tabpanel">
+            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
-                    {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
@@ -319,7 +318,7 @@
                         </div>
                     </div>
                 </form>
-            </div>
+            </div>  --}}
         </div>
     </div>
 
@@ -343,7 +342,7 @@
                     //alert('Finish Clicked');
                     var result = {};
 
-                    $.each($('#step-5 form').serializeArray(), function() {
+                    $.each($('#step-4 form').serializeArray(), function() {
 
                         result[this.name] = this.value;
 
@@ -360,7 +359,9 @@
                         // alert("successful post");
                         console.log(res);
                         /*$("#editPage").jqmHide();*/
+                        // window.location.href = "{{ route('admin.products.create') }}";
                     }
+                    
                 });
 
                 });
