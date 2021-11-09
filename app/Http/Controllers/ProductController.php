@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ProductColor;
+use App\Models\ProductSize;
+use Illuminate\Support\Facades\Log;
 use Session;
 
 class ProductController extends Controller
@@ -37,7 +40,9 @@ class ProductController extends Controller
 
         $catgories = Category::orderBy('name', 'ASC')->whereNull('parent_id')->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
-        return view('admin.pages.product.create', compact('brands', 'catgories', 'product'));
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        return view('admin.pages.product.create', compact('brands', 'catgories', 'product','colors','sizes'));
     }
 
     /**
@@ -49,62 +54,74 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
-        if ($request->step === 'step_1') {
+     
+    switch($request->step){
+    case('step_1'):
+        $data['product_type'] = $request->product_type;
+        $data['product_name'] = $request->product_name;
+        $data['product_sku'] = $request->product_sku;
+        $data['product_slug'] = $request->product_slug;
+        $data['brand_id'] = $request->brand_id;
+        $data['product_size_id'] = $request->product_size_id;
+        $data['product_color_id'] = $request->product_color_id;
+        $data['visibility'] = $request->visibility;
+        $data['top_selling'] = $request->top_selling;
+        $data['stock_avilability'] = $request->stock_avilability;
+        $data['category_id'] = $request->category_id;
+        $data['shipping_type'] = $request->shipping_type;
+        $data['flat_rate_value'] = $request->flat_rate_value;
+        $data['manufacture_country'] = $request->manufacture_country;
 
-            $data['product_type'] = $request->product_type;
-            $data['product_name'] = $request->product_name;
-            $data['product_sku'] = $request->product_sku;
-            $data['product_slug'] = $request->product_slug;
-            $data['brand_id'] = $request->brand_id;
-            $data['product_size_id'] = $request->product_size_id;
-            $data['product_color_id'] = $request->product_color_id;
-            $data['visibility'] = $request->visibility;
-            $data['top_selling'] = $request->top_selling;
-            $data['stock_avilability'] = $request->stock_avilability;
-            $data['category_id'] = $request->category_id;
-            $data['shipping_type'] = $request->shipping_type;
-            $data['flat_rate_value'] = $request->flat_rate_value;
-            $data['manufacture_country'] = $request->manufacture_country;
+        $request->session()->put('product', $data);
+        break;
 
-            $request->session()->push('product', $data);
-            // $request->session()->forget('product');
-        }
-
-        if ($request->step === 'step_2') {
+        case('step_2'):
+            $data = $sdata;
             $data['price'] = $request->price;
             $data['quantity'] = $request->quantity;
-            $request->session()->push('product',  $data);
-        }
+            $request->session()->put('product',  $data);
+        break;
 
-            if($request->step === 'step_3')
-            {
-                $data['unit'] = $request->unit;
-                $data['sale_unit'] = $request->sale_unit;
-                $data['purchase_unit'] = $request->purchase_unit;
-                $data['product_cost'] = $request->product_cost;
-                $data['product_price'] = $request->product_price;
-                $data['promotion'] = $request->promotion;
-            }
-        //     if($request->step === 'step_4')
-        //     {
-        //         $data['tax'] = $request->tax;
-        //         $data['method'] = $request->method;
-        //         $data['alert'] = $request->method;
-        //         $data['product_image'] = $request->product_image;
-        //         $data['product_gallery_image'] = $request->product_gallery_image;
-        //         $data['homepage'] = $request->homepage;
-        //         $data['module'] = $request->module;
-        //         $data['shop_module'] = $request->shop_module;
-        //         $data['fields'] = $request->fields;
-        //         $data['product_details'] = $request->product_details;
-        //         $data['product_details_for_invoice'] = $request->product_details_for_invoice;
-        //    }
-        //    if($request->step === 'step_5')
-        //    {
-        //     $data['variants'] = $request->variants;
-        //     $data['supplier'] = $request->supplier;
-        //    }
-        return  $sdata;
+        case('step_3'):
+            $data = $sdata;
+            $data['unit'] = $request->unit;
+            $data['sale_unit'] = $request->sale_unit;
+            $data['purchase_unit'] = $request->purchase_unit;
+            $data['product_cost'] = $request->product_cost;
+            $data['product_price'] = $request->product_price;
+            $data['promotion'] = $request->promotion;
+            $request->session()->put('product',  $data);
+        break;
+
+        case('step_4'):
+            $data = $sdata;
+            $data['tax'] = $request->tax;
+            $data['method'] = $request->method;
+            $data['alert'] = $request->method;
+            $data['product_image'] = $request->product_image;
+            $data['product_gallery_image'] = $request->product_gallery_image;
+            $data['homepage'] = $request->homepage;
+            $data['module'] = $request->module;
+            $data['shop_module'] = $request->shop_module;
+            $data['fields'] = $request->fields;
+            $data['product_details'] = $request->product_details;
+            $data['product_details_for_invoice'] = $request->product_details_for_invoice;
+            $request->session()->put('product',  $data);
+        break;
+
+        case('step_5'):
+            $data = $sdata;
+            $data['variants'] = $request->variants;
+            $data['supplier'] = $request->supplier;
+            $request->session()->put('product',  $data);
+            Log::info($sdata);
+        break;
+
+    default:
+        'Empty';
+    }
+        print_r($sdata);
+        
         //     Product::create($data);
 
 
