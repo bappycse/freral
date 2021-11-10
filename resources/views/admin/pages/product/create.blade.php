@@ -11,7 +11,9 @@
     <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
-
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />
 
 @endpush
 @section('content')
@@ -43,11 +45,11 @@
                     Product Additional Information
                 </a>
             </li>
-            {{-- <li>
+            <li>
                 <a class="nav-link" href="#step-5">
                     Supplier Information
                 </a>
-            </li> --}}
+            </li>
         </ul>
 
         <div class="tab-content">
@@ -71,23 +73,23 @@
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
                                 @forelse ($sizes as $size)
-                                <option value="{{$size->id}}">{{$size->name}}</option>
+                                    <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
-                                    
+
                                 @endforelse
-                                
+
                             </select>
-                            
+
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                            @forelse ($colors as $color)
-                                <option value="{{$color->id}}">{{$color->name}}</option>
-                            
-                            @empty
+                                @forelse ($colors as $color)
+                                    <option value="{{ $color->id }}">{{ $color->name }}</option>
 
-                            @endforelse
-                        </select>
-                            
+                                @empty
+
+                                @endforelse
+                            </select>
+
                             <label for="visibility">Visibility</label>
                             <select class="form-control" name="visibility" id="visibility" required>
                                 <option value="0">CatalogSearch</option>
@@ -107,13 +109,13 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id" id="category_id" required>
+                            <select class="form-control" name="category_id" multiple="multiple" id="category_id" required>
 
                                 <option value="">Select Category</option>
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
-                                        {{ Str::upper($category->name) }}</strong></option>
+                                            {{ Str::upper($category->name) }}</strong></option>
 
                                     <optgroup label="Sub For {{ Str::upper($category->name) }}">
 
@@ -128,48 +130,52 @@
                                 @empty
                                 @endforelse
                             </select>
-                            {{-- <label for="sub_category">Sub Category</label>
+                                <div id="response">
+
+                                </div>
+                                {{-- <label for="sub_category">Sub Category</label>
                             <select class="form-control" name="sub_category_id" id="sub_category" required>
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select> --}}
-                            {{-- <label for="product_kg">Weight (kg)</label>
+                                {{-- <label for="product_kg">Weight (kg)</label>
                             <input class="form-control" type="text" name="product_kg" id="product_kg"> --}}
-                            <label for="barcode">Barcode Symbology </label>
-                            <select class="form-control" name="barcode" id="barcode">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
-                            <label for="brand">Brand</label>
-                            <select class="form-control" name="brand_id" id="brand">
-                                @forelse ($brands as $brand)
-                                    <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
-                                @empty
+                                <label for="barcode">Barcode Symbology </label>
+                                <select class="form-control" name="barcode" id="barcode">
+                                    <option value="0">Single</option>
+                                    <option value="1">Group</option>
+                                </select>
+                                <label for="brand">Brand</label>
+                                <select class="form-control" name="brand_id" id="brand">
+                                    @forelse ($brands as $brand)
+                                        <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
+                                    @empty
 
-                                @endforelse
-                            </select>
-                            <label for="shipping_type">Shipping Type</label>
-                            <select class="form-control" name="shipping_type" id="shipping_type" required>
-                                <option value="0">flat rate</option>
-                                <option value="1">free shipping</option>
-                                <option value="2">no free shipping</option>
-                            </select>
-                            <label for="flat_rate_value">Flat Rate Value</label>
-                            <input class="form-control" type="text" name="flat_rate_value" id="flat_rate_value">
-                            <label for="product_availability">Product Availability</label>
-                            <select class="form-control" name="product_availability" id="product_availability" required>
-                                <option value="0">Yes</option>
-                                <option value="1">NO</option>
-                            </select>
-                            <label for="manufacture_country">Manufacture Country</label>
-                            <select class="form-control" name="manufacture_country" id="manufacture_country" required>
-                                @forelse ($m_countries as $m_country)
-                                    
-                                <option value="{{$m_country->id}}">{{$m_country->name}}</option>
-                                @empty
-                                    
-                                @endforelse
-                            </select>
+                                    @endforelse
+                                </select>
+                                <label for="shipping_type">Shipping Type</label>
+                                <select class="form-control" name="shipping_type" id="shipping_type" required>
+                                    <option value="0">flat rate</option>
+                                    <option value="1">free shipping</option>
+                                    <option value="2">no free shipping</option>
+                                </select>
+                                <label for="flat_rate_value">Flat Rate Value</label>
+                                <input class="form-control" type="text" name="flat_rate_value" id="flat_rate_value">
+                                <label for="product_availability">Product Availability</label>
+                                <select class="form-control" name="product_availability" id="product_availability"
+                                    required>
+                                    <option value="0">Yes</option>
+                                    <option value="1">NO</option>
+                                </select>
+                                <label for="manufacture_country">Manufacture Country</label>
+                                <select class="form-control" name="manufacture_country" id="manufacture_country" required>
+                                    @forelse ($m_countries as $m_country)
+
+                                        <option value="{{ $m_country->id }}">{{ $m_country->name }}</option>
+                                    @empty
+
+                                    @endforelse
+                                </select>
                         </div>
                     </div>
                 </form>
@@ -241,6 +247,8 @@
                             </select>
                             <label for="product_created_date">Product Created Date</label>
                             <input class="form-control" type="date" name="product_created_date" id="product_created_date">
+                            <label for="product_exp_date">Product Expired Date</label>
+                            <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
 
                             <label for="mfr_part_number">MFR Part Number</label>
                             <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
@@ -285,7 +293,7 @@
 
                 </form>
             </div>
-            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
+            <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
@@ -329,7 +337,7 @@
                         </div>
                     </div>
                 </form>
-            </div>  --}}
+            </div>
         </div>
     </div>
 
@@ -360,20 +368,19 @@
                     });
                     // console.log(result);
                     $.ajax({
-                    type: "POST",
-                    url: "{{ route('admin.products.store') }}",
-                    data: result,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    },
-                    success: function(res) {
-                        // alert("successful post");
-                        console.log(res);
-                        /*$("#editPage").jqmHide();*/
-                        // window.location.href = "{{ route('admin.products.create') }}";
-                    }
-                    
-                });
+                        type: "POST",
+                        url: "{{ route('admin.products.store') }}",
+                        data: result,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                        },
+                        success: function(res) {
+                            // alert("successful post");
+                            console.log(res);
+                            // window.location.href = "{{ route('admin.products.create') }}";
+                        }
+
+                    });
 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
@@ -478,19 +485,19 @@
                     result[this.name] = this.value;
 
                 });
-                // console.log(result);
+                console.log(stepIndex);
 
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
-                    url: "{{ route('admin.products.store') }}",
+                    url: "{{ route('admin.product.receive') }}",
                     data: result,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
                     },
                     success: function(res) {
                         // alert("successful post");
-                        // console.log(res);
+                        console.log(res);
                         /*$("#editPage").jqmHide();*/
                     }
                 });
@@ -502,5 +509,34 @@
 
 
         });
+    </script>
+    <script>
+        // $("#category_id").select2();
+        // $("body").on('click', '.select2-results__group', function() {
+        //     $(this).siblings().toggle();
+        // })
+
+        // call for sub category
+        $('#category_id').change(function() {
+            onCompanyChange();
+        });
+
+        function onCompanyChange() {
+            var category_id = $("#category_id option:selected").val();
+            console.log(category_id);
+            $.ajax({
+                type: "GET",
+                url: "{{ route('admin.product.getsubcate') }}",
+                data: {
+                    id: category_id
+                }
+            }).done(function(data) {
+                console.log(data);
+                $("#response").html(data.html);
+                $('#category_id').change(function() {
+                    onCompanyChange()
+                });
+            });
+        }
     </script>
 @endpush

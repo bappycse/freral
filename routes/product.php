@@ -7,6 +7,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::resource('products', ProductController::class);
     Route::post('/product/receive', [ProductController::class, 'receiveData'])->name('product.receive');
+    Route::get('/product/getsubcate', [ProductController::class, 'getSubCategories'])->name('product.getsubcate');
     Route::get('/product/import_csv', [ProductController::class, 'import_csv'])->name('product.import_csv');
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');
     Route::get('/product/quantity_adjustments', [ProductController::class, 'quantity_adjustments'])->name('product.quantity_adjustments');

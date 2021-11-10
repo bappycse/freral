@@ -18,7 +18,7 @@ class CreateProductsTable extends Migration
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_size_id')->constrained()->onDelete('cascade');
             $table->foreignId('product_color_id')->constrained()->onDelete('cascade');
-            $table->foreignId('product_unit_id')->constrained('product_units');
+            $table->foreignId('product_unit_id')->nullable()->constrained('product_units')->onDelete('cascade');
             $table->boolean('publish')->default(1);
             $table->string('bar_code')->unique()->nullable();
             $table->integer('product_type')->default(1);
@@ -33,6 +33,7 @@ class CreateProductsTable extends Migration
             $table->string('height')->nullable();
             $table->string('group_display_type')->nullable();
             $table->dateTime('product_created_date')->nullable();
+            $table->dateTime('product_exp_date')->nullable();
             $table->longText('description')->nullable();
             $table->text('short_description')->nullable();
             $table->longText('specifications')->nullable();
@@ -50,8 +51,8 @@ class CreateProductsTable extends Migration
             $table->integer('flat_rate_value')->nullable();
             $table->enum('visibility',['CatalogSearch', 'Catalog'])->default('CatalogSearch');
             $table->boolean('stock_avilability')->default(1);
-            $table->foreignId('product_availability_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('manufacture_country_id')->constrained()->onDelete('cascade')->nullable();
+            $table->foreignId('product_availability_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('manufacture_country_id')->nullable()->constrained()->onDelete('cascade');
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

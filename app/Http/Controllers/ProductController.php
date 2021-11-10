@@ -6,10 +6,11 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\ManufactureCountry;
 use App\Models\ProductColor;
 use App\Models\ProductSize;
 use Illuminate\Support\Facades\Log;
-use Session;
+use Illuminate\Support\Arr;
 
 class ProductController extends Controller
 {
@@ -42,7 +43,91 @@ class ProductController extends Controller
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
-        return view('admin.pages.product.create', compact('brands', 'catgories', 'product','colors','sizes'));
+        $m_countries = ManufactureCountry::orderBy('name', 'ASC')->get();
+        return view('admin.pages.product.create', compact('brands', 'catgories', 'product', 'colors', 'sizes', 'm_countries'));
+    }
+
+    public function getSubCategories(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+              $subcategories = Category::where('parent_id',$id)->get();
+            $view = view('admin.pages.product.sub_category_data',compact('subcategories'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    public function receiveData(Request $request)
+    {
+        $sdata = $request->session()->get('product');
+
+        switch ($request->step) {
+            case ('step_1'):
+                $data = $sdata;
+                $data['product_type'] = $request->product_type;
+                $data['name'] = $request->product_name;
+                $data['sku'] = $request->product_sku;
+                $data['slug'] = $request->product_slug;
+                $data['brand_id'] = $request->brand_id;
+                $data['product_size_id'] = $request->product_size_id;
+                $data['product_color_id'] = $request->product_color_id;
+                $data['visibility'] = $request->visibility;
+                $data['top_selling'] = $request->top_selling;
+                $data['stock_avilability'] = $request->stock_avilability;
+                $data['shipping_type'] = $request->shipping_type;
+                $data['flat_rate_value'] = $request->flat_rate_value;
+
+                $request->session()->put('product', $data);
+                break;
+
+            case ('step_2'):
+                $data = $sdata;
+                $data['price'] = $request->price;
+                $data['quantity'] = $request->quantity;
+                $request->session()->put('product',  $data);
+                break;
+
+            case ('step_3'):
+                $data = $sdata;
+                $data['unit'] = $request->unit;
+                $data['weight'] = $request->weight;
+                $data['length'] = $request->length;
+                $data['width'] = $request->width;
+                $data['height'] = $request->height;
+                $data['packaging'] = $request->packaging;
+                $data['tax_rate'] = $request->tax_rate;
+                $data['featured'] = $request->featured;
+                $data['hsn_code'] = $request->hsn_code;
+                $request->session()->put('product',  $data);
+                // Log::info($sdata);
+                break;
+            // case ('step_4'):
+            //     $data = $sdata;
+            //     $data['group_display_type'] = $request->group_display_type;
+            //     $data['product_created_date'] = $request->product_created_date;
+            //     $data['product_exp_date'] = $request->product_exp_date;
+            //     $data['mfr_part_number'] = $request->mfr_part_number;
+            //     $data['warning'] = $request->warning;
+            //     $data['manual'] = $request->manual;
+            //     $data['product_image'] = $request->product_image;
+            //     $data['product_details'] = $request->product_details;
+            //     $data['short_description'] = $request->short_description;
+            //     $data['specifications'] = $request->short_description;
+            //     $request->session()->put('product',  $data);
+            //     Log::info($sdata);
+            //     break;
+
+
+            default:
+                'Empty';
+        }
+
+        print_r($sdata);
+
+        // return $sdata;
+        //     Product::create($data);
+
+
     }
 
     /**
@@ -51,181 +136,51 @@ class ProductController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function receiveData(Request $request)
-    {
-        $sdata = $request->session()->get('product');
-     
-    switch($request->step){
-    case('step_1'):
-        $data['product_type'] = $request->product_type;
-        $data['product_name'] = $request->product_name;
-        $data['product_sku'] = $request->product_sku;
-        $data['product_slug'] = $request->product_slug;
-        $data['brand_id'] = $request->brand_id;
-        $data['product_size_id'] = $request->product_size_id;
-        $data['product_color_id'] = $request->product_color_id;
-        $data['visibility'] = $request->visibility;
-        $data['top_selling'] = $request->top_selling;
-        $data['stock_avilability'] = $request->stock_avilability;
-        $data['category_id'] = $request->category_id;
-        $data['barcode'] = $request->barcode;
-        $data['shipping_type'] = $request->shipping_type;
-        $data['flat_rate_value'] = $request->flat_rate_value;
-        $data['product_availability'] = $request->product_availability;
-        $data['manufacture_country'] = $request->manufacture_country;
-
-        $request->session()->put('product', $data);
-        break;
-
-        // case('step_2'):
-        //     $data = $sdata;
-        //     $data['price'] = $request->price;
-        //     $data['quantity'] = $request->quantity;
-        //     $request->session()->put('product',  $data);
-        // break;
-
-        case('step_3'):
-            $data = $sdata;
-            $data['unit'] = $request->unit;
-            $data['weight'] = $request->weight;
-            $data['length'] = $request->length;
-            $data['width'] = $request->width;
-            $data['height'] = $request->height;
-            $data['packaging'] = $request->packaging;
-            $data['tax_rate'] = $request->tax_rate;
-            $data['featured'] = $request->featured;
-            $data['hsn_code'] = $request->hsn_code;
-            $request->session()->put('product',  $data);
-            Log::info($sdata);
-        break;
-
-        // case('step_4'):
-        //     $data = $sdata;
-        //     $data['group_display_type'] = $request->group_display_type;
-        //     $data['product_created_date'] = $request->product_created_date;
-        //     $data['mfr_part_number'] = $request->mfr_part_number;
-        //     $data['warning'] = $request->warning;
-        //     $data['manual'] = $request->manual;
-        //     $data['product_image'] = $request->product_image;
-        //     $data['homepage'] = $request->homepage;
-        //     $data['module'] = $request->module;
-        //     $data['shop_module'] = $request->shop_module;
-        //     $data['fields'] = $request->fields;
-        //     $data['product_details'] = $request->product_details;
-        //     $data['short_description'] = $request->short_description;
-        //     $data['specifications'] = $request->short_description;
-        //     $request->session()->put('product',  $data);
-        //     Log::info($sdata);
-        // break;
-
-        // case('step_5'):
-        //     $data = $sdata;
-        //     $data['company'] = $request->company;
-        //     $data['name'] = $request->name;
-        //     $data['vat'] = $request->vat;
-        //     $data['gst'] = $request->gst;
-        //     $data['email'] = $request->email;
-        //     $data['phone'] = $request->phone;
-        //     $request->session()->put('product',  $data);
-        //     Log::info($sdata);
-        // break;
-
-    default:
-        'Empty';
-    }
-        print_r($sdata);
-        
-        //     Product::create($data);
-
-
-    }
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
-     
-    switch($request->step){
-    case('step_1'):
-        $data['product_type'] = $request->product_type;
-        $data['product_name'] = $request->product_name;
-        $data['product_sku'] = $request->product_sku;
-        $data['product_slug'] = $request->product_slug;
-        $data['brand_id'] = $request->brand_id;
-        $data['product_size_id'] = $request->product_size_id;
-        $data['product_color_id'] = $request->product_color_id;
-        $data['visibility'] = $request->visibility;
-        $data['top_selling'] = $request->top_selling;
-        $data['stock_avilability'] = $request->stock_avilability;
-        $data['category_id'] = $request->category_id;
-        $data['barcode'] = $request->barcode;
-        $data['shipping_type'] = $request->shipping_type;
-        $data['flat_rate_value'] = $request->flat_rate_value;
-        $data['product_availability'] = $request->product_availability;
-        $data['manufacture_country'] = $request->manufacture_country;
 
-        $request->session()->put('product', $data);
-        break;
-
-        // case('step_2'):
-        //     $data = $sdata;
-        //     $data['price'] = $request->price;
-        //     $data['quantity'] = $request->quantity;
-        //     $request->session()->put('product',  $data);
-        // break;
-
-        case('step_3'):
+        if ($request->step == 'step_4') {
             $data = $sdata;
-            $data['unit'] = $request->unit;
-            $data['weight'] = $request->weight;
-            $data['length'] = $request->length;
-            $data['width'] = $request->width;
-            $data['height'] = $request->height;
-            $data['packaging'] = $request->packaging;
-            $data['tax_rate'] = $request->tax_rate;
-            $data['featured'] = $request->featured;
-            $data['hsn_code'] = $request->hsn_code;
-            $request->session()->put('product',  $data);
-        break;
+                $data['group_display_type'] = $request->group_display_type;
+                $data['product_created_date'] = $request->product_created_date;
+                $data['product_exp_date'] = $request->product_exp_date;
+                $data['mfr_part_number'] = $request->mfr_part_number;
+                $data['warning'] = $request->warning;
+                $data['manual'] = $request->manual;
+                $data['product_image'] = $request->product_image;
+                $data['product_details'] = $request->product_details;
+                $data['short_description'] = $request->short_description;
+                $data['specifications'] = $request->short_description;
 
-        case('step_4'):
-            $data = $sdata;
-            $data['group_display_type'] = $request->group_display_type;
-            $data['product_created_date'] = $request->product_created_date;
-            $data['mfr_part_number'] = $request->mfr_part_number;
-            $data['warning'] = $request->warning;
-            $data['manual'] = $request->manual;
-            $data['product_image'] = $request->product_image;
-            $data['homepage'] = $request->homepage;
-            $data['module'] = $request->module;
-            $data['shop_module'] = $request->shop_module;
-            $data['fields'] = $request->fields;
-            $data['product_details'] = $request->product_details;
-            $data['short_description'] = $request->short_description;
-            $data['specifications'] = $request->short_description;
-            $request->session()->put('product',  $data);
-            Log::info($sdata);
+                $request->session()->put('product',  $data);
+                Log::info($data);
+
+            $product = Arr::only($data, [
+                'product_type',
+                'name',
+                'sku',
+                'slug',
+                'brand_id',
+                'product_size_id',
+                'product_color_id',
+                'visibility',
+                'top_selling',
+                'stock_avilability',
+                'shipping_type',
+                'flat_rate_value',
+            ]);
+               return Product::create($product);
+            
             $request->session()->forget('product');
-        break;
-
-        // case('step_5'):
-        //     $data = $sdata;
-        //     $data['company'] = $request->company;
-        //     $data['name'] = $request->name;
-        //     $data['vat'] = $request->vat;
-        //     $data['gst'] = $request->gst;
-        //     $data['email'] = $request->email;
-        //     $data['phone'] = $request->phone;
-        //     $request->session()->put('product',  $data);
-        //     Log::info($sdata);
-        // break;
-
-    default:
-        'Empty';
-    }
-        print_r($sdata);
-        
-        //     Product::create($data);
+            // return back();
+        }
+        // print_r($sdata);
+       
 
         
+
+
     }
     /**
      * Display the specified resource.
