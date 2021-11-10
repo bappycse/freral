@@ -43,17 +43,17 @@
                     Product Additional Information
                 </a>
             </li>
-            <li>
+            {{-- <li>
                 <a class="nav-link" href="#step-5">
                     Supplier Information
                 </a>
-            </li>
+            </li> --}}
         </ul>
-        
+
         <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
-                    @csrf
+                    {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_1">
                     <div class="row">
                         <div class="col-md-6">
@@ -70,13 +70,15 @@
                             <input class="form-control" type="text" name="product_slug" id="product_slug" required>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                <option value="0">XL</option>
-                                <option value="1">XXL</option>
+                                @foreach ($sizes as $size)
+                                    <option value="{{ $size->id }}">{{ $size->name }}</option>
+                                @endforeach
                             </select>
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                <option value="0">Red</option>
-                                <option value="1">Green</option>
+                                @foreach ($colors as $color)
+                                    <option value="{{ $color->id }}">{{ $color->name }}</option>
+                                @endforeach
                             </select>
                             <label for="visibility">Visibility</label>
                             <select class="form-control" name="visibility" id="visibility" required>
@@ -118,13 +120,13 @@
                                 @empty
                                 @endforelse
                             </select>
-                            <label for="sub_category">Sub Category</label>
-                            <select class="form-control" name="sub_category" id="sub_category" required>
+                            {{-- <label for="sub_category">Sub Category</label>
+                            <select class="form-control" name="sub_category_id" id="sub_category" required>
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
-                            </select>
-                            <label for="product_kg">Weight (kg)</label>
-                            <input class="form-control" type="text" name="product_kg" id="product_kg">
+                            </select> --}}
+                            {{-- <label for="product_kg">Weight (kg)</label>
+                            <input class="form-control" type="text" name="product_kg" id="product_kg"> --}}
                             <label for="barcode">Barcode Symbology </label>
                             <select class="form-control" name="barcode" id="barcode">
                                 <option value="0">Single</option>
@@ -163,7 +165,7 @@
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
-                    @csrf
+                    {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     <div class="row">
                         <div class="col-md-6">
@@ -183,7 +185,7 @@
             </div>
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
-                    @csrf
+                    {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_3">
                     <div class="row">
                         <div class="col-md-6">
@@ -217,7 +219,7 @@
             </div>
             <div id="step-4" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
-                    @csrf
+                    {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
@@ -228,7 +230,7 @@
                             </select>
                             <label for="product_created_date">Product Created Date</label>
                             <input class="form-control" type="date" name="product_created_date" id="product_created_date">
-                            
+
                             <label for="mfr_part_number">MFR Part Number</label>
                             <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
                             <label for="warning">Warning</label>
@@ -237,7 +239,7 @@
                             <input class="form-control" type="file" name="manual" id="manual">
                             <label for="product_image">Product Image</label>
                             <input class="form-control" type="file" name="product_image" id="product_image">
-                            
+
                             <div class="checkbox">
                                 <label><input type="checkbox" name="homepage" id="homepage" value=""> <strong>Featured (Shop
                                         homepage
@@ -254,7 +256,8 @@
                             </div>
                             <div class="checkbox">
                                 <label>
-                                    <input type="checkbox" name="fields" id="fields" value=""> <strong>Custom Fields</strong>
+                                    <input type="checkbox" name="fields" id="fields" value=""> <strong>Custom
+                                        Fields</strong>
                                 </label>
                             </div>
                         </div>
@@ -271,15 +274,14 @@
 
                 </form>
             </div>
-            <div id="step-5" class="tab-pane" role="tabpanel">
+            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="">
-                    @csrf
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="checkbox">
                                 <label>
-                                    <input type="checkbox" value="" name="variants"> 
+                                    <input type="checkbox" value="" name="variants">
                                     <strong>This product has multiple variants</strong>
                                     e.g. Multiple Sizes and/or Colors
                                 </label>
@@ -316,7 +318,7 @@
                         </div>
                     </div>
                 </form>
-            </div>
+            </div>  --}}
         </div>
     </div>
 
@@ -338,6 +340,30 @@
                 .addClass('btn btn-info')
                 .on('click', function() {
                     //alert('Finish Clicked');
+                    var result = {};
+
+                    $.each($('#step-4 form').serializeArray(), function() {
+
+                        result[this.name] = this.value;
+
+                    });
+                    // console.log(result);
+                    $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.products.store') }}",
+                    data: result,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // alert("successful post");
+                        console.log(res);
+                        /*$("#editPage").jqmHide();*/
+                        // window.location.href = "{{ route('admin.products.create') }}";
+                    }
+                    
+                });
+
                 });
             var btnCancel = $('<button></button>').text('Cancel')
                 .addClass('btn btn-danger')
@@ -441,15 +467,19 @@
                     result[this.name] = this.value;
 
                 });
+                // console.log(result);
 
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
                     url: "{{ route('admin.products.store') }}",
                     data: result,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
                     success: function(res) {
                         // alert("successful post");
-                        console.log(res);
+                        // console.log(res);
                         /*$("#editPage").jqmHide();*/
                     }
                 });
