@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             ProductColorSeeder::class,
             ManufactureCountrySeeder::class,
             ProductAvailabilitySeeder::class,
+            ProductUnitSeeder::class,
             ProductSeeder::class,
             SiteUriSeeder::class,
             WarehouseSeeder::class,

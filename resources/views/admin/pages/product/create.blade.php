@@ -70,16 +70,37 @@
                             <input class="form-control" type="text" name="product_slug" id="product_slug" required>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
+<<<<<<< HEAD
                                 @foreach ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @endforeach
+=======
+                                @forelse ($sizes as $size)
+                                <option value="{{$size->id}}">{{$size->name}}</option>
+                                @empty
+                                    
+                                @endforelse
+                                
+>>>>>>> 5cbe71641e93bdf8ac718364a090cec5184e9642
                             </select>
+                            
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
+<<<<<<< HEAD
                                 @foreach ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
                                 @endforeach
                             </select>
+=======
+                            @forelse ($colors as $color)
+                                <option value="{{$color->id}}">{{$color->name}}</option>
+                            
+                            @empty
+
+                            @endforelse
+                        </select>
+                            
+>>>>>>> 5cbe71641e93bdf8ac718364a090cec5184e9642
                             <label for="visibility">Visibility</label>
                             <select class="form-control" name="visibility" id="visibility" required>
                                 <option value="0">CatalogSearch</option>
@@ -104,8 +125,8 @@
                                 <option value="">Select Category</option>
 
                                 @forelse($catgories as $category)
-                                    {{-- <option value="{{ $category->id }}"> <strong>
-                                        {{ Str::upper($category->name) }}</strong></option> --}}
+                                    <option value="{{ $category->id }}"> <strong>
+                                        {{ Str::upper($category->name) }}</strong></option>
 
                                     <optgroup label="Sub For {{ Str::upper($category->name) }}">
 
@@ -155,9 +176,12 @@
                             </select>
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country" id="manufacture_country" required>
-                                <option value="0">Bangladesh</option>
-                                <option value="1">India</option>
-                                <option value="2">England</option>
+                                @forelse ($m_countries as $m_country)
+                                    
+                                <option value="{{$m_country->id}}">{{$m_country->name}}</option>
+                                @empty
+                                    
+                                @endforelse
                             </select>
                         </div>
                     </div>

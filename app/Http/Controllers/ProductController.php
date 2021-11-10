@@ -118,37 +118,6 @@ class ProductController extends Controller
         //     Log::info($sdata);
         // break;
 
-<<<<<<< HEAD
-            if($request->step === 'step_3')
-            {
-                $data['unit'] = $request->unit;
-                $data['sale_unit'] = $request->sale_unit;
-                $data['purchase_unit'] = $request->purchase_unit;
-                $data['product_cost'] = $request->product_cost;
-                $data['product_price'] = $request->product_price;
-                $data['promotion'] = $request->promotion;
-            }
-        //     if($request->step === 'step_4')
-        //     {
-        //         $data['tax'] = $request->tax;
-        //         $data['method'] = $request->method;
-        //         $data['alert'] = $request->method;
-        //         $data['product_image'] = $request->product_image;
-        //         $data['product_gallery_image'] = $request->product_gallery_image;
-        //         $data['homepage'] = $request->homepage;
-        //         $data['module'] = $request->module;
-        //         $data['shop_module'] = $request->shop_module;
-        //         $data['fields'] = $request->fields;
-        //         $data['product_details'] = $request->product_details;
-        //         $data['product_details_for_invoice'] = $request->product_details_for_invoice;
-        //    }
-        //    if($request->step === 'step_5')
-        //    {
-        //     $data['variants'] = $request->variants;
-        //     $data['supplier'] = $request->supplier;
-        //    }
-        print_r($sdata);
-=======
         // case('step_5'):
         //     $data = $sdata;
         //     $data['company'] = $request->company;
@@ -166,7 +135,6 @@ class ProductController extends Controller
     }
         print_r($sdata);
         
->>>>>>> c728cc756c09918ec4936e885809a233381c6b94
         //     Product::create($data);
 
 
