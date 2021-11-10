@@ -104,7 +104,7 @@ class ProductController extends Controller
         //     $data['variants'] = $request->variants;
         //     $data['supplier'] = $request->supplier;
         //    }
-        return  $sdata;
+        print_r($sdata);
         //     Product::create($data);
 
 
