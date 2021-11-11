@@ -15,7 +15,7 @@ class CreateProductAvailabilitiesTable extends Migration
     {
         Schema::create('product_availabilities', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('title');
             $table->boolean('status')->default(1);
             $table->integer('created_by');
             $table->integer('updated_by');

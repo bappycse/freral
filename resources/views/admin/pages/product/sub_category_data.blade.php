@@ -2,11 +2,13 @@
 
 <select class="form-control" name="sub_category_id" id="sub_category" required>
 
-    <option value="0">Single</option>
+    <option value="">Select One</option>
     @if ($subcategories)
-        @foreach ($subcategories as $item)
-        <option value="0">{{ $item->name }}</option>
-        @endforeach
+        @forelse ($subcategories as $item)
+        <option value="{{ $item->id }}">{{ $item->name }}</option>
+        @empty
+        <option value="">Data Not Found!</option>
+        @endforelse
     @endif
    
 </select>
