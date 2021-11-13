@@ -17,10 +17,10 @@ class CreateProductsTable extends Migration
             $table->id();
             // 1st step 
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
-            $table->foreignId('product_size_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('product_color_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('manufacture_country_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('product_availability_id')->nullable()->constrained()->onDelete('cascade'); 
+            $table->foreignId('product_size_id')->nullable()->constrained('product_sizes')->onDelete('cascade');
+            $table->foreignId('product_color_id')->nullable()->constrained('product_colors')->onDelete('cascade');
+            $table->foreignId('manufacture_country_id')->nullable()->constrained('manufacture_countries')->onDelete('cascade');
+            $table->foreignId('product_availability_id')->nullable()->constrained('product_availabilities')->onDelete('cascade'); 
             //product_availability mean product available time for upcomming product 
 
             $table->integer('product_type')->default(1);
@@ -45,7 +45,7 @@ class CreateProductsTable extends Migration
             $table->string('height')->nullable();
             $table->integer('tax_rate')->nullable();
             $table->integer('featured')->nullable();
-            $table->integer('hsn_code')->nullable();
+            $table->string('hsn_code')->nullable();
 
             // 4th step 
             $table->enum('visibility', ['CatalogSearch', 'Catalog'])->default('CatalogSearch');

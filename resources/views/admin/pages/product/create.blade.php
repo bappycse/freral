@@ -154,13 +154,14 @@
                                 <option value="no free shipping">no free shipping</option>
                             </select>
                             <label for="flat_rate_value">Flat Rate Value</label>
-                            <input class="form-control" type="number" min="1" name="flat_rate_value" id="flat_rate_value" placeholder="(if shipping type is flat rate)">
+                            <input class="form-control" type="number" min="1" name="flat_rate_value" id="flat_rate_value"
+                                placeholder="(if shipping type is flat rate)">
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
                                 <option value="0">Select One</option>
                                 @forelse ($product_availability as $iten)
-                                <option value="{{ $iten->id }}">{{ $iten->title }}</option>
+                                    <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
 
                                 @endforelse
@@ -370,7 +371,7 @@
                                 <label><input type="checkbox" name="hide_shop" value=""> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
-                            
+
                         </div>
                         <div class="col-md-6">
                             <label for="method">Description</label>
@@ -456,7 +457,7 @@
                     var result = {};
 
                     $.each($('#step-4 form').serializeArray(), function() {
-
+                       
                         result[this.name] = this.value;
 
                     });
@@ -486,6 +487,7 @@
             // Step show event
             $("#smartwizard #smartwizard2").on("showStep", function(e, anchorObject, stepNumber, stepDirection,
                 stepPosition) {
+                    
                 $("#prev-btn").removeClass('disabled');
                 $("#next-btn").removeClass('disabled');
                 if (stepPosition === 'first') {

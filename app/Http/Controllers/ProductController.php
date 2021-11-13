@@ -132,7 +132,7 @@ class ProductController extends Controller
                 $data = NULL;
         }
 
-        print_r($sdata);
+        // print_r($sdata);
 
         // return $sdata;
         //     Product::create($data);
@@ -168,7 +168,7 @@ class ProductController extends Controller
                 
                 Log::info($data);
 
-            $product = Arr::only($data, [
+           return $product = Arr::only($data, [
                 'product_type',
                 'name',
                 'sku',
@@ -176,14 +176,41 @@ class ProductController extends Controller
                 'brand_id',
                 'product_size_id',
                 'product_color_id',
-                'visibility',
+                'manufacture_country_id',
                 'top_selling',
+                'stock_aleart',
+                'product_availability_id',
                 'stock_avilability',
                 'shipping_type',
                 'flat_rate_value',
+
+                'product_unit_id',
+                'weight',
+                'length',
+                'width',
+                'height',
+                'tax_rate',
+                'featured',
+                'hsn_code',
+
+                'visibility',
+                'group_display_type',
+                'product_created_date',
+                'product_exp_date',
+                'mfr_part_number',
+                'description',
+                'short_description',
+                'specifications',
+                'warning',
+
             ]);
-               return Product::create($product);
-            
+           
+            $category = Arr::only($data, [
+                'category_id',
+            ]);
+
+                $saved_product=Product::create($product);
+                // $saved_product->categories()->attach($category);
             $request->session()->forget('product');
             // return back();
         }
