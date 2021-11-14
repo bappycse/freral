@@ -37,6 +37,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/test', function () {
+    return view('admin.pages.product.print_barcodes');
+});
+
 require __DIR__ . '/auth.php';
 
 // Products

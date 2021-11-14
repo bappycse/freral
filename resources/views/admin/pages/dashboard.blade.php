@@ -4,6 +4,16 @@ Azan Wholesale
 @endsection
 @section('content')
 <div class="row">
+    <div class="col-sm-12 col-md-12">
+        <ul class="breadcrumb">
+            <li class="active">Dashboard</li>
+            <li class="right_log hidden-xs">
+                Your IP Address 127.0.0.1 <span class='hidden-sm'>( Last login at:
+                    27/09/2021 10:07 IP: 103.98.206.78 )</span> </li>
+        </ul>
+    </div>
+</div>
+<div class="row">
     <div class="col-lg-12">
         <div class="alert alert-success">
             <button data-dismiss="alert" class="close" type="button">×</button>
