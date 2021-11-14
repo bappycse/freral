@@ -244,80 +244,54 @@ Expenses
                 @csrf
                 <div class="modal-body mx-3">
                     <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="name">Category Name</label>
-                        <input type="text" id="name" name="name" class="form-control validate" required>
+                        <label data-error="wrong" data-success="right" for="date" >Date</label>
+                        <input type="date" id="date" name="date" class="form-control validate" required>
                     </div>
 
                     <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="slug">Slug</label>
-                        <input type="text" id="slug" name="slug" class="form-control validate" required>
-                        @error('slug')
-                            <div class="alert alert-danger">{{ $message }}</div>
-                        @enderror
+                        <label data-error="wrong" data-success="right" for="reference">Reference</label>
+                        <input type="text" id="reference" name="reference" class="form-control validate" required>
                     </div>
 
-                    <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
-                            Description</label>
-                        <input type="text" id="cover_photo_description" name="cover_photo_description"
-                            class="form-control validate">
-                    </div>
-
-                    <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo</label>
-                        <input type="file" value="" id="cover_photo" name="cover_photo" class="form-control validate">
-                    </div>
-                    <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="banner_photo_description">Banner
-                            Description</label>
-                        <input type="text" id="banner_photo_description" name="banner_photo_description"
-                            class="form-control validate">
-                    </div>
-                    <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo</label>
-                        <input type="file" value="" id="banner_photo" name="banner_photo" class="form-control validate">
-                    </div>
                     <div class="md-form mb-4">
                         <label for="parent_id">Parent Category</label>
-                        {{-- <select id="parent_id" name="parent_id" class="form-control">
-                            <option disabled selected>Select Category</option>
-                            @foreach ($parent_categories as $parent_category)
+                        <select id="parent_id" name="parent_id" class="form-control">
+                            <option >Select Category</option>
+                            <option >Select Category</option>
+                            <option >Select Category</option>
+                            <option >Select Category</option>
+                            {{-- @foreach ($parent_categories as $parent_category)
                                 <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
                                 </option>
-                            @endforeach
+                            @endforeach --}}
 
-                        </select> --}}
+                        </select>
+                     </div>
+                     <div class="md-form mb-4">
+                        <label for="parent_id">Warehouse</label>
+                        <select id="parent_id" name="parent_id" class="form-control">
+                            <option >Select Warehouse</option>
+                            <option >Select Warehouse</option>
+                            <option >Select Warehouse</option>
+                            <option >Select Warehouse</option>
+                            {{-- @foreach ($parent_categories as $parent_category)
+                                <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
+                                </option>
+                            @endforeach --}}
 
-                        {{-- <select name="parent_id" class="form-control">
-                            <option value="">Select Category</option>
-
-                            @forelse($parent_categories as $category)
-                                <option value="{{ $category->id }}"> <strong>
-                                        {{ Str::upper($category->name) }}</strong></option>
-
-                                <optgroup label="Sub For {{ Str::upper($category->name) }}">
-
-                                    @forelse($category->subcategories as $subcategory)
-
-                                        <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
-                                        </option>
-                                    @empty
-                                    @endforelse
-                                </optgroup>
-
-                            @empty
-                            @endforelse
-
-                        </select> --}}
-
-
+                        </select>
+                     </div>
+                     <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="amount">Amount</label>
+                        <input type="text" id="amount" name="amount" class="form-control validate" required>
                     </div>
                     <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
-                        <select id="top_menu" name="top_menu" class="form-control">
-                            <option value="0" selected>No</option>
-                            <option value="1">Yes</option>
-                        </select>
+                        <label data-error="wrong" data-success="right" for="attachment">Attachment</label>
+                        <input type="file" value="" id="attachment" name="attachment" class="form-control validate">
+                    </div>
+                    <label data-error="wrong" data-success="right" for="note">Note</label>
+                    <div class="md-form mb-4">
+                            <textarea class="form-control" name="note" id="note" cols="75" rows="10"></textarea>
                     </div>
 
                 </div>
