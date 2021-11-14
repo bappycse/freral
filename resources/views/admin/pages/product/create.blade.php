@@ -105,7 +105,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="category_id">Category</label>
-                                    <select class="form-control" name="category_id" multiple="multiple" id="category_id"
+                                    <select class="form-control" name="category_id"  id="category_id"
                                         required>
 
                                         <option value="">Select Category</option>
