@@ -3,7 +3,14 @@
     Special Category List
 @endsection
 @section('content')
-
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <ul class="breadcrumb">
+            <li><a href="#">Home</a></li><li><a href="#">Special Category</a></li><li class="active">Special Category List</li><li class="right_log hidden-xs">
+                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
+        </ul>
+    </div>
+</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Categories
