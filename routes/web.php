@@ -65,7 +65,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Calender
     Route::resource('calendar', CalendarController::class);
 
-
     // System Settings
     Route::group(['prefix' => 'system_settings'], function () {
 
@@ -94,6 +93,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('customers', CustomerController::class);
         Route::resource('suppliers', SupplierController::class);
     });
+
     // Product
     Route::get('product_list', [SupplierController::class, 'product_list'])->name('product_list');
 
