@@ -15,7 +15,8 @@ class QuoteController extends Controller
      */
     public function index()
     {
-        return $quotes = ProductWishlist::all();
+        // return $quotes = ProductWishlist::all();
+        return view('admin.pages.quotation.quotes');
     }
 
     /**
@@ -25,7 +26,7 @@ class QuoteController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.pages.quotation.add');
     }
 
     /**
