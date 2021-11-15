@@ -38,7 +38,7 @@ Route::get('/', function () {
 });
 
 Route::get('/test', function () {
-    return view('admin.pages.transfers.transfers');
+    return view('admin.pages.quotation.quotes');
 });
 
 require __DIR__ . '/auth.php';
