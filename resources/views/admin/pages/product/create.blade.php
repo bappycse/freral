@@ -12,9 +12,9 @@
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />F
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />
 
 @endpush
 @section('content')
@@ -104,7 +104,7 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id" multiple="" id="category_id" required>
+                            <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
 
                                 <option value="">Select Category&hellip;</option>
 
@@ -196,8 +196,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="warehouse">Warehouse</label>
-                                    <select class="form-control" name="warehouse_id" id="warehouse"
-                                        required>
+                                    <select class="form-control" name="warehouse_id" id="warehouse" required>
                                         @forelse ($warehouses as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }} ({{ $item->type }})
                                             </option>
@@ -208,33 +207,32 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="quantity">Quantity</label>
-                                    <input class="form-control" type="number" min="1" name="quantity"
-                                        id="quantity" required>
+                                    <input class="form-control" type="number" min="1" name="quantity" id="quantity"
+                                        required>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="price">Price</label>
-                                    <input class="form-control" type="number" min="1" name="price"
-                                        id="price" required>
+                                    <input class="form-control" type="number" min="1" name="price" id="price" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="offer_price">Offer Price</label>
-                                    <input class="form-control" type="number" min="1" name="offer_price"
-                                        id="offer_price" required>
+                                    <input class="form-control" type="number" min="1" name="offer_price" id="offer_price"
+                                        required>
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="offer_start_date">Offer Start Date</label>
-                                    <input class="form-control" type="date" name="offer_start_date"
-                                        id="offer_start_date" required>
+                                    <input class="form-control" type="date" name="offer_start_date" id="offer_start_date"
+                                        required>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="offer_end_date">Offer End Date</label>
-                                    <input class="form-control" type="date" name="offer_end_date"
-                                        id="offer_end_date" required>
+                                    <input class="form-control" type="date" name="offer_end_date" id="offer_end_date"
+                                        required>
                                 </div>
                             </div>
 
