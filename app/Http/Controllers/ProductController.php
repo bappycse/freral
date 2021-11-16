@@ -86,7 +86,7 @@ class ProductController extends Controller
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
                 $data['category_id'] = $request->category_id;
-                // Log::info($request->category_id);
+                Log::info($request->all());
 
                 $request->session()->put('product', $data);
                 break;
