@@ -176,8 +176,6 @@ class SupplierController extends Controller
         Supplier::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
     }
-    public function product_list()
-    {
-        return view('admin.pages.people.supplier.list');
-    }
+
+    
 }

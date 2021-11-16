@@ -13,7 +13,7 @@ class ReturnController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.pages.returns.index');
     }
 
     /**
@@ -80,5 +80,10 @@ class ReturnController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function returnAdd()
+    {
+        return view('admin.pages.returns.add');
     }
 }

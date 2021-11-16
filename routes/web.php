@@ -20,6 +20,7 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
+use App\Http\Controllers\SaleController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,15 +54,6 @@ require __DIR__ . '/reports.php';
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-
-    // Quotations
-    Route::resource('quotes', QuoteController::class);
-
-    // Transfers
-    Route::resource('transfers', TransferController::class);
-
-    // Returns
-    Route::resource('returns', ReturnController::class);
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
@@ -98,8 +90,20 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('suppliers', SupplierController::class);
     });
 
-    // Product
-    Route::get('product_list', [SupplierController::class, 'product_list'])->name('product_list');
+
+    //Sales
+    Route::group(['prefix' => 'sales'], function () {
+
+        Route::get('list', [SaleController::class, 'index'])->name('sales.index');
+        Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
+        Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
+        Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+    });
+
+    
+    // Returns
+        Route::resource('returns', ReturnController::class);
+        Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
 
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {

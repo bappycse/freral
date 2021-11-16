@@ -101,7 +101,7 @@
 
 
                                                 <a class="tip" title=""
-                                                    href="{{ route('admin.product_list') }}"
+                                                    href="#"
                                                     data-original-title="List Products">
 
                                                     <i class="fa fa-list"> </i>

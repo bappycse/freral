@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
-use App\Models\ProductWishlist;
 use Illuminate\Http\Request;
 
-class QuoteController extends Controller
+class SaleController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,7 +13,7 @@ class QuoteController extends Controller
      */
     public function index()
     {
-        return $quotes = ProductWishlist::all();
+        return view('admin.pages.sales.index');
     }
 
     /**
@@ -82,5 +80,20 @@ class QuoteController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function salesAdd()
+    {
+        return view('admin.pages.sales.add');
+    }
+
+    public function deliveries()
+    {
+        return view('admin.pages.sales.delivery');
+    }
+    
+    public function giftCard()
+    {
+        return view('admin.pages.sales.giftcard');
     }
 }
