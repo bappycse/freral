@@ -11,20 +11,13 @@
     <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />
 
 @endpush
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Products</a></li><li class="active">Add Products</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
-    </div>
-</div>
     <div class="box-header">
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
@@ -110,36 +103,35 @@
                         </div>
 
                         <div class="col-md-6">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="category_id">Category</label>
-                                    <select class="form-control" name="category_id"  id="category_id"
-                                        required>
+                            <label for="category_id">Category</label>
+                            <select class="form-control" name="category_id[]" multiple="" id="category_id"
+                                required>
 
-                                        <option value="">Select Category</option>
+                                <option value="">Select Category&hellip;</option>
 
-                                        @forelse($catgories as $category)
-                                            <option value="{{ $category->id }}"> <strong>
-                                                    {{ Str::upper($category->name) }}</strong></option>
+                                @forelse($catgories as $category)
+                                    <option value="{{ $category->id }}"> <strong>
+                                            {{ Str::upper($category->name) }}</strong></option>
 
-                                            <optgroup label="Sub For {{ Str::upper($category->name) }}">
+                                    {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
-                                                @forelse($category->subcategories as $subcategory)
+                                    @forelse($category->subcategories as $subcategory)
 
-                                                    <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
-                                                    </option>
-                                                @empty
-                                                @endforelse
-                                            </optgroup>
-
+                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}</option>
+                                        @forelse($subcategory->subcategories as $subsubcategory)
+                                            <option value="{{ $subsubcategory->id }}">&#10145; &#10145; {{ $subsubcategory->name }}
+                                            </option>
                                         @empty
                                         @endforelse
-                                    </select>
-                                </div>
-                                <div class="col-md-6" id="response">
+                                    @empty
+                                    @endforelse
+                                    {{-- </optgroup> --}}
 
-                                </div>
-                            </div>
+                                @empty
+                                @endforelse
+                            </select>
+
+                            {{-- <div class="col-md-6" id="response"></div> --}}
 
 
                             <label for="bar_code">Barcode Symbology </label>
@@ -465,7 +457,7 @@
                     var result = {};
 
                     $.each($('#step-4 form').serializeArray(), function() {
-                       
+
                         result[this.name] = this.value;
 
                     });
@@ -495,7 +487,7 @@
             // Step show event
             $("#smartwizard #smartwizard2").on("showStep", function(e, anchorObject, stepNumber, stepDirection,
                 stepPosition) {
-                    
+
                 $("#prev-btn").removeClass('disabled');
                 $("#next-btn").removeClass('disabled');
                 if (stepPosition === 'first') {
@@ -615,32 +607,60 @@
         });
     </script>
     <script>
+        $("#category_id").select2();
+
+        let optgroupState = {};
+
+        $("body").on('click', '.select2-container--open .select2-results__group', function() {
+            $(this).siblings().toggle();
+            let id = $(this).closest('.select2-results__options').attr('id');
+            let index = $('.select2-results__group').index(this);
+            optgroupState[id][index] = !optgroupState[id][index];
+        })
+
+        $('#category_id').on('select2:open', function() {
+            $('.select2-dropdown--below').css('opacity', 0);
+            setTimeout(() => {
+                let groups = $('.select2-container--open .select2-results__group');
+                let id = $('.select2-results__options').attr('id');
+                if (!optgroupState[id]) {
+                    optgroupState[id] = {};
+                }
+                $.each(groups, (index, v) => {
+                    optgroupState[id][index] = optgroupState[id][index] || false;
+                    optgroupState[id][index] ? $(v).siblings().show() : $(v).siblings().hide();
+                })
+                $('.select2-dropdown--below').css('opacity', 1);
+            }, 0);
+        })
+    </script>
+    <script>
         // $("#category_id").select2();
         // $("body").on('click', '.select2-results__group', function() {
         //     $(this).siblings().toggle();
         // })
 
         // call for sub category
-        $('#category_id').change(function() {
-            onCompanyChange();
-        });
+        // $('#category_id').change(function() {
+        //     onCompanyChange();
+        // });
 
-        function onCompanyChange() {
-            var category_id = $("#category_id option:selected").val();
-            console.log(category_id);
-            $.ajax({
-                type: "GET",
-                url: "{{ route('admin.product.getsubcate') }}",
-                data: {
-                    id: category_id
-                }
-            }).done(function(data) {
-                console.log(data);
-                $("#response").html(data.html);
-                $('#category_id').change(function() {
-                    onCompanyChange()
-                });
-            });
-        }
+        // function onCompanyChange() {
+        //     var category_id = $("#category_id option:selected").val();
+        //     console.log(category_id);
+        //     $.ajax({
+        //         type: "GET",
+        //         url: "{{ route('admin.product.getsubcate') }}",
+        //         data: {
+        //             id: category_id
+        //         }
+        //     }).done(function(data) {
+        //         console.log(data);
+        //         $("#response").html(data.html);
+        //         $('#category_id').change(function() {
+        //             onCompanyChange()
+        //         });
+        //     });
+        // }
     </script>
 @endpush

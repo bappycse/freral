@@ -85,11 +85,10 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                if ($request->sub_category_id) {
-                    $data['category_id'] = $request->sub_category_id; 
-                }else{
+                
+                    
                     $data['category_id'] = $request->category_id;
-                }
+                    // Log::info($request->category_id);
 
                 $request->session()->put('product', $data);
                 break;
