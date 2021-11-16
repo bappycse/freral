@@ -104,7 +104,7 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id" multiple="" id="category_id" required>
+                            <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
 
                                 <option value="">Select Category&hellip;</option>
 
@@ -452,16 +452,16 @@
 
             // Toolbar extra buttons
             var btnFinish = $('<button></button>').text('Finish')
-                .addClass('btn btn-info')
+                .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    var result = {};
+                    var result = $('#step-4 form').serialize();
 
-                    $.each($('#step-4 form').serializeArray(), function() {
+                    // $.each($('#step-4 form').serializeArray(), function() {
 
-                        result[this.name] = this.value;
+                    //     result[this.name] = this.value;
 
-                    });
+                    // });
                     // console.log(result);
                     $.ajax({
                         type: "POST",
@@ -575,13 +575,21 @@
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
-                var result = {};
+                if (window.location.hash.substr(1) === 'step-3') {
+                    $(".btn-finish").removeClass('disabled');
+                } else {
+                    $(".btn-finish").addClass('disabled');
+                }
 
-                $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
 
-                    result[this.name] = this.value;
+                var result = $('#step-' + stepIndex + ' form').serialize();
 
-                });
+                // $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
+
+                //     result[this.name] = this.value;
+
+                // });
+
 
                 // Ajax call to fetch your content
                 $.ajax({
