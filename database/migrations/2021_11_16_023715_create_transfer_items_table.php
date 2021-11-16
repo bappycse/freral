@@ -19,7 +19,7 @@ class CreateTransferItemsTable extends Migration
             $table->foreignId('product_id')->nullable()->constrained('products')->onDelete('cascade');
             $table->foreignId('product_unit_id')->nullable()->constrained('product_units')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
-            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
+            // $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
             $table->string('tax')->nullable();
             $table->decimal('item_tax')->nullable();
             $table->decimal('net_unit_cost')->nullable();

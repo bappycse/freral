@@ -50,15 +50,15 @@ class ProductController extends Controller
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
-        return view('admin.pages.product.create', compact('brands', 'catgories', 'product', 'colors', 'sizes', 'm_countries','warehouses','product_units','product_availability'));
+        return view('admin.pages.product.create', compact('brands', 'catgories', 'product', 'colors', 'sizes', 'm_countries', 'warehouses', 'product_units', 'product_availability'));
     }
 
     public function getSubCategories(Request $request)
     {
         if ($request->ajax()) {
             $id = $request->id;
-              $subcategories = Category::where('parent_id',$id)->get();
-            $view = view('admin.pages.product.sub_category_data',compact('subcategories'))->render();
+            $subcategories = Category::where('parent_id', $id)->get();
+            $view = view('admin.pages.product.sub_category_data', compact('subcategories'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -85,10 +85,8 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                
-                    
-                    $data['category_id'] = $request->category_id;
-                    // Log::info($request->category_id);
+                $data['category_id'] = $request->category_id;
+                // Log::info($request->category_id);
 
                 $request->session()->put('product', $data);
                 break;
@@ -134,7 +132,6 @@ class ProductController extends Controller
         // print_r($sdata);
 
         // return $sdata;
-        //     Product::create($data);
 
 
     }
@@ -151,23 +148,23 @@ class ProductController extends Controller
 
         if ($request->step == 'step_4') {
             $data = $sdata;
-                $data['visibility'] = $request->visibility;
-                $data['group_display_type'] = $request->group_display_type;
-                $data['product_created_date'] = $request->product_created_date;
-                $data['product_exp_date'] = $request->product_exp_date;
-                $data['mfr_part_number'] = $request->mfr_part_number;
+            $data['visibility'] = $request->visibility;
+            $data['group_display_type'] = $request->group_display_type;
+            $data['product_created_date'] = $request->product_created_date;
+            $data['product_exp_date'] = $request->product_exp_date;
+            $data['mfr_part_number'] = $request->mfr_part_number;
 
-                $data['description'] = $request->description;
-                $data['short_description'] = $request->short_description;
-                $data['specifications'] = $request->specifications;
-                $data['warning'] = $request->warning;
+            $data['description'] = $request->description;
+            $data['short_description'] = $request->short_description;
+            $data['specifications'] = $request->specifications;
+            $data['warning'] = $request->warning;
 
-                // $data['manual'] = $request->manual;
-                // $data['product_image'] = $request->product_image;
-                
-                Log::info($data);
+            // $data['manual'] = $request->manual;
+            // $data['product_image'] = $request->product_image;
 
-           return $product = Arr::only($data, [
+            Log::info($data);
+
+            $product = Arr::only($data, [
                 'product_type',
                 'name',
                 'sku',
@@ -203,20 +200,37 @@ class ProductController extends Controller
                 'warning',
 
             ]);
-           
+
             $category = Arr::only($data, [
                 'category_id',
             ]);
+            
+             $price = Arr::only($data, [
+                'warehouse_id',
+                'price',
+                'offer_price',
+                'quantity',
+                'offer_start_date',
+                'offer_end_date',
+                'tier_price_one',
+                'tier_quantity_one_',
+                'tier_price_two',
+                'tier_quantity_two',
+                'tier_price_three',
+                'tier_quantity_three',
+            ]);
 
-                $saved_product=Product::create($product);
-                // $saved_product->categories()->attach($category);
+            $saved_product = Product::create($product);
+            $saved_product->categories()->attach($category);
+            $saved_product->productPrices()->createMany($price);
+
             $request->session()->forget('product');
             // return back();
         }
         // print_r($sdata);
-       
 
-        
+
+
 
 
     }

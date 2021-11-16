@@ -73,7 +73,7 @@
                             <input class="form-control" type="text" name="slug" id="slug" required>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                <option value="">Select One</option>
+                                {{-- <option value="">Select One</option> --}}
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
@@ -84,7 +84,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                <option value="">Select One</option>
+                                {{-- <option value="">Select One</option> --}}
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
@@ -104,8 +104,7 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id[]" multiple="" id="category_id"
-                                required>
+                            <select class="form-control" name="category_id" multiple="" id="category_id" required>
 
                                 <option value="">Select Category&hellip;</option>
 
@@ -117,9 +116,11 @@
 
                                     @forelse($category->subcategories as $subcategory)
 
-                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}</option>
+                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
+                                        </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
-                                            <option value="{{ $subsubcategory->id }}">&#10145; &#10145; {{ $subsubcategory->name }}
+                                            <option value="{{ $subsubcategory->id }}">&#10145; &#10145;
+                                                {{ $subsubcategory->name }}
                                             </option>
                                         @empty
                                         @endforelse
@@ -159,7 +160,7 @@
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
-                                <option value="0">Select One</option>
+                                {{-- <option value="0">Select One</option> --}}
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
@@ -188,100 +189,100 @@
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
-                    @forelse ($warehouses as $item)
-                        <div class="row">
-                            <div class="col-md-6">
 
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="warehouse_id"
-                                            id="warehouse_{{ $item->id }}" required>
+                    <div class="row">
+                        <div class="col-md-6">
 
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="warehouse">Warehouse</label>
+                                    <select class="form-control" name="warehouse_id" id="warehouse"
+                                        required>
+                                        @forelse ($warehouses as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }} ({{ $item->type }})
                                             </option>
+                                        @empty
 
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control" type="number" min="1" name="quantity"
-                                            id="quantity_{{ $item->id }}" required>
-                                    </div>
+                                        @endforelse
+                                    </select>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control" type="number" min="1" name="price"
-                                            id="price_{{ $item->id }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                        <input class="form-control" type="number" min="1" name="offer_price"
-                                            id="offer_price_{{ $item->id }}" required>
-                                    </div>
+                                <div class="col-md-6">
+                                    <label for="quantity">Quantity</label>
+                                    <input class="form-control" type="number" min="1" name="quantity"
+                                        id="quantity" required>
                                 </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
-                                        <input class="form-control" type="date" name="offer_start_date"
-                                            id="offer_start_date_{{ $item->id }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                        <input class="form-control" type="date" name="offer_end_date"
-                                            id="offer_end_date_{{ $item->id }}" required>
-                                    </div>
-                                </div>
-
                             </div>
-                            <div class="col-md-6">
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one"
-                                            id="tier_price_one_{{ $item->id }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" name="tier_quantity_one"
-                                            id="tier_quantity_one_{{ $item->id }}" required>
-                                    </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="price">Price</label>
+                                    <input class="form-control" type="number" min="1" name="price"
+                                        id="price" required>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two"
-                                            id="tier_price_two_{{ $item->id }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two"
-                                            id="tier_quantity_two_{{ $item->id }}" required>
-                                    </div>
+                                <div class="col-md-6">
+                                    <label for="offer_price">Offer Price</label>
+                                    <input class="form-control" type="number" min="1" name="offer_price"
+                                        id="offer_price" required>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three"
-                                            id="tier_price_three_{{ $item->id }}" required>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three"
-                                            id="tier_quantity_three_{{ $item->id }}" required>
-                                    </div>
-                                </div>
-
-
                             </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_start_date">Offer Start Date</label>
+                                    <input class="form-control" type="date" name="offer_start_date"
+                                        id="offer_start_date" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_end_date">Offer End Date</label>
+                                    <input class="form-control" type="date" name="offer_end_date"
+                                        id="offer_end_date" required>
+                                </div>
+                            </div>
+
                         </div>
-                        <hr style="border: solid 1px black;">
-                    @empty
+                        <div class="col-md-6">
 
-                    @endforelse
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_one">Tier Price One</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_one"
+                                        id="tier_price_one" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_one">Tier Quantity One</label>
+                                    <input class="form-control" type="number" name="tier_quantity_one"
+                                        id="tier_quantity_one" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_two">Tier Price Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_two"
+                                        id="tier_price_two" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_two">Tier Quantity Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_two"
+                                        id="tier_quantity_two" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_three">Tier Price Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_three"
+                                        id="tier_price_three" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_three">Tier Quantity Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_three"
+                                        id="tier_quantity_three" required>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <hr style="border: solid 1px black;">
+
                 </form>
             </div>
             <div id="step-3" class="tab-pane" role="tabpanel">
@@ -292,7 +293,7 @@
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
                             <select class="form-control" name="product_unit_id" id="unit" required>
-                                <option value="0">Select One</option>
+                                {{-- <option value="0">Select One</option> --}}
 
                                 @forelse ($product_units as $item)
                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -581,7 +582,6 @@
                     result[this.name] = this.value;
 
                 });
-                console.log(stepIndex);
 
                 // Ajax call to fetch your content
                 $.ajax({
@@ -593,7 +593,7 @@
                     },
                     success: function(res) {
                         // alert("successful post");
-                        console.log(res);
+                        // console.log(res);
                         /*$("#editPage").jqmHide();*/
                     }
                 });

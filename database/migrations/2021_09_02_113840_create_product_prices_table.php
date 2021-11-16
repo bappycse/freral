@@ -29,8 +29,8 @@ class CreateProductPricesTable extends Migration
             $table->integer('tier_price_three')->nullable();
             $table->integer('tier_quantity_three')->nullable();
             $table->boolean('status')->default(1);
-            $table->integer('created_by');
-            $table->integer('updated_by');
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
