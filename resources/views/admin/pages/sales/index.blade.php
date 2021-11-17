@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-Product List
+Sales List
 @endsection
 @section('content')
 <div class="row">

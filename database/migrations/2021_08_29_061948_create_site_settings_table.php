@@ -20,8 +20,8 @@ class CreateSiteSettingsTable extends Migration
             $table->string('slug')->unique();
             $table->integer('position');
             $table->boolean('status')->default(1);
-            $table->integer('created_by');
-            $table->integer('updated_by');
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

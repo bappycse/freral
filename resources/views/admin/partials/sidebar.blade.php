@@ -352,12 +352,12 @@
                         </a>
                     </li>
                     <li id="system_settings_expense_categories">
-                        <a href="admin/system_settings/expense_categories">
+                        <a href="{{route('admin.expense_categories.index')}}">
                             <i class="fa fa-folder-open"></i><span class="text"> Expense Categories</span>
                         </a>
                     </li>
                     <li id="system_settings_units">
-                        <a href="admin/system_settings/units">
+                        <a href="{{route('admin.units.index')}}">
                             <i class="fa fa-wrench"></i><span class="text"> Units</span>
                         </a>
                     </li>
@@ -421,7 +421,7 @@
                 </a>
                 <ul>
                     <li id="reports_index">
-                        <a href="{{ route('admin.reports.index') }}">
+                        <a href="#">
                             <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                         </a>
                     </li>

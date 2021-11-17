@@ -7,12 +7,12 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EuTubeController;
+use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\ProductUnitController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
@@ -21,6 +21,7 @@ use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\SaleController;
+use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,7 +48,8 @@ require __DIR__ . '/auth.php';
 // Products
 require __DIR__ . '/product.php';
 // Reports 
-require __DIR__ . '/reports.php';
+
+// require __DIR__ . '/reports.php';
 // Frontend
 
 
@@ -79,6 +81,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('logo', LogoController::class);
         Route::resource('promo', PromoadsController::class);
+        Route::resource('expense_categories', ExpenseCategoryController::class);
+        Route::resource('units', ProductUnitController::class);
+
     });
     
     // People
