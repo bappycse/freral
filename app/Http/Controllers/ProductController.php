@@ -85,28 +85,45 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $data['category_id'] = $request->category_id;
-                Log::info($request->all());
+                $cc=[];
+                foreach ($request->category_id as $key => $value) {
+                    $category=[
+                        'category_id'=>$request->category_id[$key],
+                    ];
+                    array_push($cc,$category);
+                }
+                $data['categories']=$cc;
+
+                // Log::info($data);
 
                 $request->session()->put('product', $data);
                 break;
 
             case ('step_2'):
                 $data = $sdata;
-                $data['warehouse_id'] = $request->warehouse_id;
-                $data['price'] = $request->price;
-                $data['offer_price'] = $request->offer_price;
-                $data['quantity'] = $request->quantity;
-                $data['offer_start_date'] = $request->offer_start_date;
-                $data['offer_end_date'] = $request->offer_end_date;
-
-                $data['tier_price_one'] = $request->tier_price_one;
-                $data['tier_quantity_one_'] = $request->tier_quantity_one_;
-                $data['tier_price_two'] = $request->tier_price_two;
-                $data['tier_quantity_two'] = $request->tier_quantity_two;
-                $data['tier_price_three'] = $request->tier_price_three;
-                $data['tier_quantity_three'] = $request->tier_quantity_three;
-
+                
+                $pp=[];
+                $warehouses=Warehouse::all();
+                foreach ($warehouses as $key => $value) {
+                    $price=[
+                        'warehouse_id'=>$value->id,
+                        'price'=>$request->price[$key],
+                        'offer_price'=>$request->offer_price[$key],
+                        'quantity'=>$request->quantity[$key],
+                        'offer_start_date'=>$request->offer_start_date[$key],
+                        'offer_end_date'=>$request->offer_end_date[$key],
+                        'tier_price_one'=>$request->tier_price_one[$key],
+                        'tier_quantity_one'=>$request->tier_quantity_one[$key],
+                        'tier_price_two'=>$request->tier_price_two[$key],
+                        'tier_quantity_two'=>$request->tier_quantity_two[$key],
+                        'tier_price_three'=>$request->tier_price_three[$key],
+                        'tier_quantity_three'=>$request->tier_quantity_three[$key],
+                    ];
+                    array_push($pp,$price);
+                }
+                $data['prices']=$pp;
+                
+                // Log::info($data);
                 $request->session()->put('product',  $data);
                 break;
 
@@ -162,7 +179,7 @@ class ProductController extends Controller
             // $data['manual'] = $request->manual;
             // $data['product_image'] = $request->product_image;
 
-            Log::info($data);
+            // Log::info($data);
 
             $product = Arr::only($data, [
                 'product_type',
@@ -201,33 +218,16 @@ class ProductController extends Controller
 
             ]);
 
-            $category = Arr::only($data, [
-                'category_id',
-            ]);
             
-             $price = Arr::only($data, [
-                'warehouse_id',
-                'price',
-                'offer_price',
-                'quantity',
-                'offer_start_date',
-                'offer_end_date',
-                'tier_price_one',
-                'tier_quantity_one_',
-                'tier_price_two',
-                'tier_quantity_two',
-                'tier_price_three',
-                'tier_quantity_three',
-            ]);
-
             $saved_product = Product::create($product);
-            $saved_product->categories()->attach($category);
-            $saved_product->productPrices()->createMany($price);
-
+            $saved_product->categories()->attach($data['categories']);
+            $saved_product->productPrices()->createMany($data['prices']);
+            
+            // Log::info($category);
             $request->session()->forget('product');
             // return back();
         }
-        // print_r($sdata);
+        print_r($data['categories']);
 
 
 
