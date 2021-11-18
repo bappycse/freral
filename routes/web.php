@@ -41,7 +41,7 @@ Route::get('/', function () {
 });
 
 Route::get('/test', function () {
-    return view('admin.pages.product.add-adjustment');
+    return view('admin.pages.purchases.expenses');
 });
 
 require __DIR__ . '/auth.php';
