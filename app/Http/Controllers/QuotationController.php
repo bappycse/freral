@@ -81,4 +81,19 @@ class QuotationController extends Controller
     {
         //
     }
+
+    public function salesAdd()
+    {
+        return view('admin.pages.sales.add');
+    }
+
+    public function deliveries()
+    {
+        return view('admin.pages.sales.delivery');
+    }
+    
+    public function giftCard()
+    {
+        return view('admin.pages.sales.giftcard');
+    }
 }

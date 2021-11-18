@@ -7,12 +7,12 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EuTubeController;
+use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\ProductUnitController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\TransferController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
@@ -20,6 +20,9 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
+use App\Http\Controllers\SaleController;
+use App\Http\Controllers\QuotationController;
+use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,7 +49,8 @@ require __DIR__ . '/auth.php';
 // Products
 require __DIR__ . '/product.php';
 // Reports 
-require __DIR__ . '/reports.php';
+
+// require __DIR__ . '/reports.php';
 // Frontend
 
 
@@ -54,21 +58,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
-    // Quotations
-    Route::resource('quotes', QuotationController::class);
-
-    // Transfers
-    Route::resource('transfers', TransferController::class);
-
-    // Returns
-    Route::resource('returns', ReturnController::class);
-
     // Notifications
     Route::resource('notifications', NotificationController::class);
 
     // Calender
     Route::resource('calendar', CalendarController::class);
 
+  // Quotation
+  Route::resource('quotes', QuotationController::class);
 
     // System Settings
     Route::group(['prefix' => 'system_settings'], function () {
@@ -88,6 +85,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('logo', LogoController::class);
         Route::resource('promo', PromoadsController::class);
+        Route::resource('expense_categories', ExpenseCategoryController::class);
+        Route::resource('units', ProductUnitController::class);
+
     });
     
     // People
@@ -98,8 +98,21 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('customers', CustomerController::class);
         Route::resource('suppliers', SupplierController::class);
     });
-    // Product
-    Route::get('product_list', [SupplierController::class, 'product_list'])->name('product_list');
+
+
+    //Sales
+    Route::group(['prefix' => 'sales'], function () {
+
+        Route::get('list', [SaleController::class, 'index'])->name('sales.index');
+        Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
+        Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
+        Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+    });
+
+    
+    // Returns
+        Route::resource('returns', ReturnController::class);
+        Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
 
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {

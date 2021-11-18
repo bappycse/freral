@@ -74,7 +74,7 @@
                 </a>
                 <ul>
                     <li id="sales_index">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.sales.index')}}">
                             <i class="fa fa-heart"></i>
                             <span class="text"> List Sales</span>
                         </a>
@@ -86,7 +86,7 @@
                         </a>
                     </li>
                     <li id="sales_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.sales.add')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Sale</span>
                         </a>
@@ -98,13 +98,13 @@
                         </a>
                     </li>
                     <li id="sales_deliveries">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.sales.deliveries')}}">
                             <i class="fa fa-truck"></i>
                             <span class="text"> Deliveries</span>
                         </a>
                     </li>
                     <li id="sales_gift_cards">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.sales.giftcard')}}">
                             <i class="fa fa-gift"></i>
                             <span class="text"> List Gift Cards</span>
                         </a>
@@ -207,12 +207,12 @@
                 </a>
                 <ul>
                     <li id="returns_index">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.returns.index')}}">
                             <i class="fa fa-random"></i><span class="text"> List Returns</span>
                         </a>
                     </li>
                     <li id="returns_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.returns.add')}}">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Return</span>
                         </a>
                     </li>
@@ -352,12 +352,12 @@
                         </a>
                     </li>
                     <li id="system_settings_expense_categories">
-                        <a href="admin/system_settings/expense_categories">
+                        <a href="{{route('admin.expense_categories.index')}}">
                             <i class="fa fa-folder-open"></i><span class="text"> Expense Categories</span>
                         </a>
                     </li>
                     <li id="system_settings_units">
-                        <a href="admin/system_settings/units">
+                        <a href="{{route('admin.units.index')}}">
                             <i class="fa fa-wrench"></i><span class="text"> Units</span>
                         </a>
                     </li>
@@ -421,7 +421,7 @@
                 </a>
                 <ul>
                     <li id="reports_index">
-                        <a href="{{ route('admin.reports.index') }}">
+                        <a href="#">
                             <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                         </a>
                     </li>

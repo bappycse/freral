@@ -15,7 +15,12 @@ class CreateProductUnitsTable extends Migration
     {
         Schema::create('product_units', function (Blueprint $table) {
             $table->id();
+            $table->string('code');
             $table->string('name');
+            $table->integer('base_unit');
+            $table->string('operator');
+            $table->string('unit_value');
+            $table->string('operation_value');
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

@@ -215,7 +215,10 @@
                                     <div class="form-group">
                                         <label for="document">Attach Document</label> <span
                                             class="file-input file-input-new">
-                                            <div class="input-group ">
+                                            <input id="document" type="file" data-browse-label="Browse ..." name="document"
+                                                data-show-upload="false" data-show-preview="false"
+                                                class="form-control file">
+                                            {{-- <div class="input-group ">
                                                 <div tabindex="-1" class="form-control file-caption  kv-fileinput-caption">
                                                     <div class="file-caption-name"></div>
                                                 </div>
@@ -230,7 +233,7 @@
                                                             name="document" data-show-upload="false"
                                                             data-show-preview="false" class="form-control file"></div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                         </span>
                                     </div>
                                 </div>
