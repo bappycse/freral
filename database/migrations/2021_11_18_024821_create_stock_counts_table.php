@@ -30,11 +30,11 @@ class CreateStockCountsTable extends Migration
             // $table->int('matches')->nullable();
             // $table->int('missing')->nullable();
 
-            // $table->boolean('status')->default(1);
-            // $table->integer('created_by')->nullable();
-            // $table->integer('updated_by')->nullable();
-            // $table->timestamps();
-            // $table->softDeletes();
+            $table->boolean('status')->default(1);
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
      }
 
