@@ -88,14 +88,14 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $cc=[];
+                $cc = [];
                 foreach ($request->category_id as $key => $value) {
-                    $category=[
-                        'category_id'=>$request->category_id[$key],
+                    $category = [
+                        'category_id' => $request->category_id[$key],
                     ];
-                    array_push($cc,$category);
+                    array_push($cc, $category);
                 }
-                $data['categories']=$cc;
+                $data['categories'] = $cc;
 
                 // Log::info($data);
 
@@ -104,28 +104,28 @@ class ProductController extends Controller
 
             case ('step_2'):
                 $data = $sdata;
-                
-                $pp=[];
-                $warehouses=Warehouse::all();
+
+                $pp = [];
+                $warehouses = Warehouse::all();
                 foreach ($warehouses as $key => $value) {
-                    $price=[
-                        'warehouse_id'=>$value->id,
-                        'price'=>$request->price[$key],
-                        'offer_price'=>$request->offer_price[$key],
-                        'quantity'=>$request->quantity[$key],
-                        'offer_start_date'=>$request->offer_start_date[$key],
-                        'offer_end_date'=>$request->offer_end_date[$key],
-                        'tier_price_one'=>$request->tier_price_one[$key],
-                        'tier_quantity_one'=>$request->tier_quantity_one[$key],
-                        'tier_price_two'=>$request->tier_price_two[$key],
-                        'tier_quantity_two'=>$request->tier_quantity_two[$key],
-                        'tier_price_three'=>$request->tier_price_three[$key],
-                        'tier_quantity_three'=>$request->tier_quantity_three[$key],
+                    $price = [
+                        'warehouse_id' => $value->id,
+                        'price' => $request->price[$key],
+                        'offer_price' => $request->offer_price[$key],
+                        'quantity' => $request->quantity[$key],
+                        'offer_start_date' => $request->offer_start_date[$key],
+                        'offer_end_date' => $request->offer_end_date[$key],
+                        'tier_price_one' => $request->tier_price_one[$key],
+                        'tier_quantity_one' => $request->tier_quantity_one[$key],
+                        'tier_price_two' => $request->tier_price_two[$key],
+                        'tier_quantity_two' => $request->tier_quantity_two[$key],
+                        'tier_price_three' => $request->tier_price_three[$key],
+                        'tier_quantity_three' => $request->tier_quantity_three[$key],
                     ];
-                    array_push($pp,$price);
+                    array_push($pp, $price);
                 }
-                $data['prices']=$pp;
-                
+                $data['prices'] = $pp;
+
                 // Log::info($data);
                 $request->session()->put('product',  $data);
                 break;
@@ -179,24 +179,29 @@ class ProductController extends Controller
             $data['specifications'] = $request->specifications;
             $data['warning'] = $request->warning;
 
-            // $data['manual'] = $request->manual;
-            // $data['product_image'] = $request->product_image;
+            // file upload //
+            if ($request->hasfile('manual')) {
+                $manual= $request->file('manual');
+                $folder = 'files';
+                $data['manual'] = $this->uploadLocal($manual, null, $folder); 
+            }
+            // multiple image upload //
+            if ($request->hasfile('image')) {
+                $dt['img'] = $request->file('image');
+                $folder = 'images/product';
+                $gg=[];
 
-            // if ($request->has('image')) {
-            //     $img=[];
-            //     foreach ($request->image as $key => $value) {
-            //         $image=[
-            //             'image'=>$request->file('image[$key]'),
-            //         ];  
-            //         $image = $request->file('image[$key]');
-            //         $folder = 'images/product';
-            //         $data['images'] = $this->uploadLocal($image, null, $folder); 
-            //         array_push($img,$image);
-            //     }
-               
-            // }
-           
-            // $data['images']=$img;
+                foreach ($dt['img'] as $key => $value) {
+                    $imageName = $this->uploadLocal($value, null, $folder);
+                    $img=[
+                        'image'=> $imageName,
+                    ]; 
+                    array_push($gg, $img);
+                }
+                $data['images']=$gg;
+                
+            }
+
             // Log::info($data);
 
             $product = Arr::only($data, [
@@ -236,21 +241,18 @@ class ProductController extends Controller
 
             ]);
 
-            
+
             $saved_product = Product::create($product);
             $saved_product->categories()->attach($data['categories']);
             $saved_product->productPrices()->createMany($data['prices']);
-            
+            $saved_product->productImages()->createMany($data['images']);
+
             // Log::info($category);
             $request->session()->forget('product');
             // return back();
         }
-        print_r($data['categories']);
-
-
-
-
-
+        // dd($data);
+        
     }
     /**
      * Display the specified resource.

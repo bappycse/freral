@@ -252,7 +252,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" name="tier_quantity_one[]"
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
                                             id="tier_quantity_one_{{ $item->id }}" required>
                                     </div>
                                 </div>
@@ -331,8 +331,8 @@
                 </form>
             </div>
             <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
-                    {{-- @csrf --}}
+                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <input type="hidden" name="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
@@ -366,9 +366,6 @@
 
                             <label for="manual">Manual</label>
                             <input class="form-control" type="file" name="manual" id="manual">
-
-                            {{-- <label for="image">Product Image</label>
-                            <input class="form-control" type="file" name="image[]" id="image" multiple="multiple"> --}}
 
                             <div class="checkbox">
                                 <label><input type="checkbox" name="hide_pos" id="hide_pos" value=""> <strong>Hide in POS
@@ -478,7 +475,8 @@
                 .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    var result = $('#step-4 form').serialize();
+                    // var result = $('#step-4 form').serialize();
+                    $('#step-4 form').submit();
 
                     // $.each($('#step-4 form').serializeArray(), function() {
                     //     result[this.name] = this.value;
@@ -486,20 +484,22 @@
 
                     // console.log(result);
 
-                    $.ajax({
-                        type: "POST",
-                        url: "{{ route('admin.products.store') }}",
-                        data: result,
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                        },
-                        success: function(res) {
-                            // alert("successful post");
-                            console.log(res);
-                            // window.location.href = "{{ route('admin.products.create') }}";
-                        }
+                    // $.ajax({
+                    //     type: "POST",
+                    //     enctype: 'multipart/form-data',
+                    //     url: "{{ route('admin.products.store') }}",
+                    //     data: result,
+                    //     processData: false, // Important!
+                    //     headers: {
+                    //         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    //     },
+                    //     success: function(res) {
+                    //         // alert("successful post");
+                    //         // console.log(res);
+                    //         // window.location.href = "{{ route('admin.products.create') }}";
+                    //     }
 
-                    });
+                    // });
 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
