@@ -5,6 +5,7 @@
 @endsection
 @push('styles')
 
+    <link href="image.css" rel="stylesheet" type="text/css" />
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
@@ -487,17 +488,18 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
-                    <div class="row">
-                        <div class="col-md-6">
-                            
+                        <div class="row">
+                            <div class="col-md-6">
+
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="warehouse_id[]" id="warehouse_{{ $item->id }}" required>
+                                        <select class="form-control" name="warehouse_id[]"
+                                            id="warehouse_{{ $item->id }}" required>
                                             {{-- @forelse ($warehouses as $item) --}}
-                                                <option value="{{ $item->id }}">{{ $item->name }}
-                                                    ({{ $item->type }})
-                                                </option>
+                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                ({{ $item->type }})
+                                            </option>
 
                                             {{-- @empty
 
@@ -506,15 +508,15 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control" type="number" min="1" name="quantity[]" id="quantity_{{ $item->id }}"
-                                            required>
+                                        <input class="form-control" type="number" min="1" name="quantity[]"
+                                            id="quantity_{{ $item->id }}" required>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control" type="number" min="1" name="price[]" id="price_{{ $item->id }}"
-                                            required>
+                                        <input class="form-control" type="number" min="1" name="price[]"
+                                            id="price_{{ $item->id }}" required>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="offer_price_{{ $item->id }}">Offer Price</label>
@@ -531,57 +533,57 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                        <input class="form-control" type="date" name="offer_end_date[]" id="offer_end_date_{{ $item->id }}"
-                                            required>
+                                        <input class="form-control" type="date" name="offer_end_date[]"
+                                            id="offer_end_date_{{ $item->id }}" required>
                                     </div>
                                 </div>
 
+                            </div>
+                            <div class="col-md-6">
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                            id="tier_price_one_{{ $item->id }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                        <input class="form-control" type="number" name="tier_quantity_one[]"
+                                            id="tier_quantity_one_{{ $item->id }}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                            id="tier_price_two_{{ $item->id }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                            id="tier_quantity_two_{{ $item->id }}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                            id="tier_price_three_{{ $item->id }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                            id="tier_quantity_three_{{ $item->id }}" required>
+                                    </div>
+                                </div>
+
+
+                            </div>
                         </div>
-                        <div class="col-md-6">
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                        id="tier_price_one_{{ $item->id }}" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control" type="number" name="tier_quantity_one[]"
-                                        id="tier_quantity_one_{{ $item->id }}" required>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                        id="tier_price_two_{{ $item->id }}" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                        id="tier_quantity_two_{{ $item->id }}" required>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                        id="tier_price_three_{{ $item->id }}" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                        id="tier_quantity_three_{{ $item->id }}" required>
-                                </div>
-                            </div>
-
-
-                        </div>
-                    </div>
-
-                    <hr style="border: solid 1px black;">
-                @empty
+                        <hr style="border: solid 1px black;">
+                    @empty
 
                     @endforelse
                 </form>
@@ -725,9 +727,66 @@
                                     </div>
 
 
+<<<<<<< HEAD
                                 </form>
                             </div>
                             {{-- <div id="step-5" class="tab-pane" role="tabpanel">
+=======
+                            <label for="mfr_part_number">MFR Part Number</label>
+                            <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                            <label for="packaging">Packaging</label>
+                            <input class="form-control" type="text" name="packaging" id="packaging">
+
+                            <label for="manual">Manual</label>
+                            <input class="form-control" type="file" name="manual" id="manual">
+
+                            {{-- <label for="image">Product Image</label>
+                            <input class="form-control" type="file" name="image[]" id="image" multiple="multiple"> --}}
+
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos" value=""> <strong>Hide in POS
+                                        Module</strong></label>
+
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="hide_shop" value=""> <strong>Hide in Shop
+                                        Module</strong></label>
+                            </div>
+
+                            <div class="">
+                                <label for="attachment">
+                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add Image</a>
+
+                                </label>
+                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="attachment"
+                                    style="visibility: hidden; position: absolute;" multiple />
+
+                            </div>
+                            <div id="files-area">
+                                <span id="filesList">
+                                    <span id="files-names"></span>
+                                </span>
+                            </div>
+
+
+                        </div>
+                        <div class="col-md-6">
+                            <label for="method">Description</label>
+                            <textarea name="description" id="description" cols="30" rows="10"></textarea>
+                            <label for="short_description">Short Description</label>
+                            <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
+                            <label for="specifications">Specifications</label>
+                            <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
+                            <label for="warning">Warning</label>
+                            <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
+                        </div>
+                    </div>
+
+
+                </form>
+            </div>
+            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
+>>>>>>> c780a7ec2091e86b3085ba81e726e7e4ee0de740
                 <form action="">
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
@@ -1179,16 +1238,16 @@
                 })
                 $('.select2-dropdown--below').css('opacity', 1);
             }, 0);
-        })
+        });
     </script>
 
     {{-- <script>
         call for sub category
         $('#category_id').change(function() {
-            onCompanyChange();
+            onCategoryChange();
         });
 
-        function onCompanyChange() {
+        function onCategoryChange() {
             var category_id = $("#category_id option:selected").val();
             console.log(category_id);
             $.ajax({
@@ -1201,10 +1260,52 @@
                 console.log(data);
                 $("#response").html(data.html);
                 $('#category_id').change(function() {
-                    onCompanyChange()
+                    onCategoryChange()
                 });
             });
         }
     </script> --}}
+    <script>
+        const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+
+        $("#attachment").on('change', function(e) {
+            for (var i = 0; i < this.files.length; i++) {
+                let fileBloc = $('<span/>', {
+                        class: 'file-block'
+                    }),
+                    fileName = $('<span/>', {
+                        class: 'name',
+                        text: this.files.item(i).name
+                    });
+                fileBloc.append('<span class="file-delete"><span>+</span></span>')
+                    .append(fileName);
+                $("#filesList > #files-names").append(fileBloc);
+            };
+            // Ajout des fichiers dans l'objet DataTransfer
+            for (let file of this.files) {
+                dt.items.add(file);
+            }
+            // Mise à jour des fichiers de l'input file après ajout
+            this.files = dt.files;
+
+            // EventListener pour le bouton de suppression créé
+            $('span.file-delete').click(function() {
+                let name = $(this).next('span.name').text();
+                // Supprimer l'affichage du nom de fichier
+                $(this).parent().remove();
+                for (let i = 0; i < dt.items.length; i++) {
+                    // Correspondance du fichier et du nom
+                    if (name === dt.items[i].getAsFile().name) {
+                        // Suppression du fichier dans l'objet DataTransfer
+                        dt.items.remove(i);
+                        continue;
+                    }
+                }
+                // Mise à jour des fichiers de l'input file après suppression
+                document.getElementById('attachment').files = dt.files;
+            });
+        });
+    </script>
+
 @endpush
 >>>>>>> 6b22031c6755ceba46de49fb0d962b0d8b95c93f

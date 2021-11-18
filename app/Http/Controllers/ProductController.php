@@ -12,11 +12,14 @@ use App\Models\ProductColor;
 use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
+use App\Traits\ImageUpload;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
 
 class ProductController extends Controller
 {
+    use ImageUpload;
     /**
      * Display a listing of the resource.
      *
@@ -179,6 +182,21 @@ class ProductController extends Controller
             // $data['manual'] = $request->manual;
             // $data['product_image'] = $request->product_image;
 
+            // if ($request->has('image')) {
+            //     $img=[];
+            //     foreach ($request->image as $key => $value) {
+            //         $image=[
+            //             'image'=>$request->file('image[$key]'),
+            //         ];  
+            //         $image = $request->file('image[$key]');
+            //         $folder = 'images/product';
+            //         $data['images'] = $this->uploadLocal($image, null, $folder); 
+            //         array_push($img,$image);
+            //     }
+               
+            // }
+           
+            // $data['images']=$img;
             // Log::info($data);
 
             $product = Arr::only($data, [
