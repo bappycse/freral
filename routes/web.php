@@ -9,7 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
-use App\Http\Controllers\QuoteController;
+use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TransferController;
@@ -38,7 +38,7 @@ Route::get('/', function () {
 });
 
 Route::get('/test', function () {
-    return view('admin.pages.quotation.quotes');
+    return view('admin.pages.product.add-adjustment');
 });
 
 require __DIR__ . '/auth.php';
@@ -55,7 +55,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
     // Quotations
-    Route::resource('quotes', QuoteController::class);
+    Route::resource('quotes', QuotationController::class);
 
     // Transfers
     Route::resource('transfers', TransferController::class);

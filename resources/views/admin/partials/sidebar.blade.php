@@ -53,13 +53,13 @@
                         </a>
                     </li>
                     <li id="products_stock_counts">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.index')}}">
                             <i class="fa fa-list-ol"></i>
                             <span class="text"> Stock Counts</span>
                         </a>
                     </li>
                     <li id="products_count_stock">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.count_stock')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Count Stock</span>
                         </a>
