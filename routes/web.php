@@ -122,4 +122,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('eutube', EuTubeController::class);
         Route::resource('social_events', SocialEventController::class);
     });
+
+    // Frontend
+    Route::group(['prefix' => 'pos'], function () {
+
+        Route::resource('sliders', SliderController::class);
+        Route::resource('blogs', BlogController::class);
+        Route::resource('eutube', EuTubeController::class);
+        Route::resource('social_events', SocialEventController::class);
+    });
+
+    
 });

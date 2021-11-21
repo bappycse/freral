@@ -41,25 +41,25 @@
                         </a>
                     </li>
                     <li id="products_quantity_adjustments">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.quantity_adjustments')}}">
                             <i class="fa fa-filter"></i>
                             <span class="text"> Quantity Adjustments</span>
                         </a>
                     </li>
                     <li id="products_add_adjustment">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.add_adjustment')}}">
                             <i class="fa fa-filter"></i>
                             <span class="text"> Add Adjustment</span>
                         </a>
                     </li>
                     <li id="products_stock_counts">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.stock_counts')}}">
                             <i class="fa fa-list-ol"></i>
                             <span class="text"> Stock Counts</span>
                         </a>
                     </li>
                     <li id="products_count_stock">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.product.count_stock')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Count Stock</span>
                         </a>

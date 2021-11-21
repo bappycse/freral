@@ -25,7 +25,7 @@
        <div class="box-icon">
           <ul class="btn-tasks">
              <li class="dropdown">
-                <a href="http://localhost/azanholesale/admin/products/count_stock" class="tip" data-placement="top" title="" data-original-title="Count Stock">
+                <a href="{{route('admin.product.count_stock')}}" class="tip" data-placement="top" title="" data-original-title="Count Stock">
                 <i class="icon fa fa-plus tip" data-original-title="" title=""></i>
                 </a>
              </li>
