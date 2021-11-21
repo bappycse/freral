@@ -14,7 +14,7 @@ class TransferController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.pages.transfers.transfers');
     }
 
     /**
@@ -24,7 +24,7 @@ class TransferController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.pages.transfers.add');
     }
 
     /**

@@ -72,17 +72,21 @@
     
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="document">Attach Document</label>                                <span class="file-input file-input-new">
-    <div class="input-group ">
+                                    <label for="document">Attach Document</label>                              
+                  <span class="file-input file-input-new">
+                    <input id="document" type="file" data-browse-label="Browse ..." name="document" data-show-upload="false" data-show-preview="false" class="form-control file">
+    {{-- <div class="input-group ">
        <div tabindex="-1" class="form-control file-caption  kv-fileinput-caption">
        <div class="file-caption-name"></div>
     </div>
        <div class="input-group-btn">
+           
            <button type="button" class="btn btn-default btn-danger fileinput-remove fileinput-remove-button" tabindex="-1"><i class="fa fa-ban-circle"></i> Remove</button>
            
            <div class="btn btn-primary btn-file"> <i class="fa fa-folder-open"></i> &nbsp;Browse ... <input id="document" type="file" data-browse-label="Browse ..." name="document" data-show-upload="false" data-show-preview="false" class="form-control file"></div>
        </div>
-    </div></span>
+    </div> --}}
+</span>
                                 </div>
                             </div>
     

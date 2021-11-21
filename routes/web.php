@@ -22,6 +22,8 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\TransferController;
 use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
 
@@ -66,6 +68,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
   // Quotation
   Route::resource('quotes', QuotationController::class);
+  
+  // Purchase
+  Route::resource('purchase', PurchaseController::class);
+  Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
+  Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
+
+  // Quotation
+  Route::resource('transfer', TransferController::class);
 
     // System Settings
     Route::group(['prefix' => 'system_settings'], function () {
