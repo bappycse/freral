@@ -20,6 +20,8 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
+use App\Http\Controllers\QuotationController;
+use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\SaleController;
 use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
@@ -37,10 +39,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
-
-Route::get('/test', function () {
-    return view('admin.pages.quotation.quotes');
 });
 
 require __DIR__ . '/auth.php';
@@ -105,7 +103,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
     });
 
-    
+    //Quotations
+    Route::resource('quotations', QuotationController::class);
+        // return view('admin.pages.quotation.quotes');
+   
     // Returns
         Route::resource('returns', ReturnController::class);
         Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
