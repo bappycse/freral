@@ -16,7 +16,7 @@ class CreateProductImagesTable extends Migration
         Schema::create('product_images', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
-            $table->foreignId('product_color_id')->constrained()->onDelete('cascade')->nullable();
+            $table->foreignId('product_color_id')->nullable()->constrained()->onDelete('cascade');
             $table->boolean('is_default')->default(0);
             $table->string('image')->nullable();
             $table->text('image_alt_tag')->nullable();
@@ -28,8 +28,8 @@ class CreateProductImagesTable extends Migration
             $table->text('image_thumb2_alt_tag')->nullable();
             $table->longText('image_thumb2_description')->nullable();
             $table->boolean('status')->default(1);
-            $table->integer('created_by');
-            $table->integer('updated_by');
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

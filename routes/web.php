@@ -41,6 +41,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/test', function () {
+    return view('admin.pages.purchases.expenses');
+});
+
 require __DIR__ . '/auth.php';
 
 // Products
