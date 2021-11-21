@@ -126,7 +126,7 @@
                         </a>
                     </li>
                     <li id="quotes_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.quotations.create')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Quotation</span>
                         </a>

@@ -21,7 +21,6 @@ use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
-use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\SaleController;
 use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
