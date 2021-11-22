@@ -141,13 +141,13 @@
                 </a>
                 <ul>
                     <li id="purchases_index">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.purchase.index')}}">
                             <i class="fa fa-star"></i>
                             <span class="text"> List Purchases</span>
                         </a>
                     </li>
                     <li id="purchases_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.purchase.create')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Purchase</span>
                         </a>
@@ -159,7 +159,7 @@
                         </a>
                     </li>
                     <li id="purchases_expenses">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.expenses')}}">
                             <i class="fa fa-dollar"></i>
                             <span class="text"> List Expenses</span>
                         </a>
@@ -182,12 +182,12 @@
                 </a>
                 <ul>
                     <li id="transfers_index">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.transfer.index')}}">
                             <i class="fa fa-star-o"></i><span class="text"> List Transfers</span>
                         </a>
                     </li>
                     <li id="transfers_add">
-                        <a class="submenu" href="#">
+                        <a class="submenu" href="{{route('admin.transfer.create')}}">
                             <i class="fa fa-plus-circle"></i><span class="text"> Add Transfer</span>
                         </a>
                     </li>
