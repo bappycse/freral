@@ -75,7 +75,7 @@ Expense Quotation List
                     </tr>
                 </thead>
                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-                    {{-- @foreach ($units as $unit) --}}
+                    @forelse ($quotes as $quote)
                         <tr>
                             <div class="odd">
                                 <td class="">
@@ -90,13 +90,13 @@ Expense Quotation List
                                         </div>
                                     </div>
                                 </td>
-                                <td class=""></td>
-                                <td class=""></td>
-                                <td class=""></td>
-                                <td class=""></td>
-                                <td class=""></td>
-                                <td class=""></td>
-                                <td class=""></td>
+                                <td class="">{{$quote->date}}</td>
+                                <td class="">{{$quote->reference_no}}</td>
+                                <td class="">{{$quote->customer_id}}</td>
+                                <td class="">{{$quote->warehouse_id}}</td>
+                                <td class="">{{$quote->biller_id}}</td>
+                                <td class="">{{$quote->supplier_id}}</td>
+                                <td class="">{{$quote->status}}</td>
                                 <td class="">
                                     <div class="text-center">
                                         <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
@@ -128,8 +128,11 @@ Expense Quotation List
                                 </td>
                             </div>
                         </tr>
-
-                    {{-- @endforeach --}}
+                        @empty
+                        <span>Data Not Found</span>
+                      
+                        
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -138,88 +141,7 @@ Expense Quotation List
 </div>
 </div>
 
-<div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Units</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please fill in the information below. The field labels marked with * are required input fields.
-                    </p>
-                </div>
-                <form action="" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="modal-body mx-3">
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="code">Unit Code</label>
-                            <input type="text" id="code" name="code" class="form-control validate" required>
-                        </div>
 
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Unit Name</label>
-                            <input type="text" id="name" name="name" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="base_unit">Base Unit</label>
-                            <input type="text" id="base_unit" name="base_unit" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="unit_value">Unit Value</label>
-                            <input type="text" id="unit_value" name="unit_value" class="form-control validate" required>
-                        </div>
-                        
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="operator">Operator</label>
-                            <input type="text" id="operator" name="operator" class="form-control validate" required>
-                        </div>
-
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="operation_value">Operation Value</label>
-                            <input type="text" id="operation_value" name="operation_value" class="form-control validate" required>
-                        </div>
-
-                    </div>
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Expense Category</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Expense Category</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
-                </div>
-
-                <div id="UpdateFormModal">
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    {{-- End Edit Modal --}}
 
 
 @endsection

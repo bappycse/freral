@@ -10,6 +10,8 @@ use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PosController;
+use App\Http\Controllers\PostsController;
 use App\Http\Controllers\ProductUnitController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
@@ -123,14 +125,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('social_events', SocialEventController::class);
     });
 
-    // Frontend
-    Route::group(['prefix' => 'pos'], function () {
-
-        Route::resource('sliders', SliderController::class);
-        Route::resource('blogs', BlogController::class);
-        Route::resource('eutube', EuTubeController::class);
-        Route::resource('social_events', SocialEventController::class);
-    });
+    // Pos
+        Route::resource('poses', PosController::class);
+        // Route::resource('post', PostsController::class);
 
     
 });

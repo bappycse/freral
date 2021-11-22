@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
+use App\Models\Quotation;
+use App\Models\Supplier;
+use App\Models\User;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 
 class QuotationController extends Controller
@@ -13,7 +18,8 @@ class QuotationController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.quotation.index');
+        $quotes = Quotation::all();
+        return view('admin.pages.quotation.index', compact('quotes'));
     }
 
     /**
@@ -23,7 +29,11 @@ class QuotationController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.quotation.add');
+        $biller = User::orderBy('name', 'ASC')->get();
+        $customer = Customer::orderBy('name', 'ASC')->get();
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $supplier = Supplier::orderBy('name', 'ASC')->get();
+        return view('admin.pages.quotation.add', compact('biller', 'customer', 'warehouse', 'supplier'));
     }
 
     /**
