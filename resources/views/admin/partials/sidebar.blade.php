@@ -281,7 +281,7 @@
                 </ul>
             </li>
             <li class="mm_notifications">
-                <a class="submenu" href="">
+                <a class="submenu" href="{{route('admin.notifications.index')}}">
                     <i class="fa fa-info-circle"></i><span class="text"> Notifications</span>
                 </a>
             </li>
