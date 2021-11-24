@@ -4,7 +4,9 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
@@ -155,6 +157,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('promo', PromoadsController::class);
         Route::resource('expense_categories', ExpenseCategoryController::class);
         Route::resource('units', ProductUnitController::class);
+
+        Route::resource('currencies', CurrencyController::class);
+        Route::resource('customer_groups', CustomerGroupController::class);
 
     });
     

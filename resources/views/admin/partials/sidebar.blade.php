@@ -327,12 +327,12 @@
                         </a>
                     </li>
                     <li id="system_settings_currencies">
-                        <a href="admin/system_settings/currencies">
+                        <a href="{{route('admin.currencies.index')}}">
                             <i class="fa fa-money"></i><span class="text"> Currencies</span>
                         </a>
                     </li>
                     <li id="system_settings_customer_groups">
-                        <a href="admin/system_settings/customer_groups">
+                        <a href="{{route('admin.customer_groups.index')}}">
                             <i class="fa fa-chain"></i><span class="text"> Customer Groups</span>
                         </a>
                     </li>
