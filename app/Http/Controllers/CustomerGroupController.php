@@ -1,0 +1,113 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\CustomerGroup;
+use Illuminate\Http\Request;
+
+class CustomerGroupController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $customer_groups = CustomerGroup::all();
+        return view('admin.pages.settings.customer_group.index', compact('customer_groups'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $this -> validate($request,[
+            'name' => 'required',
+            'percent' => 'required',
+        ]);
+
+        $customer_group = [
+            'name' => $request->name,
+            'percent' => $request->percent,
+            'discount' => $request->discount,
+        ];
+
+        CustomerGroup::create($customer_group);
+        return redirect()->route('admin.customer_groups.index')->with('success','Group Customer Created Successfully!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+		    $customer_group = CustomerGroup::find($id);
+            $view = view('admin.pages.settings.customer_group.updateform', compact('customer_group'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $customer_group = [
+            'name' => $request->name,
+            'percent' => $request->percent,
+            'discount' => $request->discount,
+        ];
+
+        CustomerGroup::where('id', $id)->update($customer_group);
+        return redirect()->route('admin.customer_groups.index')->with('info','Group Customer Updated Successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $customer_group = CustomerGroup::find($id);
+        CustomerGroup::destroy($id);
+        return redirect()->back()->with('error','Group Customer Deleted successfully!');
+
+    }
+}

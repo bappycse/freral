@@ -50,6 +50,10 @@ class DatabaseSeeder extends Seeder
             GroupProductSeeder::class,
             ProductCartListSeeder::class,
             SupplierSeeder::class,
+            CustomerGroupSeeder::class,
+            CurrencySeeder::class,
+            TaxRateSeeder::class,
+            ProductOrderDetailsSeeder::class,
 
         ]);
     }

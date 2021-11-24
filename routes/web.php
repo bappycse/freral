@@ -4,12 +4,15 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductUnitController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\RoleController;
@@ -20,11 +23,10 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
-use App\Http\Controllers\SaleController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\TransferController;
-use App\Models\ExpenseCategory;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,6 +48,67 @@ Route::get('/test', function () {
     return view('admin.pages.purchases.expenses');
 });
 
+Route::get('/pos-sales', function () {
+    return view('admin.pages.pos.pos_sales');
+});
+
+Route::get('/pos-sale-details-view', function () {
+    return view('admin.pages.pos.pos_sale_view');
+});
+
+Route::get('/pos-sale-modal-view', function () {
+    return view('admin.pages.pos.sale_modal_view');
+});
+
+Route::get('/view-receipt', function () {
+    return view('admin.pages.pos.view_receipt');
+});
+
+Route::get('/purchase-details', function () {
+    return view('admin.pages.purchases.purchase_details');
+});
+
+Route::get('/transfer-details', function () {
+    return view('admin.pages.transfers.transfer_details');
+});
+
+Route::get('/system-settings', function () {
+    return view('admin.pages.settings.system_settings.index');
+});
+
+Route::get('/pos-settings', function () {
+    return view('admin.pages.pos.pos_settings');
+});
+
+Route::get('/list-printers', function () {
+    return view('admin.pages.pos.list_printers');
+});
+
+Route::get('/add-printers', function () {
+    return view('admin.pages.pos.add_printers');
+});
+
+Route::get('/customer-group', function () {
+    return view('admin.pages.settings.customer_group.index');
+});
+
+Route::get('/price-group', function () {
+    return view('admin.pages.settings.price_group.index');
+});
+
+Route::get('/shop-settings', function () {
+    return view('admin.pages.frontend.shop_settings.index');
+});
+
+Route::get('/list-page', function () {
+    return view('admin.pages.frontend.pages.list_page');
+});
+
+Route::get('/add-page', function () {
+    return view('admin.pages.frontend.pages.add_page');
+});
+
+
 require __DIR__ . '/auth.php';
 
 // Products
@@ -60,22 +123,19 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
-    // Notifications
-    Route::resource('notifications', NotificationController::class);
-
     // Calender
     Route::resource('calendar', CalendarController::class);
 
-  // Quotation
-  Route::resource('quotes', QuotationController::class);
-  
-  // Purchase
-  Route::resource('purchase', PurchaseController::class);
-  Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
-  Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
+    // Quotation
+    Route::resource('quotes', QuotationController::class);
+    
+    // Purchase
+    Route::resource('purchase', PurchaseController::class);
+    Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
+    Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
 
-  // Quotation
-  Route::resource('transfer', TransferController::class);
+    // Quotation
+    Route::resource('transfer', TransferController::class);
 
     // System Settings
     Route::group(['prefix' => 'system_settings'], function () {
@@ -97,6 +157,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('promo', PromoadsController::class);
         Route::resource('expense_categories', ExpenseCategoryController::class);
         Route::resource('units', ProductUnitController::class);
+
+        Route::resource('currencies', CurrencyController::class);
+        Route::resource('customer_groups', CustomerGroupController::class);
 
     });
     
@@ -120,7 +183,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
     });
 
-    
+    //Quotations
+    Route::resource('quotations', QuotationController::class);
+        // return view('admin.pages.quotation.quotes');
+   
     // Returns
         Route::resource('returns', ReturnController::class);
         Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
@@ -133,4 +199,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('eutube', EuTubeController::class);
         Route::resource('social_events', SocialEventController::class);
     });
+
+    // Pos
+    Route::resource('poses', PosController::class);
+    Route::get('settings', [PosController::class, 'settings'])->name('settings.add');
+
+    // Notifications
+    Route::resource('notifications', NotificationController::class);
+
+    
 });
