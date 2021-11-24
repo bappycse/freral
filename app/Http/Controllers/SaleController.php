@@ -48,8 +48,8 @@ class SaleController extends Controller
      */
     public function show($id)
     {
-        $order_details = ProductOrderDetails::where('id',$id)->get();
-        return view('admin.pages.sales.details',compact('order_details'));
+         $order_detail = ProductOrder::with('product_order_details')->find($id);
+        return view('admin.pages.sales.details',compact('order_detail'));
     }
 
     /**

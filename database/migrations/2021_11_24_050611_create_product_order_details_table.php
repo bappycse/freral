@@ -21,6 +21,8 @@ class CreateProductOrderDetailsTable extends Migration
             $table->decimal('net_unit_price')->nullable();
             $table->decimal('unit_price')->nullable();
             $table->decimal('quantity')->nullable();
+            
+            // Warehouse maybe gone to product_oders table
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
             $table->decimal('item_tax')->nullable();
             $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');

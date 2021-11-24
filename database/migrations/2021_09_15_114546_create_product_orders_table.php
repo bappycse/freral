@@ -21,6 +21,7 @@ class CreateProductOrdersTable extends Migration
             $table->foreignId('division_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('district_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('area_id')->constrained()->onDelete('cascade')->nullable();
+            $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
 
             // Relation(Formate Laravel-v:7)
             $table->foreign('billing_division_id')->references('id')->on('divisions')->nullable();
