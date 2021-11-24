@@ -61,35 +61,6 @@
                     Supplier Information
                 </a>
             </li> --}}
-<<<<<<< HEAD
-                        </ul>
-
-                        <div class="tab-content">
-                            <div id="step-1" class="tab-pane" role="tabpanel">
-                                <form action="">
-                                    {{-- @csrf --}}
-                                    <input type="hidden" name="step" value="step_1">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label for="product_type">Product Type</label>
-                                            <select class="form-control" name="product_type" id="product_type" required>
-                                                <option value="1">Single</option>
-                                                <option value="2">Group</option>
-                                            </select>
-                                            <label for="name">Product Name </label>
-                                            <input class="form-control" type="text" name="name" id="name" required>
-                                            <label for="sku">SKU </label>
-                                            <input class="form-control" type="text" name="sku" id="sku" required>
-                                            <label for="slug">Slug </label>
-                                            <input class="form-control" type="text" name="slug" id="slug" required>
-                                            <label for="product_size">Product Size </label>
-                                            <select class="form-control" name="product_size_id" id="product_size"
-                                                required>
-                                                <option value="">Select One</option>
-                                                @forelse ($sizes as $size)
-                                                    <option value="{{ $size->id }}">{{ $size->name }}</option>
-                                                @empty
-=======
         </ul>
 
         <div class="tab-content">
@@ -128,278 +99,9 @@
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
                                 @empty
->>>>>>> 6b22031c6755ceba46de49fb0d962b0d8b95c93f
 
                                                 @endforelse
 
-<<<<<<< HEAD
-                                            </select>
-
-                                            <label for="product_color">Product Color</label>
-                                            <select class="form-control" name="product_color_id" id="product_color"
-                                                required>
-                                                <option value="">Select One</option>
-                                                @forelse ($colors as $color)
-                                                    <option value="{{ $color->id }}">{{ $color->name }}</option>
-
-                                                @empty
-
-                                                @endforelse
-                                            </select>
-                                            <label for="top_selling">Top Selling</label>
-                                            <select class="form-control" name="top_selling" id="top_selling" required>
-                                                <option value="0">No</option>
-                                                <option value="1">Yes</option>
-                                            </select>
-                                            <label for="stock_aleart">Stock aleart</label>
-                                            <input class="form-control" type="number" min="1" name="stock_aleart"
-                                                id="stock_aleart" required>
-                                        </div>
-
-                                        <div class="col-md-6">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <label for="category_id">Category</label>
-                                                    <select class="form-control" name="category_id" multiple="multiple"
-                                                        id="category_id" required>
-
-                                                        <option value="">Select Category</option>
-
-                                                        @forelse($catgories as $category)
-                                                            <option value="{{ $category->id }}"> <strong>
-                                                                    {{ Str::upper($category->name) }}</strong></option>
-
-                                                            <optgroup label="Sub For {{ Str::upper($category->name) }}">
-
-                                                                @forelse($category->subcategories as $subcategory)
-
-                                                                    <option value="{{ $subcategory->id }}">
-                                                                        {{ $subcategory->name }}
-                                                                    </option>
-                                                                @empty
-                                                                @endforelse
-                                                            </optgroup>
-
-                                                        @empty
-                                                        @endforelse
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-6" id="response">
-
-                                                </div>
-                                            </div>
-
-
-                                            <label for="bar_code">Barcode Symbology </label>
-                                            <select class="form-control" name="bar_code" id="bar_code">
-                                                <option value="0">Single</option>
-                                                <option value="1">Group</option>
-                                            </select>
-                                            <label for="brand">Brand</label>
-                                            <select class="form-control" name="brand_id" id="brand">
-                                                @forelse ($brands as $brand)
-                                                    <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
-                                                @empty
-
-                                                @endforelse
-                                            </select>
-                                            <label for="shipping_type">Shipping Type</label>
-                                            <select class="form-control" name="shipping_type" id="shipping_type" required>
-                                                <option value="flat rate">flat rate</option>
-                                                <option value="free shipping">free shipping</option>
-                                                <option value="no free shipping">no free shipping</option>
-                                            </select>
-                                            <label for="flat_rate_value">Flat Rate Value</label>
-                                            <input class="form-control" type="number" min="1" name="flat_rate_value"
-                                                id="flat_rate_value" placeholder="(if shipping type is flat rate)">
-                                            <label for="product_availability">Product Availability</label>
-                                            <select class="form-control" name="product_availability_id"
-                                                id="product_availability" required>
-                                                <option value="0">Select One</option>
-                                                @forelse ($product_availability as $iten)
-                                                    <option value="{{ $iten->id }}">{{ $iten->title }}</option>
-                                                @empty
-
-                                                @endforelse
-                                            </select>
-                                            <label for="stock_avilability">Stock Avilability</label>
-                                            <select class="form-control" name="stock_avilability" id="stock_avilability"
-                                                required>
-                                                <option value="1">Yes</option>
-                                                <option value="0">No</option>
-                                            </select>
-                                            <label for="manufacture_country">Manufacture Country</label>
-                                            <select class="form-control" name="manufacture_country_id"
-                                                id="manufacture_country" required>
-                                                @forelse ($m_countries as $m_country)
-
-                                                    <option value="{{ $m_country->id }}">{{ $m_country->name }}
-                                                    </option>
-                                                @empty
-
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                            <div id="step-2" class="tab-pane" role="tabpanel">
-                                <form action="" enctype="multipart/form-data">
-                                    {{-- @csrf --}}
-                                    <input type="hidden" name="step" value="step_2">
-                                    @forelse ($warehouses as $item)
-                                        <div class="row">
-                                            <div class="col-md-6">
-
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                                        <select class="form-control" name="warehouse_id"
-                                                            id="warehouse_{{ $item->id }}" required>
-
-                                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                                ({{ $item->type }})
-                                                            </option>
-
-                                                        </select>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="quantity_{{ $item->id }}">Quantity</label>
-                                                        <input class="form-control" type="number" min="1" name="quantity"
-                                                            id="quantity_{{ $item->id }}" required>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="price_{{ $item->id }}">Price</label>
-                                                        <input class="form-control" type="number" min="1" name="price"
-                                                            id="price_{{ $item->id }}" required>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="offer_price" id="offer_price_{{ $item->id }}"
-                                                            required>
-                                                    </div>
-                                                </div>
-
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="offer_start_date_{{ $item->id }}">Offer Start
-                                                            Date</label>
-                                                        <input class="form-control" type="date" name="offer_start_date"
-                                                            id="offer_start_date_{{ $item->id }}" required>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="offer_end_date_{{ $item->id }}">Offer End
-                                                            Date</label>
-                                                        <input class="form-control" type="date" name="offer_end_date"
-                                                            id="offer_end_date_{{ $item->id }}" required>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                            <div class="col-md-6">
-
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="tier_price_one_{{ $item->id }}">Tier Price
-                                                            One</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="tier_price_one" id="tier_price_one_{{ $item->id }}"
-                                                            required>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity
-                                                            One</label>
-                                                        <input class="form-control" type="number" name="tier_quantity_one"
-                                                            id="tier_quantity_one_{{ $item->id }}" required>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="tier_price_two_{{ $item->id }}">Tier Price
-                                                            Two</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="tier_price_two" id="tier_price_two_{{ $item->id }}"
-                                                            required>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity
-                                                            Two</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="tier_quantity_two"
-                                                            id="tier_quantity_two_{{ $item->id }}" required>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <label for="tier_price_three_{{ $item->id }}">Tier Price
-                                                            Three</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="tier_price_three"
-                                                            id="tier_price_three_{{ $item->id }}" required>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity
-                                                            Three</label>
-                                                        <input class="form-control" type="number" min="1"
-                                                            name="tier_quantity_three"
-                                                            id="tier_quantity_three_{{ $item->id }}" required>
-                                                    </div>
-                                                </div>
-
-
-                                            </div>
-                                        </div>
-                                        <hr style="border: solid 1px black;">
-                                    @empty
-
-                                    @endforelse
-                                </form>
-                            </div>
-                            <div id="step-3" class="tab-pane" role="tabpanel">
-                                <form action="" enctype="multipart/form-data">
-                                    {{-- @csrf --}}
-                                    <input type="hidden" name="step" value="step_3">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <label for="unit">Product Unit</label>
-                                            <select class="form-control" name="product_unit_id" id="unit" required>
-                                                <option value="0">Select One</option>
-
-                                                @forelse ($product_units as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                                @empty
-                                                    <option value="">Data Not Found!</option>
-                                                @endforelse
-                                            </select>
-                                            <label for="weight">Weight</label>
-                                            <input class="form-control" type="text" name="weight" id="weight" required>
-                                            <label for="length">length</label>
-                                            <input class="form-control" type="text" name="length" id="length" required>
-                                            <label for="width">Width</label>
-                                            <input class="form-control" type="text" name="width" id="width" required>
-                                            <label for="height">Height</label>
-                                            <input class="form-control" type="text" name="height" id="height" required>
-                                        </div>
-                                        <div class="col-md-6">
-
-
-                                            <label for="tax_rate">Tax Rate </label>
-                                            <input class="form-control" type="number" min="1" name="tax_rate"
-                                                id="tax_rate" required>
-                                            <label for="featured">Featured</label>
-                                            <input class="form-control" type="text" name="featured" id="featured"
-                                                required>
-                                            <label for="hsn_code">HSN Code</label>
-                                            <input class="form-control" type="text" name="hsn_code" id="hsn_code"
-                                                required>
-
-                                        </div>
-                                    </div>
-                                </form>
-=======
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
@@ -653,7 +355,6 @@
                                     <label for="product_exp_date">Product Expired Date</label>
                                     <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
                                 </div>
->>>>>>> 6b22031c6755ceba46de49fb0d962b0d8b95c93f
                             </div>
                             <div id="step-4" class="tab-pane" role="tabpanel">
                                 <form action="" enctype="multipart/form-data">
@@ -727,11 +428,6 @@
                                     </div>
 
 
-<<<<<<< HEAD
-                                </form>
-                            </div>
-                            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
-=======
                             <label for="mfr_part_number">MFR Part Number</label>
                             <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
                             <label for="packaging">Packaging</label>
@@ -786,7 +482,6 @@
                 </form>
             </div>
             {{-- <div id="step-5" class="tab-pane" role="tabpanel">
->>>>>>> c780a7ec2091e86b3085ba81e726e7e4ee0de740
                 <form action="">
                     <input type="hidden" name="step" value="step_5">
                     <div class="row">
@@ -1004,42 +699,6 @@
                         // SmartWizard initialize
                         $('#smartwizard').smartWizard();
 
-<<<<<<< HEAD
-
-                    });
-                </script>
-                <script>
-                    // $("#category_id").select2();
-                    // $("body").on('click', '.select2-results__group', function() {
-                    //     $(this).siblings().toggle();
-                    // })
-
-                    // call for sub category
-                    $('#category_id').change(function() {
-                        onCompanyChange();
-                    });
-
-                    function onCompanyChange() {
-                        var category_id = $("#category_id option:selected").val();
-                        console.log(category_id);
-                        $.ajax({
-                            type: "GET",
-                            url: "{{ route('admin.product.getsubcate') }}",
-                            data: {
-                                id: category_id
-                            }
-                        }).done(function(data) {
-                            console.log(data);
-                            $("#response").html(data.html);
-                            $('#category_id').change(function() {
-                                onCompanyChange()
-                            });
-                        });
-                    }
-                </script>
-            @endpush
-=======
-@endsection
 
 
 @push('scripts')
@@ -1241,7 +900,7 @@
         });
     </script>
 
-    {{-- <script>
+  <script>
         call for sub category
         $('#category_id').change(function() {
             onCategoryChange();
@@ -1264,7 +923,7 @@
                 });
             });
         }
-    </script> --}}
+    </script>
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
 
@@ -1308,4 +967,3 @@
     </script>
 
 @endpush
->>>>>>> 6b22031c6755ceba46de49fb0d962b0d8b95c93f

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ProductOrder;
 use Illuminate\Http\Request;
 
 class SaleController extends Controller
@@ -13,7 +14,8 @@ class SaleController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.sales.index');
+           $orders = ProductOrder::all();
+        return view('admin.pages.sales.index', compact('orders'));
     }
 
     /**
@@ -34,7 +36,7 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return view('admin')
     }
 
     /**

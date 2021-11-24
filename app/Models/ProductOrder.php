@@ -4,17 +4,26 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class ProductOrder extends Model
 {
-    use SoftDeletes;
-    use HasFactory;
+    use SoftDeletes, HasFactory;
+  
     protected $guarded = [];
 
     public function product_cart_lists(): HasMany
     {
         return $this->hasMany(ProductCartList::class);
     }
-    
+
+    public function user(): BelongsTo
+    {
+       return $this->belongsTo(User::class,'biller_id');
+    }
+    public function customer(): BelongsTo
+    {
+       return $this->belongsTo(Customer::class,'customer_id');
+    }
 }

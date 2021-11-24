@@ -114,6 +114,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'sales'], function () {
 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
+        Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
