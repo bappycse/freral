@@ -189,8 +189,8 @@ class ProductController extends Controller
             if ($request->hasfile('image')) {
                 $dt['img'] = $request->file('image');
                 $folder = 'images/product';
-                $gg=[];
 
+                $gg=[];
                 foreach ($dt['img'] as $key => $value) {
                     $imageName = $this->uploadLocal($value, null, $folder);
                     $img=[
@@ -249,7 +249,7 @@ class ProductController extends Controller
 
             // Log::info($category);
             $request->session()->forget('product');
-            // return back();
+            return back();
         }
         // dd($data);
         
