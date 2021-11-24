@@ -63,7 +63,7 @@
             </li> --}}
         </ul>
 
-        <div class="tab-content">
+        {{-- <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -527,7 +527,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
             @endsection
 
