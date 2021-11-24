@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ProductOrder;
+use App\Models\ProductOrderDetails;
 use Illuminate\Http\Request;
 
 class SaleController extends Controller
@@ -25,7 +26,7 @@ class SaleController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.quotation.add');
+        return view('admin.pages.sales.add');
     }
 
     /**
@@ -47,7 +48,8 @@ class SaleController extends Controller
      */
     public function show($id)
     {
-        //
+        $order_details = ProductOrderDetails::where('id',$id)->get();
+        return view('admin.pages.sales.details',compact('order_details'));
     }
 
     /**

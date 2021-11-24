@@ -206,7 +206,7 @@
                     </ul>
                 </li>
                 <li class="dropdown hidden-xs">
-                    <a class="btn bdarkGreen tip" title="POS" data-placement="bottom" href="admin/pos">
+                    <a class="btn bdarkGreen tip" title="POS" data-placement="bottom" href="{{route('admin.poses.index')}}">
                         <i class="fa fa-th-large"></i> <span class="padding05">POS</span>
                     </a>
                 </li>

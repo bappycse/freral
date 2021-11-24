@@ -120,13 +120,13 @@
                 </a>
                 <ul>
                     <li id="quotes_index">
-                        <a class="submenu" href="{{route('admin.quotes.index')}}">
+                        <a class="submenu" href="{{route('admin.quotations.index')}}">
                             <i class="fa fa-heart-o"></i>
                             <span class="text"> List Quotation</span>
                         </a>
                     </li>
                     <li id="quotes_add">
-                        <a class="submenu" href="{{route('admin.quotes.create')}}">
+                        <a class="submenu" href="{{route('admin.quotations.create')}}">
                             <i class="fa fa-plus-circle"></i>
                             <span class="text"> Add Quotation</span>
                         </a>
@@ -281,7 +281,7 @@
                 </ul>
             </li>
             <li class="mm_notifications">
-                <a class="submenu" href="">
+                <a class="submenu" href="{{route('admin.notifications.index')}}">
                     <i class="fa fa-info-circle"></i><span class="text"> Notifications</span>
                 </a>
             </li>
@@ -327,12 +327,12 @@
                         </a>
                     </li>
                     <li id="system_settings_currencies">
-                        <a href="admin/system_settings/currencies">
+                        <a href="{{route('admin.currencies.index')}}">
                             <i class="fa fa-money"></i><span class="text"> Currencies</span>
                         </a>
                     </li>
                     <li id="system_settings_customer_groups">
-                        <a href="admin/system_settings/customer_groups">
+                        <a href="{{route('admin.customer_groups.index')}}">
                             <i class="fa fa-chain"></i><span class="text"> Customer Groups</span>
                         </a>
                     </li>

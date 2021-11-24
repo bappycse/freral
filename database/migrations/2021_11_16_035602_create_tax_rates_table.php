@@ -15,10 +15,10 @@ class CreateTaxRatesTable extends Migration
     {
         Schema::create('tax_rates', function (Blueprint $table) {
             $table->id();
-            // $table->string('name');
-            // $table->string('code');
-            // $table->decimal('rate');
-            // $table->string('type');
+            $table->string('name')->nullable();
+            $table->string('code')->nullable();
+            $table->decimal('rate')->nullable();
+            $table->string('type')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
