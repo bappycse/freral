@@ -57,6 +57,7 @@
 							<div id="content">
 								
 							@yield('content')
+							{{-- @include('') --}}
 							</div>
 						</td>
 					</tr>

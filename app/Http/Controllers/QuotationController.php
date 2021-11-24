@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class ReportController extends Controller
+class QuotationController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -13,7 +13,7 @@ class ReportController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.pages.quotation.quotes');
     }
 
     /**
@@ -23,7 +23,7 @@ class ReportController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.pages.quotation.add');
     }
 
     /**
@@ -80,5 +80,20 @@ class ReportController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function salesAdd()
+    {
+        return view('admin.pages.sales.add');
+    }
+
+    public function deliveries()
+    {
+        return view('admin.pages.sales.delivery');
+    }
+    
+    public function giftCard()
+    {
+        return view('admin.pages.sales.giftcard');
     }
 }

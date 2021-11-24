@@ -3,14 +3,17 @@
     Category List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Category</a></li><li class="active">Category List</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Category</a></li>
+                <li class="active">Category List</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Categories
@@ -127,12 +130,12 @@
                                                             class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#" onclick="
-                                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                                
-                                                                                                if(result){
-                                                                                                    event.preventDefault();
-                                                                                                    document.getElementById('delete-form-{{ $category->id }}').submit();
-                                                                                                }">
+                                    var result = confirm('Are you sure you want to delete this record?');
+                                    
+                                    if(result){
+                                        event.preventDefault();
+                                        document.getElementById('delete-form-{{ $category->id }}').submit();
+                                    }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
 
@@ -223,13 +226,13 @@
                         <div class="md-form mb-4">
                             <label for="parent_id">Parent Category</label>
                             {{-- <select id="parent_id" name="parent_id" class="form-control">
-                                <option disabled selected>Select Category</option>
-                                @foreach ($parent_categories as $parent_category)
-                                    <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
-                                    </option>
-                                @endforeach
+<option disabled selected>Select Category</option>
+@foreach ($parent_categories as $parent_category)
+<option value="{{ $parent_category->id }}">{{ $parent_category->name }}
+</option>
+@endforeach
 
-                            </select> --}}
+</select> --}}
 
                             <select name="parent_id" class="form-control">
                                 <option value="">Select Category</option>
@@ -271,6 +274,7 @@
             </div>
         </div>
     </div>
+
     {{-- Start Edit Modal --}}
     <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
