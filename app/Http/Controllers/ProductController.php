@@ -247,7 +247,7 @@ class ProductController extends Controller
             $saved_product->productPrices()->createMany($data['prices']);
             $saved_product->productImages()->createMany($data['images']);
 
-            // Log::info($category);
+            // Log::info($data);
             $request->session()->forget('product');
             return back();
         }

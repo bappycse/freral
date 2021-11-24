@@ -13,7 +13,7 @@
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />F
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
 
@@ -23,47 +23,38 @@
         <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
         <div class="box-icon">
         </div>
-    </div>
-    <div class="box">
-        <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
-        </div>
-        <div class="box-content">
-            <div class="row">
-                <div class="col-lg-12">
 
-                    <p class="introtext">Please fill in the information below. The field labels marked with * are
-                        required input fields.</p>
-                    <div id="smartwizard" style="width: 70%; margin:0px auto;">
-                        <ul class="nav">
-                            <li>
-                                <a class="nav-link" href="#step-1">
-                                    Product Information
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link" href="#step-2">
-                                    Price & Quantity Information
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link" href="#step-3">
-                                    Product Unit Information
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link" href="#step-4">
-                                    Product Additional Information
-                                </a>
-                            </li>
-                            {{-- <li>
+    </div>
+    <div id="smartwizard" style="width: 70%; margin:0px auto;">
+        <ul class="nav">
+            <li>
+                <a class="nav-link" href="#step-1">
+                    Product Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-2">
+                    Price & Quantity Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-3">
+                    Product Unit Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-4">
+                    Product Additional Information
+                </a>
+            </li>
+            {{-- <li>
                 <a class="nav-link" href="#step-5">
                     Supplier Information
                 </a>
             </li> --}}
         </ul>
 
-        {{-- <div class="tab-content">
+        <div class="tab-content">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -100,7 +91,17 @@
 
                                 @empty
 
-                                                @endforelse
+                                @endforelse
+                            </select>
+                            <label for="top_selling">Top Selling</label>
+                            <select class="form-control" name="top_selling" id="top_selling" required>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                            <label for="stock_aleart">Stock aleart</label>
+                            <input class="form-control" type="number" min="1" name="stock_aleart" id="stock_aleart"
+                                required>
+                        </div>
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
@@ -356,76 +357,6 @@
                                     <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
                                 </div>
                             </div>
-                            <div id="step-4" class="tab-pane" role="tabpanel">
-                                <form action="" enctype="multipart/form-data">
-                                    {{-- @csrf --}}
-                                    <input type="hidden" name="step" value="step_4">
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <label for="visibility">Visibility</label>
-                                                    <select class="form-control" name="visibility" id="visibility"
-                                                        required>
-                                                        <option value="CatalogSearch">CatalogSearch</option>
-                                                        <option value="Catalog">Catalog</option>
-                                                    </select>
-                                                    <label for="product_created_date">Product Created Date</label>
-                                                    <input class="form-control" type="date" name="product_created_date"
-                                                        id="product_created_date">
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <label for="group_display_type">Group Display Type</label>
-                                                    <select class="form-control" name="group_display_type"
-                                                        id="group_display_type">
-                                                        <option value="0">Single</option>
-                                                        <option value="1">Group</option>
-                                                    </select>
-                                                    <label for="product_exp_date">Product Expired Date</label>
-                                                    <input class="form-control" type="date" name="product_exp_date"
-                                                        id="product_exp_date">
-                                                </div>
-                                            </div>
-
-
-                                            <label for="mfr_part_number">MFR Part Number</label>
-                                            <input class="form-control" type="text" name="mfr_part_number"
-                                                id="mfr_part_number">
-                                            <label for="packaging">Packaging</label>
-                                            <input class="form-control" type="text" name="packaging" id="packaging">
-
-                                            <label for="manual">Manual</label>
-                                            <input class="form-control" type="file" name="manual" id="manual">
-                                            <label for="image">Product Image</label>
-                                            <input class="form-control" type="file" name="image" id="image">
-
-                                            <div class="checkbox">
-                                                <label><input type="checkbox" name="hide_pos" id="hide_pos" value="">
-                                                    <strong>Hide in
-                                                        POS
-                                                        Module</strong></label>
-
-                                            </div>
-                                            <div class="checkbox">
-                                                <label><input type="checkbox" name="hide_shop" value=""> <strong>Hide in
-                                                        Shop
-                                                        Module</strong></label>
-                                            </div>
-
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label for="method">Description</label>
-                                            <textarea name="description" id="description" cols="30" rows="10"></textarea>
-                                            <label for="short_description">Short Description</label>
-                                            <textarea name="short_description" id="short_description" cols="30"
-                                                rows="10"></textarea>
-                                            <label for="specifications">Specifications</label>
-                                            <textarea name="specifications" id="specifications" cols="30"
-                                                rows="10"></textarea>
-                                            <label for="warning">Warning</label>
-                                            <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
-                                        </div>
-                                    </div>
 
 
                             <label for="mfr_part_number">MFR Part Number</label>
@@ -478,224 +409,11 @@
 
                 </form>
             </div>
-            {{-- <div id="step-5" class="tab-pane" role="tabpanel">
-                <form action="">
-                    <input type="hidden" name="step" value="step_5">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="checkbox">
-                                <label>
-                                    <input type="checkbox" value="" name="variants">
-                                    <strong>This product has multiple variants</strong>
-                                    e.g. Multiple Sizes and/or Colors
-                                </label>
-                            </div>
-                            <label for="company">Company</label>
-                            <input class="form-control" type="text" name="company" id="company">
-                            <label for="name">Name</label>
-                            <input class="form-control" type="text" name="name" id="name">
-                            <label for="vat">Vat</label>
-                            <input class="form-control" type="text" name="vat" id="vat">
-                            <label for="gst">GST</label>
-                            <input class="form-control" type="text" name="gst" id="gst">
-                            <label for="email">Email</label>
-                            <input class="form-control" type="email" name="email" id="email">
-                            <label for="phone">Phone</label>
-                            <input class="form-control" type="phone" name="phone" id="phone">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="supplie">Supplier</label>
-                            <select class="form-control" name="supplier" id="supplie">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
-                            <label for="address">Address</label>
-                            <textarea name="address" id="address" cols="30" rows="10"></textarea>
-                            <label for="city">City</label>
-                            <input class="form-control" type="text" name="city" id="city">
-                            <label for="state">State</label>
-                            <input class="form-control" type="text" name="state" id="state">
-                            <label for="postal">Postal Code</label>
-                            <input class="form-control" type="text" name="postal" id="postal">
-                            <label for="country">Country</label>
-                            <input class="form-control" type="text" name="country" id="country">
-                        </div>
-                    </div>
-                </form>
-            </div> --}}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
+           
+        </div>
     </div>
-            @endsection
 
-
-            @push('scripts')
-
-
-                <!-- Include SmartWizard JavaScript source -->
-                <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
-                </script>
-
-                <script type="text/javascript">
-                    $(document).ready(function() {
-
-                        // Toolbar extra buttons
-                        var btnFinish = $('<button></button>').text('Finish')
-                            .addClass('btn btn-info')
-                            .on('click', function() {
-                                //alert('Finish Clicked');
-                                var result = {};
-
-                                $.each($('#step-4 form').serializeArray(), function() {
-
-                                    result[this.name] = this.value;
-
-                                });
-                                // console.log(result);
-                                $.ajax({
-                                    type: "POST",
-                                    url: "{{ route('admin.products.store') }}",
-                                    data: result,
-                                    headers: {
-                                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                                    },
-                                    success: function(res) {
-                                        // alert("successful post");
-                                        console.log(res);
-                                        // window.location.href = "{{ route('admin.products.create') }}";
-                                    }
-
-                                });
-
-                            });
-                        var btnCancel = $('<button></button>').text('Cancel')
-                            .addClass('btn btn-danger')
-                            .on('click', function() {
-                                $('#smartwizard').smartWizard("reset");
-                            });
-
-                        // Step show event
-                        $("#smartwizard #smartwizard2").on("showStep", function(e, anchorObject, stepNumber, stepDirection,
-                            stepPosition) {
-
-                            $("#prev-btn").removeClass('disabled');
-                            $("#next-btn").removeClass('disabled');
-                            if (stepPosition === 'first') {
-                                $("#prev-btn").addClass('disabled');
-                            } else if (stepPosition === 'last') {
-                                $("#next-btn").addClass('disabled');
-                            } else {
-                                $("#prev-btn").removeClass('disabled');
-                                $("#next-btn").removeClass('disabled');
-                            }
-                        });
-
-                        // Smart Wizard
-                        $('#smartwizard').smartWizard({
-                            selected: 0,
-                            theme: 'arrows',
-                            transition: {
-                                animation: 'slide-bottom', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
-                            },
-                            toolbarSettings: {
-                                toolbarPosition: 'bottom', // both bottom
-                                toolbarExtraButtons: [btnFinish, btnCancel]
-                            }
-                        });
-                        $("#prev-btn").on("click", function() {
-                            // Navigate previous
-                            $('#smartwizard').smartWizard("prev");
-                            return true;
-                        });
-
-                        $("#next-btn").on("click", function() {
-                            // Navigate next
-                            $('#smartwizard').smartWizard("next");
-                            return true;
-
-                        });
-
-                        function onFinishCallback() {
-                            $.ajax({
-                                type: 'POST',
-                                url: 'index.cfm?action=addClassData&nolayout',
-                                data: $('#classEditForm').serialize(),
-                                cache: false,
-                                success: function() {
-                                    alert("successful post");
-                                    /*$("#editPage").jqmHide();*/
-                                }
-
-                            });
-                        }
-                        $("#animation").on("change", function() {
-                            // Change theme
-                            var options = {
-                                transition: {
-                                    animation: $(this).val()
-                                },
-                            };
-                            $('#smartwizard').smartWizard("setOptions", options);
-                            return true;
-                        });
-
-                        $("#theme_selector").on("change", function() {
-                            // Change theme
-                            var options = {
-                                theme: $(this).val()
-                            };
-                            $('#smartwizard').smartWizard("setOptions", options);
-                            return true;
-                        });
-
-                        // Smart Wizard 2nd
-                        $('#smartwizard2').smartWizard({
-                            selected: 0,
-                            theme: 'dots',
-                            enableURLhash: false,
-                            transition: {
-                                animation: 'slide-horizontal', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
-                            },
-                            toolbarSettings: {
-                                toolbarPosition: 'both', // both bottom
-                                toolbarExtraButtons: [btnFinish, btnCancel]
-                            }
-                        });
-                        // Ajax content loading with "stepContent" event
-                        $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
-
-                            var result = {};
-
-                            $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
-
-                                result[this.name] = this.value;
-
-                            });
-                            console.log(stepIndex);
-
-                            // Ajax call to fetch your content
-                            $.ajax({
-                                type: "POST",
-                                url: "{{ route('admin.product.receive') }}",
-                                data: result,
-                                headers: {
-                                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                                },
-                                success: function(res) {
-                                    // alert("successful post");
-                                    console.log(res);
-                                    /*$("#editPage").jqmHide();*/
-                                }
-                            });
-                        });
-
-
-                        // SmartWizard initialize
-                        $('#smartwizard').smartWizard();
-
+@endsection
 
 
 @push('scripts')
@@ -900,7 +618,7 @@
         });
     </script>
 
-  <script>
+    {{-- <script>
         call for sub category
         $('#category_id').change(function() {
             onCategoryChange();
@@ -923,7 +641,7 @@
                 });
             });
         }
-    </script>
+    </script> --}}
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
 
