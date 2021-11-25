@@ -34,4 +34,8 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(Warehouse::class,'warehouse_id');
     }
+    public function area(): BelongsTo
+    {
+        return $this->belongsTo(Area::class,'area_id');
+    }
 }
