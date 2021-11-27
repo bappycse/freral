@@ -15,6 +15,7 @@ class DivisionSeeder extends Seeder
     public function run()
     {
         DB::table('divisions')->insert([
+            'country_id' =>1,
             'name' => 'Dhaka',
             'created_by' => 1,
             'updated_by' => 1,

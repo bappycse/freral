@@ -15,70 +15,69 @@ class CreateProductOrdersTable extends Migration
     {
         Schema::create('product_orders', function (Blueprint $table) {
             $table->id();
-            $table->date('order_date')->nullable();
-            $table->foreignId('customer_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade')->nullable();
-            $table->foreignId('division_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('district_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('area_id')->constrained()->onDelete('cascade')->nullable();
+
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
+            $table->boolean('pos')->default(0);
 
-            // Relation(Formate Laravel-v:7)
-            $table->foreign('billing_division_id')->references('id')->on('divisions')->nullable();
-            $table->unsignedBigInteger('billing_division_id')->nullable();
+            $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('cascade');
+            $table->foreignId('division_id')->nullable()->constrained('divisions')->onDelete('cascade');
+            $table->foreignId('district_id')->nullable()->constrained('districts')->onDelete('cascade');
+            $table->foreignId('area_id')->nullable()->constrained('areas')->onDelete('cascade');
 
-            $table->foreign('billing_district_id')->references('id')->on('districts')->nullable();
-            $table->unsignedBigInteger('billing_district_id')->nullable();
+            $table->foreignId('billing_country_id')->nullable()->constrained('countries')->onDelete('cascade');
+            $table->foreignId('billing_division_id')->nullable()->constrained('divisions')->onDelete('cascade');
+            $table->foreignId('billing_district_id')->nullable()->constrained('districts')->onDelete('cascade');
+            $table->foreignId('billing_area_id')->nullable()->constrained('areas')->onDelete('cascade');
 
-            $table->foreign('billing_area_id')->references('id')->on('areas')->nullable();
-            $table->unsignedBigInteger('billing_area_id')->nullable();
+            $table->boolean('product_order_publish')->default(1);
+            $table->enum('customer_type',['register','guest'])->default('register');
 
-            $table->string('attachment')->nullable();
-            $table->boolean('product_order_publish');
-            $table->string('customer_type')->default('register');
             $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
+            $table->longText('address')->nullable();
             $table->string('reference_no')->nullable();
             $table->string('company')->nullable();
-            $table->string('sale_status')->nullable();
-            $table->decimal('grand_total')->nullable();
-            $table->decimal('paid')->nullable();
-            $table->string('payment_status')->nullable();
-            $table->string('payment_term')->nullable();
-            $table->string('sale_note')->nullable();
-            $table->string('staff_note')->nullable();
 
-            $table->longText('address');
-            $table->string('zip')->nullable();
-            $table->string('country_id')->nullable();
             $table->string('billing_name')->nullable();
             $table->string('billing_company')->nullable();
-            $table->longText('billing_address');
-            $table->string('billing_zip')->nullable();
-            $table->string('billing_country_id')->nullable();
+            $table->longText('billing_address')->nullable();
             $table->string('billing_email')->nullable();
             $table->string('billing_phone')->nullable();
 
             $table->string('comments')->nullable();
             $table->string('payment_getway')->nullable();
-            $table->integer('subtotal_amount')->nullable();
-            $table->string('coupon_value')->default('0');
-            $table->integer('coupon_discount')->nullable();
-            $table->string('taxes_value')->nullable();
+
+            $table->decimal('total_amount')->nullable();
+            $table->decimal('discounts')->nullable();
+
+            $table->string('coupon_code')->nullable();
+            $table->string('coupon_type')->nullable();
+            $table->decimal('coupon_discount')->nullable();
+
+            $table->decimal('sub_total')->nullable();
+            $table->decimal('delivary_charge')->nullable();
+            $table->decimal('grand_total')->nullable();
+
+            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
+            $table->decimal('taxes_value')->default(0);
 
             $table->string('shipping_type')->nullable();
             $table->string('shipping_time')->nullable();
-            $table->integer('shipping_value')->nullable();
-            $table->integer('discount_amount')->nullable();
-            $table->integer('total_amount')->nullable();
-            $table->integer('order_status')->nullable();
+            $table->decimal('shipping_value')->nullable();
+
+            $table->decimal('paid')->nullable();
+            $table->decimal('due')->nullable();
+            $table->string('payment_status')->nullable();
+            $table->boolean('order_status')->default(0);
+
             $table->string('reson_for_cancellation')->nullable();
             $table->string('terms_and_condition')->nullable();
             $table->string('transaction_id')->nullable();
             $table->integer('process_by')->nullable();
 
-            $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->timestamps();

@@ -28,7 +28,7 @@ class ProductOrder extends Model
     }
     public function product_order_details(): HasMany
     {
-        return $this->hasMany(ProductOrderDetails::class);
+        return $this->hasMany(ProductOrderItem::class);
     }
     public function wharehouse(): BelongsTo
     {

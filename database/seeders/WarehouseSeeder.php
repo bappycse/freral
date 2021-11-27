@@ -17,6 +17,7 @@ class WarehouseSeeder extends Seeder
         DB::table('warehouses')->insert([
             'name' => 'eurasia',
             'type' => 'retailer',
+            'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,
             'created_by' => 1,
             'updated_by' => 1,
@@ -25,6 +26,7 @@ class WarehouseSeeder extends Seeder
         DB::table('warehouses')->insert([
             'name' => 'azan',
             'type' => 'wholesaler',
+            'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,
             'created_by' => 1,
             'updated_by' => 1,
@@ -33,6 +35,7 @@ class WarehouseSeeder extends Seeder
         DB::table('warehouses')->insert([
             'name' => 'SK Eurasia',
             'type' => 'shop',
+            'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,
             'created_by' => 1,
             'updated_by' => 1,
@@ -41,6 +44,7 @@ class WarehouseSeeder extends Seeder
         DB::table('warehouses')->insert([
             'name' => 'DNCC Eurasia',
             'type' => 'shop',
+            'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,
             'created_by' => 1,
             'updated_by' => 1,

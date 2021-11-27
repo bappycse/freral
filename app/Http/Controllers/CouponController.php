@@ -13,7 +13,8 @@ class CouponController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.settings.coupon.index');
+        $coupons = Coupon::orderBy('name','ASC')->get();
+        return view('admin.pages.settings.coupon.index',compact('coupons'));
     }
 
     /**
