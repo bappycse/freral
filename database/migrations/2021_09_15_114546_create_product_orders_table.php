@@ -16,7 +16,7 @@ class CreateProductOrdersTable extends Migration
         Schema::create('product_orders', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('customer_id')->constrained()->onDelete('cascade');
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
             $table->boolean('pos')->default(0);
@@ -33,7 +33,7 @@ class CreateProductOrdersTable extends Migration
 
             $table->boolean('product_order_publish')->default(1);
             $table->enum('customer_type',['register','guest'])->default('register');
-            
+
             $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
