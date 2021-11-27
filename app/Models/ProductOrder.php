@@ -38,4 +38,8 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(Area::class,'area_id');
     }
+    public function district(): BelongsTo
+    {
+        return $this->belongsTo(District::class,'district_id');
+    }
 }

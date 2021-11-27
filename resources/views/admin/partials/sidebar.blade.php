@@ -301,6 +301,12 @@
                             <i class="fa fa-cogs"></i><span class="text"> System Settings</span>
                         </a>
                     </li>
+                    
+                    <li id="system_settings_index">
+                        <a href="{{ route('admin.coupon.index') }}">
+                            <i class="fa fa-tag"></i><span class="text"> Coupon</span>
+                        </a>
+                    </li>
                     <li id="pos_settings">
                         <a href="admin/pos/settings">
                             <i class="fa fa-th-large"></i><span class="text"> POS Settings</span>

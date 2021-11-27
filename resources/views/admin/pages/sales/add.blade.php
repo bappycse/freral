@@ -1,13 +1,13 @@
 @extends('admin.layouts.master')
 @section('title')
-Product List
+Add Sales
 @endsection
 @section('content')
 <div class="row">
 <div class="col-sm-12 col-md-12">
 <ul class="breadcrumb">
 <li><a href="#">Home</a></li>
-<li class="active">List Sales</li>
+<li class="active">Add Sales</li>
 <li class="right_log hidden-xs">
 Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
 </li>
@@ -23,57 +23,32 @@ Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )<
 <div class="col-lg-12">
 
 <p class="introtext">Please fill in the information below. The field labels marked with * are required input fields.</p>
-<form action="http://localhost/azanwholesale/admin/sales/add" data-toggle="validator" role="form"
-enctype="multipart/form-data" method="post" accept-charset="utf-8" novalidate="novalidate"
-class="bv-form"><button type="submit" class="bv-hidden-submit"
-    style="display: none; width: 0px; height: 0px;" tabindex="-1"></button>
-<input type="hidden" name="token" value="7404c4cec9a552d9f762769360718ce9">
+<form action="{{ route('admin.sales.store') }}" 
+enctype="multipart/form-data" method="post">
+@csrf
 <div class="row">
     <div class="col-lg-12">
         <div class="col-md-4">
             <div class="form-group">
-                <label for="sldate">Date *</label> <input type="text" name="date" value=""
-                    class="form-control input-tip datetime" id="sldate" required="required"
-                    data-original-title="" title="" data-bv-field="date">
-                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="date"
-                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                    value</small>
+                <label for="order_date">Date</label>
+                 <input type="date" name="order_date" value=""
+                    class="form-control input-tip " id="order_date" required="required"
+                     data-bv-field="order_date" required>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="form-group">
-                <label for="slref">Reference No</label> <input type="text" name="reference_no"
-                    value="" class="form-control input-tip" id="slref" data-original-title=""
-                    title="">
+                <label for="reference_no">Reference No</label> 
+                <input type="text" name="reference_no"
+                    value="" class="form-control input-tip" id="reference_no" required >
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
-                <label for="slbiller">Biller *</label>
-                <div class="select2-container form-control input-tip select" id="s2id_slbiller"
-                    style="width:100%;" data-original-title="" title=""><a href="javascript:void(0)"
-                        class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                            id="select2-chosen-2">Rasel Mahmud- ES</span><abbr
-                            class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                            role="presentation"><b role="presentation"></b></span></a><label
-                        for="s2id_autogen2" class="select2-offscreen">Biller</label><input
-                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                        role="button" aria-labelledby="select2-chosen-2" id="s2id_autogen2">
-                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                        <div class="select2-search"> <label for="s2id_autogen2_search"
-                                class="select2-offscreen">Biller</label> <input type="text"
-                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                spellcheck="false" class="select2-input" role="combobox"
-                                aria-expanded="true" aria-autocomplete="list"
-                                aria-owns="select2-results-2" id="s2id_autogen2_search"
-                                placeholder=""> </div>
-                        <ul class="select2-results" role="listbox" id="select2-results-2"> </ul>
-                    </div>
-                </div><select name="biller" id="slbiller" data-placeholder="Select Biller"
-                    required="required" class="form-control input-tip select"
-                    style="width: 100%; display: none;" tabindex="-1" title=""
-                    data-original-title="Biller" data-bv-field="biller">
+                <label for="biller_id">Biller </label>
+                <select name="biller_id"
+                    required class="form-control input-tip select">
                     <option value=""></option>
                     <option value="24">Rasel Mahmud- Azan</option>
                     <option value="142" selected="selected">Rasel Mahmud- ES</option>
@@ -88,9 +63,6 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
                     <option value="739">Euraisa Supplies</option>
                     <option value="742">Zakir- ES</option>
                 </select>
-                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="biller"
-                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                    value</small>
             </div>
         </div>
 
@@ -101,85 +73,32 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
                 <div class="panel-body" style="padding: 5px;">
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="slwarehouse">Warehouse *</label>
-                            <div class="select2-container form-control input-tip select"
-                                id="s2id_slwarehouse" style="width:100%;" data-original-title=""
-                                title=""><a href="javascript:void(0)" class="select2-choice"
-                                    tabindex="-1"> <span class="select2-chosen"
-                                        id="select2-chosen-3">Eurasia Supplies</span><abbr
-                                        class="select2-search-choice-close"></abbr> <span
-                                        class="select2-arrow" role="presentation"><b
-                                            role="presentation"></b></span></a><label
-                                    for="s2id_autogen3"
-                                    class="select2-offscreen">Warehouse</label><input
-                                    class="select2-focusser select2-offscreen" type="text"
-                                    aria-haspopup="true" role="button"
-                                    aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                <div
-                                    class="select2-drop select2-display-none select2-with-searchbox">
-                                    <div class="select2-search"> <label for="s2id_autogen3_search"
-                                            class="select2-offscreen">Warehouse</label> <input
-                                            type="text" autocomplete="off" autocorrect="off"
-                                            autocapitalize="off" spellcheck="false"
-                                            class="select2-input" role="combobox"
-                                            aria-expanded="true" aria-autocomplete="list"
-                                            aria-owns="select2-results-3" id="s2id_autogen3_search"
-                                            placeholder=""> </div>
-                                    <ul class="select2-results" role="listbox"
-                                        id="select2-results-3"> </ul>
-                                </div>
-                            </div><select name="warehouse" id="slwarehouse"
-                                class="form-control input-tip select"
-                                data-placeholder="Select Warehouse" required="required"
-                                style="width: 100%; display: none;" tabindex="-1" title=""
-                                data-original-title="Warehouse" data-bv-field="warehouse">
+                            <label for="warehouse_id">Warehouse </label>
+                            <select name="warehouse_id"
+                                required="required" class="form-control input-tip select">
                                 <option value=""></option>
-                                <option value="6">Azan Wholesale</option>
-                                <option value="7" selected="selected">Eurasia Supplies</option>
-                                <option value="8">Shop Eurasia Supplies</option>
-                                <option value="9">Eurasia SKS Shop</option>
+                                <option value="24">Rasel Mahmud- Azan</option>
+                                <option value="142" selected="selected">Rasel Mahmud- ES</option>
+                                <option value="143">Nazmul Hasan- Azan</option>
+                                <option value="144">Bristy - ES</option>
+                                <option value="145">Nazmul Hasan- ES</option>
+                                <option value="146">Jehad - ES</option>
+                                <option value="149">Bristy- Azan</option>
+                                <option value="333">Eshrafil ES</option>
+                                <option value="577">Rubina- ES</option>
+                                <option value="592">Kanta - ES</option>
+                                <option value="739">Euraisa Supplies</option>
+                                <option value="742">Zakir- ES</option>
                             </select>
-                            <small class="help-block" data-bv-validator="notEmpty"
-                                data-bv-for="warehouse" data-bv-result="NOT_VALIDATED"
-                                style="display: none;">Please enter/select a value</small>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
-                            <label for="slcustomer">Customer *</label>
+                            <label for="customer_id">Customer </label>
                             <div class="input-group">
-                                <div class="select2-container form-control input-tip"
-                                    id="s2id_slcustomer" title="" style="width:100%;"><a
-                                        href="javascript:void(0)"
-                                        class="select2-choice select2-default" tabindex="-1"> <span
-                                            class="select2-chosen" id="select2-chosen-12">Select
-                                            Customer</span><abbr
-                                            class="select2-search-choice-close"></abbr> <span
-                                            class="select2-arrow" role="presentation"><b
-                                                role="presentation"></b></span></a><label
-                                        for="s2id_autogen12" class="select2-offscreen">Customer
-                                        *</label><input class="select2-focusser select2-offscreen"
-                                        type="text" aria-haspopup="true" role="button"
-                                        aria-labelledby="select2-chosen-12" id="s2id_autogen12">
-                                    <div
-                                        class="select2-drop select2-display-none select2-with-searchbox">
-                                        <div class="select2-search"> <label
-                                                for="s2id_autogen12_search"
-                                                class="select2-offscreen">Customer *</label> <input
-                                                type="text" autocomplete="off" autocorrect="off"
-                                                autocapitalize="off" spellcheck="false"
-                                                class="select2-input" role="combobox"
-                                                aria-expanded="true" aria-autocomplete="list"
-                                                aria-owns="select2-results-12"
-                                                id="s2id_autogen12_search" placeholder=""> </div>
-                                        <ul class="select2-results" role="listbox"
-                                            id="select2-results-12"> </ul>
-                                    </div>
-                                </div><input type="text" name="customer" value="" id="slcustomer"
-                                    data-placeholder="Select Customer" required="required"
-                                    class="form-control input-tip"
-                                    style="width: 100%; display: none;" data-original-title=""
-                                    title="Customer *" data-bv-field="customer" tabindex="-1">
+                                <input type="text" name="customer_id" value="" id="customer_id"
+                                    data-placeholder="Select Customer" required
+                                    class="form-control input-tip">
                                 <div class="input-group-addon no-print"
                                     style="padding: 2px 8px; border-left: 0;">
                                     <a href="#" id="toogle-customer-read-attr"
@@ -197,9 +116,9 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
                                     </a>
                                 </div>
                                 <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                    <a href="http://localhost/azanwholesale/admin/customers/add"
+                                    <a href=""
                                         id="add-customer" class="external" data-toggle="modal"
-                                        data-target="#myModal" tabindex="-1">
+                                        data-target="#modalCustomerADD" tabindex="-1">
                                         <i class="fa fa-plus-circle" id="addIcon"
                                             style="font-size: 1.2em;"></i>
                                     </a>
@@ -249,7 +168,7 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
 
         <div class="col-md-12">
             <div class="control-group table-group">
-                <label class="table-label">Order Items *</label>
+                <label class="table-label">Order Items </label>
 
                 <div class="controls table-controls">
                     <table id="slTable"
@@ -280,61 +199,47 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
 
         <div class="col-md-4">
             <div class="form-group">
-                <label for="sltax2">Order Tax</label>
-                <div class="select2-container form-control input-tip select" id="s2id_sltax2"
-                    style="width:100%;" data-original-title="" title=""><a href="javascript:void(0)"
-                        class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                            id="select2-chosen-4">No Tax</span><abbr
-                            class="select2-search-choice-close"></abbr> <span
-                            class="select2-arrow" role="presentation"><b
-                                role="presentation"></b></span></a><label for="s2id_autogen4"
-                        class="select2-offscreen">Order Tax</label><input
-                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                        role="button" aria-labelledby="select2-chosen-4" id="s2id_autogen4">
-                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                        <div class="select2-search"> <label for="s2id_autogen4_search"
-                                class="select2-offscreen">Order Tax</label> <input type="text"
-                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                spellcheck="false" class="select2-input" role="combobox"
-                                aria-expanded="true" aria-autocomplete="list"
-                                aria-owns="select2-results-4" id="s2id_autogen4_search"
-                                placeholder=""> </div>
-                        <ul class="select2-results" role="listbox" id="select2-results-4"> </ul>
-                    </div>
-                </div><select name="order_tax" id="sltax2" data-placeholder="Select Order Tax"
-                    class="form-control input-tip select" style="width: 100%; display: none;"
-                    tabindex="-1" title="" data-original-title="Order Tax">
+                <label for="taxes_value">Order Tax </label>
+                <select name="taxes_value"
+                    required="required" class="form-control input-tip select">
                     <option value=""></option>
-                    <option value="1" selected="selected">No Tax</option>
-                    <option value="2">VAT @10%</option>
-                    <option value="3">GST @6%</option>
-                    <option value="4">VAT @20%</option>
-                    <option value="5">VAT@2</option>
+                    <option value="24">Rasel Mahmud- Azan</option>
+                    <option value="142" selected="selected">Rasel Mahmud- ES</option>
+                    <option value="143">Nazmul Hasan- Azan</option>
+                    <option value="144">Bristy - ES</option>
+                    <option value="145">Nazmul Hasan- ES</option>
+                    <option value="146">Jehad - ES</option>
+                    <option value="149">Bristy- Azan</option>
+                    <option value="333">Eshrafil ES</option>
+                    <option value="577">Rubina- ES</option>
+                    <option value="592">Kanta - ES</option>
+                    <option value="739">Euraisa Supplies</option>
+                    <option value="742">Zakir- ES</option>
                 </select>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="form-group">
-                <label for="sldiscount">Order Discount</label> <input type="text"
-                    name="order_discount" value="" class="form-control input-tip" id="sldiscount"
-                    data-original-title="" title="">
+                <label for="discount_amount">Order Discount</label> 
+                <input type="text" name="discount_amount" value="" class="form-control input-tip">
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="form-group">
-                <label for="slshipping">Shipping</label> <input type="text" name="shipping" value=""
-                    class="form-control input-tip" id="slshipping" data-original-title="" title="">
+                <label for="shipping_value">Shipping</label> 
+                <input type="text" name="shipping_value" value=""
+                    class="form-control input-tip" id="shipping_value">
 
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="form-group">
-                <label for="document">Attach Document</label> <span
+                <label for="attachment">Attach Document</label> <span
                     class="file-input file-input-new">
-                    <input id="document" type="file" data-browse-label="Browse ..." name="document" data-show-upload="false" data-show-preview="false" class="form-control file">
+                    <input  type="file" data-browse-label="Browse ..." name="attachment" data-show-upload="false" data-show-preview="false" class="form-control file">
                     </div>
                 </span>
             </div>
@@ -342,34 +247,24 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
 
         <div class="col-sm-4">
             <div class="form-group">
-                <label for="slsale_status">Sale Status *</label>
-                <div class="select2-container form-control input-tip" id="s2id_slsale_status"
-                    data-original-title="" title=""><a href="javascript:void(0)"
-                        class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                            id="select2-chosen-5">Completed</span><abbr
-                            class="select2-search-choice-close"></abbr> <span
-                            class="select2-arrow" role="presentation"><b
-                                role="presentation"></b></span></a><label for="s2id_autogen5"
-                        class="select2-offscreen">Sale Status</label><input
-                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                        role="button" aria-labelledby="select2-chosen-5" id="s2id_autogen5">
-                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                        <div class="select2-search"> <label for="s2id_autogen5_search"
-                                class="select2-offscreen">Sale Status</label> <input type="text"
-                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                spellcheck="false" class="select2-input" role="combobox"
-                                aria-expanded="true" aria-autocomplete="list"
-                                aria-owns="select2-results-5" id="s2id_autogen5_search"
-                                placeholder=""> </div>
-                        <ul class="select2-results" role="listbox" id="select2-results-5"> </ul>
-                    </div>
-                </div><select name="sale_status" class="form-control input-tip" required="required"
-                    id="slsale_status" tabindex="-1" title="" style="display: none;"
-                    data-original-title="Sale Status" data-bv-field="sale_status">
-                    <option value="completed">Completed</option>
-                    <option value="pending">Pending</option>
-                </select>
-
+                <label for="sale_status">Sale Status</label>
+                
+                <select name="sale_status"
+                required="required" class="form-control input-tip select">
+                <option value=""></option>
+                <option value="24">Rasel Mahmud- Azan</option>
+                <option value="142" selected="selected">Rasel Mahmud- ES</option>
+                <option value="143">Nazmul Hasan- Azan</option>
+                <option value="144">Bristy - ES</option>
+                <option value="145">Nazmul Hasan- ES</option>
+                <option value="146">Jehad - ES</option>
+                <option value="149">Bristy- Azan</option>
+                <option value="333">Eshrafil ES</option>
+                <option value="577">Rubina- ES</option>
+                <option value="592">Kanta - ES</option>
+                <option value="739">Euraisa Supplies</option>
+                <option value="742">Zakir- ES</option>
+            </select>
                 <small class="help-block" data-bv-validator="notEmpty"
                     data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
                     style="display: none;">Please enter/select a value</small>
@@ -377,44 +272,32 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
         </div>
         <div class="col-sm-4">
             <div class="form-group">
-                <label for="slpayment_term">Payment Term</label> <input type="text"
+                <label for="payment_term">Payment Term</label> 
+                <input type="text"
                     name="payment_term" value="" class="form-control tip" data-trigger="focus"
-                    data-placement="top" title="" id="slpayment_term"
+                    data-placement="top" title=""
                     data-original-title="Please type the number of days (integer) only">
 
             </div>
         </div>
         <div class="col-sm-4">
             <div class="form-group">
-                <label for="slpayment_status">Payment Status *</label>
-                <div class="select2-container form-control input-tip" id="s2id_slpayment_status"
-                    data-original-title="" title=""><a href="javascript:void(0)"
-                        class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                            id="select2-chosen-6">Pending</span><abbr
-                            class="select2-search-choice-close"></abbr> <span
-                            class="select2-arrow" role="presentation"><b
-                                role="presentation"></b></span></a><label for="s2id_autogen6"
-                        class="select2-offscreen">Payment Status</label><input
-                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                        role="button" aria-labelledby="select2-chosen-6" id="s2id_autogen6">
-                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                        <div class="select2-search"> <label for="s2id_autogen6_search"
-                                class="select2-offscreen">Payment Status</label> <input type="text"
-                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                spellcheck="false" class="select2-input" role="combobox"
-                                aria-expanded="true" aria-autocomplete="list"
-                                aria-owns="select2-results-6" id="s2id_autogen6_search"
-                                placeholder=""> </div>
-                        <ul class="select2-results" role="listbox" id="select2-results-6"> </ul>
-                    </div>
-                </div><select name="payment_status" class="form-control input-tip"
-                    required="required" id="slpayment_status" tabindex="-1" title=""
-                    style="display: none;" data-original-title="Payment Status"
-                    data-bv-field="payment_status">
-                    <option value="pending">Pending</option>
-                    <option value="due">Due</option>
-                    <option value="partial">Partial</option>
-                    <option value="paid">Paid</option>
+                <label for="payment_status">Payment Status</label>
+                <select name="payment_status"
+                    required class="form-control input-tip select">
+                    <option value=""></option>
+                    <option value="24">Rasel Mahmud- Azan</option>
+                    <option value="142" selected="selected">Rasel Mahmud- ES</option>
+                    <option value="143">Nazmul Hasan- Azan</option>
+                    <option value="144">Bristy - ES</option>
+                    <option value="145">Nazmul Hasan- ES</option>
+                    <option value="146">Jehad - ES</option>
+                    <option value="149">Bristy- Azan</option>
+                    <option value="333">Eshrafil ES</option>
+                    <option value="577">Rubina- ES</option>
+                    <option value="592">Kanta - ES</option>
+                    <option value="739">Euraisa Supplies</option>
+                    <option value="742">Zakir- ES</option>
                 </select>
 
                 <small class="help-block" data-bv-validator="notEmpty"
@@ -659,121 +542,22 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
             <div class="col-md-12">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="slnote">Sale Note</label>
+                        <label for="sale_note">Sale Note</label>
                         <div class="redactor_box">
-                            <ul class="redactor_toolbar" id="redactor_toolbar_4">
-                                <div class="redactor_dropdown redactor_dropdown_box_formatting"
-                                    style="display: none;"><a href="#" class=" redactor_dropdown_p"
-                                        tabindex="-1">Normal text</a><a href="#"
-                                        class="redactor_format_pre redactor_dropdown_pre"
-                                        tabindex="-1">Code</a><a href="#"
-                                        class="redactor_format_h3 redactor_dropdown_h3"
-                                        tabindex="-1">Header 3</a><a href="#"
-                                        class="redactor_format_h4 redactor_dropdown_h4"
-                                        tabindex="-1">Header 4</a></div>
-                                <li><a href="javascript:;" title="Formatting" tabindex="-1"
-                                        class="redactor_btn redactor_btn_formatting"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="Align text to the left"
-                                        tabindex="-1"
-                                        class="redactor_btn redactor_btn_alignleft"></a></li>
-                                <li><a href="javascript:;" title="Center text" tabindex="-1"
-                                        class="redactor_btn redactor_btn_aligncenter"></a></li>
-                                <li><a href="javascript:;" title="Align text to the right"
-                                        tabindex="-1"
-                                        class="redactor_btn redactor_btn_alignright"></a></li>
-                                <li><a href="javascript:;" title="Justify text" tabindex="-1"
-                                        class="redactor_btn redactor_btn_justify"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="Bold" tabindex="-1"
-                                        class="redactor_btn redactor_btn_bold"></a></li>
-                                <li><a href="javascript:;" title="Italic" tabindex="-1"
-                                        class="redactor_btn redactor_btn_italic"></a></li>
-                                <li><a href="javascript:;" title="Underline" tabindex="-1"
-                                        class="redactor_btn redactor_btn_underline"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="• Unordered List" tabindex="-1"
-                                        class="redactor_btn redactor_btn_unorderedlist"></a></li>
-                                <li><a href="javascript:;" title="1. Ordered List" tabindex="-1"
-                                        class="redactor_btn redactor_btn_orderedlist"></a></li>
-                                <li class="redactor_separator"></li>
-                                <div class="redactor_dropdown redactor_dropdown_box_link"
-                                    style="display: none;"><a href="#"
-                                        class=" redactor_dropdown_link" tabindex="-1">Insert
-                                        link</a><a href="#" class=" redactor_dropdown_unlink"
-                                        tabindex="-1">Unlink</a></div>
-                                <li><a href="javascript:;" title="Link" tabindex="-1"
-                                        class="redactor_btn redactor_btn_link"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="HTML" tabindex="-1"
-                                        class="redactor_btn redactor_btn_html"></a></li>
-                            </ul>
-                            <div class="redactor_form-control redactor_editor"
-                                contenteditable="true" dir="ltr" style="min-height: 100px;">
-                                <p>?</p>
-                            </div><textarea name="note" cols="40" rows="10" class="form-control"
-                                id="slnote" style="margin-top: 10px; height: 100px; display: none;"
-                                dir="ltr"></textarea>
+                            <textarea name="note" cols="40" rows="10" class="form-control"
+                                id="sale_note" style="margin-top: 10px; height: 100px; display: none;"
+                                dir="ltr">
+                            </textarea>
                         </div>
 
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="slinnote">Staff Note</label>
-                        <div class="redactor_box">
-                            <ul class="redactor_toolbar" id="redactor_toolbar_5">
-                                <div class="redactor_dropdown redactor_dropdown_box_formatting"
-                                    style="display: none;"><a href="#" class=" redactor_dropdown_p"
-                                        tabindex="-1">Normal text</a><a href="#"
-                                        class="redactor_format_pre redactor_dropdown_pre"
-                                        tabindex="-1">Code</a><a href="#"
-                                        class="redactor_format_h3 redactor_dropdown_h3"
-                                        tabindex="-1">Header 3</a><a href="#"
-                                        class="redactor_format_h4 redactor_dropdown_h4"
-                                        tabindex="-1">Header 4</a></div>
-                                <li><a href="javascript:;" title="Formatting" tabindex="-1"
-                                        class="redactor_btn redactor_btn_formatting"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="Align text to the left"
-                                        tabindex="-1"
-                                        class="redactor_btn redactor_btn_alignleft"></a></li>
-                                <li><a href="javascript:;" title="Center text" tabindex="-1"
-                                        class="redactor_btn redactor_btn_aligncenter"></a></li>
-                                <li><a href="javascript:;" title="Align text to the right"
-                                        tabindex="-1"
-                                        class="redactor_btn redactor_btn_alignright"></a></li>
-                                <li><a href="javascript:;" title="Justify text" tabindex="-1"
-                                        class="redactor_btn redactor_btn_justify"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="Bold" tabindex="-1"
-                                        class="redactor_btn redactor_btn_bold"></a></li>
-                                <li><a href="javascript:;" title="Italic" tabindex="-1"
-                                        class="redactor_btn redactor_btn_italic"></a></li>
-                                <li><a href="javascript:;" title="Underline" tabindex="-1"
-                                        class="redactor_btn redactor_btn_underline"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="• Unordered List" tabindex="-1"
-                                        class="redactor_btn redactor_btn_unorderedlist"></a></li>
-                                <li><a href="javascript:;" title="1. Ordered List" tabindex="-1"
-                                        class="redactor_btn redactor_btn_orderedlist"></a></li>
-                                <li class="redactor_separator"></li>
-                                <div class="redactor_dropdown redactor_dropdown_box_link"
-                                    style="display: none;"><a href="#"
-                                        class=" redactor_dropdown_link" tabindex="-1">Insert
-                                        link</a><a href="#" class=" redactor_dropdown_unlink"
-                                        tabindex="-1">Unlink</a></div>
-                                <li><a href="javascript:;" title="Link" tabindex="-1"
-                                        class="redactor_btn redactor_btn_link"></a></li>
-                                <li class="redactor_separator"></li>
-                                <li><a href="javascript:;" title="HTML" tabindex="-1"
-                                        class="redactor_btn redactor_btn_html"></a></li>
-                            </ul>
-                            <div class="redactor_form-control redactor_editor"
-                                contenteditable="true" dir="ltr" style="min-height: 100px;">
-                                <p>?</p>
-                            </div><textarea name="staff_note" cols="40" rows="10"
-                                class="form-control" id="slinnote"
+                        <label for="staff_note">Staff Note</label>
+                        <div class="redactor_box">        
+                    <textarea name="staff_note" cols="40" rows="10"
+                                class="form-control" id="staff_note"
                                 style="margin-top: 10px; height: 100px; display: none;"
                                 dir="ltr"></textarea>
                         </div>
@@ -787,8 +571,7 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
         </div>
         <div class="col-md-12">
             <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
-                    id="add_sale" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;"
-                    disabled="disabled">
+                    id="" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                 <button type="button" class="btn btn-danger" id="reset"
                     tabindex="-1">Reset</button>
             </div>
@@ -816,7 +599,131 @@ class="bv-form"><button type="submit" class="bv-hidden-submit"
 
 </form>
 </div>
+  {{-- Start Insert Modal --}}
+  <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body mx-6">
+              <p>Please update the information below. The field labels marked with * are required input fields.</p>
+          </div>
+          <form action="" method="POST" enctype="multipart/form-data">
+              @csrf
 
+              <div class="modal-body mx-3 col-md-6">
+
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Group</label>
+                      <select name="" id="type" class="form-control">
+                          <option value="retailer">Gold</option>
+                          <option value="wholesaler">Sliver</option>
+                          <option value="shop">Platinum</option>
+                      </select>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Company</label>
+                      <input type="text" id="" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="name">Name</label>
+                      <input type="text" name="name" id="name" class="form-control validate" required>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Vat Number</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">GST Number</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                      <input type="email" name="email" id="email" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                      <input type="text" name="phone" id="phone" class="form-control validate" required>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="password">Password</label>
+                      <input type="password" name="password" id="password" class="form-control validate"
+                          value="12345">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="address">Address</label>
+                      <input type="text" name="address" id="address" Class="form-control validate" required>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="city">City</label>
+                      <input type="text" name="city" id="city" class="form-control validate" required>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="state">State</label>
+                      <input type="text" name="state" id="state" class="form-control validate">
+                  </div>
+
+              </div>
+
+              <div class="modal-body mx-3 col-md-6">
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="type">Price Group</label>
+                      <select name="type" id="type" class="form-control">
+                          <option value="retailer">Retailer</option>
+                          <option value="wholesaler">Wholesaler</option>
+                          <option value="shop">Shop</option>
+                      </select>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="country">Country</label>
+                      <input type="text" name="country" class="form-control validate" value="Bangladesh" readonly>
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+                  <div class="md-form mb-4">
+                      <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
+                      <input type="text" name="" class="form-control validate">
+                  </div>
+
+              </div>
+              <div class="modal-footer">
+
+                  <div class="modal-footer d-flex justify-content-center">
+                      <button class="btn btn-primary">Add Customer</button>
+                  </div>
+              </div>
+          </form>
+      </div>
+  </div>
+</div>
+{{-- End Insert Modal --}}
 </div>
 </div>
 </div>

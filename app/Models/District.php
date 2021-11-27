@@ -17,5 +17,8 @@ class District extends Model
     {
         return $this->hasMany(Area::class);
     }
-
+    public function product_order(): HasMany
+    {
+        return $this->hasMany(ProductOrder::class);
+    }
 }

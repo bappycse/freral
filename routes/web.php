@@ -4,6 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
@@ -161,6 +162,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('currencies', CurrencyController::class);
         Route::resource('customer_groups', CustomerGroupController::class);
 
+        Route::resource('coupon', CouponController::class);
+
     });
     
     // People
@@ -179,6 +182,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
+        Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
     });

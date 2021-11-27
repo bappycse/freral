@@ -15,7 +15,7 @@ class CreateProductOrdersTable extends Migration
     {
         Schema::create('product_orders', function (Blueprint $table) {
             $table->id();
-
+            $table->date('order_date')->nullable();
             $table->foreignId('customer_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade')->nullable();
             $table->foreignId('division_id')->constrained()->onDelete('cascade')->nullable();
@@ -33,7 +33,7 @@ class CreateProductOrdersTable extends Migration
             $table->foreign('billing_area_id')->references('id')->on('areas')->nullable();
             $table->unsignedBigInteger('billing_area_id')->nullable();
 
-
+            $table->string('attachment')->nullable();
             $table->boolean('product_order_publish');
             $table->string('customer_type')->default('register');
             $table->string('name')->nullable();
@@ -45,6 +45,9 @@ class CreateProductOrdersTable extends Migration
             $table->decimal('grand_total')->nullable();
             $table->decimal('paid')->nullable();
             $table->string('payment_status')->nullable();
+            $table->string('payment_term')->nullable();
+            $table->string('sale_note')->nullable();
+            $table->string('staff_note')->nullable();
 
             $table->longText('address');
             $table->string('zip')->nullable();
@@ -63,7 +66,7 @@ class CreateProductOrdersTable extends Migration
             $table->string('coupon_value')->default('0');
             $table->integer('coupon_discount')->nullable();
             $table->string('taxes_value')->nullable();
-            
+
             $table->string('shipping_type')->nullable();
             $table->string('shipping_time')->nullable();
             $table->integer('shipping_value')->nullable();

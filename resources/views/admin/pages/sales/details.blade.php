@@ -73,7 +73,7 @@
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
 
-                                {{ $order_detail->area->name }}<br>Dhaka 1206 Dhaka<br>Bangladesh<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->name }}<br>Bangladesh<p></p>Tel: {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>

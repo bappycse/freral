@@ -16,7 +16,7 @@ class BrandController extends Controller
      */
     public function index()
     {
-        $brands = Brand::all();
+        $brands = Brand::orderBy('brand_name','ASC')->get();
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
