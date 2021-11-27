@@ -13,9 +13,10 @@ use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
 use App\Traits\ImageUpload;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
 {
@@ -166,93 +167,118 @@ class ProductController extends Controller
     {
         $sdata = $request->session()->get('product');
 
-        if ($request->step == 'step_4') {
-            $data = $sdata;
-            $data['visibility'] = $request->visibility;
-            $data['group_display_type'] = $request->group_display_type;
-            $data['product_created_date'] = $request->product_created_date;
-            $data['product_exp_date'] = $request->product_exp_date;
-            $data['mfr_part_number'] = $request->mfr_part_number;
+        // $this->validate($request, [
+        //     'product_created_date' => 'required',
+        //     'product_exp_date' => 'required',
+        //     'mfr_part_number' => 'required',
+        //     'manual' => 'required|file|mimes:pdf|max:2048',
+        //     'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+        // ]);
 
-            $data['description'] = $request->description;
-            $data['short_description'] = $request->short_description;
-            $data['specifications'] = $request->specifications;
-            $data['warning'] = $request->warning;
+        // $validator = Validator::make($request->all(), [
+        //     'product_created_date' => ['required'],
+        //     'product_exp_date' => ['required'],
+        //     'mfr_part_number' => ['required'],
+        //     'manual' => ['required', 'file','mimes:pdf',],
+        //     'image' => ['required', 'image','mimes:jpeg,png,jpg'],
+        // ]);
 
-            // file upload //
-            if ($request->hasfile('manual')) {
-                $manual= $request->file('manual');
-                $folder = 'files';
-                $data['manual'] = $this->uploadLocal($manual, null, $folder); 
-            }
-            // multiple image upload //
-            if ($request->hasfile('image')) {
-                $dt['img'] = $request->file('image');
-                $folder = 'images/product';
+        // if ($validator->fails()){
+        //    return  $validator->errors();
+        // }
 
-                $gg=[];
-                foreach ($dt['img'] as $key => $value) {
-                    $imageName = $this->uploadLocal($value, null, $folder);
-                    $img=[
-                        'image'=> $imageName,
-                    ]; 
-                    array_push($gg, $img);
-                }
-                $data['images']=$gg;
-                
-            }
+        $data = $sdata;
+        $data['visibility'] = $request->visibility;
+        $data['group_display_type'] = $request->group_display_type;
+        $data['product_created_date'] = $request->product_created_date;
+        $data['product_exp_date'] = $request->product_exp_date;
+        $data['mfr_part_number'] = $request->mfr_part_number;
 
-            // Log::info($data);
+        $data['description'] = $request->description;
+        $data['short_description'] = $request->short_description;
+        $data['specifications'] = $request->specifications;
+        $data['warning'] = $request->warning;
+        $data['hide_pos'] = $request->hide_pos;
+        $data['hide_shop'] = $request->hide_shop;
+        $data['created_by'] = Auth::user()->id;
 
-            $product = Arr::only($data, [
-                'product_type',
-                'name',
-                'sku',
-                'slug',
-                'brand_id',
-                'product_size_id',
-                'product_color_id',
-                'manufacture_country_id',
-                'top_selling',
-                'stock_aleart',
-                'product_availability_id',
-                'stock_avilability',
-                'shipping_type',
-                'flat_rate_value',
-
-                'product_unit_id',
-                'weight',
-                'length',
-                'width',
-                'height',
-                'tax_rate',
-                'featured',
-                'hsn_code',
-
-                'visibility',
-                'group_display_type',
-                'product_created_date',
-                'product_exp_date',
-                'mfr_part_number',
-                'description',
-                'short_description',
-                'specifications',
-                'warning',
-
-            ]);
-
-
-            $saved_product = Product::create($product);
-            $saved_product->categories()->attach($data['categories']);
-            $saved_product->productPrices()->createMany($data['prices']);
-            $saved_product->productImages()->createMany($data['images']);
-
-            // Log::info($data);
-            $request->session()->forget('product');
-            return back();
+        // file upload //
+        if ($request->hasfile('manual')) {
+            $manual = $request->file('manual');
+            $folder = 'files';
+            $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
+        // multiple image upload //
+        if ($request->hasfile('image')) {
+            $dt['img'] = $request->file('image');
+            $folder = 'images/product';
+
+            $gg = [];
+            foreach ($dt['img'] as $key => $value) {
+                $imageName = $this->uploadLocal($value, null, $folder);
+                $img = [
+                    'image' => $imageName,
+                ];
+                array_push($gg, $img);
+            }
+            $data['images'] = $gg;
+        }
+
+        // Log::info($data);
+
+        $product = Arr::only($data, [
+            'product_type',
+            'name',
+            'sku',
+            'slug',
+            'brand_id',
+            'product_size_id',
+            'product_color_id',
+            'manufacture_country_id',
+            'top_selling',
+            'stock_aleart',
+            'product_availability_id',
+            'stock_avilability',
+            'shipping_type',
+            'flat_rate_value',
+
+            'product_unit_id',
+            'weight',
+            'length',
+            'width',
+            'height',
+            'tax_rate',
+            'featured',
+            'hsn_code',
+
+            'visibility',
+            'group_display_type',
+            'product_created_date',
+            'product_exp_date',
+            'mfr_part_number',
+            'description',
+            'short_description',
+            'specifications',
+            'warning',
+            'manual',
+            'hide_pos',
+            'hide_shop',
+            'created_by',
+
+        ]);
+
+
+        $saved_product = Product::create($product);
+        $saved_product->categories()->attach($data['categories']);
+        $saved_product->productPrices()->createMany($data['prices']);
+        $saved_product->productImages()->createMany($data['images']);
+
+        Log::info($data);
+        $request->session()->forget('product');
+        return back();
+
         // dd($data);
-        
+
     }
     /**
      * Display the specified resource.

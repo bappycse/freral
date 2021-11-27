@@ -19,7 +19,7 @@ class CreateProductPricesTable extends Migration
             $table->foreignId('warehouse_id')->constrained()->onDelete('cascade');
             $table->integer('price')->nullable();
             $table->integer('quantity')->default(0);
-            $table->integer('offer_price')->nullable();
+            $table->integer('offer_price')->default(0);
             $table->dateTime('offer_start_date')->nullable();
             $table->dateTime('offer_end_date')->nullable();
             $table->integer('tier_price_one')->nullable();

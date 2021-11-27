@@ -27,6 +27,7 @@ class CreateProductsTable extends Migration
             $table->string('sku')->nullable();
             $table->string('name')->nullable();
             $table->string('slug')->nullable();
+            $table->decimal('cost_price')->default(0);
             $table->boolean('top_selling')->default(0);
             $table->decimal('stock_aleart')->nullable();
             $table->enum('shipping_type', ['flat rate', 'free shipping', 'no free shipping'])->nullable();

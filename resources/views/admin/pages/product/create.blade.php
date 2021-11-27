@@ -365,15 +365,15 @@
                             <input class="form-control" type="text" name="packaging" id="packaging">
 
                             <label for="manual">Manual</label>
-                            <input class="form-control" type="file" name="manual" id="manual">
+                            <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos" value=""> <strong>Hide in POS
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos" value="1"> <strong>Hide in POS
                                         Module</strong></label>
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" value=""> <strong>Hide in Shop
+                                <label><input type="checkbox" name="hide_shop" value="1"> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
 

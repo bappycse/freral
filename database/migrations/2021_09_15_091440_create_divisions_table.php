@@ -15,6 +15,7 @@ class CreateDivisionsTable extends Migration
     {
         Schema::create('divisions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('country_id')->constrained('countries')->onDelete('cascade');
             $table->string('name');
             $table->boolean('status')->default(1);
             $table->integer('updated_by')->nullable();
