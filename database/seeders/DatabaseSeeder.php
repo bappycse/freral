@@ -47,7 +47,7 @@ class DatabaseSeeder extends Seeder
             AreaSeeder::class,
             CustomerSeeder::class,
             CustomerAddressSeeder::class,
-            CuponSeeder::class,
+            CouponSeeder::class,
             GroupProductSeeder::class,
             TaxRateSeeder::class,
             SupplierSeeder::class,
