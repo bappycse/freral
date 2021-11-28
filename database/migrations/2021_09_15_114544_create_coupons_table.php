@@ -20,7 +20,7 @@ class CreateCouponsTable extends Migration
             $table->date('start_date');
             $table->date('expired_date');
             $table->enum('cupon_type',['flate','percentage']);
-            $table->decimal('value');
+            $table->decimal('value',15,2);
             $table->integer('max_use')->default(1);
             $table->integer('number_of_time_used')->default(0);
             $table->boolean('status')->default(1);

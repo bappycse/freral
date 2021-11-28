@@ -73,7 +73,7 @@
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
 
-                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->name }}<br>Bangladesh<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->name }}<br>{{ $order_detail->country->name }}<p></p>Tel: {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
@@ -83,10 +83,10 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                             <div class="col-xs-10">
-                                <h2 class="">Rasel Mahmud- ES</h2>
+                                <h2 class="">{{ Auth::user()->name }}</h2>
 
                                 New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                                <p></p>Tel: 01800000000<br>Email: nodata@gmail.com
+                                <p></p>Tel: 01800000000<br>Email: {{Auth::user()->email }}
                             </div>
                             <div class="clearfix"></div>
 

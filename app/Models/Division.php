@@ -21,4 +21,8 @@ class Division extends Model
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
+    public function product_order(): HasMany
+    {
+        return $this->hasMany(ProductOrder::class);
+    }
 }

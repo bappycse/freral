@@ -42,4 +42,12 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(District::class,'district_id');
     }
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(Division::class,'division_id');
+    }
+    public function country(): BelongsTo
+    {
+        return $this->belongsTo(Country::class,'country_id');
+    }
 }

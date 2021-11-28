@@ -49,19 +49,7 @@ enctype="multipart/form-data" method="post">
                 <label for="biller_id">Biller </label>
                 <select name="biller_id"
                     required class="form-control input-tip select">
-                    <option value=""></option>
-                    <option value="24">Rasel Mahmud- Azan</option>
-                    <option value="142" selected="selected">Rasel Mahmud- ES</option>
-                    <option value="143">Nazmul Hasan- Azan</option>
-                    <option value="144">Bristy - ES</option>
-                    <option value="145">Nazmul Hasan- ES</option>
-                    <option value="146">Jehad - ES</option>
-                    <option value="149">Bristy- Azan</option>
-                    <option value="333">Eshrafil ES</option>
-                    <option value="577">Rubina- ES</option>
-                    <option value="592">Kanta - ES</option>
-                    <option value="739">Euraisa Supplies</option>
-                    <option value="742">Zakir- ES</option>
+                    <option value="24">{{ $billers->name }}</option>
                 </select>
             </div>
         </div>
@@ -76,19 +64,10 @@ enctype="multipart/form-data" method="post">
                             <label for="warehouse_id">Warehouse </label>
                             <select name="warehouse_id"
                                 required="required" class="form-control input-tip select">
-                                <option value=""></option>
-                                <option value="24">Rasel Mahmud- Azan</option>
-                                <option value="142" selected="selected">Rasel Mahmud- ES</option>
-                                <option value="143">Nazmul Hasan- Azan</option>
-                                <option value="144">Bristy - ES</option>
-                                <option value="145">Nazmul Hasan- ES</option>
-                                <option value="146">Jehad - ES</option>
-                                <option value="149">Bristy- Azan</option>
-                                <option value="333">Eshrafil ES</option>
-                                <option value="577">Rubina- ES</option>
-                                <option value="592">Kanta - ES</option>
-                                <option value="739">Euraisa Supplies</option>
-                                <option value="742">Zakir- ES</option>
+                                <option value="">Select Warehouse</option>
+                                @foreach ($warehouses as $warehouse)
+                                <option value="24">{{ $warehouse->name }}</option> 
+                                @endforeach
                             </select>
                         </div>
                     </div>

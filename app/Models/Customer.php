@@ -74,4 +74,9 @@ class Customer extends Authenticatable
     {
         return $this->hasMany(ProductOrder::class);
     }
+
+    public function coupon(): HasMany
+    {
+        return $this->hasMany(Coupon::class);
+    }
 }

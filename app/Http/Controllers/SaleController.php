@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
 use App\Models\ProductOrder;
+use App\Models\User;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class SaleController extends Controller
@@ -26,7 +30,7 @@ class SaleController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.sales.add');
+
     }
 
     /**
@@ -97,6 +101,7 @@ class SaleController extends Controller
      */
     public function show($id)
     {
+       
          $order_detail = ProductOrder::with('product_order_details')->find($id);
         return view('admin.pages.sales.details',compact('order_detail'));
     }
@@ -137,7 +142,10 @@ class SaleController extends Controller
 
     public function salesAdd()
     {
-        return view('admin.pages.sales.add');
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('name','ASC')->get();
+        $customer = Customer::orderBy('name','ASC')->get();
+        return view('admin.pages.sales.add',compact('billers','warehouses','customer'));
     }
 
     public function deliveries()

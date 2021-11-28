@@ -16,17 +16,22 @@ Sales List
 </div>
 <div class="box">
    <div class="box-header">
-      <h2 class="blue"><i class="fa-fw fa fa-heart"></i>Sales (All Warehouses)        </h2>
+      <h2 class="blue">
+         <i class="fa-fw fa fa-heart">
+            </i>Sales (All Warehouses)        
+         </h2>
       <div class="box-icon">
          <ul class="btn-tasks">
             <li class="dropdown">
                <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-               <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions"></i>
+               <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions">
+               </i>
                </a>
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                   <li>
-                     <a href="/add">
-                     <i class="fa fa-plus-circle"></i> Add Sale                            </a>
+                     <a href="{{ route('admin.sales.add') }}">
+                     <i class="fa fa-plus-circle"></i> Add Sale                           
+                   </a>
                   </li>
                   <li>
                      <a href="#" id="excel" data-action="export_excel">

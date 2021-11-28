@@ -16,4 +16,8 @@ class Country extends Model
     {
         return $this->hasMany(Division::class);
     }
+    public function product_order(): HasMany
+    {
+        return $this->hasMany(ProductOrder::class);
+    }
 }
