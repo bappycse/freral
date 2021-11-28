@@ -198,8 +198,10 @@ class ProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
-        $data['hide_pos'] = $request->hide_pos;
-        $data['hide_shop'] = $request->hide_shop;
+
+        $data['hide_pos'] = $request->has('hide_pos');
+        $data['hide_shop'] = $request->has('hide_shop');
+
         $data['created_by'] = Auth::user()->id;
 
         // file upload //
@@ -273,7 +275,7 @@ class ProductController extends Controller
         $saved_product->productPrices()->createMany($data['prices']);
         $saved_product->productImages()->createMany($data['images']);
 
-        Log::info($data);
+        // Log::info($data);
         $request->session()->forget('product');
         return back();
 

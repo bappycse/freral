@@ -373,7 +373,7 @@
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop"> <strong>Hide in Shop
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
 
