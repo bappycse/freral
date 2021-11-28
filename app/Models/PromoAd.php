@@ -9,4 +9,5 @@ class PromoAd extends Model
 {
     use SoftDeletes;
     use HasFactory;
+    protected $guarded = [];
 }
