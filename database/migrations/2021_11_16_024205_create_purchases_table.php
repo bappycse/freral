@@ -15,7 +15,6 @@ class CreatePurchasesTable extends Migration
     {
         Schema::create('purchases', function (Blueprint $table) {
             $table->id();
-            $table->string('reference_no');
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
             $table->foreignId('division_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('district_id')->constrained()->onDelete('cascade')->nullable();
@@ -37,7 +36,6 @@ class CreatePurchasesTable extends Migration
             $table->string('name')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
-            $table->string('address')->nullable();
             $table->string('reference_no')->nullable();
             $table->string('company')->nullable();
             $table->string('sale_status')->nullable();
@@ -45,12 +43,10 @@ class CreatePurchasesTable extends Migration
             $table->decimal('paid')->nullable();
             $table->string('payment_status')->nullable();
 
-            $table->foreignId('order_discount_id')->constrained('')->onDelete('cascade')->nullable();
             $table->foreignId('tax_rate_id')->constrained('tax_rates')->onDelete('cascade');
             $table->foreignId('product_return_id')->constrained('product_returns')->onDelete('cascade');
             
-            $table->longText('address');
-            $table->string('zip')->nullable();
+            $table->longText('address')->nullable();
             $table->string('country_id')->nullable();
             $table->string('billing_name')->nullable();
             $table->string('billing_company')->nullable();
@@ -77,7 +73,7 @@ class CreatePurchasesTable extends Migration
             $table->string('payment_getway')->nullable();
             $table->integer('subtotal_amount')->nullable();
             $table->integer('total_amount')->nullable();
-            $table->current_timestamp('purchase_date')->nullable();
+            $table->date('purchase_date')->nullable();
             
             $table->string('reson_for_cancellation')->nullable();
             $table->string('terms_and_condition')->nullable();

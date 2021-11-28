@@ -368,12 +368,12 @@
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos" value="1"> <strong>Hide in POS
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
                                         Module</strong></label>
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" value="1"> <strong>Hide in Shop
+                                <label><input type="checkbox" name="hide_shop"> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
 
