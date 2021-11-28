@@ -15,35 +15,37 @@ class CreatePurchaseItemsTable extends Migration
     {
         Schema::create('purchase_items', function (Blueprint $table) {
             $table->id();
-            // $table->foreignId('purchase_id')->constrained('')->onDelete('cascade');
-            // $table->foreignId('transfer_id')->constrained('')->onDelete('cascade');
-            // $table->foreignId('product_id')->constrained('')->onDelete('cascade');
+            $table->foreignId('purchase_id')->constrained('purchases')->onDelete('cascade');
+            $table->foreignId('transfer_id')->constrained('transfers')->onDelete('cascade');
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             // $table->foreignId('option_id')->constrained('')->onDelete('cascade');
-            // $table->foreignId('warehouse_id')->constrained('')->onDelete('cascade');
-            // $table->foreignId('tax_rate_id')->constrained('')->onDelete('cascade');
-            // $table->foreignId('product_unit_id')->constrained('')->onDelete('cascade');
-            // $table->string('product_code');
-            // $table->decimal('net_unit_cost');
-            // $table->decimal('quantity');
-            // $table->decimal('item_tax');
-            // $table->string('tax');
-            // $table->string('discount');
-            // $table->decimal('item_discount');
-            // $table->date('expiry');
-            // $table->decimal('subtotal');
-            // $table->decimal('quantity_balance');
-            // $table->date('date');
-            // $table->decimal('unit_cost');
-            // $table->decimal('real_unit_cost');
-            // $table->decimal('quantity_received');
-            // $table->string('supplier_part_no');
-            // $table->string('product_unit_code');
-            // $table->decimal('unit_quantity');
-            // $table->decimal('gst');
-            // $table->decimal('cgst');
-            // $table->decimal('sgst');
-            // $table->decimal('igst');
-            // $table->decimal('base_unit_cost');
+            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
+            
+            $table->foreignId('tax_rate_id')->constrained('tax_rates')->onDelete('cascade');
+            $table->foreignId('product_unit_id')->constrained('product_units')->onDelete('cascade');
+
+            //unit_cost haven't available any table's column
+            $table->integer('option_id')->nullable();
+            $table->decimal('net_unit_cost')->nullable();
+            $table->decimal('unit_cost')->nullable();
+            $table->decimal('quantity')->nullable();
+            $table->decimal('base_unit_cost')->nullable();
+
+            $table->decimal('item_tax')->nullable();
+            $table->string('discount')->nullable();
+            $table->decimal('item_discount')->nullable();
+            $table->date('expiry')->nullable();
+            $table->date('date')->nullable();
+
+            $table->decimal('subtotal')->nullable();
+            $table->decimal('real_unit_cost')->nullable();
+            $table->decimal('quantity_received')->nullable();
+            $table->string('supplier_part_no')->nullable();
+
+            $table->decimal('gst')->nullable();
+            $table->decimal('cgst')->nullable();
+            $table->decimal('sgst')->nullable();
+            $table->decimal('igst')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

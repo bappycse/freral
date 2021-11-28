@@ -84,4 +84,9 @@ class Product extends Model
   {
     return $this->hasMany(ProductOrderDetails::class);
   }
+
+  public function purchase_item(): HasMany
+  {
+    return $this->hasMany(PurchaseItem::class);
+  }
 }

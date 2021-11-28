@@ -13,9 +13,9 @@ class Area extends Model
    
     protected $guarded = [];
 
-public function product_order(): HasMany
-{
-    return $this->hasmany(ProductOrder::class);
-}
+	public function product_order(): HasMany
+	{
+	    return $this->hasmany(ProductOrder::class);
+	}
 
 }
