@@ -18,5 +18,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');
     Route::get('/product/count_stock', [StockCountController::class, 'create'])->name('product.count_stock');
+
+    Route::get('/product/search', [ProductController::class, 'search_product'])->name('product.search_product');
+
+    Route::get('/product/search-product-details', [ProductController::class, 'search_product_details'])->name('product.search_product_details');
     
 });

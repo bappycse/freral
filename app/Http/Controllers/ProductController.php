@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\ManufactureCountry;
 use App\Models\ProductAvailability;
 use App\Models\ProductColor;
+use App\Models\ProductPrice;
 use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
@@ -328,5 +329,33 @@ class ProductController extends Controller
     public function import_csv()
     {
         return 'Ok';
+    }
+
+    public function search_product(Request $request)
+    {
+        $products = [];
+        $search_result = $request->term;
+
+        $products = Product::select("id", "name")
+            ->where('name', 'LIKE', "%$search_result%")
+            ->orWhere('sku', 'LIKE', "%$search_result%")
+            ->get();
+
+        // return ($products);
+
+        foreach ($products as $product) {
+            $results[] = array('value' => $product->name, 'data' => $product->id);
+        }
+        return  response()->json($results);
+    }
+    
+    public function search_product_details(Request $request)
+    {
+        $product_id = $request->id;
+        $warehouse_id = $request->warehouse_id;
+        $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($product_id) {
+            $query->where('product_id', $product_id)->first();
+        }])->first();
+        return response()->json($product_details);
     }
 }

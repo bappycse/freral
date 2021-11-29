@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\Product;
 use App\Models\ProductOrder;
+use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
@@ -144,8 +146,10 @@ class SaleController extends Controller
     {
         $billers = Auth::user();
         $warehouses = Warehouse::orderBy('name','ASC')->get();
-        $customer = Customer::orderBy('name','ASC')->get();
-        return view('admin.pages.sales.add',compact('billers','warehouses','customer'));
+        $customers = Customer::orderBy('name','ASC')->get();
+        $products = Product::orderBy('name','ASC')->get();
+        $taxes = TaxRate::orderBy('name','ASC')->get();
+        return view('admin.pages.sales.add',compact('billers','warehouses','customers','products','taxes'));
     }
 
     public function deliveries()
@@ -157,4 +161,18 @@ class SaleController extends Controller
     {
         return view('admin.pages.sales.giftcard');
     }
+
+    public function search(Request $request)
+    {
+        $movies = [];
+
+        if($request->has('q')){
+            $search = $request->q;
+            $movies =Customer::select("id", "name")
+            		->where('name', 'LIKE', "%$search%")
+            		->get();
+        }
+        return response()->json($movies);
+    }
+    
 }
