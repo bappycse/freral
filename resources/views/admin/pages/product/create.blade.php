@@ -47,11 +47,11 @@
                     Product Additional Information
                 </a>
             </li>
-            {{-- <li>
+            <li>
                 <a class="nav-link" href="#step-5">
-                    Supplier Information
+                    Product lists for Group
                 </a>
-            </li> --}}
+            </li>
         </ul>
 
         <div class="tab-content">
@@ -70,11 +70,13 @@
                             <input class="form-control" type="text" name="name" id="name" required>
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
+                            <span id="sku_error"></span>
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
+                            <span id="slug_error"></span>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                {{-- <option value="">Select One</option> --}}
+                                <option value="">Select One</option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
@@ -85,7 +87,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                {{-- <option value="">Select One</option> --}}
+                                <option value="">Select One</option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
@@ -379,7 +381,8 @@
 
                             <div class="">
                                 <label for="attachment">
-                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add Image</a>
+                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
+                                        Image</a>
 
                                 </label>
                                 <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="attachment"
@@ -409,7 +412,41 @@
 
                 </form>
             </div>
-           
+            <div id="step-5" class="tab-pane" role="tabpanel">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <table class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>sl</th>
+                                    <th>Name</th>
+                                    <th>SKU</th>
+                                    <th>Price</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($singleProducts as $product)
+                                    
+                                <tr>
+                                    <td></td>
+                                    <td>{{ $product->name }}</td>
+                                    <td>{{ $product->sku }}</td>
+                                    <td>{{ $product->name }}</td>
+                                    <td></td>
+                                </tr>
+                                @empty
+                                    <span>Data not Fund!</span>
+                                @endforelse
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     </div>
 
@@ -618,30 +655,100 @@
         });
     </script>
 
-    {{-- <script>
-        call for sub category
-        $('#category_id').change(function() {
-            onCategoryChange();
-        });
+    <script>
+        $("#name").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-        function onCategoryChange() {
-            var category_id = $("#category_id option:selected").val();
-            console.log(category_id);
             $.ajax({
-                type: "GET",
-                url: "{{ route('admin.product.getsubcate') }}",
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
                 data: {
-                    id: category_id
+                    table_name: 'products',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+
+                    } else {
+
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
                 }
-            }).done(function(data) {
-                console.log(data);
-                $("#response").html(data.html);
-                $('#category_id').change(function() {
-                    onCategoryChange()
-                });
             });
-        }
-    </script> --}}
+
+        });
+        $("#slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'products',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+        $("#sku").keyup(function() {
+            var sku = $(this).val();
+            sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'products',
+                    colum_name: 'sku',
+                    colum_value: sku
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#sku").val(sku);
+                        $("#sku_error").html(' ');
+                    } else {
+
+                        $("#sku_error").html('<b style="color:red;">' + sku +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+    </script>
+
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
 

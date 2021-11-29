@@ -47,6 +47,7 @@ class ProductController extends Controller
         }
 
         $catgories = Category::orderBy('name', 'ASC')->whereNull('parent_id')->get();
+        $singleProducts = Product::orderBy('name', 'ASC')->where('product_type',1)->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
@@ -54,7 +55,18 @@ class ProductController extends Controller
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
-        return view('admin.pages.product.create', compact('brands', 'catgories', 'product', 'colors', 'sizes', 'm_countries', 'warehouses', 'product_units', 'product_availability'));
+        return view('admin.pages.product.create', compact(
+            'brands',
+            'catgories',
+            'product',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability',
+            'singleProducts'
+        ));
     }
 
     public function getSubCategories(Request $request)

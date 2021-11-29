@@ -4,6 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckDataController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
@@ -110,6 +111,7 @@ Route::get('/add-page', function () {
 });
 
 
+
 require __DIR__ . '/auth.php';
 
 // Products
@@ -124,6 +126,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
+    // check data for any table and colum
+    Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
+    
     // Calender
     Route::resource('calendar', CalendarController::class);
 
