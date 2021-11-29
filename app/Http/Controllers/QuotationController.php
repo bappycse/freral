@@ -30,10 +30,10 @@ class QuotationController extends Controller
     public function create()
     {
         $biller = User::orderBy('name', 'ASC')->get();
-        $customer = Customer::orderBy('name', 'ASC')->get();
-        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $supplier = Supplier::orderBy('name', 'ASC')->get();
-        return view('admin.pages.quotation.add', compact('biller', 'customer', 'warehouse', 'supplier'));
+        return view('admin.pages.quotation.add', compact('biller', 'customers', 'warehouses', 'supplier'));
     }
 
     /**

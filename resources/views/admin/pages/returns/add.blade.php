@@ -15,114 +15,6 @@ Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )<
 </div>
 </div>
 
-{{-- <script type="text/javascript">
-var count = 1,
-an = 1,
-product_variant = 0,
-DT = 1,
-product_tax = 0,
-invoice_tax = 0,
-product_discount = 0,
-order_discount = 0,
-total_discount = 0,
-total = 0,
-allow_discount = 1,
-tax_rates = [{
-"id": "1",
-"name": "No Tax",
-"code": "NT",
-"rate": "0.0000",
-"type": "2"
-}, {
-"id": "2",
-"name": "VAT @10%",
-"code": "VAT10",
-"rate": "10.0000",
-"type": "1"
-}, {
-"id": "3",
-"name": "GST @6%",
-"code": "GST",
-"rate": "6.0000",
-"type": "1"
-}, {
-"id": "4",
-"name": "VAT @20%",
-"code": "VT20",
-"rate": "20.0000",
-"type": "1"
-}, {
-"id": "5",
-"name": "VAT@2",
-"code": "VAT2",
-"rate": "2.0000",
-"type": "1"
-}];
-
-$(document).ready(function() {
-ItemnTotals();
-$('.bootbox').on('hidden.bs.modal', function(e) {
-$('#add_item').focus();
-});
-$("#add_item").autocomplete({
-source: function(request, response) {
-      $.ajax({
-         type: 'get',
-         url: 'http://localhost/azanwholesale/admin/returns/suggestions',
-         dataType: "json",
-         data: {
-            term: request.term
-         },
-         success: function(data) {
-            $(this).removeClass('ui-autocomplete-loading');
-            response(data);
-         }
-      });
-},
-minLength: 1,
-autoFocus: false,
-delay: 250,
-response: function(event, ui) {
-      if ($(this).val().length >= 16 && ui.content[0].id == 0) {
-         bootbox.alert(
-            'No matching result found! Product might be out of stock in the selected warehouse.',
-            function() {
-                  $('#add_item').focus();
-            });
-         $(this).removeClass('ui-autocomplete-loading');
-         $(this).removeClass('ui-autocomplete-loading');
-         $(this).val('');
-      } else if (ui.content.length == 1 && ui.content[0].id != 0) {
-         ui.item = ui.content[0];
-         $(this).data('ui-autocomplete')._trigger('select', 'autocompleteselect', ui);
-         $(this).autocomplete('close');
-         $(this).removeClass('ui-autocomplete-loading');
-      } else if (ui.content.length == 1 && ui.content[0].id == 0) {
-         bootbox.alert(
-            'No matching result found! Product might be out of stock in the selected warehouse.',
-            function() {
-                  $('#add_item').focus();
-            });
-         $(this).removeClass('ui-autocomplete-loading');
-         $(this).val('');
-      }
-},
-select: function(event, ui) {
-      event.preventDefault();
-      if (ui.item.id !== 0) {
-         var row = add_return_item(ui.item);
-         if (row)
-            $(this).val('');
-      } else {
-         bootbox.alert(
-            'No matching result found! Product might be out of stock in the selected warehouse.'
-            );
-      }
-}
-});
-});
-</script> --}}
-
 <div class="box">
 <div class="box-header">
 <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Return</h2>
@@ -169,198 +61,68 @@ select: function(event, ui) {
                      </div>
                   </div>
                   <div class="col-md-4">
-                     <div class="form-group">
-                        <label for="rebiller">Biller *</label>
-                        <div class="select2-container form-control input-tip select"
-                              id="s2id_rebiller" style="width:100%;"
-                              data-original-title="" title=""><a
-                                 href="javascript:void(0)"
-                                 class="select2-choice" tabindex="-1"> <span
-                                    class="select2-chosen"
-                                    id="select2-chosen-1">Rasel Mahmud-
-                                    ES</span><abbr
-                                    class="select2-search-choice-close"></abbr>
-                                 <span class="select2-arrow"
-                                    role="presentation"><b
-                                          role="presentation"></b></span></a><label
-                                 for="s2id_autogen1"
-                                 class="select2-offscreen">Biller</label><input
-                                 class="select2-focusser select2-offscreen"
-                                 type="text" aria-haspopup="true"
-                                 role="button"
-                                 aria-labelledby="select2-chosen-1"
-                                 id="s2id_autogen1">
-                              <div
-                                 class="select2-drop select2-display-none select2-with-searchbox">
-                                 <div class="select2-search"> <label
-                                          for="s2id_autogen1_search"
-                                          class="select2-offscreen">Biller</label>
-                                    <input type="text" autocomplete="off"
-                                          autocorrect="off"
-                                          autocapitalize="off"
-                                          spellcheck="false"
-                                          class="select2-input"
-                                          role="combobox" aria-expanded="true"
-                                          aria-autocomplete="list"
-                                          aria-owns="select2-results-1"
-                                          id="s2id_autogen1_search"
-                                          placeholder=""> </div>
-                                 <ul class="select2-results" role="listbox"
-                                    id="select2-results-1"> </ul>
-                              </div>
-                        </div><select name="biller" id="rebiller"
-                              data-placeholder="Select Biller"
-                              required="required"
-                              class="form-control input-tip select"
-                              style="width: 100%; display: none;"
-                              tabindex="-1" title=""
-                              data-original-title="Biller"
-                              data-bv-field="biller">
-                              <option value=""></option>
-                              <option value="24">Rasel Mahmud- Azan</option>
-                              <option value="142" selected="selected">Rasel
-                                 Mahmud- ES</option>
-                              <option value="143">Nazmul Hasan- Azan</option>
-                              <option value="144">Bristy - ES</option>
-                              <option value="145">Nazmul Hasan- ES</option>
-                              <option value="146">Jehad - ES</option>
-                              <option value="149">Bristy- Azan</option>
-                              <option value="333">Eshrafil ES</option>
-                              <option value="577">Rubina- ES</option>
-                              <option value="592">Kanta - ES</option>
-                              <option value="739">Euraisa Supplies</option>
-                              <option value="742">Zakir- ES</option>
-                        </select>
-                        <small class="help-block"
-                              data-bv-validator="notEmpty"
-                              data-bv-for="biller"
-                              data-bv-result="NOT_VALIDATED"
-                              style="display: none;">Please enter/select a
-                              value</small>
-                     </div>
-                  </div>
+                        <div class="form-group">
+                            <label for="biller_id">Biller </label>
+                            <select name="biller_id" required class="form-control input-tip select">
+                                <option value="24">{{ $billers->name }}</option>
+                            </select>
+                        </div>
+                    </div>
 
-                  <div class="col-md-4">
-                     <div class="form-group">
-                        <label for="rewarehouse">Warehouse *</label>
-                        <div class="select2-container form-control input-tip select"
-                              id="s2id_rewarehouse" style="width:100%;"
-                              data-original-title="" title=""><a
-                                 href="javascript:void(0)"
-                                 class="select2-choice" tabindex="-1"> <span
-                                    class="select2-chosen"
-                                    id="select2-chosen-2">Eurasia
-                                    Supplies</span><abbr
-                                    class="select2-search-choice-close"></abbr>
-                                 <span class="select2-arrow"
-                                    role="presentation"><b
-                                          role="presentation"></b></span></a><label
-                                 for="s2id_autogen2"
-                                 class="select2-offscreen">Warehouse</label><input
-                                 class="select2-focusser select2-offscreen"
-                                 type="text" aria-haspopup="true"
-                                 role="button"
-                                 aria-labelledby="select2-chosen-2"
-                                 id="s2id_autogen2">
-                              <div
-                                 class="select2-drop select2-display-none select2-with-searchbox">
-                                 <div class="select2-search"> <label
-                                          for="s2id_autogen2_search"
-                                          class="select2-offscreen">Warehouse</label>
-                                    <input type="text" autocomplete="off"
-                                          autocorrect="off"
-                                          autocapitalize="off"
-                                          spellcheck="false"
-                                          class="select2-input"
-                                          role="combobox" aria-expanded="true"
-                                          aria-autocomplete="list"
-                                          aria-owns="select2-results-2"
-                                          id="s2id_autogen2_search"
-                                          placeholder=""> </div>
-                                 <ul class="select2-results" role="listbox"
-                                    id="select2-results-2"> </ul>
-                              </div>
-                        </div><select name="warehouse" id="rewarehouse"
-                              class="form-control input-tip select"
-                              data-placeholder="Select Warehouse"
-                              required="required"
-                              style="width: 100%; display: none;"
-                              tabindex="-1" title=""
-                              data-original-title="Warehouse"
-                              data-bv-field="warehouse">
-                              <option value=""></option>
-                              <option value="6">Azan Wholesale</option>
-                              <option value="7" selected="selected">Eurasia
-                                 Supplies</option>
-                              <option value="8">Shop Eurasia Supplies</option>
-                              <option value="9">Eurasia SKS Shop</option>
-                        </select>
-                        <small class="help-block"
-                              data-bv-validator="notEmpty"
-                              data-bv-for="warehouse"
-                              data-bv-result="NOT_VALIDATED"
-                              style="display: none;">Please enter/select a
-                              value</small>
-                     </div>
-                  </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="warehouse_id">Warehouse </label>
+                            <select name="warehouse_id" id="warehouse_id" required="required"
+                                class="form-control input-tip select">
+                                @foreach ($warehouses as $warehouse)
+                                    <option value="{{ $warehouse->id }}">{{ $warehouse->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
 
-                  <div class="col-md-4">
-                     <div class="form-group">
-                        <label for="recustomer">Customer *</label>
-                        <div class="select2-container form-control ssr-customer input-tip"
-                              id="s2id_recustomer" style="width:100%;"
-                              data-original-title="" title=""><a
-                                 href="javascript:void(0)"
-                                 class="select2-choice select2-default"
-                                 tabindex="-1"> <span class="select2-chosen"
-                                    id="select2-chosen-7">Select
-                                    Customer</span><abbr
-                                    class="select2-search-choice-close"></abbr>
-                                 <span class="select2-arrow"
-                                    role="presentation"><b
-                                          role="presentation"></b></span></a><label
-                                 for="s2id_autogen7"
-                                 class="select2-offscreen">Customer</label><input
-                                 class="select2-focusser select2-offscreen"
-                                 type="text" aria-haspopup="true"
-                                 role="button"
-                                 aria-labelledby="select2-chosen-7"
-                                 id="s2id_autogen7">
-                              <div
-                                 class="select2-drop select2-display-none select2-with-searchbox">
-                                 <div class="select2-search"> <label
-                                          for="s2id_autogen7_search"
-                                          class="select2-offscreen">Customer</label>
-                                    <input type="text" autocomplete="off"
-                                          autocorrect="off"
-                                          autocapitalize="off"
-                                          spellcheck="false"
-                                          class="select2-input"
-                                          role="combobox" aria-expanded="true"
-                                          aria-autocomplete="list"
-                                          aria-owns="select2-results-7"
-                                          id="s2id_autogen7_search"
-                                          placeholder=""> </div>
-                                 <ul class="select2-results" role="listbox"
-                                    id="select2-results-7"> </ul>
-                              </div>
-                        </div><input type="text" name="customer" value=""
-                              id="recustomer"
-                              data-placeholder="Select Customer"
-                              required="required"
-                              class="form-control ssr-customer input-tip"
-                              style="width: 100%; display: none;"
-                              tabindex="-1" title=""
-                              data-original-title="Customer"
-                              data-bv-field="customer">
-                        <small class="help-block"
-                              data-bv-validator="notEmpty"
-                              data-bv-for="customer"
-                              data-bv-result="NOT_VALIDATED"
-                              style="display: none;">Please enter/select a
-                              value</small>
-                     </div>
-                  </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="">Customer </label>
+                            <div class="input-group">
+                                <select name="" id="customer_id" class="form-control select">
+                                    <option value="">Select Customer</option>
+                                    @foreach ($customers as $customer)
+                                        <option value="{{ $customer->id }}">
+                                            {{ $customer->name }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="input-group-addon no-print"
+                                    style="padding: 2px 8px; border-left: 0;">
+                                    <a href="#" id="toogle-customer-read-attr"
+                                        class="external" tabindex="-1">
+                                        <i class="fa fa-pencil" id="addIcon"
+                                            style="font-size: 1.2em;"></i>
+                                    </a>
+                                </div>
+                                <div class="input-group-addon no-print"
+                                    style="padding: 2px 7px; border-left: 0;">
+                                    <a href="#" id="view-customer" class="external"
+                                        data-toggle="modal" data-target="#myModal" tabindex="-1">
+                                        <i class="fa fa-eye" id="addIcon"
+                                            style="font-size: 1.2em;"></i>
+                                    </a>
+                                </div>
+                                <div class="input-group-addon no-print" style="padding: 2px 8px;">
+                                    <a href="" id="add-customer" class="external"
+                                        data-toggle="modal" data-target="#modalCustomerADD"
+                                        tabindex="-1">
+                                        <i class="fa fa-plus-circle" id="addIcon"
+                                            style="font-size: 1.2em;"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <small class="help-block" data-bv-validator="notEmpty"
+                                data-bv-for="customer" data-bv-result="NOT_VALIDATED"
+                                style="display: none;">Please enter/select a value</small>
+                        </div>
+                    </div>
 
                   <div class="col-md-4">
                      <div class="form-group">
@@ -1223,3 +985,9 @@ aria-labelledby="mModalLabel" aria-hidden="true">
 </div>
 
 @endsection
+@push('scripts')
+<script>
+        $("#customer_id").select2();
+</script>
+    
+@endpush

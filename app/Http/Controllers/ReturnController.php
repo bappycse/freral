@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customer;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReturnController extends Controller
 {
@@ -84,6 +87,9 @@ class ReturnController extends Controller
 
     public function returnAdd()
     {
-        return view('admin.pages.returns.add');
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('name','ASC')->get();
+        $customers = Customer::orderBy('name','ASC')->get();
+        return view('admin.pages.returns.add',compact('billers','warehouses','customers'));
     }
 }
