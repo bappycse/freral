@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transfer;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 
 class TransferController extends Controller
@@ -24,7 +25,8 @@ class TransferController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.transfers.add');
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        return view('admin.pages.transfers.add',compact('warehouses'));
     }
 
     /**

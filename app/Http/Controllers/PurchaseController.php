@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Purchase;
+use App\Models\Supplier;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 
 class PurchaseController extends Controller
@@ -25,7 +27,9 @@ class PurchaseController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.purchases.add');
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+        return view('admin.pages.purchases.add',compact('warehouses','suppliers'));
     }
 
     /**
