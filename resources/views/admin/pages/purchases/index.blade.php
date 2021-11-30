@@ -166,12 +166,9 @@ Add Purchase
               </tfoot>
               <tbody role="alert" aria-live="polite" aria-relevant="all">
                 <tr class="purchase_link" id="2586">
-                  <td class=" sorting_1">27/09/2021 12:17:00
-                  </td>
-                  <td class=" sorting_2">PO2478
-                  </td>
-                  <td class="">Jasim Uddin
-                  </td>
+                  <td class=" sorting_1">27/09/2021 12:17:00</td>
+                  <td class=" sorting_2">PO2478 </td>
+                  <td class="">Jasim Uddin </td>
                   <td class="">
                     <div class="text-center">
                       <span class="row_status label label-success">Received
@@ -256,106 +253,6 @@ Add Purchase
                           </li>
                           <li>
                             <a href="#" class="po" title="<b>Delete Purchase</b>" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/purchases/delete/2586'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover">
-                              <i class="fa fa-trash-o">
-                              </i> Delete Purchase
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-                <tr class="purchase_link" id="2584">
-                  <td class=" sorting_1">26/09/2021 19:19:00
-                  </td>
-                  <td class=" sorting_2">PO2476
-                  </td>
-                  <td class="">Mohinur Bangladesh
-                  </td>
-                  <td class="">
-                    <div class="text-center">
-                      <span class="row_status label label-success">Received
-                      </span>
-                    </div>
-                  </td>
-                  <td class="">
-                    <div class="text-right">249,500.00
-                    </div>
-                  </td>
-                  <td class="">
-                    <div class="text-right">0.00
-                    </div>
-                  </td>
-                  <td class="">
-                    <div class="text-right">249,500.00
-                    </div>
-                  </td>
-                  <td class="">
-                    <div class="text-center">
-                      <span class="payment_status label label-warning">Pending
-                      </span>
-                    </div>
-                  </td>
-                  <td class="">
-                  </td>
-                  <td class="">
-                    <div class="text-center">
-                      <div class="btn-group text-left">
-                        <button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions 
-                          <span class="caret">
-                          </span>
-                        </button>
-                        <ul class="dropdown-menu pull-right" role="menu">
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/view/2584">
-                              <i class="fa fa-file-text-o">
-                              </i> Purchase Details
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/payments/2584" data-toggle="modal" data-target="#myModal">
-                              <i class="fa fa-money">
-                              </i> View Payments
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/add_payment/2584" data-toggle="modal" data-target="#myModal">
-                              <i class="fa fa-money">
-                              </i> Add Payment
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/edit/2584">
-                              <i class="fa fa-edit">
-                              </i> Edit Purchase
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/pdf/2584">
-                              <i class="fa fa-file-pdf-o">
-                              </i> Download as PDF
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/email/2584" data-toggle="modal" data-target="#myModal">
-                              <i class="fa fa-envelope">
-                              </i> Email Purchase
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/products/print_barcodes/?purchase=2584">
-                              <i class="fa fa-print">
-                              </i> Print Barcodes
-                            </a>
-                          </li>
-                          <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/return_purchase/2584">
-                              <i class="fa fa-angle-double-left">
-                              </i> Return Purchase
-                            </a>
-                          </li>
-                          <li>
-                            <a href="#" class="po" title="<b>Delete Purchase</b>" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/purchases/delete/2584'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover">
                               <i class="fa fa-trash-o">
                               </i> Delete Purchase
                             </a>
