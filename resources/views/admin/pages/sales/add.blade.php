@@ -731,6 +731,7 @@
                 delay: 100
             });
 
+           
         },
 
         // response: function(event, ui){
@@ -762,6 +763,10 @@
                 success: function(response) {
                     var unit_price = response.product_prices[0].price;
                     var offer_price = response.product_prices[0].offer_price;
+                    var quantity = response.product_prices[0].quantity;
+                    var tax_rate = response.tax_rate;
+
+
 
                     var offer_start_date = Date.parse(response.product_prices[0]
                         .offer_start_date);
@@ -771,9 +776,13 @@
                         Date.now()) {
                         var discount = unit_price - offer_price;
                         var sale_price = offer_price;
+                        var tax_value = Math.ceil((sale_price/100)*tax_rate);
+                        var sub_total = sale_price+tax_value;
                     } else {
                         var sale_price = unit_price;
                         var discount = 0;
+                        var tax_value = Math.ceil((sale_price/100)*tax_rate);
+                        var sub_total = sale_price+tax_value;
                     }
                     $('.ui-sortable').prepend(` <tr>
                                                     <th class="col-md-4">${response.name}</th>
@@ -782,9 +791,9 @@
                                                     <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
                                                     <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.product_prices[0].quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.product_prices[0].warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
                                                     <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                                                    <th class="col-md-1" id="tax_${response.id}">0</th>
+                                                    <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
                                                     <th id="subTotal_${response.id}">
-                                                       ${sale_price}
+                                                       ${sub_total}
                                                     </th>
                                                     <th style="width: 30px !important; text-align: center;">
                                                         <i class="fa fa-trash-o"
@@ -797,7 +806,12 @@
                 maxResults: 10,
                 delay: 100
             });
-
+            // $('#add_item').get(0).reset()
+            // $('#add_item').trigger("reset");
+            // document.querySelector("#add_item").value = "";
+            // $(this).val('');
+            // document.getElementById("#add_item").reset();  
+            // $('#add_item').data().autocomplete.term = null;
 
         }
     });
@@ -840,10 +854,11 @@
 
                     var unit_price = result.product_prices[0].price;
                     var discount_price=quantity*unit_price-sale_price;
+                    var sub_total = quantity*sale_price;
                     // alert(discount_price);
                     $("#net_price_" + id + "").val(sale_price);
                     $("#discount_" + id + "").html(discount_price);
-                    $("#subTotal_" + id + "").html(sale_price);
+                    $("#subTotal_" + id + "").html(sub_total);
                 },
                 dataType: 'json',
                 maxResults: 10,
