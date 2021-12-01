@@ -61,29 +61,8 @@ Product List
              <div class="table-responsive">
                 <div id="REData_wrapper" class="dataTables_wrapper form-inline" role="grid">
                    <div class="row">
-                      <div class="col-md-6 text-left">
-                         <div id="REData_length" class="dataTables_length">
-                            <label>
-                               Show 
-                               <div class="select2-container select input-xs" id="s2id_autogen1">
-                                  <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-2">25</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a>
-                            <label for="s2id_autogen2" class="select2-offscreen"></label><input class="select2-focusser select2-offscreen input-xs" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-2" id="s2id_autogen2"><div class="select2-drop select2-display-none select2-with-searchbox">   <div class="select2-search">       <label for="s2id_autogen2_search" class="select2-offscreen"></label>       <input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="select2-input input-xs" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-owns="select2-results-2" id="s2id_autogen2_search" placeholder="">   </div>   <ul class="select2-results" role="listbox" id="select2-results-2">   </ul></div></div>
-                            <select size="1" name="REData_length" aria-controls="REData" tabindex="-1" title="" style="display: none;" class="select input-xs">
-                               <option value="10">10</option>
-                               <option value="25" selected="selected">25</option>
-                               <option value="50">50</option>
-                               <option value="100">100</option>
-                               <option value="-1">All</option>
-                            </select>
-                            </label>
-                         </div>
-                      </div>
-                      <div class="col-md-6 text-right">
-                         <div class="dataTables_filter" id="REData_filter"><label>Search <input type="text" aria-controls="REData" class="input-xs"></label></div>
-                      </div>
-                      <div id="REData_processing" class="dataTables_processing" style="visibility: hidden;">Processing...</div>
-                   </div>
-                   <table id="REData" class="table table-bordered table-hover table-striped dataTable" aria-describedby="REData_info">
+                     
+                   <table id="example" class="table table-bordered table-hover table-striped dataTable" aria-describedby="REData_info">
                       <thead>
                          <tr role="row">
                             <th style="min-width: 30px; width: 12px; text-align: center;" class="sorting_disabled" role="columnheader" rowspan="1" colspan="1" aria-label="
@@ -159,27 +138,43 @@ Product List
                             <td class="">
                                <div class="text-center"><a href="http://localhost/azanwholesale/admin/returns/edit/243" class="tip" title="" data-original-title="Edit Return"><i class="fa fa-edit"></i></a> <a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/243'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Return</b>"><i class="fa fa-trash-o"></i></a></div>
                             </td>
+                         </tr>   <tr class="oreturn_link" id="243">
+                           <td class="">
+                              <div class="text-center">
+                                 <div class="icheckbox_square-blue" aria-checked="false" aria-disabled="false" style="position: relative;"><input class="checkbox multi-select input-xs" type="checkbox" name="val[]" value="243" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"><ins class="iCheck-helper" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins></div>
+                              </div>
+                           </td>
+                           <td class=" sorting_1">18/09/2021 02:20:00</td>
+                           <td class=" sorting_2">SR0241</td>
+                           <td class="">Nazmul Hasan- ES</td>
+                           <td class="">Retail Customer</td>
+                           <td class="">
+                              <div class="text-right">390.00</div>
+                           </td>
+                           <td class=""></td>
+                           <td class="">
+                              <div class="text-center"><a href="http://localhost/azanwholesale/admin/returns/edit/243" class="tip" title="" data-original-title="Edit Return"><i class="fa fa-edit"></i></a> <a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/243'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Return</b>"><i class="fa fa-trash-o"></i></a></div>
+                           </td>
+                        </tr>   <tr class="oreturn_link" id="243">
+                            <td class="">
+                               <div class="text-center">
+                                  <div class="icheckbox_square-blue" aria-checked="false" aria-disabled="false" style="position: relative;"><input class="checkbox multi-select input-xs" type="checkbox" name="val[]" value="243" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"><ins class="iCheck-helper" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins></div>
+                               </div>
+                            </td>
+                            <td class=" sorting_1">18/09/2021 02:20:00</td>
+                            <td class=" sorting_2">SR0241</td>
+                            <td class="">Nazmul Hasan- ES</td>
+                            <td class="">Retail Customer</td>
+                            <td class="">
+                               <div class="text-right">390.00</div>
+                            </td>
+                            <td class=""></td>
+                            <td class="">
+                               <div class="text-center"><a href="http://localhost/azanwholesale/admin/returns/edit/243" class="tip" title="" data-original-title="Edit Return"><i class="fa fa-edit"></i></a> <a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/243'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Return</b>"><i class="fa fa-trash-o"></i></a></div>
+                            </td>
                          </tr>
                       </tbody>
                    </table>
-                   <div class="row">
-                      <div class="col-md-6 text-left">
-                         <div class="dataTables_info" id="REData_info">Showing 1 to 25 of 244 entries</div>
-                      </div>
-                      <div class="col-md-6 text-right">
-                         <div class="dataTables_paginate paging_bootstrap">
-                            <ul class="pagination pagination-sm">
-                               <li class="prev disabled"><a href="#"> &lt; Previous</a></li>
-                               <li class="active"><a href="#">1</a></li>
-                               <li><a href="#">2</a></li>
-                               <li><a href="#">3</a></li>
-                               <li><a href="#">4</a></li>
-                               <li><a href="#">5</a></li>
-                               <li class="next"><a href="#">Next &gt; </a></li>
-                            </ul>
-                         </div>
-                      </div>
-                   </div>
                 </div>
              </div>
           </div>
@@ -189,3 +184,18 @@ Product List
 
 @endsection
 
+@push('scripts')
+    <script>
+          $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+            new $.fn.dataTable.FixedHeader(table);
+        });
+    </script>
+    <script>
+        (jQuery);    $.extend(true, $.fn.dataTable.defaults, {"oLanguage":{"sEmptyTable":"No data available in table","sInfo":"Showing _START_ to _END_ of _TOTAL_ entries","sInfoEmpty":"Showing 0 to 0 of 0 entries","sInfoFiltered":"(filtered from _MAX_ total entries)","sInfoPostFix":"","sInfoThousands":",","sLengthMenu":"Show _MENU_ ","sLoadingRecords":"Loading...","sProcessing":"Processing...","sSearch":"Search","sZeroRecords":"No matching records found","oAria":{"sSortAscending":": activate to sort column ascending","sSortDescending":": activate to sort column descending"},"oPaginate":{"sFirst":"<< First","sLast":"Last >>","sNext":"Next >","sPrevious":"< Previous"}}});
+         // $.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
+     </script>
+@endpush

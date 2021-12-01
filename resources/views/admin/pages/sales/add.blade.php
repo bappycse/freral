@@ -173,7 +173,19 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable"></tbody>
-                                                <tfoot></tfoot>
+                                                <tfoot>
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th colspan="2">Total</th>
+                                                        <th class="text-center">0.00</th>
+                                                        <th class="text-right">0.00</th>
+                                                        <th class="text-right">0.00</th>
+                                                        <th class="text-right">0.00</th>
+                                                        <th class="text-right"></th>
+                                                        <th class="text-right">0.00</th>
+                                                        <th class="text-center"><i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i></th>
+                                                     </tr>
+                                                    
+                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
@@ -562,6 +574,7 @@
                                 <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
                             </tr>
                         </tbody>
+                       
                     </table>
                 </div>
 
