@@ -764,12 +764,12 @@
                         }
                         $('.ui-sortable').prepend(` <tr>
                                                         <th class="col-md-4">${response.name}</th>
-                                                        <th class="col-md-2"><input type="text" name="serial_no" value="" class="form-control"></th>
+                                                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                                         <th class="col-md-1">${unit_price}</th>
-                                                        <th class="col-md-1"><input type="number" id="net_price" name="net_price" value="${salePrice}" class="form-control"  ></th>
-                                                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.product_prices[0].quantity}" onKeyup="maxMumQuentityCheck('quantity_${response.id}'), tierPrice(salePrice)" id="quantity_${response.id}" class="form-control" ></th>
-                                                        <th class="col-md-1">${discount}</th>
-                                                        <th class="col-md-1">Product Tax</th>
+                                                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                                                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.product_prices[0].quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.product_prices[0].warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                                                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                                                        <th class="col-md-1" id="tax_${response.id}">0</th>
                                                         <th>
                                                             Subtotal (<span class="currency">BDT</span>)
                                                         </th>
@@ -785,41 +785,60 @@
                     delay: 100
                 });
 
-
+                $("#add_item").empty();
             }
         });
+        
 
-        function maxMumQuentityCheck(id) {
-            var max = parseInt($("#" + id + "").attr('max'));
-            var min = parseInt($("#" + id + "").attr('min'));
+        function maxMumQuentityCheck(salePrice,id,warehouse_id) {
+            var max = parseInt($("#quantity_" + id + "").attr('max'));
+            var min = parseInt($("#quantity_" + id + "").attr('min'));
             // alert('pk');
-            if ($("#" + id + "").val() > max) {
-                $("#" + id + "").val(max);
+            if ($("#quantity_" + id + "").val() > max) {
+                $("#quantity_" + id + "").val(max);
                 alert('Maximun Value is ' + max + '');
-            } else if ($("#" + id + "").val() < min) {
-                $("#" + id + "").val(min);
+            } else if ($("#quantity_"+ id + "").val() < min) {
+                $("#quantity_"+id+"").val(min);
+                
             }
+            var quantity=$("#quantity_" + id + "").val();
+            $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: id,
+                        warehouse_id: warehouse_id
+                    },
+                    success: function(result) {
+                        //alert('here');
+                        var tier_quantity_three = result.product_prices[0].tier_quantity_three;
+                        var tier_quantity_two = result.product_prices[0].tier_quantity_two;
+                        var tier_quantity_one = result.product_prices[0].tier_quantity_one;
+                        if (quantity >= tier_quantity_three) {
+                           var sale_price = result.product_prices[0].tier_price_three;
+                        } else if (quantity >= tier_quantity_two) {
+                           var sale_price = result.product_prices[0].tier_price_two;
+                        } else if (quantity >= tier_quantity_one) {
+                           var sale_price = result.product_prices[0].tier_price_one;
+                        } else  {
+                           var sale_price = salePrice;
+                        }
+                        //alert(sale_price);
+
+
+                        //var discount_price=;
+                        $("#net_price_" + id + "").val(sale_price);
+                        $("#discount_" + id + "").html(discount_price);
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            
 
         }
 
-        function tierPrice(salePrice) {
-            var sale_price = salePrice;
-            var tier_quantity_three = response.product_prices[0].tier_quantity_three;
-            var tier_quantity_two = response.product_prices[0].tier_quantity_two;
-            var tier_quantity_one = response.product_prices[0].tier_quantity_one;
-
-
-            if (quantity >= tier_quantity_three) {
-                sale_price = response.product_prices[0].tier_price_three;
-            } else if (quantity >= tier_quantity_two) {
-                 sale_price = response.product_prices[0].tier_price_two;
-            } else if (quantity >= tier_quantity_one) {
-                 sale_price = response.product_prices[0].tier_price_one;
-            } else  {
-                sale_price = salePrice;
-            }
-            return sale_price;
-        }
+        
     </script>
 
 @endpush

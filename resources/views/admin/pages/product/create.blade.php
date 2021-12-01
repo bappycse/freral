@@ -74,7 +74,7 @@
                             <input class="form-control" type="text" name="slug" id="slug" required>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                {{-- <option value="">Select One</option> --}}
+                                <option value="">Select One</option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
@@ -85,7 +85,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                {{-- <option value="">Select One</option> --}}
+                                <option value="">Select One</option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
