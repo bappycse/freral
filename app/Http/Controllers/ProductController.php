@@ -17,6 +17,7 @@ use App\Traits\ImageUpload;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
@@ -355,9 +356,30 @@ class ProductController extends Controller
     {
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
-        $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($product_id) {
-            $query->where('product_id', $product_id)->first();
-        }])->first();
-        return response()->json($product_details);
+        $product_details = Product::join('product_prices','product_prices.product_id','=','products.id')->where('products.id',$product_id)->where('product_prices.warehouse_id',$warehouse_id)->where('product_prices.quantity','>',0)->first();
+
+
+        if ($product_details) {
+
+            $cart_product_list[$product_details->product_id] = array(
+                "product_id" => $product_details->product_id,
+                "name" => $product_details->name,
+                "price" => $product_details->price,
+                "offer_price" => $product_details->offer_price,
+                "quantity" => $product_details->quantity,
+                "tax_rate" => $product_details->tax_rate,
+            );
+            Session::put('cart_product_list',$cart_product_list);
+
+            return response()->json($product_details);
+        } else {
+            return 0;
+        }
+
+        // $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($warehouse_id) {
+        //     $query->where('warehouse_id', $warehouse_id)->where('quantity','>',0)->first();
+        // }])->first();
+        
+        
     }
 }
