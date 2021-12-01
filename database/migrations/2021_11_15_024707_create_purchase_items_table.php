@@ -16,7 +16,7 @@ class CreatePurchaseItemsTable extends Migration
         Schema::create('purchase_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('purchase_id')->constrained('purchases')->onDelete('cascade');
-            $table->foreignId('transfer_id')->constrained('transfers')->onDelete('cascade');
+            // $table->foreignId('transfer_id')->constrained('transfers')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             // $table->foreignId('option_id')->constrained('')->onDelete('cascade');
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
