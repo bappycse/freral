@@ -766,6 +766,8 @@
                     var quantity = response.product_prices[0].quantity;
                     var tax_rate = response.tax_rate;
 
+
+
                     var offer_start_date = Date.parse(response.product_prices[0]
                         .offer_start_date);
                     var offer_end_date = Date.parse(response.product_prices[0].offer_end_date);
@@ -804,7 +806,7 @@
                 maxResults: 10,
                 delay: 100
             });
-            $('#add_item').get(0).reset()
+            // $('#add_item').get(0).reset()
             // $('#add_item').trigger("reset");
             // document.querySelector("#add_item").value = "";
             // $(this).val('');
