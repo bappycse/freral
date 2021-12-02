@@ -712,146 +712,155 @@
     </div>
 @endsection
 @push('scripts')
-    <script>
-        $("#customer_id").select2();
+<script>
+    $("#customer_id").select2();
 
-        $("#add_item").autocomplete({
+    $("#add_item").autocomplete({
 
-            minLength: 2,
-            source: function(request, response) {
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product') }}',
-                    data: {
-                        term: request.term
-                    },
-                    success: response,
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-
-            },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
-            autoFocus: true,
-            open: function(event) {},
-            close: function() {},
-            focus: function(event, ui) {
-
-            },
-            open: function() {
-                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-            },
-            select: function(event, ui) {
-
-
-
-                var product_id = ui.item.data;
-                var warehouse_id = $('#warehouse_id').val();
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
-                    data: {
-                        id: product_id,
-                        warehouse_id: warehouse_id
-                    },
-                    success: function(response) {
-                        var unit_price = response.product_prices[0].price;
-                        var offer_price = response.product_prices[0].offer_price;
-
-                        var offer_start_date = Date.parse(response.product_prices[0]
-                            .offer_start_date);
-                        var offer_end_date = Date.parse(response.product_prices[0].offer_end_date);
-
-                        if (offer_price > 0 && offer_start_date <= Date.now() && offer_end_date >=
-                            Date.now()) {
-                            var discount = unit_price - offer_price;
-                            var sale_price = offer_price;
-                        } else {
-                            var sale_price = unit_price;
-                            var discount = 0;
-                        }
-                        $('.ui-sortable').prepend(` <tr>
-                                                        <th class="col-md-4">${response.name}</th>
-                                                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                                                        <th class="col-md-1">${unit_price}</th>
-                                                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                                                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.product_prices[0].quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.product_prices[0].warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
-                                                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                                                        <th class="col-md-1" id="tax_${response.id}">0</th>
-                                                        <th>
-                                                            Subtotal (<span class="currency">BDT</span>)
-                                                        </th>
-                                                        <th style="width: 30px !important; text-align: center;">
-                                                            <i class="fa fa-trash-o"
-                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                        </th>
-                                                    </tr>
-                                                `);
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-
-                $("#add_item").empty();
-            }
-        });
-        
-
-        function maxMumQuentityCheck(salePrice,id,warehouse_id) {
-            var max = parseInt($("#quantity_" + id + "").attr('max'));
-            var min = parseInt($("#quantity_" + id + "").attr('min'));
-            // alert('pk');
-            if ($("#quantity_" + id + "").val() > max) {
-                $("#quantity_" + id + "").val(max);
-                alert('Maximun Value is ' + max + '');
-            } else if ($("#quantity_"+ id + "").val() < min) {
-                $("#quantity_"+id+"").val(min);
-                
-            }
-            var quantity=$("#quantity_" + id + "").val();
+        minLength: 2,
+        source: function(request, response) {
             $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
-                    data: {
-                        id: id,
-                        warehouse_id: warehouse_id
-                    },
-                    success: function(result) {
-                        //alert('here');
-                        var tier_quantity_three = result.product_prices[0].tier_quantity_three;
-                        var tier_quantity_two = result.product_prices[0].tier_quantity_two;
-                        var tier_quantity_one = result.product_prices[0].tier_quantity_one;
-                        if (quantity >= tier_quantity_three) {
-                           var sale_price = result.product_prices[0].tier_price_three;
-                        } else if (quantity >= tier_quantity_two) {
-                           var sale_price = result.product_prices[0].tier_price_two;
-                        } else if (quantity >= tier_quantity_one) {
-                           var sale_price = result.product_prices[0].tier_price_one;
-                        } else  {
-                           var sale_price = salePrice;
-                        }
-                        //alert(sale_price);
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+           
+        },
+
+        // response: function(event, ui){
+        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        // },
+        //minLength: 2,
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
+
+        },
+        open: function() {
+            //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+        },
+        select: function(event, ui) {
 
 
-                        //var discount_price=;
-                        $("#net_price_" + id + "").val(sale_price);
-                        $("#discount_" + id + "").html(discount_price);
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
+
+            var product_id = ui.item.data;
+            var warehouse_id = $('#warehouse_id').val();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product_details') }}',
+                data: {
+                    id: product_id,
+                    warehouse_id: warehouse_id
+                },
+                success: function(response) {
+                    var unit_price = response.product_prices[0].price;
+                    var offer_price = response.product_prices[0].offer_price;
+                    var quantity = response.product_prices[0].quantity;
+                    var tax_rate = response.tax_rate;
+                    
+                    var offer_start_date = Date.parse(response.product_prices[0]
+                        .offer_start_date);
+                    var offer_end_date = Date.parse(response.product_prices[0].offer_end_date);
+
+                    if (offer_price > 0 && offer_start_date <= Date.now() && offer_end_date >=
+                        Date.now()) {
+                        var discount = unit_price - offer_price;
+                        var sale_price = offer_price;
+                        var tax_value = Math.ceil((sale_price/100)*tax_rate);
+                        var sub_total = sale_price+tax_value;
+                    } else {
+                        var sale_price = unit_price;
+                        var discount = 0;
+                        var tax_value = Math.ceil((sale_price/100)*tax_rate);
+                        var sub_total = sale_price+tax_value;
+                    }
+                    $('.ui-sortable').prepend(` <tr>
+                                                    <th class="col-md-4">${response.name}</th>
+                                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                                                    <th class="col-md-1">${unit_price}</th>
+                                                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                                                    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.product_prices[0].quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.product_prices[0].warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                                                    <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                                                    <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                                                    <th id="subTotal_${response.id}">
+                                                       ${sub_total}
+                                                    </th>
+                                                    <th style="width: 30px !important; text-align: center;">
+                                                        <i class="fa fa-trash-o"
+                                                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                    </th>
+                                                </tr>
+                                            `);
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
             
-
         }
+    });
+    
 
+    function maxMumQuentityCheck(salePrice,id,warehouse_id) {
+        var max = parseInt($("#quantity_" + id + "").attr('max'));
+        var min = parseInt($("#quantity_" + id + "").attr('min'));
+        // alert('pk');
+        if ($("#quantity_" + id + "").val() > max) {
+            $("#quantity_" + id + "").val(max);
+            alert('Maximun Value is ' + max + '');
+        } else if ($("#quantity_"+ id + "").val() < min) {
+            $("#quantity_"+id+"").val(min);
+            
+        }
+        var quantity=$("#quantity_" + id + "").val();
+        $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product_details') }}',
+                data: {
+                    id: id,
+                    warehouse_id: warehouse_id
+                },
+                success: function(result) {
+                    //alert('here');
+                    var tier_quantity_three = result.product_prices[0].tier_quantity_three;
+                    var tier_quantity_two = result.product_prices[0].tier_quantity_two;
+                    var tier_quantity_one = result.product_prices[0].tier_quantity_one;
+                    if (quantity >= tier_quantity_three) {
+                       var sale_price = result.product_prices[0].tier_price_three;
+                    } else if (quantity >= tier_quantity_two) {
+                       var sale_price = result.product_prices[0].tier_price_two;
+                    } else if (quantity >= tier_quantity_one) {
+                       var sale_price = result.product_prices[0].tier_price_one;
+                    } else  {
+                       var sale_price = salePrice;
+                    }
+                    //alert(sale_price);
+
+                    var unit_price = result.product_prices[0].price;
+                    var discount_price=quantity*unit_price-sale_price;
+                    var sub_total = quantity*sale_price;
+                    // alert(discount_price);
+                    $("#net_price_" + id + "").val(sale_price);
+                    $("#discount_" + id + "").html(discount_price);
+                    $("#subTotal_" + id + "").html(sub_total);
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
         
-    </script>
+
+    }
+
+    
+</script>
 
 @endpush
