@@ -55,6 +55,8 @@ class DatabaseSeeder extends Seeder
             CurrencySeeder::class,
             ProductOrderSeeder::class,
             ProductOrderItemSeeder::class,
+            PurchaseSeeder::class,
+            PurchaseItemSeeder::class,
 
         ]);
     }

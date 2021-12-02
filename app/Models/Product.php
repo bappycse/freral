@@ -15,6 +15,10 @@ class Product extends Model
   use HasFactory;
   use SoftDeletes;
   protected $guarded = [];
+  protected $casts = [
+    'hide_shop' => 'boolean',
+    'hide_pos' => 'boolean',
+];
 
   public function categories(): belongsToMany
   {

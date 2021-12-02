@@ -16,22 +16,19 @@ class CreatePurchasesTable extends Migration
         Schema::create('purchases', function (Blueprint $table) {
             $table->id();
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
-            $table->foreignId('division_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('district_id')->constrained()->onDelete('cascade')->nullable();
-            $table->foreignId('area_id')->constrained()->onDelete('cascade')->nullable();
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
+            $table->foreignId('tax_rate_id')->constrained('tax_rates')->onDelete('cascade');
+            // $table->foreignId('product_return_id')->constrained('product_returns')->onDelete('cascade');
 
-            // Relation(Formate Laravel-v:7)
-            $table->foreign('billing_division_id')->references('id')->on('divisions')->nullable();
-            $table->unsignedBigInteger('billing_division_id')->nullable();
+            $table->foreignId('division_id')->nullable()->constrained('divisions')->onDelete('cascade');
+            $table->foreignId('district_id')->nullable()->constrained('districts')->onDelete('cascade');
+            $table->foreignId('area_id')->nullable()->constrained('areas')->onDelete('cascade');
 
-            $table->foreign('billing_district_id')->references('id')->on('districts')->nullable();
-            $table->unsignedBigInteger('billing_district_id')->nullable();
+            $table->foreignId('billing_division_id')->nullable()->constrained('divisions')->onDelete('cascade');
+            $table->foreignId('billing_district_id')->nullable()->constrained('districts')->onDelete('cascade');
+            $table->foreignId('billing_area_id')->nullable()->constrained('areas')->onDelete('cascade');
 
-            $table->foreign('billing_area_id')->references('id')->on('areas')->nullable();
-            $table->unsignedBigInteger('billing_area_id')->nullable();
-
-            $table->boolean('product_order_publish')->nullable();
+            $table->boolean('purchase_order_publish')->nullable();
             $table->string('supplier_type')->default('register');
             $table->string('name')->nullable();
             $table->string('email')->nullable();
@@ -42,9 +39,6 @@ class CreatePurchasesTable extends Migration
             $table->decimal('grand_total')->nullable();
             $table->decimal('paid')->nullable();
             $table->string('payment_status')->nullable();
-
-            $table->foreignId('tax_rate_id')->constrained('tax_rates')->onDelete('cascade');
-            $table->foreignId('product_return_id')->constrained('product_returns')->onDelete('cascade');
             
             $table->longText('address')->nullable();
             $table->string('country_id')->nullable();

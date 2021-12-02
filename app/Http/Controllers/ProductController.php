@@ -17,6 +17,7 @@ use App\Traits\ImageUpload;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
@@ -199,8 +200,10 @@ class ProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
-        $data['hide_pos'] = $request->hide_pos;
-        $data['hide_shop'] = $request->hide_shop;
+
+        $data['hide_pos'] = $request->has('hide_pos');
+        $data['hide_shop'] = $request->has('hide_shop');
+
         $data['created_by'] = Auth::user()->id;
 
         // file upload //
@@ -274,7 +277,7 @@ class ProductController extends Controller
         $saved_product->productPrices()->createMany($data['prices']);
         $saved_product->productImages()->createMany($data['images']);
 
-        Log::info($data);
+        // Log::info($data);
         $request->session()->forget('product');
         return back();
 
@@ -348,14 +351,89 @@ class ProductController extends Controller
         }
         return  response()->json($results);
     }
-    
+
     public function search_product_details(Request $request)
     {
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
-        $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($product_id) {
-            $query->where('product_id', $product_id)->first();
-        }])->first();
-        return response()->json($product_details);
+        $sale_quantity = $request->sale_quantity;
+        $cart_product_list = [];
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+
+
+        if ($product_details) {
+            if (Session::has('cart_product_list')) {
+
+                foreach (Session::get('cart_product_list') as $cart_product) {
+
+                    if ($cart_product['product_id'] == $product_id && $cart_product['warehouse_id'] == $warehouse_id) {
+                        if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                            $sale_price = $product_details->tier_price_three;
+                        } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                            $sale_price = $product_details->tier_price_two;
+                        } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                            $sale_price = $product_details->tier_price_one;
+                        } elseif ($product_details->offer_price >= 0 && $product_details->offer_start_date < now() && $product_details->offer_end_date < now()) {
+                            $sale_price = $product_details->offer_price;
+                        } else {
+                            $sale_price = $product_details->price;
+                        }
+                        $cart_product_list = collect([
+                            "product_id" => $product_details->product_id,
+                            "warehouse_id" => $product_details->warehouse_id,
+                            "name" => $product_details->name,
+                            "price" => $product_details->price,
+                            "offer_price" => $sale_price,
+                            "quantity" => $product_details->quantity,
+                            "sale_quantity" => $sale_quantity,
+                            "tax_rate" => $product_details->tax_rate,
+                            "offer_start_date" => $product_details->offer_start_date,
+                            "offer_end_date" => $product_details->offer_end_date,
+                        ]);
+                    } else {
+                        $cart_product_list = collect([
+                            "product_id" => $product_details->product_id,
+                            "warehouse_id" => $product_details->warehouse_id,
+                            "name" => $product_details->name,
+                            "price" => $product_details->price,
+                            "offer_price" => $product_details->offer_price,
+                            "quantity" => $product_details->quantity,
+                            "sale_quantity" =>$sale_quantity,
+                            "tax_rate" => $product_details->tax_rate,
+                            "offer_start_date" => $product_details->offer_start_date,
+                            "offer_end_date" => $product_details->offer_end_date,
+                        ]);
+                    }
+                }
+                $request->session()->forget('cart_product_list');
+               
+            } else {
+               
+                $cart_product_list = collect([
+                    "product_id" => $product_details->product_id,
+                    "warehouse_id" => $product_details->warehouse_id,
+                    "name" => $product_details->name,
+                    "price" => $product_details->price,
+                    "offer_price" => $product_details->offer_price,
+                    "quantity" => $product_details->quantity,
+                    "sale_quantity" => $sale_quantity,
+                    "tax_rate" => $product_details->tax_rate,
+                    "offer_start_date" => $product_details->offer_start_date,
+                    "offer_end_date" => $product_details->offer_end_date,
+                ]);
+            }
+            
+            Session::push('cart_product_list', $cart_product_list);
+            // $request->session()->forget('cart_product_list');
+            return response()->json($product_details);
+        } else {
+            return 0;
+        }
+
+        // $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($warehouse_id) {
+        //     $query->where('warehouse_id', $warehouse_id)->where('quantity','>',0)->first();
+        // }])->first();
+
+
     }
 }
