@@ -16,10 +16,10 @@ class CreateCouponsTable extends Migration
         Schema::create('coupons', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->nullable()->constrained('customers')->onDelete('cascade');
-            $table->string('cupon_number')->unique();
+            $table->string('coupon_code')->unique();
             $table->date('start_date');
             $table->date('expired_date');
-            $table->enum('cupon_type',['flate','percentage']);
+            $table->enum('coupon_type',['flate','percentage','free shipping']);
             $table->decimal('value',15,2);
             $table->integer('max_use')->default(1);
             $table->integer('number_of_time_used')->default(0);

@@ -16,50 +16,50 @@ class CouponSeeder extends Seeder
     public function run()
     {
         DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-10-20',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-02',
             'expired_date'=>'2022-11-20',
-            'cupon_type'=>'flate',
+            'coupon_type'=>'flate',
             'value'=>10,
             'max_use'=>5,
          ]);
          DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-10-2',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-03',
             'expired_date'=>'2022-10-20',
-            'cupon_type'=>'percentage',
+            'coupon_type'=>'percentage',
             'value'=>5,
             'max_use'=>5,
          ]);
          DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-11-20',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-05',
             'expired_date'=>'2022-12-20',
-            'cupon_type'=>'flate',
+            'coupon_type'=>'flate',
             'value'=>30,
             'max_use'=>5,
          ]);
          DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-10-20',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-02',
             'expired_date'=>'2022-11-20',
-            'cupon_type'=>'percentage',
+            'coupon_type'=>'free shipping',
             'value'=>7,
             'max_use'=>5,
          ]);
          DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-10-20',
-            'expired_date'=>'2022-11-20',
-            'cupon_type'=>'flate',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-01',
+            'expired_date'=>'2021-01-03',
+            'coupon_type'=>'flate',
             'value'=>10,
             'max_use'=>5,
          ]);
          DB::table('coupons')->insert([
-            'cupon_number'=>Str::random(10),
-            'start_date'=>'2022-10-20',
-            'expired_date'=>'2021-11-20',
-            'cupon_type'=>'flate',
+            'coupon_code'=>Str::random(10),
+            'start_date'=>'2021-01-02',
+            'expired_date'=>'2022-11-20',
+            'coupon_type'=>'flate',
             'value'=>20,
             'max_use'=>5,
          ]);

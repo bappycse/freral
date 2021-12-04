@@ -115,7 +115,7 @@ class ProductController extends Controller
                 $request->session()->put('product', $data);
                 break;
 
-            case ('step_2'):
+            case ('step_3'):
                 $data = $sdata;
 
                 $pp = [];
@@ -143,7 +143,7 @@ class ProductController extends Controller
                 $request->session()->put('product',  $data);
                 break;
 
-            case ('step_3'):
+            case ('step_4'):
                 $data = $sdata;
                 $data['product_unit_id'] = $request->product_unit_id;
                 $data['weight'] = $request->weight;

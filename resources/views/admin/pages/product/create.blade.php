@@ -32,24 +32,30 @@
                     Product Information
                 </a>
             </li>
+
             <li>
                 <a class="nav-link" href="#step-2">
-                    Price & Quantity Information
+                    Group Products Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-3">
-                    Product Unit Information
+                    Group products Price & Quantity Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-4">
-                    Product Additional Information
+                    Price & Quantity Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-5">
-                    Product lists for Group
+                    Product Unit Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-6">
+                    Product Additional Information
                 </a>
             </li>
         </ul>
@@ -62,7 +68,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
-                            <select class="form-control" name="product_type" id="product_type" required>
+                            <select class="form-control" name="product_type" onchange="changeProductType()" id="product_type" required>
                                 <option value="1">Single</option>
                                 <option value="2">Group</option>
                             </select>
@@ -189,9 +195,110 @@
                 </form>
             </div>
             <div id="step-2" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
+                <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered table-hover table-striped reports-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Name</th>
+                                        <th>SKU</th>
+                                        <th>Brand</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($singleProducts as $product)
+
+                                        <tr>
+                                            <td><input type="checkbox" name="product_id[]" value="{{ $product->id }}">
+                                            </td>
+                                            <td>{{ $product->name }}</td>
+                                            <td>{{ $product->sku }}</td>
+                                            <td>{{ $product->brand->brand_name }}</td>
+                                        </tr>
+                                    @empty
+                                        <span>Data not Fund!</span>
+                                    @endforelse
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+            <div id="step-3" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    {{-- @csrf --}}
+                    <input type="hidden" name="step" value="step_3">
+                    @forelse ($warehouses as $item)
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="warehouse_g_{{ $item->id }}">Warehouse</label>
+                                        <select class="form-control" name="warehouse_id[]"
+                                            id="warehouse_g_{{ $item->id }}" required>
+                                            {{-- @forelse ($warehouses as $item) --}}
+                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                ({{ $item->type }})
+                                            </option>
+
+                                            {{-- @empty
+
+                                            @endforelse --}}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_one_g_{{ $item->id }}">Tier Quantity One</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                            id="tier_quantity_one_g_{{ $item->id }}" required>
+                                        <label for="tier_price_one_g_{{ $item->id }}">Tier Price One</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                            id="tier_price_one_g_{{ $item->id }}" required>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_two_g_{{ $item->id }}">Tier Quantity Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                            id="tier_quantity_two_g_{{ $item->id }}" required>
+                                        <label for="tier_price_two_g_{{ $item->id }}">Tier Price Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                            id="tier_price_two_{{ $item->id }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tier_quantity_three_g_{{ $item->id }}">Tier Quantity Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                            id="tier_quantity_three_g_{{ $item->id }}" required>
+                                            <label for="tier_price_three_g_{{ $item->id }}">Tier Price Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                            id="tier_price_three_g_{{ $item->id }}" required>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr style="border: solid 1px black;">
+                    @empty
+
+                    @endforelse
+                </form>
+            </div>
+            <div id="step-4" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    {{-- @csrf --}}
+                    <input type="hidden" name="step" value="step_4">
                     @forelse ($warehouses as $item)
                         <div class="row">
                             <div class="col-md-6">
@@ -293,10 +400,10 @@
                     @endforelse
                 </form>
             </div>
-            <div id="step-3" class="tab-pane" role="tabpanel">
+            <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_3">
+                    <input type="hidden" name="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
@@ -332,10 +439,10 @@
                     </div>
                 </form>
             </div>
-            <div id="step-4" class="tab-pane" role="tabpanel">
+            <div id="step-6" class="tab-pane" role="tabpanel">
                 <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input type="hidden" name="step" value="step_4">
+                    <input type="hidden" name="step" value="step_6">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
@@ -356,7 +463,8 @@
                                         <option value="1">Group</option>
                                     </select>
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
+                                    <input class="form-control" type="date" name="product_exp_date"
+                                        id="product_exp_date">
                                 </div>
                             </div>
 
@@ -412,40 +520,7 @@
 
                 </form>
             </div>
-            <div id="step-5" class="tab-pane" role="tabpanel">
 
-                <div class="row">
-                    <div class="col-md-12">
-                        <table class="table table-bordered table-hover table-striped reports-table">
-                            <thead>
-                                <tr>
-                                    <th>sl</th>
-                                    <th>Name</th>
-                                    <th>SKU</th>
-                                    <th>Price</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($singleProducts as $product)
-                                    
-                                <tr>
-                                    <td></td>
-                                    <td>{{ $product->name }}</td>
-                                    <td>{{ $product->sku }}</td>
-                                    <td>{{ $product->name }}</td>
-                                    <td></td>
-                                </tr>
-                                @empty
-                                    <span>Data not Fund!</span>
-                                @endforelse
-                            </tbody>
-                        </table>
-
-                    </div>
-                </div>
-
-            </div>
 
         </div>
     </div>
@@ -468,10 +543,10 @@
                 .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    // var result = $('#step-4 form').serialize();
-                    $('#step-4 form').submit();
+                    // var result = $('#step-5 form').serialize();
+                    $('#step-5 form').submit();
 
-                    // $.each($('#step-4 form').serializeArray(), function() {
+                    // $.each($('#step-5 form').serializeArray(), function() {
                     //     result[this.name] = this.value;
                     // });
 
@@ -521,6 +596,7 @@
             $('#smartwizard').smartWizard({
                 selected: 0,
                 theme: 'arrows',
+                disabledSteps: [1,2],
                 transition: {
                     animation: 'slide-bottom', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
                 },
@@ -541,6 +617,7 @@
                 return true;
 
             });
+    
 
             function onFinishCallback() {
                 $.ajax({
@@ -624,7 +701,18 @@
             $('#smartwizard').smartWizard();
 
 
+
         });
+        function changeProductType() { 
+            var productType = $('#product_type').val();
+            if (productType == 1) {
+                $('#smartwizard').smartWizard("stepState", [1,2], "disable");
+                $('#smartwizard').smartWizard("stepState", [3], "enable");
+            } else {
+                $('#smartwizard').smartWizard("stepState", [3], "disable");
+                $('#smartwizard').smartWizard("stepState", [1,2], "enable");
+            }
+         }
     </script>
     <script>
         $("#category_id").select2();
