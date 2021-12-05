@@ -514,11 +514,13 @@ Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )<
                                           contenteditable="true" dir="ltr"
                                           style="min-height: 100px;">
                                           <p>​</p>
-                                    </div><textarea name="note" cols="40"
+                                    </div>
+                                    <textarea name="note" cols="40"
                                           rows="10" class="form-control"
                                           id="renote"
                                           style="margin-top: 10px; height: 100px; display: none;"
-                                          dir="ltr"></textarea>
+                                          dir="ltr">
+                                    </textarea>
                                  </div>
                               </div>
                         </div>

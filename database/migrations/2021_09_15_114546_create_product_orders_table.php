@@ -51,7 +51,7 @@ class CreateProductOrdersTable extends Migration
             $table->string('payment_getway')->nullable();
 
             $table->decimal('total_amount')->nullable();
-            $table->decimal('discounts')->nullable();
+            $table->decimal('discounts')->default(0);
 
             $table->string('coupon_code')->nullable();
             $table->string('coupon_type')->nullable();
@@ -66,12 +66,14 @@ class CreateProductOrdersTable extends Migration
 
             $table->string('shipping_type')->nullable();
             $table->string('shipping_time')->nullable();
-            $table->decimal('shipping_value')->nullable();
+            $table->decimal('shipping_value')->default(0);
 
             $table->decimal('paid')->nullable();
             $table->decimal('due')->nullable();
             $table->string('payment_status')->nullable();
             $table->boolean('order_status')->default(0);
+            $table->string('attachment');
+            $table->string('payment_term')->nullable();
 
             $table->string('reson_for_cancellation')->nullable();
             $table->string('terms_and_condition')->nullable();
