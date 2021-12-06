@@ -186,6 +186,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+        Route::get('get-district', [SaleController::class, 'getDistrict'])->name('sales.getDistrict');
+        Route::get('get-area', [SaleController::class, 'getArea'])->name('sales.getArea');
     });
 
     //Quotations

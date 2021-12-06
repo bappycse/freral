@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Customer;
+use App\Models\District;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\TaxRate;
@@ -217,17 +219,27 @@ class SaleController extends Controller
         return view('admin.pages.sales.giftcard');
     }
 
-    public function search(Request $request)
+    public function getDistrict(Request $request)
     {
-        $movies = [];
+        if ($request->ajax()) {
+        $division_id = $request->division_id;
 
-        if($request->has('q')){
-            $search = $request->q;
-            $movies =Customer::select("id", "name")
-            		->where('name', 'LIKE', "%$search%")
-            		->get();
-        }
-        return response()->json($movies);
+        $data['districts'] = District::where('division_id',$division_id)->get();
+        return response()->json($data);
+     }
+        
+        
+    }
+    public function getArea(Request $request)
+    {
+        if ($request->ajax()) {
+        $district_id = $request->district_id;
+
+        $data['area'] = Area::where('district_id',$district_id)->get();
+        return response()->json($data);
+     }
+        
+        
     }
     
 }

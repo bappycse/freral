@@ -72,7 +72,7 @@ class CreateProductOrdersTable extends Migration
             $table->decimal('due')->nullable();
             $table->string('payment_status')->nullable();
             $table->boolean('order_status')->default(0);
-            $table->string('attachment');
+            $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();
 
             $table->string('reson_for_cancellation')->nullable();
