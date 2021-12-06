@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\Division;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 
 class CustomerController extends Controller
 {
@@ -15,7 +18,17 @@ class CustomerController extends Controller
     public function index()
     {
         $customers = Customer::orderBy('id','DESC')->get();
-        return view('admin.pages.people.customer.index', compact('customers'));
+        $divisons = Division::orderBy('name', 'ASC')->get();
+        return view('admin.pages.people.customer.index', compact('customers', 'divisons'));
+    }
+
+    public function getDistrictsByDivision(Request $request){
+        $data=$request->all();
+        $districts=DB::table('districts')
+        ->where('districts.division_id','=',$data['division'])
+        ->select('id','name')
+        ->get();
+        return Response::json($districts);
     }
 
     /**

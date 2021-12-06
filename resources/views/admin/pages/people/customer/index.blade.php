@@ -3,14 +3,17 @@
     Customer List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Customers</a></li><li class="active">List Customers</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Customers</a></li>
+                <li class="active">List Customers</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Customers
@@ -108,11 +111,11 @@
                                                 </a>
 
                                                 <a class="" href="#" onclick="
-                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                    if(result){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $customer->id }}').submit();
-                                                    }">
+                                                var result = confirm('Are you sure you want to delete this record?');
+                                                if(result){
+                                                event.preventDefault();
+                                                document.getElementById('delete-form-{{ $customer->id }}').submit();
+                                                }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $customer->id }}"
@@ -188,18 +191,6 @@
                             <input type="password" name="password" id="password" class="form-control validate"
                                 value="12345">
                         </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="address">Address</label>
-                            <input type="text" name="address" id="address" Class="form-control validate" required>
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="city">City</label>
-                            <input type="text" name="city" id="city" class="form-control validate" required>
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="state">State</label>
-                            <input type="text" name="state" id="state" class="form-control validate">
-                        </div>
 
                     </div>
 
@@ -220,29 +211,27 @@
                             <label data-error="wrong" data-success="right" for="country">Country</label>
                             <input type="text" name="country" class="form-control validate" value="Bangladesh" readonly>
                         </div>
+
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
-                            <input type="text" name="" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="address">Address</label>
+                            <input type="text" name="address" id="address" Class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
-                            <input type="text" name="" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="divison">Divison</label>
+                            <select class="form-control" name="divisons" id="divison_id" onChange="getDistrict()">
+                                <option value="">Select One</option>
+                                @foreach ($divisons as $item)
+                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
-                            <input type="text" name="" class="form-control validate">
+                            <label  for="city">District</label>
+                            <span id="district"></span>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
-                            <input type="text" name="" class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
-                            <input type="text" name="" class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
-                            <input type="text" name="" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="state">State</label>
+                            <span id="area"></span>
                         </div>
 
                     </div>
@@ -313,7 +302,57 @@
                 responsive: true
             });
 
-            new $.fn.dataTable.FixedHeader(table);
         });
+
+        function getDistrict() {
+            var division_id = $('#divison_id').val();
+            // console.log(division_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.sales.getDistrict') }}",
+                data: {
+                    division_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.districts);
+                    var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
+                        <option value="">Selecet District</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                        $('#district').html(ht);
+                        
+                }
+            });
+        }
+
+        function getArea() {
+            var district_id = $('#district_id').val();
+            console.log(district_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.sales.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" >`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                        $('#area').html(ht);
+                        
+                }
+            });
+        }
     </script>
+
+
 @endpush

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Customer;
+use App\Models\District;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\TaxRate;
@@ -43,56 +45,111 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
-        return $request->all();
-        $validator = Validator::make($request->all(), [
-            'date'=>['required'],
-            'reference_no'=>['string','required'],
-            'biller'=>['required','string'],
-            'name'=>['required','string'],
-            'company'=>['required','string'],
+        // return $request->all();
+        // $validator = Validator::make($request->all(), [
+        //     'order_date'=>['required'],
+        //     'reference_no'=>['string','required'],
+            // 'biller'=>['required','string'],
+            // 'name'=>['required','string'],
+            // 'company'=>['required','string'],
 
-            'address' =>['required'],
-            'phone' =>['required'],
-            'email' => ['required','email','max:191'],
-            'division_id' =>['required'],
-            'district_id' =>['required'],
-            'area_id' =>['required'],
-            'zip'=>['required','string'],
-            'country_id'=>['integer'],
+            // 'address' =>['required'],
+            // 'phone' =>['required'],
+            // 'email' => ['required','email','max:191'],
+            // 'division_id' =>['required'],
+            // 'district_id' =>['required'],
+            // 'area_id' =>['required'],
+            // 'zip'=>['required','string'],
+            // 'country_id'=>['integer'],
 
-            'billing_name' =>['required','string'],
-            'billing_company' => ['required','string'],
-            'billing_email' => ['required','email','max:191'],
-            'billing_phone' =>['required'],
-            'billing_address' =>['required'],
-            'billing_division_id' =>['required'],
-            'billing_district_id' =>['required'],
-            'billing_area_id' =>['required'],
-            'billing_zip' => ['required','string'],
-            'billing_country_id'=>['required','string'],
+            // 'billing_name' =>['required','string'],
+            // 'billing_company' => ['required','string'],
+            // 'billing_email' => ['required','email','max:191'],
+            // 'billing_phone' =>['required'],
+            // 'billing_address' =>['required'],
+            // 'billing_division_id' =>['required'],
+            // 'billing_district_id' =>['required'],
+            // 'billing_area_id' =>['required'],
+            // 'billing_zip' => ['required','string'],
+            // 'billing_country_id'=>['required','string'],
 
-            'comments'=>['required','string'],
-            'payment_getway'=>['required','string'],
-            'subtotal_amount'=>['required','string'],
-            'coupon_value'=>['required','string'],
-            'coupon_discount'=>['required','string'],
-            'taxes_value'=>['required','string'],
+            // 'comments'=>['required','string'],
+            // 'payment_getway'=>['required','string'],
+            // 'subtotal_amount'=>['required','string'],
+            // 'coupon_value'=>['required','string'],
+            // 'coupon_discount'=>['required','string'],
+            // 'taxes_value'=>['required','string'],
 
-            'shipping_type'=>['required','string'],
-            'shipping_time'=>['required','string'],
-            'shipping_value'=>['required','string'],
-            'total_amount'=>['required','string'],
-            'order_status'=>['required','string'],
-            'reson_for_cancellation'=>['required','string'],
-            'terms_and_condition'=>['required','string'],
-            'transaction_id'=>['required','string'],
-            'process_by'=>['required','string'],
-            'status'=>['integer']
-        ]);
+            // 'shipping_type'=>['required','string'],
+            // 'shipping_time'=>['required','string'],
+            // 'shipping_value'=>['required','string'],
+            // 'total_amount'=>['required','string'],
+            // 'order_status'=>['required','string'],
+            // 'reson_for_cancellation'=>['required','string'],
+            // 'terms_and_condition'=>['required','string'],
+            // 'transaction_id'=>['required','string'],
+            // 'process_by'=>['required','string'],
+            // 'status'=>['integer']
+        // ]);
         
-        if ($validator->fails()){
-           return  $validator->errors();
-        }
+        // if ($validator->fails()){
+        //    return  $validator->errors();
+        // }
+        $this -> validate($request,[
+            'order_date' => 'required',
+            'reference_no' => 'required|string',
+            'warehouse_id' => 'required',
+            // 'customer_id' => 'required',
+            'taxes_value' => 'required',
+        ]);
+
+        // $product_order = ProductOrder::create([
+        //    'order_date' => $request->order_date,
+        //    'reference_no' => $request->reference_no,
+        //    'biller_id' => $request->biller_id,
+        //    'warehouse_id' => $request->warehouse_id,
+        //    'customer_id' => $request->customer_id,
+        //    'taxes_value' => $request->taxes_value,
+        //    'discounts' => $request->discounts,
+        //    'shipping_value' => $request->shipping_value,
+        //    'attachment' => $request->attachment,
+        //    'sale_status' => $request->sale_status,
+        //    'payment_term' => $request->payment_term,
+        //    'payment_status' => $request->payment_status,
+
+        // ]);
+        
+        $total= $request->sub_total_amount;
+        $order_discount = $request->discounts;
+        $shipping = $request->shipping_value;
+        $tax_id = $request->taxes_value;
+        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $grand_total = $total-$order_discount;
+        $taxes_value = ceil(($total*$tax)/100);
+        $grand_total_2 = ceil(($grand_total*$tax)/100+$grand_total)+$shipping;
+
+        return $product_order = [
+            'order_date' => $request->order_date,
+            'reference_no' => $request->reference_no,
+            'biller_id' => $request->biller_id,
+            'warehouse_id' => $request->warehouse_id,
+            'customer_id' => $request->customer_id,
+            'discounts' => $order_discount,
+            'shipping_value' => $shipping,
+            'attachment' => $request->attachment,
+            'sale_status' => $request->sale_status,
+            'payment_term' => $request->payment_term,
+            'payment_status' => $request->payment_status,
+            'discounts' => $request->discounts,
+            'quantity' => $request->quantity,
+            'tax_s' => $request->tax_s,
+            'sub_total_amount' => $total,
+            'taxes_value' => $taxes_value,
+            'grand_total_amount' => $grand_total_2,
+ 
+         ];
+        
+        
     }
 
     /**
@@ -162,17 +219,27 @@ class SaleController extends Controller
         return view('admin.pages.sales.giftcard');
     }
 
-    public function search(Request $request)
+    public function getDistrict(Request $request)
     {
-        $movies = [];
+        if ($request->ajax()) {
+        $division_id = $request->division_id;
 
-        if($request->has('q')){
-            $search = $request->q;
-            $movies =Customer::select("id", "name")
-            		->where('name', 'LIKE', "%$search%")
-            		->get();
-        }
-        return response()->json($movies);
+        $data['districts'] = District::where('division_id',$division_id)->get();
+        return response()->json($data);
+     }
+        
+        
+    }
+    public function getArea(Request $request)
+    {
+        if ($request->ajax()) {
+        $district_id = $request->district_id;
+
+        $data['area'] = Area::where('district_id',$district_id)->get();
+        return response()->json($data);
+     }
+        
+        
     }
     
 }
