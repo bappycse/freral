@@ -17,10 +17,11 @@ class CreateAreasTable extends Migration
             $table->id();
             $table->foreignId('district_id')->constrained()->onDelete('cascade');
             $table->string('name');
+            $table->string('bn_name');
             $table->string('url')->nullable();
             $table->boolean('status')->default(1);
-            $table->integer('updated_by');
-            $table->integer('created_by');
+            $table->integer('updated_by')->nullable();
+            $table->integer('created_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
