@@ -18,6 +18,7 @@ class CreateDivisionsTable extends Migration
             $table->foreignId('country_id')->constrained('countries')->onDelete('cascade');
             $table->string('name');
             $table->string('bn_name');
+            $table->string('url')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('updated_by')->nullable();
             $table->integer('created_by')->nullable();
