@@ -47,11 +47,10 @@ class ProductOrderSeeder extends Seeder
             'coupon_type' =>"flate",
             'coupon_discount' =>10,
             'sub_total' =>1000,
-            'delivary_charge' =>50,
+            'shipping_charge' =>50,
             'grand_total' =>950,
 
             'payment_status' =>1,
-            'order_status' =>0,
             'process_by' =>1,
             'created_by' => 1,
             'updated_by' => 1,
