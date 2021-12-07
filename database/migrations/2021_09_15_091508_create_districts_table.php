@@ -17,7 +17,7 @@ class CreateDistrictsTable extends Migration
             $table->id();
             $table->foreignId('division_id')->constrained()->onDelete('cascade');
             $table->string('name');
-            $table->string('bn_name');
+            $table->string('bn_name')->nullable();
             $table->string('lat')->nullable();
             $table->string('lon')->nullable();
             $table->string('url')->nullable();

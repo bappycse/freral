@@ -9,8 +9,12 @@ use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DistrictController;
+use App\Http\Controllers\DivisionController;
+use App\Http\Controllers\DivisonController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
+use App\Http\Controllers\LocationController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PosController;
@@ -27,6 +31,7 @@ use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
@@ -140,7 +145,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('transfer', TransferController::class);
 
     // System Settings
-    Route::group(['prefix' => 'system_settings'], function () {
+    Route::group(['prefix' => 'settings'], function () {
 
         Route::resource('brands', BrandController::class);
         Route::resource('categories', CategoryController::class);
@@ -164,6 +169,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('customer_groups', CustomerGroupController::class);
 
         Route::resource('coupon', CouponController::class);
+        Route::resource('divisions', DivisionController::class);
+        Route::resource('districts', DistrictController::class);
+
+        Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
+        Route::post('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
 
     });
     

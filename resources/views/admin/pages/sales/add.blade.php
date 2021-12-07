@@ -180,9 +180,7 @@ required input fields.</p>
                             </tr>
                         </thead>
                         <tbody class="ui-sortable">
-                            @if (Session::has('cart_product_list'))
-
-                                @php
+                            @php
                                     
                                     $pr = 0;
                                     $offer_pr = 0;
@@ -192,6 +190,7 @@ required input fields.</p>
                                     $total_tax = 0;
                                     
                                 @endphp
+                            @if (Session::has('cart_product_list'))
 
                                 @foreach (Session::get('cart_product_list') as $key => $value)
 

@@ -18,7 +18,8 @@
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="name">Name</label>
-            <input type="text" name="name" id="name" value="{{$customer->name}}" class="form-control validate" required>
+            <input type="text" name="name" id="name" value="{{ $customer->name }}" class="form-control validate"
+                required>
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="">Vat Number</label>
@@ -30,27 +31,16 @@
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="email">Email</label>
-            <input type="email" name="email" id="email" value="{{$customer->email}}" class="form-control validate">
+            <input type="email" name="email" id="email" value="{{ $customer->email }}" class="form-control validate">
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="phone">Phone</label>
-            <input type="text" name="phone" id="phone" value="{{$customer->phone}}" class="form-control validate" required>
+            <input type="text" name="phone" id="phone" value="{{ $customer->phone }}" class="form-control validate"
+                required>
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="password">Password</label>
-            <input type="password" name="password" id="password" class="form-control validate" value="12345">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="address">Address</label>
-            <input type="text" name="address" id="address" Class="form-control validate" >
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="city">City</label>
-            <input type="text" name="city" id="city" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="state">State</label>
-            <input type="text" name="state" id="state" class="form-control validate">
+            <input type="password" name="password" id="password" class="form-control validate" value="{{ $customer->password }}">
         </div>
 
     </div>
@@ -66,40 +56,44 @@
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="">Postal Code</label>
-            <input type="text" name="" class="form-control validate">
+            <input type="text" name="" class="form-control">
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="country">Country</label>
-            <input type="text" name="country" class="form-control validate" value="Bangladesh" readonly>
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
-            <input type="text" name="" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
-            <input type="text" name="" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
-            <input type="text" name="" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
-            <input type="text" name="" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
-            <input type="text" name="" class="form-control validate">
-        </div>
-        <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
-            <input type="text" name="" class="form-control validate">
+            <input type="text" name="country" class="form-control" value="Bangladesh" readonly>
         </div>
 
+        <div class="md-form mb-4">
+            <label data-error="wrong" data-success="right" for="address">Address</label>
+            <input type="text" name="address" id="address" value="{{ $customer->address }}" Class="form-control" required>
+        </div>
+        <div class="md-form mb-4">
+            <label data-error="wrong" data-success="right" for="divisons">Division</label>
+            <input type="text" name="divisons" id="divisons" value="{{ $customer->division_id }}" Class="form-control" required>
+        </div>
+        
+        {{-- <div class="md-form mb-4">
+            <label data-error="wrong" data-success="right" for="divison">Divison</label>
+            <select class="form-control" name="divisons" id="divison_id" onChange="getDistrict()">
+                <option value="">Select One</option>
+                @foreach ($divisons as $item)
+                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                @endforeach
+            </select>
+        </div>  --}}
+        {{-- <div class="md-form mb-4">
+            <label for="city">District</label>
+            <span id=""></span>
+        </div>
+        <div class="md-form mb-4">
+            <label data-error="wrong" data-success="right" for="state">State</label>
+            <span id=""></span>
+        </div> --}}
+
+
     </div>
-    
+
     <div class="modal-footer d-flex justify-content-center">
-        <button class="btn btn-primary">Add Customer</button>
+        <button class="btn btn-primary">Update Customer</button>
     </div>
 </form>

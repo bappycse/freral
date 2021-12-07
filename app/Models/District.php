@@ -21,4 +21,8 @@ class District extends Model
     {
         return $this->hasMany(ProductOrder::class);
     }
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(Division::class, 'division_id');
+    }
 }

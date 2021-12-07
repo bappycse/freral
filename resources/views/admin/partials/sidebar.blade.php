@@ -297,7 +297,7 @@
                 </a>
                 <ul>
                     <li id="system_settings_index">
-                        <a href="">
+                        <a href="{{route('admin.system_settings')}}">
                             <i class="fa fa-cogs"></i><span class="text"> System Settings</span>
                         </a>
                     </li>
@@ -406,6 +406,34 @@
                         <a href="{{route('admin.sitesettings.index')}}">
                             <i class="fa fa-file-text"></i><span class="text"> Site Settings</span>
                         </a>
+                    </li>
+                    <li class="mm_products">
+                        <a class="dropmenu" href="#">
+                            <i class="fa fa-map-marker"></i>
+                            <span class="text"> Location </span>
+                            <span class="chevron closed"></span>
+                        </a>
+                        <ul>
+                            <li id="site_logs_index">
+                                <a class="submenu " href="{{route('admin.divisions.index')}}">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span class="text">Division</span>
+                                </a>
+                            </li>
+                            <li id="site_logs_index">
+                                <a class="submenu" href="{{route('admin.districts.index')}}">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span class="text">District</span>
+                                </a>
+                            </li>
+                            <li id="site_logs_index">
+                                <a class="submenu " href="">
+                                    <i class="fa fa-map-marker"></i>
+                                    <span class="text">Area</span>
+                                </a>
+                            </li>
+                            
+                        </ul>
                     </li>
                     <!-- <li id="system_settings_backups">
                                             <a href="admin/system_settings/backups">
