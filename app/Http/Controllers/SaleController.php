@@ -104,22 +104,6 @@ class SaleController extends Controller
             'taxes_value' => 'required',
         ]);
 
-        // $product_order = ProductOrder::create([
-        //    'order_date' => $request->order_date,
-        //    'reference_no' => $request->reference_no,
-        //    'biller_id' => $request->biller_id,
-        //    'warehouse_id' => $request->warehouse_id,
-        //    'customer_id' => $request->customer_id,
-        //    'taxes_value' => $request->taxes_value,
-        //    'discounts' => $request->discounts,
-        //    'shipping_value' => $request->shipping_value,
-        //    'attachment' => $request->attachment,
-        //    'sale_status' => $request->sale_status,
-        //    'payment_term' => $request->payment_term,
-        //    'payment_status' => $request->payment_status,
-
-        // ]);
-
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_value;
@@ -130,42 +114,114 @@ class SaleController extends Controller
         $grand_total_2 = ceil(($grand_total * $tax) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
-        $customer_details = Customer::where('id', $customer_id)->with('customer_address')->first();
+        // $customer_details = Customer::where('id', $customer_id)->with('customer_address')->first();
+        $customer_details = CustomerAddress::where('customer_id',$customer_id)->first();
         // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
         
-        $products = [];
-        foreach ($request->product_id as  $value) {
-            $abc = Product::find($value);
-           $product = [
-                 'product_id' => $value,
-                 'product_sku' => $abc->sku,
-           ];
-           array_push($products,$abc);
-        }
+        // $products = [];
+        // foreach ($request->product_id as  $value) {
+        //     $abc = Product::find($value);
+        //    $product = [
+        //          'product_id' => $value,
+        //          'product_sku' => $abc->sku,
+        //    ];
+        //    array_push($products,$abc);
+        // }
 
 
-        return $product_order = [
-            'order_date' => $request->order_date,
-            'reference_no' => $request->reference_no,
-            'biller_id' => $request->biller_id,
-            'warehouse_id' => $request->warehouse_id,
-            'customer_id' => $customer_details,
-            'discounts' => $order_discount,
-            'shipping_value' => $shipping,
-            'attachment' => $request->attachment,
-            'sale_status' => $request->sale_status,
-            'payment_term' => $request->payment_term,
-            'payment_status' => $request->payment_status,
-            'discounts' => $request->discounts,
-            'quantity' => $request->quantity,
-            'tax_s' => $request->tax_s,
-            'sub_total_amount' => $total,
-            'taxes_value' => $taxes_value,
-            'grand_total_amount' => $grand_total_2,
-            'product_id' =>$products,
+   return  $data['product_order'] = [
+           'customer_id' => $request->customer_id,
+           'biller_id' => Auth::user()->id,
+           'warehouse_id' => $request->warehouse_id,
+
+           'division_id' =>$customer_details->division_id,
+           'district_id' =>$customer_details->district_id,
+           'area_id' =>$customer_details->area_id,
+
+           'billing_division_id' => $customer_details->division_id,
+           'billing_district_id' => $customer_details->district_id,
+           'billing_area_id' => $customer_details->area_id,
+
+           'customer_type' => 'register',
+
+           'name' =>$customer_details->name,
+           'phone' =>$customer_details->phone,
+           'email' =>$customer_details->email,
+           'address' =>$customer_details->address,
+
+           'company' => 'ABCD',
+
+           'billing_name' =>$customer_details->name,
+           'billing_phone' =>$customer_details->phone,
+           'billing_email' =>$customer_details->email,
+           'billing_address' =>$customer_details->address,
+           'billing_company' =>'ABCD',
+
+           'tax_rate_id' =>$request->taxes_id,
+           'taxes_value' =>$taxes_value,
 
         ];
+
+
+        // $data['order'] = [
+        //     'customer_type' => $request['customer_type'],
+        //     'customer_id' => auth('sanctum')->user()->id,
+
+        //     'name' => $request['name'],
+        //     'phone' => $request['phone'],
+        //     'email' => $request['email'],
+        //     'address' => $request['address'],
+        //     'division_id' => $request['division_id'],
+        //     'district_id' => $request['district_id'],
+        //     'area_id' => $request['area_id'],
+
+        //     'billing_name' => $request['billing_name'],
+        //     'billing_email' => $request['billing_email'],
+        //     'billing_phone' => $request['billing_phone'],
+        //     'billing_address' => $request['billing_address'],
+        //     'billing_division_id' => $request['billing_division_id'],
+        //     'billing_district_id' => $request['billing_district_id'],
+        //     'billing_area_id' => $request['billing_area_id'],
+
+        //     'comments' => $request['comments'],
+        //     'payment_getway' => $request['payment_getway'],
+
+        //     'total_amount' => $total_amount,
+        //     'sub_total' => $sub_total,
+
+        //     'coupon_code' => $couponData ? $couponData->coupon_code : NULL,
+        //     'coupon_type' => $couponData ? $couponData->coupon_type : NULL, 
+        //     'coupon_discount' => $coupon_discount,
+        //     'shipping_charge' => $request['shipping_charge'],
+        //     'grand_total' => $grand_total,
+
+        // ];
+
+    
+
+
+        // return $product_order = [
+        //     'order_date' => $request->order_date,
+        //     'reference_no' => $request->reference_no,
+        //     'biller_id' => $request->biller_id,
+        //     'warehouse_id' => $request->warehouse_id,
+        //     'customer' =>  $customer_details,
+        //     'discounts' => $order_discount,
+        //     'shipping_value' => $shipping,
+        //     'attachment' => $request->attachment,
+        //     'sale_status' => $request->sale_status,
+        //     'payment_term' => $request->payment_term,
+        //     'payment_status' => $request->payment_status,
+        //     'discounts' => $request->discounts,
+        //     'quantity' => $request->quantity,
+        //     'tax_s' => $request->tax_s,
+        //     'sub_total_amount' => $total,
+        //     'taxes_value' => $taxes_value,
+        //     'grand_total_amount' => $grand_total_2,
+        //     'product_id' =>$products,
+
+        // ];
     }
 
     /**

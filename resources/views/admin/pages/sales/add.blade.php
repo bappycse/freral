@@ -228,15 +228,15 @@
 
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="taxes_value">Order Tax </label>
-                                        <select name="taxes_value" class="form-control input-tip select">
+                                        <label for="taxes_id">Order Tax </label>
+                                        <select name="taxes_id" class="form-control input-tip select">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}">{{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
 
-                                        @error('taxes_value')
+                                        @error('taxes_id')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
