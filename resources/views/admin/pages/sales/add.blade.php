@@ -242,12 +242,176 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="discounts">Order Discount</label>
-                                        <input type="text" name="discounts" value="0" class="form-control input-tip">
-                                    </div>
-                                </div>
+        <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
+            <div class="well well-sm">
+                <div class="form-group" style="margin-bottom:0;">
+                    <div class="input-group wide-tip">
+                        <div class="input-group-addon"
+                            style="padding-left: 10px; padding-right: 10px;">
+                            <i class="fa fa-barcode addIcon fa-2x"></i>
+                        </div>
+                        <input type="text" name="add_item" value=""
+                            class="form-control ui-autocomplete-input input-lg" id="add_item"
+                            placeholder="Please add products to order list" autocomplete="on">
+                        <div class="input-group-addon"
+                            style="padding-left: 10px; padding-right: 10px;">
+                            <a href="#" id="addManually" class="tip" title=""
+                                data-original-title="Add Product Manually" tabindex="-1">
+                                <i class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                            </a>
+                        </div>
+                        <div class="input-group-addon"
+                            style="padding-left: 10px; padding-right: 10px;">
+                            <a href="#" id="sellGiftCard" class="tip" title=""
+                                data-original-title="Sell Gift Card" tabindex="-1">
+                                <i class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="control-group table-group">
+                <label class="table-label">Order Items </label>
+
+                <div class="controls table-controls">
+                    <table id="slTable"
+                        class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                        <thead>
+                            <tr>
+                                <th class="col-md-4">Product (Code - Name)</th>
+                                <th class="col-md-2">Serial No</th>
+                                <th class="col-md-1">Unit Price</th>
+                                <th class="col-md-1">Sale Price</th>
+                                <th class="col-md-1">Quantity</th>
+                                <th class="col-md-1">Discount</th>
+                                <th class="col-md-1">Product Tax</th>
+                                <th>
+                                    Subtotal (<span class="currency">BDT</span>)
+                                </th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="ui-sortable">
+                            @php
+                                    
+                                    $pr = 0;
+                                    $offer_pr = 0;
+                                    $qty = 0;
+                                    $disc = 0;
+                                    $s_total = 0;
+                                    $total_tax = 0;
+                                    
+                                @endphp
+                            @if (Session::has('cart_product_list'))
+
+                                @foreach (Session::get('cart_product_list') as $key => $value)
+
+                                    @php
+                                        $cart_product_list = Session::get('cart_product_list');
+                                        // echo '<pre>';
+                                        // print_r($cart_product_list);
+                                        // echo '<pre>';
+                                        $product_name = $cart_product_list[$key]['name'];
+                                        $product_price = $cart_product_list[$key]['price'];
+                                        $product_tax_rate = $cart_product_list[$key]['tax_rate'];
+                                        $product_id = $cart_product_list[$key]['product_id'];
+                                        $warehouse_id = $cart_product_list[$key]['warehouse_id'];
+                                        $quantity = $cart_product_list[$key]['quantity'];
+                                        $sale_quantity = $cart_product_list[$key]['sale_quantity'];
+                                        
+                                        if ($cart_product_list[$key]['offer_price'] > 0) {
+                                            $discount = ($cart_product_list[$key]['price'] - $cart_product_list[$key]['offer_price']) * $cart_product_list[$key]['sale_quantity'];
+                                            $tax_value = ceil(($cart_product_list[$key]['offer_price'] / 100) * $cart_product_list[$key]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
+                                            $total_sale = $cart_product_list[$key]['offer_price'] * $cart_product_list[$key]['sale_quantity'];
+                                            $sub_total = $total_sale + $tax_value;
+                                            $sale_price = $cart_product_list[$key]['offer_price'];
+                                        
+                                            $pr += $cart_product_list[$key]['price'];
+                                            $offer_pr += $cart_product_list[$key]['offer_price'];
+                                            $qty += $cart_product_list[$key]['sale_quantity'];
+                                            $disc += $discount;
+                                            $s_total += $sub_total;
+                                            $total_tax += $tax_value;
+                                        } else {
+                                            $discount = 0;
+                                            $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
+                                            $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
+                                            $sub_total = $total_sale + $tax_value;
+                                            $sale_price = $cart_product_list[$key]['price'];
+
+                                            $pr += $cart_product_list[$key]['price'];
+                                            $offer_pr += $cart_product_list[$key]['offer_price'];
+                                            $qty += $cart_product_list[$key]['sale_quantity'];
+                                            $disc += $discount;
+                                            $s_total += $sub_total;
+                                            $total_tax += $tax_value;
+                                        }
+                                        
+                                    @endphp
+                                    <tr>
+                                        <th class="col-md-4">{{ $product_name }}</th>
+                                        <th class="col-md-2"><input type="text"
+                                                name="serial_no" id="serial_no_{{ $product_id }}"
+                                                value="" class="form-control"></th>
+                                        <th class="col-md-1">{{ $product_price }}</th>
+                                        <th class="col-md-1"><input type="number"
+                                                id="net_price_{{ $product_id }}" name="net_price"
+                                                value="{{ $sale_price }}" class="form-control">
+                                        </th>
+                                        <th class="col-md-1"><input type="number"
+                                                 value="{{ $sale_quantity }}"
+                                                min="0" max="{{ $quantity }}"
+                                                onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                id="quantity_{{ $product_id }}"
+                                                class="form-control"></th>
+                                        <th  class="col-md-1"
+                                            id="discount_{{ $product_id }}">{{ $discount }}
+                                        </th>
+                                        <th class="col-md-1" id="tax_{{ $product_id }}">
+                                            {{ $tax_value }}({{ $product_tax_rate }})</th>
+                                        <th id="subTotal_{{ $product_id }}">
+                                            {{ $sub_total }}
+                                        </th>
+                                        <th style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o"
+                                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                        </th>
+                                    </tr>
+
+                                @endforeach
+
+                            @else
+
+                            @endif
+
+                        </tbody>
+                        <tfoot>
+                            <tr id="tfoot" class="tfoot active">
+                                <th colspan="2">Total</th>
+                                <th class="text-center">{{ $pr }}</th>
+                                <th class="text-right">{{ $offer_pr }}</th>
+                                <th class="text-right">{{ $qty }}
+                                    <input type="hidden" name="quantity" value="{{ $qty }}">
+                                </th>
+                                <th class="text-right">{{ $disc }}
+                                    <input type="hidden" name="discounts" value="{{ $disc }}">
+                                </th>
+                                <th class="text-right">{{$total_tax}}
+                                    <input type="hidden" name="tax_s" value="{{ $total_tax }}">
+                                </th>
+                                <th class="text-right">{{ $s_total }}
+                                    <input type="hidden" name="sub_total_amount" value="{{ $s_total }}">
+                                </th>
+                                <th class="text-center">
+                                    <i class="fa fa-trash-o"
+                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                </th>
+                            </tr>
 
                                 <div class="col-md-4">
                                     <div class="form-group">
