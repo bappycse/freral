@@ -97,11 +97,12 @@ System Settings
           <div class="row">
              <div class="col-lg-12">
                 <p class="introtext">Please update the information below. The field labels marked with * are required input fields.</p>
-                <form action="{{route('admin.system_settings.update'$system_settings[0]->id)}}" role="form" autocomplete="off" enctype="multipart/form-data" method="POST">
+                <form action="{{route('admin.system_settings.update', $system_settings[0]->id)}}" role="form" autocomplete="off" enctype="multipart/form-data" method="POST">
                   @csrf
                   @method('PATCH')
                    <button type="submit" class="bv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
                    <input type="hidden" name="token" value="">
+                   @include('admin.alert_message')
                    <div class="row">
                       <div class="col-lg-12">
                          <fieldset class="scheduler-border">

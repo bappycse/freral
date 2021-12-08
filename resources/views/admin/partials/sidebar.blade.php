@@ -427,7 +427,7 @@
                                 </a>
                             </li>
                             <li id="site_logs_index">
-                                <a class="submenu " href="">
+                                <a class="submenu " href="{{route('admin.areas.index')}}">
                                     <i class="fa fa-map-marker"></i>
                                     <span class="text">Area</span>
                                 </a>

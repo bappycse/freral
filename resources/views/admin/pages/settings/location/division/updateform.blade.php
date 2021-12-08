@@ -3,8 +3,8 @@
     @method('PATCH')
     <div class="modal-body mx-3">
                <div class="md-form mb-5">
-                  <label data-error="wrong" data-success="right" for="name">Name </label>
-                  <input type="text" name="name" id="name" value="{{$division->name}}" class="form-control validate" required>
+                  <label data-error="wrong" data-success="right" for="division_name">Name </label>
+                  <input type="text" name="division_name" id="division_name" value="{{$division->division_name}}" class="form-control validate" required>
                  
                </div>
                <div class="md-form mb-4">
