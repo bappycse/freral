@@ -14,6 +14,12 @@ class Purchase extends Model
     use HasFactory;
     protected $guarded = [];
 
+    
+    public function purchase_items(): HasMany
+    {
+        return $this->hasMany(PurchaseItem::class);
+    }
+
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class, 'supplier_id');
@@ -24,14 +30,19 @@ class Purchase extends Model
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
 
+    public function division(): BelongsTo
+    {
+        return $this->belongsTo(Division::class, 'division_id');
+    }
+
+    public function district(): BelongsTo
+    {
+        return $this->belongsTo(District::class, 'district_id');
+    }
+
     public function area(): BelongsTo
     {
         return $this->belongsTo(Area::class, 'area_id');
-    }
-
-    public function purchase_item(): HasMany
-    {
-        return $this->hasMany(PurchaseItem::class);
     }
 
 }

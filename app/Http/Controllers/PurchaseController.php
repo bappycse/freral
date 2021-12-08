@@ -16,7 +16,7 @@ class PurchaseController extends Controller
      */
     public function index()
     {
-        $purchases = Purchase::all();
+       $purchases = Purchase::all();
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
@@ -51,7 +51,8 @@ class PurchaseController extends Controller
      */
     public function show($id)
     {
-        //
+        $purchase_details = Purchase::with('purchase_items')->find($id);
+        return view('admin.pages.purchases.details', compact('purchase_details'));
     }
 
     /**
