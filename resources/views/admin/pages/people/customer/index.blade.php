@@ -204,10 +204,6 @@
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">Postal Code</label>
-                            <input type="text" name="" class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="country">Country</label>
                             <input type="text" name="country" class="form-control validate" value="Bangladesh" readonly>
                         </div>
@@ -230,8 +226,13 @@
                             <span id="district"></span>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="state">State</label>
+                            <label data-error="wrong" data-success="right" for="state">Area</label>
                             <span id="area"></span>
+                        </div>
+                        
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                            <input type="text" name="" class="form-control validate">
                         </div>
 
                     </div>
