@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ProductOrderItem extends Model
 {
     use HasFactory;
+    protected $guarded = [];
 
     public function order(): BelongsTo
     {
