@@ -175,7 +175,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('areas', AreaController::class);
 
         Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
-        Route::PATCH('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
+        Route::put('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
 
     });
     

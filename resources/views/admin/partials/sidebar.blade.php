@@ -445,194 +445,119 @@
                                                 <i class="fa fa-upload"></i><span class="text"> Updates</span>
                                             </a>
                                         </li> -->
-                </ul>
-            </li>
-            <li class="mm_reports">
-                <a class="dropmenu" href="#">
-                    <i class="fa fa-bar-chart-o"></i>
-                    <span class="text"> Reports </span>
-                    <span class="chevron closed"></span>
-                </a>
-                <ul>
-                    <li id="reports_index">
-                        <a href="#">
-                            <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
-                        </a>
-                    </li>
-                    <li id="reports_warehouse_stock">
-                        <a href="admin/reports/warehouse_stock">
-                            <i class="fa fa-building"></i><span class="text"> Warehouse Stock Chart</span>
-                        </a>
-                    </li>
-                    <li id="reports_best_sellers">
-                        <a href="admin/reports/best_sellers">
-                            <i class="fa fa-line-chart"></i><span class="text"> Best Sellers</span>
-                        </a>
-                    </li>
-                    <li id="reports_register">
-                        <a href="admin/reports/register">
-                            <i class="fa fa-th-large"></i><span class="text"> Register Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_quantity_alerts">
-                        <a href="admin/reports/quantity_alerts">
-                            <i class="fa fa-bar-chart-o"></i><span class="text"> Product Quantity
-                                Alerts</span>
-                        </a>
-                    </li>
-                    <li id="reports_products">
-                        <a href="admin/reports/products">
-                            <i class="fa fa-barcode"></i><span class="text"> Products Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_adjustments">
-                        <a href="admin/reports/adjustments">
-                            <i class="fa fa-filter"></i><span class="text"> Adjustments Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_categories">
-                        <a href="admin/reports/categories">
-                            <i class="fa fa-folder-open"></i><span class="text"> Categories Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_brands">
-                        <a href="admin/reports/brands">
-                            <i class="fa fa-cubes"></i><span class="text"> Brands Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_daily_sales">
-                        <a href="admin/reports/daily_sales">
-                            <i class="fa fa-calendar"></i><span class="text"> Daily Sales</span>
-                        </a>
-                    </li>
-                    <li id="reports_monthly_sales">
-                        <a href="admin/reports/monthly_sales">
-                            <i class="fa fa-calendar"></i><span class="text"> Monthly Sales</span>
-                        </a>
-                    </li>
-                    <li id="reports_sales">
-                        <a href="admin/reports/sales">
-                            <i class="fa fa-heart"></i><span class="text"> Sales Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_payments">
-                        <a href="admin/reports/payments">
-                            <i class="fa fa-money"></i><span class="text"> Payments Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_tax">
-                        <a href="admin/reports/tax">
-                            <i class="fa fa-area-chart"></i><span class="text"> Tax Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_profit_loss">
-                        <a href="admin/reports/profit_loss">
-                            <i class="fa fa-money"></i><span class="text"> Profit and/or Loss</span>
-                        </a>
-                    </li>
-                    <li id="reports_daily_purchases">
-                        <a href="admin/reports/daily_purchases">
-                            <i class="fa fa-calendar"></i><span class="text"> Daily Purchases</span>
-                        </a>
-                    </li>
-                    <li id="reports_monthly_purchases">
-                        <a href="admin/reports/monthly_purchases">
-                            <i class="fa fa-calendar"></i><span class="text"> Monthly Purchases</span>
-                        </a>
-                    </li>
-                    <li id="reports_purchases">
-                        <a href="admin/reports/purchases">
-                            <i class="fa fa-star"></i><span class="text"> Purchases Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_expenses">
-                        <a href="admin/reports/expenses">
-                            <i class="fa fa-star"></i><span class="text"> Expenses Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_customer_report">
-                        <a href="admin/reports/customers">
-                            <i class="fa fa-users"></i><span class="text"> Customers Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_supplier_report">
-                        <a href="admin/reports/suppliers">
-                            <i class="fa fa-users"></i><span class="text"> Suppliers Report</span>
-                        </a>
-                    </li>
-                    <li id="reports_staff_report">
-                        <a href="admin/reports/users">
-                            <i class="fa fa-users"></i><span class="text"> Staff Report</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            <li class="mm_shop_settings mm_api_settings">
-                <a class="dropmenu" href="#">
-                    <i class="fa fa-shopping-cart"></i><span class="text"> Front End </span>
-                    <span class="chevron closed"></span>
-                </a>
-                <ul>
-                    <li id="shop_settings_index">
-                        <a href="">
-                            <i class="fa fa-cog"></i><span class="text"> Shop Settings</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_index">
-                        <a href="{{ route('admin.social_events.index') }}">
-                            <i class="fa fa-cog"></i><span class="text"> Social Events</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_slider">
-                        <a href="{{ route('admin.sliders.index') }}">
-                            <i class="fa fa-file"></i><span class="text"> Slider Settings</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_slider">
-                        <a href="#" data-toggle="modal" data-target="#"> 
-                            <i class="fa fa-file"></i><span class="text"> Add Slider</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_slider">
-                        <a href="{{ route('admin.blogs.index') }}">
-                            <i class="fa fa-cogs"></i><span class="text"> Blog</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_slider">
-                        <a href="{{ route('admin.eutube.index') }}">
-                            <i class="fa fa-video-camera"></i><span class="text"> EuTube</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_pages">
-                        <a href="admin/shop_settings/pages">
-                            <i class="fa fa-file"></i><span class="text"> List Pages</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_pages">
-                        <a href="admin/shop_settings/add_page">
-                            <i class="fa fa-plus-circle"></i><span class="text"> Add Page</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_sms_settings">
-                        <a href="admin/shop_settings/sms_settings">
-                            <i class="fa fa-cogs"></i><span class="text"> SMS Settings</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_send_sms">
-                        <a href="admin/shop_settings/send_sms">
-                            <i class="fa fa-send"></i><span class="text"> Send SMS</span>
-                        </a>
-                    </li>
-                    <li id="shop_settings_sms_log">
-                        <a href="admin/shop_settings/sms_log">
-                            <i class="fa fa-file-text-o"></i><span class="text"> SMS Log</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-        </ul>
-    </div>
-    <a href="#" id="main-menu-act" class="full visible-md visible-lg">
-        <i class="fa fa-angle-double-left"></i>
-    </a>
+				</ul>
+			</li>
+			<li class="mm_reports">
+				<a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i> <span class="text"> Reports </span> <span class="chevron closed"></span> </a>
+				<ul>
+					<li id="reports_index">
+						<a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span> </a>
+					</li>
+					<li id="reports_warehouse_stock">
+						<a href="admin/reports/warehouse_stock"> <i class="fa fa-building"></i><span class="text"> Warehouse Stock Chart</span> </a>
+					</li>
+					<li id="reports_best_sellers">
+						<a href="admin/reports/best_sellers"> <i class="fa fa-line-chart"></i><span class="text"> Best Sellers</span> </a>
+					</li>
+					<li id="reports_register">
+						<a href="admin/reports/register"> <i class="fa fa-th-large"></i><span class="text"> Register Report</span> </a>
+					</li>
+					<li id="reports_quantity_alerts">
+						<a href="admin/reports/quantity_alerts"> <i class="fa fa-bar-chart-o"></i><span class="text"> Product Quantity
+                                Alerts</span> </a>
+					</li>
+					<li id="reports_products">
+						<a href="admin/reports/products"> <i class="fa fa-barcode"></i><span class="text"> Products Report</span> </a>
+					</li>
+					<li id="reports_adjustments">
+						<a href="admin/reports/adjustments"> <i class="fa fa-filter"></i><span class="text"> Adjustments Report</span> </a>
+					</li>
+					<li id="reports_categories">
+						<a href="admin/reports/categories"> <i class="fa fa-folder-open"></i><span class="text"> Categories Report</span> </a>
+					</li>
+					<li id="reports_brands">
+						<a href="admin/reports/brands"> <i class="fa fa-cubes"></i><span class="text"> Brands Report</span> </a>
+					</li>
+					<li id="reports_daily_sales">
+						<a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span class="text"> Daily Sales</span> </a>
+					</li>
+					<li id="reports_monthly_sales">
+						<a href="admin/reports/monthly_sales"> <i class="fa fa-calendar"></i><span class="text"> Monthly Sales</span> </a>
+					</li>
+					<li id="reports_sales">
+						<a href="admin/reports/sales"> <i class="fa fa-heart"></i><span class="text"> Sales Report</span> </a>
+					</li>
+					<li id="reports_payments">
+						<a href="admin/reports/payments"> <i class="fa fa-money"></i><span class="text"> Payments Report</span> </a>
+					</li>
+					<li id="reports_tax">
+						<a href="admin/reports/tax"> <i class="fa fa-area-chart"></i><span class="text"> Tax Report</span> </a>
+					</li>
+					<li id="reports_profit_loss">
+						<a href="admin/reports/profit_loss"> <i class="fa fa-money"></i><span class="text"> Profit and/or Loss</span> </a>
+					</li>
+					<li id="reports_daily_purchases">
+						<a href="admin/reports/daily_purchases"> <i class="fa fa-calendar"></i><span class="text"> Daily Purchases</span> </a>
+					</li>
+					<li id="reports_monthly_purchases">
+						<a href="admin/reports/monthly_purchases"> <i class="fa fa-calendar"></i><span class="text"> Monthly Purchases</span> </a>
+					</li>
+					<li id="reports_purchases">
+						<a href="admin/reports/purchases"> <i class="fa fa-star"></i><span class="text"> Purchases Report</span> </a>
+					</li>
+					<li id="reports_expenses">
+						<a href="admin/reports/expenses"> <i class="fa fa-star"></i><span class="text"> Expenses Report</span> </a>
+					</li>
+					<li id="reports_customer_report">
+						<a href="admin/reports/customers"> <i class="fa fa-users"></i><span class="text"> Customers Report</span> </a>
+					</li>
+					<li id="reports_supplier_report">
+						<a href="admin/reports/suppliers"> <i class="fa fa-users"></i><span class="text"> Suppliers Report</span> </a>
+					</li>
+					<li id="reports_staff_report">
+						<a href="admin/reports/users"> <i class="fa fa-users"></i><span class="text"> Staff Report</span> </a>
+					</li>
+				</ul>
+			</li>
+			<li class="mm_shop_settings mm_api_settings">
+				<a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text"> Front End </span> <span class="chevron closed"></span> </a>
+				<ul>
+					<li id="shop_settings_index">
+						<a href=""> <i class="fa fa-cog"></i><span class="text"> Shop Settings</span> </a>
+					</li>
+					<li id="shop_settings_index">
+						<a href="{{ route('admin.social_events.index') }}"> <i class="fa fa-cog"></i><span class="text"> Social Events</span> </a>
+					</li>
+					<li id="shop_settings_slider">
+						<a href="{{ route('admin.sliders.index') }}"> <i class="fa fa-file"></i><span class="text"> Slider Settings</span> </a>
+					</li>
+					<li id="shop_settings_slider">
+						<a href="#" data-toggle="modal" data-target="#"> <i class="fa fa-file"></i><span class="text"> Add Slider</span> </a>
+					</li>
+					<li id="shop_settings_slider">
+						<a href="{{ route('admin.blogs.index') }}"> <i class="fa fa-cogs"></i><span class="text"> Blog</span> </a>
+					</li>
+					<li id="shop_settings_slider">
+						<a href="{{ route('admin.eutube.index') }}"> <i class="fa fa-video-camera"></i><span class="text"> EuTube</span> </a>
+					</li>
+					<li id="shop_settings_pages">
+						<a href="admin/shop_settings/pages"> <i class="fa fa-file"></i><span class="text"> List Pages</span> </a>
+					</li>
+					<li id="shop_settings_pages">
+						<a href="admin/shop_settings/add_page"> <i class="fa fa-plus-circle"></i><span class="text"> Add Page</span> </a>
+					</li>
+					<li id="shop_settings_sms_settings">
+						<a href="admin/shop_settings/sms_settings"> <i class="fa fa-cogs"></i><span class="text"> SMS Settings</span> </a>
+					</li>
+					<li id="shop_settings_send_sms">
+						<a href="admin/shop_settings/send_sms"> <i class="fa fa-send"></i><span class="text"> Send SMS</span> </a>
+					</li>
+					<li id="shop_settings_sms_log">
+						<a href="admin/shop_settings/sms_log"> <i class="fa fa-file-text-o"></i><span class="text"> SMS Log</span> </a>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	<a href="#" id="main-menu-act" class="full visible-md visible-lg"> <i class="fa fa-angle-double-left"></i> </a>
 </div>
