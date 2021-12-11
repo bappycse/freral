@@ -19,11 +19,12 @@ class CreateProductOrderItemsTable extends Migration
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
+            $table->foreignId('product_size_id')->nullable()->constrained('product_sizes')->onDelete('cascade');
+            $table->foreignId('product_color_id')->nullable()->constrained('product_colors')->onDelete('cascade');
 
             $table->string('product_name');
             $table->string('product_type');
             $table->string('product_sku');
-            $table->string('product_size')->nullable();
             $table->string('product_color')->nullable();
             $table->string('product_image_thumb')->nullable();
             $table->text('short_description')->nullable();

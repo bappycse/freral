@@ -131,6 +131,8 @@ class SaleController extends Controller
                 'cost_price' => $product['cost_price'],
                 'warehouse_id' => $product['warehouse_id'],
                 'brand_id' => $product['brand_id'],
+                'product_size_id' => $product['product_size_id'],
+                'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
                 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
@@ -195,6 +197,8 @@ class SaleController extends Controller
 
         $created_order = ProductOrder::create($product_order);
         $created_order->product_order_details()->createMany($product_items);
+        $request->session()->forget('cart_product_list');
+        return redirect()->back()->with('success','Product Sale Successfully!!!');
 
         // $data['order'] = [
         //     'customer_type' => $request['customer_type'],
