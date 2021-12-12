@@ -13,9 +13,9 @@ class ProductOrder extends Model
   
     protected $guarded = [];
 
-    public function product_cart_lists(): HasMany
+    public function order_items(): HasMany
     {
-        return $this->hasMany(ProductCartList::class);
+        return $this->hasMany(ProductOrderItem::class);
     }
 
     public function user(): BelongsTo
@@ -26,10 +26,10 @@ class ProductOrder extends Model
     {
        return $this->belongsTo(Customer::class,'customer_id');
     }
-    public function product_order_details(): HasMany
-    {
-        return $this->hasMany(ProductOrderItem::class);
-    }
+    // public function product_order_details(): HasMany
+    // {
+    //     return $this->hasMany(ProductOrderItem::class);
+    // }
     public function wharehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class,'warehouse_id');

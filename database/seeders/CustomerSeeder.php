@@ -33,6 +33,21 @@ class CustomerSeeder extends Seeder
 
         ]);
         DB::table('customers')->insert([
+            'name' => 'Jahidul Islam',
+            'email' => 'jahid@gmail.com',
+            'phone' => '01908222272',
+            'social_id' => 'google.com',
+            'social_type' => 'google',
+            'date_of_birth' => '12-12-1996',
+            'email_verified_at' => now(),
+            'password' => Hash::make('12345678'),
+            'remember_token' => Str::random(10),
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 1,
+
+        ]);
+        DB::table('customers')->insert([
             'name' => 'Hasem',
             'email' => 'hasem@gmail.com',
             'phone' => '01674428890',

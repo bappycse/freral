@@ -705,7 +705,7 @@ class ProductSeeder extends Seeder
             'product_size_id' => 2,
             'product_color_id' => 10,
             'publish' => 1,
-            'product_type'=> 1,
+            'product_type'=> 2,
             'showing_order' => 1,
             'sku' => '381371019410',
             'name' => 'Aveeno Baby Daily Moisture Lotion 532ml',
