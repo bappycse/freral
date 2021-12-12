@@ -1,9 +1,14 @@
 <x-guest-layout>
     <x-auth-card>
         <x-slot name="logo">
+                <div class="text-center">
+                    
             <a href="/">
-                <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                    <img src="{{ asset('admin') }}/uploads/logos/Eurasia-supplies.png" alt="Azan Wholesale"
+                        style="margin-bottom:10px;" />
+                        
             </a>
+                </div>
         </x-slot>
 
         <!-- Validation Errors -->
