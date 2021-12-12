@@ -25,11 +25,10 @@
 
                         <p class="introtext">Please fill in the information below. The field labels marked with * are
                             required input fields.</p>
-                        <form action="http://localhost/azanholesale/admin/purchases/add" data-toggle="validator" role="form"
-                            enctype="multipart/form-data" method="post" accept-charset="utf-8" novalidate="novalidate"
-                            class="bv-form"><button type="submit" class="bv-hidden-submit"
-                                style="display: none; width: 0px; height: 0px;" tabindex="-1"></button>
-                            <input type="hidden" name="token" value="d230a57cbe40deeb7fdc77cfbefd0d26">
+                        <form action="{{ route('admin.purchase.store') }}" enctype="multipart/form-data" method="post">
+                            @csrf
+
+
 
 
                             <div class="row">
@@ -37,9 +36,9 @@
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="podate">Date *</label> <input type="text" name="date" value=""
-                                                class="form-control input-tip datetime" id="podate" required="required"
-                                                data-original-title="" title="" data-bv-field="date">
+                                            <label for="podate">Date</label>
+                                            <input type="date" name="date" value="" id=""
+                                                class="form-control input-tip ">
                                             <small class="help-block" data-bv-validator="notEmpty" data-bv-for="date"
                                                 data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
                                                 value</small>
@@ -55,7 +54,7 @@
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="warehouse_id">Warehouse </label>
-                                            <select name="warehouse_id" id="warehouse_id" required="required"
+                                            <select name="warehouse_id" id="warehouse_id"
                                                 class="form-control input-tip select">
                                                 @foreach ($warehouses as $warehouse)
                                                     <option value="{{ $warehouse->id }}">{{ $warehouse->name }}
@@ -67,31 +66,9 @@
                                     <div class="col-md-4">
                                         <div class="form-group">
                                             <label for="postatus">Status *</label>
-                                            <div class="select2-container form-control input-tip select" id="s2id_postatus"
-                                                style="width:100%;" data-original-title="" title=""><a
-                                                    href="javascript:void(0)" class="select2-choice" tabindex="-1"> <span
-                                                        class="select2-chosen" id="select2-chosen-2">Received</span><abbr
-                                                        class="select2-search-choice-close"></abbr> <span
-                                                        class="select2-arrow" role="presentation"><b
-                                                            role="presentation"></b></span></a><label for="s2id_autogen2"
-                                                    class="select2-offscreen">Status</label><input
-                                                    class="select2-focusser select2-offscreen" type="text"
-                                                    aria-haspopup="true" role="button" aria-labelledby="select2-chosen-2"
-                                                    id="s2id_autogen2">
-                                                <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                    <div class="select2-search"> <label for="s2id_autogen2_search"
-                                                            class="select2-offscreen">Status</label> <input type="text"
-                                                            autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                            spellcheck="false" class="select2-input" role="combobox"
-                                                            aria-expanded="true" aria-autocomplete="list"
-                                                            aria-owns="select2-results-2" id="s2id_autogen2_search"
-                                                            placeholder=""> </div>
-                                                    <ul class="select2-results" role="listbox" id="select2-results-2"> </ul>
-                                                </div>
-                                            </div><select name="status" id="postatus" class="form-control input-tip select"
-                                                data-placeholder="Select Status" required="required"
-                                                style="width: 100%; display: none;" tabindex="-1" title=""
-                                                data-original-title="Status" data-bv-field="status">
+                                            <select name="status" id="postatus" class="form-control input-tip select"
+                                                data-placeholder="Select Status" data-original-title="Status"
+                                                data-bv-field="status">
                                                 <option value="received">Received</option>
                                                 <option value="pending">Pending</option>
                                                 <option value="ordered">Ordered</option>
@@ -137,25 +114,18 @@
                                                     <div class="form-group">
                                                         <label for="posupplier">Supplier</label>
                                                         <div class="input-group">
-                                                     <select name="supplier" id="supplier" data-placeholder="Select Supplier"
-                                                               required="required" class="form-control input-tip select"
-                                                               >
-                                                               @forelse ($suppliers as $supplier)
-                                                                 <option value=""></option>
-                                                                 <option value="{{$supplier->id}}">{{$supplier->name}}</option>
-                                                               @empty
-                                                                   <span>Do</span>
-                                                               @endforelse
-                                                               
+                                                            <select name="supplier_id" id="" data-placeholder="Select Supplier"
+                                                                class="form-control input-tip select">
+                                                                @forelse ($suppliers as $supplier)
+                                                                    <option value=""></option>
+                                                                    <option value="{{ $supplier->id }}">
+                                                                        {{ $supplier->name }}</option>
+                                                                @empty
+                                                                    <span>Do</span>
+                                                                @endforelse
+
                                                             </select>
-                                                            <input type="hidden" name="supplier" value=""
-                                                                id="posupplier" class="form-control"
-                                                                style="width: 100%; display: none;"
-                                                                placeholder="Select Supplier" tabindex="-1"
-                                                                title="Supplier">
-                                                            <input type="hidden" name="supplier_id" value=""
-                                                                id="supplier_id" class="form-control">
-                                                            <div class="input-group-addon no-print"
+                                                           <div class="input-group-addon no-print"
                                                                 style="padding: 2px 5px; border-left: 0;">
                                                                 <a href="#" id="view-supplier" class="external"
                                                                     data-toggle="modal" data-target="#myModal"
@@ -165,7 +135,7 @@
                                                             </div>
                                                             <div class="input-group-addon no-print"
                                                                 style="padding: 2px 5px;">
-                                                                <a href="http://localhost/azanholesale/admin/suppliers/add"
+                                                                <a href=""
                                                                     id="add-supplier" class="external"
                                                                     data-toggle="modal" data-target="#myModal"
                                                                     tabindex="-1">
@@ -195,8 +165,7 @@
                                                         placeholder="Please add products to order list" autocomplete="off">
                                                     <div class="input-group-addon"
                                                         style="padding-left: 10px; padding-right: 10px;">
-                                                        <a href="http://localhost/azanholesale/admin/products/add"
-                                                            id="addManually1" tabindex="-1"><i
+                                                        <a href="" id="addManually1" tabindex="-1"><i
                                                                 class="fa fa-plus-circle addIcon fa-2x"
                                                                 id="addIcon"></i></a>
                                                     </div>
@@ -227,14 +196,152 @@
                                                                     style="opacity:0.5; filter:alpha(opacity=50);"></i></th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody class="ui-sortable"></tbody>
-                                                    <tfoot></tfoot>
+                                                    <tbody class="ui-sortable">
+                                                        @php
+                                                    
+                                                        $pr = 0;
+                                                        $offer_pr = 0;
+                                                        $qty = 0;
+                                                        $disc = 0;
+                                                        $s_total = 0;
+                                                        $total_tax = 0;
+                                                        
+                                                    @endphp
+                                                    @if (Session::has('cart_product_list'))
+    
+                                                        @foreach (Session::get('cart_product_list') as $key => $value)
+    
+                                                            @php
+                                                                $cart_product_list = Session::get('cart_product_list');
+                                                                $product_name = $cart_product_list[$key]['name'];
+                                                                $product_price = $cart_product_list[$key]['price'];
+                                                                $product_tax_rate = $cart_product_list[$key]['tax_rate'];
+                                                                $product_id = $cart_product_list[$key]['product_id'];
+                                                                $warehouse_id = $cart_product_list[$key]['warehouse_id'];
+                                                                $quantity = $cart_product_list[$key]['quantity'];
+                                                                $sale_quantity = $cart_product_list[$key]['sale_quantity'];
+                                                                
+                                                                if ($cart_product_list[$key]['offer_price'] > 0) {
+                                                                    $discount = ($cart_product_list[$key]['price'] - $cart_product_list[$key]['offer_price']) * $cart_product_list[$key]['sale_quantity'];
+                                                                    $tax_value = ceil(($cart_product_list[$key]['offer_price'] / 100) * $cart_product_list[$key]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
+                                                                    $total_sale = $cart_product_list[$key]['offer_price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                    $sub_total = $total_sale + $tax_value;
+                                                                    $sale_price = $cart_product_list[$key]['offer_price'];
+                                                                
+                                                                    $pr += $cart_product_list[$key]['price'];
+                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
+                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                    $disc += $discount;
+                                                                    $s_total += $sub_total;
+                                                                    $total_tax += $tax_value;
+                                                                } else {
+                                                                    $discount = 0;
+                                                                    $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
+                                                                    $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                    $sub_total = $total_sale + $tax_value;
+                                                                    $sale_price = $cart_product_list[$key]['price'];
+                                                                
+                                                                    $pr += $cart_product_list[$key]['price'];
+                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
+                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                    $disc += $discount;
+                                                                    $s_total += $sub_total;
+                                                                    $total_tax += $tax_value;
+                                                                }
+                                                                
+                                                            @endphp
+                                                            <tr>
+                                                                <th class="col-md-4">{{ $product_name }}
+                                                                    <input type="hidden" value="{{ $product_id }}"
+                                                                        name="product_id[]">
+                                                                </th>
+                                                                <th class="col-md-1">
+                                                                    {{ $product_price }}
+                                                                    <input type="hidden" name="unit_price[]"
+                                                                        value="{{ $product_price }}">
+                                                                </th>
+                                                                <th class="col-md-1">
+                                                                    <input type="number" name="quantity[]"
+                                                                        value="{{ $sale_quantity }}" min="0"
+                                                                        max="{{ $quantity }}"
+                                                                        onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                        onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                        id="quantity_{{ $product_id }}"
+                                                                        class="form-control">
+                                                                </th>
+                                                                <th class="col-md-1"
+                                                                    id="discount_{{ $product_id }}">{{ $discount }}
+                                                                    <input type="hidden" name="discount"
+                                                                        value="{{ $discount }}">
+                                                                </th>
+                                                                <th class="col-md-1" id="tax_{{ $product_id }}">
+                                                                    {{ $tax_value }}({{ $product_tax_rate }})
+                                                                    <input type="hidden" name="tax_value"
+                                                                        value=" {{ $tax_value }}">
+                                                                    <input type="hidden" name="product_tax_rate"
+                                                                        value=" {{ $product_tax_rate }}">
+                                                                </th>
+                                                                <th id="subTotal_{{ $product_id }}">
+                                                                    {{ $sub_total }}
+                                                                    <input type="hidden" name="sub_total"
+                                                                        value="{{ $sub_total }}">
+                                                                </th>
+                                                                <th style="width: 30px !important; text-align: center;">
+                                                                    <i class="fa fa-trash-o"
+                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                </th>
+                                                            </tr>
+    
+                                                        @endforeach
+    
+                                                    @else
+                                                        @php
+                                                            
+                                                            $pr = 0;
+                                                            $offer_pr = 0;
+                                                            $qty = 0;
+                                                            $disc = 0;
+                                                            $s_total = 0;
+                                                            $total_tax = 0;
+                                                            
+                                                        @endphp
+    
+                                                    @endif
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr id="tfoot" class="tfoot active">
+                                                            <th colspan="1">Total</th>
+                                                            <th class="">{{ $pr }} <input type="hidden"
+                                                                    name="total_price" value="{{ $pr }}"></th>
+                                                            <th class="text-right">{{ $qty }}
+                                                                <input type="hidden" name="quantity"
+                                                                    value="{{ $qty }}">
+                                                            </th>
+                                                            <th class="text-right">{{ $disc }}
+                                                                <input type="hidden" name="discounts"
+                                                                    value="{{ $disc }}">
+                                                            </th>
+                                                            <th class="text-right">{{ $total_tax }}
+                                                                <input type="hidden" name="tax_s" value="{{ $total_tax }}">
+                                                            </th>
+                                                            <th class="text-right">{{ $s_total }}
+                                                                <input type="hidden" name="sub_total_amount"
+                                                                    value="{{ $s_total }}">
+                                                            </th>
+                                                            <th class="">
+                                                                <i class="fa fa-trash-o"
+                                                                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                    <input type="hidden" id="cart_quantity" value="0" name="cart_quantity">
+                                                            </th>
+                                                        </tr>
+        
+                                                    </tfoot>
                                                 </table>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="clearfix"></div>
-                                    <input type="hidden" name="total_items" value="" id="total_items" required="required"
+                                    <input type="hidden" name="total_items" value="" id="total_items"
                                         data-bv-field="total_items">
 
                                     <div class="col-md-12">
@@ -252,42 +359,14 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="potax2">Order Tax</label>
-                                                    <div class="select2-container form-control input-tip select"
-                                                        id="s2id_potax2" style="width:100%;" data-original-title=""
-                                                        title=""><a href="javascript:void(0)" class="select2-choice"
-                                                            tabindex="-1">
-                                                            <span class="select2-chosen" id="select2-chosen-3">No
-                                                                Tax</span><abbr class="select2-search-choice-close"></abbr>
-                                                            <span class="select2-arrow" role="presentation"><b
-                                                                    role="presentation"></b></span></a><label
-                                                            for="s2id_autogen3" class="select2-offscreen">Order
-                                                            Tax</label><input class="select2-focusser select2-offscreen"
-                                                            type="text" aria-haspopup="true" role="button"
-                                                            aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                                        <div
-                                                            class="select2-drop select2-display-none select2-with-searchbox">
-                                                            <div class="select2-search"> <label for="s2id_autogen3_search"
-                                                                    class="select2-offscreen">Order Tax</label> <input
-                                                                    type="text" autocomplete="off" autocorrect="off"
-                                                                    autocapitalize="off" spellcheck="false"
-                                                                    class="select2-input" role="combobox"
-                                                                    aria-expanded="true" aria-autocomplete="list"
-                                                                    aria-owns="select2-results-3" id="s2id_autogen3_search"
-                                                                    placeholder=""> </div>
-                                                            <ul class="select2-results" role="listbox"
-                                                                id="select2-results-3">
-                                                            </ul>
-                                                        </div>
-                                                    </div><select name="order_tax" id="potax2"
-                                                        class="form-control input-tip select"
-                                                        style="width: 100%; display: none;" tabindex="-1" title=""
-                                                        data-original-title="Order Tax">
-                                                        <option value="" selected="selected"></option>
+                                                    <select name="order_tax" class="form-control input-tip">
                                                         <option value="1">No Tax</option>
-                                                        <option value="2">VAT @10%</option>
-                                                        <option value="3">GST @6%</option>
-                                                        <option value="4">VAT @20%</option>
-                                                        <option value="5">VAT@2</option>
+                                                        @forelse ($taxes as $item)
+                                                            <option value="2">VAT@ {{ $item->rate }}%</option>
+                                                        @empty
+
+                                                        @endforelse
+
                                                     </select>
                                                 </div>
                                             </div>
@@ -321,66 +400,16 @@
                                         <div class="clearfix"></div>
                                         <div class="form-group">
                                             <label for="ponote">Note</label>
-                                            <div class="redactor_box">
-                                                <ul class="redactor_toolbar" id="redactor_toolbar_1">
-                                                    <div class="redactor_dropdown redactor_dropdown_box_formatting"
-                                                        style="display: none;"><a href="#" class=" redactor_dropdown_p"
-                                                            tabindex="-1">Normal text</a><a href="#"
-                                                            class="redactor_format_pre redactor_dropdown_pre"
-                                                            tabindex="-1">Code</a><a href="#"
-                                                            class="redactor_format_h3 redactor_dropdown_h3"
-                                                            tabindex="-1">Header 3</a><a href="#"
-                                                            class="redactor_format_h4 redactor_dropdown_h4"
-                                                            tabindex="-1">Header 4</a></div>
-                                                    <li><a href="javascript:;" title="Formatting" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_formatting"></a></li>
-                                                    <li class="redactor_separator"></li>
-                                                    <li><a href="javascript:;" title="Align text to the left" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_alignleft"></a></li>
-                                                    <li><a href="javascript:;" title="Center text" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_aligncenter"></a></li>
-                                                    <li><a href="javascript:;" title="Align text to the right" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_alignright"></a></li>
-                                                    <li><a href="javascript:;" title="Justify text" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_justify"></a></li>
-                                                    <li class="redactor_separator"></li>
-                                                    <li><a href="javascript:;" title="Bold" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_bold"></a></li>
-                                                    <li><a href="javascript:;" title="Italic" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_italic"></a></li>
-                                                    <li><a href="javascript:;" title="Underline" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_underline"></a></li>
-                                                    <li class="redactor_separator"></li>
-                                                    <li><a href="javascript:;" title="• Unordered List" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_unorderedlist"></a></li>
-                                                    <li><a href="javascript:;" title="1. Ordered List" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_orderedlist"></a></li>
-                                                    <li class="redactor_separator"></li>
-                                                    <div class="redactor_dropdown redactor_dropdown_box_link"
-                                                        style="display: none;"><a href="#" class=" redactor_dropdown_link"
-                                                            tabindex="-1">Insert link</a><a href="#"
-                                                            class=" redactor_dropdown_unlink" tabindex="-1">Unlink</a>
-                                                    </div>
-                                                    <li><a href="javascript:;" title="Link" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_link"></a></li>
-                                                    <li class="redactor_separator"></li>
-                                                    <li><a href="javascript:;" title="HTML" tabindex="-1"
-                                                            class="redactor_btn redactor_btn_html"></a></li>
-                                                </ul>
-                                                <div class="redactor_form-control redactor_editor" contenteditable="true"
-                                                    dir="ltr" style="min-height: 100px;">
-                                                    <p>​</p>
-                                                </div><textarea name="note" cols="40" rows="10" class="form-control"
-                                                    id="ponote" style="margin-top: 10px; height: 100px; display: none;"
+                                            <div class="">
+                                                <textarea name="note" cols="40" rows="10" class="form-control" id="ponote"
                                                     dir="ltr"></textarea>
                                             </div>
                                         </div>
 
                                     </div>
                                     <div class="col-md-12">
-                                        <div class="from-group"><input type="submit" name="add_pruchase" value="Submit"
-                                                id="add_pruchase" class="btn btn-primary"
-                                                style="padding: 6px 15px; margin:15px 0;">
+                                        <div class="from-group"><input type="submit" value="Submit" id=""
+                                                class="btn btn-primary">
                                             <button type="button" class="btn btn-danger" id="reset"
                                                 tabindex="-1">Reset</button>
                                         </div>
@@ -415,3 +444,171 @@
             </div>
         </div>
     @endsection
+@push('scripts')
+<script>
+    $("#customer_id").select2();
+
+    $("#add_item").autocomplete({
+
+        minLength: 2,
+        source: function(request, response) {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+
+        },
+
+        // response: function(event, ui){
+        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        // },
+        //minLength: 2,
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
+
+        },
+        open: function() {
+            //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+        },
+        select: function(event, ui) {
+            var product_id = ui.item.data;
+            var warehouse_id = $('#warehouse_id').val();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.search_purchase_details') }}',
+                data: {
+                    id: product_id,
+                    warehouse_id: warehouse_id,
+                    sale_quantity: 1,
+                },
+                success: function(response) {
+                    alert(response);
+                    if (response == 0) {
+                        alert('ok');
+                    } else {
+                        $('#cart_quantity').val(1);
+                        var unit_price = response.price;
+                        var offer_price = response.offer_price;
+                        var quantity = response.quantity;
+                        var tax_rate = response.tax_rate;
+
+                        var offer_start_date = Date.parse(response.offer_start_date);
+                        var offer_end_date = Date.parse(response.offer_end_date);
+
+                        if (offer_price > 0 && offer_start_date <= Date.now() &&
+                            offer_end_date >=
+                            Date.now()) {
+                            var discount = unit_price - offer_price;
+                            var sale_price = offer_price;
+                            var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                            var sub_total = sale_price + tax_value;
+                        } else {
+                            var sale_price = unit_price;
+                            var discount = 0;
+                            var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                            var sub_total = sale_price + tax_value;
+                        }
+                                            $('.ui-sortable').prepend(` <tr>
+                        <th class="col-md-4">${response.name}</th>
+                        <th class="col-md-1">${unit_price}</th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                        <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                        <th id="subTotal_${response.id}">${sub_total}</th>
+                        <th style="width: 30px !important; text-align: center;">
+                        <i class="fa fa-trash-o"
+                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                        </th>
+                        </tr>
+                        `);
+                    }
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+        }
+    });
+
+
+    function maxMumQuentityCheck(salePrice, id, warehouse_id) {
+        var max = parseInt($("#quantity_" + id + "").attr('max'));
+        var min = parseInt($("#quantity_" + id + "").attr('min'));
+        // alert('pk');
+        if ($("#quantity_" + id + "").val() > max) {
+            $("#quantity_" + id + "").val(max);
+            alert('Maximun Value is ' + max + '');
+        } else if ($("#quantity_" + id + "").val() < min) {
+            $("#quantity_" + id + "").val(min);
+
+        }
+        var quantity = $("#quantity_" + id + "").val();
+        $.ajax({
+            type: "get",
+            url: '{{ URL::route('admin.product.search_product_details') }}',
+            data: {
+                id: id,
+                warehouse_id: warehouse_id,
+                sale_quantity: quantity
+            },
+            success: function(result) {
+                //alert('here');
+                var tier_quantity_three = result.tier_quantity_three;
+                var tier_quantity_two = result.tier_quantity_two;
+                var tier_quantity_one = result.tier_quantity_one;
+                var tax_rate = result.tax_rate;
+
+
+                if (quantity >= tier_quantity_three) {
+                    var sale_price = result.tier_price_three;
+
+                } else if (quantity >= tier_quantity_two) {
+                    var sale_price = result.tier_price_two;
+
+                } else if (quantity >= tier_quantity_one) {
+                    var sale_price = result.tier_price_one;
+
+                } else {
+                    var sale_price = salePrice;
+                }
+                //alert(sale_price);
+
+                var unit_price = result.price;
+                var discount_price = quantity * unit_price - sale_price * quantity;
+                var total_product_price = sale_price * quantity;
+                var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
+                var sub_total = total_product_price + tax_value;
+                // alert(discount_price);
+                $("#net_price_" + id + "").val(sale_price);
+                $("#discount_" + id + "").html(discount_price);
+                $("#subTotal_" + id + "").html(sub_total);
+                $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+            },
+            dataType: 'json',
+            maxResults: 10,
+            delay: 100
+        });
+    }
+
+    function checkValue() {
+        var cart_quantity = 1;
+            var cart_quantity = $('#cart_quantity').val();
+            if(cart_quantity == 0){
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
+</script>
+
+@endpush

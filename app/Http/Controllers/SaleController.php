@@ -48,64 +48,6 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
-        // return $request->all();
-        // $validator = Validator::make($request->all(), [
-        //     'order_date'=>['required'],
-        //     'reference_no'=>['string','required'],
-        // 'biller'=>['required','string'],
-        // 'name'=>['required','string'],
-        // 'company'=>['required','string'],
-
-        // 'address' =>['required'],
-        // 'phone' =>['required'],
-        // 'email' => ['required','email','max:191'],
-        // 'division_id' =>['required'],
-        // 'district_id' =>['required'],
-        // 'area_id' =>['required'],
-        // 'zip'=>['required','string'],
-        // 'country_id'=>['integer'],
-
-        // 'billing_name' =>['required','string'],
-        // 'billing_company' => ['required','string'],
-        // 'billing_email' => ['required','email','max:191'],
-        // 'billing_phone' =>['required'],
-        // 'billing_address' =>['required'],
-        // 'billing_division_id' =>['required'],
-        // 'billing_district_id' =>['required'],
-        // 'billing_area_id' =>['required'],
-        // 'billing_zip' => ['required','string'],
-        // 'billing_country_id'=>['required','string'],
-
-        // 'comments'=>['required','string'],
-        // 'payment_getway'=>['required','string'],
-        // 'subtotal_amount'=>['required','string'],
-        // 'coupon_value'=>['required','string'],
-        // 'coupon_discount'=>['required','string'],
-        // 'taxes_value'=>['required','string'],
-
-        // 'shipping_type'=>['required','string'],
-        // 'shipping_time'=>['required','string'],
-        // 'shipping_value'=>['required','string'],
-        // 'total_amount'=>['required','string'],
-        // 'order_status'=>['required','string'],
-        // 'reson_for_cancellation'=>['required','string'],
-        // 'terms_and_condition'=>['required','string'],
-        // 'transaction_id'=>['required','string'],
-        // 'process_by'=>['required','string'],
-        // 'status'=>['integer']
-        // ]);
-
-        // if ($validator->fails()){
-        //    return  $validator->errors();
-        // }
-        // $this->validate($request, [
-        //     'order_date' => 'required',
-        //     'reference_no' => 'required|string',
-        //     'warehouse_id' => 'required',
-        //     // 'customer_id' => 'required',
-        //     'taxes_value' => 'required',
-        // ]);
-
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_value;
@@ -200,64 +142,6 @@ class SaleController extends Controller
         $request->session()->forget('cart_product_list');
         return redirect()->back()->with('success','Product Sale Successfully!!!');
 
-        // $data['order'] = [
-        //     'customer_type' => $request['customer_type'],
-        //     'customer_id' => auth('sanctum')->user()->id,
-
-        //     'name' => $request['name'],
-        //     'phone' => $request['phone'],
-        //     'email' => $request['email'],
-        //     'address' => $request['address'],
-        //     'division_id' => $request['division_id'],
-        //     'district_id' => $request['district_id'],
-        //     'area_id' => $request['area_id'],
-
-        //     'billing_name' => $request['billing_name'],
-        //     'billing_email' => $request['billing_email'],
-        //     'billing_phone' => $request['billing_phone'],
-        //     'billing_address' => $request['billing_address'],
-        //     'billing_division_id' => $request['billing_division_id'],
-        //     'billing_district_id' => $request['billing_district_id'],
-        //     'billing_area_id' => $request['billing_area_id'],
-
-        //     'comments' => $request['comments'],
-        //     'payment_getway' => $request['payment_getway'],
-
-        //     'total_amount' => $total_amount,
-        //     'sub_total' => $sub_total,
-
-        //     'coupon_code' => $couponData ? $couponData->coupon_code : NULL,
-        //     'coupon_type' => $couponData ? $couponData->coupon_type : NULL, 
-        //     'coupon_discount' => $coupon_discount,
-        //     'shipping_charge' => $request['shipping_charge'],
-        //     'grand_total' => $grand_total,
-
-        // ];
-
-
-
-
-        // return $product_order = [
-        //     'order_date' => $request->order_date,
-        //     'reference_no' => $request->reference_no,
-        //     'biller_id' => $request->biller_id,
-        //     'warehouse_id' => $request->warehouse_id,
-        //     'customer' =>  $customer_details,
-        //     'discounts' => $order_discount,
-        //     'shipping_value' => $shipping,
-        //     'attachment' => $request->attachment,
-        //     'sale_status' => $request->sale_status,
-        //     'payment_term' => $request->payment_term,
-        //     'payment_status' => $request->payment_status,
-        //     'discounts' => $request->discounts,
-        //     'quantity' => $request->quantity,
-        //     'tax_s' => $request->tax_s,
-        //     'sub_total_amount' => $total,
-        //     'taxes_value' => $taxes_value,
-        //     'grand_total_amount' => $grand_total_2,
-        //     'product_id' =>$products,
-
-        // ];
     }
 
     /**

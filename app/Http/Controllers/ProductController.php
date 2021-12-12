@@ -484,10 +484,6 @@ class ProductController extends Controller
             
         }
 
-        // $product_details = Product::where('id', $product_id)->with(['productPrices' => function ($query) use ($warehouse_id) {
-        //     $query->where('warehouse_id', $warehouse_id)->where('quantity','>',0)->first();
-        // }])->first();
-
 
     }
 }

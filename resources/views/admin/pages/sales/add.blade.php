@@ -627,7 +627,7 @@
                                             <label for="sale_note">Sale Note</label>
                                             <div>
                                                 <textarea name="note" cols="40" rows="10" class="form-control"
-                                                    id="sale_note" dir="ltr">
+                                                id="ponote" dir="ltr">
                             </textarea>
                                             </div>
 
@@ -638,7 +638,7 @@
                                             <label for="staff_note">Staff Note</label>
                                             <div>
                                                 <textarea name="staff_note" cols="40" rows="10" class="form-control"
-                                                    id="staff_note" dir="ltr"></textarea>
+                                                id="ponote" dir="ltr"></textarea>
                                             </div>
 
                                         </div>
@@ -887,21 +887,21 @@
                             var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                             var sub_total = sale_price + tax_value;
                         }
-                        $('.ui-sortable').prepend(` <tr>
-    <th class="col-md-4">${response.name}</th>
-    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-    <th class="col-md-1">${unit_price}</th>
-    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
-    <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-    <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
-    <th id="subTotal_${response.id}">${sub_total}</th>
-    <th style="width: 30px !important; text-align: center;">
-    <i class="fa fa-trash-o"
-    style="opacity:0.5; filter:alpha(opacity=50);"></i>
-    </th>
-    </tr>
-    `);
+                                            $('.ui-sortable').prepend(` <tr>
+                        <th class="col-md-4">${response.name}</th>
+                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                        <th class="col-md-1">${unit_price}</th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                        <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                        <th id="subTotal_${response.id}">${sub_total}</th>
+                        <th style="width: 30px !important; text-align: center;">
+                        <i class="fa fa-trash-o"
+                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                        </th>
+                        </tr>
+                        `);
                     }
                 },
                 dataType: 'json',
@@ -973,6 +973,7 @@
     }
 
     function checkValue() {
+        var cart_quantity = 1;
             var cart_quantity = $('#cart_quantity').val();
             if(cart_quantity == 0){
                 alert('Select Mimimum One Product in the cart');
