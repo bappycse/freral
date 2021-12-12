@@ -38,11 +38,11 @@ class DivisionController extends Controller
     public function store(Request $request)
     {
         $this-> validate($request,[
-            'name' => 'required',
+            'division_name' => 'required',
         ]);
 
         $divisions = Division::Create([
-            'name' => $request->name,
+            'division_name' => $request->division_name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
         ]) ;

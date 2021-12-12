@@ -16,7 +16,7 @@ class CreateDistrictsTable extends Migration
         Schema::create('districts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('division_id')->constrained()->onDelete('cascade');
-            $table->string('name');
+            $table->string('district_name');
             $table->string('bn_name')->nullable();
             $table->string('lat')->nullable();
             $table->string('lon')->nullable();

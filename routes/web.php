@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
@@ -172,6 +173,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('coupon', CouponController::class);
         Route::resource('divisions', DivisionController::class);
         Route::resource('districts', DistrictController::class);
+        Route::resource('areas', AreaController::class);
 
         Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
         Route::put('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');

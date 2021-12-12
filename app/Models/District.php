@@ -12,6 +12,7 @@ class District extends Model
 {
     use SoftDeletes;
     use HasFactory;
+    protected $guarded = [];
 
     public function areas(): HasMany
     {

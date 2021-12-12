@@ -26,7 +26,7 @@ class SystemSettingController extends Controller
         ];
         SystemSetting::where('id', $id)->update($couponData);
 
-        // return redirect()->route('admin.coupon.index')->with('info','Coupon Updated successfully!');
+        return redirect()->route('admin.system_settings')->with('info','System Settings Updated successfully!');
         
     }
     

@@ -87,8 +87,8 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{ $division->id }}</td></a>
-                                        <td class="">{{ $division->name }}</td></a>
+                                        <td class="">{{ $loop->iteration}}</td></a>
+                                        <td class="">{{ $division->division_name }}</td></a>
                                         <td class="">{{ $division->bn_name }}</td>
                                         <td class="">{{ $division->url }}</td>
                                         <td class="">
@@ -143,8 +143,8 @@
                     <div class="modal-body mx-3 col-md-12">
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Name</label>
-                            <input type="text" id="name" name="name" class="form-control validate" required>
+                            <label data-error="wrong" data-success="right" for="division_name">Division Name</label>
+                            <input type="text" id="division_name" name="division_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="bn_name">Bangla Name</label>
@@ -165,7 +165,7 @@
                 </form>
             </div>
         </div>
-    </div> --}}
+    </div>
     {{-- End Insert Modal
 
 {{-- Start Edit Modal --}}
