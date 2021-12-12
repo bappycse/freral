@@ -55,6 +55,7 @@ class ProductController extends Controller
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
         return view('admin.pages.product.create', compact(
             'brands',
             'catgories',
@@ -83,6 +84,7 @@ class ProductController extends Controller
     {
         $sdata = $request->session()->get('product');
 
+        return $request->all();
         switch ($request->step) {
             case ('step_1'):
                 $data = $sdata;
@@ -114,8 +116,53 @@ class ProductController extends Controller
 
                 $request->session()->put('product', $data);
                 break;
+       
+            case ('step_2'):
+                $data = $sdata;
+               
+                $g_p = [];
+                foreach ($request->product_id as $key => $value) {
+                    $product = [
+                        'product_id' => $request->product_id[$key],
+                    ];
+                    array_push($g_p, $product);
+                }
+                $data['group_product_id'] = $g_p;
+
+                // Log::info($data);
+
+                $request->session()->put('product', $data);
+                break;
 
             case ('step_3'):
+                $data = $sdata;
+
+                $g_pp = [];
+                // $warehouses = Warehouse::all();
+                foreach ($request->g_warehouse_id as $key => $value) {
+                    $price = [
+                        'warehouse_id' => $request->g_warehouse_id[$key],
+                        'price' => 0,
+                        'offer_price' => 0,
+                        'quantity' => 0,
+                        'offer_start_date' => NULL,
+                        'offer_end_date' => NULL,
+                        'tier_price_one' => $request->g_tier_price_one[$key],
+                        'tier_quantity_one' => $request->g_tier_quantity_one[$key],
+                        'tier_price_two' => $request->g_tier_price_two[$key],
+                        'tier_quantity_two' => $request->g_tier_quantity_two[$key],
+                        'tier_price_three' => $request->g_tier_price_three[$key],
+                        'tier_quantity_three' => $request->g_tier_quantity_three[$key],
+                    ];
+                    array_push($g_pp, $price);
+                }
+                $data['g_prices'] = $g_pp;
+
+                // Log::info($data);
+                $request->session()->put('product',  $data);
+                break;
+
+            case ('step_4'):
                 $data = $sdata;
 
                 $pp = [];
@@ -143,7 +190,7 @@ class ProductController extends Controller
                 $request->session()->put('product',  $data);
                 break;
 
-            case ('step_4'):
+            case ('step_5'):
                 $data = $sdata;
                 $data['product_unit_id'] = $request->product_unit_id;
                 $data['weight'] = $request->weight;
@@ -282,12 +329,12 @@ class ProductController extends Controller
         ]);
 
 
-        $saved_product = Product::create($product);
-        $saved_product->categories()->attach($data['categories']);
-        $saved_product->productPrices()->createMany($data['prices']);
-        $saved_product->productImages()->createMany($data['images']);
+        // $saved_product = Product::create($product);
+        // $saved_product->categories()->attach($data['categories']);
+        // $saved_product->productPrices()->createMany($data['prices']);
+        // $saved_product->productImages()->createMany($data['images']);
 
-        // Log::info($data);
+        Log::info($data);
         $request->session()->forget('product');
         return back();
 

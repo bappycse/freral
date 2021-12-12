@@ -141,9 +141,6 @@
                                 @endforelse
                             </select>
 
-                            {{-- <div class="col-md-6" id="response"></div> --}}
-
-
                             <label for="bar_code">Barcode Symbology </label>
                             <select class="form-control" name="bar_code" id="bar_code">
                                 <option value="0">Single</option>
@@ -194,6 +191,7 @@
                     </div>
                 </form>
             </div>
+
             <div id="step-2" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -224,12 +222,11 @@
                                     @endforelse
                                 </tbody>
                             </table>
-
                         </div>
                     </div>
                 </form>
-
             </div>
+
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
@@ -240,9 +237,9 @@
 
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label for="warehouse_g_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="warehouse_id[]"
-                                            id="warehouse_g_{{ $item->id }}" required>
+                                        <label for="g_warehouse_{{ $item->id }}">Warehouse</label>
+                                        <select class="form-control" name="g_warehouse_id[]"
+                                            id="g_warehouse_{{ $item->id }}" required>
                                             {{-- @forelse ($warehouses as $item) --}}
                                             <option value="{{ $item->id }}">{{ $item->name }}
                                                 ({{ $item->type }})
@@ -254,12 +251,13 @@
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="tier_quantity_one_g_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
-                                            id="tier_quantity_one_g_{{ $item->id }}" required>
-                                        <label for="tier_price_one_g_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                            id="tier_price_one_g_{{ $item->id }}" required>
+                                        <label for="g_tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_one[]"
+                                            id="g_tier_quantity_one_{{ $item->id }}" required>
+
+                                        <label for="g_tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_one[]"
+                                            id="g_tier_price_one_{{ $item->id }}" required>
                                     </div>
 
                                 </div>
@@ -269,20 +267,21 @@
                                 
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label for="tier_quantity_two_g_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                            id="tier_quantity_two_g_{{ $item->id }}" required>
-                                        <label for="tier_price_two_g_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                            id="tier_price_two_{{ $item->id }}" required>
+                                        <label for="g_tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_two[]"
+                                            id="g_tier_quantity_two_{{ $item->id }}" required>
+
+                                        <label for="g_tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_two[]"
+                                            id="g_tier_price_two_{{ $item->id }}" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="tier_quantity_three_g_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                            id="tier_quantity_three_g_{{ $item->id }}" required>
-                                            <label for="tier_price_three_g_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                            id="tier_price_three_g_{{ $item->id }}" required>
+                                        <label for="g_tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_three[]"
+                                            id="g_tier_quantity_three_{{ $item->id }}" required>
+                                            <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_three[]"
+                                            id="g_tier_price_three_{{ $item->id }}" required>
                                     </div>
                                 </div>
 
@@ -295,6 +294,7 @@
                     @endforelse
                 </form>
             </div>
+
             <div id="step-4" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
@@ -400,6 +400,7 @@
                     @endforelse
                 </form>
             </div>
+
             <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
@@ -439,6 +440,7 @@
                     </div>
                 </form>
             </div>
+
             <div id="step-6" class="tab-pane" role="tabpanel">
                 <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
@@ -467,7 +469,6 @@
                                         id="product_exp_date">
                                 </div>
                             </div>
-
 
                             <label for="mfr_part_number">MFR Part Number</label>
                             <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
@@ -503,7 +504,6 @@
                                 </span>
                             </div>
 
-
                         </div>
                         <div class="col-md-6">
                             <label for="method">Description</label>
@@ -516,7 +516,6 @@
                             <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
                         </div>
                     </div>
-
 
                 </form>
             </div>
@@ -543,31 +542,9 @@
                 .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    // var result = $('#step-5 form').serialize();
-                    $('#step-5 form').submit();
+                    // var result = $('#step-6 form').serialize();
+                    $('#step-6 form').submit();
 
-                    // $.each($('#step-5 form').serializeArray(), function() {
-                    //     result[this.name] = this.value;
-                    // });
-
-                    // console.log(result);
-
-                    // $.ajax({
-                    //     type: "POST",
-                    //     enctype: 'multipart/form-data',
-                    //     url: "{{ route('admin.products.store') }}",
-                    //     data: result,
-                    //     processData: false, // Important!
-                    //     headers: {
-                    //         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    //     },
-                    //     success: function(res) {
-                    //         // alert("successful post");
-                    //         // console.log(res);
-                    //         // window.location.href = "{{ route('admin.products.create') }}";
-                    //     }
-
-                    // });
 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
@@ -668,14 +645,15 @@
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
-                if (window.location.hash.substr(1) === 'step-3') {
+                if (window.location.hash.substr(1) === 'step-5') {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
-
+                console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-
+                
+               
                 // $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
                 //     result[this.name] = this.value;
                 // });
@@ -690,7 +668,7 @@
                     },
                     success: function(res) {
                         // alert("successful post");
-                        // console.log(res);
+                        JSON.stringify(console.log(res));
                         /*$("#editPage").jqmHide();*/
                     }
                 });
