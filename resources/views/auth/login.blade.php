@@ -148,15 +148,15 @@
                                             <span class="input-group-addon" for="email" :value="__('Email')"><i
                                                     class="fa fa-user"></i></span>
                                             <input id="email" class="block mt-1 w-full form-control" type="email" name="email"
-                                                :value="old('email')" required autofocus />
+                                                :value="old('email')" required  placeholder="User Name" />
                                         </div>
                                     </div>
                                     <div class="textbox-wrap form-group">
                                         <div class="input-group">
                                             <span class="input-group-addon" for="password" :value="__('Password')"><i
                                                     class="fa fa-key"></i></span>
-                                            <input id="password" class="block mt-1 w-full form-control" type="password"
-                                                name="password" required autocomplete="current-password" />
+                                            <input id="" class="block mt-1 w-full form-control" type="password"
+                                                name="password" required  placeholder="Password" />
                                         </div>
                                     </div>
                                 </div>
@@ -190,7 +190,7 @@
                             <div class="div-title col-sm-12">
                                 <h3 class="text-primary">Forgot Password</h3>
                             </div>
-                            <form action="http://localhost/azanwholesale/admin/auth/forgot_password"
+                            <form action=""
                                 class="login" data-toggle="validator" method="post" accept-charset="utf-8">
                                 <input type="hidden" name="token" value="4bfbefce955bd249c175fb21f46f0a9c" />
                                 <div class="col-sm-12">

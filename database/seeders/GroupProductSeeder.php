@@ -61,13 +61,47 @@ class GroupProductSeeder extends Seeder
             'status' => 0,
 
         ]);
+       
         DB::table('group_products')->insert([
-            'group_product_id' => 10,
-            'product_id' => 3,
+            'group_product_id' => 20,
+            'product_id' => 11,
             'created_by' => 1,
             'updated_by' => 1,
             'status' => 0,
 
         ]);
+        DB::table('group_products')->insert([
+            'group_product_id' => 20,
+            'product_id' => 12,
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 0,
+
+        ]);
+        DB::table('group_products')->insert([
+            'group_product_id' => 20,
+            'product_id' => 13,
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 0,
+
+        ]);
+        DB::table('group_products')->insert([
+            'group_product_id' => 20,
+            'product_id' => 14,
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 0,
+
+        ]);
+        DB::table('group_products')->insert([
+            'group_product_id' => 20,
+            'product_id' => 15,
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 0,
+
+        ]);
+       
     }
 }

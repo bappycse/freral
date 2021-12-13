@@ -74,19 +74,6 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($divisions as $division)
                                     <tr>
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false">
-                                                    <input class="checkbox multi-select input-xs" type="checkbox"
-                                                        name="val[]" value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    </ins>
-                                                </div>
-                                            </div>
-                                        </td>
                                         <td class="">{{ $loop->iteration}}</td></a>
                                         <td class="">{{ $division->division_name }}</td></a>
                                         <td class="">{{ $division->bn_name }}</td>
