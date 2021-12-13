@@ -62,10 +62,10 @@ Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )<
                   </div>
                   <div class="col-md-4">
                         <div class="form-group">
-                            <label for="biller_id">Biller </label>
-                            <select name="biller_id" required class="form-control input-tip select">
-                                <option value="24">{{ $billers->name }}</option>
-                            </select>
+                              <label for="biller_id">Biller </label>
+                              <input name="biller_id" type="hidden" class="form-control"
+                                  value="{{ $billers->id }}">
+                              <input type="text" class="form-control" value="{{ $billers->name }}" readonly>
                         </div>
                     </div>
 
