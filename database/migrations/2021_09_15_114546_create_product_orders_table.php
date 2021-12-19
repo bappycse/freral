@@ -79,8 +79,13 @@ class CreateProductOrdersTable extends Migration
             $table->string('transaction_id')->nullable();
             $table->integer('process_by')->nullable();//n
 
+            $table->date('order_date')->nullable();//n
+            $table->string('sale_note')->nullable();//n
+            $table->string('staff_note')->nullable();//n
+
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
+            $table->boolean('status')->default(1);
             $table->timestamps();
             $table->softDeletes();
         });

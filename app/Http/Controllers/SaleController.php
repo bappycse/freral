@@ -16,10 +16,11 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Validator;
+use App\Traits\ImageUpload;
 
 class SaleController extends Controller
 {
+    use ImageUpload;
     /**
      * Display a listing of the resource.
      *
@@ -48,9 +49,10 @@ class SaleController extends Controller
      */
     public function store(Request $request)
     {
+        // return $request->all();
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
-        $shipping = $request->shipping_value;
+        $shipping = $request->shipping_charge;
         $tax_id = $request->taxes_id;
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
         $grand_total = $total - $order_discount;
@@ -62,8 +64,9 @@ class SaleController extends Controller
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
         // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
+
         $products = Session::get('cart_product_list');
-        // return $products[0]['name'];
+        // return $products;
         $product_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -71,23 +74,30 @@ class SaleController extends Controller
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
                 'cost_price' => $product['cost_price'],
-                'warehouse_id' => $product['warehouse_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
                 'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
                 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
-                'quantity' => $request->quantity,
+                'quantity' => $product['sale_quantity'],
                 'total_discount' => $request->discounts,
                 'tax_rate_id' => $request->tax_rate_id,
                 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
+                'product_type' => $product['product_type'],
 
-                'product_type' => 1,
+                'customer_id' => intval($product['customer_id']),
             ];
             array_push($product_items, $product_item);
         }
+    
+        // if ($request->hasfile('attachment')) {
+        //     $attachment = $request->file('attachment');
+        //     $folder = 'files';
+        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+        // }
 
          $product_order = [
             'customer_id' => $request->customer_id,
@@ -125,21 +135,29 @@ class SaleController extends Controller
             'taxes_value' => $request->taxes_id,
             'sub_total' => $total,
             'grand_total' => $grand_total_2,
-            'shipping_value' => $request->shipping_value,
-            'shipping_value' => $request->shipping_value,
+            'shipping_charge' => $request->shipping_charge,
+            'shipping_charge' => $request->shipping_charge,
 
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
             'payment_status' => $request->payment_status,
-            'attachment' => $request->attachment,
+            // 'attachment' => $attachment,
+
+            'order_date' => $request->order_date,
+            'sale_note' => $request->sale_note,
+            'staff_note' => $request->staff_note,
+
             // 'product_items' =>$product_items
+            
 
         ];
+        
 
         $created_order = ProductOrder::create($product_order);
-        $created_order->product_order_details()->createMany($product_items);
+        $created_order->order_items()->createMany($product_items);
         $request->session()->forget('cart_product_list');
+        $request->session()->forget('order_warehouse_customer');
         return redirect()->back()->with('success','Product Sale Successfully!!!');
 
     }
@@ -153,7 +171,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('product_order_details')->find($id);
+        $order_detail = ProductOrder::with('order_items')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -163,9 +181,55 @@ class SaleController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        $warehouses = Warehouse::orderBy('name','ASC')->get();
+        $customers = Customer::orderBy('name','ASC')->get();
+         $product_orders = ProductOrder::where('id',$id)->first();
+        $order_items = ProductOrderItem::where('product_order_id',$id)->get();
+          
+        if (Session::has('cart_product_list')) {
+            $request->session()->forget('cart_product_list');
+        }
+        if (Session::has('order_warehouse_customer')) {
+            $request->session()->forget('order_warehouse_customer');
+        }
+        
+          $order_warehouse_customers = array(
+
+                "warehouse_id" => $product_orders->warehouse_id,
+                "customer_id" => $product_orders->customer_id,
+
+            );
+            $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+        
+
+         foreach ($order_items as  $data) {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $data->product_id)->where('product_prices.warehouse_id', $data->warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+              $cart_product_list[] = array(
+                "product_id" => $data->product_id,
+                "warehouse_id" => $data->warehouse_id,
+                "brand_id" => $data->brand_id,
+                "sku" => $data->product_sku,
+                "product_type" => $data->product_type,
+                "product_size_id" => $data->product_size_id,
+                "product_color_id" => $data->product_color_id,
+                "cost_price" => $data->cost_price,
+                "name" => $data->product_name,
+                "price" => $data->unit_price,
+                "offer_price" => $data->price,
+                "quantity" => $product_details->quantity,
+                "sale_quantity" => $data->quantity,
+                "tax_rate" => $data->taxes_value,
+                "offer_start_date" => $product_details->offer_start_date,
+                "offer_end_date" => $product_details->offer_end_date,
+
+                "customer_id" => $product_orders->customer_id,
+            );
+            $request->session()->put('cart_product_list', $cart_product_list);
+              }
+
+        return view('admin.pages.sales.edit', compact('product_orders','warehouses','customers'));
     }
 
     /**

@@ -40,6 +40,7 @@ class CreateProductOrderItemsTable extends Migration
             $table->decimal('taxes_value')->default(0);
             $table->decimal('total_amount')->nullable();
             
+            $table->boolean('status')->default(1);
             $table->timestamps();
             $table->softDeletes();
         });

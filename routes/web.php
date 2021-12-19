@@ -146,10 +146,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
     Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
     Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
-    Route::get('/purchase/search-purchase-details', [PurchaseController::class, 'search_purchase_details'])->name('product.search_purchase_details');
+    Route::get('/purchase/purchase-details', [PurchaseController::class, 'purchase_details'])->name('purchase.purchase_details');
 
     // Quotation
     Route::resource('transfer', TransferController::class);
+    Route::get('transfer/details', [TransferController::class,'details'])->name('transfer.details');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -200,6 +201,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
+        Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
