@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\Transfer;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
@@ -83,5 +84,14 @@ class TransferController extends Controller
     public function destroy(Transfer $transfer)
     {
         //
+    }
+
+    public function details(Request $request)
+    {
+         
+        $product_id = $request->id;
+        $warehouse_id = $request->warehouse_id;
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+        return response()->json($product_details);
     }
 }

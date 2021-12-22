@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\QuantityAdjustmentController;
 use Illuminate\Support\Facades\Route;
@@ -22,5 +23,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/search', [ProductController::class, 'search_product'])->name('product.search_product');
 
     Route::get('/product/search-product-details', [ProductController::class, 'search_product_details'])->name('product.search_product_details');
-    
+    Route::get('/product/search-purchase-product-details', [ProductController::class, 'search_purchase_product_details'])->name('product.search_purchase_product_details');
+    Route::get('purchase/purchase-product-details', [PurchaseController::class, 'purchase_product_details'])->name('purchase.purchase_product_details');
 });

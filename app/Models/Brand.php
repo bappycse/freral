@@ -11,9 +11,8 @@ use App\Models\Category;
 
 class Brand extends Model
 {
-    use SoftDeletes;
-    use HasFactory;
-    protected $guarded = [];
+    use HasFactory, SoftDeletes;
+    protected $guarded = ['id'];
 
     public function categories(): belongsToMany
     {

@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CheckDataController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
@@ -70,9 +72,9 @@ Route::get('/view-receipt', function () {
     return view('admin.pages.pos.view_receipt');
 });
 
-Route::get('/purchase-details', function () {
-    return view('admin.pages.purchases.purchase_details');
-});
+// Route::get('/purchase-details', function () {
+//     return view('admin.pages.purchases.purchase_details');
+// });
 
 Route::get('/transfer-details', function () {
     return view('admin.pages.transfers.transfer_details');
@@ -115,6 +117,7 @@ Route::get('/add-page', function () {
 });
 
 
+
 require __DIR__ . '/auth.php';
 
 // Products
@@ -129,6 +132,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
 
+    // check data for any table and colum
+    Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
+    
     // Calender
     Route::resource('calendar', CalendarController::class);
 
@@ -140,9 +146,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
     Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
     Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
+    //Route::get('purchase/purchase-product-details', [PurchaseController::class, 'purchase_product_details'])->name('purchase.purchase_product_details');
 
     // Quotation
     Route::resource('transfer', TransferController::class);
+    Route::get('transfer/details', [TransferController::class,'details'])->name('transfer.details');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -171,6 +179,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('coupon', CouponController::class);
         Route::resource('divisions', DivisionController::class);
         Route::resource('districts', DistrictController::class);
+        Route::resource('areas', AreaController::class);
 
         Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
         Route::put('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
@@ -192,6 +201,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
+        Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');

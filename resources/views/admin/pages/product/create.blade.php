@@ -32,26 +32,32 @@
                     Product Information
                 </a>
             </li>
+
             <li>
                 <a class="nav-link" href="#step-2">
-                    Price & Quantity Information
+                    Group Products Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-3">
-                    Product Unit Information
+                    Group products Price & Quantity Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-4">
+                    Price & Quantity Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-5">
+                    Product Unit Information
+                </a>
+            </li>
+            <li>
+                <a class="nav-link" href="#step-6">
                     Product Additional Information
                 </a>
             </li>
-            {{-- <li>
-                <a class="nav-link" href="#step-5">
-                    Supplier Information
-                </a>
-            </li> --}}
         </ul>
 
         <div class="tab-content">
@@ -62,7 +68,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
-                            <select class="form-control" name="product_type" id="product_type" required>
+                            <select class="form-control" name="product_type" onchange="changeProductType()" id="product_type" required>
                                 <option value="1">Single</option>
                                 <option value="2">Group</option>
                             </select>
@@ -70,8 +76,10 @@
                             <input class="form-control" type="text" name="name" id="name" required>
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
+                            <span id="sku_error"></span>
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
+                            <span id="slug_error"></span>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
                                 <option value="">Select One</option>
@@ -133,9 +141,6 @@
                                 @endforelse
                             </select>
 
-                            {{-- <div class="col-md-6" id="response"></div> --}}
-
-
                             <label for="bar_code">Barcode Symbology </label>
                             <select class="form-control" name="bar_code" id="bar_code">
                                 <option value="0">Single</option>
@@ -186,10 +191,114 @@
                     </div>
                 </form>
             </div>
+
             <div id="step-2" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
+                <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered table-hover table-striped reports-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Name</th>
+                                        <th>SKU</th>
+                                        <th>Brand</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($singleProducts as $product)
+
+                                        <tr>
+                                            <td><input type="checkbox" name="product_id[]" value="{{ $product->id }}">
+                                            </td>
+                                            <td>{{ $product->name }}</td>
+                                            <td>{{ $product->sku }}</td>
+                                            <td>{{ $product->brand->brand_name }}</td>
+                                        </tr>
+                                    @empty
+                                        <span>Data not Fund!</span>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="step-3" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    {{-- @csrf --}}
+                    <input type="hidden" name="step" value="step_3">
+                    @forelse ($warehouses as $item)
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="g_warehouse_{{ $item->id }}">Warehouse</label>
+                                        <select class="form-control" name="g_warehouse_id[]"
+                                            id="g_warehouse_{{ $item->id }}" required>
+                                            {{-- @forelse ($warehouses as $item) --}}
+                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                ({{ $item->type }})
+                                            </option>
+
+                                            {{-- @empty
+
+                                            @endforelse --}}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="g_tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_one[]"
+                                            id="g_tier_quantity_one_{{ $item->id }}" required>
+
+                                        <label for="g_tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_one[]"
+                                            id="g_tier_price_one_{{ $item->id }}" required>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="g_tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_two[]"
+                                            id="g_tier_quantity_two_{{ $item->id }}" required>
+
+                                        <label for="g_tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_two[]"
+                                            id="g_tier_price_two_{{ $item->id }}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="g_tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_three[]"
+                                            id="g_tier_quantity_three_{{ $item->id }}" required>
+                                            <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                        <input class="form-control" type="number" min="1" name="g_tier_price_three[]"
+                                            id="g_tier_price_three_{{ $item->id }}" required>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr style="border: solid 1px black;">
+                    @empty
+
+                    @endforelse
+                </form>
+            </div>
+
+            <div id="step-4" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    {{-- @csrf --}}
+                    <input type="hidden" name="step" value="step_4">
                     @forelse ($warehouses as $item)
                         <div class="row">
                             <div class="col-md-6">
@@ -291,10 +400,11 @@
                     @endforelse
                 </form>
             </div>
-            <div id="step-3" class="tab-pane" role="tabpanel">
+
+            <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_3">
+                    <input type="hidden" name="step" value="step_5">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
@@ -330,10 +440,11 @@
                     </div>
                 </form>
             </div>
-            <div id="step-4" class="tab-pane" role="tabpanel">
+
+            <div id="step-6" class="tab-pane" role="tabpanel">
                 <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input type="hidden" name="step" value="step_4">
+                    <input type="hidden" name="step" value="step_6">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
@@ -354,10 +465,10 @@
                                         <option value="1">Group</option>
                                     </select>
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
+                                    <input class="form-control" type="date" name="product_exp_date"
+                                        id="product_exp_date">
                                 </div>
                             </div>
-
 
                             <label for="mfr_part_number">MFR Part Number</label>
                             <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
@@ -379,7 +490,8 @@
 
                             <div class="">
                                 <label for="attachment">
-                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add Image</a>
+                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
+                                        Image</a>
 
                                 </label>
                                 <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="attachment"
@@ -391,7 +503,6 @@
                                     <span id="files-names"></span>
                                 </span>
                             </div>
-
 
                         </div>
                         <div class="col-md-6">
@@ -406,10 +517,10 @@
                         </div>
                     </div>
 
-
                 </form>
             </div>
-           
+
+
         </div>
     </div>
 
@@ -431,31 +542,9 @@
                 .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    // var result = $('#step-4 form').serialize();
-                    $('#step-4 form').submit();
+                    // var result = $('#step-6 form').serialize();
+                    $('#step-6 form').submit();
 
-                    // $.each($('#step-4 form').serializeArray(), function() {
-                    //     result[this.name] = this.value;
-                    // });
-
-                    // console.log(result);
-
-                    // $.ajax({
-                    //     type: "POST",
-                    //     enctype: 'multipart/form-data',
-                    //     url: "{{ route('admin.products.store') }}",
-                    //     data: result,
-                    //     processData: false, // Important!
-                    //     headers: {
-                    //         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    //     },
-                    //     success: function(res) {
-                    //         // alert("successful post");
-                    //         // console.log(res);
-                    //         // window.location.href = "{{ route('admin.products.create') }}";
-                    //     }
-
-                    // });
 
                 });
             var btnCancel = $('<button></button>').text('Cancel')
@@ -484,6 +573,7 @@
             $('#smartwizard').smartWizard({
                 selected: 0,
                 theme: 'arrows',
+                disabledSteps: [1,2],
                 transition: {
                     animation: 'slide-bottom', // Effect on navigation, none/fade/slide-horizontal/slide-vertical/slide-swing
                 },
@@ -504,6 +594,7 @@
                 return true;
 
             });
+    
 
             function onFinishCallback() {
                 $.ajax({
@@ -554,14 +645,15 @@
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
-                if (window.location.hash.substr(1) === 'step-3') {
+                if (window.location.hash.substr(1) === 'step-5') {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
-
+                console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-
+                
+               
                 // $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
                 //     result[this.name] = this.value;
                 // });
@@ -576,7 +668,7 @@
                     },
                     success: function(res) {
                         // alert("successful post");
-                        // console.log(res);
+                        JSON.stringify(console.log(res));
                         /*$("#editPage").jqmHide();*/
                     }
                 });
@@ -587,7 +679,18 @@
             $('#smartwizard').smartWizard();
 
 
+
         });
+        function changeProductType() { 
+            var productType = $('#product_type').val();
+            if (productType == 1) {
+                $('#smartwizard').smartWizard("stepState", [1,2], "disable");
+                $('#smartwizard').smartWizard("stepState", [3], "enable");
+            } else {
+                $('#smartwizard').smartWizard("stepState", [3], "disable");
+                $('#smartwizard').smartWizard("stepState", [1,2], "enable");
+            }
+         }
     </script>
     <script>
         $("#category_id").select2();
@@ -618,30 +721,100 @@
         });
     </script>
 
-    {{-- <script>
-        call for sub category
-        $('#category_id').change(function() {
-            onCategoryChange();
-        });
+    <script>
+        $("#name").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-        function onCategoryChange() {
-            var category_id = $("#category_id option:selected").val();
-            console.log(category_id);
             $.ajax({
-                type: "GET",
-                url: "{{ route('admin.product.getsubcate') }}",
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
                 data: {
-                    id: category_id
+                    table_name: 'products',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+
+                    } else {
+
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
                 }
-            }).done(function(data) {
-                console.log(data);
-                $("#response").html(data.html);
-                $('#category_id').change(function() {
-                    onCategoryChange()
-                });
             });
-        }
-    </script> --}}
+
+        });
+        $("#slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'products',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+        $("#sku").keyup(function() {
+            var sku = $(this).val();
+            sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'products',
+                    colum_name: 'sku',
+                    colum_value: sku
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#sku").val(sku);
+                        $("#sku_error").html(' ');
+                    } else {
+
+                        $("#sku_error").html('<b style="color:red;">' + sku +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+    </script>
+
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
 
