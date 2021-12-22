@@ -146,7 +146,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
     Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
     Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
-    Route::get('/purchase/purchase-details', [PurchaseController::class, 'purchase_details'])->name('purchase.purchase_details');
+    Route::get('/purchase/purchase-product', [PurchaseController::class, 'purchase_details'])->name('purchase.purchase_product');
 
     // Quotation
     Route::resource('transfer', TransferController::class);
