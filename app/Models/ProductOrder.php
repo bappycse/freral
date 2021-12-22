@@ -50,4 +50,9 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(Country::class,'country_id');
     }
+
+    public function tax_rate(): BelongsTo
+    {
+        return $this->belongsTo(TaxRate::class,'tax_rate_id');
+    }
 }
