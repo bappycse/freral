@@ -219,7 +219,7 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.create');
     }
 
-    public function purchase_details(Request $request)
+    public function search_product_details1(Request $request)
     {
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;

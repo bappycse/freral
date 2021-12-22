@@ -875,7 +875,7 @@
             var customer_id = $('#customer_id').val();
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.purchase.purchase_product') }}',
+                url: '{{ URL::route('admin.purchase.search_product_details1') }}',
                 data: {
                     id: product_id,
                     warehouse_id: warehouse_id,
