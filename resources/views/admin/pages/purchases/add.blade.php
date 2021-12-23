@@ -58,10 +58,10 @@
                                                 <label for="warehouse_id">Warehouse </label>
                                                 <select name="warehouse_id" id="warehouse_id" required="required"
                                                     class="form-control input-tip select">
-                                                    @if (Session::has('order_warehouse_customer'))
-                                                        @foreach (Session::get('order_warehouse_customer') as $key => $value)
+                                                    @if (Session::has('order_warehouse_supplier'))
+                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
                                                             @php
-                                                                $warehouse = Session::get('order_warehouse_customer');
+                                                                $warehouse = Session::get('order_warehouse_supplier');
                                                                 $warehouse_id = $warehouse['warehouse_id'];
                                                             @endphp
                                                             @foreach ($warehouses as $item)
@@ -84,13 +84,30 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label for="">Supplier </label>
+                                                <label for="">Suppliers </label>
                                                 <div class="input-group">
-                                                    <select name="supplier_id" id="" class="form-control">
-                                                        @foreach ($suppliers as $item)
-                                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    <select name="supplier_id" id="supplier_id"
+                                                        class="form-control select">
+                                                        @if (Session::has('order_warehouse_supplier'))
+                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
+                                                            @php
+                                                                $customer = Session::get('order_warehouse_supplier');
+                                                                $supplier_id = $warehouse['supplier_id'];
+                                                            @endphp
+                                                            @foreach ($suppliers as $item)
+                                                                @if ($supplier_id == $item->id)
+                                                                    <option value="{{ $supplier_id }}"> {{ $item->name }}</option>
+                                                                @endif
+                                                            @endforeach
                                                         @endforeach
-                                                       
+                                                    @else
+                                                    <option value="">Select Supplier
+                                                    </option>
+                                                        @foreach ($suppliers as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
                                                     </select>
                                                     <div class="input-group-addon no-print"
                                                         style="padding: 2px 8px; border-left: 0;">
@@ -112,7 +129,7 @@
                                                             tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
                                                                 style="font-size: 1.2em;"></i> </a>
                                                     </div>
-                                                </div> @error('customer_id')
+                                                </div> @error('supplier_id')
                                                 <div class="alert alert-danger">{{ $message }}</div> @enderror
                                                 <small class="help-block" data-bv-validator="notEmpty"
                                                     data-bv-for="customer" data-bv-result="NOT_VALIDATED"
@@ -179,47 +196,47 @@
                                                     $total_tax = 0;
                                                     
                                                 @endphp
-                                                @if (Session::has('cart_product_list'))
+                                                @if (Session::has('cart_purchase_list'))
 
                                                     @php
                                                         $cart_quantity = 1;
                                                     @endphp
 
-                                                    @foreach (Session::get('cart_product_list') as $key => $value)
+                                                    @foreach (Session::get('cart_purchase_list') as $key => $value)
 
                                                         @php
-                                                            $cart_product_list = Session::get('cart_product_list');
-                                                            $product_name = $cart_product_list[$key]['name'];
-                                                            $product_price = $cart_product_list[$key]['price'];
-                                                            $product_tax_rate = $cart_product_list[$key]['tax_rate'];
-                                                            $product_id = $cart_product_list[$key]['product_id'];
-                                                            $warehouse_id = $cart_product_list[$key]['warehouse_id'];
-                                                            $quantity = $cart_product_list[$key]['quantity'];
-                                                            $sale_quantity = $cart_product_list[$key]['sale_quantity'];
+                                                            $cart_purchase_list = Session::get('cart_purchase_list');
+                                                            $product_name = $cart_purchase_list[$key]['name'];
+                                                            $product_price = $cart_purchase_list[$key]['price'];
+                                                            $product_tax_rate = $cart_purchase_list[$key]['tax_rate'];
+                                                            $product_id = $cart_purchase_list[$key]['product_id'];
+                                                            $warehouse_id = $cart_purchase_list[$key]['warehouse_id'];
+                                                            $quantity = $cart_purchase_list[$key]['quantity'];
+                                                            $sale_quantity = $cart_purchase_list[$key]['sale_quantity'];
                                                             
-                                                            if ($cart_product_list[$key]['offer_price'] > 0) {
-                                                                $discount = ($cart_product_list[$key]['price'] - $cart_product_list[$key]['offer_price']) * $cart_product_list[$key]['sale_quantity'];
-                                                                $tax_value = ceil(($cart_product_list[$key]['offer_price'] / 100) * $cart_product_list[$key]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                $total_sale = $cart_product_list[$key]['offer_price'] * $cart_product_list[$key]['sale_quantity'];
+                                                            if ($cart_purchase_list[$key]['offer_price'] > 0) {
+                                                                $discount = ($cart_purchase_list[$key]['price'] - $cart_purchase_list[$key]['offer_price']) * $cart_purchase_list[$key]['sale_quantity'];
+                                                                $tax_value = ceil(($cart_purchase_list[$key]['offer_price'] / 100) * $cart_purchase_list[$key]['tax_rate'] * $cart_purchase_list[$key]['sale_quantity']);
+                                                                $total_sale = $cart_purchase_list[$key]['offer_price'] * $cart_purchase_list[$key]['sale_quantity'];
                                                                 $sub_total = $total_sale + $tax_value;
-                                                                $sale_price = $cart_product_list[$key]['offer_price'];
+                                                                $sale_price = $cart_purchase_list[$key]['offer_price'];
                                                             
-                                                                $pr += $cart_product_list[$key]['price'];
-                                                                $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                $pr += $cart_purchase_list[$key]['price'];
+                                                                $offer_pr += $cart_purchase_list[$key]['offer_price'];
+                                                                $qty += $cart_purchase_list[$key]['sale_quantity'];
                                                                 $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 $total_tax += $tax_value;
                                                             } else {
                                                                 $discount = 0;
-                                                                $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                $tax_value = ceil(($cart_purchase_list[$key]['price'] / 100) * $cart_purchase_list[0]['tax_rate'] * $cart_purchase_list[$key]['sale_quantity']);
+                                                                $total_sale = $cart_purchase_list[$key]['price'] * $cart_purchase_list[$key]['sale_quantity'];
                                                                 $sub_total = $total_sale + $tax_value;
-                                                                $sale_price = $cart_product_list[$key]['price'];
+                                                                $sale_price = $cart_purchase_list[$key]['price'];
                                                             
-                                                                $pr += $cart_product_list[$key]['price'];
-                                                                $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                $pr += $cart_purchase_list[$key]['price'];
+                                                                $offer_pr += $cart_purchase_list[$key]['offer_price'];
+                                                                $qty += $cart_purchase_list[$key]['sale_quantity'];
                                                                 $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 $total_tax += $tax_value;
@@ -835,7 +852,7 @@
 @endsection
 @push('scripts')
 <script>
-    $("#customer_id").select2();
+    $("#supplier_id").select2();
 
     $("#add_item").autocomplete({
 
@@ -872,15 +889,15 @@
         select: function(event, ui) {
             var product_id = ui.item.data;
             var warehouse_id = $('#warehouse_id').val();
-            var customer_id = $('#customer_id').val();
+            var supplier_id = $('#supplier_id').val();
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.purchase.search_product_details1') }}',
+                url: '{{ URL::route('admin.purchase_product_details') }}',
                 data: {
-                    id: product_id,
+                    product_id: product_id,
                     warehouse_id: warehouse_id,
                     sale_quantity: 1,
-                    customer_id: customer_id,
+                    supplier_id: supplier_id,
                 },
                 success: function(response) {
                     alert(response);
@@ -949,7 +966,7 @@
         var quantity = $("#quantity_" + id + "").val();
         $.ajax({
             type: "get",
-            url: '{{ URL::route('admin.product.search_product_details') }}',
+            url: '{{ URL::route('admin.purchase_product_details') }}',
             data: {
                 id: id,
                 warehouse_id: warehouse_id,

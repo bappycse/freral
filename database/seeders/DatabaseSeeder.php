@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
         $this->call([
-
+            
             PermissionTableSeeder::class,
             UserTableSeeder::class,
             SliderSeeder::class,
@@ -45,12 +45,12 @@ class DatabaseSeeder extends Seeder
             DivisionSeeder::class,
             DistrictSeeder::class,
             AreaSeeder::class,
+            SupplierSeeder::class,
             CustomerSeeder::class,
             CustomerAddressSeeder::class,
             CouponSeeder::class,
             GroupProductSeeder::class,
             TaxRateSeeder::class,
-            SupplierSeeder::class,
             CustomerGroupSeeder::class,
             CurrencySeeder::class,
             ProductOrderSeeder::class,

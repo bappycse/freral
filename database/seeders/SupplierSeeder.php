@@ -28,5 +28,35 @@ class SupplierSeeder extends Seeder
             'country' =>'Bangladesh',
 
         ]);
+
+        DB::table('suppliers')->insert([
+            'company' => 'Jahid & Co.',
+            'name' => 'Jahid',
+            'vat' =>'ASDE',
+            'gst' =>'12-AB-34',
+            'email' => 'jahid@email.com',
+            'phone' => '011223344',
+            'address' => 'Dhaka',
+            'city' => 'Dhaka',
+            'state' => 'Dhaka',
+            'postal' => '1122',
+            'country' =>'Bangladesh',
+
+        ]);
+
+        DB::table('suppliers')->insert([
+            'company' => 'Bappy & Co.',
+            'name' => 'Bappy',
+            'vat' =>'ASDE',
+            'gst' =>'12-AB-34',
+            'email' => 'bappy@email.com',
+            'phone' => '011223344',
+            'address' => 'Dhaka',
+            'city' => 'Dhaka',
+            'state' => 'Dhaka',
+            'postal' => '1122',
+            'country' =>'Bangladesh',
+
+        ]);
     }
 }

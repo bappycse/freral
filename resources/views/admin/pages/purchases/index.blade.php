@@ -107,69 +107,13 @@ Add Purchase
               </th>
             </tr>
           </thead>
-          <tfoot class="dtFilter">
-            <tr class="active">
-              <th rowspan="1" colspan="1">
-                <div id="dtFilter-filter-wrapper--POData-1" class="dtFilter-filter-wrapper">
-                  <input type="text" id="dtFilter-filter--POData-1" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Date (yyyy-mm-dd)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-POData', '1');">
-                  <button type="button" id="dtFilter-filter--POData-1-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-POData', '1', 'clear'); return false;" class="dtFilter-filter-reset-button">x
-                  </button>
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div id="dtFilter-filter-wrapper--POData-2" class="dtFilter-filter-wrapper">
-                  <input type="text" id="dtFilter-filter--POData-2" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Reference No]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-POData', '2');">
-                  <button type="button" id="dtFilter-filter--POData-2-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-POData', '2', 'clear'); return false;" class="dtFilter-filter-reset-button">x
-                  </button>
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div id="dtFilter-filter-wrapper--POData-3" class="dtFilter-filter-wrapper">
-                  <input type="text" id="dtFilter-filter--POData-3" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Supplier]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-POData', '3');">
-                  <button type="button" id="dtFilter-filter--POData-3-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-POData', '3', 'clear'); return false;" class="dtFilter-filter-reset-button">x
-                  </button>
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div id="dtFilter-filter-wrapper--POData-4" class="dtFilter-filter-wrapper">
-                  <input type="text" id="dtFilter-filter--POData-4" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Purchase Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-POData', '4');">
-                  <button type="button" id="dtFilter-filter--POData-4-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-POData', '4', 'clear'); return false;" class="dtFilter-filter-reset-button">x
-                  </button>
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div class="text-right">7,331,895.00
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div class="text-right">16,200.00
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div class="text-right">7,315,695.00
-                </div>
-              </th>
-              <th rowspan="1" colspan="1">
-                <div id="dtFilter-filter-wrapper--POData-8" class="dtFilter-filter-wrapper">
-                  <input type="text" id="dtFilter-filter--POData-8" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Payment Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-POData', '8');">
-                  <button type="button" id="dtFilter-filter--POData-8-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-POData', '8', 'clear'); return false;" class="dtFilter-filter-reset-button">x
-                  </button>
-                </div>
-              </th>
-              <th style="min-width:30px; width: 30px; text-align: center;" rowspan="1" colspan="1">
-                <i class="fa fa-chain">
-                </i>
-              </th>
-              <th style="width:100px; text-align: center;" rowspan="1" colspan="1">Actions
-              </th>
-            </tr>
-          </tfoot>
+         
           <tbody role="alert" aria-live="polite" aria-relevant="all">
 
             @forelse ($purchases as $purchase)
                 
             <tr class="purchase_link" id="2586">
-              <td class=" sorting_1">{{ $purchase->created_by }}</td>
+              <td class=" sorting_1">{{ $purchase->order_date }}</td>
               <td class=" sorting_2">{{ $purchase->reference_no }} </td>
               <td class="">{{ $purchase->supplier->name }} </td>
               <td class="">
@@ -207,7 +151,7 @@ Add Purchase
                     </button>
                     <ul class="dropdown-menu pull-right" role="menu">
                       <li>
-                        <a href="{{ route('admin.purchase.view',$purchase->id) }}">
+                        <a href="{{ route('admin.purchase.show',$purchase->id) }}">
                           <i class="fa fa-file-text-o">
                           </i> Purchase Details
                         </a>

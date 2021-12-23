@@ -52,9 +52,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Route::get('/test', function () {
-//     return view('admin.pages.purchases.expenses');
-// });
+
 
 Route::get('/pos-sales', function () {
     return view('admin.pages.pos.pos_sales');
@@ -72,9 +70,6 @@ Route::get('/view-receipt', function () {
     return view('admin.pages.pos.view_receipt');
 });
 
-// Route::get('/purchase-details', function () {
-//     return view('admin.pages.purchases.purchase_details');
-// });
 
 Route::get('/transfer-details', function () {
     return view('admin.pages.transfers.transfer_details');
@@ -122,8 +117,11 @@ require __DIR__ . '/auth.php';
 
 // Products
 require __DIR__ . '/product.php';
-// Reports 
 
+// Purchase
+require __DIR__ . '/purchase.php';
+
+// Reports 
 // require __DIR__ . '/reports.php';
 // Frontend
 
@@ -141,14 +139,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Quotation
     Route::resource('quotes', QuotationController::class);
     
-    // Purchase
-    Route::resource('purchase', PurchaseController::class);
-    Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
-    Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
-    Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
     
-    Route::get('/purchase/search-product-details1', [PurchaseController::class, 'search_product_details1'])->name('purchase.search_product_details1');
-
     // Quotation
     Route::resource('transfer', TransferController::class);
     Route::get('transfer/details', [TransferController::class,'details'])->name('transfer.details');

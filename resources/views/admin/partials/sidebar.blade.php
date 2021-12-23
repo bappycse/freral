@@ -79,9 +79,9 @@
 					<li id="purchases_purchase_by_csv">
 						<a class="submenu" href="#"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Purchase by CSV</span> </a>
 					</li>
-					<li id="purchases_expenses">
+					{{-- <li id="purchases_expenses">
 						<a class="submenu" href="{{route('admin.expenses')}}"> <i class="fa fa-dollar"></i> <span class="text"> List Expenses</span> </a>
-					</li>
+					</li> --}}
 					<li id="purchases_add_expense">
 						<a class="submenu" href="#" data-toggle="modal" data-target="#myModal"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Expense</span> </a>
 					</li>
