@@ -15,31 +15,63 @@ class CreateQuotationsTable extends Migration
     {
         Schema::create('quotations', function (Blueprint $table) {
             $table->id();
-            $table->timestamp('date');
-            $table->string('reference_no');
+            $table->date('date')->nullable();
             $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
             $table->foreignId('biller_id')->constrained('users')->onDelete('cascade');
             // $table->foreignId('order_tax_id')->constrained('')->onDelete('cascade');
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
-            // $table->string('note');
-            // $table->decimal('total');
-            // $table->decimal('product_discount');
-            // $table->decimal('order_discount');
-            // $table->string('order_discount_id');
-            // $table->decimal('total_discount');
-            // $table->decimal('product_tax'); 
-            // $table->decimal('order_tax');  
-            // $table->decimal('total_tax');  
-            // $table->decimal('shipping');  
-            // $table->decimal('grand_total');  
-            // $table->decimal('shipping');  
-            // $table->decimal('shipping');  
-            // $table->string('attachment');
-            // $table->string('supplier');
-            // $table->decimal('cgst');
-            // $table->decimal('sgst');
-            // $table->decimal('igst');
+            // $table->boolean('pos')->default(0);
+
+            $table->boolean('product_order_publish')->default(1);
+            $table->enum('supplier_type',['register','guest'])->default('register');//n
+
+            $table->string('name')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->longText('address')->nullable();
+            $table->string('company')->nullable();
+            $table->string('reference_no')->nullable();
+
+            $table->string('billing_name')->nullable();
+            $table->string('billing_email')->nullable();
+            $table->string('billing_phone')->nullable();
+            $table->longText('billing_address')->nullable();
+            $table->string('billing_company')->nullable();
+
+            $table->string('comments')->nullable();
+            $table->string('payment_getway')->nullable();
+            $table->string('sale_status')->nullable();
+
+            $table->decimal('total_amount')->nullable();
+            $table->decimal('discount_amount')->default(0);
+
+            $table->string('coupon_code')->nullable();
+            $table->string('coupon_type')->nullable();//n
+            $table->decimal('coupon_discount')->nullable();
+
+            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');//n
+            $table->decimal('taxes_value')->default(0);
+
+            $table->decimal('sub_total')->nullable();
+            $table->decimal('subtotal_amount')->nullable();
+            // $table->decimal('delivary_charge')->nullable();
+            $table->string('shipping_type')->nullable();//n
+            $table->string('shipping_time')->nullable();//n
+            $table->decimal('shipping_charge')->nullable();
+
+            $table->decimal('grand_total')->nullable();
+            
+            $table->decimal('paid')->nullable();//n
+            $table->decimal('due')->nullable();//n
+            $table->string('payment_status')->nullable();
+            $table->string('attachment')->nullable();
+            $table->string('payment_term')->nullable();
+            $table->tinyInteger('order_status')->default(1)->comment('pending=1, complete=2, cancel=0');
+
+            $table->string('note')->nullable();
+            $table->integer('process_by')->nullable();//n
+
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

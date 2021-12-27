@@ -184,6 +184,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::put('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
 
     });
+
+
     
     // People
     Route::group(['prefix' => 'people'], function () {
@@ -215,7 +217,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Returns
         Route::resource('returns', ReturnController::class);
         Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
-
+        Route::get('search-order', [ReturnController::class, 'search_order'])->name('product.search_order');
+        Route::get('search-order-details', [ReturnController::class, 'search_order_details'])->name('product.search_order_details');
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 
