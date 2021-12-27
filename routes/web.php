@@ -52,9 +52,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/test', function () {
-    return view('admin.pages.purchases.expenses');
-});
+
 
 Route::get('/pos-sales', function () {
     return view('admin.pages.pos.pos_sales');
@@ -72,9 +70,6 @@ Route::get('/view-receipt', function () {
     return view('admin.pages.pos.view_receipt');
 });
 
-Route::get('/purchase-details', function () {
-    return view('admin.pages.purchases.purchase_details');
-});
 
 Route::get('/transfer-details', function () {
     return view('admin.pages.transfers.transfer_details');
@@ -122,8 +117,11 @@ require __DIR__ . '/auth.php';
 
 // Products
 require __DIR__ . '/product.php';
-// Reports 
 
+// Purchase
+require __DIR__ . '/purchase.php';
+
+// Reports 
 // require __DIR__ . '/reports.php';
 // Frontend
 
@@ -141,15 +139,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Quotation
     Route::resource('quotes', QuotationController::class);
     
-    // Purchase
-    Route::resource('purchase', PurchaseController::class);
-    Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
-    Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
-    Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
-    Route::get('/purchase/search-purchase-details', [PurchaseController::class, 'search_purchase_details'])->name('product.search_purchase_details');
-
+    
     // Quotation
     Route::resource('transfer', TransferController::class);
+    Route::get('transfer/details', [TransferController::class,'details'])->name('transfer.details');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -202,6 +195,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
+        Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
@@ -219,7 +213,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
         Route::get('search-order', [ReturnController::class, 'search_order'])->name('product.search_order');
         Route::get('search-order-details', [ReturnController::class, 'search_order_details'])->name('product.search_order_details');
-    // Frontend
+    
+        // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 
         Route::resource('sliders', SliderController::class);

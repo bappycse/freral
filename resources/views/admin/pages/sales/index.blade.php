@@ -164,7 +164,7 @@ Sales List
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-money"></i> Add Payment</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-archive"></i> Packing List</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-truck"></i> Add Delivery</a></li>
-                                       <li><a href="" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
+                                       <li><a href="{{ route('admin.sales.edit',$order->id) }}" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
                                        <li><a href=""><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Sale</a></li>
                                        <li><a href=""><i class="fa fa-angle-double-left"></i> Return Sale</a></li>

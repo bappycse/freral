@@ -73,7 +73,7 @@
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
 
-                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->name }}<br>{{ $order_detail->country->name }}<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->district_name }}<br>  @if($order_detail->country) {{ $order_detail->country->name }} @endif<p></p>Tel: {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
@@ -160,7 +160,7 @@
                                 @php
                                     $grand_total = null;
                                 @endphp
-                                @foreach ($order_detail->product_order_details as $details)
+                                @foreach ($order_detail->order_items as $details)
 
                                     <tr>
                                         <td style="text-align:center; width:40px; vertical-align:middle;">
@@ -194,10 +194,10 @@
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                                     <td style="text-align:right; padding-right:10px;">
-                                        <small>({{ $order_detail->product_order_details[0]->discount }})
+                                        <small>({{ $order_detail->order_items[0]->discount }})
                                         </small>
                                         @php
-                                            $discount = $order_detail->product_order_details[0]->discount;
+                                            $discount = $order_detail->order_items[0]->discount;
                                         @endphp
                                         {{ $discount }}
                                     </td>
@@ -206,7 +206,7 @@
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
                                     <td style="text-align:right; padding-right:10px;">
                                         @php
-                                            $tax = $order_detail->product_order_details[0]->item_tax;
+                                            $tax = $order_detail->order_items[0]->item_tax;
                                         @endphp
                                         {{ $tax }}
                                     </td>
