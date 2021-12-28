@@ -99,11 +99,13 @@ Add Product
                         </tr>
                      </tfoot>
                      <tbody role="alert" aria-live="polite" aria-relevant="all">
+                        @foreach ($transfer as $transfers)
+                            
                         <tr class="transfer_link" id="1741">
-                           <td>26/09/2021 18:52:00</td>
-                           <td>TR1738</td>
-                           <td>Eurasia Supplies (2)</td>
-                           <td>Shop Eurasia Supplies (3)</td>
+                           <td>{{$transfers->created_at}}</td>
+                           <td>1111</td>
+                           <td>{{$transfers->warehouse->name}}</td>
+                           <td>{{$transfers->warehouse_id}}</td>
                            <td>
                               <div class="text-right">162,710.00</div>
                            </td>
@@ -114,7 +116,7 @@ Add Product
                               <div class="text-right">162,710.00</div>
                            </td>
                            <td class="">
-                              <div class="text-center"><span class="row_status label label-success">Completed</span></div>
+                              <div class="text-center"><span class="row_status label label-success">{{$transfers->status}}</span></div>
                            </td>
                            <td class=""></td>
                            <td class="">
@@ -133,40 +135,8 @@ Add Product
                               </div>
                            </td>
                         </tr>
-                        <tr class="transfer_link" id="1741">
-                           <td>26/09/2021 18:52:00</td>
-                           <td>TR1738</td>
-                           <td>Eurasia Supplies (2)</td>
-                           <td>Shop Eurasia Supplies (3)</td>
-                           <td>
-                              <div class="text-right">162,710.00</div>
-                           </td>
-                           <td>
-                              <div class="text-right">0.00</div>
-                           </td>
-                           <td class="">
-                              <div class="text-right">162,710.00</div>
-                           </td>
-                           <td class="">
-                              <div class="text-center"><span class="row_status label label-success">Completed</span></div>
-                           </td>
-                           <td class=""></td>
-                           <td class="">
-                              <div class="text-center">
-                                 <div class="btn-group text-left">
-                                    <button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
-                                    <ul class="dropdown-menu pull-right" role="menu">
-                                       <li><a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-file-text-o"></i> Transfer Details</a></li>
-                                       <li><a href="#"><i class="fa fa-edit"></i> Edit Transfer</a></li>
-                                       <li><a href=#"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
-                                       <li><a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Transfer</a></li>
-                                       <li><a href="#"><i class="fa fa-print"></i> Print Barcodes</a></li>
-                                       <li><a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' id='a__1741' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Transfer</b>"><i class="fa fa-trash-o"></i> Delete Transfer</a></li>
-                                    </ul>
-                                 </div>
-                              </div>
-                           </td>
-                        </tr>
+                        
+                        @endforeach
                      </tbody>
                   </table>
                </div>

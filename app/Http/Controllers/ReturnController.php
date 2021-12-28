@@ -28,9 +28,20 @@ class ReturnController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('name','ASC')->get();
+        $customers = Customer::orderBy('name','ASC')->get();
+        $products = Product::orderBy('name','ASC')->get();
+        $taxes = TaxRate::orderBy('name','ASC')->get();
+        return view('admin.pages.returns.add',compact('billers','warehouses','customers','products','taxes'));
     }
 
     /**
@@ -89,30 +100,24 @@ class ReturnController extends Controller
         //
     }
 
-    public function returnAdd()
-    {
-        $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name','ASC')->get();
-        $customers = Customer::orderBy('name','ASC')->get();
-        $products = Product::orderBy('name','ASC')->get();
-        $taxes = TaxRate::orderBy('name','ASC')->get();
-        return view('admin.pages.returns.add',compact('billers','warehouses','customers','products','taxes'));
-    }
 
     public function search_order(Request $request)
     {
         $products = [];
         $search_result = $request->term;
 
-        $products = ProductOrder::select("id", "order_no")
-            ->where('order_no', 'LIKE', "%$search_result%")
-            // ->orWhere('name', 'LIKE', "%$search_result%")
+        $products = Product::select("id", "name")
+            ->where('name', 'LIKE', "%$search_result%")
             ->get();
 
+        // $products = ProductOrder::select("id", "order_no")
+        //     ->where('order_no', 'LIKE', "%$search_result%")
+        //     ->orWhere('id', 'LIKE', "%$search_result%")
+        //     ->get();
         // return ($products);
 
         foreach ($products as $product) {
-            $results[] = array('value' => $product->order_no, 'data' => $product->id);
+            $results[] = array('value' => $product->name, 'data' => $product->id);
         }
         return  response()->json($results);
     }
@@ -269,7 +274,8 @@ class ReturnController extends Controller
             $request->session()->forget('cart_product_list');
             return 'Session Destroy Successfully!!!';
 
-        }  
+            
+        }
     }
     
 }

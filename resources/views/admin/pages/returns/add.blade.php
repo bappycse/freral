@@ -1,9 +1,13 @@
-@extends('admin.layouts.master') @section('title') Add Sales @endsection @section('content')
+@extends('admin.layouts.master') 
+@section('title') 
+Add Return 
+@endsection 
+@section('content')
 <div class="row">
    <div class="col-sm-12 col-md-12">
       <ul class="breadcrumb">
          <li><a href="#">Home</a></li>
-         <li class="active">Add Sales</li>
+         <li class="active">Add Return</li>
          <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
             15:11 )</span> 
          </li>
@@ -12,7 +16,7 @@
 </div>
 <div class="box">
    <div class="box-header">
-      <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
+      <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Return</h2>
    </div>
    <div class="box-content">
       <div class="row">
