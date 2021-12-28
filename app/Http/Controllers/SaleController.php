@@ -28,7 +28,7 @@ class SaleController extends Controller
      */
     public function index()
     {
-        $orders = ProductOrder::all();
+        $orders = ProductOrder::with('customer')->get();
         return view('admin.pages.sales.index', compact('orders'));
     }
 
@@ -171,7 +171,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items')->find($id);
+        $order_detail = ProductOrder::with('order_items','area','district','wharehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 

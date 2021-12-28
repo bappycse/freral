@@ -64,7 +64,7 @@ class PurchaseController extends Controller
 
        $supplier_id = $request->supplier_id;
        // $customer_details = Customer::where('id', $supplier_id)->with('customer_address')->first();
-    //    $customer_details = CustomerAddress::where('supplier_id', $supplier_id)->first();
+       //$customer_details = CustomerAddress::where('supplier_id', $supplier_id)->first();
        // $customer_address = CustomerAddress::where('id', $supplier_id)->first();
 
 
