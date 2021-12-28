@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\QuantityAdjustment;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 
 class QuantityAdjustmentController extends Controller
@@ -24,7 +26,8 @@ class QuantityAdjustmentController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.product.add-adjustment');
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        return view('admin.pages.product.add-adjustment', compact('warehouses'));
     }
 
     /**

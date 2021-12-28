@@ -61,9 +61,6 @@ Expense Quotation List
             <table id="example" class="table table-bordered table-hover table-striped reports-table">
                 <thead>
                     <tr>
-                        <th style="min-width:30px; width: 30px; text-align: center;">
-                            <input class="checkbox checkth" type="checkbox" name="check" />
-                        </th>
                         <th>Date</th>
                         <th>Reference No</th>
                         <th>Biller</th>
@@ -78,24 +75,13 @@ Expense Quotation List
                     @forelse ($quotes as $quote)
                         <tr>
                             <div class="odd">
-                                <td class="">
-                                    <div class="text-center">
-                                        <div class="icheckbox_square-blue" style="position: relative;"
-                                            aria-checked="false" aria-disabled="false"><input
-                                                class="checkbox multi-select input-xs" type="checkbox"
-                                                name="val[]" value="110"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                class="iCheck-helper"
-                                                style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                        </div>
-                                    </div>
-                                </td>
+                                
                                 <td class="">{{$quote->date}}</td>
                                 <td class="">{{$quote->reference_no}}</td>
-                                <td class="">{{$quote->customer_id}}</td>
-                                <td class="">{{$quote->warehouse_id}}</td>
-                                <td class="">{{$quote->biller_id}}</td>
-                                <td class="">{{$quote->supplier_id}}</td>
+                                <td class="">{{$quote->biller->name}}</td>
+                                <td class="">{{$quote->customer->name}}</td>
+                                <td class="">{{$quote->supplier->name}}</td>
+                                <td class="">{{$quote->warehouse->name}}</td>
                                 <td class="">{{$quote->status}}</td>
                                 <td class="">
                                     <div class="text-center">

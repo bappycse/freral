@@ -108,7 +108,7 @@
 						<a class="submenu" href="{{route('admin.returns.index')}}"> <i class="fa fa-random"></i><span class="text"> List Returns</span> </a>
 					</li>
 					<li id="returns_add">
-						<a class="submenu" href="{{route('admin.returns.add')}}"> <i class="fa fa-plus-circle"></i><span class="text"> Add Return</span> </a>
+						<a class="submenu" href="{{route('admin.returns.create')}}"> <i class="fa fa-plus-circle"></i><span class="text"> Add Return</span> </a>
 					</li>
 				</ul>
 			</li>

@@ -71,10 +71,6 @@ Route::get('/view-receipt', function () {
 });
 
 
-Route::get('/transfer-details', function () {
-    return view('admin.pages.transfers.transfer_details');
-});
-
 Route::get('/system-settings', function () {
     return view('admin.pages.settings.system_settings.index');
 });
@@ -140,9 +136,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('quotes', QuotationController::class);
     
     
-    // Quotation
+    // Transfer
     Route::resource('transfer', TransferController::class);
-    Route::get('transfer/details', [TransferController::class,'details'])->name('transfer.details');
+    Route::get('transfer-details', [TransferController::class,'transfer_details'])->name('transfer.details');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -177,6 +173,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::put('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
 
     });
+
+
     
     // People
     Route::group(['prefix' => 'people'], function () {
@@ -208,9 +206,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
    
     // Returns
         Route::resource('returns', ReturnController::class);
-        Route::get('add', [ReturnController::class, 'returnAdd'])->name('returns.add');
-
-    // Frontend
+        Route::get('search-order', [ReturnController::class, 'search_order'])->name('product.search_order');
+        Route::get('search-order-details', [ReturnController::class, 'search_order_details'])->name('product.search_order_details');
+    
+        // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 
         Route::resource('sliders', SliderController::class);
