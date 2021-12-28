@@ -59,9 +59,7 @@ Add Product
                            <th style="width: 153px;">Reference No</th>
                            <th style="width: 154px;">Warehouse (From)</th>
                            <th style="width: 155px;">Warehouse (To)</th>
-                           <th style="width: 145px;">Total</th>
-                           <th style="width: 150px;">Product Tax</th>
-                           <th style="width: 98px;">Grand Total</th>
+                           <th style="width: 145px;">Quantity</th>
                            <th style="width: 42px;">Status</th>
                            <th style="min-width: 30px; width: 18px; text-align: center;"><i class="fa fa-chain"></i></th>
                            <th style="width: 50px;" >Actions</th>
@@ -71,25 +69,23 @@ Add Product
                      <tfoot class="dtFilter">
                         <tr class="active">
                            <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-1" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-1" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Date (yyyy-mm-dd)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '1');"><button type="button" id="dtFilter-filter--TOData-1-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '1', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
+                              <div id="dtFilter-filter-wrapper--TOData-1" class="dtFilter-filter-wrapper">
+                                 <input type="text" id="dtFilter-filter--TOData-1" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Date (yyyy-mm-dd)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '1');"><button type="button" id="dtFilter-filter--TOData-1-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '1', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
                            </th>
                            <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-2" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-2" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Reference No]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '2');"><button type="button" id="dtFilter-filter--TOData-2-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '2', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
+                              <div id="dtFilter-filter-wrapper--TOData-2" class="dtFilter-filter-wrapper">
+                                 <input type="text" id="dtFilter-filter--TOData-2" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Reference No]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '2');"><button type="button" id="dtFilter-filter--TOData-2-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '2', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
                            </th>
                            <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-3" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-3" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (From)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '3');"><button type="button" id="dtFilter-filter--TOData-3-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '3', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
+                              <div id="dtFilter-filter-wrapper--TOData-3" class="dtFilter-filter-wrapper">
+                                 <input type="text" id="dtFilter-filter--TOData-3" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (From)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '3');"><button type="button" id="dtFilter-filter--TOData-3-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '3', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
                            </th>
                            <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-4" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-4" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (To)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '4');"><button type="button" id="dtFilter-filter--TOData-4-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '4', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">2,565,594.00</div>
+                              <div id="dtFilter-filter-wrapper--TOData-4" class="dtFilter-filter-wrapper">
+                                 <input type="text" id="dtFilter-filter--TOData-4" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (To)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '4');"><button type="button" id="dtFilter-filter--TOData-4-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '4', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
                            </th>
                            <th rowspan="1" colspan="1">
                               <div class="text-right">0.00</div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">2,565,594.00</div>
                            </th>
                            <th rowspan="1" colspan="1">
                               <div id="dtFilter-filter-wrapper--TOData-8" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-8" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '8');"><button type="button" id="dtFilter-filter--TOData-8-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '8', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
@@ -104,16 +100,10 @@ Add Product
                         <tr class="transfer_link" id="1741">
                            <td>{{$transfers->created_at}}</td>
                            <td>1111</td>
-                           <td>{{$transfers->warehouse->name}}</td>
-                           <td>{{$transfers->warehouse_id}}</td>
+                           <td>{{$transfers->from_warehouse->name}}</td>
+                           <td>{{$transfers->to_warehouse->name}}</td>
                            <td>
-                              <div class="text-right">162,710.00</div>
-                           </td>
-                           <td>
-                              <div class="text-right">0.00</div>
-                           </td>
-                           <td class="">
-                              <div class="text-right">162,710.00</div>
+                              <div class="text-right">{{$transfers->unit_quantity}}</div>
                            </td>
                            <td class="">
                               <div class="text-center"><span class="row_status label label-success">{{$transfers->status}}</span></div>
@@ -126,7 +116,7 @@ Add Product
                                     <ul class="dropdown-menu pull-right" role="menu">
                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-file-text-o"></i> Transfer Details</a></li>
                                        <li><a href="#"><i class="fa fa-edit"></i> Edit Transfer</a></li>
-                                       <li><a href=#"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
+                                       <li><a href="#"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Transfer</a></li>
                                        <li><a href="#"><i class="fa fa-print"></i> Print Barcodes</a></li>
                                        <li><a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' id='a__1741' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Transfer</b>"><i class="fa fa-trash-o"></i> Delete Transfer</a></li>

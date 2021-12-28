@@ -44,9 +44,10 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="">To Warehouse</label>
-                                    <select name="warehouse_id" id="" required="required"
-                                        class="form-control input-tip select">
+                                    <label for="to_warehouse_id">To Warehouse</label>
+                                    <select name="to_warehouse_id" id="to_warehouse_id" required="required"
+                                        class="form-control">
+                                        <option value="">Select Warehouse</option>
                                         @foreach ($warehouses as $warehouse)
                                             <option value="{{ $warehouse->id }}">{{ $warehouse->name }}</option>
                                         @endforeach
@@ -138,9 +139,10 @@
                                             class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                             <thead>
                                                 <tr>
-                                                    <th class="col-md-4">Product (Code - Name)</th>
+                                                    <th class="col-md-2">Product (Code - Name)</th>
                                                     <th class="col-md-2">SKU</th>
-                                                    <th class="col-md-1">Quantity</th>
+                                                    <th class="col-md-2">Quantity</th>
+                                                    <th class="col-md-2">Available Quantity</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -151,6 +153,7 @@
                                                 $disc = 0;
                                                 $s_total = 0;
                                                 $total_tax = 0;
+                                                $quantity = 0;
                                             @endphp @if (Session::has('cart_purchase_list'))
                                                     @php $cart_quantity = 1; @endphp @foreach (Session::get('cart_purchase_list') as $key => $value)
                                                         @php
@@ -221,12 +224,11 @@
                                                                     id="quantity_{{ $product_id }}"
                                                                     class="form-control">
                                                             </th>
-                                                            {{-- <th class="col-md-1"
-                                                                id="discount_{{ $product_id }}">{{ $discount }}
-                                                                <input type="hidden" name="discount"
-                                                                    value="{{ $discount }}">
+                                                            <th class="col-md-4">{{ $quantity }}
+                                                                <input type="hidden" value="{{ $quantity }}"
+                                                                    name="quantity">
                                                             </th>
-                                                            <th class="col-md-1" id="tax_{{ $product_id }}">
+                                                            {{-- <th class="col-md-1" id="tax_{{ $product_id }}">
                                                                 {{ $tax_value }}({{ $product_tax_rate }})
                                                                 <input type="hidden" name="tax_value"
                                                                     value=" {{ $tax_value }}">
@@ -252,6 +254,7 @@
                                                         $s_total = 0;
                                                         $total_tax = 0;
                                                         $cart_quantity = 0;
+                                                        $quantity = 0;
                                                     @endphp
                                                 @endif
                                             </tbody>
@@ -264,15 +267,15 @@
                                                             value="{{ $pr }}">
                                                     </th> --}}
                                                     {{-- <th class="text-right">{{ $offer_pr }}</th> --}}
-                                                    <th class="text-center">{{ $qty }}
+                                                    <th class="text-left">{{ $qty }}
                                                         <input type="hidden" name="quantity1"
                                                             value="{{ $qty }}">
                                                     </th>
-                                                    {{-- <th class="text-right">{{ $disc }}
-                                                        <input type="hidden" name="discounts"
-                                                            value="{{ $disc }}">
+                                                   <th class="text-left">{{ $quantity }}
+                                                        <input type="hidden" name="quantity"
+                                                            value="{{ $quantity }}">
                                                     </th>
-                                                    <th class="text-right">{{ $total_tax }}
+                                                     {{-- <th class="text-right">{{ $total_tax }}
                                                         <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                     </th>
                                                     <th class="text-right">{{ $s_total }}
@@ -543,6 +546,7 @@
                             <th class="col-md-4">${response.name}</th>
                             <th class="col-md-1">${response.sku}</th>
                             <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                            <th class="col-md-1">${response.quantity}</th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
                             style="opacity:0.5; filter:alpha(opacity=50);"></i>
