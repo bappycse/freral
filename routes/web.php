@@ -148,7 +148,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
     Route::get('/purchase/search-purchase-details', [PurchaseController::class, 'search_purchase_details'])->name('product.search_purchase_details');
 
-    // Quotation
+    // Transfer
     Route::resource('transfer', TransferController::class);
 
     // System Settings

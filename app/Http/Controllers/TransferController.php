@@ -25,6 +25,7 @@ class TransferController extends Controller
      */
     public function create()
     {
+        
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         return view('admin.pages.transfers.add',compact('warehouses'));
     }
