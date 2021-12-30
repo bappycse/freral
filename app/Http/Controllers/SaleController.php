@@ -92,14 +92,14 @@ class SaleController extends Controller
             ];
             array_push($product_items, $product_item);
         }
-    
+
         // if ($request->hasfile('attachment')) {
         //     $attachment = $request->file('attachment');
         //     $folder = 'files';
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-         $product_order = [
+        $product_order = [
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
@@ -149,17 +149,24 @@ class SaleController extends Controller
             'staff_note' => $request->staff_note,
 
             // 'product_items' =>$product_items
-            
+
 
         ];
-        
+
 
         $created_order = ProductOrder::create($product_order);
         $created_order->order_items()->createMany($product_items);
+
+        foreach ($product_items as $item) {
+            // return  $item['product_id'];
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->decrement('quantity', $item['quantity']);
+        }
+
         $request->session()->forget('cart_product_list');
         $request->session()->forget('order_warehouse_customer');
-        return redirect()->back()->with('success','Product Sale Successfully!!!');
-
+        return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 
     /**
@@ -171,7 +178,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items','area','district','wharehouse')->find($id);
+        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -183,30 +190,30 @@ class SaleController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        $warehouses = Warehouse::orderBy('name','ASC')->get();
-        $customers = Customer::orderBy('name','ASC')->get();
-         $product_orders = ProductOrder::where('id',$id)->first();
-        $order_items = ProductOrderItem::where('product_order_id',$id)->get();
-          
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $product_orders = ProductOrder::where('id', $id)->first();
+        $order_items = ProductOrderItem::where('product_order_id', $id)->get();
+
         if (Session::has('cart_product_list')) {
             $request->session()->forget('cart_product_list');
         }
         if (Session::has('order_warehouse_customer')) {
             $request->session()->forget('order_warehouse_customer');
         }
-        
-          $order_warehouse_customers = array(
 
-                "warehouse_id" => $product_orders->warehouse_id,
-                "customer_id" => $product_orders->customer_id,
+        $order_warehouse_customers = array(
 
-            );
-            $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-        
+            "warehouse_id" => $product_orders->warehouse_id,
+            "customer_id" => $product_orders->customer_id,
 
-         foreach ($order_items as  $data) {
+        );
+        $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+
+
+        foreach ($order_items as  $data) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $data->product_id)->where('product_prices.warehouse_id', $data->warehouse_id)->where('product_prices.quantity', '>', 0)->first();
-              $cart_product_list[] = array(
+            $cart_product_list[] = array(
                 "product_id" => $data->product_id,
                 "warehouse_id" => $data->warehouse_id,
                 "brand_id" => $data->brand_id,
@@ -227,9 +234,9 @@ class SaleController extends Controller
                 "customer_id" => $product_orders->customer_id,
             );
             $request->session()->put('cart_product_list', $cart_product_list);
-              }
+        }
 
-        return view('admin.pages.sales.edit', compact('product_orders','warehouses','customers'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers'));
     }
 
     /**
