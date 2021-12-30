@@ -15,6 +15,7 @@ class CreateProductOrdersTable extends Migration
     {
         Schema::create('product_orders', function (Blueprint $table){
             $table->id();
+            $table->string('order_no')->unique();
             $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
@@ -79,8 +80,13 @@ class CreateProductOrdersTable extends Migration
             $table->string('transaction_id')->nullable();
             $table->integer('process_by')->nullable();//n
 
+            $table->date('order_date')->nullable();//n
+            $table->string('sale_note')->nullable();//n
+            $table->string('staff_note')->nullable();//n
+
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
+            $table->boolean('status')->default(1);
             $table->timestamps();
             $table->softDeletes();
         });

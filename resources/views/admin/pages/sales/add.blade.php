@@ -18,8 +18,9 @@
             <div class="col-lg-12">
                 <p class="introtext">Please fill in the information below. The field labels marked with * are
                     required input fields.</p>
-                    @include('admin.alert_message')
-                <form action="{{ route('admin.sales.store') }}" enctype="multipart/form-data" method="post" onSubmit="return checkValue()"> 
+                @include('admin.alert_message')
+                <form action="{{ route('admin.sales.store') }}" enctype="multipart/form-data" method="post"
+                    onSubmit="return checkValue()">
                     @csrf
                     <div class="row">
                         <div class="col-lg-12">
@@ -57,11 +58,28 @@
                                                 <label for="warehouse_id">Warehouse </label>
                                                 <select name="warehouse_id" id="warehouse_id" required="required"
                                                     class="form-control input-tip select">
-                                                    @foreach ($warehouses as $warehouse)
-                                                        <option value="{{ $warehouse->id }}">{{ $warehouse->name }}
-                                                        </option>
-                                                    @endforeach
+                                                    @if (Session::has('order_warehouse_customer'))
+                                                        @foreach (Session::get('order_warehouse_customer') as $key => $value)
+                                                            @php
+                                                                $warehouse = Session::get('order_warehouse_customer');
+                                                                $warehouse_id = $warehouse['warehouse_id'];
+                                                            @endphp
+                                                            @foreach ($warehouses as $item)
+                                                                @if ($warehouse_id == $item->id)
+                                                                    <option value="{{ $warehouse_id }}"> {{ $item->name }}</option>
+                                                                @endif
+                                                            @endforeach
+                                                        @endforeach
+                                                    @else
+                                                    <option value="">Select Warehouse
+                                                    </option>
+                                                        @foreach ($warehouses as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
                                                 </select>
+
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -70,11 +88,26 @@
                                                 <div class="input-group">
                                                     <select name="customer_id" id="customer_id"
                                                         class="form-control select">
-                                                        <option value="">Select Customer</option>
-                                                        @foreach ($customers as $customer)
-                                                            <option value="{{ $customer->id }}">
-                                                                {{ $customer->name }}</option>
+                                                        @if (Session::has('order_warehouse_customer'))
+                                                        @foreach (Session::get('order_warehouse_customer') as $key => $value)
+                                                            @php
+                                                                $customer = Session::get('order_warehouse_customer');
+                                                                $customer_id = $warehouse['customer_id'];
+                                                            @endphp
+                                                            @foreach ($customers as $item)
+                                                                @if ($customer_id == $item->id)
+                                                                    <option value="{{ $customer_id }}"> {{ $item->name }}</option>
+                                                                @endif
+                                                            @endforeach
                                                         @endforeach
+                                                    @else
+                                                    <option value="">Select Customer
+                                                    </option>
+                                                        @foreach ($customers as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
                                                     </select>
                                                     <div class="input-group-addon no-print"
                                                         style="padding: 2px 8px; border-left: 0;">
@@ -165,6 +198,10 @@
                                                 @endphp
                                                 @if (Session::has('cart_product_list'))
 
+                                                    @php
+                                                        $cart_quantity = 1;
+                                                    @endphp
+
                                                     @foreach (Session::get('cart_product_list') as $key => $value)
 
                                                         @php
@@ -227,7 +264,7 @@
                                                                     class="form-control">
                                                             </th>
                                                             <th class="col-md-1">
-                                                                <input type="number" name="quantity[]"
+                                                                <input type="number" name="quantity"
                                                                     value="{{ $sale_quantity }}" min="0"
                                                                     max="{{ $quantity }}"
                                                                     onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
@@ -269,7 +306,7 @@
                                                         $disc = 0;
                                                         $s_total = 0;
                                                         $total_tax = 0;
-                                                        
+                                                        $cart_quantity = 0;
                                                     @endphp
 
                                                 @endif
@@ -282,7 +319,7 @@
                                                             name="total_price" value="{{ $pr }}"></th>
                                                     <th class="text-right">{{ $offer_pr }}</th>
                                                     <th class="text-right">{{ $qty }}
-                                                        <input type="hidden" name="quantity"
+                                                        <input type="hidden" name="quantity1"
                                                             value="{{ $qty }}">
                                                     </th>
                                                     <th class="text-right">{{ $disc }}
@@ -299,7 +336,8 @@
                                                     <th class="text-center">
                                                         <i class="fa fa-trash-o"
                                                             style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                            <input type="hidden" id="cart_quantity" value="0" name="cart_quantity">
+                                                        <input type="hidden" id="cart_quantity"
+                                                            value="{{ $cart_quantity }}" name="cart_quantity">
                                                     </th>
                                                 </tr>
 
@@ -327,9 +365,9 @@
 
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="shipping_value">Shipping</label>
-                                    <input type="text" name="shipping_value" value="0" class="form-control input-tip"
-                                        id="shipping_value">
+                                    <label for="shipping_charge">Shipping</label>
+                                    <input type="text" name="shipping_charge" value="0" class="form-control input-tip"
+                                        id="shipping_charge">
 
                                 </div>
                             </div>
@@ -626,8 +664,8 @@
                                         <div class="form-group">
                                             <label for="sale_note">Sale Note</label>
                                             <div>
-                                                <textarea name="note" cols="40" rows="10" class="form-control"
-                                                id="ponote" dir="ltr">
+                                                <textarea name="sale_note" cols="40" rows="10" class="form-control"
+                                                    id="sale_note" dir="ltr">
                             </textarea>
                                             </div>
 
@@ -638,7 +676,7 @@
                                             <label for="staff_note">Staff Note</label>
                                             <div>
                                                 <textarea name="staff_note" cols="40" rows="10" class="form-control"
-                                                id="ponote" dir="ltr"></textarea>
+                                                    id="staff_note" dir="ltr"></textarea>
                                             </div>
 
                                         </div>
@@ -650,8 +688,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
-                                        class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;"
-                                      >
+                                        class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                     <button type="button" class="btn btn-danger" id="reset"
                                         tabindex="-1">Reset</button>
                                 </div>
@@ -697,7 +734,7 @@
                         <p>Please update the information below. The field labels marked with * are required input
                             fields.</p>
                     </div>
-                    <form action="" method="POST" enctype="multipart/form-data" >
+                    <form action="" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="modal-body mx-3 col-md-6">
@@ -852,6 +889,7 @@
         select: function(event, ui) {
             var product_id = ui.item.data;
             var warehouse_id = $('#warehouse_id').val();
+            var customer_id = $('#customer_id').val();
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.search_product_details') }}',
@@ -859,6 +897,7 @@
                     id: product_id,
                     warehouse_id: warehouse_id,
                     sale_quantity: 1,
+                    customer_id: customer_id,
                 },
                 success: function(response) {
                     alert(response);
@@ -887,7 +926,7 @@
                             var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                             var sub_total = sale_price + tax_value;
                         }
-                                            $('.ui-sortable').prepend(` <tr>
+                        $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name}</th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                         <th class="col-md-1">${unit_price}</th>
@@ -973,13 +1012,12 @@
     }
 
     function checkValue() {
-        var cart_quantity = 1;
-            var cart_quantity = $('#cart_quantity').val();
-            if(cart_quantity == 0){
-                alert('Select Mimimum One Product in the cart');
-                return false;
-            }
+        var cart_quantity = $('#cart_quantity').val();
+        if (cart_quantity == 0) {
+            alert('Select Mimimum One Product in the cart');
+            return false;
         }
+    }
 </script>
 
 @endpush

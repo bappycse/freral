@@ -16,6 +16,7 @@ class CreateCustomerAddressesTable extends Migration
         Schema::create('customer_addresses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->constrained()->onDelete('cascade')->nullable();
+            $table->foreignId('supplier_id')->constrained()->onDelete('cascade')->nullable();
             $table->string('name');
             $table->string('phone');
             $table->string('email');

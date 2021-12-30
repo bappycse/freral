@@ -1,0 +1,14 @@
+<?php
+
+use App\Http\Controllers\PurchaseController;
+use Illuminate\Support\Facades\Route;
+
+Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+
+    Route::resource('purchase', PurchaseController::class);
+    // Route::get('view/{id}', [PurchaseController::class, 'show'])->name('purchase.view');
+    // Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');
+    // Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
+    Route::get('/purchase-product-details', [PurchaseController::class, 'purchase_product_details'])->name('purchase_product_details');
+
+});

@@ -16,6 +16,7 @@ class CustomerAddressSeeder extends Seeder
     {
         DB::table('customer_addresses')->insert([
             'customer_id' => 1,
+            'supplier_id' => 1,
             'name' => 'Abul',
             'phone' => '0192283737',
             'email' => 'abul@email.com',
@@ -31,6 +32,7 @@ class CustomerAddressSeeder extends Seeder
         ]);
         DB::table('customer_addresses')->insert([
             'customer_id' => 2,
+            'supplier_id' => 2,
             'name' => 'Hasem',
             'phone' => '01674428890',
             'email' => 'hasem@email.com',

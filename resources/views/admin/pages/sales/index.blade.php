@@ -29,7 +29,7 @@ Sales List
                </a>
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                   <li>
-                     <a href="{{ route('admin.sales.add') }}">
+                     <a href="{{ route('admin.sales.create') }}">
                      <i class="fa fa-plus-circle"></i> Add Sale                           
                    </a>
                   </li>
@@ -92,40 +92,6 @@ Sales List
                            <th style="width: 78px; text-align: center;">Actions</th>
                         </tr>
                      </thead>
-                     <tfoot class="dtFilter">
-                        <tr class="active">
-                           
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-1" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-1" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Date (yyyy-mm-dd)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '1');"><button type="button" id="dtFilter-filter--SLData-1-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '1', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-2" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-2" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Reference No]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '2');"><button type="button" id="dtFilter-filter--SLData-2-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '2', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-3" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-3" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Biller]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '3');"><button type="button" id="dtFilter-filter--SLData-3-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '3', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-4" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-4" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Customer]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '4');"><button type="button" id="dtFilter-filter--SLData-4-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '4', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-5" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-5" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Sale Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '5');"><button type="button" id="dtFilter-filter--SLData-5-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '5', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">1,252,538.00</div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">38,100.00</div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">1,214,438.00</div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--SLData-9" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--SLData-9" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Payment Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-SLData', '9');"><button type="button" id="dtFilter-filter--SLData-9-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-SLData', '9', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th style="min-width:30px; width: 30px; text-align: center;" rowspan="1" colspan="1"><i class="fa fa-chain"></i></th>
-                           <th style="width:80px; text-align:center;" rowspan="1" colspan="1">Actions</th>
-                        </tr>
-                     </tfoot>
                      <tbody role="alert" aria-live="polite" aria-relevant="all">
                         @forelse ($orders as $order)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
@@ -164,7 +130,7 @@ Sales List
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-money"></i> Add Payment</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-archive"></i> Packing List</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-truck"></i> Add Delivery</a></li>
-                                       <li><a href="" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
+                                       <li><a href="{{ route('admin.sales.edit',$order->id) }}" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
                                        <li><a href=""><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Sale</a></li>
                                        <li><a href=""><i class="fa fa-angle-double-left"></i> Return Sale</a></li>
