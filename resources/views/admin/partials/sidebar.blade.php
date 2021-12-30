@@ -232,7 +232,7 @@
 								<a class="submenu" href="{{route('admin.districts.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">District</span> </a>
 							</li>
 							<li id="site_logs_index">
-								<a class="submenu " href=""> <i class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
+								<a class="submenu " href="{{route('admin.areas.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
 							</li>
 						</ul>
 					</li>

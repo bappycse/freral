@@ -29,7 +29,7 @@ Sales List
                </a>
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                   <li>
-                     <a href="{{ route('admin.sales.add') }}">
+                     <a href="{{ route('admin.sales.create') }}">
                      <i class="fa fa-plus-circle"></i> Add Sale                           
                    </a>
                   </li>
