@@ -30,4 +30,9 @@ class ProductReturnItem extends Model
     {
         return $this->belongsTo(TaxRate::class, 'tax_rate_id');
     }
+    
+    public function product_return(): BelongsTo
+    {
+        return $this->belongsTo(ProductReturn::class, 'product_return_id');
+    }
 }

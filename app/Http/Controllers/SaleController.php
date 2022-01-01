@@ -275,22 +275,4 @@ class SaleController extends Controller
         return view('admin.pages.sales.giftcard');
     }
 
-    public function getDistrict(Request $request)
-    {
-        if ($request->ajax()) {
-            $division_id = $request->division_id;
-
-            $data['districts'] = District::where('division_id', $division_id)->get();
-            return response()->json($data);
-        }
-    }
-    public function getArea(Request $request)
-    {
-        if ($request->ajax()) {
-            $district_id = $request->district_id;
-
-            $data['area'] = Area::where('district_id', $district_id)->get();
-            return response()->json($data);
-        }
-    }
 }

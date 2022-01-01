@@ -44,6 +44,32 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
+                                    <label for="warehouse_id">From Warehouse</label>
+                                    <select name="warehouse_id" id="warehouse_id" required="required"
+                                        class="form-control input-tip select" onChange="getwarehouse()">
+                                        @if (Session::has('order_warehouse_supplier'))
+                                            @foreach (Session::get('order_warehouse_supplier') as $key => $value)
+                                                @php
+                                                    $warehouse = Session::get('order_warehouse_supplier');
+                                                    $warehouse_id = $warehouse['warehouse_id'];
+                                                @endphp @foreach ($warehouses as $item)
+                                                    @if ($warehouse_id == $item->id)
+                                                        <option value="{{ $warehouse_id }}">
+                                                            {{ $item->name }}</option>
+                                                    @endif
+                                                @endforeach @endforeach @else
+                                            <option value="">Select Warehouse</option>
+                                            @foreach ($warehouses as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                </option>
+                                            @endforeach
+                                        @endif
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-group">
                                     <label for="to_warehouse_id">To Warehouse</label>
                                     <select name="to_warehouse_id" id="to_warehouse_id" required="required"
                                         class="form-control">
@@ -69,38 +95,7 @@
                                 </div>
                             </div>
                             <div class="clearfix"></div>
-                            <div class="col-md-12">
-                                <div class="panel panel-warning">
-                                    <div class="panel-heading">Please select these before adding any product</div>
-                                    <div class="panel-body" style="padding: 5px;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="warehouse_id">From Warehouse</label>
-                                                <select name="warehouse_id" id="warehouse_id" required="required"
-                                                    class="form-control input-tip select">
-                                                    @if (Session::has('order_warehouse_supplier'))
-                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
-                                                            @php
-                                                                $warehouse = Session::get('order_warehouse_supplier');
-                                                                $warehouse_id = $warehouse['warehouse_id'];
-                                                            @endphp @foreach ($warehouses as $item)
-                                                                @if ($warehouse_id == $item->id)
-                                                                    <option value="{{ $warehouse_id }}">
-                                                                        {{ $item->name }}</option>
-                                                                @endif
-                                                            @endforeach @endforeach @else
-                                                        <option value="">Select Warehouse</option>
-                                                        @foreach ($warehouses as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                            </option>
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                
                             <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
                                 <div class="well well-sm">
                                     <div class="form-group" style="margin-bottom:0;">
@@ -580,7 +575,7 @@
             type: "get",
             url: '{{ URL::route('admin.transfer.details') }}',
             data: {
-                id: id,
+                product_id: id,
                 warehouse_id: warehouse_id,
                 sale_quantity: quantity
             },
@@ -630,5 +625,30 @@
             return false;
         }
     }
+
+    function getwarehouse() {
+            var warehouse_id = $('#warehouse_id').val();
+            // console.log(warehouse_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.transfer.details') }}",
+                data: {
+                    warehouse_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.districts);
+                    var ht = `<select class="form-control" id="to_warehouse_id" name="to_warehouse_id">
+                        <option value="">Selecet Warehouse</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                        $('#district').html(ht);
+                        
+                }
+            });
+        }
 </script>
 @endpush

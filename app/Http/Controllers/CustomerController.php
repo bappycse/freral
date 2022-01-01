@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Customer;
+use App\Models\District;
 use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -18,18 +20,18 @@ class CustomerController extends Controller
     public function index()
     {
         $customers = Customer::orderBy('id','DESC')->get();
-        $divisons = Division::orderBy('name', 'ASC')->get();
+        $divisons = Division::orderBy('division_name', 'ASC')->get();
         return view('admin.pages.people.customer.index', compact('customers', 'divisons'));
     }
 
-    public function getDistrictsByDivision(Request $request){
-        $data=$request->all();
-        $districts=DB::table('districts')
-        ->where('districts.division_id','=',$data['division'])
-        ->select('id','name')
-        ->get();
-        return Response::json($districts);
-    }
+    // public function getDistrictsByDivision(Request $request){
+    //     $data=$request->all();
+    //     $districts=DB::table('districts')
+    //     ->where('districts.division_id','=',$data['division'])
+    //     ->select('id','district_name')
+    //     ->get();
+    //     return Response::json($districts);
+    // }
 
     /**
      * Show the form for creating a new resource.
@@ -154,5 +156,24 @@ class CustomerController extends Controller
         Customer::destroy($id);
         return redirect()->back()->with('error','Customer Deleted successfully!');
 
+    }
+
+    public function getDistrict(Request $request)
+    {
+        if ($request->ajax()) {
+            $division_id = $request->division_id;
+
+            $data['districts'] = District::where('division_id', $division_id)->get();
+            return response()->json($data);
+        }
+    }
+    public function getArea(Request $request)
+    {
+        if ($request->ajax()) {
+            $district_id = $request->district_id;
+
+            $data['area'] = Area::where('district_id', $district_id)->get();
+            return response()->json($data);
+        }
     }
 }
