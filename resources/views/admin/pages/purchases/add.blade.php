@@ -968,7 +968,7 @@
             type: "get",
             url: '{{ URL::route('admin.purchase_product_details') }}',
             data: {
-                id: id,
+                product_id: id,
                 warehouse_id: warehouse_id,
                 sale_quantity: quantity
             },

@@ -64,7 +64,7 @@ class TransferController extends Controller
 
        $products = Session::get('cart_purchase_list');
     //    return $products;
-       $purchase_items = [];
+      return $purchase_items = [];
        foreach ($products as $product) {
            $product_item = [
                'product_id' => $product['product_id'],
