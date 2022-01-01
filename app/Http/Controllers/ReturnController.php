@@ -104,7 +104,7 @@ class ReturnController extends Controller
        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
        // }
 
-        return $product_order = [
+        $product_order = [
            'customer_id' => $request->customer_id,
            'biller_id' => Auth::user()->id,
            'warehouse_id' => $request->warehouse_id,

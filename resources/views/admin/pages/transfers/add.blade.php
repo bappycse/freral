@@ -148,9 +148,11 @@
                                                 $disc = 0;
                                                 $s_total = 0;
                                                 $total_tax = 0;
-                                                $quantity = 0;
+                                                $total_qty = 0;
                                             @endphp @if (Session::has('cart_purchase_list'))
-                                                    @php $cart_quantity = 1; @endphp @foreach (Session::get('cart_purchase_list') as $key => $value)
+                                                    @php $cart_quantity = 1; 
+                                                    @endphp 
+                                                    @foreach (Session::get('cart_purchase_list') as $key => $value)
                                                         @php
                                                             $cart_purchase_list = Session::get('cart_purchase_list');
                                                             $product_name = $cart_purchase_list[$key]['name'];
@@ -170,6 +172,7 @@
                                                                 $pr += $cart_purchase_list[$key]['price'];
                                                                 $offer_pr += $cart_purchase_list[$key]['offer_price'];
                                                                 $qty += $cart_purchase_list[$key]['sale_quantity'];
+                                                                $total_qty += $cart_purchase_list[$key]['quantity'];
                                                                 $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 $total_tax += $tax_value;
@@ -182,6 +185,7 @@
                                                                 $pr += $cart_purchase_list[$key]['price'];
                                                                 $offer_pr += $cart_purchase_list[$key]['offer_price'];
                                                                 $qty += $cart_purchase_list[$key]['sale_quantity'];
+                                                                $total_qty += $cart_purchase_list[$key]['quantity'];
                                                                 $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 $total_tax += $tax_value;
@@ -240,6 +244,7 @@
                                                             </th>
                                                         </tr>
                                                     @endforeach 
+                                                    
                                                     @else 
                                                     @php
                                                         $pr = 0;
@@ -249,7 +254,7 @@
                                                         $s_total = 0;
                                                         $total_tax = 0;
                                                         $cart_quantity = 0;
-                                                        $quantity = 0;
+                                                        $total_qty = 0;
                                                     @endphp
                                                 @endif
                                             </tbody>
@@ -266,9 +271,9 @@
                                                         <input type="hidden" name="quantity1"
                                                             value="{{ $qty }}">
                                                     </th>
-                                                   <th class="text-left">{{ $quantity }}
+                                                   <th class="text-left">{{ $total_qty }}
                                                         <input type="hidden" name="quantity"
-                                                            value="{{ $quantity }}">
+                                                            value="{{ $total_qty }}">
                                                     </th>
                                                      {{-- <th class="text-right">{{ $total_tax }}
                                                         <input type="hidden" name="tax_s" value="{{ $total_tax }}">
