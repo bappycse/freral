@@ -217,7 +217,7 @@
                             <select class="form-control" name="divisons" id="divison_id" onChange="getDistrict()">
                                 <option value="">Select One</option>
                                 @foreach ($divisons as $item)
-                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                    <option value="{{ $item->id }}">{{ $item->division_name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -310,17 +310,17 @@
             // console.log(division_id); 
             $.ajax({
                 type: "get",
-                url: "{{ route('admin.sales.getDistrict') }}",
+                url: "{{ route('admin.people.getDistrict') }}",
                 data: {
                     division_id
                 },
                 dataType: "json",
                 success: function(response) {
-                    // console.log(response.districts);
+                    console.log(response.districts);
                     var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
                         <option value="">Selecet District</option>`;
                     $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
                         // console.log(value);
                     });
                     ht += `</select>`;
@@ -335,7 +335,7 @@
             console.log(district_id); 
             $.ajax({
                 type: "get",
-                url: "{{ route('admin.sales.getArea') }}",
+                url: "{{ route('admin.people.getArea') }}",
                 data: {
                     district_id
                 },

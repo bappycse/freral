@@ -22,7 +22,7 @@ class TransferController extends Controller
     public function index()
     {
         $transfer = TransferItem::all();
-        return view('admin.pages.transfers.details', compact('transfer'));
+        return view('admin.pages.transfers.index', compact('transfer'));
     }
 
     /**
@@ -38,7 +38,7 @@ class TransferController extends Controller
             $product = NULL;
         }
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         return view('admin.pages.transfers.add',compact('warehouses','billers'));
     }
 
@@ -70,6 +70,7 @@ class TransferController extends Controller
                'product_id' => $product['product_id'],
                'product_name' => $product['name'],
                'product_sku' => $product['sku'],
+               'to_warehouse_id' => $request->to_warehouse_id,
             //    'cost_price' => $product['cost_price'],
                'warehouse_id' => intval($product['warehouse_id']),
             //    'brand_id' => $product['brand_id'],
@@ -78,7 +79,7 @@ class TransferController extends Controller
             //    'unit_price' => $product['price'],
             //    'unit_discount' => $product['price'] - $product['offer_price'],
                'price' => $product['offer_price'],
-               'quantity' => $product['sale_quantity'],
+               'unit_quantity' => $product['quantity'],
             //    'total_discount' => $request->discounts,
                'tax_rate_id' => $request->tax_rate_id,
                'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
@@ -89,7 +90,7 @@ class TransferController extends Controller
            array_push($purchase_items, $product_item);
        }
 
-        $product_purchase = [
+      $product_purchase = [
          
            'biller_id' => Auth::user()->id,
            'warehouse_id' => $request->warehouse_id,

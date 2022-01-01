@@ -183,6 +183,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('users', UserController::class); /// for  user
         Route::resource('customers', CustomerController::class);
         Route::resource('suppliers', SupplierController::class);
+        Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
+        Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
     });
 
 
@@ -192,13 +194,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
         Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
-        Route::get('update/{id}', [SaleController::class, 'update'])->name('sales.update');
+        Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
-        Route::get('get-district', [SaleController::class, 'getDistrict'])->name('sales.getDistrict');
-        Route::get('get-area', [SaleController::class, 'getArea'])->name('sales.getArea');
     });
 
     //Quotations

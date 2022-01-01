@@ -44,9 +44,36 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="">To Warehouse</label>
-                                    <select name="warehouse_id" id="" required="required"
-                                        class="form-control input-tip select">
+                                    <label for="warehouse_id">From Warehouse</label>
+                                    <select name="warehouse_id" id="warehouse_id" required="required"
+                                        class="form-control input-tip select" onChange="getwarehouse()">
+                                        @if (Session::has('order_warehouse_supplier'))
+                                            @foreach (Session::get('order_warehouse_supplier') as $key => $value)
+                                                @php
+                                                    $warehouse = Session::get('order_warehouse_supplier');
+                                                    $warehouse_id = $warehouse['warehouse_id'];
+                                                @endphp @foreach ($warehouses as $item)
+                                                    @if ($warehouse_id == $item->id)
+                                                        <option value="{{ $warehouse_id }}">
+                                                            {{ $item->name }}</option>
+                                                    @endif
+                                                @endforeach @endforeach @else
+                                            <option value="">Select Warehouse</option>
+                                            @foreach ($warehouses as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                </option>
+                                            @endforeach
+                                        @endif
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="to_warehouse_id">To Warehouse</label>
+                                    <select name="to_warehouse_id" id="to_warehouse_id" required="required"
+                                        class="form-control">
+                                        <option value="">Select Warehouse</option>
                                         @foreach ($warehouses as $warehouse)
                                             <option value="{{ $warehouse->id }}">{{ $warehouse->name }}</option>
                                         @endforeach
@@ -68,38 +95,7 @@
                                 </div>
                             </div>
                             <div class="clearfix"></div>
-                            <div class="col-md-12">
-                                <div class="panel panel-warning">
-                                    <div class="panel-heading">Please select these before adding any product</div>
-                                    <div class="panel-body" style="padding: 5px;">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="warehouse_id">From Warehouse</label>
-                                                <select name="warehouse_id" id="warehouse_id" required="required"
-                                                    class="form-control input-tip select">
-                                                    @if (Session::has('order_warehouse_supplier'))
-                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
-                                                            @php
-                                                                $warehouse = Session::get('order_warehouse_supplier');
-                                                                $warehouse_id = $warehouse['warehouse_id'];
-                                                            @endphp @foreach ($warehouses as $item)
-                                                                @if ($warehouse_id == $item->id)
-                                                                    <option value="{{ $warehouse_id }}">
-                                                                        {{ $item->name }}</option>
-                                                                @endif
-                                                            @endforeach @endforeach @else
-                                                        <option value="">Select Warehouse</option>
-                                                        @foreach ($warehouses as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                            </option>
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                
                             <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
                                 <div class="well well-sm">
                                     <div class="form-group" style="margin-bottom:0;">
@@ -138,9 +134,10 @@
                                             class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                             <thead>
                                                 <tr>
-                                                    <th class="col-md-4">Product (Code - Name)</th>
+                                                    <th class="col-md-2">Product (Code - Name)</th>
                                                     <th class="col-md-2">SKU</th>
-                                                    <th class="col-md-1">Quantity</th>
+                                                    <th class="col-md-2">Quantity</th>
+                                                    <th class="col-md-2">Available Quantity</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -151,6 +148,7 @@
                                                 $disc = 0;
                                                 $s_total = 0;
                                                 $total_tax = 0;
+                                                $quantity = 0;
                                             @endphp @if (Session::has('cart_purchase_list'))
                                                     @php $cart_quantity = 1; @endphp @foreach (Session::get('cart_purchase_list') as $key => $value)
                                                         @php
@@ -221,12 +219,11 @@
                                                                     id="quantity_{{ $product_id }}"
                                                                     class="form-control">
                                                             </th>
-                                                            {{-- <th class="col-md-1"
-                                                                id="discount_{{ $product_id }}">{{ $discount }}
-                                                                <input type="hidden" name="discount"
-                                                                    value="{{ $discount }}">
+                                                            <th class="col-md-4">{{ $quantity }}
+                                                                <input type="hidden" value="{{ $quantity }}"
+                                                                    name="quantity">
                                                             </th>
-                                                            <th class="col-md-1" id="tax_{{ $product_id }}">
+                                                            {{-- <th class="col-md-1" id="tax_{{ $product_id }}">
                                                                 {{ $tax_value }}({{ $product_tax_rate }})
                                                                 <input type="hidden" name="tax_value"
                                                                     value=" {{ $tax_value }}">
@@ -252,6 +249,7 @@
                                                         $s_total = 0;
                                                         $total_tax = 0;
                                                         $cart_quantity = 0;
+                                                        $quantity = 0;
                                                     @endphp
                                                 @endif
                                             </tbody>
@@ -264,15 +262,15 @@
                                                             value="{{ $pr }}">
                                                     </th> --}}
                                                     {{-- <th class="text-right">{{ $offer_pr }}</th> --}}
-                                                    <th class="text-center">{{ $qty }}
+                                                    <th class="text-left">{{ $qty }}
                                                         <input type="hidden" name="quantity1"
                                                             value="{{ $qty }}">
                                                     </th>
-                                                    {{-- <th class="text-right">{{ $disc }}
-                                                        <input type="hidden" name="discounts"
-                                                            value="{{ $disc }}">
+                                                   <th class="text-left">{{ $quantity }}
+                                                        <input type="hidden" name="quantity"
+                                                            value="{{ $quantity }}">
                                                     </th>
-                                                    <th class="text-right">{{ $total_tax }}
+                                                     {{-- <th class="text-right">{{ $total_tax }}
                                                         <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                     </th>
                                                     <th class="text-right">{{ $s_total }}
@@ -543,6 +541,7 @@
                             <th class="col-md-4">${response.name}</th>
                             <th class="col-md-1">${response.sku}</th>
                             <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                            <th class="col-md-1">${response.quantity}</th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
                             style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -576,7 +575,7 @@
             type: "get",
             url: '{{ URL::route('admin.transfer.details') }}',
             data: {
-                id: id,
+                product_id: id,
                 warehouse_id: warehouse_id,
                 sale_quantity: quantity
             },
@@ -626,5 +625,30 @@
             return false;
         }
     }
+
+    function getwarehouse() {
+            var warehouse_id = $('#warehouse_id').val();
+            // console.log(warehouse_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.transfer.details') }}",
+                data: {
+                    warehouse_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.districts);
+                    var ht = `<select class="form-control" id="to_warehouse_id" name="to_warehouse_id">
+                        <option value="">Selecet Warehouse</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                        $('#district').html(ht);
+                        
+                }
+            });
+        }
 </script>
 @endpush
