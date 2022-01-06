@@ -13,6 +13,9 @@
 					<li id="products_add">
 						<a class="submenu" href="{{route('admin.products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
 					</li>
+					<li id="products_add">
+						<a class="submenu" href="{{route('admin.group-products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Group Products</span> </a>
+					</li>
 					<li id="products_import_csv">
 						<a class="submenu" href="#"> <i class="fa fa-file-text"></i> <span class="text"> Import Products</span> </a>
 					</li>
