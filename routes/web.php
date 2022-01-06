@@ -139,6 +139,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Transfer
     Route::resource('transfer', TransferController::class);
     Route::get('transfer-details', [TransferController::class,'transfer_details'])->name('transfer.details');
+    Route::get('transfer-towarehouse', [TransferController::class,'transfer_towarehouse'])->name('transfer.towarehouse');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -207,8 +208,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
    
     // Returns
         Route::resource('returns', ReturnController::class);
-        Route::get('search-order', [ReturnController::class, 'search_order'])->name('product.search_order');
-        Route::get('search-order-details', [ReturnController::class, 'search_order_details'])->name('product.search_order_details');
+        Route::get('return-order', [ReturnController::class, 'return_order'])->name('product.return_order');
+        Route::get('return-order-details', [ReturnController::class, 'return_order_details'])->name('product.return_order_details');
     
         // Frontend
     Route::group(['prefix' => 'frontend'], function () {

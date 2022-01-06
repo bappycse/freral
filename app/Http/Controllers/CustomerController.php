@@ -167,6 +167,7 @@ class CustomerController extends Controller
             return response()->json($data);
         }
     }
+    
     public function getArea(Request $request)
     {
         if ($request->ajax()) {

@@ -67,32 +67,6 @@
                         
                      </thead>
                      <tfoot class="dtFilter">
-                        <tr class="active">
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-1" class="dtFilter-filter-wrapper">
-                                 <input type="text" id="dtFilter-filter--TOData-1" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Date (yyyy-mm-dd)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '1');"><button type="button" id="dtFilter-filter--TOData-1-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '1', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-2" class="dtFilter-filter-wrapper">
-                                 <input type="text" id="dtFilter-filter--TOData-2" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Reference No]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '2');"><button type="button" id="dtFilter-filter--TOData-2-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '2', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-3" class="dtFilter-filter-wrapper">
-                                 <input type="text" id="dtFilter-filter--TOData-3" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (From)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '3');"><button type="button" id="dtFilter-filter--TOData-3-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '3', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-4" class="dtFilter-filter-wrapper">
-                                 <input type="text" id="dtFilter-filter--TOData-4" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Warehouse (To)]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '4');"><button type="button" id="dtFilter-filter--TOData-4-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '4', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div class="text-right">0.00</div>
-                           </th>
-                           <th rowspan="1" colspan="1">
-                              <div id="dtFilter-filter-wrapper--TOData-8" class="dtFilter-filter-wrapper"><input type="text" id="dtFilter-filter--TOData-8" class="dtFilter-filter input-xs" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);" placeholder="[Status]" filter_match_mode="contains" onkeyup="dtFilter.textKeyUP('-TOData', '8');"><button type="button" id="dtFilter-filter--TOData-8-reset" onmousedown="dtFilter.stopPropagation(event);" onclick="dtFilter.stopPropagation(event);dtFilter.textKeyUP('-TOData', '8', 'clear'); return false;" class="dtFilter-filter-reset-button">x</button></div>
-                           </th>
-                           <th style="min-width:30px; width: 30px; text-align: center;" rowspan="1" colspan="1"><i class="fa fa-chain"></i></th>
-                           <th style="width:100px; text-align: center;" rowspan="1" colspan="1">Actions</th>
-                        </tr>
                      </tfoot>
                      <tbody role="alert" aria-live="polite" aria-relevant="all">
                         @foreach ($transfer as $transfers)
@@ -125,171 +99,153 @@
                               </div>
                            </td>
                         </tr>
-                        
                         @endforeach
                      </tbody>
                   </table>
                </div>
             </div>
         </div>
-        <div class="box-content">
-            <div class="row">
-                <div class="col-lg-12">
-                    <p class="introtext">Please use the table below to navigate or filter the results. You can download
-                        the table as excel and pdf.</p>
-                    <div class="table-responsive">
-                        <div id="TOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                            <table id="example" cellpadding="0" cellspacing="0" border="0"
-                                class="table table-bordered table-condensed table-hover table-striped dataTable"
-                                aria-describedby="TOData_info">
-                                <thead>
-                                    <tr class="active" role="row">
-                                        <th style="width: 145px;">Date</th>
-                                        <th style="width: 153px;">Reference No</th>
-                                        <th style="width: 154px;">Warehouse (From)</th>
-                                        <th style="width: 155px;">Warehouse (To)</th>
-                                        <th style="width: 145px;">Total</th>
-                                        <th style="width: 150px;">Product Tax</th>
-                                        <th style="width: 98px;">Grand Total</th>
-                                        <th style="width: 42px;">Status</th>
-                                        <th style="min-width: 30px; width: 18px; text-align: center;"><i
-                                                class="fa fa-chain"></i></th>
-                                        <th style="width: 50px;">Actions</th>
-                                    </tr>
-
-                                </thead>
-                                <tfoot class="dtFilter">
-                                    <tr class="active">
-                                        <th rowspan="1" colspan="1">
-
-                                        </th>
-                                        <th rowspan="1" colspan="1">
-
-                                        <th rowspan="1" colspan="1">
-
-                                        </th>
-                                        <th rowspan="1" colspan="1">
-
-                                        <th rowspan="1" colspan="1">
-                                            <div class="text-right">2,565,594.00</div>
-                                        </th>
-                                        <th rowspan="1" colspan="1">
-                                            <div class="text-right">0.00</div>
-                                        </th>
-                                        <th rowspan="1" colspan="1">
-                                            <div class="text-right">2,565,594.00</div>
-                                        </th>
-                                        <th rowspan="1" colspan="1">
-
-                                        </th>
-                                        <th style="min-width:30px; width: 30px; text-align: center;" rowspan="1"
-                                            colspan="1"><i class="fa fa-chain"></i></th>
-                                        <th style="width:100px; text-align: center;" rowspan="1" colspan="1">Actions</th>
-                                    </tr>
-                                </tfoot>
-                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                    <tr class="transfer_link" id="1741">
-                                        <td>26/09/2021 18:52:00</td>
-                                        <td>TR1738</td>
-                                        <td>Eurasia Supplies (2)</td>
-                                        <td>Shop Eurasia Supplies (3)</td>
-                                        <td>
-                                            <div class="text-right">162,710.00</div>
-                                        </td>
-                                        <td>
-                                            <div class="text-right">0.00</div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-right">162,710.00</div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-center"><span
-                                                    class="row_status label label-success">Completed</span></div>
-                                        </td>
-                                        <td class=""></td>
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="btn-group text-left">
-                                                    <button type="button"
-                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                        data-toggle="dropdown">Actions <span
-                                                            class="caret"></span></button>
-                                                    <ul class="dropdown-menu pull-right" role="menu">
-                                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-file-text-o"></i> Transfer Details</a></li>
-                                                        <li><a href="#"><i class="fa fa-edit"></i> Edit Transfer</a>
-                                                        </li>
-                                                        <li><a href=#"><i class="fa fa-file-pdf-o"></i> Download as PDF</a>
-                                                        </li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-envelope"></i> Email Transfer</a></li>
-                                                        <li><a href="#"><i class="fa fa-print"></i> Print Barcodes</a>
-                                                        </li>
-                                                        <li><a href="#" class="tip po" title=""
-                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' id='a__1741' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                rel="popover"
-                                                                data-original-title="<b>Delete Transfer</b>"><i
-                                                                    class="fa fa-trash-o"></i> Delete Transfer</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="transfer_link" id="1741">
-                                        <td>26/09/2021 18:52:00</td>
-                                        <td>TR1738</td>
-                                        <td>Eurasia Supplies (2)</td>
-                                        <td>Shop Eurasia Supplies (3)</td>
-                                        <td>
-                                            <div class="text-right">162,710.00</div>
-                                        </td>
-                                        <td>
-                                            <div class="text-right">0.00</div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-right">162,710.00</div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-center"><span
-                                                    class="row_status label label-success">Completed</span></div>
-                                        </td>
-                                        <td class=""></td>
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="btn-group text-left">
-                                                    <button type="button"
-                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                        data-toggle="dropdown">Actions <span
-                                                            class="caret"></span></button>
-                                                    <ul class="dropdown-menu pull-right" role="menu">
-                                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-file-text-o"></i> Transfer Details</a></li>
-                                                        <li><a href="#"><i class="fa fa-edit"></i> Edit Transfer</a>
-                                                        </li>
-                                                        <li><a href=#"><i class="fa fa-file-pdf-o"></i> Download as PDF</a>
-                                                        </li>
-                                                        <li><a href="#" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-envelope"></i> Email Transfer</a></li>
-                                                        <li><a href="#"><i class="fa fa-print"></i> Print Barcodes</a>
-                                                        </li>
-                                                        <li><a href="#" class="tip po" title=""
-                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' id='a__1741' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                rel="popover"
-                                                                data-original-title="<b>Delete Transfer</b>"><i
-                                                                    class="fa fa-trash-o"></i> Delete Transfer</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
+    <div class="modal-body" aria-hidden="true">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+        <i class="fa fa-2x">×</i>
+        </button>
+        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;" onclick="window.print();">
+        <i class="fa fa-print"></i> Print            </button>
+        <div class="text-center" style="margin-bottom:20px;">
+           <img src="http://localhost/azanwholesale/assets/uploads/logos/logo2.png" alt="Azan Wholesale">
+        </div>
+        <div class="well well-sm">
+           <div class="row bold">
+              <div class="col-xs-4">Date: 26/09/2021 18:52                        <br>Reference: TR1738                    </div>
+              <div class="col-xs-6 pull-right text-right order_barcodes">
+                 <img src="http://localhost/azanwholesale/admin/misc/barcode/VFIxNzM4/code128/74/0/1" alt="TR1738" class="bcimg">
+                 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEJklEQVR4nO1c267cMAjMVv3/X06fcrSyfOEyMKSHkSp1dx3sTAjGA+3nvu/7aqTjD3sBvxVNPAlNPAlNPAlNPAlNPAlNPAlNPAlNPAlNPAlNPAlNPAlNPAl/rRd+Ph/zpN+C6LcdiVA6m3dn7zR+Z1cCq7jbHk+C2eO9WHmY1ENn14zjdl6sfdPQgBBvDRGIuUa7z++SkCOdYwbv/cA8frcQqUdpPHQ2VvoWSUhD3M8OtFAz88zVGIktiwcyq57lYnymrdXekAEa8TPsPHckZxXLpUA+eAtKEa+NxZosZncdA/QY/8CahUj2Csn82SgR4z0kWELGKgXNBIx49OItnjy+KSspQTN/FCDER2xUllx79VlLYsbG+wqtZpXRSD+f7DHwCuK12Y70TWDiU7VpdSWWeWL47vpspOjxKJEKFcNXNmcP5vTZilIHqBUkD056mKrygr+CeBRO+Xvm3uCO8ZKYu5vCU/rz6ua70mBZWXinh3tqmpoKlPcEqqmCzX73PICwdPK+758/TGjWkJn/h8V4hIZisWep2UrnmMV868OAEi/xGI0KubJnuVlNLRbZ/rFCalaDWvx3jPXUT0/fR4bJFMlgpqXMbmp3o9pYvRu/Wo+W6PIHKGk+7NVkxu+9sT3S8yEeL/UWVHbhsYsgEWHHfICKVPis7RrZoOTxkqduibHPb9aYO7vuv8rjI7IJ7RjpdZ4zwGk8NY+X6uLeEOL1OOk5IuO0XSKPl2ou3riv9fySebwm9/WeQFGxfvwdMY8VKd3CDEh0nxNx2hOyBmmhZtUnc/p+9RlVglvNU1aPf+DJGCwxX2IHVYOVjHuFOvk9zlL5sQJ1WkUCSvzM89CKpHespT0kIstxEy+JiePY8e+S8avvo9+QqKQhdHPd9cF4NkdUdQtdJdMApsdr9G+0/XFMluZCyeM1HmvtT4nybGsXATLshIYabY31GXNd+j0DsT7pekrk8TtoPM1yY1F9NePvu+J3iTz+unTVfK0d61qkdnbrLJvHI3pivNd47Uhqr6h1lYnxyJqtZj0PLAcrD14V46UboRSeCpkXKeokovIkvV6aw1vXg4r1Jfrjs+I5qoKFIJ/2b6C8erc3azrNV1aPjyxaa/NzxBtjOYlT+moioLkRSf+Mt8/mZMeDEjH+ATrrQe8dM+2mTF/NCqfwkdHfsrOn7XjwPlTa/0nmWbi3y8yqOiKzmtfEeI3en/mmWFEqxo+o0qsTsXeUIH5Wi9X2YEr6YzQ13+h6QAnirwtT0TrVciVaT9ZbVob4EajswWMn8lBflniEhu/NQiR9QvQKVIbks9PPrZIxawMv+3+SIeeRemnmQygbar5h8eiMWq2rOZYlC/92lDq5/iY08SQ08SQ08SQ08SQ08SQ08SQ08SQ08SQ08SQ08SQ08SQ08ST8AwQsh/mqWFEzAAAAAElFTkSuQmCC" alt="http://localhost/azanwholesale/admin/transfers/view/1741" class="qrimg">                    
+              </div>
+              <div class="clearfix"></div>
+           </div>
+           <div class="clearfix"></div>
+        </div>
+        <div class="row">
+           <div class="col-xs-6">
+              To:<br>
+              <h3 style="margin-top:10px;">Shop Eurasia Supplies ( 3 )</h3>
+              <p></p>
+              <p>Gulshan Shopping Center Gulshan Dhaka&nbsp;</p>
+              <p></p>
+              <p><br></p>
+           </div>
+           <div class="col-xs-6">
+              From:
+              <h3 style="margin-top:10px;">Eurasia Supplies ( 2 )</h3>
+              <p></p>
+              <p>DOHS Mohakhali Dhaka</p>
+              <p></p>
+              <p><br></p>
+           </div>
+        </div>
+        <div class="table-responsive">
+           <table class="table table-bordered table-hover table-striped order-table">
+              <thead>
+                 <tr>
+                    <th style="text-align:center; vertical-align:middle;">No.</th>
+                    <th style="vertical-align:middle;">Description</th>
+                    <th style="text-align:center; vertical-align:middle;">Quantity</th>
+                    <th style="text-align:center; vertical-align:middle;">Unit Cost</th>
+                    <th style="text-align:center; vertical-align:middle;">Tax</th>
+                    <th style="text-align:center; vertical-align:middle;">Subtotal</th>
+                 </tr>
+              </thead>
+              <tbody>
+                 <tr>
+                    <td style="text-align:center; width:25px;">1</td>
+                    <td style="text-align:left;">
+                       5028197911096 - The Body Shop Japanese Charry Blossom Strawberry Kiss Body Mist 100ml                                                            
+                    </td>
+                    <!-- td style="text-align:center; width:80px; ">12.00 1</td -->
+                    <td style="text-align:center; width:80px; ">12 (Pcs)</td>
+                    <td style="width: 100px; text-align:right; vertical-align:middle;">780.00</td>
+                    <td style="width: 80px; text-align:right; vertical-align:middle;"> 0.00</td>
+                    <td style="width:100px; text-align:right; vertical-align:middle;">9,360.00</td>
+                 </tr>
+                 <tr>
+                    <td style="text-align:center; width:25px;">51</td>
+                    <td style="text-align:left;">
+                       5028197283483 - The Body Shop Spa of the World™ Balkan Juniper Bath &amp; Shower Gel 250ml                                                            
+                    </td>
+                    <!-- td style="text-align:center; width:80px; ">1.00 1</td -->
+                    <td style="text-align:center; width:80px; ">1 (Pcs)</td>
+                    <td style="width: 100px; text-align:right; vertical-align:middle;">590.00</td>
+                    <td style="width: 80px; text-align:right; vertical-align:middle;"> 0.00</td>
+                    <td style="width:100px; text-align:right; vertical-align:middle;">590.00</td>
+                 </tr>
+              </tbody>
+              <tfoot>
+                 <tr>
+                    <td colspan="4" style="text-align:right;">Total                                (BDT)
+                    </td>
+                    <td style="text-align:right;">
+                       0.00                            
+                    </td>
+                    <td style="text-align:right;">
+                       162,710.00                            
+                    </td>
+                 </tr>
+                 <tr>
+                    <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount                                (BDT)
+                    </td>
+                    <td style="text-align:right; font-weight:bold;">162,710.00</td>
+                 </tr>
+              </tfoot>
+           </table>
+        </div>
+        <div class="row">
+           <div class="col-xs-12">
+           </div>
+           <div class="col-xs-4 pull-left">
+              <p>Created by: Jasim Uddin </p>
+              <p>Updated by: Jasim Uddin </p>
+              <p>&nbsp;</p>
+              <hr>
+              <p>Stamp &amp; Signature</p>
+           </div>
+           <div class="col-xs-4 col-xs-offset-1 pull-right">
+              <p>Received by: </p>
+              <p>&nbsp;</p>
+              <p>&nbsp;</p>
+              <hr>
+              <p>Stamp &amp; Signature</p>
+           </div>
+        </div>
+        <div class="buttons">
+           <div class="btn-group btn-group-justified">
+              <div class="btn-group">
+                 <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+                 <i class="fa fa-envelope-o"></i>
+                 <span class="hidden-sm hidden-xs">Email</span>
+                 </a>
+              </div>
+              <div class="btn-group">
+                 <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                 <i class="fa fa-download"></i>
+                 <span class="hidden-sm hidden-xs">PDF</span>
+                 </a>
+              </div>
+              <div class="btn-group">
+                 <a href="http://localhost/azanwholesale/admin/transfers/edit/1741" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                 <i class="fa fa-edit"></i>
+                 <span class="hidden-sm hidden-xs">Edit</span>
+                 </a>
+              </div>
+              <div class="btn-group">
+                 <a href="#" class="tip btn btn-danger bpo" title="" data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>" data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+                 <i class="fa fa-trash-o"></i>
+                 <span class="hidden-sm hidden-xs">Delete</span>
+                 </a>
+              </div>
+           </div>
+        </div>
+     </div>
 @endsection
 @push('scripts')
     <script>

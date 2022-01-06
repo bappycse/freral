@@ -75,6 +75,11 @@ class CreateProductReturnsTable extends Migration
             $table->string('payment_term')->nullable();
             // $table->tinyInteger('order_status')->default(1)->comment('pending=1, complete=2, cancel=0');
 
+            $table->string('order_status')->nullable();
+            $table->longText('sale_note')->nullable();
+            $table->longText('staff_note')->nullable();
+            $table->date('order_date')->nullable();
+
             $table->string('reson_for_cancellation')->nullable();//n
             $table->string('terms_and_condition')->nullable();//n
             $table->string('transaction_id')->nullable();

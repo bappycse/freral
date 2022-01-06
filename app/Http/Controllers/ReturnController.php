@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Product;
-use App\Models\ProductOrder;
+use Illuminate\Support\Str;
 use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
@@ -22,7 +22,8 @@ class ReturnController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.returns.index');
+        $returns = ProductReturn::all();
+        return view('admin.pages.returns.index', compact('returns'));
     }
 
     /**
@@ -71,8 +72,8 @@ class ReturnController extends Controller
 
 
        $products = Session::get('cart_product_list');
-       // return $products;
-       $product_items = [];
+    //    return $products;
+            $product_items = [];
        foreach ($products as $product) {
            $product_item = [
                'product_id' => $product['product_id'],
@@ -104,10 +105,11 @@ class ReturnController extends Controller
        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
        // }
 
-        return $product_order = [
+        $product_order = [
            'customer_id' => $request->customer_id,
            'biller_id' => Auth::user()->id,
            'warehouse_id' => $request->warehouse_id,
+           'order_no' => Str::random(10),
 
         //    'division_id' => $customer_details->division_id,
         //    'district_id' => $customer_details->district_id,
@@ -153,7 +155,7 @@ class ReturnController extends Controller
            'sale_note' => $request->sale_note,
            'staff_note' => $request->staff_note,
 
-           'product_items' =>$product_items
+        //    'product_items' =>$product_items
            
 
        ];
@@ -162,7 +164,7 @@ class ReturnController extends Controller
         $created_order->product_return_item()->createMany($product_items);
         $request->session()->forget('cart_product_list');
         $request->session()->forget('order_warehouse_customer');
-        return redirect()->back()->with('success','Product Sale Successfully!!!');
+        return redirect()->back()->with('success','Product Return Successfully!!!');
     }
 
     /**
@@ -211,7 +213,7 @@ class ReturnController extends Controller
     }
 
 
-    public function search_order(Request $request)
+    public function return_order(Request $request)
     {
         $products = [];
         $search_result = $request->term;
@@ -232,7 +234,7 @@ class ReturnController extends Controller
         return  response()->json($results);
     }
 
-    public function search_order_details(Request $request)
+    public function return_order_details(Request $request)
     {
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
@@ -387,5 +389,7 @@ class ReturnController extends Controller
             
         }
     }
+
+    
     
 }

@@ -22,6 +22,16 @@ class ProductReturn extends Model
         return $this->belongsTo(Product::class, 'product_id');
     }
 
+    public function user(): BelongsTo
+    {
+       return $this->belongsTo(User::class,'biller_id');
+    }
+    
+    public function customer(): BelongsTo
+    {
+       return $this->belongsTo(Customer::class,'customer_id');
+    }
+
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');

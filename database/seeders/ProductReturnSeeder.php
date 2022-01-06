@@ -15,7 +15,7 @@ class ProductReturnSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('purchases')->insert([
+        DB::table('product_returns')->insert([
             'order_no'=> Str::random(10),
             'customer_id' =>1,
             'warehouse_id' =>1,
@@ -51,6 +51,10 @@ class ProductReturnSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
+            'order_status' =>'Complete',
+            'sale_note' =>1,
+            'staff_note' =>1,
+            'order_date' =>'2022-01-03',
 
             'payment_status' =>1,
             'process_by' =>1,
@@ -58,7 +62,7 @@ class ProductReturnSeeder extends Seeder
             'updated_by' => 1,
         ]);
 
-        DB::table('purchases')->insert([
+        DB::table('product_returns')->insert([
             'order_no'=> Str::random(10),
             'customer_id' =>1,
             'warehouse_id' =>1,
@@ -94,6 +98,10 @@ class ProductReturnSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
+            'order_status' =>'Complete',
+            'sale_note' =>1,
+            'staff_note' =>1,
+            'order_date' =>'2022-01-03',
 
             'payment_status' =>1,
             'process_by' =>1,
@@ -101,7 +109,7 @@ class ProductReturnSeeder extends Seeder
             'updated_by' => 1,
         ]);
 
-        DB::table('purchases')->insert([
+        DB::table('product_returns')->insert([
             'order_no'=> Str::random(10),
             'customer_id' =>1,
             'warehouse_id' =>1,
@@ -137,6 +145,10 @@ class ProductReturnSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
+            'order_status' =>'Complete',
+            'sale_note' =>1,
+            'staff_note' =>1,
+            'order_date' =>'2022-01-03',
 
             'payment_status' =>1,
             'process_by' =>1,
