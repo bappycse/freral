@@ -14,17 +14,18 @@ class ProductReturnItemSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('purchases')->insert([
+        DB::table('product_return_items')->insert([
             'product_id' =>1,
+            'customer_id' =>1,
+            'product_id' =>1,
+            'brand_id' =>1,
             'product_return_id' =>1,
             'warehouse_id' =>1,
-            'product_unit_id' =>1,
             'tax_rate_id' =>1,
             'note' =>'abc',
             'staff_note' =>'abc',
             
             'serial_no' => 1,
-            'reference_no' =>1234,
             'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
             'product_type'=>1,
             'product_sku'=>'sdijfoijo5468',
@@ -45,17 +46,17 @@ class ProductReturnItemSeeder extends Seeder
             'updated_by' => 1,
         ]);
 
-        DB::table('purchases')->insert([
+        DB::table('product_return_items')->insert([
             'product_id' =>1,
+            'customer_id' =>2,
+            'brand_id' =>1,
             'product_return_id' =>1,
             'warehouse_id' =>1,
-            'product_unit_id' =>1,
             'tax_rate_id' =>1,
             'note' =>'abc',
             'staff_note' =>'abc',
             
             'serial_no' => 1,
-            'reference_no' =>1234,
             'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
             'product_type'=>1,
             'product_sku'=>'sdijfoijo5468',
@@ -76,17 +77,17 @@ class ProductReturnItemSeeder extends Seeder
             'updated_by' => 1,
         ]);
 
-        DB::table('purchases')->insert([
+        DB::table('product_return_items')->insert([
             'product_id' =>1,
+            'customer_id' =>1,
+            'brand_id' =>1,
             'product_return_id' =>1,
             'warehouse_id' =>1,
-            'product_unit_id' =>1,
             'tax_rate_id' =>1,
             'note' =>'abc',
             'staff_note' =>'abc',
             
             'serial_no' => 1,
-            'reference_no' =>1234,
             'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
             'product_type'=>1,
             'product_sku'=>'sdijfoijo5468',

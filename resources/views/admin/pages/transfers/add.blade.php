@@ -34,25 +34,19 @@
                                     <div class="alert alert-danger">{{ $message }}</div>@enderror
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="reference_no">Reference No</label>
-                                    <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                        id="reference_no">@error('reference_no')
-                                    <div class="alert alert-danger">{{ $message }}</div>@enderror
-                                </div>
-                            </div>
+                            
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="warehouse_id">From Warehouse</label>
                                     <select name="warehouse_id" id="warehouse_id" required="required"
-                                        class="form-control input-tip select" onChange="getwarehouse()">
+                                        class="form-control input-tip select" onChange="getWarehouse()">
                                         @if (Session::has('order_warehouse_supplier'))
                                             @foreach (Session::get('order_warehouse_supplier') as $key => $value)
                                                 @php
                                                     $warehouse = Session::get('order_warehouse_supplier');
                                                     $warehouse_id = $warehouse['warehouse_id'];
-                                                @endphp @foreach ($warehouses as $item)
+                                                @endphp 
+                                                @foreach ($warehouses as $item)
                                                     @if ($warehouse_id == $item->id)
                                                         <option value="{{ $warehouse_id }}">
                                                             {{ $item->name }}</option>
@@ -71,13 +65,26 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="to_warehouse_id">To Warehouse</label>
-                                    <select name="to_warehouse_id" id="to_warehouse_id" required="required"
-                                        class="form-control">
+                                    <span id="to_warehouse_1">
+                                    <select class="form-control" name="to_warehouse_id">
                                         <option value="">Select Warehouse</option>
-                                        @foreach ($warehouses as $warehouse)
+                                        {{-- @foreach ($warehouses as $warehouse)
                                             <option value="{{ $warehouse->id }}">{{ $warehouse->name }}</option>
-                                        @endforeach
+                                        @endforeach --}}
+                                       
                                     </select>
+                                    </span>
+                                    <span id="to_warehouse_2">
+
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="reference_no">Reference No</label>
+                                    <input type="text" name="reference_no" value="" class="form-control input-tip"
+                                        id="reference_no">@error('reference_no')
+                                    <div class="alert alert-danger">{{ $message }}</div>@enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -631,26 +638,27 @@
         }
     }
 
-    function getwarehouse() {
+    function getWarehouse() {
             var warehouse_id = $('#warehouse_id').val();
-            // console.log(warehouse_id); 
+            // alert(warehouse_id); 
             $.ajax({
                 type: "get",
-                url: "{{ route('admin.transfer.details') }}",
+                url: '{{ URL::route('admin.transfer.towarehouse') }}',
                 data: {
-                    warehouse_id
+                    warehouse_id: warehouse_id
                 },
                 dataType: "json",
                 success: function(response) {
-                    // console.log(response.districts);
+                    console.log(response);
                     var ht = `<select class="form-control" id="to_warehouse_id" name="to_warehouse_id">
                         <option value="">Selecet Warehouse</option>`;
-                    $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                    $.each(response.warehouse, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
                         // console.log(value);
                     });
                     ht += `</select>`;
-                        $('#district').html(ht);
+                        $('#to_warehouse_1').hide();
+                        $('#to_warehouse_2').html(ht);
                         
                 }
             });

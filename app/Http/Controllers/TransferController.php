@@ -89,11 +89,13 @@ class TransferController extends Controller
            ];
            array_push($purchase_items, $product_item);
        }
+    //    return $request->to_warehouse_id;
 
       $product_purchase = [
          
            'biller_id' => Auth::user()->id,
            'warehouse_id' => $request->warehouse_id,
+           'to_warehouse_id' => $request->to_warehouse_id,
 
            'tax_rate_id' => $request->taxes_id,
            'taxes_value' => $taxes_value,
@@ -319,6 +321,13 @@ class TransferController extends Controller
 
         }
 
+    }
+
+    public function transfer_towarehouse(Request $request)
+    {
+        // return $request->warehouse_id;
+        $data['warehouse']  = Warehouse::where('id', '!=', $request->warehouse_id)->get();
+        return response()->json($data);
     }
 
     

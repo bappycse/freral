@@ -3,7 +3,7 @@
     <div class="col-sm-12 col-md-12">
         <ul class="breadcrumb">
             <li><a href="#">Home</a></li>
-            <li class="active">Add Sales</li>
+            <li class="active">Add Return</li>
             <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                     15:11 )</span> </li>
         </ul>
@@ -11,7 +11,7 @@
 </div>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Return</h2>
     </div>
     <div class="box-content">
         <div class="row">
@@ -390,8 +390,8 @@
 
                                     <select name="sale_status" required="required"
                                         class="form-control input-tip select">
-                                        <option value="1">Pending</option>
-                                        <option value="2">Completed</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Completed">Completed</option>
                                     </select>
                                     <small class="help-block" data-bv-validator="notEmpty"
                                         data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
@@ -860,7 +860,7 @@
         source: function(request, response) {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.search_product') }}',
+                url: '{{ URL::route('admin.product.return_order') }}',
                 data: {
                     term: request.term
                 },
@@ -892,7 +892,7 @@
             var customer_id = $('#customer_id').val();
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.search_product_details') }}',
+                url: '{{ URL::route('admin.product.return_order_details') }}',
                 data: {
                     id: product_id,
                     warehouse_id: warehouse_id,
