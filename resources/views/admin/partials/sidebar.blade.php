@@ -39,7 +39,7 @@
 			<li class="">
 				<a class="dropmenu" href="#"> <i class="fa fa-heart"></i> <span class="text"> Sales</span> <span class="chevron closed"></span> </a>
 				<ul style="{{ request()->is('admin/sales*')  ? 'display: block' : 'display: none'  }}">
-					<li id="sales_index" class="{{ request()->is('admin/sales/list')  ? 'active' : ''  }}">
+					<li id="sales_index" class="{{ request()->is('admin/sales/list') ||  request()->is('admin/sales/view/'.Request::segment(4)) ? 'active' : ''  }}">
 						<a class="submenu" href="{{route('admin.sales.index')}}"> <i class="fa fa-list"></i> <span class="text"> List Sales</span> </a>
 					</li>
 					<li id="pos_sales">
@@ -158,38 +158,38 @@
 			</li>
 			<li class="mm_system_settings mm_pos">
 				<a class="dropmenu " href=""> <i class="fa fa-cog"></i><span class="text"> Settings </span> <span class="chevron opened"></span> </a>
-				<ul style="{{ request()->is('admin/settings/system_settings*') ? 'display: block' : 'display: none'  }}">
+				<ul style="{{ request()->is('admin/settings*')  ? 'display: block' : 'display: none'  }}">
 					<li id="system_settings_index" class="{{ request()->is('admin/settings/system_settings')  ? 'active' : ''  }}">
 						<a href="{{route('admin.system_settings')}}"> <i class="fa fa-cogs"></i><span class="text"> System Settings</span> </a>
 					</li>
-					<li id="system_settings_index">
+					<li id="system_settings_index" class="{{ request()->is('admin/settings/coupon')  ? 'active' : ''  }}">
 						<a href="{{ route('admin.coupon.index') }}"> <i class="fa fa-tag"></i><span class="text"> Coupon</span> </a>
 					</li>
 					<li id="pos_settings">
-						<a href="admin/pos/settings"> <i class="fa fa-th-large"></i><span class="text"> POS Settings</span> </a>
+						<a href=""> <i class="fa fa-th-large"></i><span class="text"> POS Settings</span> </a>
 					</li>
-					<li id="promos_index">
+					<li id="promos_index" class="{{request()->is('admin/settings/promo')  ? 'active' : ''  }}">
 						<a href="{{route('admin.promo.index')}}"> <i class="fa fa-cogs"></i><span class="text"> Promos</span> </a>
 					</li>
 					<li id="pos_printers">
-						<a href="admin/pos/printers"> <i class="fa fa-print"></i><span class="text"> List Printers</span> </a>
+						<a href="#"> <i class="fa fa-print"></i><span class="text"> List Printers</span> </a>
 					</li>
 					<li id="pos_add_printer">
-						<a href="admin/pos/add_printer"> <i class="fa fa-plus-circle"></i><span class="text"> Add Printer</span> </a>
+						<a href="#"> <i class="fa fa-plus-circle"></i><span class="text"> Add Printer</span> </a>
 					</li>
-					<li id="system_settings_change_logo">
+					<li id="system_settings_change_logo" class="{{request()->is('admin/settings/logo')  ? 'active' : ''  }}">
 						<a href="{{route('admin.logo.index')}}"> <i class="fa fa-upload"></i><span class="text"> Change Logo</span> </a>
 					</li>
-					<li id="system_settings_currencies">
+					<li id="system_settings_currencies"  class="{{request()->is('admin/settings/currencies')  ? 'active' : ''  }}">
 						<a href="{{route('admin.currencies.index')}}"> <i class="fa fa-money"></i><span class="text"> Currencies</span> </a>
 					</li>
-					<li id="system_settings_customer_groups">
+					<li id="system_settings_customer_groups" class="{{request()->is('admin/settings/customer_groups')  ? 'active' : ''  }}">
 						<a href="{{route('admin.customer_groups.index')}}"> <i class="fa fa-chain"></i><span class="text"> Customer Groups</span> </a>
 					</li>
 					<li id="system_settings_price_groups">
-						<a href="admin/system_settings/price_groups"> <i class="fa fa-dollar"></i><span class="text"> Price Groups</span> </a>
+						<a href="#"> <i class="fa fa-dollar"></i><span class="text"> Price Groups</span> </a>
 					</li>
-					<li id="system_settings_categories">
+					<li id="system_settings_categories" class="{{request()->is('admin/settings/categories')  ? 'active' : ''  }}">
 						<a href="{{route('admin.categories.index')}}"> <i class="fa fa-folder-open"></i><span class="text"> Categories</span> </a>
 					</li>
 					<li id="system_settings_categories">

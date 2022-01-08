@@ -17,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\Traits\ImageUpload;
+use PDF;
 
 class SaleController extends Controller
 {
@@ -66,7 +67,7 @@ class SaleController extends Controller
 
 
         $products = Session::get('cart_product_list');
-        return $products;
+        // return $products;
         $product_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -403,6 +404,17 @@ class SaleController extends Controller
     public function giftCard()
     {
         return view('admin.pages.sales.giftcard');
+    }
+
+    public function generatePDF($id)
+    {
+        {
+            $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
+            view()->share('order_detail',$data);
+            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
+        
+            return $pdf->download('order_ddetail.pdf');
+        }
     }
 
 }

@@ -17,7 +17,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-file"></i>009</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-file"></i>{{ $order_detail->id }}</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -110,9 +110,12 @@
                     <div class="clearfix"></div>
                     <div class="col-xs-7 pull-right">
                         <div class="col-xs-12 text-right order_barcodes">
-                            <img src="" alt="SALE6010" class="bcimg">
-                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF4AAABeCAYAAACq0qNuAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADfElEQVR4nO2d23LDIAxE407+/5fdp86QTLF12WVFovPWBAtMYS2EcI7zPM9Hs5wfdQO+le54Ec/xj+M4KJX8p2bvdSEUb2bTel/e8h7e769HvIjueBHP+yI4MlM4Ik0s6URw2fFR3fVqKorRnlXvLW1g9ENLjQiT1LBGMFoKruzNvhs/v2s/sh+WavyVFHwbLTUitvFqmLYUlBzx53lCPJ6ZHZT9DCU7/htYKjVWdpcRC+W9GkuA7a48oiyalhoR23g13mury5Wp41lTEmWXGW9B2/ijpUbE5YhfNV2zO0czO7PvvJFKRj9sNeK9C58KC6UZW3X8JyFdQFlCtZXtZ3jpePa03CUsvEKeWmpEHGMKX3YUMvNSVnPn+WT3dKUa72ksKllpxurB0lIjAjriUQseywZ0dIRmUwdRMyOVV+MNz2YajQope8uyPLGWGhHmWI1qSqJCyRbJyvjv3namND6iv153LNoOdqp1dhespUZEasRHRhXTX46k8HnLeLiSsWmsBrWKnTUEZbMK3ra11IignYFS7V7tQmoBhfRqrHXe4bk+4lmh8nZaakSYw8LskG8mUhm1ibyXVFiY4dVU1mDLmamRjtV8ANt4NdUWa9a6/j6/XEC9M0vqv6vMYpPt1Xjj7t40wOw/taVGhDsszJ6+rB2iag/59NZf5sQ0ot6RFW6jtw0zWmpEmEd8ZiPbMvI+7eDBHaEFFPpAgUWmMh4FMlMB4R09Hi01MkILqJ2nuWpR5VpAeUFNQ089LG+K7RG11IiQpvAx7bHXFdl7hb0aa9eNbLY8zq5vqRFR5iUS6pQ/1kM0FBbOgJIpxOY1i8zWYkuNCOhb+GbXoCOYyIUeQ2IsNsto/IhKIph1vdNSI6Lkye7Z95WTVr2YTnZXv2HUMyR65isSsm6pESH7xYQrUBvW0fNN3pkT6beSJ7uz9pA2s+2Y0VIjorRXU70ujySmU/gyDUKdzrZcy9gcR9JSI2LpLyawMn5RCbArpU864mdvyZt97i3DuBZFS42IktFJdji3Ql5QyY4fQZxF8qYmWneUMnLVUiNimwUUahcsgjd8PWI6blkFz3mk7GEEdOjYSkuNiJIjPiMR3pAyKnR8Vy6UV8NabCDCwoxQMOvI50hLjYgSv5gQgdm2FfddQuORUqaOwYz0+2oK8vK+mmYdPeJFdMeL6I4X8QvDu05QvWiblQAAAABJRU5ErkJggg=="
-                                alt="" class="qrimg">
+                            @php
+                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                        @endphp
+
+                        {!! $generator->getBarcode('ORD-'. date('Ymd', strtotime($order_detail->created_at)).'-'.$order_detail->id, $generator::TYPE_CODE_128) !!}
+                        {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -147,7 +150,7 @@
 
                                 <tr>
                                     <th>No.</th>
-                                    <th>Description (Code)</th>
+                                    <th>Name</th>
                                     <th>Quantity</th>
                                     <th style="text-align:center; vertical-align:middle;">Serial No</th>
                                     <th style="padding-right:20px;">Unit Price</th>
@@ -166,7 +169,9 @@
                                         <td style="text-align:center; width:40px; vertical-align:middle;">
                                             {{ $loop->iteration }}</td>
                                         <td style="vertical-align:middle;">
-                                            {{ $details->product->sku }} </td>
+                                            {{ $details->product->name }}
+                                            <br>
+                                            <small> SKU: {{ $details->product->sku }} </small> </td>
                                         <td style="width: 100px; text-align:center; vertical-align:middle;">
                                             {{ $details->quantity }}</td>
                                         <td>{{ $details->serial_no }}</td>
