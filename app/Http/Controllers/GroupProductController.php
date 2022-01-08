@@ -44,7 +44,7 @@ class GroupProductController extends Controller
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
-        $m_countries = ManufactureCountry::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
@@ -145,22 +145,6 @@ class GroupProductController extends Controller
                 $request->session()->put('product',  $data);
                 break;
 
-
-            case ('step_4'):
-                $data = $sdata;
-                $data['product_unit_id'] = $request->product_unit_id;
-                $data['weight'] = $request->weight;
-                $data['length'] = $request->length;
-                $data['width'] = $request->width;
-                $data['height'] = $request->height;
-                $data['tax_rate'] = $request->tax_rate;
-                $data['featured'] = $request->featured;
-                $data['hsn_code'] = $request->hsn_code;
-
-                $request->session()->put('product',  $data);
-                // Log::info($sdata);
-                break;
-
             default:
                 $data = NULL;
         }
@@ -181,7 +165,7 @@ class GroupProductController extends Controller
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
         $data['product_exp_date'] = $request->product_exp_date;
-        $data['mfr_part_number'] = $request->mfr_part_number;
+        $data['packaging'] = $request->packaging;
 
         $data['description'] = $request->description;
         $data['short_description'] = $request->short_description;
@@ -233,20 +217,11 @@ class GroupProductController extends Controller
             'shipping_type',
             'flat_rate_value',
 
-            'product_unit_id',
-            'weight',
-            'length',
-            'width',
-            'height',
-            'tax_rate',
-            'featured',
-            'hsn_code',
-
             'visibility',
             'group_display_type',
             'product_created_date',
             'product_exp_date',
-            'mfr_part_number',
+            'packaging',
             'description',
             'short_description',
             'specifications',

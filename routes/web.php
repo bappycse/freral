@@ -34,6 +34,7 @@ use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
+use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/test-query', [TestJoinQueryController::class, 'index']);
 
 
 

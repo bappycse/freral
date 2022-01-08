@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    Add Product
+    Add Products
 @endsection
 @push('styles')
 
@@ -20,7 +20,7 @@
 @endpush
 @section('content')
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Group Product</h2>
         <div class="box-icon">
         </div>
 
@@ -45,11 +45,6 @@
             </li>
             <li>
                 <a class="nav-link" href="#step-4">
-                    Product Unit Information
-                </a>
-            </li>
-            <li>
-                <a class="nav-link" href="#step-5">
                     Product Additional Information
                 </a>
             </li>
@@ -63,7 +58,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
-                            <select class="form-control" name="product_type" onchange="changeProductType()" id="product_type" required>
+                            <select class="form-control" name="product_type" id="product_type" required>
                                 <option value="2">Group</option>
                             </select>
                             <label for="name">Product Name </label>
@@ -76,7 +71,7 @@
                             <span id="slug_error"></span>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                <option value="">Select One</option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
@@ -87,7 +82,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                <option value="">Select One</option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
@@ -101,7 +96,7 @@
                                 <option value="1">Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" name="stock_aleart" id="stock_aleart"
+                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart" id="stock_aleart"
                                 required>
                         </div>
 
@@ -109,7 +104,7 @@
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
 
-                                <option value="">Select Category&hellip;</option>
+                                <option value="" disabled> -----Select Category----- </option>
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -292,49 +287,9 @@
 
 
             <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
-                    {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_4">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label for="unit">Product Unit</label>
-                            <select class="form-control" name="product_unit_id" id="unit" required>
-                                <option value="">Select One</option>
-
-                                @forelse ($product_units as $item)
-                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                @empty
-                                    <option value="">Data Not Found!</option>
-                                @endforelse
-                            </select>
-                            <label for="weight">Weight</label>
-                            <input class="form-control" type="text" name="weight" id="weight" required>
-                            <label for="length">length</label>
-                            <input class="form-control" type="text" name="length" id="length" required>
-                            <label for="width">Width</label>
-                            <input class="form-control" type="text" name="width" id="width" required>
-                            <label for="height">Height</label>
-                            <input class="form-control" type="text" name="height" id="height" required>
-                        </div>
-                        <div class="col-md-6">
-
-
-                            <label for="tax_rate">Tax Rate </label>
-                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate" required>
-                            <label for="featured">Featured</label>
-                            <input class="form-control" type="text" name="featured" id="featured" required>
-                            <label for="hsn_code">HSN Code</label>
-                            <input class="form-control" type="text" name="hsn_code" id="hsn_code" required>
-
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            <div id="step-5" class="tab-pane" role="tabpanel">
                 <form action="{{ route('admin.group-products.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input type="hidden" name="step" value="step_5">
+                    <input type="hidden" name="step" value="step_4">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="row">
@@ -359,9 +314,7 @@
                                         id="product_exp_date">
                                 </div>
                             </div>
-
-                            <label for="mfr_part_number">MFR Part Number</label>
-                            <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                           
                             <label for="packaging">Packaging</label>
                             <input class="form-control" type="text" name="packaging" id="packaging">
 
@@ -432,8 +385,8 @@
                 .addClass('btn btn-info btn-finish disabled')
                 .on('click', function() {
                     //alert('Finish Clicked');
-                    // var result = $('#step-5 form').serialize();
-                    $('#step-5 form').submit();
+                    // var result = $('#step-4 form').serialize();
+                    $('#step-4 form').submit();
 
 
                 });
@@ -535,7 +488,7 @@
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
-                if (window.location.hash.substr(1) === 'step-4') {
+                if (window.location.hash.substr(1) === 'step-3') {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');

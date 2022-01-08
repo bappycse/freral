@@ -31,7 +31,7 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::all();
+        $products = Product::with('brand','categories')->get();
         return view('admin.pages.product.index', compact('products'));
     }
 
@@ -55,7 +55,7 @@ class ProductController extends Controller
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
-        $m_countries = ManufactureCountry::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
@@ -190,6 +190,7 @@ class ProductController extends Controller
         $data['product_created_date'] = $request->product_created_date;
         $data['product_exp_date'] = $request->product_exp_date;
         $data['mfr_part_number'] = $request->mfr_part_number;
+        $data['packaging'] = $request->packaging;
 
         $data['description'] = $request->description;
         $data['short_description'] = $request->short_description;
@@ -255,6 +256,7 @@ class ProductController extends Controller
             'product_created_date',
             'product_exp_date',
             'mfr_part_number',
+            'packaging',
             'description',
             'short_description',
             'specifications',

@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    Add Product
+    Add Products
 @endsection
 @push('styles')
 
@@ -20,7 +20,7 @@
 @endpush
 @section('content')
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Products</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Single Product</h2>
         <div class="box-icon">
         </div>
 
@@ -57,8 +57,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
-                            <select class="form-control" name="product_type" onchange="changeProductType()"
-                                id="product_type" required>
+                            <select class="form-control" name="product_type" id="product_type" required>
                                 <option value="1">Single</option>
                             </select>
                             <label for="name">Product Name </label>
@@ -71,7 +70,7 @@
                             <span id="slug_error"></span>
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
-                                <option value="">Select One</option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
@@ -82,7 +81,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
-                                <option value="">Select One</option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
@@ -96,7 +95,7 @@
                                 <option value="1">Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" name="stock_aleart" id="stock_aleart"
+                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart" id="stock_aleart"
                                 required>
                         </div>
 
@@ -104,7 +103,7 @@
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
 
-                                <option value="">Select Category&hellip;</option>
+                                <option value="" disabled> -----Select Category----- </option>
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -156,7 +155,7 @@
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
-                                <option value="">Select One</option>
+                                <option value="" disabled>Select One</option>
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
