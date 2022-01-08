@@ -390,6 +390,11 @@ class ReturnController extends Controller
         }
     }
 
+    public function return_details()
+    {
+        return view('admin.pages.returns.details');
+    }
+
     
     
 }

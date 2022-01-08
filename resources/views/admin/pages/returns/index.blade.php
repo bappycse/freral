@@ -26,8 +26,9 @@ Product List
                 </a>
                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                    <li>
-                      <a href="http://localhost/azanwholesale/admin/returns/add">
-                      <i class="fa fa-plus-circle"></i> Add Return                            </a>
+                      <a href="{{route('admin.returns.create')}}"><i class="fa fa-plus-circle"></i> 
+                      Add Return
+                     </a>
                    </li>
                    <!-- <li>
                       <a href="#" id="excel" data-action="export_excel">
@@ -113,10 +114,14 @@ Product List
                               <td class=""></td>
                               <td class="">
                                  <div class="text-center">
+                                    
+                                    <a href="{{route('admin.return.details',$return->id)}}" class="tip po" title="" rel="popover" data-original-title="Return Details">
+                                       <i class="fa fa-file"></i>
+                                    </a>
                                     <a href="http://localhost/azanwholesale/admin/returns/edit/246" class="tip" title="" data-original-title="Edit Return">
                                        <i class="fa fa-edit"></i>
                                     </a> 
-                                    <a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/246'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="<b>Delete Return</b>">
+                                    <a href="#" class="tip po" title="" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/246'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover" data-original-title="Delete Return">
                                        <i class="fa fa-trash-o"></i>
                                     </a>
                                  </div>
