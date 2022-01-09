@@ -35,7 +35,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="reference_no">Reference No</label>
-                                    <input type="text" name="reference_no" value="" class="form-control input-tip"
+                                    <input type="text" name="reference_no" value="" class="form-control input-tip" required
                                         id="reference_no"> @error('reference_no')
                                     <div class="alert alert-danger">{{ $message }}</div> @enderror
                                 </div>
