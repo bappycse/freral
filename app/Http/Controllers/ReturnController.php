@@ -175,7 +175,11 @@ class ReturnController extends Controller
      */
     public function show($id)
     {
-        //
+        $return_details = ProductReturn::with(['product_return_item'=>function ($query)
+        {
+           $query->with('product');
+        },'warehouse'])->find($id);
+        return view('admin.pages.returns.details', compact('return_details'));
     }
 
     /**

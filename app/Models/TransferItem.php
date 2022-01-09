@@ -27,16 +27,6 @@ class TransferItem extends Model
         return $this->belongsTo(Product::class, 'product_id');
     }
 
-    public function from_warehouse(): BelongsTo
-    {
-        return $this->belongsTo(Warehouse::class, 'warehouse_id');
-    }
-
-    public function to_warehouse(): BelongsTo
-    {
-        return $this->belongsTo(Warehouse::class, 'to_warehouse_id');
-    }
-
     public function tax_rate(): BelongsTo
     {
         return $this->belongsTo(TaxRate::class, 'tax_rate_id');

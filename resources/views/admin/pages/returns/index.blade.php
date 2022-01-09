@@ -115,7 +115,7 @@ Product List
                               <td class="">
                                  <div class="text-center">
                                     
-                                    <a href="{{route('admin.return.details',$return->id)}}" class="tip po" title="" rel="popover" data-original-title="Return Details">
+                                    <a href="{{route('admin.returns.show',$return->id)}}" class="tip" title="" data-original-title="Return Details">
                                        <i class="fa fa-file"></i>
                                     </a>
                                     <a href="http://localhost/azanwholesale/admin/returns/edit/246" class="tip" title="" data-original-title="Edit Return">

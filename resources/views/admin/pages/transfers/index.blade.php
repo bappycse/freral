@@ -80,9 +80,9 @@
 
                                         <tr class="transfer_link" id="1741">
                                             <td>{{ $transfer->created_at }}</td>
-                                            <td>1111</td>
-                                            <td></td>
-                                            <td></td>
+                                            <td>{{ $transfer->reference_no }}</td>
+                                            <td>{{ $transfer->warehouse->name}}</td>
+                                            <td>{{ $transfer->toWarehouse->name}}</td>
                                             <td>
                                                 <div class="text-right">{{ $transfer->unit_quantity }}</div>
                                             </td>
