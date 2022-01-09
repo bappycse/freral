@@ -25,9 +25,10 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="" enctype="multipart/form-data" method="post"
+                    <form action="{{ route('admin.sales.update',$product_orders->id) }}" enctype="multipart/form-data" method="POST"
                         onSubmit="return checkValue()">
                         @csrf
+                        @method('PATCH')
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
@@ -340,7 +341,7 @@
                                     </div>
                                 </div>
     
-                                {{-- <div class="col-md-4">
+                                <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" class="form-control input-tip select">
@@ -355,7 +356,7 @@
                                         @enderror
                                     </div>
                                 </div>
-     --}}
+    
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>

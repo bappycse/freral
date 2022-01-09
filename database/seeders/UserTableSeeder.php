@@ -19,7 +19,7 @@ class UserTableSeeder extends Seeder
     {
         $user = User::create([
             'name' => 'Jahidul Islam',
-            'email' => 'jahid@gmail.com',
+            'email' => 'jahidiu21111@gmail.com',
             'password' => Hash::make('12345678')
         ]);
         $user1 = User::create([

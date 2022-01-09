@@ -13,6 +13,9 @@
 					<li id="products_add">
 						<a class="submenu" href="{{route('admin.products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
 					</li>
+					<li id="products_add">
+						<a class="submenu" href="{{route('admin.group-products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Group Products</span> </a>
+					</li>
 					<li id="products_import_csv">
 						<a class="submenu" href="#"> <i class="fa fa-file-text"></i> <span class="text"> Import Products</span> </a>
 					</li>
@@ -232,7 +235,7 @@
 								<a class="submenu" href="{{route('admin.districts.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">District</span> </a>
 							</li>
 							<li id="site_logs_index">
-								<a class="submenu " href=""> <i class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
+								<a class="submenu " href="{{route('admin.areas.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
 							</li>
 						</ul>
 					</li>

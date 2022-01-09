@@ -37,10 +37,10 @@ class CreatePurchasesTable extends Migration
             // $table->string('phone')->nullable();
             $table->string('reference_no')->nullable();
             $table->string('company')->nullable();
-            $table->string('order_status')->nullable();
+            $table->tinyInteger('order_status')->default(1)->comment('pending=1, complete=2, cancel=0');
             $table->decimal('grand_total')->nullable();
             $table->decimal('paid')->nullable();
-            $table->string('payment_status')->nullable();
+            $table->tinyInteger('payment_status')->default(1)->comment('pending=1, paid=2, partial=3, due=0');
             
             // $table->longText('address')->nullable();
             // $table->string('country_id')->nullable();

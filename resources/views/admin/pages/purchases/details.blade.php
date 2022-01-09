@@ -19,7 +19,7 @@ Purchase details
             <div class="alerts-con"></div>
             <div class="box">
                 <div class="box-header">
-                    <h2 class="blue"><i class="fa-fw fa fa-file"></i>Purchase Number. 2586</h2>
+                    <h2 class="blue"><i class="fa-fw fa fa-file"></i>{{ $purchase_details->id }}</h2>
 
                     <div class="box-icon">
                         <ul class="btn-tasks">
@@ -70,10 +70,10 @@ Purchase details
                                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">Jasim Uddin</h2>
-                                        Attn: Jasim Uddin
+                                        <h2 class="">{{$purchase_details->supplier->name }}</h2>
+                                        Attn: {{$purchase_details->supplier->name }}
                                         <br> <br>
-                                        <p></p>Tel: <br>Email:
+                                        <p></p>Tel:{{$purchase_details->supplier->phone }} <br>Email:{{$purchase_details->supplier->email }}
                                     </div>
                                     <div class="clearfix"></div>
                                 </div>
@@ -82,9 +82,9 @@ Purchase details
                                     <div class="col-xs-2"><i class="fa fa-3x fa-truck padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">Azan Wholesale</h2>
-                                        Eurasia Supplies
-                                        <p>DOHS Mohakhali Dhaka</p><br>
+                                        <h2 class="">{{$purchase_details->warehouse->name}}</h2>
+                                        {{$purchase_details->supplier->company }}
+                                        <p>{{$purchase_details->supplier->address }}, {{$purchase_details->supplier->city }}, {{$purchase_details->supplier->state }},{{$purchase_details->supplier->postal }}</p><br>
                                     </div>
                                     <div class="clearfix"></div>
 
@@ -95,10 +95,27 @@ Purchase details
                                     <div class="col-xs-2"><i
                                             class="fa fa-3x fa-file-text-o padding010 text-muted"></i></div>
                                     <div class="col-xs-10">
-                                        <h2 class="">Reference: PO2478</h2>
-                                        <p style="font-weight:bold;">Date: 27/09/2021 12:17</p>
-                                        <p style="font-weight:bold;">Status: Received</p>
-                                        <p style="font-weight:bold;">Payment Status: Pending</p>
+                                        <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
+                                        <p style="font-weight:bold;">Date: {{ $purchase_details->order_date }}</p>
+                                        <p style="font-weight:bold;">Status: 
+                                            @if ($purchase_details->order_status == 1)
+                                                Pending
+                                            @elseif($purchase_details->order_status ==2)
+                                               Complete 
+                                               @else
+                                               Cancel 
+                                            @endif
+                                        </p>
+                                        <p style="font-weight:bold;">Payment Status:  
+                                            @if ($purchase_details->order_status == 1)
+                                            Pending
+                                        @elseif($purchase_details->order_status ==2)
+                                           Paid 
+                                           @elseif($purchase_details->order_status ==3)
+                                           Partial 
+                                           @else
+                                           Due 
+                                        @endif</p>
                                     </div>
                                     <div class="col-xs-12 order_barcodes">
                                         <img src="http://localhost/azanwholesale/admin/misc/barcode/UE8yNDc4/code128/74/0/1"
@@ -126,34 +143,55 @@ Purchase details
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @php
+                                            $grand_total = null;
+                                        @endphp
+                                        @foreach ($purchase_details->purchase_items as $item)
                                         <tr>
-                                            <td style="text-align:center; width:40px; vertical-align:middle;">1</td>
+                                            <td style="text-align:center; width:40px; vertical-align:middle;"> {{ $loop->iteration }}</td>
                                             <td style="vertical-align:middle;">
-                                                00000000000 - Test Product </td>
-                                            <td style="width: 120px; text-align:center; vertical-align:middle;">5.00 1
+                                                {{ $item->product_name }} </td>
+                                            <td style="width: 120px; text-align:center; vertical-align:middle;">{{ $item->quantity }}
                                             </td>
                                             <td style="text-align:right; width:120px; padding-right:10px;">
-                                                10.00 </td>
-                                            <td style="text-align:right; width:120px; padding-right:10px;">50.00</td>
+                                                {{ $item->price }} </td>
+                                            <td style="text-align:right; width:120px; padding-right:10px;">
+                                                @php
+                                                    $sub_total = $item->quantity * $item->price;
+                                                    $grand_total += $sub_total;
+                                                @endphp 
+                                                {{  $sub_total }}
+                                            </td>
                                         </tr>
+                                        @endforeach
                                     </tbody>
                                     <tfoot>
                                         <tr>
                                             <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
                                                 (BDT)
                                             </td>
-                                            <td style="text-align:right; padding-right:10px; font-weight:bold;">50.00
+                                            <td style="text-align:right; padding-right:10px; font-weight:bold;">{{ $grand_total }}
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
                                             </td>
-                                            <td style="text-align:right; font-weight:bold;">0.00</td>
+                                            <td style="text-align:right; font-weight:bold;">
+                                            @php
+                                           $paid  = $purchase_details->paid;
+                                            @endphp
+                                                {{ $paid }}
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td colspan="4" style="text-align:right; font-weight:bold;">Balance (BDT)
                                             </td>
-                                            <td style="text-align:right; font-weight:bold;">50.00</td>
+                                            <td style="text-align:right; font-weight:bold;">
+                                            @php
+                                              $balance = $grand_total - $paid;
+                                            @endphp
+                                            {{ $balance }}
+                                            </td>
                                         </tr>
 
                                     </tfoot>
@@ -167,9 +205,9 @@ Purchase details
 
                                 <div class="col-xs-4 col-xs-offset-1">
                                     <div class="well well-sm">
-                                        <p>Created by : Jasim Uddin </p>
+                                        <p>Created by : {{ Auth::user()->name }} </p>
 
-                                        <p>Date: 27/09/2021 12:17</p>
+                                        <p>Date: {{ $purchase_details->order_date }} </p>
                                     </div>
 
                                 </div>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StockCountController;
@@ -9,7 +10,9 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('products', ProductController::class);
+    Route::resource('group-products', GroupProductController::class);
     Route::post('/product/receive', [ProductController::class, 'receiveData'])->name('product.receive');
+    Route::post('/group-product/receive', [GroupProductController::class, 'receiveData'])->name('group-product.receive');
     Route::get('/product/getsubcate', [ProductController::class, 'getSubCategories'])->name('product.getsubcate');
     Route::get('/product/import_csv', [ProductController::class, 'import_csv'])->name('product.import_csv');
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');

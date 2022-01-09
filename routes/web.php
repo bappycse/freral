@@ -34,6 +34,7 @@ use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
+use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/test-query', [TestJoinQueryController::class, 'index']);
 
 
 
@@ -195,6 +197,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
         Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
+        Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');

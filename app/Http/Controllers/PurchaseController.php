@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CustomerAddress;
 use App\Models\Product;
+use App\Models\ProductPrice;
 use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Models\TaxRate;
@@ -64,7 +65,7 @@ class PurchaseController extends Controller
 
        $supplier_id = $request->supplier_id;
        // $customer_details = Customer::where('id', $supplier_id)->with('customer_address')->first();
-    //    $customer_details = CustomerAddress::where('supplier_id', $supplier_id)->first();
+       //$customer_details = CustomerAddress::where('supplier_id', $supplier_id)->first();
        // $customer_address = CustomerAddress::where('id', $supplier_id)->first();
 
 
@@ -150,11 +151,15 @@ class PurchaseController extends Controller
            'sale_note' => $request->sale_note,
            'staff_note' => $request->staff_note,
 
-        //    'product_items' =>$purchase_items
-           
+        //    'product_items' =>$purchase_items 
 
        ];
-       
+       foreach ($purchase_items as $item) {
+        // return  $item['product_id'];
+        ProductPrice::where('product_id', $item['product_id'])
+            ->where('warehouse_id', $item['warehouse_id'])
+            ->increment('quantity', $item['quantity']);
+    }
 
        $created_purchase = Purchase::create($product_purchase);
        $created_purchase->purchase_items()->createMany($purchase_items);
@@ -172,7 +177,7 @@ class PurchaseController extends Controller
      */
     public function show($id)
     {
-        $purchase_details = Purchase::with('purchase_items')->find($id);
+         $purchase_details = Purchase::with('purchase_items')->find($id);
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
     }

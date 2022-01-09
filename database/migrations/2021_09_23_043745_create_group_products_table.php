@@ -19,8 +19,6 @@ class CreateGroupProductsTable extends Migration
             $table->foreignId('product_id')->constrained()->onDelete('cascade');
             $table->index('group_product_id');
             $table->boolean('status')->default(1);
-            $table->integer('created_by');
-            $table->integer('updated_by');
             $table->timestamps();
             $table->softDeletes();
         });

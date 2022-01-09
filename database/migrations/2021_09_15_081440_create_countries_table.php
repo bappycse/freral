@@ -15,10 +15,9 @@ class CreateCountriesTable extends Migration
     {
         Schema::create('countries', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('code');
+			$table->string('name');
             $table->boolean('status')->default(1);
-            $table->integer('updated_by')->nullable();
-            $table->integer('created_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

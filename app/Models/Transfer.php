@@ -22,5 +22,9 @@ class Transfer extends Model
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
+    public function toWarehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'to_warehouse_id');
+    }
 
 }

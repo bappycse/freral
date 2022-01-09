@@ -16,7 +16,6 @@ class ProductOrderSeeder extends Seeder
     public function run()
     {
         DB::table('product_orders')->insert([
-            'order_no'=> Str::random(10),
             'customer_id' =>1,
             'warehouse_id' =>1,
             'product_order_publish'=>1,
@@ -59,7 +58,6 @@ class ProductOrderSeeder extends Seeder
         ]);
 
         DB::table('product_orders')->insert([
-            'order_no'=> Str::random(10),
             'customer_id' =>1,
             'warehouse_id' =>1,
             'product_order_publish'=>1,
@@ -102,7 +100,6 @@ class ProductOrderSeeder extends Seeder
         ]);
 
         DB::table('product_orders')->insert([
-            'order_no'=> Str::random(10),
             'customer_id' =>2,
             'warehouse_id' =>2,
             'product_order_publish'=>1,
