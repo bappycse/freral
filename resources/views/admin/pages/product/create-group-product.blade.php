@@ -372,7 +372,6 @@
 
 @push('scripts')
 
-
     <!-- Include SmartWizard JavaScript source -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
@@ -387,9 +386,8 @@
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
                     $('#step-4 form').submit();
-
-
                 });
+
             var btnCancel = $('<button></button>').text('Cancel')
                 .addClass('btn btn-danger')
                 .on('click', function() {
@@ -449,9 +447,9 @@
                         alert("successful post");
                         /*$("#editPage").jqmHide();*/
                     }
-
                 });
             }
+
             $("#animation").on("change", function() {
                 // Change theme
                 var options = {
@@ -485,6 +483,7 @@
                     toolbarExtraButtons: [btnFinish, btnCancel]
                 }
             });
+
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
 
@@ -493,13 +492,8 @@
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
-                console.log(stepIndex);
+                // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-                
-               
-                // $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
-                //     result[this.name] = this.value;
-                // });
 
                 // Ajax call to fetch your content
                 $.ajax({
@@ -517,23 +511,11 @@
                 });
             });
 
-
             // SmartWizard initialize
             $('#smartwizard').smartWizard();
 
-
-
         });
-        // function changeProductType() { 
-        //     var productType = $('#product_type').val();
-        //     if (productType == 1) {
-        //         $('#smartwizard').smartWizard("stepState", [1,2], "disable");
-        //         $('#smartwizard').smartWizard("stepState", [3], "enable");
-        //     } else {
-        //         $('#smartwizard').smartWizard("stepState", [3], "disable");
-        //         $('#smartwizard').smartWizard("stepState", [1,2], "enable");
-        //     }
-        //  }
+
     </script>
     <script>
         $("#category_id").select2();
@@ -627,6 +609,7 @@
             });
 
         });
+
         $("#sku").keyup(function() {
             var sku = $(this).val();
             sku = sku.replace(/[^a-zA-Z0-9]+/g, '');

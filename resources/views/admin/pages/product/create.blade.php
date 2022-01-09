@@ -495,7 +495,6 @@
 
             });
 
-
             function onFinishCallback() {
                 $.ajax({
                     type: 'POST',
@@ -509,6 +508,7 @@
 
                 });
             }
+
             $("#animation").on("change", function() {
                 // Change theme
                 var options = {
@@ -553,11 +553,6 @@
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
 
-
-                // $.each($('#step-' + stepIndex + ' form').serializeArray(), function() {
-                //     result[this.name] = this.value;
-                // });
-
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
@@ -574,24 +569,13 @@
                 });
             });
 
-
             // SmartWizard initialize
             $('#smartwizard').smartWizard();
 
-
-
         });
-        // function changeProductType() { 
-        //     var productType = $('#product_type').val();
-        //     if (productType == 1) {
-        //         $('#smartwizard').smartWizard("stepState", [1,2], "disable");
-        //         $('#smartwizard').smartWizard("stepState", [3], "enable");
-        //     } else {
-        //         $('#smartwizard').smartWizard("stepState", [3], "disable");
-        //         $('#smartwizard').smartWizard("stepState", [1,2], "enable");
-        //     }
-        //  }
+        
     </script>
+
     <script>
         $("#category_id").select2();
 
@@ -683,6 +667,7 @@
             });
 
         });
+
         $("#sku").keyup(function() {
             var sku = $(this).val();
             sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
@@ -713,6 +698,7 @@
             });
 
         });
+        
     </script>
 
     <script>
