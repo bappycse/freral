@@ -158,7 +158,7 @@
 			</li>
 			<li class="mm_system_settings mm_pos">
 				<a class="dropmenu " href=""> <i class="fa fa-cog"></i><span class="text"> Settings </span> <span class="chevron opened"></span> </a>
-				<ul style="{{ request()->is('admin/settings*')  ? 'display: block' : 'display: none'  }}">
+				<ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none'  }}">
 					<li id="system_settings_index" class="{{ request()->is('admin/settings/system_settings')  ? 'active' : ''  }}">
 						<a href="{{route('admin.system_settings')}}"> <i class="fa fa-cogs"></i><span class="text"> System Settings</span> </a>
 					</li>
@@ -192,16 +192,16 @@
 					<li id="system_settings_categories" class="{{request()->is('admin/settings/categories')  ? 'active' : ''  }}">
 						<a href="{{route('admin.categories.index')}}"> <i class="fa fa-folder-open"></i><span class="text"> Categories</span> </a>
 					</li>
-					<li id="system_settings_categories">
+					<li id="system_settings_categories" class="{{request()->is('admin/settings/special')  ? 'active' : ''  }}">
 						<a href="{{route('admin.special')}}"> <i class="fa fa-folder-open"></i><span class="text">Special Categories</span> </a>
 					</li>
-					<li id="system_settings_expense_categories">
+					<li id="system_settings_expense_categories" class="{{request()->is('admin/settings/expense_categories')  ? 'active' : ''  }}">
 						<a href="{{route('admin.expense_categories.index')}}"> <i class="fa fa-folder-open"></i><span class="text"> Expense Categories</span> </a>
 					</li>
-					<li id="system_settings_units">
+					<li id="system_settings_units" class="{{request()->is('admin/settings/units')  ? 'active' : ''  }}">
 						<a href="{{route('admin.units.index')}}"> <i class="fa fa-wrench"></i><span class="text"> Units</span> </a>
 					</li>
-					<li id="system_settings_brands">
+					<li id="system_settings_brands" class="{{request()->is('admin/settings/brands')  ? 'active' : ''  }}">
 						<a href="{{route('admin.brands.index')}}"> <i class="fa fa-th-list"></i><span class="text"> Brands</span> </a>
 					</li>
 					<li id="system_settings_variants">
@@ -210,7 +210,7 @@
 					<li id="system_settings_tax_rates">
 						<a href="admin/system_settings/tax_rates"> <i class="fa fa-plus-circle"></i><span class="text"> Tax Rates</span> </a>
 					</li>
-					<li id="system_settings_warehouses">
+					<li id="system_settings_warehouses"  class="{{request()->is('admin/settings/warehouses')  ? 'active' : ''  }}">
 						<a href="{{route('admin.warehouses.index')}}"> <i class="fa fa-building-o"></i><span class="text"> Warehouses</span> </a>
 					</li>
 					<li id="system_settings_email_templates">
@@ -222,19 +222,19 @@
 					<li id="site_logs_index">
 						<a href="admin/site_logs"> <i class="fa fa-file-text"></i><span class="text"> Site Logs</span> </a>
 					</li>
-					<li id="site_logs_index">
+					<li id="site_logs_index" class="{{request()->is('admin/settings/sitesettings')  ? 'active' : ''  }}">
 						<a href="{{route('admin.sitesettings.index')}}"> <i class="fa fa-file-text"></i><span class="text"> Site Settings</span> </a>
 					</li>
 					<li class="mm_products">
 						<a class="dropmenu" href="#"> <i class="fa fa-map-marker"></i> <span class="text"> Location </span> <span class="chevron closed"></span> </a>
-						<ul>
-							<li id="site_logs_index">
+						<ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none'  }}">
+							<li id="site_logs_index" class="{{request()->is('admin/settings/divisions')  ? 'active' : ''  }}">
 								<a class="submenu " href="{{route('admin.divisions.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">Division</span> </a>
 							</li>
-							<li id="site_logs_index">
+							<li id="site_logs_index" class="{{request()->is('admin/settings/districts')  ? 'active' : ''  }}">
 								<a class="submenu" href="{{route('admin.districts.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">District</span> </a>
 							</li>
-							<li id="site_logs_index">
+							<li id="site_logs_index" class="{{request()->is('admin/settings/areas')  ? 'active' : ''  }}">
 								<a class="submenu " href="{{route('admin.areas.index')}}"> <i class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
 							</li>
 						</ul>
@@ -325,23 +325,23 @@
 			</li>
 			<li class="mm_shop_settings mm_api_settings">
 				<a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text"> Front End </span> <span class="chevron closed"></span> </a>
-				<ul>
+				<ul style="{{ request()->is('admin/frontend*') ? 'display: block' : 'display: none'  }}">
 					<li id="shop_settings_index">
 						<a href=""> <i class="fa fa-cog"></i><span class="text"> Shop Settings</span> </a>
 					</li>
-					<li id="shop_settings_index">
+					<li id="shop_settings_index" class="{{request()->is('admin/frontend/social_events')  ? 'active' : ''  }}" >
 						<a href="{{ route('admin.social_events.index') }}"> <i class="fa fa-cog"></i><span class="text"> Social Events</span> </a>
 					</li>
-					<li id="shop_settings_slider">
+					<li id="shop_settings_slider" class="{{request()->is('admin/frontend/sliders')  ? 'active' : ''  }}" >
 						<a href="{{ route('admin.sliders.index') }}"> <i class="fa fa-file"></i><span class="text"> Slider Settings</span> </a>
 					</li>
 					<li id="shop_settings_slider">
 						<a href="#" data-toggle="modal" data-target="#"> <i class="fa fa-file"></i><span class="text"> Add Slider</span> </a>
 					</li>
-					<li id="shop_settings_slider">
+					<li id="shop_settings_slider" class="{{request()->is('admin/frontend/blogs')  ? 'active' : ''  }}">
 						<a href="{{ route('admin.blogs.index') }}"> <i class="fa fa-cogs"></i><span class="text"> Blog</span> </a>
 					</li>
-					<li id="shop_settings_slider">
+					<li id="shop_settings_slider" class="{{request()->is('admin/frontend/eutube')  ? 'active' : ''  }}">
 						<a href="{{ route('admin.eutube.index') }}"> <i class="fa fa-video-camera"></i><span class="text"> EuTube</span> </a>
 					</li>
 					<li id="shop_settings_pages">
