@@ -141,7 +141,7 @@ class TransferController extends Controller
          {
             $query->with('product');
          },'warehouse','toWarehouse'])->find($id);
-        return view('admin.pages.transfers.details', compact('transfer_details'));
+        return view('admin.pages.transfers.transfer_details', compact('transfer_details'));
         // return 'opps';
     }
 
