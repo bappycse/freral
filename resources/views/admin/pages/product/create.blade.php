@@ -62,6 +62,7 @@
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" required>
+                            <span id="name_error"></span>
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
                             <span id="sku_error"></span>
@@ -95,8 +96,8 @@
                                 <option value="1">Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart" id="stock_aleart"
-                                required>
+                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart"
+                                id="stock_aleart" required>
                         </div>
 
                         <div class="col-md-6">
@@ -472,9 +473,24 @@
                 return true;
             });
 
+            $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
+                // return confirm("Do you want to leave the step " + stepNumber + "?");
+                // $("#name_error").html('<b style="color:red;">this is error message</b><br/>');
+                // return false;
+                // $("form").validate({
+                //     rules: {
+                //         'name': 'required'
+                //     },
+                //     messages: {
+                //         'name': 'Please enter first name'
+                //     }
+                // });
+            });
+
             $("#next-btn").on("click", function() {
                 // Navigate next
                 $('#smartwizard').smartWizard("next");
+
                 return true;
 
             });
@@ -741,5 +757,5 @@
         });
     </script>
 
-   
+
 @endpush
