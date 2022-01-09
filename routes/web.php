@@ -196,6 +196,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('list', [SaleController::class, 'index'])->name('sales.index');
         Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
+        Route::get('generate-pdf/{id}', [SaleController::class, 'generatePDF'])->name('sales.generatePDF');
         Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
         Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');

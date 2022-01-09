@@ -662,7 +662,7 @@
 </div>
 @endsection
 @push('scripts')
-<script>
+{{-- <script>
     $("#customer_id").select2();
 
     $("#add_item").autocomplete({
@@ -829,6 +829,6 @@
             return false;
         }
     }
-</script>
+</script> --}}
 
 @endpush

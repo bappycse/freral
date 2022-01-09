@@ -131,7 +131,7 @@ Sales List
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-archive"></i> Packing List</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-truck"></i> Add Delivery</a></li>
                                        <li><a href="{{ route('admin.sales.edit',$order->id) }}" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
-                                       <li><a href=""><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
+                                       <li><a href="{{ route('admin.sales.generatePDF',$order->id) }}"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Sale</a></li>
                                        <li><a href=""><i class="fa fa-angle-double-left"></i> Return Sale</a></li>
                                        <li><a href="#" class="po" title="<b>Delete Sale</b>" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='/delete/6456'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover"><i class="fa fa-trash-o"></i> Delete Sale</a></li>
