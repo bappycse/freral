@@ -63,12 +63,15 @@
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" required>
                             <span id="name_error"></span>
+
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
                             <span id="sku_error"></span>
+
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
                             <span id="slug_error"></span>
+
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
                                 <option value=""> -----Select One----- </option>
@@ -77,8 +80,8 @@
                                 @empty
 
                                 @endforelse
-
                             </select>
+                            <span id="product_size_error"></span>
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
@@ -129,14 +132,16 @@
                                 @empty
                                 @endforelse
                             </select>
+                            <span id="category_id_error"></span>
 
                             <label for="bar_code">Barcode Symbology </label>
                             <select class="form-control" name="bar_code" id="bar_code">
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
+
                             <label for="brand">Brand</label>
-                            <select class="form-control" name="brand_id" id="brand">
+                            <select class="form-control" name="brand_id" id="brand" required>
                                 <option value="">Select Brand</option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
@@ -144,6 +149,8 @@
 
                                 @endforelse
                             </select>
+                            <span id="brand_error"></span>
+
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
                                 <option value="flat rate">flat rate</option>
@@ -475,16 +482,34 @@
 
             $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
                 // return confirm("Do you want to leave the step " + stepNumber + "?");
-                // $("#name_error").html('<b style="color:red;">this is error message</b><br/>');
-                // return false;
-                // $("form").validate({
-                //     rules: {
-                //         'name': 'required'
-                //     },
-                //     messages: {
-                //         'name': 'Please enter first name'
+
+                // var $values ='';
+                // for (var $i = 0; $i < document.getElementById('s2id_category_id').length; $i++) {
+                //     if (document.getElementById('s2id_category_id')[$i].selected == true) {
+                //         $values += document.getElementById('s2id_category_id')[$i].value;
                 //     }
-                // });
+                // }
+                // $('#name').val();
+                if ($('#name').val() == "") {
+                    $("#name_error").html('<b style="color:red;">Name field is required</b><br/>');
+                    return false;
+                } else if ($('#sku').val() == "") {
+                    $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
+                    return false;
+                } else if ($('#product_size').val() == "") {
+                    $("#product_size_error").html('<b style="color:red;">Size field is required</b><br/>');
+                    return false;
+                } else if ($values == "") {
+                    $("#category_id_error").html(
+                        '<b style="color:red;">Category field is required</b><br/>');
+                    return false;
+                } else if ($('#brand').val() == "") {
+                    $("#brand_error").html('<b style="color:red;">Brand field is required</b><br/>');
+                    return false;
+                } else {
+                    return true;
+                }
+
             });
 
             $("#next-btn").on("click", function() {
@@ -573,7 +598,6 @@
             $('#smartwizard').smartWizard();
 
         });
-        
     </script>
 
     <script>
@@ -698,7 +722,6 @@
             });
 
         });
-        
     </script>
 
     <script>

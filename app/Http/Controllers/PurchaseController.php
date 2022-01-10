@@ -12,6 +12,7 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use PDF;
 
 class PurchaseController extends Controller
 {
@@ -382,6 +383,17 @@ class PurchaseController extends Controller
 
 
     }
+    public function generatePDF($id)
+    {
+        {
+            $data =  $purchase_details = Purchase::with('purchase_items')->find($id);;
+            view()->share('purchase_details',$data);
+            $pdf = PDF::loadView('admin.pages.purchases.myPDF', $data);
+        
+            return $pdf->download('order_ddetail.pdf');
+        }
+    }
+
     public function checkPurchaseDetails()
     {
        return 'ok';
