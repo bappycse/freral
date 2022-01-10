@@ -63,12 +63,16 @@
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" required>
+                            <span id="name_error"></span>
+
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
                             <span id="sku_error"></span>
+
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
                             <span id="slug_error"></span>
+
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size" required>
                                 <option value=""> -----Select One----- </option>
@@ -79,6 +83,7 @@
                                 @endforelse
 
                             </select>
+                            <span id="product_size_error"></span>
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
@@ -90,14 +95,16 @@
 
                                 @endforelse
                             </select>
+                            <span id="product_color_error"></span>
+
                             <label for="top_selling">Top Selling</label>
                             <select class="form-control" name="top_selling" id="top_selling" required>
                                 <option value="0">No</option>
                                 <option value="1">Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart" id="stock_aleart"
-                                required>
+                            <input class="form-control" type="number" min="1" value="5" name="stock_aleart"
+                                id="stock_aleart" required>
                         </div>
 
                         <div class="col-md-6">
@@ -135,6 +142,7 @@
                                 <option value="0">Single</option>
                                 <option value="1">Group</option>
                             </select>
+
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand">
                                 <option value="">Select Brand</option>
@@ -144,15 +152,19 @@
 
                                 @endforelse
                             </select>
+                            <span id="brand_error"></span>
+
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
                                 <option value="flat rate">flat rate</option>
                                 <option value="free shipping">free shipping</option>
                                 <option value="no free shipping">no free shipping</option>
                             </select>
+
                             <label for="flat_rate_value">Flat Rate Value</label>
                             <input class="form-control" type="number" min="1" name="flat_rate_value" id="flat_rate_value"
                                 placeholder="(if shipping type is flat rate)">
+
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
@@ -163,11 +175,14 @@
 
                                 @endforelse
                             </select>
+                            <span id="product_availability_error"></span>
+
                             <label for="stock_avilability">Stock Avilability</label>
                             <select class="form-control" name="stock_avilability" id="stock_avilability" required>
                                 <option value="1">Yes</option>
                                 <option value="0">No</option>
                             </select>
+
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
@@ -177,6 +192,7 @@
 
                                 @endforelse
                             </select>
+
                         </div>
                     </div>
                 </form>
@@ -201,15 +217,23 @@
                                     @forelse ($singleProducts as $product)
 
                                         <tr>
-                                            <td><input type="checkbox" name="product_id[]" value="{{ $product->id }}">
+                                            <td><input type="checkbox" name="product_id[]" id="product" value="{{ $product->id }}">
                                             </td>
                                             <td>{{ $product->name }}</td>
                                             <td>{{ $product->sku }}</td>
                                             <td>{{ $product->brand->brand_name }}</td>
                                         </tr>
+                                       
                                     @empty
                                         <span>Data not Fund!</span>
                                     @endforelse
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="4">
+                                                <span id="product_error"></span>
+                                            </th>
+                                        </tr>
+                                    </tfoot>
                                 </tbody>
                             </table>
                         </div>
@@ -227,9 +251,9 @@
 
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label for="g_warehouse_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="g_warehouse_id[]"
-                                            id="g_warehouse_{{ $item->id }}" required>
+                                        <label for="warehouse_{{ $item->id }}">Warehouse</label>
+                                        <select class="form-control" name="warehouse_id[]"
+                                            id="warehouse_{{ $item->id }}" required>
                                             {{-- @forelse ($warehouses as $item) --}}
                                             <option value="{{ $item->id }}">{{ $item->name }}
                                                 ({{ $item->type }})
@@ -241,37 +265,44 @@
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="g_tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_one[]"
-                                            id="g_tier_quantity_one_{{ $item->id }}" required>
+                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                            id="tier_quantity_one_{{ $item->id }}" required>
+                                            <span id="tier_quantity_one_{{ $item->id }}_error"></span>
 
-                                        <label for="g_tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_price_one[]"
-                                            id="g_tier_price_one_{{ $item->id }}" required>
+                                        <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                            id="tier_price_one_{{ $item->id }}" required>
+                                            <span id="tier_price_one_{{ $item->id }}_error"></span>
                                     </div>
 
                                 </div>
 
                             </div>
                             <div class="col-md-6">
-                                
+
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label for="g_tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_two[]"
-                                            id="g_tier_quantity_two_{{ $item->id }}" required>
+                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                            id="tier_quantity_two_{{ $item->id }}" required>
+                                            <span id="tier_quantity_two_{{ $item->id }}_error"></span>
 
-                                        <label for="g_tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_price_two[]"
-                                            id="g_tier_price_two_{{ $item->id }}" required>
+                                        <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                            id="tier_price_two_{{ $item->id }}" required>
+                                            <span id="tier_price_two_{{ $item->id }}_error"></span>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="g_tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_quantity_three[]"
-                                            id="g_tier_quantity_three_{{ $item->id }}" required>
-                                            <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="g_tier_price_three[]"
-                                            id="g_tier_price_three_{{ $item->id }}" required>
+                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                            id="tier_quantity_three_{{ $item->id }}" required>
+                                            <span id="tier_quantity_three_{{ $item->id }}_error"></span>
+
+                                        <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                            id="tier_price_three_{{ $item->id }}" required>
+                                            <span id="tier_price_three_{{ $item->id }}_error"></span>
                                     </div>
                                 </div>
 
@@ -299,9 +330,11 @@
                                         <option value="CatalogSearch">CatalogSearch</option>
                                         <option value="Catalog">Catalog</option>
                                     </select>
+
                                     <label for="product_created_date">Product Created Date</label>
                                     <input class="form-control" type="date" name="product_created_date"
                                         id="product_created_date">
+                                        <span id="product_created_date_error"></span>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="group_display_type">Group Display Type</label>
@@ -309,12 +342,13 @@
                                         <option value="0">Single</option>
                                         <option value="1">Group</option>
                                     </select>
+
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date"
-                                        id="product_exp_date">
+                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
+                                    <span id="product_exp_date_error"></span>
                                 </div>
                             </div>
-                           
+
                             <label for="packaging">Packaging</label>
                             <input class="form-control" type="text" name="packaging" id="packaging">
 
@@ -332,14 +366,13 @@
                             </div>
 
                             <div class="">
-                                <label for="attachment">
+                                <label for="image">
                                     <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
                                         Image</a>
-
                                 </label>
-                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="attachment"
+                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
                                     style="visibility: hidden; position: absolute;" multiple />
-
+                                <span id="image_error"></span>
                             </div>
                             <div id="files-area">
                                 <span id="filesList">
@@ -429,13 +462,178 @@
                 return true;
             });
 
+            $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
+                // return confirm("Do you want to leave the step " + stepNumber + "?");
+
+                switch (stepNumber) {
+                    case (0):
+                        if ($('#name').val() == "") {
+                            $("#name_error").html('<b style="color:red;">Name field is required</b><br/>');
+                            return false;
+                        } else if ($('#sku').val() == "") {
+                            $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
+                            return false;
+                        } else if ($('#product_size').val() == "") {
+                            $("#product_size_error").html(
+                                '<b style="color:red;">Size field is required</b><br/>');
+                            return false;
+                        } else if ($('#product_color').val() == "") {
+                            $("#product_color_error").html(
+                                '<b style="color:red;">Color field is required</b><br/>');
+                            return false;
+                        } else if ($('#brand').val() == "") {
+                            $("#brand_error").html(
+                                '<b style="color:red;">Brand field is required</b><br/>');
+                            return false;
+                        } else if ($('#product_availability').val() == "") {
+                            $("#product_availability_error").html(
+                                '<b style="color:red;">Product Availability field is required</b><br/>');
+                            return false;
+                        } else {
+                            return true;
+                        }
+                        break;
+
+                    case (1):
+                        if ($('#product:checked').length==0) {
+                            $("#product_error").html('<b style="color:red;">Product checked is required</b><br/>');
+                            return false;
+                        } else {
+                            return true;
+                        }
+                        break;
+
+                    case (2):
+                        if ($('#tier_quantity_one_1').val() == "") {
+                            $("#tier_quantity_one_1_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_one_1').val() == "") {
+                            $("#tier_price_one_1_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_two_1').val() == "") {
+                            $("#tier_quantity_two_1_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_two_1').val() == "") {
+                            $("#tier_price_two_1_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_three_1').val() == "") {
+                            $("#tier_quantity_three_1_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_three_1').val() == "") {
+                            $("#tier_price_three_1_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+
+                        } else if ($('#tier_quantity_one_2').val() == "") {
+                            $("#tier_quantity_one_2_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_one_2').val() == "") {
+                            $("#tier_price_one_2_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_two_2').val() == "") {
+                            $("#tier_quantity_two_2_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_two_2').val() == "") {
+                            $("#tier_price_two_2_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_three_2').val() == "") {
+                            $("#tier_quantity_three_2_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_three_2').val() == "") {
+                            $("#tier_price_three_2_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+
+                        } else if ($('#tier_quantity_one_3').val() == "") {
+                            $("#tier_quantity_one_3_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_one_3').val() == "") {
+                            $("#tier_price_one_3_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_two_3').val() == "") {
+                            $("#tier_quantity_two_3_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_two_3').val() == "") {
+                            $("#tier_price_two_3_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_three_3').val() == "") {
+                            $("#tier_quantity_three_3_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_three_3').val() == "") {
+                            $("#tier_price_three_3_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+
+                        } else if ($('#tier_quantity_one_4').val() == "") {
+                            $("#tier_quantity_one_4_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_one_4').val() == "") {
+                            $("#tier_price_one_4_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_two_4').val() == "") {
+                            $("#tier_quantity_two_4_error").html(
+                                '<b style="color:red;">Quantity field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_two_4').val() == "") {
+                            $("#tier_price_two_4_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_quantity_three_4').val() == "") {
+                            $("#tier_quantity_three_4_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else if ($('#tier_price_three_4').val() == "") {
+                            $("#tier_price_three_4_error").html(
+                                '<b style="color:red;">Price field is required</b><br/>');
+                            return false;
+                        } else {
+                            return true;
+                        }
+                        break;
+
+                    case (3):
+                        if ($('#product_created_date').val() == "") {
+                            $("#product_created_date_error").html('<b style="color:red;">Manufacture date is required</b><br/>');
+                            return false;
+                        }else if ($('#product_exp_date').val() == "") {
+                            $("#product_exp_date_error").html('<b style="color:red;">Expired date is required</b><br/>');
+                            return false;
+                        } else {
+                            return true;
+                        }
+                        break;
+
+
+                    default:
+                }
+
+
+            });
+
             $("#next-btn").on("click", function() {
                 // Navigate next
                 $('#smartwizard').smartWizard("next");
                 return true;
 
             });
-    
+
 
             function onFinishCallback() {
                 $.ajax({
@@ -515,7 +713,6 @@
             $('#smartwizard').smartWizard();
 
         });
-
     </script>
     <script>
         $("#category_id").select2();

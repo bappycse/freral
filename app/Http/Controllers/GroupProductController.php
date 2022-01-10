@@ -45,7 +45,7 @@ class GroupProductController extends Controller
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
@@ -122,20 +122,20 @@ class GroupProductController extends Controller
 
                 $g_pp = [];
                 // $warehouses = Warehouse::all();
-                foreach ($request->g_warehouse_id as $key => $value) {
+                foreach ($request->warehouse_id as $key => $value) {
                     $price = [
-                        'warehouse_id' => $request->g_warehouse_id[$key],
+                        'warehouse_id' => $request->warehouse_id[$key],
                         'price' => 0,
                         'offer_price' => 0,
                         'quantity' => 0,
                         'offer_start_date' => NULL,
                         'offer_end_date' => NULL,
-                        'tier_price_one' => $request->g_tier_price_one[$key],
-                        'tier_quantity_one' => $request->g_tier_quantity_one[$key],
-                        'tier_price_two' => $request->g_tier_price_two[$key],
-                        'tier_quantity_two' => $request->g_tier_quantity_two[$key],
-                        'tier_price_three' => $request->g_tier_price_three[$key],
-                        'tier_quantity_three' => $request->g_tier_quantity_three[$key],
+                        'tier_price_one' => $request->tier_price_one[$key],
+                        'tier_quantity_one' => $request->tier_quantity_one[$key],
+                        'tier_price_two' => $request->tier_price_two[$key],
+                        'tier_quantity_two' => $request->tier_quantity_two[$key],
+                        'tier_price_three' => $request->tier_price_three[$key],
+                        'tier_quantity_three' => $request->tier_quantity_three[$key],
                     ];
                     array_push($g_pp, $price);
                 }
