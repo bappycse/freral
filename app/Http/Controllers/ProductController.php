@@ -31,7 +31,10 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::with('brand', 'categories')->get();
+        $products = Product::with(['brand', 'categories','unit','productPrices'=>function ($query)
+        {
+            $query->with('warehouse');
+        }])->get();
         return view('admin.pages.product.index', compact('products'));
     }
 
