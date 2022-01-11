@@ -73,7 +73,7 @@
                             <span id="slug_error"></span>
 
                             <label for="product_size">Product Size </label>
-                            <select class="form-control" name="product_size_id" id="product_size" required>
+                            <select class="form-control" name="product_size_id" id="product_size">
                                 <option value=""> -----Select One----- </option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
@@ -83,7 +83,7 @@
                             </select>
 
                             <label for="product_color">Product Color</label>
-                            <select class="form-control" name="product_color_id" id="product_color" required>
+                            <select class="form-control" name="product_color_id" id="product_color">
                                 <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
@@ -94,7 +94,7 @@
                             </select>
 
                             <label for="top_selling">Top Selling</label>
-                            <select class="form-control" name="top_selling" id="top_selling" required>
+                            <select class="form-control" name="top_selling" id="top_selling">
                                 <option value="0">No</option>
                                 <option value="1">Yes</option>
                             </select>
@@ -223,7 +223,7 @@
                                     <div class="col-md-6">
                                         <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
                                         <input class="form-control" type="date" name="offer_start_date[]"
-                                            id="offer_start_date_{{ $item->id }}" required>
+                                            id="offer_start_date_{{ $item->id }}" >
                                     </div>
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
@@ -238,13 +238,13 @@
                                     <div class="col-md-6">
                                         <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
                                         <input class="form-control" type="date" name="offer_end_date[]"
-                                            id="offer_end_date_{{ $item->id }}" required>
+                                            id="offer_end_date_{{ $item->id }}">
 
                                     </div>
                                     <div class="col-md-6">
                                         <label for="offer_price_{{ $item->id }}">Offer Price</label>
                                         <input class="form-control" type="number" min="1" name="offer_price[]"
-                                            id="offer_price_{{ $item->id }}" required>
+                                            id="offer_price_{{ $item->id }}">
 
                                     </div>
                                 </div>
@@ -256,36 +256,36 @@
                                     <div class="col-md-6">
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                            id="tier_price_one_{{ $item->id }}" required>
+                                            id="tier_price_one_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
-                                            id="tier_quantity_one_{{ $item->id }}" required>
+                                            id="tier_quantity_one_{{ $item->id }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                            id="tier_price_two_{{ $item->id }}" required>
+                                            id="tier_price_two_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                            id="tier_quantity_two_{{ $item->id }}" required>
+                                            id="tier_quantity_two_{{ $item->id }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                            id="tier_price_three_{{ $item->id }}" required>
+                                            id="tier_price_three_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                            id="tier_quantity_three_{{ $item->id }}" required>
+                                            id="tier_quantity_three_{{ $item->id }}">
                                     </div>
                                 </div>
 
@@ -319,23 +319,23 @@
                             <span id="unit_error"></span>
 
                             <label for="weight">Weight</label>
-                            <input class="form-control" type="text" name="weight" id="weight" required>
+                            <input class="form-control" type="text" name="weight" id="weight">
                             <label for="length">length</label>
-                            <input class="form-control" type="text" name="length" id="length" required>
+                            <input class="form-control" type="text" name="length" id="length">
                             <label for="width">Width</label>
-                            <input class="form-control" type="text" name="width" id="width" required>
+                            <input class="form-control" type="text" name="width" id="width">
                             <label for="height">Height</label>
-                            <input class="form-control" type="text" name="height" id="height" required>
+                            <input class="form-control" type="text" name="height" id="height">
                         </div>
                         <div class="col-md-6">
 
 
                             <label for="tax_rate">Tax Rate </label>
-                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate" required>
+                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
                             <label for="featured">Featured</label>
-                            <input class="form-control" type="text" name="featured" id="featured" required>
+                            <input class="form-control" type="text" name="featured" id="featured">
                             <label for="hsn_code">HSN Code</label>
-                            <input class="form-control" type="text" name="hsn_code" id="hsn_code" required>
+                            <input class="form-control" type="text" name="hsn_code" id="hsn_code">
 
                         </div>
                     </div>
@@ -350,25 +350,29 @@
                         <div class="col-md-6">
                             <div class="row">
                                 <div class="col-md-6">
+                                    <label for="product_created_date">Product Created Date</label>
+                                    <input class="form-control" type="date" name="product_created_date"
+                                        id="product_created_date" required>
+                                    <span id="product_created_date_error"></span>
+                                    
                                     <label for="visibility">Visibility</label>
-                                    <select class="form-control" name="visibility" id="visibility" required>
+                                    <select class="form-control" name="visibility" id="visibility">
                                         <option value="CatalogSearch">CatalogSearch</option>
                                         <option value="Catalog">Catalog</option>
                                     </select>
-                                    <label for="product_created_date">Product Created Date</label>
-                                    <input class="form-control" type="date" name="product_created_date"
-                                        id="product_created_date">
-                                    <span id="product_created_date_error"></span>
+                                   
                                 </div>
                                 <div class="col-md-6">
+                                    <label for="product_exp_date">Product Expired Date</label>
+                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date" required>
+                                    <span id="product_exp_date_error"></span>
+
                                     <label for="group_display_type">Group Display Type</label>
                                     <select class="form-control" name="group_display_type" id="group_display_type">
                                         <option value="0">Single</option>
                                         <option value="1">Group</option>
                                     </select>
-                                    <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
-                                    <span id="product_exp_date_error"></span>
+                                   
                                 </div>
                             </div>
 
@@ -397,7 +401,7 @@
 
                                 </label>
                                 <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
-                                    style="visibility: hidden; position: absolute;" multiple />
+                                    style="visibility: hidden; position: absolute;" multiple required/>
                                 <span id="image_error"></span>
                             </div>
                             <div id="files-area">
