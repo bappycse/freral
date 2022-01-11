@@ -81,7 +81,6 @@
 
                                 @endforelse
                             </select>
-                            <span id="product_size_error"></span>
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color" required>
@@ -93,7 +92,6 @@
 
                                 @endforelse
                             </select>
-                            <span id="product_color_error"></span>
 
                             <label for="top_selling">Top Selling</label>
                             <select class="form-control" name="top_selling" id="top_selling" required>
@@ -144,7 +142,7 @@
 
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
-                                <option value="">Select Brand</option>
+                                <option value=""> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
                                 @empty
@@ -166,7 +164,7 @@
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
-                                <option value="" disabled>Select One</option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
@@ -360,7 +358,7 @@
                                     <label for="product_created_date">Product Created Date</label>
                                     <input class="form-control" type="date" name="product_created_date"
                                         id="product_created_date">
-                                        <span id="product_created_date_error"></span>
+                                    <span id="product_created_date_error"></span>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="group_display_type">Group Display Type</label>
@@ -393,14 +391,14 @@
                             </div>
 
                             <div class="">
-                                <label for="attachment">
+                                <label for="image">
                                     <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
                                         Image</a>
 
                                 </label>
-                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="attachment"
+                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
                                     style="visibility: hidden; position: absolute;" multiple />
-
+                                <span id="image_error"></span>
                             </div>
                             <div id="files-area">
                                 <span id="filesList">
@@ -446,7 +444,23 @@
                 .on('click', function() {
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
-                    $('#step-4 form').submit();
+
+                    if ($('#product_created_date').val() == "") {
+                        $("#product_created_date_error").html(
+                            '<b style="color:red;">Manufacture date is required</b><br/>');
+                        return false;
+                    } else if ($('#product_exp_date').val() == "") {
+                        $("#product_exp_date_error").html(
+                            '<b style="color:red;">Expired date is required</b><br/>');
+                        return false;
+                    } else if ($('#image').val() == "") {
+                        $("#image_error").html(
+                            '<b style="color:red;">Image is required</b><br/>');
+                        return false;
+
+                    } else {
+                        $('#step-4 form').submit();
+                    }
 
 
                 });
@@ -502,14 +516,7 @@
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
                             return false;
-                        } else if ($('#product_size').val() == "") {
-                            $("#product_size_error").html(
-                                '<b style="color:red;">Size field is required</b><br/>');
-                            return false;
-                        } else if ($('#product_color').val() == "") {
-                            $("#product_color_error").html(
-                                '<b style="color:red;">Color field is required</b><br/>');
-                            return false;
+                        
                         } else if ($('#brand').val() == "") {
                             $("#brand_error").html(
                                 '<b style="color:red;">Brand field is required</b><br/>');
@@ -564,20 +571,6 @@
                     case (2):
                         if ($('#unit').val() == "") {
                             $("#unit_error").html('<b style="color:red;">Unit field is required</b><br/>');
-                            return false;
-                        } else {
-                            return true;
-                        }
-                        break;
-
-                    case (3):
-                        if ($('#product_created_date').val() == "") {
-                            $("#product_created_date_error").html(
-                                '<b style="color:red;">Manufacture date is required</b><br/>');
-                            return false;
-                        } else if ($('#product_exp_date').val() == "") {
-                            $("#product_exp_date_error").html(
-                                '<b style="color:red;">Expired date is required</b><br/>');
                             return false;
                         } else {
                             return true;
@@ -806,7 +799,7 @@
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
 
-        $("#attachment").on('change', function(e) {
+        $("#image").on('change', function(e) {
             for (var i = 0; i < this.files.length; i++) {
                 let fileBloc = $('<span/>', {
                         class: 'file-block'
@@ -840,7 +833,7 @@
                     }
                 }
                 // Mise à jour des fichiers de l'input file après suppression
-                document.getElementById('attachment').files = dt.files;
+                document.getElementById('image').files = dt.files;
             });
         });
     </script>

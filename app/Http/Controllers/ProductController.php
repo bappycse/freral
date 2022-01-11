@@ -31,7 +31,7 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::with('brand','categories')->get();
+        $products = Product::with('brand', 'categories')->get();
         return view('admin.pages.product.index', compact('products'));
     }
 
@@ -106,16 +106,18 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $cc = [];
-                foreach ($request->category_id as $key => $value) {
-                    $category = [
-                        'category_id' => $request->category_id[$key],
-                    ];
-                    array_push($cc, $category);
+                if ($request->category_id) {
+                   
+                    $cc = [];
+                    foreach ($request->category_id as $key => $value) {
+                        $category = [
+                            'category_id' => $request->category_id[$key],
+                        ];
+                        array_push($cc, $category);
+                    }
+                    $data['categories'] = $cc;
                 }
-                $data['categories'] = $cc;
-
-                Log::info($data);
+                // Log::info($data);
 
                 $request->session()->put('product', $data);
                 break;
@@ -267,8 +269,6 @@ class ProductController extends Controller
             'created_by',
 
         ]);
-
-        // return $data;
 
         $saved_product = Product::create($product);
         $saved_product->categories()->attach($data['categories']);

@@ -27,7 +27,7 @@ class GroupProductController extends Controller
         //
     }
 
-    
+
     public function create(Request $request)
     {
         if ($request->session()->has('product')) {
@@ -86,23 +86,25 @@ class GroupProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $cc = [];
-                foreach ($request->category_id as $key => $value) {
-                    $category = [
-                        'category_id' => $request->category_id[$key],
-                    ];
-                    array_push($cc, $category);
+                if ($request->category_id) {
+                    
+                    $cc = [];
+                    foreach ($request->category_id as $key => $value) {
+                        $category = [
+                            'category_id' => $request->category_id[$key],
+                        ];
+                        array_push($cc, $category);
+                    }
+                    $data['categories'] = $cc;
                 }
-                $data['categories'] = $cc;
-
                 // Log::info($data);
 
                 $request->session()->put('product', $data);
                 break;
-       
+
             case ('step_2'):
                 $data = $sdata;
-               
+
                 $g_p = [];
                 foreach ($request->product_id as $key => $value) {
                     $product = [
@@ -155,7 +157,7 @@ class GroupProductController extends Controller
 
 
     }
- 
+
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
@@ -246,19 +248,19 @@ class GroupProductController extends Controller
         return back();
     }
 
-   
+
     public function show($id)
     {
         //
     }
 
-   
+
     public function edit($id)
     {
         //
     }
 
-    
+
     public function update(Request $request, $id)
     {
         //
