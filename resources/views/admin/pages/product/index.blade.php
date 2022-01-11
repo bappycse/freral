@@ -76,11 +76,8 @@
                                     <th>Brand</th>
                                     <th>Category</th>
                                     <th>Cost</th>
-                                    <th>Price</th>
                                     <th>Quantity</th>
                                     <th>Total Quantity</th>
-                                    <th>Unit</th>
-                                    <th>Alert Quantity</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -101,8 +98,8 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" data-toggle="lightbox"><img src="" alt=""
-                                                        style="width:30px; height:30px;">
+                                                <a href="" data-toggle="lightbox">
+                                                    <img src="" alt="" style="width:30px; height:30px;">
                                                     {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                 </a>
                                             </div>
@@ -111,22 +108,37 @@
                                         <td class="">{{ $product->name }}</td>
                                         <td class="">{{ $product->brand->brand_name }}</td>
                                         <td class="">{{ $product->categories[0]->name }}</td>
-                                        <td class="">Cost</td>
-                                        <td class="">{{ $product->productPrices[0]->warehouse->name }}-{{ $product->productPrices[0]->price }}</td>
-                                        <td class="">{{ $product->productPrices[0]->warehouse->name }}-{{ $product->productPrices[0]->quantity }}</td>
-                                        <td class="">Total Quantity</td>
+                                        <td class="">{{ $product->cost_price }}</td>
+
                                         <td class="">
-                                            @if ($product->unit)
-                                                {{ $product->unit->name }}
-                                            @endif
+                                            @php
+                                                $total_qty = 0;
+                                            @endphp
+                                            @forelse ($product->productPrices as $item)
+                                                <span>{{ $item->warehouse->name }}
+                                                </span>: <b>{{ $item->quantity }}
+                                                </b><br>
+                                                @php
+                                                    $total_qty += $item->quantity;
+                                                @endphp
+                                            @empty
+                                                <span>Data Not Found!</span>
+                                            @endforelse
                                         </td>
-                                        <td class="">Alert Quantity</td>
+                                        <td class="text-center"><b>{{ $total_qty }}</b></td>
+
+
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="text-center">
+                                                    <a href="#" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product"><i
+                                                            class="fa fa-file-text"></i>
+                                                    </a>
                                                     <a href="" onclick="3" data-toggle="modal" data-target="#modalEditForm"
-                                                        class="tip" data-original-title="Edit Warehouse"><i
+                                                        class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
 
@@ -151,4 +163,89 @@
         </div>
     </div>
 
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">The Body Shop Tea Tree Skin Clearing Clay Mask 100ml</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="details_content"></span>
+
+                    <div class="buttons">
+                        <div class="btn-group btn-group-justified">
+                            <div class="btn-group">
+                                <a href="http://localhost/azanwholesale/admin/products/print_barcodes/370"
+                                    class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
+                                    <i class="fa fa-print"></i>
+                                    <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
+                                </a>
+                            </div>
+                            <div class="btn-group">
+                                <a href="http://localhost/azanwholesale/admin/products/pdf/370" class="tip btn btn-primary"
+                                    title="" data-original-title="PDF">
+                                    <i class="fa fa-download"></i>
+                                    <span class="hidden-sm hidden-xs">PDF</span>
+                                </a>
+                            </div>
+                            <div class="btn-group">
+                                <a href="http://localhost/azanwholesale/admin/products/edit/370"
+                                    class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
+                                    <i class="fa fa-edit"></i>
+                                    <span class="hidden-sm hidden-xs">Edit</span>
+                                </a>
+                            </div>
+                            <div class="btn-group">
+                                <a href="#" class="tip btn btn-danger bpo" title=""
+                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+                                    data-html="true" data-placement="top" data-original-title="<b>Delete Product</b>">
+                                    <i class="fa fa-trash-o"></i>
+                                    <span class="hidden-sm hidden-xs">Delete</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
+@push('scripts')
+    <script>
+        function productDetails(productId) {
+            console.log(productId);
+            $.ajax({
+                    url: '{{ URL::route('admin.products.show', 'productId') }}',
+                    type: 'GET',
+                    data: {
+                        id: productId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
+@endpush
