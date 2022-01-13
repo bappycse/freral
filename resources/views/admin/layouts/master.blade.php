@@ -83,7 +83,7 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrap.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.dtFilter.min.js"></script>
-	<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+	{{-- <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script> --}}
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrapValidator.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>

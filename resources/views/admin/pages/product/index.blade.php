@@ -174,7 +174,7 @@
                     <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
                         onclick="window.print();">
                         <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">The Body Shop Tea Tree Skin Clearing Clay Mask 100ml</h4>
+                    <h4 class="modal-title" id="myModalLabel">Product Details</h4>
                 </div>
                 <div class="modal-body">
 

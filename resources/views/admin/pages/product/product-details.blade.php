@@ -1,5 +1,5 @@
 
-    <h4>{{ $result->name }}</h4>
+    <h3><b>{{ $result->name }}</b></h3>
     <div class="row">
         <div class="col-xs-5">
             <img id="pr-image" src="" alt="Product-Image"
@@ -43,17 +43,6 @@
                             <td>Categories</td>
                             <td>
                                 @forelse ($result->categories as $item)
-                                {{ $item->name }},
-                                @empty
-                                    Category Not Found!
-                                @endforelse
-                               
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Parent Category</td>
-                            <td>
-                                @forelse ($result->categories as $item)
                                 @if ($item->parent)
                                 {{ $item->parent->name }},
                                 @endif
@@ -62,6 +51,18 @@
                                 @endforelse
                             </td>
                         </tr>
+                        <tr>
+                            <td> Sub Categories</td>
+                            <td>
+                                @forelse ($result->categories as $item)
+                                {{ $item->name }},
+                                @empty
+                                    Category Not Found!
+                                @endforelse
+                               
+                            </td>
+                        </tr>
+                        
                         <tr>
                             <td>Unit</td>
                             <td>{{ $result->unit->name }}</td>
@@ -72,12 +73,12 @@
                         </tr>
                         <tr>
                             <td>Tax Rate</td>
-                            <td>No Tax</td>
+                            <td>{{ $result->tax_rate }}</td>
                         </tr>
-                        <tr>
+                        {{-- <tr>
                             <td>Tax Method</td>
                             <td>Exclusive</td>
-                        </tr>
+                        </tr> --}}
 
                     </tbody>
                 </table>
@@ -102,9 +103,9 @@
                             <tbody>
                                 @forelse ($result->productPrices as $item)
                                 <tr>
-                                    <td>{{ $item->warehouse->name }} (3)</td>
-                                    <td><strong>{{ $item->quantity }}</strong></td>
-                                    <td><strong>{{ $item->price }}</strong></td>
+                                    <td>{{ $item->warehouse->name }}</td>
+                                    <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
+                                    <td class="text-center"><strong>{{ $item->price }}</strong></td>
                                 </tr>
                                 @empty
                                     Product Price Not Found!

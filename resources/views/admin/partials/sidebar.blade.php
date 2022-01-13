@@ -122,7 +122,7 @@
 						<a class="submenu" href="{{ route('admin.users.index') }}"> <i class="fa fa-users"></i><span class="text"> List Users</span> </a>
 					</li>
 					<li id="auth_create_user" class="{{ request()->is('admin/people/users/create')  ? 'active' : ''  }}">
-						<a class="submenu" href="{{ route('admin.users.create') }}"> <i class="fa fa-user-plus"></i><span class="text"> Add User</span> </a>
+						<a class="submenu" href="#" data-toggle="modal" data-target="#modalAddUserForm"> <i class="fa fa-user-plus"></i><span class="text"> Add User</span> </a>
 					</li>
 					<li id="auth_roles" class="{{ request()->is('admin/people/roles')  ? 'active' : ''  }}">
 						<a class="submenu" href="{{ route('admin.roles.index') }}"> <i class="fa fa-users"></i><span class="text"> List Roles</span> </a>
@@ -130,12 +130,12 @@
 					<li id="auth_create_roles" class="{{ request()->is('admin/people/roles/create')  ? 'active' : ''  }}">
 						<a class="submenu" href="{{ route('admin.roles.create') }}"> <i class="fa fa-user-plus"></i><span class="text"> Add Roles</span> </a>
 					</li>
-					<li id="billers_index">
+					{{-- <li id="billers_index">
 						<a class="submenu" href="#"> <i class="fa fa-users"></i><span class="text"> List Billers</span> </a>
 					</li>
 					<li id="billers_index">
 						<a class="submenu" href="#" data-toggle="modal" data-target="#myModal"> <i class="fa fa-plus-circle"></i><span class="text"> Add Biller</span> </a>
-					</li>
+					</li> --}}
 					<li id="customers_index" class="{{ request()->is('admin/people/customers')  ? 'active' : ''  }}">
 						<a class="submenu" href="{{route('admin.customers.index')}}"> <i class="fa fa-users"></i><span class="text"> List Customers</span> </a>
 					</li>
