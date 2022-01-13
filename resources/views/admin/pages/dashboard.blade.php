@@ -863,7 +863,6 @@
 
     <!-- dashboard chart -->
     <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/chart.js"></script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 
     <!-- unkown js -->
     {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
