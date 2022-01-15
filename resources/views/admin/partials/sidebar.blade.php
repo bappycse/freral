@@ -10,6 +10,9 @@
 					<li id="products_index" class="{{ request()->is('admin/products')  ? 'active' : '' }}">
 						<a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Products</span> </a>
 					</li>
+					<li id="products_index" class="{{ request()->is('admin/products')  ? 'active' : '' }}">
+						<a class="submenu " href="{{ route('admin.group-products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Group Products</span> </a>
+					</li>
 					<li id="products_add" class="{{ request()->is('admin/products/create')  ? 'active' : '' }}">
 						<a class="submenu" href="{{route('admin.products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
 					</li>

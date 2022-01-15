@@ -31,10 +31,9 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::with(['brand', 'categories','unit','productPrices'=>function ($query)
-        {
+        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->get();
+        }])->where('product_type', 1)->get();
         return view('admin.pages.product.index', compact('products'));
     }
 
@@ -110,7 +109,7 @@ class ProductController extends Controller
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
                 if ($request->category_id) {
-                   
+
                     $cc = [];
                     foreach ($request->category_id as $key => $value) {
                         $category = [
@@ -293,12 +292,10 @@ class ProductController extends Controller
      */
     public function show(Request $request, $id)
     {
-    
-        $result = Product::with(['brand','unit','categories'=>function ($query)
-        {
+
+        $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
-        },'productPrices'=>function ($query)
-        {
+        }, 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])->find($request->id);
         $view = view('admin.pages.product.product-details', compact('result'))->render();
@@ -311,9 +308,39 @@ class ProductController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $product = Product::with('categories', 'productPrices')->find($id);
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.edit', compact(
+            'product',
+            'catgories',
+            'brands',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability'
+        ));
     }
 
     /**

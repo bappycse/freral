@@ -24,7 +24,10 @@ class GroupProductController extends Controller
 
     public function index()
     {
-        //
+        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->where('product_type', 2)->get();
+        return view('admin.pages.product.group-products', compact('products'));
     }
 
 
@@ -255,9 +258,41 @@ class GroupProductController extends Controller
     }
 
 
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $product = Product::with('categories', 'productPrices','groupProducts')->find($id);
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+        
+        $singleProducts = Product::with('brand')->orderBy('name', 'ASC')->where('product_type', 1)->get();
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.edit-group-product', compact(
+            'product',
+            'catgories',
+            'brands',
+            'singleProducts',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability'
+        ));
     }
 
 

@@ -137,7 +137,7 @@
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
-                                                    <a href="" onclick="3" data-toggle="modal" data-target="#modalEditForm"
+                                                    <a href="{{ route('admin.products.edit',$product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
