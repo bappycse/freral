@@ -62,6 +62,15 @@ class CustomerSeeder extends Seeder
             'status' => 1,
 
         ]);
+        DB::table('customers')->insert([
+            'name' => 'Bappa',
+            'email' => 'bappa@gmail.com',
+            'phone' => '01745878754',
+            'created_by' => 1,
+            'updated_by' => 1,
+            'status' => 1,
+
+        ]);
 
     }
 }

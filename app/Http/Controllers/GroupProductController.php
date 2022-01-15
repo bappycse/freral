@@ -24,10 +24,13 @@ class GroupProductController extends Controller
 
     public function index()
     {
-        //
+        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->where('product_type', 2)->get();
+        return view('admin.pages.product.group-products', compact('products'));
     }
 
-    
+
     public function create(Request $request)
     {
         if ($request->session()->has('product')) {
@@ -45,7 +48,7 @@ class GroupProductController extends Controller
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
@@ -86,23 +89,25 @@ class GroupProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $cc = [];
-                foreach ($request->category_id as $key => $value) {
-                    $category = [
-                        'category_id' => $request->category_id[$key],
-                    ];
-                    array_push($cc, $category);
+                if ($request->category_id) {
+                    
+                    $cc = [];
+                    foreach ($request->category_id as $key => $value) {
+                        $category = [
+                            'category_id' => $request->category_id[$key],
+                        ];
+                        array_push($cc, $category);
+                    }
+                    $data['categories'] = $cc;
                 }
-                $data['categories'] = $cc;
-
                 // Log::info($data);
 
                 $request->session()->put('product', $data);
                 break;
-       
+
             case ('step_2'):
                 $data = $sdata;
-               
+
                 $g_p = [];
                 foreach ($request->product_id as $key => $value) {
                     $product = [
@@ -122,20 +127,20 @@ class GroupProductController extends Controller
 
                 $g_pp = [];
                 // $warehouses = Warehouse::all();
-                foreach ($request->g_warehouse_id as $key => $value) {
+                foreach ($request->warehouse_id as $key => $value) {
                     $price = [
-                        'warehouse_id' => $request->g_warehouse_id[$key],
+                        'warehouse_id' => $request->warehouse_id[$key],
                         'price' => 0,
                         'offer_price' => 0,
                         'quantity' => 0,
                         'offer_start_date' => NULL,
                         'offer_end_date' => NULL,
-                        'tier_price_one' => $request->g_tier_price_one[$key],
-                        'tier_quantity_one' => $request->g_tier_quantity_one[$key],
-                        'tier_price_two' => $request->g_tier_price_two[$key],
-                        'tier_quantity_two' => $request->g_tier_quantity_two[$key],
-                        'tier_price_three' => $request->g_tier_price_three[$key],
-                        'tier_quantity_three' => $request->g_tier_quantity_three[$key],
+                        'tier_price_one' => $request->tier_price_one[$key],
+                        'tier_quantity_one' => $request->tier_quantity_one[$key],
+                        'tier_price_two' => $request->tier_price_two[$key],
+                        'tier_quantity_two' => $request->tier_quantity_two[$key],
+                        'tier_price_three' => $request->tier_price_three[$key],
+                        'tier_quantity_three' => $request->tier_quantity_three[$key],
                     ];
                     array_push($g_pp, $price);
                 }
@@ -155,7 +160,7 @@ class GroupProductController extends Controller
 
 
     }
- 
+
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
@@ -246,19 +251,51 @@ class GroupProductController extends Controller
         return back();
     }
 
-   
+
     public function show($id)
     {
         //
     }
 
-   
-    public function edit($id)
+
+    public function edit(Request $request, $id)
     {
-        //
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $product = Product::with('categories', 'productPrices','groupProducts')->find($id);
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+        
+        $singleProducts = Product::with('brand')->orderBy('name', 'ASC')->where('product_type', 1)->get();
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.edit-group-product', compact(
+            'product',
+            'catgories',
+            'brands',
+            'singleProducts',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability'
+        ));
     }
 
-    
+
     public function update(Request $request, $id)
     {
         //

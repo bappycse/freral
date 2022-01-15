@@ -4,14 +4,17 @@
 @endsection
 
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Users</a></li><li class="active">Users List</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Users</a></li>
+                <li class="active">Users List</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Users
@@ -25,7 +28,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
 
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#modalAddUserForm">
                                     <i class="fa fa-plus"></i> Add Users </a>
                             </li>
                             <li>
@@ -102,11 +105,11 @@
                                                 </a>
 
                                                 <a class="" href="#" onclick="
-                                                     var result = confirm('Are you sure you want to delete this record?');
-                                                     if(result){
-                                                     event.preventDefault();
-                                                     document.getElementById('delete-form-{{ $user->id }}').submit();
-                                                     }">
+                                                         var result = confirm('Are you sure you want to delete this record?');
+                                                         if(result){
+                                                         event.preventDefault();
+                                                         document.getElementById('delete-form-{{ $user->id }}').submit();
+                                                         }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $user->id }}"
@@ -127,7 +130,7 @@
     </div>
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalAddUserForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -143,7 +146,7 @@
                 <form action="{{ route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     {{--  --}}
-                    <div class="modal-body mx-3 col-md-12">
+                    <div class="modal-body mx-6">
 
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="name">Name</label>
@@ -182,12 +185,8 @@
 
                     </div>
 
-
-                    <div class="modal-footer">
-
-                        <div class="modal-footer d-flex justify-content-center">
-                            <button class="btn btn-primary">Add Users</button>
-                        </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary">Add Users</button>
                     </div>
                 </form>
             </div>

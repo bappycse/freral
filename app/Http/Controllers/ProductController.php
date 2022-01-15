@@ -31,7 +31,9 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::with('brand','categories')->get();
+        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->where('product_type', 1)->get();
         return view('admin.pages.product.index', compact('products'));
     }
 
@@ -56,7 +58,7 @@ class ProductController extends Controller
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
@@ -106,16 +108,18 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
-                $cc = [];
-                foreach ($request->category_id as $key => $value) {
-                    $category = [
-                        'category_id' => $request->category_id[$key],
-                    ];
-                    array_push($cc, $category);
-                }
-                $data['categories'] = $cc;
+                if ($request->category_id) {
 
-                Log::info($data);
+                    $cc = [];
+                    foreach ($request->category_id as $key => $value) {
+                        $category = [
+                            'category_id' => $request->category_id[$key],
+                        ];
+                        array_push($cc, $category);
+                    }
+                    $data['categories'] = $cc;
+                }
+                // Log::info($data);
 
                 $request->session()->put('product', $data);
                 break;
@@ -268,8 +272,6 @@ class ProductController extends Controller
 
         ]);
 
-        // return $data;
-
         $saved_product = Product::create($product);
         $saved_product->categories()->attach($data['categories']);
         $saved_product->productPrices()->createMany($data['prices']);
@@ -288,9 +290,16 @@ class ProductController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+
+        $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
+            $query->with('parent');
+        }, 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->find($request->id);
+        $view = view('admin.pages.product.product-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     /**
@@ -299,9 +308,39 @@ class ProductController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $product = Product::with('categories', 'productPrices')->find($id);
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.edit', compact(
+            'product',
+            'catgories',
+            'brands',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability'
+        ));
     }
 
     /**

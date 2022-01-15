@@ -378,14 +378,6 @@ class ProductPriceSeeder extends Seeder
       'updated_by' => 1,
     ]);
 
-
-
-
-
-
-
-
-
     DB::table('product_prices')->insert([
       'product_id' => 1,
       'warehouse_id' => 2,
@@ -1471,6 +1463,5 @@ class ProductPriceSeeder extends Seeder
       'updated_by' => 1,
     ]);
 
-    
   }
 }

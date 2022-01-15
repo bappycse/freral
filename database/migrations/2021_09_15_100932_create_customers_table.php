@@ -22,7 +22,7 @@ class CreateCustomersTable extends Migration
             $table->string('social_type')->nullable();
             $table->string('date_of_birth')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');        
+            $table->string('password')->nullable();        
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

@@ -47,15 +47,7 @@ class SupplierController extends Controller
             'address' => 'required',
             'city' => 'required',
             'state' => 'required',
-            'postal' => 'required',
-            // 'country' => 'required',
-            // 'field_1' => 'required',
-            // 'field_2' => 'required',
-            // 'field_3' => 'required',
-            // 'field_4' => 'required',
-            // 'field_5' => 'required',
-            // 'field_6' => 'required',
-            // 'country' => 'required',
+            'postal' => 'required'
         ]);
         $supplierData = [
             'company' => $request->company,
@@ -67,14 +59,8 @@ class SupplierController extends Controller
             'address' => $request->address, 
             'city' => $request->city, 
             'state' => $request->state, 
-            'postal' => $request->postal, 
-            'field_1' => $request->field_1, 
-            'field_2' => $request->field_2, 
-            'field_3' => $request->field_3, 
-            'field_4' => $request->field_4, 
-            'field_5' => $request->field_5, 
-            'field_6' => $request->field_6, 
-            'country' => $request->country, 
+            'postal' => $request->postal,
+            'country' => $request->country,
             'status' =>1, 
         ];
         //return $supplierData;
@@ -126,19 +112,7 @@ class SupplierController extends Controller
             // 'vat' => 'required',
             // 'gst' => 'required',
             'email' => 'required',
-            'phone' => 'required',
-            // 'address' => 'required',
-            // 'city' => 'required',
-            // 'state' => 'required',
-            // 'postal' => 'required',
-            // 'country' => 'required',
-            // 'field_1' => 'required',
-            // 'field_2' => 'required',
-            // 'field_3' => 'required',
-            // 'field_4' => 'required',
-            // 'field_5' => 'required',
-            // 'field_6' => 'required',
-            // 'country' => 'required',
+            'phone' => 'required'
         ]);
         $supplierData = [
             'company' => $request->company,
@@ -149,15 +123,8 @@ class SupplierController extends Controller
             'phone' => $request->phone, 
             'address' => $request->address, 
             'city' => $request->city, 
-            'state' => $request->state, 
-            'postal' => $request->postal, 
-            'field_1' => $request->field_1, 
-            'field_2' => $request->field_2, 
-            'field_3' => $request->field_3, 
-            'field_4' => $request->field_4, 
-            'field_5' => $request->field_5, 
-            'field_6' => $request->field_6, 
-            'country' => $request->country, 
+            'state' => $request->state,
+            'country' => $request->country,
             'status' =>1, 
         ];
         Supplier::where('id', $id)->update($supplierData);
