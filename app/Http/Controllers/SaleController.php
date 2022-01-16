@@ -411,9 +411,10 @@ class SaleController extends Controller
         {
             $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
             view()->share('order_detail',$data);
-            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
+            $customPaper = array(0,0,1000.00,1000.80);
+            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
         
-            return $pdf->download('order_ddetail.pdf');
+            return $pdf->download('order_invoice.pdf');
         }
     }
 
