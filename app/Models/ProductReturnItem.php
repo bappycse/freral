@@ -16,6 +16,11 @@ class ProductReturnItem extends Model
         return $this->belongsTo(Customer::class, 'customer_id');
     }
 
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
     public function biller(): BelongsTo
     {
         return $this->belongsTo(User::class, 'biller_id');
