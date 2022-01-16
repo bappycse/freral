@@ -11,6 +11,7 @@
 	<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
 	<link href="{{ asset('admin') }}/assets/custom/custom.css" rel="stylesheet" />
 	@stack('styles')
+
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-migrate-1.2.1.min.js"></script>
 	<!--[if lt IE 9]>
@@ -83,23 +84,22 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrap.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.dtFilter.min.js"></script>
-	<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrapValidator.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
-	{{-- <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> --}}
-     
-	<!-- unkown js -->
-	<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8">
-	
-	</script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
 
+
+	<!-- unkown js -->
+	{{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
 	
+
 	@stack('scripts')
+	
 </body>
 
 </html>

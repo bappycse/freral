@@ -73,7 +73,8 @@
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
 
-                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->district_name }}<br>  @if($order_detail->country) {{ $order_detail->country->name }} @endif<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->district_name }}<br>
+                                @if ($order_detail->country) {{ $order_detail->country->name }} @endif<p></p>Tel: {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
@@ -86,7 +87,7 @@
                                 <h2 class="">{{ Auth::user()->name }}</h2>
 
                                 New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                                <p></p>Tel: 01800000000<br>Email: {{Auth::user()->email }}
+                                <p></p>Tel: 01800000000<br>Email: {{ Auth::user()->email }}
                             </div>
                             <div class="clearfix"></div>
 
@@ -111,11 +112,11 @@
                     <div class="col-xs-7 pull-right">
                         <div class="col-xs-12 text-right order_barcodes">
                             @php
-                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                        @endphp
+                                $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                            @endphp
 
-                        {!! $generator->getBarcode('ORD-'. date('Ymd', strtotime($order_detail->created_at)).'-'.$order_detail->id, $generator::TYPE_CODE_128) !!}
-                        {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
+                            {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id, $generator::TYPE_CODE_128) !!}
+                            {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -171,7 +172,8 @@
                                         <td style="vertical-align:middle;">
                                             {{ $details->product->name }}
                                             <br>
-                                            <small> SKU: {{ $details->product->sku }} </small> </td>
+                                            <small> SKU: {{ $details->product->sku }} </small>
+                                        </td>
                                         <td style="width: 100px; text-align:center; vertical-align:middle;">
                                             {{ $details->quantity }}</td>
                                         <td>{{ $details->serial_no }}</td>
@@ -230,9 +232,9 @@
                                     </td>
                                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                         @php
-                                            $total = ($grand_total+$shipping+$tax)-$discount ;
+                                            $total = $grand_total + $shipping + $tax - $discount;
                                         @endphp
-                                       {{ $total}}
+                                        {{ $total }}
 
                                     </td>
                                 </tr>
@@ -243,13 +245,13 @@
                                         @php
                                             $paid = $order_detail->paid;
                                         @endphp
-                                        {{  $paid  }}
+                                        {{ $paid }}
                                     </td>
                                 </tr>
                                 <tr>
                                     <td colspan="5" style="text-align:right; font-weight:bold;">Balance (BDT)
                                     </td>
-                                    <td style="text-align:right; font-weight:bold;">{{  $total -$paid  }}</td>
+                                    <td style="text-align:right; font-weight:bold;">{{ $total - $paid }}</td>
                                 </tr>
 
                             </tfoot>
@@ -287,7 +289,7 @@
                                 <input type="hidden" name="return" value="">
                                 <input type="hidden" name="cancel_return" value="">
                                 <input type="hidden" name="notify_url" value=">
-                                                <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
+                                                    <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Paypal</button>
                             </form>

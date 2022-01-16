@@ -18,8 +18,6 @@ class CreateManufactureCountriesTable extends Migration
             $table->string('name');
             $table->string('code');
             $table->boolean('status')->default(1);
-            $table->integer('created_by');
-            $table->integer('updated_by');
             $table->timestamps();
             $table->softDeletes();
 

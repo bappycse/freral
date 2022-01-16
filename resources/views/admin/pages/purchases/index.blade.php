@@ -175,7 +175,7 @@ Add Purchase
                         </a>
                       </li>
                       <li>
-                        <a href="http://localhost/azanholesale/admin/purchases/pdf/2586">
+                        <a href="{{ route('admin.purchase.generatePDF',$purchase->id) }}">
                           <i class="fa fa-file-pdf-o">
                           </i> Download as PDF
                         </a>

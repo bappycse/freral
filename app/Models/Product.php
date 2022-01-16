@@ -85,6 +85,7 @@ class Product extends Model
   {
     return $this->hasMany(ProductReceived::class);
   }
+  
   public function product_order_details(): HasMany
   {
     return $this->hasMany(ProductOrderDetails::class);
@@ -94,4 +95,11 @@ class Product extends Model
   {
     return $this->hasMany(PurchaseItem::class);
   }
+
+  public function unit(): BelongsTo
+  {
+    return $this->belongsTo(ProductUnit::class, 'product_unit_id');
+  }
+
+
 }

@@ -21,8 +21,8 @@ class TransferController extends Controller
      */
     public function index()
     {
-        $transfer = TransferItem::all();
-        return view('admin.pages.transfers.index', compact('transfer'));
+        $transfers = Transfer::all();
+        return view('admin.pages.transfers.index', compact('transfers'));
     }
 
     /**
@@ -137,7 +137,10 @@ class TransferController extends Controller
      */
     public function show($id)
     {
-        return $transfer_details = Transfer::with('transfer_items')->find($id);
+         $transfer_details = Transfer::with(['transfer_items'=>function ($query)
+         {
+            $query->with('product');
+         },'warehouse','toWarehouse'])->find($id);
         return view('admin.pages.transfers.details', compact('transfer_details'));
         // return 'opps';
     }

@@ -99,8 +99,10 @@ class CustomerController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $customer = Customer::find($id);
-            $view = view('admin.pages.people.customer.updateform', compact('customer'))->render();
+		    $customer = Customer::with('customer_address','customer_address.division','customer_address.district','customer_address.area')->find($id);
+            $divisons = Division::orderBy('division_name', 'ASC')->get();
+
+            $view = view('admin.pages.people.customer.updateform', compact('customer','divisons'))->render();
             return response()->json(['html' => $view]);
         }
     }
