@@ -6,11 +6,11 @@
 			</li>
 			<li>
 				<a class="dropmenu" href="#"> <i class="fa fa-barcode"></i> <span class="text"> Products </span> <span class="chevron closed"></span> </a>
-				<ul style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/add_adjustment') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') ? 'display: block' : 'display: none' }}">
+				<ul style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/add_adjustment') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') ? 'display: block' : 'display: none' }}">
 					<li id="products_index" class="{{ request()->is('admin/products')  ? 'active' : '' }}">
 						<a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Products</span> </a>
 					</li>
-					<li id="products_index" class="{{ request()->is('admin/products')  ? 'active' : '' }}">
+					<li id="products_index" class="{{ request()->is('admin/group-products')  ? 'active' : '' }}">
 						<a class="submenu " href="{{ route('admin.group-products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Group Products</span> </a>
 					</li>
 					<li id="products_add" class="{{ request()->is('admin/products/create')  ? 'active' : '' }}">
