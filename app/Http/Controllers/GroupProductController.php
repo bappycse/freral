@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helper\File;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\ManufactureCountry;
@@ -21,6 +22,7 @@ use Illuminate\Http\Request;
 class GroupProductController extends Controller
 {
     use ImageUpload;
+    use File;
 
     public function index()
     {
@@ -188,21 +190,37 @@ class GroupProductController extends Controller
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
-        // multiple image upload //
-        if ($request->hasfile('image')) {
-            $dt['img'] = $request->file('image');
-            $folder = 'images/product';
 
-            $gg = [];
-            foreach ($dt['img'] as $key => $value) {
-                $imageName = $this->uploadLocal($value, null, $folder);
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path = 'product/p';
+
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url = $this->file($value, $path, 300, 400);
                 $img = [
-                    'image' => $imageName,
+                    'image' => $url,
                 ];
-                array_push($gg, $img);
+                array_push($product_img, $img);
             }
-            $data['images'] = $gg;
+            $data['images'] = $product_img;
         }
+
+        // multiple image upload using ImageUpload trait//
+        // if ($request->hasfile('image')) {
+        //     $dt['img'] = $request->file('image');
+        //     $folder = 'images/product';
+
+        //     $gg = [];
+        //     foreach ($dt['img'] as $key => $value) {
+        //         $imageName = $this->uploadLocal($value, null, $folder);
+        //         $img = [
+        //             'image' => $imageName,
+        //         ];
+        //         array_push($gg, $img);
+        //     }
+        //     $data['images'] = $gg;
+        // }
 
         // Log::info($data);
 
@@ -323,21 +341,37 @@ class GroupProductController extends Controller
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
-        // multiple image upload //
-        if ($request->hasfile('image')) {
-            $dt['img'] = $request->file('image');
-            $folder = 'images/product';
 
-            $gg = [];
-            foreach ($dt['img'] as $key => $value) {
-                $imageName = $this->uploadLocal($value, null, $folder);
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path = 'product/p';
+
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url = $this->file($value, $path, 300, 400);
                 $img = [
-                    'image' => $imageName,
+                    'image' => $url,
                 ];
-                array_push($gg, $img);
+                array_push($product_img, $img);
             }
-            $data['images'] = $gg;
+            $data['images'] = $product_img;
         }
+
+        // multiple image upload using ImageUpload trait//
+        // if ($request->hasfile('image')) {
+        //     $dt['img'] = $request->file('image');
+        //     $folder = 'images/product';
+
+        //     $gg = [];
+        //     foreach ($dt['img'] as $key => $value) {
+        //         $imageName = $this->uploadLocal($value, null, $folder);
+        //         $img = [
+        //             'image' => $imageName,
+        //         ];
+        //         array_push($gg, $img);
+        //     }
+        //     $data['images'] = $gg;
+        // }
 
         // Log::info($data);
 

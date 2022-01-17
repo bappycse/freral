@@ -19,10 +19,12 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use App\Helper\File;
 
 class ProductController extends Controller
 {
     use ImageUpload;
+    use File;
     /**
      * Display a listing of the resource.
      *
@@ -31,7 +33,7 @@ class ProductController extends Controller
     public function index()
     {
 
-        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+        $products = Product::with(['brand', 'categories', 'unit','productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])->where('product_type', 1)->get();
         return view('admin.pages.product.index', compact('products'));
@@ -212,21 +214,36 @@ class ProductController extends Controller
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
-        // multiple image upload //
-        if ($request->hasfile('image')) {
-            $dt['img'] = $request->file('image');
-            $folder = 'images/product';
 
-            $gg = [];
-            foreach ($dt['img'] as $key => $value) {
-                $imageName = $this->uploadLocal($value, null, $folder);
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path = 'product/p';
+
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url = $this->file($value, $path, 300, 400);
                 $img = [
-                    'image' => $imageName,
+                    'image' => $url,
                 ];
-                array_push($gg, $img);
+                array_push($product_img, $img);
             }
-            $data['images'] = $gg;
+            $data['images'] = $product_img;
         }
+        // multiple image upload using uploadLocal trait//
+        // if ($request->hasfile('image')) {
+        //     $dt['img'] = $request->file('image');
+        //     $folder = 'images/product';
+
+        //     $gg = [];
+        //     foreach ($dt['img'] as $key => $value) {
+        //         $imageName = $this->uploadLocal($value, null, $folder);
+        //         $img = [
+        //             'image' => $imageName,
+        //         ];
+        //         array_push($gg, $img);
+        //     }
+        //     $data['images'] = $gg;
+        // }
 
         // Log::info($data);
 
@@ -378,21 +395,36 @@ class ProductController extends Controller
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
-        // multiple image upload //
-        if ($request->hasfile('image')) {
-            $dt['img'] = $request->file('image');
-            $folder = 'images/product';
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path = 'product/p';
 
-            $gg = [];
-            foreach ($dt['img'] as $key => $value) {
-                $imageName = $this->uploadLocal($value, null, $folder);
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url = $this->file($value, $path, 300, 400);
                 $img = [
-                    'image' => $imageName,
+                    'image' => $url,
                 ];
-                array_push($gg, $img);
+                array_push($product_img, $img);
             }
-            $data['images'] = $gg;
+            $data['images'] = $product_img;
         }
+
+        // multiple image upload using ImageUpload trait//
+        // if ($request->hasfile('image')) {
+        //     $dt['img'] = $request->file('image');
+        //     $folder = 'images/product';
+
+        //     $gg = [];
+        //     foreach ($dt['img'] as $key => $value) {
+        //         $imageName = $this->uploadLocal($value, null, $folder);
+        //         $img = [
+        //             'image' => $imageName,
+        //         ];
+        //         array_push($gg, $img);
+        //     }
+        //     $data['images'] = $gg;
+        // }
 
         // Log::info($data);
 

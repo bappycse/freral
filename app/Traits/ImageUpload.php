@@ -22,6 +22,7 @@ trait ImageUpload
         
         return $fileName;
     }
+    
     // public function uploadLocalWithRsize(UploadedFile $uploadedFile, $oldfile = null, $folder = null, $disk = 'public')
     // {
     //     $name = Str::random(25);
