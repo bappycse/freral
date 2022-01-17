@@ -383,7 +383,8 @@
             </div>
 
             <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.products.update',$product->id) }}" method="POST" enctype="multipart/form-data">
+                    @method('PATCH')
                     @csrf
                     <input type="hidden" name="step" value="step_4">
                     <div class="row">

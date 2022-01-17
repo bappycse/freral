@@ -9,7 +9,7 @@
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
-    
+
 
 
 @endpush
@@ -321,7 +321,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date" required>
+                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
+                                        required>
                                     <span id="product_exp_date_error"></span>
 
                                     <label for="group_display_type">Group Display Type</label>
@@ -404,22 +405,22 @@
                     // var result = $('#step-4 form').serialize();
 
                     if ($('#product_created_date').val() == "") {
-                            $("#product_created_date_error").html(
-                                '<b style="color:red;">Manufacture date is required</b><br/>');
-                            return false;
-                        } else if ($('#product_exp_date').val() == "") {
-                            $("#product_exp_date_error").html(
-                                '<b style="color:red;">Expired date is required</b><br/>');
-                            return false;
-                        } else if ($('#image').val() == "") {
-                            $("#image_error").html(
-                                '<b style="color:red;">Image is required</b><br/>');
-                            return false;
-                        
-                        } else {
-                            $('#step-4 form').submit();
-                        }
-                   
+                        $("#product_created_date_error").html(
+                            '<b style="color:red;">Manufacture date is required</b><br/>');
+                        return false;
+                    } else if ($('#product_exp_date').val() == "") {
+                        $("#product_exp_date_error").html(
+                            '<b style="color:red;">Expired date is required</b><br/>');
+                        return false;
+                    } else if ($('#image').val() == "") {
+                        $("#image_error").html(
+                            '<b style="color:red;">Image is required</b><br/>');
+                        return false;
+
+                    } else {
+                        $('#step-4 form').submit();
+                    }
+
                 });
 
             var btnCancel = $('<button></button>').text('Cancel')
@@ -495,7 +496,7 @@
                             return true;
                         }
                         break;
-                        
+
 
                     default:
                 }

@@ -248,7 +248,7 @@ class GroupProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return back();
+        return redirect()->route('admin.group-products.index');
     }
 
 
@@ -298,7 +298,100 @@ class GroupProductController extends Controller
 
     public function update(Request $request, $id)
     {
-        //
+        $sdata = $request->session()->get('product');
+
+        $data = $sdata;
+        $data['visibility'] = $request->visibility;
+        $data['group_display_type'] = $request->group_display_type;
+        $data['product_created_date'] = $request->product_created_date;
+        $data['product_exp_date'] = $request->product_exp_date;
+        $data['packaging'] = $request->packaging;
+
+        $data['description'] = $request->description;
+        $data['short_description'] = $request->short_description;
+        $data['specifications'] = $request->specifications;
+        $data['warning'] = $request->warning;
+
+        $data['hide_pos'] = $request->has('hide_pos');
+        $data['hide_shop'] = $request->has('hide_shop');
+
+        $data['created_by'] = Auth::user()->id;
+
+        // file upload //
+        if ($request->hasfile('manual')) {
+            $manual = $request->file('manual');
+            $folder = 'files';
+            $data['manual'] = $this->uploadLocal($manual, null, $folder);
+        }
+        // multiple image upload //
+        if ($request->hasfile('image')) {
+            $dt['img'] = $request->file('image');
+            $folder = 'images/product';
+
+            $gg = [];
+            foreach ($dt['img'] as $key => $value) {
+                $imageName = $this->uploadLocal($value, null, $folder);
+                $img = [
+                    'image' => $imageName,
+                ];
+                array_push($gg, $img);
+            }
+            $data['images'] = $gg;
+        }
+
+        // Log::info($data);
+
+        $product = Arr::only($data, [
+            'product_type',
+            'name',
+            'sku',
+            'slug',
+            'brand_id',
+            'product_size_id',
+            'product_color_id',
+            'manufacture_country_id',
+            'top_selling',
+            'stock_aleart',
+            'product_availability_id',
+            'stock_avilability',
+            'shipping_type',
+            'flat_rate_value',
+
+            'visibility',
+            'group_display_type',
+            'product_created_date',
+            'product_exp_date',
+            'packaging',
+            'description',
+            'short_description',
+            'specifications',
+            'warning',
+            'manual',
+            'hide_pos',
+            'hide_shop',
+            'created_by',
+
+        ]);
+
+        // return $data;
+        $product_model = Product::find($id);
+        $product_model->update($product);
+        
+        $product_model->categories()->detach();
+        $product_model->categories()->attach($data['categories']);
+
+        $product_model->groupProducts()->delete();
+        $product_model->groupProducts()->createMany($data['product_id']);
+        
+        $product_model->productPrices()->delete();
+        $product_model->productPrices()->createMany($data['prices']);
+        
+        $product_model->productImages()->delete();
+        $product_model->productImages()->createMany($data['images']);
+
+        // Log::info($data);
+        $request->session()->forget('product');
+        return back();
     }
 
 
