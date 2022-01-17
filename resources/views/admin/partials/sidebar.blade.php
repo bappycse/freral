@@ -54,8 +54,8 @@
 					<li id="sales_sale_by_csv">
 						<a class="submenu" href="#"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Sale by CSV</span> </a>
 					</li>
-					<li id="sales_deliveries" class="{{ request()->is('admin/sales/deliveries')  ? 'active' : ''  }}">
-						<a class="submenu" href="{{route('admin.sales.deliveries')}}"> <i class="fa fa-truck"></i> <span class="text"> Deliveries</span> </a>
+					<li id="sales_deliveries" class="{{ request()->is('admin/delivery')  ? 'active' : ''  }}">
+						<a class="submenu" href="{{route('admin.delivery.index')}}"> <i class="fa fa-truck"></i> <span class="text"> Deliveries</span> </a>
 					</li>
 					<li id="sales_gift_cards" class="{{ request()->is('admin/sales/giftcard')  ? 'active' : ''  }}">
 						<a class="submenu" href="{{route('admin.sales.giftcard')}}"> <i class="fa fa-gift"></i> <span class="text"> List Gift Cards</span> </a>
@@ -364,6 +364,15 @@
 					</li>
 				</ul>
 			</li>
+
+			{{-- <li class="mm_shop_settings mm_api_settings">
+				<a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text"> Delivery </span> <span class="chevron closed"></span> </a>
+				<ul style="{{ request()->is('admin/frontend*') ? 'display: block' : 'display: none'  }}">
+					<li id="shop_settings_index">
+						<a href=""> <i class="fa fa-cog"></i><span class="text">Order  </span> </a>
+					</li>
+				</ul>
+			</li> --}}
 		</ul>
 	</div>
 	<a href="#" id="main-menu-act" class="full visible-md visible-lg"> <i class="fa fa-angle-double-left"></i> </a>

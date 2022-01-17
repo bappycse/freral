@@ -57,16 +57,17 @@ class PermissionTableSeeder extends Seeder
                 ]
             ],
 
-            //blog 
+            //delivery 
             [
-                'group_name' => 'blog',
+                'group_name' => 'delivery',
                 'permissions' => [
-                    'blog-list',
-                    'blog-create',
-                    'blog-edit',
-                    'blog-delete'
+                    'delivery-list',
+                    'delivery-create',
+                    'delivery-edit',
+                    'delivery-delete'
                 ]
             ],
+
 
         ];
 

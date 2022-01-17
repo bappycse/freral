@@ -83,4 +83,9 @@ class User extends Authenticatable
         return $this->hasMany(ProductOrder::class);
     }
 
+    public function product_delivery(): HasMany
+    {
+        return $this->hasMany(ProductDelivery::class);
+    }
+
 }

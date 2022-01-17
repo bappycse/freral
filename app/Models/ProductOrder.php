@@ -55,4 +55,8 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(TaxRate::class,'tax_rate_id');
     }
+    public function product_delivery(): HasMany
+    {
+        return $this->hasMany(ProductDelivery::class);
+    }
 }
