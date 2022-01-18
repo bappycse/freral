@@ -67,6 +67,7 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.
                     </p>
+                    @include('admin.alert_message')
                     <div id="DOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
                         <table id="DOData" class="table table-bordered table-hover table-striped table-condensed dataTable"
                             aria-describedby="DOData_info">

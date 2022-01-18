@@ -36,6 +36,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
+use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ProductDeliveryController;
 use Illuminate\Support\Facades\Route;
 
@@ -205,9 +206,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
 
     });
+
     Route::resource('delivery', ProductDeliveryController::class);
     Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
-    Route::get('/delivery/delivery-order-details', [ProductDeliveryController::class, 'search_delivery_details'])->name('delivery.search_order_details');
+    Route::get('details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
     
 
     //Quotations

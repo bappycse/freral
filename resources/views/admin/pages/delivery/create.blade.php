@@ -1,11 +1,11 @@
 @extends('admin.layouts.master')
- @section('title') Add Sales @endsection
+ @section('title') Add Delivery @endsection
   @section('content')
 <div class="row">
     <div class="col-sm-12 col-md-12">
         <ul class="breadcrumb">
             <li><a href="#">Home</a></li>
-            <li class="active">Add Sales</li>
+            <li class="active">Add Delivery</li>
             <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                     15:11 )</span> </li>
         </ul>
@@ -13,7 +13,7 @@
 </div>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Delivery</h2>
     </div>
     <div class="box-content">
         <div class="row">
@@ -30,22 +30,24 @@
                                 <div class="form-group">
                                     <label for="order_date">Date</label>
                                     <input type="date" name="order_date" value="" class="form-control input-tip "
-                                        id="order_date" data-bv-field="order_date"> @error('order_date')
+                                        id="order_date" data-bv-field="order_date" required> @error('order_date')
                                     <div class="alert alert-danger">{{ $message }}</div> @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="biller_id">Delivery Man </label>
-                                   <select name="" id=""  class="form-control">
+                                    <label for="delivery_man">Delivery Man </label>
+                                   <select name="delivery_man" id="delivery_man"  class="form-control" required>
                                        <option value="">Select Delivery Man</option>
                                        @forelse ($delivery_man as $item)
-                                       <option value="{{   $item->id}}">{{  $item->name}}</option>
+                                       <option value="{{$item->id}}">{{  $item->name}}</option>
                                        @empty
                                            
                                        @endforelse
                                       
                                    </select>
+                                   @error('delivery_man')
+                                    <div class="alert alert-danger">{{ $message }}</div> @enderror
                                 </div>
                             </div>
                             <div class="clearfix"></div>
@@ -56,7 +58,7 @@
                                             <div class="input-group-addon"
                                                 style="padding-left: 10px; padding-right: 10px;"> <i
                                                     class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                            <input type="text" name="add_item" value=""
+                                            <input type="text" name="`" value=""
                                                 class="form-control ui-autocomplete-input input-lg" id="add_item"
                                                 placeholder="Please add products to order list" autocomplete="on">
                                             <div class="input-group-addon"
@@ -84,14 +86,10 @@
                                             class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                             <thead>
                                                 <tr>
-                                                    <th class="col-md-4">Product (Code - Name)</th>
-                                                    <th class="col-md-2">Serial No</th>
-                                                    <th class="col-md-1">Unit Price</th>
-                                                    <th class="col-md-1">Sale Price</th>
-                                                    <th class="col-md-1">Quantity</th>
-                                                    <th class="col-md-1">Discount</th>
-                                                    <th class="col-md-1">Product Tax</th>
-                                                    <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                    <th class="col-md-4">Order Id</th>
+                                                    <th class="col-md-4">Date</th>
+                                                    <th class="col-md-2">Quantity</th>
+                                                    <th class="col-md-1">Total Amount</th>
                                                     <th>Action</th>
                                                 </tr>
                                             </thead>
@@ -183,49 +181,31 @@
         },
         select: function(event, ui) {
             var product_id = ui.item.data;
-            var warehouse_id = $('#warehouse_id').val();
-            var customer_id = $('#customer_id').val();
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.delivery.search_order_details') }}',
+                url: '{{ URL::route('admin.delivery.details') }}',
                 data: {
                     id: product_id,
-                    warehouse_id: warehouse_id,
-                    sale_quantity: 1,
-                    customer_id: customer_id,
                 },
                 success: function(response) {
-                    alert(response);
-                    if (response == 0) {
-                        alert('ok');
-                    } else {
-                        $('#cart_quantity').val(1);
-                        var unit_price = response.price;
-                        var offer_price = response.offer_price;
-                        var quantity = response.quantity;
-                        var tax_rate = response.tax_rate;
-
-                        var offer_start_date = Date.parse(response.offer_start_date);
-                        var offer_end_date = Date.parse(response.offer_end_date);
-
-                        if (offer_price > 0 && offer_start_date <= Date.now() &&
-                            offer_end_date >=
-                            Date.now()) {
-                            var discount = unit_price - offer_price;
-                            var sale_price = offer_price;
-                            var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                            var sub_total = sale_price + tax_value;
-                        } else {
-                            var sale_price = unit_price;
-                            var discount = 0;
-                            var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                            var sub_total = sale_price + tax_value;
-                        }
-                        $('.ui-sortable').prepend(` <tr>
-                        <th class="col-md-4">${response.id}</th>
+                    alert(response.id);
+                    var date = new Date(response.created_at).toLocaleDateString();
+                    
+                    $('.ui-sortable').prepend(` <tr>
+                        <th class="col-md-4">
+                        ${response.id}
+                        <input type="hidden" name="product_order_id"  value="${response.id}" class="form-control">
+                        </th>
+                        <th class="col-md-2">${date}</th>
+                        <th class="col-md-2">${parseInt(response.totalQuantity)}</th>
+                        <th class="col-md-1">${response.grand_total}</th>
+                        <th style="width: 30px !important; text-align: center;">
+                        <i class="fa fa-trash-o"
+                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                        </th>
                         </tr>
                         `);
-                    }
+                    
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -236,64 +216,7 @@
     });
 
 
-    function maxMumQuentityCheck(salePrice, id, warehouse_id) {
-        var max = parseInt($("#quantity_" + id + "").attr('max'));
-        var min = parseInt($("#quantity_" + id + "").attr('min'));
-        // alert('pk');
-        if ($("#quantity_" + id + "").val() > max) {
-            $("#quantity_" + id + "").val(max);
-            alert('Maximun Value is ' + max + '');
-        } else if ($("#quantity_" + id + "").val() < min) {
-            $("#quantity_" + id + "").val(min);
-
-        }
-        var quantity = $("#quantity_" + id + "").val();
-        $.ajax({
-            type: "get",
-            url: '{{ URL::route('admin.product.search_product_details') }}',
-            data: {
-                id: id,
-                warehouse_id: warehouse_id,
-                sale_quantity: quantity
-            },
-            success: function(result) {
-                //alert('here');
-                var tier_quantity_three = result.tier_quantity_three;
-                var tier_quantity_two = result.tier_quantity_two;
-                var tier_quantity_one = result.tier_quantity_one;
-                var tax_rate = result.tax_rate;
-
-
-                if (quantity >= tier_quantity_three) {
-                    var sale_price = result.tier_price_three;
-
-                } else if (quantity >= tier_quantity_two) {
-                    var sale_price = result.tier_price_two;
-
-                } else if (quantity >= tier_quantity_one) {
-                    var sale_price = result.tier_price_one;
-
-                } else {
-                    var sale_price = salePrice;
-                }
-                //alert(sale_price);
-
-                var unit_price = result.price;
-                var discount_price = quantity * unit_price - sale_price * quantity;
-                var total_product_price = sale_price * quantity;
-                var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
-                var sub_total = total_product_price + tax_value;
-                // alert(discount_price);
-                $("#net_price_" + id + "").val(sale_price);
-                $("#discount_" + id + "").html(discount_price);
-                $("#subTotal_" + id + "").html(sub_total);
-                $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
-            },
-            dataType: 'json',
-            maxResults: 10,
-            delay: 100
-        });
-    }
+    
 
     function checkValue() {
         var cart_quantity = $('#cart_quantity').val();

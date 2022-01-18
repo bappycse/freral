@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class ProductDelivery extends Model
 {
     use HasFactory, SoftDeletes;
+    protected $guarded = [];
 
     public function product_order(): BelongsTo
     {

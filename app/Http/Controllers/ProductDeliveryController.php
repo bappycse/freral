@@ -7,6 +7,7 @@ use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductDeliveryController extends Controller
 {
@@ -18,16 +19,16 @@ class ProductDeliveryController extends Controller
 
     function __construct()
     {
-         $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index','store']]);
-         $this->middleware('permission:delivery-create', ['only' => ['create','store']]);
-         $this->middleware('permission:delivery-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:delivery-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index', 'store']]);
+        $this->middleware('permission:delivery-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:delivery-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:delivery-delete', ['only' => ['destroy']]);
     }
-    
+
     public function index()
     {
-        $delivery = ProductDelivery::with('product_order','user')->get();
-        return view('admin.pages.delivery.index',compact('delivery'));
+        $delivery = ProductDelivery::with('product_order', 'user')->get();
+        return view('admin.pages.delivery.index', compact('delivery'));
     }
 
     /**
@@ -38,11 +39,12 @@ class ProductDeliveryController extends Controller
     public function create()
     {
         $delivery_man = User::whereHas(
-            'roles', function($q){
+            'roles',
+            function ($q) {
                 $q->where('name', 'Delivery Man');
             }
         )->get();
-        return view('admin.pages.delivery.create',compact('delivery_man'));
+        return view('admin.pages.delivery.create', compact('delivery_man'));
     }
 
     /**
@@ -53,7 +55,19 @@ class ProductDeliveryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // $this->validate($request, [
+        //     'created_at' => 'required',
+        //     'user_id' => 'required',
+        // ]);
+        
+        $delivery = [
+            'created_at' => $request->order_date,
+            'user_id' => $request->delivery_man,
+            'product_order_id' => $request->product_order_id,
+        ];
+    //    return $delivery;
+        ProductDelivery::create($delivery);
+        return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
     }
 
     /**
@@ -115,22 +129,39 @@ class ProductDeliveryController extends Controller
         $products = [];
         $search_result = $request->term;
 
-        $products = ProductOrder::select("id")
+        $products = ProductOrder::select("id", "created_at")
             ->where('id', 'LIKE', "%$search_result%")
             ->get();
 
         // return ($products);
 
+
         foreach ($products as $product) {
-            $results[] = array('value' => $product->id, 'data' => $product->id);
+            $extrastr = $product->id;
+
+            if (strlen($product->id) < 6) {
+                $extrastr = substr('000000', 0, floor(6 - strlen($product->id)));
+            }
+
+            $order =  'ORD' . '-' . date('Ymd', strtotime($product->created_at)) . '-' . $extrastr . $product->id;
+            $results[] = array('value' =>  $order, 'data' => $product->id);
         }
         return  response()->json($results);
     }
 
-    public function search_delivery_details(Request $request)
+    public function details(Request $request)
     {
-        $product_id = $request->id;
-        $product_details = ProductOrder::first();
-         return response()->json($product_details);
+   
+
+
+        $quantitytSum = ProductOrderItem::selectRaw('sum(quantity)')
+            ->whereColumn('product_order_id', 'product_orders.id')
+            ->getQuery();
+
+             $details = ProductOrder::select('product_orders.*')
+            ->selectSub($quantitytSum, 'totalQuantity')
+            ->where('id',$request->id)
+            ->first();
+         return response()->json($details);
     }
 }
