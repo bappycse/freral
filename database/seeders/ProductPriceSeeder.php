@@ -182,8 +182,8 @@ class ProductPriceSeeder extends Seeder
     DB::table('product_prices')->insert([
       'product_id' => 10,
       'warehouse_id' => 1,
-      'price' => 0,
-      'quantity' => 0,
+      'price' => 400,
+      'quantity' => 20,
       'offer_price' => 0,
       'offer_start_date' => NULL,
       'offer_end_date' => NULL,
@@ -362,8 +362,8 @@ class ProductPriceSeeder extends Seeder
     DB::table('product_prices')->insert([
       'product_id' => 20,
       'warehouse_id' => 1,
-      'price' => 0,
-      'quantity' => 0,
+      'price' => 250,
+      'quantity' => 25,
       'offer_price' => 0,
       'offer_start_date' => NULL,
       'offer_end_date' => NULL,
