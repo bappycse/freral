@@ -55,18 +55,14 @@ class ProductDeliveryController extends Controller
      */
     public function store(Request $request)
     {
-        // $this->validate($request, [
-        //     'created_at' => 'required',
-        //     'user_id' => 'required',
-        // ]);
-        
-        $delivery = [
-            'created_at' => $request->order_date,
-            'user_id' => $request->delivery_man,
-            'product_order_id' => $request->product_order_id,
-        ];
-    //    return $delivery;
-        ProductDelivery::create($delivery);
+        $condition = $request->product_order_id;
+        foreach ($condition as $key => $condition) {
+            $delivery = new ProductDelivery;
+            $delivery->product_order_id = $request->product_order_id[$key];
+            $delivery->created_at = $request->order_date;
+            $delivery->user_id = $request->delivery_man;
+            $delivery->save();
+        }  
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
     }
 
@@ -79,11 +75,6 @@ class ProductDeliveryController extends Controller
     public function show(Request $request, $id)
     {
 
-        // $result = ProductOrderItem::with(['brand', 'unit', 'categories' => function ($query) {
-        //     $query->with('parent');
-        // }, 'productPrices' => function ($query) {
-        //     $query->with('warehouse');
-        // }])->find($request->id);
         $result = ProductOrderItem::find($request->id);
         $view = view('admin.pages.delivery.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
@@ -129,7 +120,7 @@ class ProductDeliveryController extends Controller
         $products = [];
         $search_result = $request->term;
 
-        $products = ProductOrder::select("id", "created_at")
+        $products = ProductOrder::select("id", "order_date")
             ->where('id', 'LIKE', "%$search_result%")
             ->get();
 
@@ -143,7 +134,7 @@ class ProductDeliveryController extends Controller
                 $extrastr = substr('000000', 0, floor(6 - strlen($product->id)));
             }
 
-            $order =  'ORD' . '-' . date('Ymd', strtotime($product->created_at)) . '-' . $extrastr . $product->id;
+            $order =  'ORD' . '-' . date('Ymd', strtotime($product->order_date)) . '-' . $extrastr . $product->id;
             $results[] = array('value' =>  $order, 'data' => $product->id);
         }
         return  response()->json($results);
@@ -152,8 +143,6 @@ class ProductDeliveryController extends Controller
     public function details(Request $request)
     {
    
-
-
         $quantitytSum = ProductOrderItem::selectRaw('sum(quantity)')
             ->whereColumn('product_order_id', 'product_orders.id')
             ->getQuery();

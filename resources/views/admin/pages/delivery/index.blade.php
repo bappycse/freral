@@ -114,7 +114,7 @@
                                     <tr class="delivery_link" id="1" onclick="deliveryDetails({{ $item->id }})"
                                         data-toggle="modal" data-target="#modalDetails">
                                         <td>{{ $loop->iteration }}</td>
-                                        <td class=" sorting_1">{{ $item->product_order->product_created_date }}
+                                        <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
                                         <td class="">
                                             @php
@@ -125,7 +125,7 @@
                                                 }
                                                 
                                             @endphp
-                                            ORD-{{ date('Ymd', strtotime($item->product_order->product_created_date)) . '-' . $extrastr . $item->product_order_id }}
+                                            ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                         </td>
                                         <td class="">{{ $item->user->name }}
                                         </td>
@@ -155,7 +155,7 @@
                                                     </button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="#" onclick="deliveryDetails({{ $item->id }})"
+                                                            <a href="#" onclick="deliveryDetails({{ $item->product_order_id }})"
                                                                 data-toggle="modal" data-target="#modalDetails"
                                                                 class="tip"
                                                                 data-original-title="Delivery Details"><i
