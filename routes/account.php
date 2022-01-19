@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
-    Route::resource('chart-of-acounts', ChartOfAccountController::class);
+    Route::resource('chart_acounts', ChartOfAccountController::class);
     Route::resource('income', IncomeController::class);
     Route::resource('expense', ExpenseController::class);
     

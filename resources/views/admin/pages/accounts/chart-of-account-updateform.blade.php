@@ -1,21 +1,21 @@
-<form action="" method="POST" enctype="multipart/form-data">
+<form action="{{ route('admin.chart_acounts.update',$chartAccount->id) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PATCH')
 
     <div class="modal-body">
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <div class="md-form mb-4">
                     <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="name">Account Name</label>
-                        <input type="text" name="name" id="name" class="form-control validate" required>
+                        <label data-error="wrong" data-success="right" for="item_name">Account Name</label>
+                        <input type="text" name="item_name" id="item_name" class="form-control validate" value="{{ $chartAccount->item_name }}" required>
                     </div>
 
                     <div class="md-form mb-4">
-                        <label data-error="wrong" data-success="right" for="">Type</label>
-                        <select name="" id="type" class="form-control">
-                            <option value="retailer">Revenue</option>
-                            <option value="wholesaler">Expense</option>
+                        <label data-error="wrong" data-success="right" for="item_for">Type</label>
+                        <select name="item_for" id="item_for" class="form-control">
+                            <option value="Revenue">Revenue</option>
+                            <option value="Expense">Expense</option>
                         </select>
                     </div>
                     <div class="md-form mb-4">

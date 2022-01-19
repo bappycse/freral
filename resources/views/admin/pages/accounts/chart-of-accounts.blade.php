@@ -74,7 +74,7 @@
                                         </tr>
                                     </thead>
                                     <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                        {{-- @foreach ($customers as $customer) --}}
+                                        @foreach ($incomeItems as $item)
                                         <tr>
                                             <td class="">
                                                 <div class="text-center">
@@ -89,13 +89,13 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td class="">1</td></a>
-                                            <td class=""></td>
-                                            <td class=""></td>
+                                            <td class="">{{ $loop->iteration }}</td>
+                                            <td class="">{{ $item->item_name }}</td>
+                                            <td class="">{{ $item->item_for }}</td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="" onclick="modalAccountEditForm()" data-toggle="modal"
-                                                        data-target="#modalEditForm" class="tip"
+                                                    <a href="" onclick="accountEditForm({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#modalAccountEditForm" class="tip"
                                                         data-original-title="Edit Customer"><i class="fa fa-edit"></i>
                                                     </a>
 
@@ -103,18 +103,18 @@
                                                                             var result = confirm('Are you sure you want to delete this record?');
                                                                             if(result){
                                                                             event.preventDefault();
-                                                                            document.getElementById('delete-form-').submit();
+                                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                             }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
-                                                    <form method="POST" id="delete-form-" action="">
+                                                    <form method="POST" id="delete-form-{{ $item->id }}" action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
                                                         {{ csrf_field() }}
                                                         <input type="hidden" name="_method" value="DELETE">
                                                     </form>
                                                 </div>
                                             </td>
                                         </tr>
-                                        {{-- @endforeach --}}
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -135,7 +135,7 @@
                                         </tr>
                                     </thead>
                                     <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                        {{-- @foreach ($customers as $customer) --}}
+                                        @foreach ($expenseItems as $item)
                                         <tr>
                                             <td class="">
                                                 <div class="text-center">
@@ -150,32 +150,32 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td class="">1</td></a>
-                                            <td class=""></td>
-                                            <td class=""></td>
+                                            <td class="">{{ $loop->iteration }}</td>
+                                            <td class="">{{ $item->item_name }}</td>
+                                            <td class="">{{ $item->item_for }}</td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="" onclick="modalAccountEditForm()" data-toggle="modal"
-                                                        data-target="#modalEditForm" class="tip"
-                                                        data-original-title="Edit Customer"><i class="fa fa-edit"></i>
+                                                    <a href="" onclick="accountEditForm({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#modalAccountEditForm" class="tip"
+                                                        data-original-title="Edit Account"><i class="fa fa-edit"></i>
                                                     </a>
 
                                                     <a class="" href="#" onclick="
                                                                             var result = confirm('Are you sure you want to delete this record?');
                                                                             if(result){
                                                                             event.preventDefault();
-                                                                            document.getElementById('delete-form-').submit();
+                                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                             }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
-                                                    <form method="POST" id="delete-form-" action="">
+                                                    <form method="POST" id="delete-form-{{ $item->id }}" action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
                                                         {{ csrf_field() }}
                                                         <input type="hidden" name="_method" value="DELETE">
                                                     </form>
                                                 </div>
                                             </td>
                                         </tr>
-                                        {{-- @endforeach --}}
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -202,22 +202,22 @@
                 <div class="modal-body mx-6">
                     <p>Please add the information below. The field labels marked with * are required.</p>
                 </div>
-                <form action="{{ route('admin.chart-of-acounts.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.chart_acounts.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Account Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
+                                    <label data-error="wrong" data-success="right" for="item_name">Account Name</label>
+                                    <input type="text" name="item_name" id="item_name" class="form-control validate" required>
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Type</label>
-                                    <select name="" id="type" class="form-control">
-                                        <option value="retailer">Revenue</option>
-                                        <option value="wholesaler">Expense</option>
+                                    <label data-error="wrong" data-success="right" for="item_for">Type</label>
+                                    <select name="item_for" id="item_for" class="form-control">
+                                        <option value="Revenue">Revenue</option>
+                                        <option value="Expense">Expense</option>
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
@@ -268,13 +268,13 @@
 @endsection
 @push('scripts')
     <script>
-        function modalAccountEditForm(customerId) {
+        function accountEditForm(accountId) {
             // console.log(brandId);
             $.ajax({
-                    url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
+                    url: '{{ URL::route('admin.chart_acounts.edit', 'accountId') }}',
                     type: 'GET',
                     data: {
-                        id: customerId
+                        id: accountId
                     },
 
                 })

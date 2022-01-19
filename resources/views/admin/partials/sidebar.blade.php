@@ -260,7 +260,7 @@
 				<a class="dropmenu" href="#"><i class="fa fa-university"></i><span class="text">Accounts</span> <span class="chevron closed"></span> </a>
 				<ul style="">
 					<li id="shop_settings_index">
-						<a href="{{ route('admin.chart-of-acounts.index') }}"> <i class="fa fa-line-chart"></i><span class="text">Chart of Accounts</span> </a>
+						<a href="{{ route('admin.chart_acounts.index') }}"> <i class="fa fa-line-chart"></i><span class="text">Chart of Accounts</span> </a>
 					</li>
 					<li id="shop_settings_index" class="" >
 						<a href="{{ route('admin.income.index') }}"> <i class="fa fa-usd"></i><span class="text">Income</span> </a>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ChartItem;
 use Illuminate\Http\Request;
 
 class ChartOfAccountController extends Controller
@@ -13,7 +14,9 @@ class ChartOfAccountController extends Controller
      */
     public function index()
     {
-        return view('admin.pages.accounts.chart-of-accounts');
+        $incomeItems = ChartItem::where('item_for','Revenue')->get();
+        $expenseItems = ChartItem::where('item_for','Expense')->get();
+        return view('admin.pages.accounts.chart-of-accounts',compact('incomeItems','expenseItems'));
     }
 
     /**
@@ -34,7 +37,17 @@ class ChartOfAccountController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'item_name' => 'required',
+            'item_for' => 'required',
+            
+        ]);
+        $data = [
+            'item_name'=>$request->item_name,
+            'item_for'=>$request->item_for,
+        ];
+        ChartItem::create($data);
+        return redirect(route('admin.chart_acounts.index'))->with('success', 'Data Insert Successfully');
     }
 
     /**
@@ -54,9 +67,15 @@ class ChartOfAccountController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+            
+		    $chartAccount = ChartItem::find($request->id);
+
+            $view = view('admin.pages.accounts.chart-of-account-updateform', compact('chartAccount'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     /**
@@ -68,7 +87,17 @@ class ChartOfAccountController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $this->validate($request, [
+            'item_name' => 'required',
+            'item_for' => 'required',
+            
+        ]);
+        $data = [
+            'item_name'=>$request->item_name,
+            'item_for'=>$request->item_for,
+        ];
+        ChartItem::find($id)->update($data);
+        return redirect(route('admin.chart_acounts.index'))->with('info', 'Data updated Successfully');
     }
 
     /**
@@ -79,6 +108,7 @@ class ChartOfAccountController extends Controller
      */
     public function destroy($id)
     {
-        //
+        ChartItem::find($id)->delete();
+        return redirect(route('admin.chart_acounts.index'))->with('danger', 'Data deleted Successfully');
     }
 }
