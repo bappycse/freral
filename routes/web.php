@@ -118,6 +118,9 @@ require __DIR__ . '/auth.php';
 // Products
 require __DIR__ . '/product.php';
 
+// Accounts
+require __DIR__ . '/account.php';
+
 // Purchase
 require __DIR__ . '/purchase.php';
 
