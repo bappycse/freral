@@ -10,13 +10,13 @@
 					<li id="products_index" class="{{ request()->is('admin/products')  ? 'active' : '' }}">
 						<a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Products</span> </a>
 					</li>
-					<li id="products_index" class="{{ request()->is('admin/group-products')  ? 'active' : '' }}">
+					<li id="group_index" class="{{ request()->is('admin/group-products')  ? 'active' : '' }}">
 						<a class="submenu " href="{{ route('admin.group-products.index') }}"> <i class="fa fa-list"></i> <span class="text"> List Group Products</span> </a>
 					</li>
 					<li id="products_add" class="{{ request()->is('admin/products/create')  ? 'active' : '' }}">
 						<a class="submenu" href="{{route('admin.products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
 					</li>
-					<li id="products_add" class="{{ request()->is('admin/group-products/create')  ? 'active' : '' }}">
+					<li id="group_add" class="{{ request()->is('admin/group-products/create')  ? 'active' : '' }}">
 						<a class="submenu" href="{{route('admin.group-products.create')}}"> <i class="fa fa-plus-circle"></i> <span class="text"> Add Group Products</span> </a>
 					</li>
 					<li id="products_import_csv">
@@ -258,14 +258,14 @@
 			<li class="mm_shop_settings mm_api_settings">
 				
 				<a class="dropmenu" href="#"><i class="fa fa-university"></i><span class="text">Accounts</span> <span class="chevron closed"></span> </a>
-				<ul style="">
-					<li id="shop_settings_index">
+				<ul style="{{ request()->is('admin/chart_acounts*') ||request()->is('admin/income*') ||request()->is('admin/expense*') ? 'display: block' : 'display: none'  }}">
+					<li id="shop_settings_index" class="{{request()->is('admin/chart_acounts*')  ? 'active' : ''  }}">
 						<a href="{{ route('admin.chart_acounts.index') }}"> <i class="fa fa-line-chart"></i><span class="text">Chart of Accounts</span> </a>
 					</li>
-					<li id="shop_settings_index" class="" >
+					<li id="shop_settings_index" class="{{request()->is('admin/income*')  ? 'active' : ''  }}" >
 						<a href="{{ route('admin.income.index') }}"> <i class="fa fa-usd"></i><span class="text">Income</span> </a>
 					</li>
-					<li id="shop_settings_slider" class="" >
+					<li id="shop_settings_slider" class="{{request()->is('admin/expense*')  ? 'active' : ''  }}" >
 						<a href="{{ route('admin.expense.index') }}"> <i class="fa fa-usd"></i><span class="text">Expense</span> </a>
 					</li>
 					

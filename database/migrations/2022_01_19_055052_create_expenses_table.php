@@ -16,17 +16,18 @@ class CreateExpensesTable extends Migration
         Schema::create('expenses', function (Blueprint $table) {
             $table->id();
             $table->string('expense_source');
-            $table->string('expense_source_name');
+            $table->integer('expense_source_name');
             $table->date('expense_date');
-            $table->string('expense_name_code')->nullable();
+            $table->string('expense_name');
+            $table->integer('expense_name_code')->nullable();
             $table->integer('expense_quantity')->nullable();
-            $table->string('expense_amount')->nullable();
+            $table->decimal('expense_amount')->nullable();
             $table->string('transection_type');
             $table->integer('check_number');
             $table->longText('expense_des')->nullable();
-            $table->string('expense_br')->nullable();
-            $table->string('cre_name')->nullable();
-            $table->date('cre_date')->nullable();
+            $table->string('expense_br')->nullable(); //expense branch
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
