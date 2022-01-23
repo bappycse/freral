@@ -41,7 +41,7 @@
 			</li>
 			<li class="">
 				<a class="dropmenu" href="#"> <i class="fa fa-heart"></i> <span class="text"> Sales</span> <span class="chevron closed"></span> </a>
-				<ul style="{{ request()->is('admin/sales*')  ? 'display: block' : 'display: none'  }}">
+				<ul style="{{ request()->is('admin/sales*') || request()->is('admin/delivery')  ? 'display: block' : 'display: none'  }}">
 					<li id="sales_index" class="{{ request()->is('admin/sales/list') ||  request()->is('admin/sales/view/'.Request::segment(4)) ? 'active' : ''  }}">
 						<a class="submenu" href="{{route('admin.sales.index')}}"> <i class="fa fa-list"></i> <span class="text"> List Sales</span> </a>
 					</li>
@@ -365,14 +365,17 @@
 				</ul>
 			</li>
 
-			{{-- <li class="mm_shop_settings mm_api_settings">
+			<li class="mm_shop_settings mm_api_settings">
 				<a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text"> Delivery </span> <span class="chevron closed"></span> </a>
-				<ul style="{{ request()->is('admin/frontend*') ? 'display: block' : 'display: none'  }}">
-					<li id="shop_settings_index">
-						<a href=""> <i class="fa fa-cog"></i><span class="text">Order  </span> </a>
+				<ul style="{{ request()->is('admin/delivery_man*') || request()->is('admin/profile') ? 'display: block' : 'display: none'  }}">
+					<li id="shop_settings_index" class="{{request()->is('admin/delivery_man')  ? 'active' : ''  }}">
+						<a href="{{ route('admin.delivery_man.index') }}"> <i class="fa fa-cog"></i><span class="text">Order</span> </a>
+					</li>
+					<li id="shop_settings_index" class="{{request()->is('admin/profile')  ? 'active' : ''  }}">
+						<a href="{{ route('admin.delivery-man.profile') }}"> <i class="fa fa-user"></i><span class="text">My Profile</span> </a>
 					</li>
 				</ul>
-			</li> --}}
+			</li>
 		</ul>
 	</div>
 	<a href="#" id="main-menu-act" class="full visible-md visible-lg"> <i class="fa fa-angle-double-left"></i> </a>

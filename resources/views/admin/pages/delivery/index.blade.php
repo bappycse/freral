@@ -111,8 +111,8 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($delivery as $item)
                                     {{-- {{ $item }} --}}
-                                    <tr class="delivery_link" id="1" onclick="deliveryDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
+                                    <tr onclick="deliveryDetails({{ $item->id }})"
+                                        data-toggle="modal" data-target="#modalDeliveryDetails">
                                         <td>{{ $loop->iteration }}</td>
                                         <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
@@ -156,7 +156,7 @@
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
                                                             <a href="#" onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails"
+                                                                data-toggle="modal" data-target="#modalDeliveryDetails"
                                                                 class="tip"
                                                                 data-original-title="Delivery Details"><i
                                                                     class="fa fa-file-text-o"></i>Delivery Details
@@ -200,10 +200,12 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
+    {{-- Modal Start --}}
+    <div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true" >
         <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
+            <div class="modal-content" style="height: 700px;
+            overflow: scroll;">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -259,6 +261,7 @@
             </div>
         </div>
     </div>
+     {{-- Modal End --}}
 @endsection
 @push('scripts')
     <script>

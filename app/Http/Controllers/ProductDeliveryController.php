@@ -75,7 +75,11 @@ class ProductDeliveryController extends Controller
     public function show(Request $request, $id)
     {
 
-        $result = ProductOrderItem::find($request->id);
+        $result = ProductOrder::with(['customer','order_items','product_delivery'
+        =>function($query){
+            $query->with('user');
+        }
+        ])->find($request->id);
         $view = view('admin.pages.delivery.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
