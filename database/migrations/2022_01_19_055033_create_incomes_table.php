@@ -15,15 +15,15 @@ class CreateIncomesTable extends Migration
     {
         Schema::create('incomes', function (Blueprint $table) {
             $table->id();
-            $table->string('income_source'); //inco
-            $table->integer('income_source_name');
             $table->date('income_date');
-            $table->string('income_name');
-            $table->integer('income_name_code')->nullable();
+            $table->string('income_source'); //income source as table name
+            $table->integer('income_source_id');
+            $table->integer('income_name_id');
+            $table->string('income_name')->nullable();
             $table->integer('income_quantity')->nullable();
-            $table->decimal('income_amount')->nullable();
+            $table->decimal('income_amount');
             $table->string('transection_type');
-            $table->string('check_number');
+            $table->string('check_number')->nullable();
             $table->longText('income_des')->nullable();
             $table->string('income_br')->nullable(); // income brance
             $table->integer('created_by')->nullable();

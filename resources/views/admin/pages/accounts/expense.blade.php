@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-   Expense List
+    Expense List
 @endsection
 @section('content')
     <div class="row">
@@ -57,80 +57,95 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="row">
-                        <div class="col-md-4 offset-8">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="date">Transaction Date</label>
-                                <input type="date" name="date" id="date" class="form-control validate" required>
+                    <form action="{{ route('admin.expense.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-3 offset-9">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="expense_date">Transaction
+                                        Date</label>
+                                    <input type="date" name="expense_date" id="expense_date" class="form-control validate"
+                                        required>
+                                </div>
+                                <br>
                             </div>
-                            <br>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <table class="table table-bordered table-hover table-striped reports-table">
-                                <thead>
-                                    <tr>
-                                        <th>Category</th>
-                                        <th>Party Name</th>
-                                        <th>Account Head</th>
-                                        <th>Transaction Type</th>
-                                        <th colspan="2">Description</th>
-                                        <th>Amount in BDT</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
-                                        <td colspan="2">
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select name="item_for" id="item_for" class="form-control">
-                                                <option value="Revenue">Revenue</option>
-                                                <option value="Expense">Expense</option>
-                                            </select>
-                                        </td>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-bordered table-hover table-striped reports-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Party Name</th>
+                                            <th>Account Head</th>
+                                            <th>Transaction Type</th>
+                                            <th style="width:400px;">Description</th>
+                                            <th style="width:200px;">Amount in BDT</th>
+                                            <th style="width:10px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody">
+                                        <tr>
+                                            <td>
+                                                <select name="expense_source[]"
+                                                    onchange="getCategoryList('expense_source', 'expense_source_id')"
+                                                    id="expense_source" class="form-control">
+                                                    <option value="">Select One</option>
+                                                    <option value="customers">Customer</option>
+                                                    <option value="users">Employee</option>
+                                                    <option value="suppliers">Supplier</option>
+                                                    <option value="others">Others</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select name="expense_source_id[]" id="expense_source_id"
+                                                    class="form-control">
+                                                    <option value="">Select One</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select name="expense_name_id[]" id="expense_name_id" class="form-control">
+                                                    <option value="">Select One</option>
+                                                    @forelse ($expenseItems as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->item_name }}
+                                                        </option>
+                                                    @empty
+                                                        Data Not Found!
+                                                    @endforelse
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select name="transection_type[]" id="transection_type"
+                                                    class="form-control">
+                                                    <option value="">Select One</option>
+                                                    <option value="Check">Check</option>
+                                                    <option value="Cash">Cash</option>
+                                                </select>
+                                            </td>
+                                            <td style="width:400px;">
+                                                <input type="text" name="expense_des[]" id="expense_des" class="form-control">
+                                            </td>
+                                            <td style="width:200px;">
+                                                <input type="number" min="1" name="expense_amount[]" id="expense_amount" class="form-control" required>
 
-                                    </tr>
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <td><a href="" class="btn btn-info btn-block">Add Transaction</a></td>
-                                        <td><a href="" class="btn btn-info btn-block">Preview</a></td>
-                                        <td><a href="" class="btn btn-info btn-block">Reset</a></td>
-                                    </tr>
-                                </tfoot>
-                            </table>
+                                            </td>
+                                            <td></td>
+
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td> <input type="submit" class="btn btn-info btn-block" value="Save"> </td>
+                                            <td><a onclick="addRow()" class="btn btn-info btn-block">Add
+                                                    Transaction</a></td>
+                                            <td><a href="" class="btn btn-info btn-block">Preview</a></td>
+                                            <td><a href="" class="btn btn-info btn-block">Reset</a></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
                         </div>
-                    </div>
-
+                    </form>
 
                 </div>
             </div>
@@ -143,28 +158,115 @@
 @endsection
 @push('scripts')
     <script>
-        function accountEditForm(accountId) {
-            // console.log(brandId);
-            $.ajax({
-                    url: '{{ URL::route('admin.chart_acounts.edit', 'accountId') }}',
-                    type: 'GET',
-                    data: {
-                        id: accountId
-                    },
+        var i = 0;
 
-                })
+        function addRow() {
+            ++i;
+            $("#tbody").append(`
+           
+                <tr id="tr_${i}">
+                    <td>
+                        <select name="expense_source[]" id="expense_source_${i}"  onchange="getCategoryList('expense_source_${i}', 'expense_source_id_${i}')"
+                            class="form-control expense_source">
+                            
+                            <option value="">Select One</option>
+                            <option value="customers">Customer</option>
+                            <option value="users">Employee</option>
+                            <option value="suppliers">Supplier</option>
+                            <option value="others">Others</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="expense_source_id[]" id="expense_source_id_${i}"
+                            class="form-control">
+                            <option value="">Select One</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="expense_name_id[]" id="expense_name_id" class="form-control">
+                            <option value="">Select One</option>
+                            @forelse ($expenseItems as $item)
+                                <option value="{{ $item->id }}">{{ $item->item_name }}
+                                </option>
+                            @empty
+                                Data Not Found!
+                            @endforelse
+                        </select>
+                    </td>
+                    <td>
+                        <select name="transection_type[]" id="transection_type"
+                            class="form-control">
+                            <option value="">Select One</option>
+                            <option value="Check">Check</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </td>
+                    <td style="width:400px;">
+                        <input type="text" name="expense_des[]" id="expense_des" class="form-control">
+                    </td>
+                    <td style="width:200px;">
+                        <input type="number" min="1" name="expense_amount[]" id="expense_amount" class="form-control" required>
 
-                .done(function(data) {
+                    </td>
+                    <td><a style="color:red;" onClick="removeRow(${i})" class="btn btn-link">X</a></td>
 
-                    $("#UpdateFormModal").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+                </tr>
+            `);
         }
-    </script>
 
+        function removeRow(inc) {
+
+            $('#tr_' + inc).remove()
+
+        }
+
+        function getCategoryList(categoryId, listId) {
+            var expense_source = $('#' + categoryId + '').val();
+            // alert(expense_source);
+            // console.log(expense_source);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.expense.getData') }}",
+                data: {
+                    expense_source
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response);
+                    var ht = `<option value="">Selecet One</option>`;
+                    $.each(response.result, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+
+                    $('#' + listId + '').html(ht);
+
+                }
+            });
+
+        }
+
+        // function accountEditForm(accountId) {
+        //     // console.log(brandId);
+        //     $.ajax({
+        //             url: '{{ URL::route('admin.chart_acounts.edit', 'accountId') }}',
+        //             type: 'GET',
+        //             data: {
+        //                 id: accountId
+        //             },
+
+        //         })
+
+        //         .done(function(data) {
+
+        //             $("#UpdateFormModal").html(data.html);
+        //             // console.log(data);
+
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
+    </script>
 
 @endpush

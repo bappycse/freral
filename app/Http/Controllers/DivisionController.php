@@ -37,7 +37,7 @@ class DivisionController extends Controller
      */
     public function store(Request $request)
     {
-        $this-> validate($request,[
+        $this->validate($request,[
             'division_name' => 'required',
         ]);
 
