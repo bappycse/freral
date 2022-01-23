@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\DB;
 
 class ExpenseController extends Controller
 {
-   
+
     public function index()
     {
-        $expenseItems = ChartItem::where('item_for','Expense')->get();
-        return view('admin.pages.accounts.expense',compact('expenseItems'));
+        $expenseItems = ChartItem::where('item_for', 'Expense')->get();
+        return view('admin.pages.accounts.expense', compact('expenseItems'));
     }
 
     public function create()
@@ -23,32 +23,32 @@ class ExpenseController extends Controller
 
     public function store(Request $request)
     {
-      // return $request->all();
-      $this->validate($request, [
-        'expense_date' => 'required',
-        'expense_source' => 'required',
-        'expense_source_id' => 'required',
-        'expense_name_id' => 'required',
-        'transection_type' => 'required',
-        'expense_des' => 'required',
-        'expense_amount' => 'required',
-    ]);
-    foreach ($request->expense_source as $key => $value) {
-        $data = [
-            'expense_date' => $request->expense_date,
-            'expense_source' => $request->expense_source[$key],
-            'expense_source_id' => $request->expense_source_id[$key],
-            'expense_name_id' => $request->expense_name_id[$key],
-            'transection_type' => $request->transection_type[$key],
-            'expense_des' => $request->expense_des[$key],
-            'expense_amount' => $request->expense_amount[$key],
-        ];
-        Expense::create($data);
-    }
-   
-    // return $data;
-   
-    return redirect()->route('admin.expense.index')->with('success', 'Data Created successfully!');
+        // return $request->all();
+        $this->validate($request, [
+            'expense_date' => 'required',
+            'expense_source' => 'required',
+            'expense_source_id' => 'required',
+            'expense_name_id' => 'required',
+            'transection_type' => 'required',
+            'expense_des' => 'required',
+            'expense_amount' => 'required',
+        ]);
+        foreach ($request->expense_source as $key => $value) {
+            $data = [
+                'expense_date' => $request->expense_date,
+                'expense_source' => $request->expense_source[$key],
+                'expense_source_id' => $request->expense_source_id[$key],
+                'expense_name_id' => $request->expense_name_id[$key],
+                'transection_type' => $request->transection_type[$key],
+                'expense_des' => $request->expense_des[$key],
+                'expense_amount' => $request->expense_amount[$key],
+            ];
+            Expense::create($data);
+        }
+
+        // return $data;
+
+        return redirect()->route('admin.expense.index')->with('success', 'Data Created successfully!');
     }
 
     public function show($id)
@@ -73,10 +73,9 @@ class ExpenseController extends Controller
 
     public function getData(Request $request)
     {
-        $tableName=$request->expense_source;
-        
-        $data['result'] = DB::table($tableName)->select('id','name')->get();
+        $tableName = $request->expense_source;
+
+        $data['result'] = DB::table($tableName)->select('id', 'name')->get();
         return response()->json($data);
-    
     }
 }
