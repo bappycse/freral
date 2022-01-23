@@ -9,7 +9,13 @@ use Illuminate\Support\Facades\DB;
 
 class ExpenseController extends Controller
 {
-
+    function __construct()
+    {
+         $this->middleware('permission:expense-list|expense-create|expense-edit|expense-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:expense-create', ['only' => ['create','store']]);
+         $this->middleware('permission:expense-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:expense-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $expenseItems = ChartItem::where('item_for', 'Expense')->get();

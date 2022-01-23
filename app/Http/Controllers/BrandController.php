@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Storage;
 
 class BrandController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:brands-list|brands-create|brands-edit|brands-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:brands-create', ['only' => ['create','store']]);
+         $this->middleware('permission:brands-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:brands-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $brands = Brand::orderBy('brand_name','ASC')->get();

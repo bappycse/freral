@@ -12,11 +12,13 @@ use Illuminate\Support\Facades\DB;
 
 class CustomerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:customers-list|customers-create|customers-edit|customers-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:customers-create', ['only' => ['create','store']]);
+         $this->middleware('permission:customers-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $customers = Customer::orderBy('id','DESC')->get();

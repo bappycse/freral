@@ -8,11 +8,13 @@ use SebastianBergmann\CodeCoverage\Report\Xml\Unit;
 
 class ProductUnitController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:units-list|units-create|units-edit|units-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:units-create', ['only' => ['create','store']]);
+         $this->middleware('permission:units-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:units-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $units = ProductUnit::all();

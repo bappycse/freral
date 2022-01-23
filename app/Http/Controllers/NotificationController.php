@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:notifications-list|notifications-create|notifications-edit|notifications-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:notifications-create', ['only' => ['create','store']]);
+         $this->middleware('permission:notifications-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:notifications-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         return view('admin.pages.notifications.index');

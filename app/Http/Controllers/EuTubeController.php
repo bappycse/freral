@@ -7,11 +7,13 @@ use Illuminate\Http\Request;
 
 class EuTubeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:eutube-list|eutube-create|eutube-edit|eutube-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:eutube-create', ['only' => ['create','store']]);
+         $this->middleware('permission:eutube-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:eutube-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $eutubes = EurTube::all();

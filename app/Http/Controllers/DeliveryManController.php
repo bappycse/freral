@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Auth;
 
 class DeliveryManController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:delivery_man-create', ['only' => ['create','store']]);
+         $this->middleware('permission:delivery_man-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:delivery_man-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $orders = ProductDelivery::where('user_id',Auth::user()->id)->get();

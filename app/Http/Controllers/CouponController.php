@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Validator;
 
 class CouponController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:coupon-list|coupon-create|coupon-edit|coupon-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:coupon-create', ['only' => ['create','store']]);
+         $this->middleware('permission:coupon-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:coupon-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $customers  = Customer::orderBy('name', 'ASC')->get();

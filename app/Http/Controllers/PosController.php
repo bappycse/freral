@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 
 class PosController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:poses-list|poses-create|poses-edit|poses-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:poses-create', ['only' => ['create','store']]);
+         $this->middleware('permission:poses-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:poses-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         return view('admin.pages.pos.index');

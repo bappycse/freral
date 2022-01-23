@@ -10,11 +10,13 @@ use Illuminate\Support\Facades\Storage;
 class SocialEventController extends Controller
 {
     use ImageUpload;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:social_events-list|social_events-create|social_events-edit|social_events-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:social_events-create', ['only' => ['create','store']]);
+         $this->middleware('permission:social_events-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:social_events-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $socialEvents = SocialEvent::orderBy('id', 'DESC')->get();

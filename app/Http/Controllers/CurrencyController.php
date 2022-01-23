@@ -7,11 +7,13 @@ use Illuminate\Http\Request;
 
 class CurrencyController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:currencies-list|currencies-create|currencies-edit|currencies-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:currencies-create', ['only' => ['create','store']]);
+         $this->middleware('permission:currencies-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:currencies-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $currency = Currency::all();

@@ -15,11 +15,13 @@ use Illuminate\Support\Facades\Session;
 
 class ReturnController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:returns-list|returns-create|returns-edit|returns-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:returns-create', ['only' => ['create','store']]);
+         $this->middleware('permission:returns-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:returns-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $returns = ProductReturn::all();

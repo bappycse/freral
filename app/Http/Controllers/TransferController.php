@@ -14,11 +14,13 @@ use Illuminate\Support\Facades\Session;
 
 class TransferController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:transfer-list|transfer-create|transfer-edit|transfer-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:transfer-create', ['only' => ['create','store']]);
+         $this->middleware('permission:transfer-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:transfer-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $transfers = Transfer::all();
