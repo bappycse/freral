@@ -37,7 +37,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="delivery_man">Delivery Man </label>
-                                        <select name="delivery_man" id="delivery_man" class="form-control">
+                                        <select name="delivery_man" id="delivery_man" class="form-control" required>
                                             <option value="">Select Delivery Man</option>
                                             @forelse ($delivery_man as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>

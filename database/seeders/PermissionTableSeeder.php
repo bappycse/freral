@@ -67,6 +67,7 @@ class PermissionTableSeeder extends Seeder
                     'delivery-delete'
                 ]
             ],
+            
 
 
         ];

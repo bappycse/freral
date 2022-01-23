@@ -41,7 +41,7 @@ class ProductDeliveryController extends Controller
         $delivery_man = User::whereHas(
             'roles',
             function ($q) {
-                $q->where('name', 'Delivery Man');
+                $q->where('name', 'Delivery-Man');
             }
         )->get();
         return view('admin.pages.delivery.create', compact('delivery_man'));
