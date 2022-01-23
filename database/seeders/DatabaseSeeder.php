@@ -60,7 +60,6 @@ class DatabaseSeeder extends Seeder
             TransferSeeder::class,
             TransferItemSeeder::class,
             QuotationSeeder::class,
-            ProductDeliverySeeder::class,
 
         ]);
     }

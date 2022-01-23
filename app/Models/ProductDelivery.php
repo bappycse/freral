@@ -14,7 +14,7 @@ class ProductDelivery extends Model
 
     public function product_order(): BelongsTo
     {
-        return $this->belongsTo(Product::class,'product_order_id');
+        return $this->belongsTo(ProductOrder::class,'product_order_id');
     }
 
     public function user(): BelongsTo
