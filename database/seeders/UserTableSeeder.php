@@ -45,13 +45,13 @@ class UserTableSeeder extends Seeder
         $user2->assignRole([$role->id]);
 
         $user4 = User::create([
-            'name' => 'Delivary Man-1',
-            'email' => 'delivary1@gmail.com',
+            'name' => 'Delivery Man-1',
+            'email' => 'deliveryman1@gmail.com',
             'password' => Hash::make('12345678')
         ]);
         $user5 = User::create([
-            'name' => 'Delivary Man-2',
-            'email' => 'delivary2@gmail.com',
+            'name' => 'Delivery Man-2',
+            'email' => 'deliveryman2@gmail.com',
             'password' => Hash::make('12345678')
         ]);
 
