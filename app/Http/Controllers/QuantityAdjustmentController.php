@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class QuantityAdjustmentController extends Controller
 {
-    function __construct()
+     function __construct()
     {
          $this->middleware('permission:quantity_adjustments-list|quantity_adjustments-create|quantity_adjustments-edit|quantity_adjustments-delete', ['only' => ['index','show']]);
          $this->middleware('permission:quantity_adjustments-create', ['only' => ['create','store']]);
@@ -28,7 +28,7 @@ class QuantityAdjustmentController extends Controller
      */
     public function create()
     {
-        $quantity_adjustments = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         return view('admin.pages.product.add-adjustment', compact('warehouses'));
     }
 
