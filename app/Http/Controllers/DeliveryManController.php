@@ -11,7 +11,7 @@ class DeliveryManController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','show']]);
          $this->middleware('permission:delivery_man-create', ['only' => ['create','store']]);
          $this->middleware('permission:delivery_man-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:delivery_man-delete', ['only' => ['destroy']]);

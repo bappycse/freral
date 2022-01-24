@@ -8,7 +8,7 @@ class NotificationController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:notifications-list|notifications-create|notifications-edit|notifications-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:notifications-list|notifications-create|notifications-edit|notifications-delete', ['only' => ['index','show']]);
          $this->middleware('permission:notifications-create', ['only' => ['create','store']]);
          $this->middleware('permission:notifications-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:notifications-delete', ['only' => ['destroy']]);

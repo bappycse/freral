@@ -10,7 +10,7 @@ class WarehouseController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index','show']]);
          $this->middleware('permission:warehouses-create', ['only' => ['create','store']]);
          $this->middleware('permission:warehouses-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:warehouses-delete', ['only' => ['destroy']]);

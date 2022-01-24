@@ -9,7 +9,7 @@ class CustomerGroupController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:customer_groups-list|customer_groups-create|customer_groups-edit|customer_groups-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:customer_groups-list|customer_groups-create|customer_groups-edit|customer_groups-delete', ['only' => ['index','show']]);
          $this->middleware('permission:customer_groups-create', ['only' => ['create','store']]);
          $this->middleware('permission:customer_groups-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:customer_groups-delete', ['only' => ['destroy']]);

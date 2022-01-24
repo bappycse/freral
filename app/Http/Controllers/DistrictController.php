@@ -10,7 +10,7 @@ class DistrictController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:districts-list|districts-create|districts-edit|districts-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:districts-list|districts-create|districts-edit|districts-delete', ['only' => ['index','show']]);
          $this->middleware('permission:districts-create', ['only' => ['create','store']]);
          $this->middleware('permission:districts-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:districts-delete', ['only' => ['destroy']]);

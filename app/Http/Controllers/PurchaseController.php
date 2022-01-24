@@ -18,7 +18,7 @@ class PurchaseController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:purchase-list|purchase-create|purchase-edit|purchase-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:purchase-list|purchase-create|purchase-edit|purchase-delete', ['only' => ['index','show']]);
          $this->middleware('permission:purchase-create', ['only' => ['create','store']]);
          $this->middleware('permission:purchase-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:purchase-delete', ['only' => ['destroy']]);

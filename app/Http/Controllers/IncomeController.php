@@ -11,7 +11,7 @@ class IncomeController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:income-list|income-create|income-edit|income-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:income-list|income-create|income-edit|income-delete', ['only' => ['index','show']]);
          $this->middleware('permission:income-create', ['only' => ['create','store']]);
          $this->middleware('permission:income-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:income-delete', ['only' => ['destroy']]);

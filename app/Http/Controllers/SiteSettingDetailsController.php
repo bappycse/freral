@@ -11,7 +11,7 @@ class SiteSettingDetailsController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:sitesettings-list|sitesettings-create|sitesettings-edit|sitesettings-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:sitesettings-list|sitesettings-create|sitesettings-edit|sitesettings-delete', ['only' => ['index','show']]);
          $this->middleware('permission:sitesettings-create', ['only' => ['create','store']]);
          $this->middleware('permission:sitesettings-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:sitesettings-delete', ['only' => ['destroy']]);

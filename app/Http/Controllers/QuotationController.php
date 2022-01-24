@@ -13,7 +13,7 @@ class QuotationController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:quotes-list|quotes-create|quotes-edit|quotes-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:quotes-list|quotes-create|quotes-edit|quotes-delete', ['only' => ['index','show']]);
          $this->middleware('permission:quotes-create', ['only' => ['create','store']]);
          $this->middleware('permission:quotes-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:quotes-delete', ['only' => ['destroy']]);

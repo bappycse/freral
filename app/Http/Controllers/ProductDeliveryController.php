@@ -19,7 +19,7 @@ class ProductDeliveryController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index', 'store']]);
+        $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:delivery-create', ['only' => ['create', 'store']]);
         $this->middleware('permission:delivery-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:delivery-delete', ['only' => ['destroy']]);

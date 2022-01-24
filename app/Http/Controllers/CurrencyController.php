@@ -9,7 +9,7 @@ class CurrencyController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:currencies-list|currencies-create|currencies-edit|currencies-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:currencies-list|currencies-create|currencies-edit|currencies-delete', ['only' => ['index','show']]);
          $this->middleware('permission:currencies-create', ['only' => ['create','store']]);
          $this->middleware('permission:currencies-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:currencies-delete', ['only' => ['destroy']]);

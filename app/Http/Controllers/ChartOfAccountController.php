@@ -9,7 +9,7 @@ class ChartOfAccountController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:chart_acounts-list|chart_acounts-create|chart_acounts-edit|chart_acounts-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:chart_acounts-list|chart_acounts-create|chart_acounts-edit|chart_acounts-delete', ['only' => ['index','show']]);
          $this->middleware('permission:chart_acounts-create', ['only' => ['create','store']]);
          $this->middleware('permission:chart_acounts-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:chart_acounts-delete', ['only' => ['destroy']]);

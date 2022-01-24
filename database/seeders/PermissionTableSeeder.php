@@ -407,6 +407,36 @@ class PermissionTableSeeder extends Seeder
                     'purchase-delete'
                 ]
             ],
+            //system_settings 
+            [
+                'group_name' => 'system_settings',
+                'permissions' => [
+                    'system_settings-list',
+                    'system_settings-create',
+                    'system_settings-edit',
+                    'system_settings-delete'
+                ]
+            ],
+            //giftcard 
+            [
+                'group_name' => 'giftcard',
+                'permissions' => [
+                    'giftcard-list',
+                    'giftcard-create',
+                    'giftcard-edit',
+                    'giftcard-delete'
+                ]
+            ],
+            //quantity_adjustments 
+            [
+                'group_name' => 'quantity_adjustments',
+                'permissions' => [
+                    'quantity_adjustments-list',
+                    'quantity_adjustments-create',
+                    'quantity_adjustments-edit',
+                    'quantity_adjustments-delete'
+                ]
+            ],
 
 
         ];

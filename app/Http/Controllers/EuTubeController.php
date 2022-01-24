@@ -9,7 +9,7 @@ class EuTubeController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:eutube-list|eutube-create|eutube-edit|eutube-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:eutube-list|eutube-create|eutube-edit|eutube-delete', ['only' => ['index','show']]);
          $this->middleware('permission:eutube-create', ['only' => ['create','store']]);
          $this->middleware('permission:eutube-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:eutube-delete', ['only' => ['destroy']]);

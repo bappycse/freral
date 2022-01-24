@@ -8,7 +8,7 @@ class PosController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:poses-list|poses-create|poses-edit|poses-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:poses-list|poses-create|poses-edit|poses-delete', ['only' => ['index','show']]);
          $this->middleware('permission:poses-create', ['only' => ['create','store']]);
          $this->middleware('permission:poses-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:poses-delete', ['only' => ['destroy']]);

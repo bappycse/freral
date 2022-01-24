@@ -10,7 +10,7 @@ class CategoryController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:categories-list|categories-create|categories-edit|categories-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:categories-list|categories-create|categories-edit|categories-delete', ['only' => ['index','show']]);
          $this->middleware('permission:categories-create', ['only' => ['create','store']]);
          $this->middleware('permission:categories-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:categories-delete', ['only' => ['destroy']]);

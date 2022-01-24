@@ -11,7 +11,7 @@ class AreaController extends Controller
     
     function __construct()
     {
-         $this->middleware('permission:areas-list|areas-create|areas-edit|areas-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:areas-list|areas-create|areas-edit|areas-delete', ['only' => ['index','show']]);
          $this->middleware('permission:areas-create', ['only' => ['create','store']]);
          $this->middleware('permission:areas-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:areas-delete', ['only' => ['destroy']]);

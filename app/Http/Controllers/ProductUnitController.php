@@ -10,7 +10,7 @@ class ProductUnitController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:units-list|units-create|units-edit|units-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:units-list|units-create|units-edit|units-delete', ['only' => ['index','show']]);
          $this->middleware('permission:units-create', ['only' => ['create','store']]);
          $this->middleware('permission:units-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:units-delete', ['only' => ['destroy']]);

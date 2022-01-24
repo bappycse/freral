@@ -10,7 +10,7 @@ class ExpenseCategoryController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:expense_categories-list|expense_categories-create|expense_categories-edit|expense_categories-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:expense_categories-list|expense_categories-create|expense_categories-edit|expense_categories-delete', ['only' => ['index','show']]);
          $this->middleware('permission:expense_categories-create', ['only' => ['create','store']]);
          $this->middleware('permission:expense_categories-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:expense_categories-delete', ['only' => ['destroy']]);

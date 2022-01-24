@@ -17,8 +17,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/import_csv', [ProductController::class, 'import_csv'])->name('product.import_csv');
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');
 
-    Route::get('/product/quantity_adjustments', [QuantityAdjustmentController::class, 'index'])->name('product.quantity_adjustments');
-    Route::get('/product/add_adjustment', [QuantityAdjustmentController::class, 'create'])->name('product.add_adjustment');
+    Route::group(['prefix' => 'product'], function () {
+        Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
+    });
+   
     
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');
     Route::get('/product/count_stock', [StockCountController::class, 'create'])->name('product.count_stock');

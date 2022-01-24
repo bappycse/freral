@@ -16,7 +16,7 @@ class TransferController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:transfer-list|transfer-create|transfer-edit|transfer-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:transfer-list|transfer-create|transfer-edit|transfer-delete', ['only' => ['index','show']]);
          $this->middleware('permission:transfer-create', ['only' => ['create','store']]);
          $this->middleware('permission:transfer-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:transfer-delete', ['only' => ['destroy']]);

@@ -17,7 +17,7 @@ class ReturnController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:returns-list|returns-create|returns-edit|returns-delete', ['only' => ['index','store']]);
+         $this->middleware('permission:returns-list|returns-create|returns-edit|returns-delete', ['only' => ['index','show']]);
          $this->middleware('permission:returns-create', ['only' => ['create','store']]);
          $this->middleware('permission:returns-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:returns-delete', ['only' => ['destroy']]);
