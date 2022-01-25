@@ -24,6 +24,13 @@ class GroupProductController extends Controller
     use ImageUpload;
     use File;
 
+    function __construct()
+    {
+         $this->middleware('permission:group-products-list|group-products-create|group-products-edit|group-products-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:group-products-create', ['only' => ['create','store']]);
+         $this->middleware('permission:group-products-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {

@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\Storage;
 
 class WarehouseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:warehouses-create', ['only' => ['create','store']]);
+         $this->middleware('permission:warehouses-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:warehouses-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $warehouses = Warehouse::all();

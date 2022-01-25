@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 
 class CalendarController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:calendar-list|calendar-create|calendar-edit|calendar-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:calendar-create', ['only' => ['create','store']]);
+         $this->middleware('permission:calendar-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:calendar-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         //

@@ -16,11 +16,13 @@ use PDF;
 
 class PurchaseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:purchase-list|purchase-create|purchase-edit|purchase-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:purchase-create', ['only' => ['create','store']]);
+         $this->middleware('permission:purchase-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:purchase-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
        $purchases = Purchase::with('supplier')->get();

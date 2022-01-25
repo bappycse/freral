@@ -8,11 +8,13 @@ use App\Models\PromoAd;
 
 class PromoadsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:promo-list|promo-create|promo-edit|promo-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:promo-create', ['only' => ['create','store']]);
+         $this->middleware('permission:promo-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:promo-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $promoads = PromoAd::orderBy('position_in_row','ASC')->get();

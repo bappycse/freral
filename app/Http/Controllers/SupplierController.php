@@ -7,11 +7,13 @@ use App\Models\Supplier;
 
 class SupplierController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:suppliers-list|suppliers-create|suppliers-edit|suppliers-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:suppliers-create', ['only' => ['create','store']]);
+         $this->middleware('permission:suppliers-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:suppliers-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $suppliers = Supplier::orderBy('id','DESC')->get();

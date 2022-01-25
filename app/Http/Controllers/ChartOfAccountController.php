@@ -7,11 +7,13 @@ use Illuminate\Http\Request;
 
 class ChartOfAccountController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:chart_acounts-list|chart_acounts-create|chart_acounts-edit|chart_acounts-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:chart_acounts-create', ['only' => ['create','store']]);
+         $this->middleware('permission:chart_acounts-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:chart_acounts-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $incomeItems = ChartItem::where('item_for','Revenue')->get();

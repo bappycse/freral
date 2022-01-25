@@ -26,10 +26,10 @@
 						<a class="submenu" href="#"> <i class="fa fa-tags"></i> <span class="text"> Print Barcode/Label</span> </a>
 					</li>
 					<li id="products_quantity_adjustments" class="{{ request()->is('admin/product/quantity_adjustments')  ? 'active' : '' }}">
-						<a class="submenu" href="{{route('admin.product.quantity_adjustments')}}"> <i class="fa fa-filter"></i> <span class="text"> Quantity Adjustments</span> </a>
+						<a class="submenu" href="{{route('admin.quantity_adjustments.index')}}"> <i class="fa fa-filter"></i> <span class="text"> Quantity Adjustments</span> </a>
 					</li>
 					<li id="products_add_adjustment" class="{{ request()->is('admin/product/add_adjustment')  ? 'active' : '' }}">
-						<a class="submenu" href="{{route('admin.product.add_adjustment')}}"> <i class="fa fa-filter"></i> <span class="text"> Add Adjustment</span> </a>
+						<a class="submenu" href="{{route('admin.quantity_adjustments.create')}}"> <i class="fa fa-filter"></i> <span class="text"> Add Adjustment</span> </a>
 					</li>
 					<li id="products_stock_counts" class="{{ request()->is('admin/product/stock_counts')  ? 'active' : '' }}">
 						<a class="submenu" href="{{route('admin.product.stock_counts')}}"> <i class="fa fa-list-ol"></i> <span class="text"> Stock Counts</span> </a>

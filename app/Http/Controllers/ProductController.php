@@ -25,11 +25,14 @@ class ProductController extends Controller
 {
     use ImageUpload;
     use File;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    
+    function __construct()
+    {
+         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:products-create', ['only' => ['create','store']]);
+         $this->middleware('permission:products-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:products-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
 

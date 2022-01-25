@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\DB;
 
 class IncomeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:income-list|income-create|income-edit|income-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:income-create', ['only' => ['create','store']]);
+         $this->middleware('permission:income-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:income-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $incomeItems = ChartItem::where('item_for', 'Revenue')->get();

@@ -8,11 +8,13 @@ use Illuminate\Http\Request;
 
 class DistrictController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:districts-list|districts-create|districts-edit|districts-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:districts-create', ['only' => ['create','store']]);
+         $this->middleware('permission:districts-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:districts-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $districts = District::orderBy('id', 'ASC')->get();
