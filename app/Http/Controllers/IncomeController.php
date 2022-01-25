@@ -119,4 +119,19 @@ class IncomeController extends Controller
         $data['result'] = DB::table($tableName)->select('id', 'name')->get();
         return response()->json($data);
     }
+    public function getDataById(Request $request)
+    {
+        $tableName = $request->income_source;
+        $id = $request->income_source_id;
+
+        $data = DB::table($tableName)->where('id', $id)->select('name')->first();
+        return response()->json($data);
+    }
+    public function getIncomeNameById(Request $request)
+    {
+        $id = $request->income_name_id;
+
+        $data = ChartItem::where('id', $id)->select('item_name')->first();
+        return response()->json($data);
+    }
 }

@@ -88,8 +88,8 @@
                                     <tbody id="tbody">
                                         <tr>
                                             <td>
-                                                <select name="income_source[]" id="income_source"
-                                                    onchange="getCategoryList('income_source', 'income_source_id')"
+                                                <select name="income_source[]" id="income_source_1"
+                                                    onchange="getCategoryList('income_source_1', 'income_source_id_1')"
                                                     class="form-control income_source">
                                                     <option value="">Select One</option>
                                                     <option value="customers">Customer</option>
@@ -99,14 +99,15 @@
                                                 </select>
                                             </td>
                                             <td>
-                                                <select name="income_source_id[]" id="income_source_id"
+                                                <select name="income_source_id[]" id="income_source_id_1" onChange="getSourceName('income_source_1',1)"
                                                     class="form-control">
                                                     <option value="">Select One</option>
                                                 </select>
-
+                                                <input type="hidden" id="income_source_nameByid_1" name="income_source_name" value="">
                                             </td>
                                             <td>
-                                                <select name="income_name_id[]" id="income_name_id" class="form-control">
+                                                <select name="income_name_id[]" id="income_name_id_1" onChange="getIncomeName('income_name_id_1',1)"
+                                                    class="form-control">
                                                     <option value="">Select One</option>
                                                     @forelse ($incomeItems as $item)
                                                         <option value="{{ $item->id }}">{{ $item->item_name }}
@@ -115,9 +116,10 @@
                                                         Data Not Found!
                                                     @endforelse
                                                 </select>
+                                                <input type="hidden" id="income_nameByid_1" name="income_name" value="">
                                             </td>
                                             <td>
-                                                <select name="transection_type[]" id="transection_type"
+                                                <select name="transection_type[]" id="transection_type_1"
                                                     class="form-control">
                                                     <option value="">Select One</option>
                                                     <option value="Check">Check</option>
@@ -125,12 +127,13 @@
                                                 </select>
                                             </td>
                                             <td style="width:400px;">
-                                                <input type="text" name="income_des[]" id="income_des"
+                                                <input type="text" name="income_des[]" id="income_des_1"
                                                     class="form-control">
                                             </td>
                                             <td style="width:200px;">
-                                                <input type="number" min="1" name="income_amount[]" id="income_amount"
+                                                <input type="number" min="1" name="income_amount[]" id="income_amount_1"
                                                     class="form-control" required>
+                                                <input type="hidden" id="countRow" value="1">
 
                                             </td>
                                             <td><a href=""></a></td>
@@ -139,7 +142,6 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td> </td>
                                             <td><a onclick="addRow()" class="btn btn-info btn-block">Add
                                                     Transaction</a></td>
                                             <td><a href="" onClick="getPreviewData()" data-toggle="modal"
@@ -166,51 +168,42 @@
                                 </button>
                             </div>
 
-                            <form action="" method="POST" enctype="multipart/form-data">
-                                @csrf
+                            {{-- <form action="" method="POST" enctype="multipart/form-data">
+                                @csrf --}}
 
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <p class="introtext">Please Check informations below. </p>
-                                            <div class="table-responsive">
-                                                <table class="table table-bordered table-hover table-striped reports-table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Category</th>
-                                                            <th>Party Name</th>
-                                                            <th>Account Head</th>
-                                                            <th>Transaction Type</th>
-                                                            <th>Description</th>
-                                                            <th>Amount in BDT</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {{-- @foreach ($customers as $customer) --}}
-                                                        <tr>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <p class="introtext">Please Check informations below. </p>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-hover table-striped reports-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Category</th>
+                                                        <th>Party Name</th>
+                                                        <th>Account Head</th>
+                                                        <th>Transaction Type</th>
+                                                        <th>Description</th>
+                                                        <th>Amount in BDT</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="preview">
+                                                    {{-- @foreach ($customers as $customer) --}}
 
-                                                            <td class="">Ambrela</td></a>
-                                                            <td class=""></td>
-                                                            <td class=""></td>
-                                                            <td class=""></td>
-                                                            <td class="">Retailer</td>
-                                                            <td class="">Gold</td>
-
-                                                        </tr>
-                                                        {{-- @endforeach --}}
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                                    {{-- @endforeach --}}
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
-
                                 </div>
 
-                                <div class="modal-footer">
-                                    <button data-dismiss="modal" aria-label="Close" class="btn btn-danger">Cancel</button>
-                                    <input type="submit" class="btn btn-info" value="Save">
-                                </div>
-                            </form>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button data-dismiss="modal" aria-label="Close" class="btn btn-danger">Cancel</button>
+                                <input type="submit" class="btn btn-info" value="Save">
+                            </div>
+                            {{-- </form> --}}
                         </div>
                     </div>
                 </div>
@@ -224,7 +217,7 @@
 @endsection
 @push('scripts')
     <script>
-        var i = 0;
+        var i = 1;
 
         function addRow() {
             ++i;
@@ -243,13 +236,14 @@
                         </select>
                     </td>
                     <td>
-                        <select name="income_source_id[]" id="income_source_id_${i}"
+                        <select name="income_source_id[]" id="income_source_id_${i}" onChange="getSourceName('income_source_${i}',${i})"
                             class="form-control">
                             <option value="">Select One</option>
                         </select>
+                        <input type="hidden" id="income_source_nameByid_${i}" name="income_source_name" value="0">
                     </td>
                     <td>
-                        <select name="income_name_id[]" id="income_name_id" class="form-control">
+                        <select name="income_name_id[]" id="income_name_id_${i}" onChange="getIncomeName('income_name_id_${i}',${i})" class="form-control">
                             <option value="">Select One</option>
                             @forelse ($incomeItems as $item)
                                 <option value="{{ $item->id }}">{{ $item->item_name }}
@@ -258,9 +252,10 @@
                                 Data Not Found!
                             @endforelse
                         </select>
+                        <input type="hidden" id="income_nameByid_${i}" name="income_name" value="">
                     </td>
                     <td>
-                        <select name="transection_type[]" id="transection_type"
+                        <select name="transection_type[]" id="transection_type_${i}"
                             class="form-control">
                             <option value="">Select One</option>
                             <option value="Check">Check</option>
@@ -268,16 +263,17 @@
                         </select>
                     </td>
                     <td style="width:400px;">
-                        <input type="text" name="income_des[]" id="income_des" class="form-control">
+                        <input type="text" name="income_des[]" id="income_des_${i}" class="form-control">
                     </td>
                     <td style="width:200px;">
-                        <input type="number" min="1" name="income_amount[]" id="income_amount"  class="form-control" required>
+                        <input type="number" min="1" name="income_amount[]" id="income_amount_${i}"  class="form-control" required>
 
                     </td>
                     <td><a style="color:red;" onClick="removeRow(${i})" class="btn btn-link">X</a></td>
 
                 </tr>
             `);
+            $('#countRow').val(i);
         }
 
         function removeRow(inc) {
@@ -311,21 +307,85 @@
             });
 
         }
-
-
+       
 
         function getPreviewData() {
-            $("form").submit(function(event) {
-                console.log($(this).serializeArray());
-                event.preventDefault();
-            });
-            // var result = $('#income_source').val();
-            // // $("#UpdateFormModal").html(data.html);
-            // alert(result);
-            // console.log(result);
+            $('#preview').html('');
+            // var data = $("form").serializeArray()
+            // console.log($("form").serializeArray());
+            var totalRow = $('#countRow').val();
+            for (var index = 1; index <= totalRow; index++) {
+                
+                var income_source = $('#income_source_'+index+'').val();
+                var income_source = $('#income_source_nameByid_'+index+'').val();
+                var income_name = $('#income_nameByid_'+index+'').val();
+                var transection_type = $('#transection_type_'+index+'').val();
+                var income_des = $('#income_des_'+index+'').val();
+                var income_amount = $('#income_amount_'+index+'').val();
 
+                $('#preview').append(`
+                <tr>
+                    <td>${income_source}</td>
+                    <td>${income_source}</td>
+                    <td>${income_name}</td>
+                    <td>${transection_type}</td>
+                    <td style="width:400px;">${income_des}</td>
+                    <td style="width:200px;">${income_amount}</td>
+
+                </tr>
+                `);
+                
+            }
+           
 
         }
+
+        function getSourceName(source, inc) {
+            var income_source = $('#' + source + '').val();
+            var income_source_id = $('#income_source_id_' + inc + '').val();
+
+            // alert(income_source + '--' +income_source_id);
+            
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.income.getDataById') }}",
+                data: {
+                    income_source,
+                    income_source_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.name);
+                    
+                    $('#income_source_nameByid_' + inc + '').attr('value',response.name);
+
+                }
+            });
+
+        }
+
+        function getIncomeName(incomeId, inc) {
+            var income_name_id = $('#' + incomeId + '').val();
+
+            // alert(income_source + '--' +income_source_id);
+            
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.income.getIncomeNameById') }}",
+                data: {
+                    income_name_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.name);
+                    
+                    $('#income_nameByid_' + inc + '').attr('value',response.item_name);
+
+                }
+            });
+
+        }
+        
     </script>
 
 
