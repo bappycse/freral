@@ -105,7 +105,7 @@
                                         <td class="">500 points</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editCustomerModal({{ $customer->id }})"
+                                                <a href="" onClick="editCustomerModal({{ $customer->id }})"
                                                     data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                     data-original-title="Edit Customer"><i class="fa fa-edit"></i>
                                                 </a>

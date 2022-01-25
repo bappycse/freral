@@ -50,14 +50,15 @@
             </div>
         </div>
         <div class="box-content">
-            <div class="row">
-                <div class="col-lg-12">
-                    <p class="introtext">Please use the table below to navigate
-                        or filter the results. You can download the table as
-                        excel and pdf.
-                    </p>
-                    @include('admin.alert_message')
-                    <form action="{{ route('admin.income.store') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.income.store') }}" id="income" method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <p class="introtext">Please use the table below to navigate
+                            or filter the results. You can download the table as
+                            excel and pdf.
+                        </p>
+                        @include('admin.alert_message')
+
                         @csrf
                         <div class="row">
                             <div class="col-md-3 offset-9">
@@ -124,10 +125,12 @@
                                                 </select>
                                             </td>
                                             <td style="width:400px;">
-                                                <input type="text" name="income_des[]" id="income_des" class="form-control">
+                                                <input type="text" name="income_des[]" id="income_des"
+                                                    class="form-control">
                                             </td>
                                             <td style="width:200px;">
-                                                <input type="number" min="1" name="income_amount[]" id="income_amount" class="form-control" required>
+                                                <input type="number" min="1" name="income_amount[]" id="income_amount"
+                                                    class="form-control" required>
 
                                             </td>
                                             <td><a href=""></a></td>
@@ -136,20 +139,82 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td> <input type="submit" class="btn btn-info btn-block" value="Save"> </td>
+                                            <td> </td>
                                             <td><a onclick="addRow()" class="btn btn-info btn-block">Add
                                                     Transaction</a></td>
-                                            <td><a href="" class="btn btn-info btn-block">Preview</a></td>
-                                            <td><a href="" class="btn btn-info btn-block">Reset</a></td>
+                                            <td><a href="" onClick="getPreviewData()" data-toggle="modal"
+                                                    data-target="#modalIncomePreview"
+                                                    class="btn btn-info btn-block">Preview</a></td>
+                                            <td><a href="{{ route('admin.income.index') }}"
+                                                    class="btn btn-info btn-block">Reset</a></td>
                                         </tr>
                                     </tfoot>
                                 </table>
                             </div>
                         </div>
-                    </form>
 
+                    </div>
                 </div>
-            </div>
+                <div class="modal fade" id="modalIncomePreview" tabindex="-1" role="dialog"
+                    aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title w-100 font-weight-bold">Preview Data</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+
+                            <form action="" method="POST" enctype="multipart/form-data">
+                                @csrf
+
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <p class="introtext">Please Check informations below. </p>
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered table-hover table-striped reports-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Category</th>
+                                                            <th>Party Name</th>
+                                                            <th>Account Head</th>
+                                                            <th>Transaction Type</th>
+                                                            <th>Description</th>
+                                                            <th>Amount in BDT</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {{-- @foreach ($customers as $customer) --}}
+                                                        <tr>
+
+                                                            <td class="">Ambrela</td></a>
+                                                            <td class=""></td>
+                                                            <td class=""></td>
+                                                            <td class=""></td>
+                                                            <td class="">Retailer</td>
+                                                            <td class="">Gold</td>
+
+                                                        </tr>
+                                                        {{-- @endforeach --}}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button data-dismiss="modal" aria-label="Close" class="btn btn-danger">Cancel</button>
+                                    <input type="submit" class="btn btn-info" value="Save">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -218,7 +283,7 @@
         function removeRow(inc) {
 
             $('#tr_' + inc).remove()
-            
+
         }
 
         function getCategoryList(categoryId, listId) {
@@ -249,27 +314,18 @@
 
 
 
-        // function accountEditForm(accountId) {
-        //     // console.log(brandId);
-        //     $.ajax({
-        //             url: '{{ URL::route('admin.chart_acounts.edit', 'accountId') }}',
-        //             type: 'GET',
-        //             data: {
-        //                 id: accountId
-        //             },
+        function getPreviewData() {
+            $("form").submit(function(event) {
+                console.log($(this).serializeArray());
+                event.preventDefault();
+            });
+            // var result = $('#income_source').val();
+            // // $("#UpdateFormModal").html(data.html);
+            // alert(result);
+            // console.log(result);
 
-        //         })
 
-        //         .done(function(data) {
-
-        //             $("#UpdateFormModal").html(data.html);
-        //             // console.log(data);
-
-        //         })
-        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-        //             alert("server not responding....");
-        //         })
-        // }
+        }
     </script>
 
 
