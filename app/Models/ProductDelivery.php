@@ -21,4 +21,9 @@ class ProductDelivery extends Model
     {
         return $this->belongsTo(User::class,'user_id');
     }
+
+    public function admin_user(): BelongsTo
+    {
+        return $this->belongsTo(User::class,'created_by');
+    }
 }

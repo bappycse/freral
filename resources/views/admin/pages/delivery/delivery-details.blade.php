@@ -37,10 +37,10 @@
                     <span>Delivery Man Information</span>
                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <h2 class=""> {{ $result->product_delivery[0]['user']->name }}</h2>
+                        <h2 class=""> {{ $result->product_delivery->user->name }}</h2>
 
                         New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                        <p></p>Tel: 01800000000<br>Email: {{ $result->product_delivery[0]['user']->email }}
+                        <p></p>Tel: 01800000000<br>Email: {{ $result->product_delivery->user->email }}
                     </div>
                     <div class="clearfix"></div>
 
@@ -172,8 +172,8 @@
 
                 <div class="col-xs-6">
                             <div class="well well-sm">
-                                <p>Created by: {{ Auth::user()->name }} </p>
-                                <p>Date: {{ Auth::user()->created_at }}</p>
+                                <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
+                                <p>Date: {{$result->product_delivery->admin_user->created_at }}</p>
                             </div>
                         </div>
             </div>

@@ -51,7 +51,7 @@ class DeliveryManController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $result = ProductOrder::with(['customer','order_items','product_delivery'
+      $result = ProductOrder::with(['customer','order_items','product_delivery'
         =>function($query){
             $query->with('user');
         }
