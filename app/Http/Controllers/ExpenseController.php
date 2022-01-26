@@ -11,10 +11,10 @@ class ExpenseController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:expense-list|expense-create|expense-edit|expense-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:expense-create', ['only' => ['create','store']]);
-         $this->middleware('permission:expense-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:expense-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:expense-list|expense-create|expense-edit|expense-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:expense-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:expense-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:expense-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -40,19 +40,34 @@ class ExpenseController extends Controller
             'expense_amount' => 'required',
         ]);
         foreach ($request->expense_source as $key => $value) {
-            $data = [
-                'expense_date' => $request->expense_date,
-                'expense_source' => $request->expense_source[$key],
-                'expense_source_id' => $request->expense_source_id[$key],
-                'expense_name_id' => $request->expense_name_id[$key],
-                'transection_type' => $request->transection_type[$key],
-                'expense_des' => $request->expense_des[$key],
-                'expense_amount' => $request->expense_amount[$key],
-            ];
+            if ($request->expense_source[$key] == 'others') {
+                $data = [
+                    'expense_date' => $request->expense_date,
+                    'expense_source' => $request->expense_source[$key],
+                    'expense_source_name' => $request->expense_source_name[$key],
+                    'expense_name_id' => $request->expense_name_id[$key],
+                    'transection_type' => $request->transection_type[$key],
+                    'check_number' => $request->check_number[$key] ? $request->check_number[$key] : '',
+                    'expense_des' => $request->expense_des[$key],
+                    'expense_amount' => $request->expense_amount[$key],
+                ];
+            } else {
+                $data = [
+                    'expense_date' => $request->expense_date,
+                    'expense_source' => $request->expense_source[$key],
+                    'expense_source_id' => $request->expense_source_id[$key],
+                    'expense_name_id' => $request->expense_name_id[$key],
+                    'transection_type' => $request->transection_type[$key],
+                    'check_number' => $request->check_number[$key] ? $request->check_number[$key] : '',
+                    'expense_des' => $request->expense_des[$key],
+                    'expense_amount' => $request->expense_amount[$key],
+                ];
+            }
+            // return $data;
             Expense::create($data);
         }
 
-        // return $data;
+
 
         return redirect()->route('admin.expense.index')->with('success', 'Data Created successfully!');
     }
@@ -82,6 +97,23 @@ class ExpenseController extends Controller
         $tableName = $request->expense_source;
 
         $data['result'] = DB::table($tableName)->select('id', 'name')->get();
+        return response()->json($data);
+    }
+
+    public function getDataById(Request $request)
+    {
+        $tableName = $request->expense_source;
+        $id = $request->expense_source_id;
+
+        $data = DB::table($tableName)->where('id', $id)->select('name')->first();
+        return response()->json($data);
+    }
+
+    public function getExpenseNameById(Request $request)
+    {
+        $id = $request->expense_name_id;
+
+        $data = ChartItem::where('id', $id)->select('item_name')->first();
         return response()->json($data);
     }
 }

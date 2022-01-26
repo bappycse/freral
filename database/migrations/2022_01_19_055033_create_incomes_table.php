@@ -17,7 +17,8 @@ class CreateIncomesTable extends Migration
             $table->id();
             $table->date('income_date');
             $table->string('income_source'); //income source as table name
-            $table->integer('income_source_id');
+            $table->integer('income_source_id')->nullable();
+            $table->string('income_source_name')->nullable();  //income others source
             $table->integer('income_name_id');
             $table->string('income_name')->nullable();
             $table->integer('income_quantity')->nullable();

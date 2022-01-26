@@ -51,6 +51,8 @@
         </div>
         <div class="box-content">
             <form action="{{ route('admin.income.store') }}" id="income" method="POST" enctype="multipart/form-data">
+                @csrf
+
                 <div class="row">
                     <div class="col-lg-12">
                         <p class="introtext">Please use the table below to navigate
@@ -58,8 +60,6 @@
                             excel and pdf.
                         </p>
                         @include('admin.alert_message')
-
-                        @csrf
                         <div class="row">
                             <div class="col-md-3 offset-9">
                                 <div class="md-form mb-4">
@@ -89,8 +89,8 @@
                                         <tr>
                                             <td>
                                                 <select name="income_source[]" id="income_source_1"
-                                                    onchange="getCategoryList('income_source_1', 'income_source_id_1')"
-                                                    class="form-control income_source">
+                                                    onchange="getCategoryList('income_source_1', 'income_source_id_1',1)"
+                                                    class="form-control">
                                                     <option value="">Select One</option>
                                                     <option value="customers">Customer</option>
                                                     <option value="users">Employee</option>
@@ -99,15 +99,18 @@
                                                 </select>
                                             </td>
                                             <td>
-                                                <select name="income_source_id[]" id="income_source_id_1" onChange="getSourceName('income_source_1',1)"
-                                                    class="form-control">
+                                                <select name="income_source_id[]" id="income_source_id_1"
+                                                    onChange="getSourceName('income_source_1',1)" class="form-control">
                                                     <option value="">Select One</option>
                                                 </select>
-                                                <input type="hidden" id="income_source_nameByid_1" name="income_source_name" value="">
+                                                <input style="display: none" class="form-control" type="text"
+                                                    name="income_source_name[]" id="income_source_name_1">
+
+                                                <input type="hidden" id="income_source_nameByid_1" value="">
                                             </td>
                                             <td>
-                                                <select name="income_name_id[]" id="income_name_id_1" onChange="getIncomeName('income_name_id_1',1)"
-                                                    class="form-control">
+                                                <select name="income_name_id[]" id="income_name_id_1"
+                                                    onChange="getIncomeName('income_name_id_1',1)" class="form-control">
                                                     <option value="">Select One</option>
                                                     @forelse ($incomeItems as $item)
                                                         <option value="{{ $item->id }}">{{ $item->item_name }}
@@ -120,11 +123,14 @@
                                             </td>
                                             <td>
                                                 <select name="transection_type[]" id="transection_type_1"
-                                                    class="form-control">
+                                                    onChange="getCheckNumber(1)" class="form-control">
                                                     <option value="">Select One</option>
                                                     <option value="Check">Check</option>
                                                     <option value="Cash">Cash</option>
                                                 </select>
+                                                <input style="display: none; margin-top:5px" type="text"
+                                                    class="form-control" name="check_number[]" id="check_number_1"
+                                                    placeholder="Enter Check Number">
                                             </td>
                                             <td style="width:400px;">
                                                 <input type="text" name="income_des[]" id="income_des_1"
@@ -141,6 +147,7 @@
                                         </tr>
                                     </tbody>
                                     <tfoot>
+
                                         <tr>
                                             <td><a onclick="addRow()" class="btn btn-info btn-block">Add
                                                     Transaction</a></td>
@@ -184,14 +191,18 @@
                                                         <th>Account Head</th>
                                                         <th>Transaction Type</th>
                                                         <th>Description</th>
-                                                        <th>Amount in BDT</th>
+                                                        <th>Amount (BDT)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="preview">
-                                                    {{-- @foreach ($customers as $customer) --}}
 
-                                                    {{-- @endforeach --}}
                                                 </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th class="text-right" colspan="5">Total:</th>
+                                                        <th class="text-center" id="total_amount"></th>
+                                                    </tr>
+                                                </tfoot>
                                             </table>
                                         </div>
                                     </div>
@@ -225,8 +236,8 @@
            
                 <tr id="tr_${i}">
                     <td>
-                        <select name="income_source[]" id="income_source_${i}"  onchange="getCategoryList('income_source_${i}', 'income_source_id_${i}')"
-                            class="form-control income_source">
+                        <select name="income_source[]" id="income_source_${i}"  onchange="getCategoryList('income_source_${i}', 'income_source_id_${i}',${i})"
+                            class="form-control">
                             
                             <option value="">Select One</option>
                             <option value="customers">Customer</option>
@@ -240,7 +251,9 @@
                             class="form-control">
                             <option value="">Select One</option>
                         </select>
-                        <input type="hidden" id="income_source_nameByid_${i}" name="income_source_name" value="0">
+                        <input style="display: none" class="form-control" type="text" name="income_source_name[]" id="income_source_name_${i}">
+
+                        <input type="hidden" id="income_source_nameByid_${i}" value="0">
                     </td>
                     <td>
                         <select name="income_name_id[]" id="income_name_id_${i}" onChange="getIncomeName('income_name_id_${i}',${i})" class="form-control">
@@ -255,12 +268,14 @@
                         <input type="hidden" id="income_nameByid_${i}" name="income_name" value="">
                     </td>
                     <td>
-                        <select name="transection_type[]" id="transection_type_${i}"
+                        <select name="transection_type[]" id="transection_type_${i}" onChange="getCheckNumber(${i})"
                             class="form-control">
                             <option value="">Select One</option>
                             <option value="Check">Check</option>
                             <option value="Cash">Cash</option>
                         </select>
+                        <input style="display: none; margin-top:5px" type="text" class="form-control" name="check_number[]" id="check_number_${i}" 
+                        placeholder="Enter Check Number">
                     </td>
                     <td style="width:400px;">
                         <input type="text" name="income_des[]" id="income_des_${i}" class="form-control">
@@ -282,61 +297,77 @@
 
         }
 
-        function getCategoryList(categoryId, listId) {
+        function getCategoryList(categoryId, listId,inc) {
             var income_source = $('#' + categoryId + '').val();
             // alert(income_source);
             // console.log(income_source);
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.income.getData') }}",
-                data: {
-                    income_source
-                },
-                dataType: "json",
-                success: function(response) {
-                    // console.log(response);
-                    var ht = `<option value="">Selecet One</option>`;
-                    $.each(response.result, function(key, value) {
-                        ht += `<option value="${value.id}">${value.name}</option>`;
-                        // console.log(value);
-                    });
+            if (income_source == 'others') {
+                $('#income_source_name_' + inc + '').show();
+                $('#income_source_id_' + inc + '').hide();
+            } else {
+                $('#income_source_name_' + inc + '').hide();
+                $('#income_source_id_' + inc + '').show();
 
-                    $('#' + listId + '').html(ht);
+                $.ajax({
+                    type: "get",
+                    url: "{{ route('admin.income.getData') }}",
+                    data: {
+                        income_source
+                    },
+                    dataType: "json",
+                    success: function(response) {
+                        // console.log(response);
+                        var ht = `<option value="">Selecet One</option>`;
+                        $.each(response.result, function(key, value) {
+                            ht += `<option value="${value.id}">${value.name}</option>`;
+                            // console.log(value);
+                        });
 
-                }
-            });
+                        $('#' + listId + '').html(ht);
+
+                    }
+                });
+            }
 
         }
-       
+
 
         function getPreviewData() {
             $('#preview').html('');
             // var data = $("form").serializeArray()
             // console.log($("form").serializeArray());
             var totalRow = $('#countRow').val();
+            var total_amount = 0;
             for (var index = 1; index <= totalRow; index++) {
-                
-                var income_source = $('#income_source_'+index+'').val();
-                var income_source = $('#income_source_nameByid_'+index+'').val();
-                var income_name = $('#income_nameByid_'+index+'').val();
-                var transection_type = $('#transection_type_'+index+'').val();
-                var income_des = $('#income_des_'+index+'').val();
-                var income_amount = $('#income_amount_'+index+'').val();
+
+                var income_source = $('#income_source_' + index + '').val();
+                if (income_source == 'others') {
+                    var income_source_name = $('#income_source_name_' + index + '').val();
+                } else {
+                    var income_source_name = $('#income_source_nameByid_' + index + '').val();
+                }
+
+                var income_name = $('#income_nameByid_' + index + '').val();
+                var transection_type = $('#transection_type_' + index + '').val();
+                var income_des = $('#income_des_' + index + '').val();
+                var income_amount = $('#income_amount_' + index + '').val();
+
+                total_amount += parseInt(income_amount);
 
                 $('#preview').append(`
                 <tr>
                     <td>${income_source}</td>
-                    <td>${income_source}</td>
+                    <td>${income_source_name}</td>
                     <td>${income_name}</td>
                     <td>${transection_type}</td>
                     <td style="width:400px;">${income_des}</td>
-                    <td style="width:200px;">${income_amount}</td>
+                    <td class="text-center">${income_amount}</td>
 
                 </tr>
                 `);
-                
+
             }
-           
+            $('#total_amount').html(total_amount);
 
         }
 
@@ -345,7 +376,7 @@
             var income_source_id = $('#income_source_id_' + inc + '').val();
 
             // alert(income_source + '--' +income_source_id);
-            
+
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.income.getDataById') }}",
@@ -356,8 +387,8 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.name);
-                    
-                    $('#income_source_nameByid_' + inc + '').attr('value',response.name);
+
+                    $('#income_source_nameByid_' + inc + '').attr('value', response.name);
 
                 }
             });
@@ -368,7 +399,7 @@
             var income_name_id = $('#' + incomeId + '').val();
 
             // alert(income_source + '--' +income_source_id);
-            
+
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.income.getIncomeNameById') }}",
@@ -378,14 +409,22 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.name);
-                    
-                    $('#income_nameByid_' + inc + '').attr('value',response.item_name);
+
+                    $('#income_nameByid_' + inc + '').attr('value', response.item_name);
 
                 }
             });
 
         }
-        
+
+        function getCheckNumber(inc) {
+            var transection_type = $('#transection_type_' + inc + '').val();
+            if (transection_type == 'Check') {
+                $('#check_number_' + inc + '').show();
+            } else {
+                $('#check_number_' + inc + '').hide();
+            }
+        }
     </script>
 
 
