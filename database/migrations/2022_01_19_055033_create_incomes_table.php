@@ -19,7 +19,7 @@ class CreateIncomesTable extends Migration
             $table->string('income_source'); //income source as table name
             $table->integer('income_source_id')->nullable();
             $table->string('income_source_name')->nullable();  //income others source
-            $table->integer('income_name_id');
+            $table->foreignId('income_name_id')->constrained('chart_items')->onDelete('cascade');
             $table->string('income_name')->nullable();
             $table->integer('income_quantity')->nullable();
             $table->decimal('income_amount');

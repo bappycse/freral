@@ -19,7 +19,7 @@ class CreateExpensesTable extends Migration
             $table->string('expense_source'); //expense source as table name
             $table->integer('expense_source_id')->nullable();
             $table->string('expense_source_name')->nullable();  //expense others source
-            $table->integer('expense_name_id');
+            $table->foreignId('expense_name_id')->constrained('chart_items')->onDelete('cascade');
             $table->string('expense_name')->nullable();
             $table->integer('expense_quantity')->nullable();
             $table->decimal('expense_amount');

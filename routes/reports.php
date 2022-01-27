@@ -1,9 +1,15 @@
 <?php
 
+use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
-// Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+
+    Route::get('/income', [BalanceReportController::class, 'incomeReport'])->name('report.income');
+    Route::get('/get_income', [BalanceReportController::class, 'getIncomeReport'])->name('report.get_income');
+    Route::get('/expense', [BalanceReportController::class, 'expenseReport'])->name('report.expense');
+    Route::get('/get_expense', [BalanceReportController::class, 'getExpenseReport'])->name('report.get_expense');
 
 //     Route::resource('reports', ReportController::class);
 //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
@@ -28,4 +34,4 @@ use Illuminate\Support\Facades\Route;
 //     Route::get('/report/suppliers', [ReportController::class, 'suppliers'])->name('report.suppliers');
 //     Route::get('/report/users', [ReportController::class, 'users'])->name('report.users');
 
-// });
+});

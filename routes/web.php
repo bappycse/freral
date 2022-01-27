@@ -126,7 +126,8 @@ require __DIR__ . '/account.php';
 require __DIR__ . '/purchase.php';
 
 // Reports 
-// require __DIR__ . '/reports.php';
+require __DIR__ . '/reports.php';
+
 // Frontend
 
 
