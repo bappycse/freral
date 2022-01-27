@@ -30,14 +30,14 @@
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
                                         <input type="date" name="order_date" value="" class="form-control input-tip "
-                                            id="order_date" data-bv-field="order_date"> @error('order_date')
+                                            id="order_date" data-bv-field="order_date" required> @error('order_date')
                                         <div class="alert alert-danger">{{ $message }}</div> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="delivery_man">Delivery Man </label>
-                                        <select name="delivery_man" id="delivery_man" class="form-control" required>
+                                        <select name="delivery_man" id="delivery_man" required="true" class="form-control">
                                             <option value="">Select Delivery Man</option>
                                             @forelse ($delivery_man as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>

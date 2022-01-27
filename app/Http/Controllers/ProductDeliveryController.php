@@ -7,6 +7,7 @@ use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ProductDeliveryController extends Controller
@@ -61,6 +62,7 @@ class ProductDeliveryController extends Controller
             $delivery->product_order_id = $request->product_order_id[$key];
             $delivery->created_at = $request->order_date;
             $delivery->user_id = $request->delivery_man;
+            $delivery->created_by = Auth::user()->id;
             $delivery->save();
         }  
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');

@@ -27,7 +27,7 @@
                 </i>Orders List
             </h2>
             <div class="box-icon">
-                <ul class="btn-tasks">
+                {{-- <ul class="btn-tasks">
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions">
@@ -35,7 +35,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.delivery.create') }}" >
+                                <a href="{{ route('admin.delivery.create') }}">
                                     <i class="fa fa-file-excel-o">
                                     </i> Add Delivery
                                 </a>
@@ -58,7 +58,7 @@
                             </li>
                         </ul>
                     </li>
-                </ul>
+                </ul> --}}
             </div>
         </div>
         <div class="box-content">
@@ -88,7 +88,7 @@
                                         aria-label="Sale Reference No: activate to sort column ascending"
                                         style="width: 142px;">Delivery Man
                                     </th>
-                                   
+
                                     <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData"
                                         rowspan="1" colspan="1" aria-label="Status: activate to sort column ascending"
                                         style="width: 57px;">Status
@@ -107,9 +107,9 @@
                             </tfoot>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($orders as $item)
-        
-                                    <tr onclick="deliveryDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDeliveryDetails">
+
+                                    <tr onclick="deliveryDetails({{ $item->id }})" data-toggle="modal"
+                                        data-target="#modalDeliveryDetails">
                                         <td>{{ $loop->iteration }}</td>
                                         <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
@@ -152,7 +152,8 @@
                                                     </button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="#" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                            <a href="#"
+                                                                onclick="deliveryDetails({{ $item->product_order_id }})"
                                                                 data-toggle="modal" data-target="#modalDeliveryDetails"
                                                                 class="tip"
                                                                 data-original-title="Delivery Details"><i
@@ -199,10 +200,10 @@
     </div>
     {{-- Modal Start --}}
     <div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true" >
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content" style="height: 700px;
-            overflow: scroll;">
+                overflow: scroll;">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -265,7 +266,7 @@
         function deliveryDetails(orderId) {
             console.log(orderId);
             $.ajax({
-                    url: '{{ URL::route('admin.delivery.show', 'orderId') }}',
+                    url: '{{ URL::route('admin.delivery_man.show', 'orderId') }}',
                     type: 'GET',
                     data: {
                         id: orderId
