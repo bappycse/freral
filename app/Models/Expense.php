@@ -16,8 +16,13 @@ class Expense extends Model
     {
         return $this->belongsTo(ChartItem::class, 'expense_name_id');
     }
+    
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
 
-    public function scopeWithFilters($query, $start_date, $end_date, $expense_source, $expense_source_id, $expense_name_id, $transection_type)
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $expense_source, $expense_source_id, $expense_name_id, $transection_type)
     {
         // \Log::info($price);
 
@@ -28,6 +33,10 @@ class Expense extends Model
             ->when($end_date, function ($query) use ($end_date) {
 
                 $query->where('expense_date', '>=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
             })
             ->when($expense_source, function ($query) use ($expense_source) {
 

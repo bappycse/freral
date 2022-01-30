@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ChartItem;
 use App\Models\Income;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,8 @@ class IncomeController extends Controller
     public function index()
     {
         $incomeItems = ChartItem::where('item_for', 'Revenue')->get();
-        return view('admin.pages.accounts.income', compact('incomeItems'));
+        $warehouses = Warehouse::all();
+        return view('admin.pages.accounts.income', compact('incomeItems','warehouses'));
     }
 
     public function create()
@@ -32,6 +34,7 @@ class IncomeController extends Controller
         // return $request->all();
         $this->validate($request, [
             'income_date' => 'required',
+            'warehouse_id' => 'required',
             'income_source' => 'required',
             'transection_type' => 'required',
             'income_des' => 'required',
@@ -42,6 +45,7 @@ class IncomeController extends Controller
             if ($request->income_source[$key] == 'others') {
                 $data = [
                     'income_date' => $request->income_date,
+                    'warehouse_id' => $request->warehouse_id,
                     'income_source' => $request->income_source[$key],
                     'income_source_name' => $request->income_source_name[$key],
                     'income_name_id' => $request->income_name_id[$key],
@@ -53,8 +57,10 @@ class IncomeController extends Controller
             } else {
                 $data = [
                     'income_date' => $request->income_date,
+                    'warehouse_id' => $request->warehouse_id,
                     'income_source' => $request->income_source[$key],
                     'income_source_id' => $request->income_source_id[$key],
+                    'income_source_name' => $request->income_source_nameByid[$key],
                     'income_name_id' => $request->income_name_id[$key],
                     'transection_type' => $request->transection_type[$key],
                     'check_number' => $request->check_number[$key] ? $request->check_number[$key] : '',
@@ -62,7 +68,7 @@ class IncomeController extends Controller
                     'income_amount' => $request->income_amount[$key],
                 ];
             }
-
+            // return $data;
             Income::create($data);
         }
 

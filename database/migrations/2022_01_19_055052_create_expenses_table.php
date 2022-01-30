@@ -16,6 +16,7 @@ class CreateExpensesTable extends Migration
         Schema::create('expenses', function (Blueprint $table) {
             $table->id();
             $table->date('expense_date');
+            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
             $table->string('expense_source'); //expense source as table name
             $table->integer('expense_source_id')->nullable();
             $table->string('expense_source_name')->nullable();  //expense others source

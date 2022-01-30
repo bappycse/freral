@@ -61,13 +61,25 @@
                         </p>
                         @include('admin.alert_message')
                         <div class="row">
-                            <div class="col-md-3 offset-9">
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="income_date">Transaction
-                                        Date</label>
-                                    <input type="date" name="income_date" id="income_date" class="form-control validate"
-                                        required>
-                                </div>
+                            <div class="col-md-3">
+                                <label data-error="wrong" data-success="right" for="income_date">Transaction
+                                    Date</label>
+                                <input type="date" name="income_date" id="income_date" class="form-control validate" value="{{ date('Y-m-d') }}"
+                                    required>
+
+                            </div>
+                            <div class="col-md-3">
+                                <label data-error="wrong" data-success="right" for="income_date">Warehouse
+                                    Date</label>
+                                <select name="warehouse_id" id="warehouse_id" class="form-control" required>
+                                    <option value="">Select One</option>
+                                    @forelse ($warehouses as $item)
+                                        <option value="{{ $item->id }}">{{ $item->name }}
+                                        </option>
+                                    @empty
+                                        Data Not Found!
+                                    @endforelse
+                                </select>
                                 <br>
                             </div>
                         </div>
@@ -106,7 +118,7 @@
                                                 <input style="display: none" class="form-control" type="text"
                                                     name="income_source_name[]" id="income_source_name_1">
 
-                                                <input type="hidden" id="income_source_nameByid_1" value="">
+                                                <input type="hidden" name="income_source_nameByid[]" id="income_source_nameByid_1" value="">
                                             </td>
                                             <td>
                                                 <select name="income_name_id[]" id="income_name_id_1"
@@ -253,7 +265,7 @@
                         </select>
                         <input style="display: none" class="form-control" type="text" name="income_source_name[]" id="income_source_name_${i}">
 
-                        <input type="hidden" id="income_source_nameByid_${i}" value="0">
+                        <input type="hidden" name="income_source_nameByid[]" id="income_source_nameByid_${i}" value="0">
                     </td>
                     <td>
                         <select name="income_name_id[]" id="income_name_id_${i}" onChange="getIncomeName('income_name_id_${i}',${i})" class="form-control">
@@ -297,7 +309,7 @@
 
         }
 
-        function getCategoryList(categoryId, listId,inc) {
+        function getCategoryList(categoryId, listId, inc) {
             var income_source = $('#' + categoryId + '').val();
             // alert(income_source);
             // console.log(income_source);

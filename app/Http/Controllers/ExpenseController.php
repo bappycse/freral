@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ChartItem;
 use App\Models\Expense;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -19,7 +20,8 @@ class ExpenseController extends Controller
     public function index()
     {
         $expenseItems = ChartItem::where('item_for', 'Expense')->get();
-        return view('admin.pages.accounts.expense', compact('expenseItems'));
+        $warehouses = Warehouse::all();
+        return view('admin.pages.accounts.expense', compact('expenseItems','warehouses'));
     }
 
     public function create()
@@ -32,8 +34,8 @@ class ExpenseController extends Controller
         // return $request->all();
         $this->validate($request, [
             'expense_date' => 'required',
+            'warehouse_id' => 'required',
             'expense_source' => 'required',
-            'expense_source_id' => 'required',
             'expense_name_id' => 'required',
             'transection_type' => 'required',
             'expense_des' => 'required',
@@ -43,6 +45,7 @@ class ExpenseController extends Controller
             if ($request->expense_source[$key] == 'others') {
                 $data = [
                     'expense_date' => $request->expense_date,
+                    'warehouse_id' => $request->warehouse_id,
                     'expense_source' => $request->expense_source[$key],
                     'expense_source_name' => $request->expense_source_name[$key],
                     'expense_name_id' => $request->expense_name_id[$key],
@@ -54,8 +57,10 @@ class ExpenseController extends Controller
             } else {
                 $data = [
                     'expense_date' => $request->expense_date,
+                    'warehouse_id' => $request->warehouse_id,
                     'expense_source' => $request->expense_source[$key],
                     'expense_source_id' => $request->expense_source_id[$key],
+                    'expense_source_name' => $request->expense_source_nameByid[$key],
                     'expense_name_id' => $request->expense_name_id[$key],
                     'transection_type' => $request->transection_type[$key],
                     'check_number' => $request->check_number[$key] ? $request->check_number[$key] : '',
