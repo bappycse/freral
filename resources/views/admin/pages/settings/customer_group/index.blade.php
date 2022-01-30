@@ -24,7 +24,7 @@ Pos Sales
             <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
                     data-placement="left" title="" data-original-title="Actions"></i></a>
             <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                <li><a href="" data-toggle="modal" data-target="#modalSubscriptionForm"><i class="fa fa-plus"></i>Add Customer Group</a>
+                <li><a href="" data-toggle="modal" data-target="#addCustomerGroupModalForm"><i class="fa fa-plus"></i>Add Customer Group</a>
                 </li>
                 <li><a href="#" id="excel" data-action="export_excel"><i class="fa fa-file-excel-o"></i> Export to Excel file </a>
                 </li>
@@ -65,7 +65,7 @@ Pos Sales
                                 <td class="">
                                     <div class="text-center">
                                         <a href="" onclick="editCustomerGroupModal({{ $customer_group->id }})"
-                                            data-toggle="modal" data-target="#modalEditForm"
+                                            data-toggle="modal" data-target="#editCustomerGroupModalForm"
                                             class="tip"
                                             data-original-title="Edit Customer Group"><i
                                                 class="fa fa-edit"></i></a>
@@ -97,7 +97,7 @@ Pos Sales
     </div>
 </div>
 
-<div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="addCustomerGroupModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -140,7 +140,7 @@ Pos Sales
 
 
     {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="editCustomerGroupModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
 
@@ -156,7 +156,7 @@ Pos Sales
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateCustomerGroupModalForm">
 
                 </div>
 
@@ -183,7 +183,7 @@ Pos Sales
 
             .done(function(data) {
 
-                $("#UpdateFormModal").html(data.html);
+                $("#UpdateCustomerGroupModalForm").html(data.html);
                 //console.log(data);
 
             })

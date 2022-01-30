@@ -38,6 +38,7 @@ use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DeliveryManController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProductDeliveryController;
 use Illuminate\Support\Facades\Route;
 
@@ -243,6 +244,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
+
+    // Inventory Report
+    Route::resource('inventory', InventoryController::class);
 
     
 });

@@ -239,8 +239,8 @@
                                     class="fa fa-users"></i><span class="text"> List Suppliers</span> </a>
                         </li>
                         <li id="suppliers_index">
-                            <a class="submenu" href="admin/suppliers/add" data-toggle="modal"
-                                data-target="#modalSubscriptionForm"> <i class="fa fa-plus-circle"></i><span
+                            <a class="submenu" href="{{ request()->is('admin/suppliers/add')  ? 'active' : ''}}" data-toggle="modal"
+                                data-target="#addSupllierModalForm"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Supplier</span> </a>
                         </li>
                     </ul>
@@ -440,7 +440,11 @@
                 <li class="mm_reports">
                     <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i> <span class="text">
                             Reports </span> <span class="chevron closed"></span> </a>
-                    <ul>
+                    <ul style="{{ request()->is('admin/inventory*')  ? 'display: block' : 'display: none' }}">
+                        <li id="reports_index" class="{{ request()->is('admin/inventory*') ? 'active' : '' }}">
+                            <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-inventory"></i><span class="text"> Inventory Report</span>
+                            </a>
+                        </li>
                         <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>

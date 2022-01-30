@@ -106,7 +106,7 @@
                                                         title="" class="tip"
                                                         data-original-title="Print Barcodes"><i
                                                             class="fa fa-print"></i></a>
-                                                    <a href="" onclick="editCatModal({{ $special->id }})"
+                                                    <a href="" onclick="editSpCatModal({{ $special->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm"
                                                         class="tip" data-original-title="Edit Special Category"><i
                                                             class="fa fa-edit"></i></a>
@@ -143,7 +143,7 @@
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateSpCateFormModal">
 
                 </div>
 
@@ -157,7 +157,7 @@
 @push('scripts')
 
     <script>
-        function editCatModal(specialId) {
+        function editSpCatModal(specialId) {
              console.log(specialId);
             $.ajax({
                     url: '{{ URL::route('admin.special_edit', 'specialId') }}',
@@ -174,7 +174,7 @@
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateSpCateFormModal").html(data.html);
                     //console.log(data);
 
                 })
