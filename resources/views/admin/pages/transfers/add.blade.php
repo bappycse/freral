@@ -117,8 +117,7 @@
                                             <div class="input-group-addon"
                                                 style="padding-left: 10px; padding-right: 10px;">
                                                 <a href="#" id="addManually" class="tip" title=""
-                                                    data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                        class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    data-original-title="Add Product Manually" tabindex="-1"> <i class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
                                                 </a>
                                             </div>
                                             <div class="input-group-addon"

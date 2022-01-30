@@ -125,7 +125,7 @@
                                                     </div>
                                                     <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                         <a href="" id="add-customer" class="external"
-                                                            data-toggle="modal" data-target="#modalCustomerADD"
+                                                            data-toggle="modal" data-target="#modalPurchaseADD"
                                                             tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
                                                                 style="font-size: 1.2em;"></i> </a>
                                                     </div>
@@ -720,7 +720,7 @@
             </form>
         </div>
         {{-- Start Insert Modal --}}
-        <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        <div class="modal fade" id="modalPurchaseADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">

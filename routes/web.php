@@ -205,6 +205,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
     });
 
+    Route::resource('Newsdaa', NewsdaaController::class);
     //Quotations
     Route::resource('quotations', QuotationController::class);
         // return view('admin.pages.quotation.quotes');
