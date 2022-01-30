@@ -69,6 +69,21 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+                                    <select name="warehouse_id" id="warehouse_id" class="form-control" required>
+                                        <option value="">Select One</option>
+                                        @forelse ($warehouses as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                            </option>
+                                        @empty
+                                            Data Not Found!
+                                        @endforelse
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="">  </label>
                                     <button onClick="getReport()" class="btn btn-info btn-block">Search
                                     </button>
                                 </div>
@@ -199,6 +214,7 @@
     function getReport() {
             var start_date = $('#start_date').val();
             var end_date = $('#end_date').val();
+            var warehouse_id = $('#warehouse_id').val();
             var expense_source = $('#expense_source').val();
             var expense_source_id = $('#expense_source_id').val();
             var expense_name_id = $('#expense_name_id').val();
@@ -212,6 +228,7 @@
                 data: {
                     start_date,
                     end_date,
+                    warehouse_id,
                     expense_source,
                     expense_source_id,
                     expense_name_id,

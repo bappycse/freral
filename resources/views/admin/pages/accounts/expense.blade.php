@@ -60,13 +60,24 @@
                         </p>
                         @include('admin.alert_message')
                         <div class="row">
-                            <div class="col-md-3 offset-9">
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="expense_date">Transaction
-                                        Date</label>
-                                    <input type="date" name="expense_date" id="expense_date" class="form-control validate"
-                                        required>
-                                </div>
+                            <div class="col-md-3">
+                                <label data-error="wrong" data-success="right" for="expense_date">Transaction
+                                    Date</label>
+                                <input type="date" name="expense_date" id="expense_date" class="form-control validate" value="{{ date('Y-m-d') }}"
+                                    required>
+                            </div>
+                            <div class="col-md-3">
+                                <label data-error="wrong" data-success="right" for="income_date">Warehouse
+                                    Date</label>
+                                <select name="warehouse_id" id="warehouse_id" class="form-control">
+                                    <option value="">Select One</option>
+                                    @forelse ($warehouses as $item)
+                                        <option value="{{ $item->id }}">{{ $item->name }}
+                                        </option>
+                                    @empty
+                                        Data Not Found!
+                                    @endforelse
+                                </select>
                                 <br>
                             </div>
                         </div>
@@ -106,7 +117,7 @@
                                                 <input style="display: none" class="form-control" type="text"
                                                     name="expense_source_name[]" id="expense_source_name_1">
 
-                                                <input type="hidden" id="expense_source_nameByid_1" value="">
+                                                <input type="hidden" name="expense_source_nameByid[]" id="expense_source_nameByid_1" value="">
                                             </td>
                                             <td>
                                                 <select name="expense_name_id[]" id="expense_name_id_1"
@@ -128,8 +139,9 @@
                                                     <option value="Check">Check</option>
                                                     <option value="Cash">Cash</option>
                                                 </select>
-                                                <input style="display: none; margin-top:5px" type="text" class="form-control" name="check_number[]"
-                                                    id="check_number_1" placeholder="Enter Check Number">
+                                                <input style="display: none; margin-top:5px" type="text"
+                                                    class="form-control" name="check_number[]" id="check_number_1"
+                                                    placeholder="Enter Check Number">
                                             </td>
                                             <td style="width:400px;">
                                                 <input type="text" name="expense_des[]" id="expense_des_1"
@@ -263,7 +275,7 @@
                                 Data Not Found!
                             @endforelse
                         </select>
-                        <input type="hidden" id="expense_nameByid_${i}" name="expense_name" value="">
+                        <input type="hidden" name="expense_source_nameByid[]" id="expense_nameByid_${i}" name="expense_name" value="">
                     </td>
                     <td>
                         <select name="transection_type[]" id="transection_type_${i}" onChange="getCheckNumber(${i})"
@@ -416,13 +428,12 @@
 
         function getCheckNumber(inc) {
             var transection_type = $('#transection_type_' + inc + '').val();
-            if (transection_type =='Check') {
+            if (transection_type == 'Check') {
                 $('#check_number_' + inc + '').show();
             } else {
                 $('#check_number_' + inc + '').hide();
             }
         }
-
     </script>
 
 @endpush

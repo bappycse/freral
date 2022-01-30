@@ -17,7 +17,12 @@ class Income extends Model
         return $this->belongsTo(ChartItem::class, 'income_name_id');
     }
 
-    public function scopeWithFilters($query, $start_date, $end_date, $income_source, $income_source_id, $income_name_id, $transection_type)
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+
+    public function scopeWithFilters($query, $start_date, $end_date,$warehouse_id, $income_source, $income_source_id, $income_name_id, $transection_type)
     {
         // \Log::info($price);
 
@@ -28,6 +33,10 @@ class Income extends Model
             ->when($end_date, function ($query) use ($end_date) {
 
                 $query->where('income_date', '>=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
             })
             ->when($income_source, function ($query) use ($income_source) {
 

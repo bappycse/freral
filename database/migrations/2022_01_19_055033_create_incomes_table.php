@@ -16,6 +16,7 @@ class CreateIncomesTable extends Migration
         Schema::create('incomes', function (Blueprint $table) {
             $table->id();
             $table->date('income_date');
+            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
             $table->string('income_source'); //income source as table name
             $table->integer('income_source_id')->nullable();
             $table->string('income_source_name')->nullable();  //income others source
