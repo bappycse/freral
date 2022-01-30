@@ -447,11 +447,22 @@
                 <li class="mm_reports">
                     <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i> <span class="text">
                             Reports </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/report*') || request()->is('admin/inventory*') ? 'display: block' : 'display: none' }}">
-                            <li id="reports_index" class="{{ request()->is('admin/inventory*') ? 'active' : '' }}">
-                                <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-inventory"></i><span class="text"> Inventory Report</span>
-                                </a>
+                    <ul style="{{ request()->is('admin/report*')  ? 'display: block' : 'display: none' }}">
+                            <li class="mm_reports">
+                                <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
+                                        class="text"> Inventory Reports </span> <span class="chevron closed"></span> </a>
+                                <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                                    <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
+                                        <a href="{{route('admin.inventory.index')}}"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
+                                        </a>
+                                    </li>
+                                    {{-- <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
+                                        <a href="#"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
+                                        </a>
+                                    </li> --}}
+                                </ul>
                             </li>
+    
                         <li class="mm_reports">
                             <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
                                     class="text"> Blance Reports </span> <span class="chevron closed"></span> </a>

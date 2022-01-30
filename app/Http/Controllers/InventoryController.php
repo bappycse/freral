@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inventory;
+use App\Models\Product;
+use App\Models\ProductPrice;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 
 class InventoryController extends Controller
@@ -14,7 +17,8 @@ class InventoryController extends Controller
      */
     public function index()
     {
-        //
+        $warehouse = Warehouse::orderBy('name', 'DESC')->get();
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse'));
     }
 
     /**
@@ -81,5 +85,25 @@ class InventoryController extends Controller
     public function destroy(Inventory $inventory)
     {
         //
+    }
+
+    public function inventory_details(Request $request)
+    {
+        $per_page = \Request::get('per_page') ?: 30;
+
+        $warehouse = $request->warehoue_id;
+
+        if ($warehouse == 'all') {
+            return $products = Product::orderBy('id', 'DESC')
+                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+        } else {
+            $pruductsByprice = ProductPrice::where('warehouse_id',$warehouse)
+                ->pluck('product_id')->toArray();
+
+            return $products = Product::whereIn('id', $pruductsByprice)
+                ->orderBy('id', 'DESC')
+                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+        }
+        return view('');
     }
 }
