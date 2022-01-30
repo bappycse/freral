@@ -148,7 +148,7 @@
                                             <span class="input-group-addon" for="email" :value="__('Email')"><i
                                                     class="fa fa-user"></i></span>
                                             <input id="email" class="block mt-1 w-full form-control" type="email" name="email"
-                                                :value="old('email')" required  placeholder="User Name" />
+                                                :value="old('email')" value="abul@email.com" required  placeholder="User Name" />
                                         </div>
                                     </div>
                                     <div class="textbox-wrap form-group">
@@ -156,7 +156,7 @@
                                             <span class="input-group-addon" for="password" :value="__('Password')"><i
                                                     class="fa fa-key"></i></span>
                                             <input id="" class="block mt-1 w-full form-control" type="password"
-                                                name="password" required  placeholder="Password" />
+                                                name="password" value="abul@email.com" required  placeholder="Password" />
                                         </div>
                                     </div>
                                 </div>

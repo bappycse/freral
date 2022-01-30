@@ -9,11 +9,13 @@ use Illuminate\Http\Request;
 
 class QuantityAdjustmentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+     function __construct()
+    {
+         $this->middleware('permission:quantity_adjustments-list|quantity_adjustments-create|quantity_adjustments-edit|quantity_adjustments-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:quantity_adjustments-create', ['only' => ['create','store']]);
+         $this->middleware('permission:quantity_adjustments-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:quantity_adjustments-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         return view('admin.pages.product.quantity-adjustments');

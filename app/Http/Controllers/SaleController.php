@@ -22,11 +22,13 @@ use PDF;
 class SaleController extends Controller
 {
     use ImageUpload;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:sales-create', ['only' => ['create','store']]);
+         $this->middleware('permission:sales-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $orders = ProductOrder::with('customer')->get();
@@ -411,9 +413,10 @@ class SaleController extends Controller
         {
             $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
             view()->share('order_detail',$data);
-            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
+            $customPaper = array(0,0,1000.00,1000.80);
+            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
         
-            return $pdf->download('order_ddetail.pdf');
+            return $pdf->download('order_invoice.pdf');
         }
     }
 

@@ -305,11 +305,13 @@
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
-                                            id="tier_quantity_one_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
+                                            id="tier_quantity_one_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
 
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                            id="tier_price_one_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
+                                            id="tier_price_one_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
                                     </div>
 
                                 </div>
@@ -321,20 +323,24 @@
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                            id="tier_quantity_two_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
+                                            id="tier_quantity_two_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
 
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                            id="tier_price_two_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
+                                            id="tier_price_two_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                            id="tier_quantity_three_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
+                                            id="tier_quantity_three_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
 
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                            id="tier_price_three_{{ $item->id }}" value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
+                                            id="tier_price_three_{{ $item->id }}"
+                                            value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
                                     </div>
                                 </div>
 
@@ -350,7 +356,9 @@
 
 
             <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.group-products.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.group-products.update', $product->id) }}" method="POST"
+                    enctype="multipart/form-data">
+                    @method('PATCH')
                     @csrf
                     <input type="hidden" name="step" value="step_4">
                     <div class="row">
@@ -364,38 +372,47 @@
 
                                     <label for="visibility">Visibility</label>
                                     <select class="form-control" name="visibility" id="visibility">
-                                        <option value="CatalogSearch" {{ $product->visibility == 'CatalogSearch' ? 'selected' : '' }}>CatalogSearch</option>
-                                        <option value="Catalog"  {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>Catalog</option>
+                                        <option value="CatalogSearch"
+                                            {{ $product->visibility == 'CatalogSearch' ? 'selected' : '' }}>CatalogSearch
+                                        </option>
+                                        <option value="Catalog"
+                                            {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>Catalog</option>
                                     </select>
 
                                 </div>
                                 <div class="col-md-6">
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date" value="{{ $product->product_exp_date }}" required>
+                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
+                                        value="{{ $product->product_exp_date }}" required>
                                     <span id="product_exp_date_error"></span>
 
                                     <label for="group_display_type">Group Display Type</label>
                                     <select class="form-control" name="group_display_type" id="group_display_type">
-                                        <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>Single</option>
-                                        <option value="1" {{ $product->group_display_type == '1' ? 'selected' : '' }}>Group</option>
+                                        <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>
+                                            Single</option>
+                                        <option value="1" {{ $product->group_display_type == '1' ? 'selected' : '' }}>
+                                            Group</option>
                                     </select>
 
                                 </div>
                             </div>
 
                             <label for="packaging">Packaging</label>
-                            <input class="form-control" type="text" name="packaging" id="packaging" value="{{ $product->packaging }}">
+                            <input class="form-control" type="text" name="packaging" id="packaging"
+                                value="{{ $product->packaging }}">
 
                             <label for="manual">Manual</label>
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos" {{ $product->hide_pos=='true' ? 'checked' : '' }}> <strong>Hide in POS
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"
+                                        {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
                                         Module</strong></label>
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" id="hide_shop" {{ $product->hide_shop=='true' ? 'checked' : '' }}> <strong>Hide in Shop
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"
+                                        {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
 
@@ -414,10 +431,14 @@
                                 </span>
                             </div>
                             <div>
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -648,6 +669,8 @@
 
         });
     </script>
+    
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
 

@@ -8,11 +8,14 @@ use Illuminate\Http\Request;
 
 class AreaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    
+    function __construct()
+    {
+         $this->middleware('permission:areas-list|areas-create|areas-edit|areas-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:areas-create', ['only' => ['create','store']]);
+         $this->middleware('permission:areas-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:areas-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $areas = Area::orderby('id', 'ASC')->get();

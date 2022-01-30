@@ -216,7 +216,7 @@
                                     <div class="col-md-6">
                                         <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
                                         <input class="form-control" type="date" name="offer_start_date[]"
-                                            id="offer_start_date_{{ $item->id }}" >
+                                            id="offer_start_date_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
@@ -347,17 +347,18 @@
                                     <input class="form-control" type="date" name="product_created_date"
                                         id="product_created_date" required>
                                     <span id="product_created_date_error"></span>
-                                    
+
                                     <label for="visibility">Visibility</label>
                                     <select class="form-control" name="visibility" id="visibility">
                                         <option value="CatalogSearch">CatalogSearch</option>
                                         <option value="Catalog">Catalog</option>
                                     </select>
-                                   
+
                                 </div>
                                 <div class="col-md-6">
                                     <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date" required>
+                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
+                                        required>
                                     <span id="product_exp_date_error"></span>
 
                                     <label for="group_display_type">Group Display Type</label>
@@ -365,7 +366,7 @@
                                         <option value="0">Single</option>
                                         <option value="1">Group</option>
                                     </select>
-                                   
+
                                 </div>
                             </div>
 
@@ -394,7 +395,7 @@
 
                                 </label>
                                 <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
-                                    style="visibility: hidden; position: absolute;" multiple required/>
+                                    style="visibility: hidden; position: absolute;" multiple required />
                                 <span id="image_error"></span>
                             </div>
                             <div id="files-area">
@@ -513,7 +514,7 @@
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
                             return false;
-                        
+
                         } else if ($('#brand').val() == "") {
                             $("#brand_error").html(
                                 '<b style="color:red;">Brand field is required</b><br/>');
@@ -668,11 +669,9 @@
 
         });
     </script>
-
-    <script>
-        
     
-
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    <script>
         $("#category_id").select2();
 
         let optgroupState = {};

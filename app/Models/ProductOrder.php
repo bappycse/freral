@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class ProductOrder extends Model
 {
@@ -54,5 +55,9 @@ class ProductOrder extends Model
     public function tax_rate(): BelongsTo
     {
         return $this->belongsTo(TaxRate::class,'tax_rate_id');
+    }
+    public function product_delivery(): HasOne
+    {
+        return $this->hasOne(ProductDelivery::class);
     }
 }

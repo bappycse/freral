@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 
 class LogoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:logo-list|logo-create|logo-edit|logo-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:logo-create', ['only' => ['create','store']]);
+         $this->middleware('permission:logo-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:logo-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         return view('admin.pages.settings.logo.index');

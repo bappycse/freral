@@ -1,0 +1,162 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ProductDelivery;
+use App\Models\ProductOrder;
+use App\Models\ProductOrderItem;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class ProductDeliveryController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    function __construct()
+    {
+        $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:delivery-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:delivery-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:delivery-delete', ['only' => ['destroy']]);
+    }
+
+    public function index()
+    {
+        $delivery = ProductDelivery::with('product_order', 'user')->get();
+        return view('admin.pages.delivery.index', compact('delivery'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $delivery_man = User::whereHas(
+            'roles',
+            function ($q) {
+                $q->where('name', 'Delivery-Man');
+            }
+        )->get();
+        return view('admin.pages.delivery.create', compact('delivery_man'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $condition = $request->product_order_id;
+        foreach ($condition as $key => $condition) {
+            $delivery = new ProductDelivery;
+            $delivery->product_order_id = $request->product_order_id[$key];
+            $delivery->created_at = $request->order_date;
+            $delivery->user_id = $request->delivery_man;
+            $delivery->created_by = Auth::user()->id;
+            $delivery->save();
+        }  
+        return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\ProductDelivery  $productDelivery
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Request $request, $id)
+    {
+
+        $result = ProductOrder::with(['customer','order_items','product_delivery'
+        =>function($query){
+            $query->with('user');
+        }
+        ])->find($request->id);
+        $view = view('admin.pages.delivery.delivery-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\ProductDelivery  $productDelivery
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(ProductDelivery $productDelivery)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\ProductDelivery  $productDelivery
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, ProductDelivery $productDelivery)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\ProductDelivery  $productDelivery
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(ProductDelivery $productDelivery)
+    {
+        //
+    }
+
+    public function search_delivery(Request $request)
+    {
+        $products = [];
+        $search_result = $request->term;
+
+        $products = ProductOrder::select("id", "order_date")
+            ->where('id', 'LIKE', "%$search_result%")
+            ->get();
+
+        // return ($products);
+
+
+        foreach ($products as $product) {
+            $extrastr = $product->id;
+
+            if (strlen($product->id) < 6) {
+                $extrastr = substr('000000', 0, floor(6 - strlen($product->id)));
+            }
+
+            $order =  'ORD' . '-' . date('Ymd', strtotime($product->order_date)) . '-' . $extrastr . $product->id;
+            $results[] = array('value' =>  $order, 'data' => $product->id);
+        }
+        return  response()->json($results);
+    }
+
+    public function details(Request $request)
+    {
+   
+        $quantitytSum = ProductOrderItem::selectRaw('sum(quantity)')
+            ->whereColumn('product_order_id', 'product_orders.id')
+            ->getQuery();
+
+             $details = ProductOrder::select('product_orders.*')
+            ->selectSub($quantitytSum, 'totalQuantity')
+            ->where('id',$request->id)
+            ->first();
+         return response()->json($details);
+    }
+}

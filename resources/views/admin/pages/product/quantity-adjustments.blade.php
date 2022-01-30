@@ -27,7 +27,7 @@
                 </a>
                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                    <li>
-                      <a href="{{route('admin.product.add_adjustment')}}">
+                      <a href="{{route('admin.quantity_adjustments.create')}}">
                       <i class="fa fa-plus-circle"></i> Add Adjustment                            </a>
                    </li>
                    <li>

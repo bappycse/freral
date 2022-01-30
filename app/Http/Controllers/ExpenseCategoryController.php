@@ -8,11 +8,13 @@ use Illuminate\Http\Request;
 
 class ExpenseCategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:expense_categories-list|expense_categories-create|expense_categories-edit|expense_categories-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:expense_categories-create', ['only' => ['create','store']]);
+         $this->middleware('permission:expense_categories-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:expense_categories-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $expensecat = ExpenseCategory::all();

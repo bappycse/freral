@@ -98,9 +98,12 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" data-toggle="lightbox">
-                                                    <img src="" alt="" style="width:30px; height:30px;">
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$product->productImages[0]->image }}" data-toggle="lightbox">
+                                                    @if ($product->productImages)
+
+                                                    <img src="{{ @App::make('url')->to('/').'/storage'.$product->productImages[0]->image }}" alt="" style="width:30px; height:30px;">
                                                     {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
+                                                    @endif
                                                 </a>
                                             </div>
                                         </td>

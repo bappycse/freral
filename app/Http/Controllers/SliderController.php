@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\Storage;
 
 class SliderController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    function __construct()
+    {
+         $this->middleware('permission:sliders-list|sliders-create|sliders-edit|sliders-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:sliders-create', ['only' => ['create','store']]);
+         $this->middleware('permission:sliders-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:sliders-delete', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $sliders = Slider::orderBy('id','DESC')->get();

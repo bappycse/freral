@@ -50,7 +50,7 @@ class ProductOrderSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
-
+            'order_date' =>'2022-01-23',
             'payment_status' =>1,
             'process_by' =>1,
             'created_by' => 1,
@@ -92,6 +92,7 @@ class ProductOrderSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
+            'order_date' =>'2022-01-25',
 
             'payment_status' =>1,
             'process_by' =>1,
@@ -134,6 +135,7 @@ class ProductOrderSeeder extends Seeder
             'sub_total' =>1000,
             'shipping_charge' =>50,
             'grand_total' =>950,
+            'order_date' =>'2022-01-27',
 
             'payment_status' =>1,
             'process_by' =>1,

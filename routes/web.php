@@ -36,6 +36,9 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
+use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\DeliveryManController;
+use App\Http\Controllers\ProductDeliveryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -116,11 +119,15 @@ require __DIR__ . '/auth.php';
 // Products
 require __DIR__ . '/product.php';
 
+// Accounts
+require __DIR__ . '/account.php';
+
 // Purchase
 require __DIR__ . '/purchase.php';
 
 // Reports 
-// require __DIR__ . '/reports.php';
+require __DIR__ . '/reports.php';
+
 // Frontend
 
 
@@ -201,11 +208,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
-        Route::get('deliveries', [SaleController::class, 'deliveries'])->name('sales.deliveries');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+
     });
 
-    Route::resource('Newsdaa', NewsdaaController::class);
+    Route::resource('delivery', ProductDeliveryController::class);
+    Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
+    Route::get('details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    
+
+    Route::resource('delivery_man', DeliveryManController::class);
+    Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
+
     //Quotations
     Route::resource('quotations', QuotationController::class);
         // return view('admin.pages.quotation.quotes');
