@@ -23,7 +23,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#addSupllierModalForm">
                                     <i class="fa fa-plus"></i> Add Supplier </a>
                             </li>
                             <li>
@@ -146,7 +146,7 @@
     </div>
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="addSupllierModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -241,7 +241,7 @@
                     </button>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateSupplierFormModal">
 
                 </div>
 
@@ -265,7 +265,7 @@
                     </button>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateSupplierFormModal">
 
                 </div>
 
@@ -289,7 +289,7 @@
                     </button>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateSupplierFormModal">
 
                 </div>
 
@@ -323,7 +323,7 @@
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateSupplierFormModal").html(data.html);
                     console.log(data);
 
                 })

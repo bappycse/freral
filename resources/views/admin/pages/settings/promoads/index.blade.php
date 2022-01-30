@@ -130,7 +130,7 @@
                 </div>
 
                 {{-- Start Update Modal --}}
-                <div id="UpdateFormModal">
+                <div id="UpdatePromoAddMoadalForm">
                 </div>
 
                 {{-- End Update Modal --}}
@@ -155,7 +155,7 @@
 
                 .done(function(data) {
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdatePromoAddMoadalForm").html(data.html);
                        console.log(data);
 
                 })

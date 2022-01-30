@@ -245,5 +245,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Notifications
     Route::resource('notifications', NotificationController::class);
 
+   
+
     
 });

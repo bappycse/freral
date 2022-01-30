@@ -242,8 +242,8 @@
                                     class="fa fa-users"></i><span class="text"> List Suppliers</span> </a>
                         </li>
                         <li id="suppliers_index">
-                            <a class="submenu" href="admin/suppliers/add" data-toggle="modal"
-                                data-target="#modalSubscriptionForm"> <i class="fa fa-plus-circle"></i><span
+                            <a class="submenu" href="{{ request()->is('admin/suppliers/add')  ? 'active' : ''}}" data-toggle="modal"
+                                data-target="#addSupllierModalForm"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Supplier</span> </a>
                         </li>
                     </ul>
@@ -447,7 +447,22 @@
                 <li class="mm_reports">
                     <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i> <span class="text">
                             Reports </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                    <ul style="{{ request()->is('admin/report*')  ? 'display: block' : 'display: none' }}">
+                            <li class="mm_reports">
+                                <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
+                                        class="text"> Inventory Reports </span> <span class="chevron closed"></span> </a>
+                                <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                                    <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
+                                        <a href="{{route('admin.inventory.index')}}"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
+                                        </a>
+                                    </li>
+                                    {{-- <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
+                                        <a href="#"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
+                                        </a>
+                                    </li> --}}
+                                </ul>
+                            </li>
+    
                         <li class="mm_reports">
                             <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
                                     class="text"> Blance Reports </span> <span class="chevron closed"></span> </a>
@@ -463,7 +478,6 @@
                                             class="fa fa-usd"></i> <span class="text">Expense</span>
                                     </a>
                                 </li>
-                               
                             </ul>
                         </li>
 

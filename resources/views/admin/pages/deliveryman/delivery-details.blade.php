@@ -23,26 +23,36 @@
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-4">
-                            {{-- <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-                            @if ($item->wharehouse)
+                            <div class="col-xs-2"><i class=""></i></div>
+                           
                                 <div class="col-xs-10">
-                                    <h2 class="">{{ $item->wharehouse->name }}</h2>
-                                    {!! $item->wharehouse->address !!}
+                                    <h2 class=""></h2>
+                                   
                                     <br>
                                 </div>
-                            @endif --}}
-
+                          
                             <div class="clearfix"></div>
                         </div>
 
-                <div class="col-xs-4 border-right">
-                    <span>Delivery Man Information</span>
-                    <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
+                <div class="col-xs-4 border-left">
+                    <div class="col-xs-2"><i class="fa fa-3x fas fa-truck padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <h2 class=""> {{ $result->product_delivery->user->name }}</h2>
+                        <span>Order Number: </span>
+                         <h2 class="">  
+                            @php
+                            $extrastr = $result->id;
+                            
+                            if (strlen($result->id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
+                            }
+                            
+                        @endphp
+                        ORD-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}</h2>
 
-                        New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                        <p></p>Tel: 01800000000<br>Email: {{ $result->product_delivery->user->email }}
+                        
+                        <p></p>Order Date: {{ $result->order_date }}
+
+                        
                     </div>
                     <div class="clearfix"></div>
 
@@ -180,101 +190,6 @@
                         </div>
             </div>
 
-            <div id="payment_buttons" class="row text-center padding10 no-print">
-
-                <div class="col-xs-6 text-center">
-                    <form action="" method="post">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="mypaypal@paypal.com">
-                        <input type="hidden" name="item_name" value="SALE6010">
-                        <input type="hidden" name="item_number" value="6457">
-                        <input type="hidden" name="image_url" value="">
-                        <input type="hidden" name="amount" value="2389.4">
-                        <input type="hidden" name="no_shipping" value="1">
-                        <input type="hidden" name="no_note" value="1">
-                        <input type="hidden" name="currency_code" value="BDT">
-                        <input type="hidden" name="bn" value="FC-BuyNow">
-                        <input type="hidden" name="rm" value="2">
-                        <input type="hidden" name="return" value="">
-                        <input type="hidden" name="cancel_return" value="">
-                        <input type="hidden" name="notify_url" value=">
-                                                    <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
-                        <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
-                                class="fa fa-money"></i> Pay by Paypal</button>
-                    </form>
-                </div>
-
-
-                <div class="col-xs-6 text-center">
-                    <form action="" method="post">
-                        <input type="hidden" name="pay_to_email" value="testaccount2@moneybookers.com">
-                        <input type="hidden" name="status_url" value="">
-                        <input type="hidden" name="cancel_url" value="">
-                        <input type="hidden" name="return_url" value="">
-                        <input type="hidden" name="language" value="EN">
-                        <input type="hidden" name="ondemand_note" value="SALE6010">
-                        <input type="hidden" name="merchant_fields" value="item_name,item_number">
-                        <input type="hidden" name="item_name" value="SALE6010">
-                        <input type="hidden" name="item_number" value="6457">
-                        <input type="hidden" name="amount" value="2389.4">
-                        <input type="hidden" name="currency" value="BDT">
-                        <input type="hidden" name="detail1_description" value="SALE6010">
-                        <input type="hidden" name="detail1_text"
-                            value="Payment for the sale invoice SALE6010: 2389.4000(+ fee: 0) = 2,389.40">
-                        <input type="hidden" name="logo_url" value="">
-                        <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
-                                class="fa fa-money"></i> Pay by Skrill</button>
-                    </form>
-                </div>
-                <div class="clearfix"></div>
-            </div>
-        </div>
-    </div>
-    <div class="buttons">
-        <div class="btn-group btn-group-justified">
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="View Payments">
-                    <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View Payments</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Add Payment">
-                    <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Email">
-                    <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
-                    <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Add Delivery">
-                    <i class="fa fa-truck"></i> <span class="hidden-sm hidden-xs">Add Delivery</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
-                    <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title=""
-                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanholesale/admin/sales/delete/6457'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                    data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>"><i
-                        class="fa fa-trash-o"></i>
-                    <span class="hidden-sm hidden-xs">Delete</span>
-                </a>
-            </div>
-            <!--<div class="btn-group"><a href="http://localhost/azanholesale/admin/sales/excel/6457" class="tip btn btn-primary"  title="Download as Excel"><i class="fa fa-download"></i> Excel</a></div>-->
         </div>
     </div>
 </div>

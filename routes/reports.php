@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\InventoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -11,6 +12,9 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/expense', [BalanceReportController::class, 'expenseReport'])->name('report.expense');
     Route::get('/get_expense', [BalanceReportController::class, 'getExpenseReport'])->name('report.get_expense');
 
+     // Inventory Report
+     Route::resource('inventory', InventoryController::class);
+     Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
 //     Route::resource('reports', ReportController::class);
 //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
 //     Route::get('/report/best_sellers', [ReportController::class, 'best_sellers'])->name('report.best_sellers');

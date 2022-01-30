@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Inventory;
+use App\Models\Product;
+use App\Models\ProductPrice;
+use App\Models\Warehouse;
+use Illuminate\Http\Request;
+
+class InventoryController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $warehouse = Warehouse::orderBy('name', 'DESC')->get();
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Inventory  $inventory
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Inventory $inventory)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Inventory  $inventory
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Inventory $inventory)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Inventory  $inventory
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Inventory $inventory)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Inventory  $inventory
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Inventory $inventory)
+    {
+        //
+    }
+
+    public function inventory_details(Request $request)
+    {
+        $per_page = \Request::get('per_page') ?: 30;
+
+        $warehouse = $request->warehoue_id;
+
+        if ($warehouse == 'all') {
+            return $products = Product::orderBy('id', 'DESC')
+                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+        } else {
+            $pruductsByprice = ProductPrice::where('warehouse_id',$warehouse)
+                ->pluck('product_id')->toArray();
+
+            return $products = Product::whereIn('id', $pruductsByprice)
+                ->orderBy('id', 'DESC')
+                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+        }
+        return view('');
+    }
+}

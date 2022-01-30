@@ -23,7 +23,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#addWareHouseModalForm">
                                     <i class="fa fa-plus"></i> Add Warehouse </a>
                             </li>
                             <li>
@@ -98,7 +98,7 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editWarehouseModal({{ $warehouse->id }})" data-toggle="modal"
-                                                    data-target="#modalEditForm" class="tip"
+                                                    data-target="#editWareHouseModalForm" class="tip"
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -129,7 +129,7 @@
 
 
     {{-- Start Insert Modal --}}
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="addWareHouseModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -191,7 +191,7 @@
     {{-- End Insert Modal --}}
 
     {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="editWareHouseModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -206,7 +206,7 @@
                 </div>
 
                 {{-- Start Update Modal --}}
-                <div id="UpdateFormModal">
+                <div id="UpdateWareHouseModalForm">
                 </div>
 
                 {{-- End Update Modal --}}
@@ -236,7 +236,7 @@
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateWareHouseModalForm").html(data.html);
                     // console.log(data);
 
                 })

@@ -82,7 +82,7 @@
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
                                                 <a href="" onclick="editBlogModal({{ $blog->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                    data-toggle="modal" data-target="#modalBlogEditForm" class="tip"
                                                     data-original-title="Edit Blog"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -159,7 +159,7 @@ aria-hidden="true">
 {{-- End Insert Modal --}}
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modalBlogEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -174,7 +174,7 @@ aria-hidden="true">
         </div>
 
         {{-- Start Update Modal --}}
-        <div id="UpdateFormModal">
+        <div id="BlogUpdateFormModal">
         </div>
 
         {{-- End Update Modal --}}
@@ -200,7 +200,7 @@ aria-hidden="true">
 
                     .done(function(data) {
 
-                        $("#UpdateFormModal").html(data.html);
+                        $("#BlogUpdateFormModal").html(data.html);
                         // console.log(data);
 
                     })

@@ -105,8 +105,8 @@
                                         <td class="">500 points</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onClick="editCustomerModal({{ $customer->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                <a href="" onclick="editCustomerModal({{ $customer->id }})"
+                                                    data-toggle="modal" data-target="#modalCustomerEditForm" class="tip"
                                                     data-original-title="Edit Customer"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -262,7 +262,7 @@
 
 
     {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalCustomerEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -277,7 +277,7 @@
                 </div>
 
                 {{-- Start Update Modal --}}
-                <div id="UpdateFormModal">
+                <div id="UpdateCustomerFormModal">
                 </div>
 
                 {{-- End Update Modal --}}
@@ -302,7 +302,7 @@
 
                 .done(function(data) {
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateCustomerFormModal").html(data.html);
                     // console.log(data);
 
                 })

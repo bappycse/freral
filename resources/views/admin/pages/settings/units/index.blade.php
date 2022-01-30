@@ -29,7 +29,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#addUnitsModalForm">
                                     <i class="fa fa-plus"></i> Add Units </a>
                             </li>
                             <li>
@@ -100,7 +100,7 @@
                                                             class="fa fa-print"></i>
                                                         </a>
                                                     <a href="" onclick="editUnitModal({{ $unit->id }})"
-                                                        data-toggle="modal" data-target="#modalEditForm"
+                                                        data-toggle="modal" data-target="#editUnitsModalFOrm"
                                                         class="tip"
                                                         data-original-title="Edit Expense Category"><i
                                                             class="fa fa-edit"></i></a>
@@ -134,7 +134,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="addUnitsModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -192,7 +192,7 @@
     </div>
 
     {{-- Start Edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="editUnitsModalFOrm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
 
@@ -208,7 +208,7 @@
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateUnitsModalFOrm">
 
                 </div>
 
@@ -236,7 +236,7 @@
 
                 .done(function(data) {
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateUnitsModalFOrm").html(data.html);
                     //console.log(data);
 
                 })

@@ -23,7 +23,11 @@ Brand List
                </a>
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                   <li>
+<<<<<<< HEAD
                      <a href="#" data-toggle="modal" data-target="#modalBrandsForm">
+=======
+                     <a href="#" data-toggle="modal" data-target="#addBrandModalForm">
+>>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
                      <i class="fa fa-plus"></i> Add Brands </a>
                   </li>
                   <li>
@@ -106,8 +110,13 @@ Brand List
                                  class="fa fa-print"></i>
                               </a>
                               <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
+<<<<<<< HEAD
                                  data-target="#modalEditForm" class="tip"
                                  data-original-title="Edit Brand"><i class="fa fa-edit"></i>
+=======
+                                 data-target="#modalEditBrandForm" class="tip"
+                                 data-original-title="Edit Category"><i class="fa fa-edit"></i>
+>>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
                               </a>
                               <a class="" href="#" onclick="
                                  var result = confirm('Are you sure you want to delete this record?');
@@ -135,7 +144,11 @@ Brand List
 </div>
 
 {{-- Start Insert Modal --}}
+<<<<<<< HEAD
 <div class="modal fade" id="modalBrandsForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+=======
+<div class="modal fade" id="addBrandModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+>>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -185,7 +198,7 @@ Brand List
 {{-- End Insert Modal --}}
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modalEditBrandForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -200,7 +213,11 @@ Brand List
          </div>
 
          {{-- Start Update Modal --}}
+<<<<<<< HEAD
          <div id="BrandUpdateFormModal">
+=======
+         <div id="UpdateBrandFormModal">
+>>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
          </div>
 
          {{-- End Update Modal --}}
@@ -229,7 +246,11 @@ Brand List
                // $("#show_image").html(
                //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
    
+<<<<<<< HEAD
                $("#BrandUpdateFormModal").html(data.html);
+=======
+               $("#UpdateBrandFormModal").html(data.html);
+>>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
                console.log(data);
    
            })
