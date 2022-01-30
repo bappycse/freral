@@ -669,6 +669,8 @@
 
         });
     </script>
+    
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
 

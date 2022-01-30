@@ -12,6 +12,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('expense', ExpenseController::class);
     
     Route::get('/income-getData', [IncomeController::class, 'getData'])->name('income.getData');
+    Route::get('/income-getDataById', [IncomeController::class, 'getDataById'])->name('income.getDataById');
+    Route::get('/income-getIncomeNameById', [IncomeController::class, 'getIncomeNameById'])->name('income.getIncomeNameById');
+
     Route::get('/expense-getData', [ExpenseController::class, 'getData'])->name('expense.getData');
+    Route::get('/expense-getDataById', [ExpenseController::class, 'getDataById'])->name('expense.getDataById');
+    Route::get('/expense-getExpenseNameById', [ExpenseController::class, 'getExpenseNameById'])->name('expense.getExpenseNameById');
     
 });

@@ -383,7 +383,8 @@
             </div>
 
             <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.products.update',$product->id) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.products.update', $product->id) }}" method="POST"
+                    enctype="multipart/form-data">
                     @method('PATCH')
                     @csrf
                     <input type="hidden" name="step" value="step_4">
@@ -415,8 +416,10 @@
 
                                     <label for="group_display_type">Group Display Type</label>
                                     <select class="form-control" name="group_display_type" id="group_display_type">
-                                        <option value="0"  {{ $product->group_display_type == '0' ? 'selected' : '' }}>Single</option>
-                                        <option value="1"  {{ $product->group_display_type == '1' ? 'selected' : '' }}>Group</option>
+                                        <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>
+                                            Single</option>
+                                        <option value="1" {{ $product->group_display_type == '1' ? 'selected' : '' }}>
+                                            Group</option>
                                     </select>
 
                                 </div>
@@ -433,11 +436,14 @@
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos" {{ $product->hide_pos=='true' ? 'checked' : '' }}> <strong>Hide in POS Module</strong></label>
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"
+                                        {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
+                                        Module</strong></label>
 
                             </div>
                             <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" id="hide_shop" {{ $product->hide_shop=='true' ? 'checked' : '' }}> <strong>Hide in Shop
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"
+                                        {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
                                         Module</strong></label>
                             </div>
 
@@ -457,10 +463,14 @@
                                 </span>
                             </div>
                             <div>
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt="" style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
                             </div>
 
                         </div>
@@ -732,6 +742,7 @@
         });
     </script>
 
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
 

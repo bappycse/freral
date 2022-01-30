@@ -1,6 +1,7 @@
 <div id="sidebar-left">
     <div class="sidebar-nav nav-collapse collapse navbar-collapse" id="sidebar_menu">
         <ul class="nav main-menu">
+
             @hasanyrole('SuperAdmin')
                 <li class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
                     <a href="{{ route('admin.dashboard') }}"> <i class="fa fa-dashboard"></i> <span class="text">
@@ -9,6 +10,7 @@
             @else
 
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li>
                     <a class="dropmenu" href="#"> <i class="fa fa-barcode"></i> <span class="text"> Products
@@ -175,6 +177,7 @@
                 </li>
             @else
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li class="mm_returns">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i> <span class="text">
@@ -249,6 +252,7 @@
             @else
 
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li class="mm_notifications {{ request()->is('admin/notifications') ? 'active' : '' }}">
                     <a class="submenu" href="{{ route('admin.notifications.index') }}"> <i
@@ -266,6 +270,7 @@
 			@else
 
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li class="mm_system_settings mm_pos">
                     <a class="dropmenu " href=""> <i class="fa fa-cog"></i><span class="text">
@@ -396,20 +401,21 @@
                             </ul>
                         </li>
                         <!-- <li id="system_settings_backups">
-                                                                        <a href="admin/system_settings/backups">
-                                                                            <i class="fa fa-database"></i><span class="text"> Backups</span>
-                                                                        </a>
-                                                                    </li>
-                                                                    <li id="system_settings_updates">
-                                                                        <a href="admin/system_settings/updates">
-                                                                            <i class="fa fa-upload"></i><span class="text"> Updates</span>
-                                                                        </a>
-                                                                    </li> -->
+                            <a href="admin/system_settings/backups">
+                                <i class="fa fa-database"></i><span class="text"> Backups</span>
+                            </a>
+                        </li>
+                        <li id="system_settings_updates">
+                            <a href="admin/system_settings/updates">
+                                <i class="fa fa-upload"></i><span class="text"> Updates</span>
+                            </a>
+                        </li> -->
                     </ul>
                 </li>
             @else
 
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li class="mm_shop_settings mm_api_settings">
 
@@ -436,15 +442,34 @@
             @else
 
             @endhasanyrole
+
             @hasanyrole('SuperAdmin')
                 <li class="mm_reports">
                     <a class="dropmenu" href="#"> <i class="fa fa-bar-chart-o"></i> <span class="text">
                             Reports </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/inventory*')  ? 'display: block' : 'display: none' }}">
-                        <li id="reports_index" class="{{ request()->is('admin/inventory*') ? 'active' : '' }}">
-                            <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-inventory"></i><span class="text"> Inventory Report</span>
-                            </a>
+                    <ul style="{{ request()->is('admin/report*') || request()->is('admin/inventory*') ? 'display: block' : 'display: none' }}">
+                            <li id="reports_index" class="{{ request()->is('admin/inventory*') ? 'active' : '' }}">
+                                <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-inventory"></i><span class="text"> Inventory Report</span>
+                                </a>
+                            </li>
+                        <li class="mm_reports">
+                            <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
+                                    class="text"> Blance Reports </span> <span class="chevron closed"></span> </a>
+                            <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+
+                                <li class="{{ request()->is('admin/report/income') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.report.income') }}"> <i
+                                            class="fa fa-usd"></i> <span class="text">Income</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('admin/report/expense') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.report.expense') }}"> <i
+                                            class="fa fa-usd"></i> <span class="text">Expense</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
+
                         <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
@@ -534,6 +559,7 @@
                             <a href="admin/reports/users"> <i class="fa fa-users"></i><span class="text">
                                     Staff Report</span> </a>
                         </li>
+                        
                     </ul>
                 </li>
             @else
@@ -618,6 +644,7 @@
             @else
 
             @endhasanyrole
+
         </ul>
     </div>
     <a href="#" id="main-menu-act" class="full visible-md visible-lg"> <i class="fa fa-angle-double-left"></i> </a>
