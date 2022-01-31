@@ -7,6 +7,8 @@ use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use App\Exports\InventoryExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class InventoryController extends Controller
 {
@@ -89,21 +91,66 @@ class InventoryController extends Controller
 
     public function inventory_details(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 30;
+        $per_page = \Request::get('per_page') ?: 15;
 
         $warehouse = $request->warehoue_id;
 
         if ($warehouse == 'all') {
-            return $products = Product::orderBy('id', 'DESC')
+            $products = Product::orderBy('id', 'DESC')
                 ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
         } else {
-            $pruductsByprice = ProductPrice::where('warehouse_id',$warehouse)
+            $pruductsByprice = ProductPrice::where('warehouse_id', $warehouse)
                 ->pluck('product_id')->toArray();
 
-            return $products = Product::whereIn('id', $pruductsByprice)
+            $products = Product::whereIn('id', $pruductsByprice)
                 ->orderBy('id', 'DESC')
-                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+                ->with('productSize', 'productColor', 'brand', 'productPrices')->paginate($per_page);
         }
-        return view('');
+        return view('admin.pages.reports.inventory.inventory-report', compact('products', 'warehouse'));
+    }
+
+    public function export($warehouse)
+    {
+
+
+        if ($warehouse == 'all') {
+            $products = ProductPrice::with(['product' => function ($query) {
+                $query->with('brand', 'productColor', 'productSize');
+            }])->orderBy('product_id', 'ASC')->get();
+
+        } else {
+            $products = ProductPrice::where('warehouse_id', $warehouse)
+                ->with(['product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                }])->orderBy('product_id', 'ASC')->get();
+
+
+        }
+        return Excel::download(new InventoryExport($products), 'Inventory.xlsx');
+    }
+
+    public function pdf($warehouse)
+    {
+
+
+        if ($warehouse == 'all') {
+            $products = ProductPrice::with(['product' => function ($query) {
+                $query->with('brand', 'productColor', 'productSize');
+            }])->orderBy('product_id', 'ASC')->get();
+
+        } else {
+            $products = ProductPrice::where('warehouse_id', $warehouse)
+                ->with(['product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                }])->orderBy('product_id', 'ASC')->get();
+
+
+        }
+        return Excel::download(new InventoryExport($products), 'Inventory.pdf',\Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function low_inventory_details()
+    {
+        return view('admin.pages.reports.inventory.low-inventory');
     }
 }
