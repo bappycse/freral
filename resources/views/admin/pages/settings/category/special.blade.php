@@ -3,14 +3,17 @@
     Special Category List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Special Category</a></li><li class="active">Special Category List</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Special Category</a></li>
+                <li class="active">Special Category List</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Categories
@@ -64,9 +67,9 @@
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
-                                         Image </th>
+                                        Image </th>
                                     <th>Name</th>
-                                    
+
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -95,23 +98,23 @@
                                                 </div>
                                             </td>
                                             <td class="">
-                                              {{$special->name}}
-                                                
+                                                {{ $special->name }}
+
                                             </td>
-                                            
+
 
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href=""
-                                                        title="" class="tip"
+                                                    <a href="" title="" class="tip"
                                                         data-original-title="Print Barcodes"><i
                                                             class="fa fa-print"></i></a>
                                                     <a href="" onclick="editSpCatModal({{ $special->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm"
-                                                        class="tip" data-original-title="Edit Special Category"><i
+                                                        class="tip"
+                                                        data-original-title="Edit Special Category"><i
                                                             class="fa fa-edit"></i></a>
 
-                                                   
+
                                                 </div>
                                             </td>
                                         </div>
@@ -158,7 +161,7 @@
 
     <script>
         function editSpCatModal(specialId) {
-             console.log(specialId);
+            console.log(specialId);
             $.ajax({
                     url: '{{ URL::route('admin.special_edit', 'specialId') }}',
                     type: 'GET',
