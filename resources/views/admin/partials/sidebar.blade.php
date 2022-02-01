@@ -465,7 +465,7 @@
     
                         <li class="mm_reports">
                             <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
-                                    class="text"> Blance Reports </span> <span class="chevron closed"></span> </a>
+                                    class="text"> Balance Reports </span> <span class="chevron closed"></span> </a>
                             <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
 
                                 <li class="{{ request()->is('admin/report/income') ? 'active' : '' }}">

@@ -149,8 +149,23 @@ class InventoryController extends Controller
         return Excel::download(new InventoryExport($products), 'Inventory.pdf',\Maatwebsite\Excel\Excel::DOMPDF);
     }
 
-    public function low_inventory_details()
+    public function low_inventory_details(Request $request)
     {
-        return view('admin.pages.reports.inventory.low-inventory');
+        $per_page = \Request::get('per_page') ?: 15;
+
+        $warehouse = $request->warehoue_id;
+
+        if ($warehouse == 'all') {
+            $products = Product::orderBy('id', 'DESC')
+                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+        } else {
+            $pruductsByprice = ProductPrice::where('warehouse_id', $warehouse)
+                ->pluck('product_id')->toArray();
+
+            $products = Product::whereIn('id', $pruductsByprice)
+                ->orderBy('id', 'DESC')
+                ->with('productSize', 'productColor', 'brand', 'productPrices')->paginate($per_page);
+        }
+        return view('admin.pages.reports.inventory.low-inventory', compact('products', 'warehouse'));
     }
 }

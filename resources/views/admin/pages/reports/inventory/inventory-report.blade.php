@@ -85,9 +85,9 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->sku }}</td>
                                         <td>{{ $item->name }}</td>
-                                        <td>{{ $item->productColor->name }}</td>
-                                        <td>{{ $item->productSize->name }}</td>
-                                        <td>{{ $item->brand->brand_name }}</td>
+                                        <td>{{ $item->productColor ? $item->productColor->name : '' }}</td>
+                                        <td>{{ $item->productSize ? $item->productSize->name : '' }}</td>
+                                        <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
                                         <td class="text-right">{{ $item->cost_price }}</td>
                                         <td class="text-right">{{ $item->productPrices[0]['quantity'] }}</td>
                                         <td class="text-right">
