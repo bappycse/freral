@@ -36,8 +36,8 @@ Social Events List
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
-                                    <th>Name</th>
                                     <th>Image</th>
+                                    <th>Name</th>
                                     <th>Link</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
@@ -59,15 +59,15 @@ Social Events List
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{ $event->name }}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/social_event') }}/{{  $event->image }}"
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$event->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/social_event') }}/{{  $event->image }}"
+                                                        src="{{ @App::make('url')->to('/').'/storage'.$event->image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
+                                        <td class="">{{ $event->name }}</td></a>
                                         <td class="">{{ $event->url }}</td>
                                         <td class="">{{ $event->status }}</td>
                                         <td class="">
@@ -139,7 +139,7 @@ Social Events List
                         <div class="modal-footer">
 
                             <div class="modal-footer d-flex justify-content-center">
-                                <button class="btn btn-primary">Add Slider</button>
+                                <button class="btn btn-primary">Add Event</button>
                             </div>
                         </div>
                     </form>

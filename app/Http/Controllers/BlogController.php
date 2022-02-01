@@ -107,9 +107,9 @@ class BlogController extends Controller
     public function destroy($id)
     {
         $blog = Blog::find($id);
-		// if ($warehouse->logo) {
-		// 	Storage::delete('public/images/brand/' . $warehouse->logo);
-		// }
+		if ($blog->image) {
+			Storage::delete('public' . $blog->image);
+		}
         Blog::destroy($id);
         return redirect()->back()->with('error','Blog Deleted successfully!');
     }
