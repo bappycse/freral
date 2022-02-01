@@ -456,8 +456,8 @@
                                         <a href="{{route('admin.inventory.index')}}"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
                                         </a>
                                     </li>
-                                    <li id="reports_index" class="{{ request()->is('admin/report/low_inventory_details') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.report.low.inventory.details') }}"> <i class="fas fa-anchor"></i><span class="text"> Low Inventory</span>
+                                    <li id="reports_index" class="{{ request()->is('admin/report/low_inventory') ? 'active' : '' }}">
+                                        <a href="{{ route('admin.report.low.inventory') }}"> <i class="fas fa-anchor"></i><span class="text"> Low Inventory</span>
                                         </a>
                                     </li>
                                 </ul>

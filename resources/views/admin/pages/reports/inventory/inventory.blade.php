@@ -52,34 +52,33 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
-
-
                     <div class="row">
-                        <form action="{{ route('admin.report.inventory.details') }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.report.inventory.details') }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
-                        <div class="col-md-3">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="start_date">Warehouse </label>
-                                <select name="warehoue_id" id="" class="form-control">
-                                    <option value="">Select Warehouse</option>
-                                    @forelse ($warehouse as $item)
-                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                    @empty
-                                    @endforelse
-                                    <option value="all">All Warehouse</option>
-                                </select>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="start_date">Warehouse </label>
+                                    <select name="warehoue_id" id="" class="form-control">
+                                        <option value="">Select Warehouse</option>
+                                        @forelse ($warehouse as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @empty
+                                        @endforelse
+                                        <option value="all">All Warehouse</option>
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="md-form mb-4">
-                                <input type="submit" class="btn btn-info btn-block" value="Next">
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <input type="submit" class="btn btn-info btn-block" value="Next">
+                                </div>
                             </div>
-                        </div>
-                        
-                    </form>
+
+                        </form>
                     </div>
                     <br>
-                    
+
                 </div>
             </div>
         </div>

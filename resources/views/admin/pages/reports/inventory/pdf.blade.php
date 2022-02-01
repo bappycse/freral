@@ -1,12 +1,3 @@
-<style>
-table {
-    border-collapse: collapse;
-    border: 1px solid black;
-}
-thead {
-    border: 1px solid black;
-}
-</style>
 <table>
     <thead>
         <tr>

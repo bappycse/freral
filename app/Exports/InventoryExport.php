@@ -19,11 +19,13 @@ class InventoryExport implements FromView
 
     }
 
-    public function views(): View
+    public function inventory_pdf(): View
     {
         return view('admin.pages.reports.inventory.pdf',[
             'products' => $this->products
         ]);
 
     }
+
+
 }
