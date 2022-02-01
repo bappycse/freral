@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Helper\File;
 
 class CategoryController extends Controller
 {
+    use File;
+
     function __construct()
     {
          $this->middleware('permission:categories-list|categories-create|categories-edit|categories-delete', ['only' => ['index','show']]);
@@ -53,14 +56,16 @@ class CategoryController extends Controller
         ]);
 
         // Cover Photo
-        $file_cover = $request->file('cover_photo');
-		$coverName = time() . '-c.' . $file_cover->getClientOriginalExtension();
-		$file_cover->storeAs('public/images/category/', $coverName);
-
+        if ($file = $request->file('cover_photo')) {
+            $path = 'category/c';
+            $coverName = $this->file($file, $path, 360, 400);
+        }
+        
        // Banner Photo
-        $file_banner = $request->file('banner_photo');
-		$bannerName = time() . '-b.' . $file_banner->getClientOriginalExtension();
-		$file_banner->storeAs('public/images/category/', $bannerName);
+        if ($file = $request->file('banner_photo')) {
+            $path = 'category/b';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        }
 
 		$catData = [
             'code' => $request->code,
@@ -127,37 +132,42 @@ class CategoryController extends Controller
            'name' => 'required',
            'slug' => 'required',
            'cover_photo_description' => 'required',
-           'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+           'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
            'banner_photo_description' => 'required',
-           'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+           'banner_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $coverName = '';
         $bannerName = '';
-		$category = Category::find($id);
+	
+        $oldData = Category::find($id);
+
         // Cover Photo
-        if ($request->hasFile('cover_photo')) {
-			$file = $request->file('cover_photo');
-			$coverName = time() . '-c.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/category/', $coverName);
-			if ($category->cover_photo) {
-				Storage::delete('public/images/category/' . $category->cover_photo);
-			}
-		} else {
-			$coverName = $category->cover_photo;
-		}
+        if ($file = $request->file('cover_photo')) {
+
+            if ($oldData->cover_photo) {
+                Storage::delete('public' . $oldData->cover_photo);
+            }
+
+            $path = 'category/c';
+            $coverName = $this->file($file, $path, 360, 400);
+        } else {
+            $coverName = $oldData->cover_photo;
+        }
 
         // Banner Photo
-        if ($request->hasFile('banner_photo')) {
-			$file = $request->file('banner_photo');
-			$bannerName = time() . '-b.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/category/', $bannerName);
-			if ($category->banner_photo) {
-				Storage::delete('public/images/category/' . $category->banner_photo);
-			}
-		} else {
-			$bannerName = $category->banner_photo;
-		}
+        if ($file = $request->file('banner_photo')) {
+
+            if ($oldData->banner_photo) {
+                Storage::delete('public' . $oldData->banner_photo);
+            }
+
+            $path = 'category/c';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        } else {
+            $bannerName = $oldData->banner_photo;
+        }
+
 
 		$catData = [
             'code' => $request->code,
@@ -189,17 +199,19 @@ class CategoryController extends Controller
     {
 		$cat = Category::find($id);
 		if ($cat->cover_photo) {
-			Storage::delete('public/images/category/' . $cat->cover_photo);
+			Storage::delete('public' . $cat->cover_photo);
 		}
         Category::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
 
     }
+
     public function special()
     {
         $specials = Category::where('special',1)->get();
         return view('admin.pages.settings.category.special',compact('specials'));
     }
+
     public function special_edit(Request $request)
     {
         if ($request->ajax()) {
@@ -209,24 +221,29 @@ class CategoryController extends Controller
             return response()->json(['html' => $view]);
         }
     }
+    
     public function special_update(Request $request, $id)
     {
-        $category = Category::find($id);
-        if ($request->hasFile('special_category_image')) {
-			$file = $request->file('special_category_image');
-			$bannerName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/offer/', $bannerName);
-			if ($category->special_category_image) {
-				Storage::delete('public/images/offer/' . $category->special_category_image);
-			}
-		} else {
-			$bannerName = $category->special_category_image;
-		}
+        $fileName = '';
+        $oldData = Category::find($id);
+
+        if ($file = $request->file('special_category_image')) {
+
+            if ($oldData->special_category_image) {
+                Storage::delete('public' . $oldData->special_category_image);
+            }
+
+            $path = 'category/sc';
+            $fileName = $this->file($file, $path, 152, 150);
+            
+        } else {
+            $fileName = $oldData->special_category_image;
+        }
 
 		$catData = [
             'name' => $request->neme,
             'name' => $request->name,
-            'special_category_image' => $bannerName,
+            'special_category_image' => $fileName,
             'special' => $request->special, 
             'status' =>1, 
         ];

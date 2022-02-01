@@ -76,18 +76,18 @@ class BlogController extends Controller
         ]);
 
         $fileName = '';
-        $old_img = Blog::find($id);
+        $oldData = Blog::find($id);
 
         if ($file = $request->file('image')) {
 
-            if ($old_img->image) {
-                Storage::delete('public' . $old_img->image);
+            if ($oldData->image) {
+                Storage::delete('public' . $oldData->image);
             }
 
             $path = 'blog/b';
             $fileName = $this->file($file, $path, 380, 214);
         } else {
-            $fileName = $old_img->image;
+            $fileName = $oldData->image;
         }
 
         $blog = [

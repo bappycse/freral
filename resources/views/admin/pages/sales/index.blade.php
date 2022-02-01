@@ -75,8 +75,8 @@ Sales List
          <div class="col-lg-12">
             <p class="introtext">Please use the table below to navigate or filter the results. You can download the table as excel and pdf.</p>
             <div class="table-responsive">
-               <div id="SLData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                  <table id="example" class="table table-bordered table-hover table-striped dataTable">
+               <div>
+                  <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
                            <th style="width: 52px;">Date</th>
@@ -153,18 +153,8 @@ Sales List
    </div>
 </div>
 @endsection
-@push('scripts')
-    <script>
-          $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
 
-            new $.fn.dataTable.FixedHeader(table);
-        });
-    </script>
-    <script>
-        (jQuery);    $.extend(true, $.fn.dataTable.defaults, {"oLanguage":{"sEmptyTable":"No data available in table","sInfo":"Showing _START_ to _END_ of _TOTAL_ entries","sInfoEmpty":"Showing 0 to 0 of 0 entries","sInfoFiltered":"(filtered from _MAX_ total entries)","sInfoPostFix":"","sInfoThousands":",","sLengthMenu":"Show _MENU_ ","sLoadingRecords":"Loading...","sProcessing":"Processing...","sSearch":"Search","sZeroRecords":"No matching records found","oAria":{"sSortAscending":": activate to sort column ascending","sSortDescending":": activate to sort column descending"},"oPaginate":{"sFirst":"<< First","sLast":"Last >>","sNext":"Next >","sPrevious":"< Previous"}}});
-         // $.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
-     </script>
+
+@push('scripts')
+    
 @endpush
