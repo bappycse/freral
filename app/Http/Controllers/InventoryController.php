@@ -97,8 +97,9 @@ class InventoryController extends Controller
         $warehouse = $request->warehoue_id;
 
         if ($warehouse == 'all') {
-            $products = Product::orderBy('id', 'DESC')
-                ->with(['productSize', 'productColor', 'brand', 'productPrices'])->paginate($per_page);
+            $products = ProductPrice::with(['product' => function ($query) {
+                $query->with('brand', 'productColor', 'productSize');
+            }])->orderBy('product_id', 'ASC')->paginate($per_page);
         } else {
             $products = ProductPrice::where('warehouse_id', $warehouse)
             ->with(['product' => function ($query) {

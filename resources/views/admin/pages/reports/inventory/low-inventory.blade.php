@@ -1,10 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-<<<<<<< HEAD
-    Inventory Report
-=======
     Low Inventory
->>>>>>> bd6a7869dd477dd8d98ed0613767456cb1af0bcd
 @endsection
 @section('content')
     <div class="row">

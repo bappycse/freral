@@ -453,11 +453,11 @@
                                         class="text"> Inventory Reports </span> <span class="chevron closed"></span> </a>
                                 <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
                                     <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
-                                        <a href="{{route('admin.inventory.index')}}"> <i class="fas fa-anchor"></i><span class="text"> Inventory Summery</span>
+                                        <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-th-large"></i><span class="text"> Inventory Summery</span>
                                         </a>
                                     </li>
                                     <li id="reports_index" class="{{ request()->is('admin/report/low_inventory') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.report.low.inventory') }}"> <i class="fas fa-anchor"></i><span class="text"> Low Inventory</span>
+                                        <a href="{{ route('admin.report.low.inventory') }}"> <i class="fa fa-th-large"></i><span class="text"> Low Inventory</span>
                                         </a>
                                     </li>
                                 </ul>
