@@ -5,44 +5,38 @@ namespace App\Http\Controllers;
 use App\Models\Slider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
 
 class SliderController extends Controller
 {
+    use File;
     function __construct()
     {
-         $this->middleware('permission:sliders-list|sliders-create|sliders-edit|sliders-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:sliders-create', ['only' => ['create','store']]);
-         $this->middleware('permission:sliders-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:sliders-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:sliders-list|sliders-create|sliders-edit|sliders-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:sliders-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:sliders-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:sliders-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
-        $sliders = Slider::orderBy('id','DESC')->get();
+        $sliders = Slider::orderBy('id', 'DESC')->get();
         return view('admin.pages.frontend.slider.index', compact('sliders'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
-       
-        $file = $request->file('photo');
-        $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $file->storeAs('public/images/slider/', $fileName);
+
+        if ($file = $request->file('photo')) {
+            $path = 'slider/s';
+            $fileName = $this->file($file, $path, 1550, 400);
+        }
 
         $slider = [
             'title' => $request->title,
@@ -51,28 +45,18 @@ class SliderController extends Controller
             'photo_description' => $request->photo_description,
             'url' => $request->url,
         ];
-       //return $slider;
+        //return $slider;
         Slider::create($slider);
         return redirect()->route('admin.sliders.index')->with('success', 'Slider Created successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -83,13 +67,7 @@ class SliderController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -101,14 +79,17 @@ class SliderController extends Controller
         ]);
 
         $fileName = '';
-        $slider = Slider::find($id);
-        if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $fileName = time() . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('public/images/slider/', $fileName);
-            if ($slider->photo) {
-                Storage::delete('public/images/slider/' . $slider->photo);
+        $old_img = Slider::find($id);
+
+        if ($file = $request->file('photo')) {
+
+            if ($old_img->photo) {
+                Storage::delete('public' . $old_img->photo);
             }
+
+            $path = 'slider/s';
+            $fileName = $this->file($file, $path, 1550, 400);
+
         } else {
             $fileName = $request->photo;
         }
@@ -125,15 +106,10 @@ class SliderController extends Controller
 
         Slider::where('id', $id)->update($sliderData);
 
-        return redirect()->route('admin.sliders.index')->with('info','Slider Updated Successfully!');
+        return redirect()->route('admin.sliders.index')->with('info', 'Slider Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function destroy($id)
     {
         //

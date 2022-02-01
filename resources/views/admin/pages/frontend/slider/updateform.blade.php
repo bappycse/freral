@@ -12,7 +12,7 @@
             <label for="photo">Image</label>
             <input type="file" id="photo" name="photo" class="form-control">
             <div class="mt-2">
-                <img src="{{ asset('storage/images/slider') }}/{{ $slider->photo }}" width="100"
+                <img src="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}" width="100"
                     class="img-fluid img-thumbnail">
 
             </div>
