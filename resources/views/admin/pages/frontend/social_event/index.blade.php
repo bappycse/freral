@@ -165,7 +165,7 @@ Social Events List
                         </p>
                     </div>
                     {{-- Start Update Modal --}}
-                    <div id="UpdateFormModal">
+                    <div id="UpdateEventFormModal">
                     </div>
 
                     {{-- End Update Modal --}}
@@ -191,7 +191,7 @@ Social Events List
 
                     .done(function(data) {
 
-                        $("#UpdateFormModal").html(data.html);
+                        $("#UpdateEventFormModal").html(data.html);
                         // console.log(data);
 
                     })

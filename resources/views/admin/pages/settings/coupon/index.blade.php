@@ -23,7 +23,7 @@ Coupon List
                </a>
                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                   <li>
-                     <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                     <a href="#" data-toggle="modal" data-target="#addCouponModalForm">
                      <i class="fa fa-plus"></i> Add Coupon </a>
                   </li>
                   <li>
@@ -96,7 +96,7 @@ Coupon List
                                  class="fa fa-print"></i>
                               </a>
                               <a href="" onclick="editBrandModal({{ $coupon->id }})" data-toggle="modal"
-                                 data-target="#modalEditForm" class="tip"
+                                 data-target="#editCouponModalForm" class="tip"
                                  data-original-title="Edit Category"><i class="fa fa-edit"></i>
                               </a>
                               <a class="" href="#" onclick="
@@ -125,7 +125,7 @@ Coupon List
 </div>
 
 {{-- Start Insert Modal --}}
-<div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="addCouponModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -196,7 +196,7 @@ Coupon List
 {{-- End Insert Modal --}}
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="editCouponModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -211,7 +211,7 @@ Coupon List
          </div>
 
          {{-- Start Update Modal --}}
-         <div id="UpdateFormModal">
+         <div id="UpdateCouponModalForm">
          </div>
 
          {{-- End Update Modal --}}
@@ -236,7 +236,7 @@ Coupon List
    
            .done(function(data) {
    
-               $("#UpdateFormModal").html(data.html);
+               $("#UpdateCouponModalForm").html(data.html);
                console.log(data);
    
            })

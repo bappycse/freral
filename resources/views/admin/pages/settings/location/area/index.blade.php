@@ -81,7 +81,7 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onClick="editAreaModal({{$area->id}})" data-toggle="modal"
-                                                    data-target="#modalEditForm" class="tip"
+                                                    data-target="#editAreaModalForm" class="tip"
                                                     data-original-title="Edit Area"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -151,7 +151,7 @@
     {{-- End Insert Modal
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="editAreaModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -166,7 +166,7 @@
          </div>
 
          {{-- Start Update Modal --}}
-         <div id="UpdateFormModal">
+         <div id="UpdateAreaModalForm">
          </div>
 
          {{-- End Update Modal --}}
@@ -192,7 +192,7 @@
    
            .done(function(data) {
    
-               $("#UpdateFormModal").html(data.html);
+               $("#UpdateAreaModalForm").html(data.html);
                console.log(data);
    
            })

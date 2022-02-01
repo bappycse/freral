@@ -195,8 +195,8 @@
                         <input type="hidden" name="rm" value="2">
                         <input type="hidden" name="return" value="">
                         <input type="hidden" name="cancel_return" value="">
-                        <input type="hidden" name="notify_url" value=">
-                                                    <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
+                        <input type="hidden" name="notify_url" value="">
+                        <input type="hidden" name="custom" value="SALE6010__2389.4__0">
                         <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                 class="fa fa-money"></i> Pay by Paypal</button>
                     </form>

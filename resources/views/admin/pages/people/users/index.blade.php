@@ -100,7 +100,7 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editUser({{ $user->id }})" data-toggle="modal"
-                                                    data-target="#modalEditForm" class="tip"
+                                                    data-target="#modalUserEditForm" class="tip"
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -145,7 +145,7 @@
                 </div>
                 <form action="{{ route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    {{--  --}}
+                    
                     <div class="modal-body mx-6">
 
                         <div class="md-form mb-4">
@@ -195,7 +195,7 @@
     {{-- End Insert Modal --}}
 
     {{-- start edit Modal --}}
-    <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalUserEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -208,7 +208,7 @@
                 <div class="modal-body mx-6">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
-                <div id="UpdateFormModal">
+                <div id="UpdateUserFormModal">
 
                 </div>
             </div>
@@ -231,7 +231,7 @@
 
                 .done(function(data) {
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateUserFormModal").html(data.html);
                     // console.log(data);
 
                 })

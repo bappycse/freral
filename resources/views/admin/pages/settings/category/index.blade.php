@@ -27,7 +27,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                                <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
                                     <i class="fa fa-plus"></i> Add Category </a>
                             </li>
                             <li>
@@ -164,7 +164,7 @@
     </div>
 
 
-    <div class="modal fade" id="modalSubscriptionForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalAddCategoryForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -292,7 +292,7 @@
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
 
-                <div id="UpdateFormModal">
+                <div id="UpdateCateModal">
 
                 </div>
 
@@ -323,7 +323,7 @@
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateCateModal").html(data.html);
                     //console.log(data);
 
                 })

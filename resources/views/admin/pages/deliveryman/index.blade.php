@@ -109,7 +109,7 @@
                                 @forelse ($orders as $item)
 
                                     <tr onclick="deliveryDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDeliveryDetails">
+                                        data-target="#modalDeliveryManDetails">
                                         <td>{{ $loop->iteration }}</td>
                                         <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
@@ -154,7 +154,7 @@
                                                         <li>
                                                             <a href="#"
                                                                 onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                                data-toggle="modal" data-target="#modalDeliveryDetails"
+                                                                data-toggle="modal" data-target="#modalDeliveryManDetails"
                                                                 class="tip"
                                                                 data-original-title="Delivery Details"><i
                                                                     class="fa fa-file-text-o"></i>Delivery Details
@@ -199,7 +199,7 @@
         </div>
     </div>
     {{-- Modal Start --}}
-    <div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modalDeliveryManDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content" style="height: 700px;
@@ -217,39 +217,7 @@
 
                     <span id="details_content"></span>
 
-                    <div class="buttons">
-                        <div class="btn-group btn-group-justified">
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/print_barcodes/370"
-                                    class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
-                                    <i class="fa fa-print"></i>
-                                    <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/pdf/370" class="tip btn btn-primary"
-                                    title="" data-original-title="PDF">
-                                    <i class="fa fa-download"></i>
-                                    <span class="hidden-sm hidden-xs">PDF</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/edit/370"
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
-                                    <i class="fa fa-edit"></i>
-                                    <span class="hidden-sm hidden-xs">Edit</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-danger bpo" title=""
-                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                                    data-html="true" data-placement="top" data-original-title="<b>Delete Product</b>">
-                                    <i class="fa fa-trash-o"></i>
-                                    <span class="hidden-sm hidden-xs">Delete</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();

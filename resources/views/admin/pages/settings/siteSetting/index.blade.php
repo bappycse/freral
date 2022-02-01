@@ -50,7 +50,7 @@
                                         <td class="">{{ $siteSetting->slug }}</td>
                                         <td> 
                                             <a href="" onclick="editSiteModal({{ $siteSetting->id }})"
-                                            data-toggle="modal" data-target="#modalEditForm"
+                                            data-toggle="modal" data-target="#editSiteSettingModalForm"
                                             class="tip" data-original-title="Edit Site Setting"><i
                                                 class="fa fa-edit"></i></a>
                                             </td>
@@ -64,7 +64,7 @@
         </div>
     </div>
      {{-- Start Edit Modal --}}
-     <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     <div class="modal fade" id="editSiteSettingModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
      <div class="modal-dialog" role="document">
 
@@ -77,7 +77,7 @@
                  </button>
              </div>
 
-             <div id="UpdateFormModal">
+             <div id="UpdateSiteSettingModalFOrm">
 
              </div>
 
@@ -107,7 +107,7 @@
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
-                    $("#UpdateFormModal").html(data.html);
+                    $("#UpdateSiteSettingModalFOrm").html(data.html);
                     console.log(data);
 
                 })

@@ -22,7 +22,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="" data-toggle="modal" data-target="#modalEutubeADD">
+                                <a href="" data-toggle="modal" data-target="#addLogoModalForm">
                                     <i class="fa fa-plus"></i> Add Logo </a>
                             </li>
                         </ul>
@@ -72,8 +72,8 @@
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editEuTubeModal"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                <a href="" onclick="editLogoModalForm"
+                                                    data-toggle="modal" data-target="#editLogoModalForm" class="tip"
                                                     data-original-title="Edit EuTube"><i class="fa fa-edit"></i>
                                                 </a>
 {{-- 
@@ -102,7 +102,7 @@
         </div>
 
 {{-- Start Insert Modal --}}
-{{-- <div class="modal fade" id="modalEutubeADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+{{-- <div class="modal fade" id="addLogoModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -142,7 +142,7 @@ aria-hidden="true">
 {{-- End Insert Modal --}}
 
 {{-- Start Edit Modal --}}
-{{-- <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+{{-- <div class="modal fade" id="editLogoModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
 aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -157,7 +157,7 @@ aria-hidden="true">
         </div> --}}
 
         {{-- Start Update Modal --}}
-        {{-- <div id="UpdateFormModal">
+        {{-- <div id="UpdateLogoModalForm">
         </div> --}}
 
         {{-- End Update Modal --}}
@@ -170,7 +170,7 @@ aria-hidden="true">
 {{-- 
 @push('scripts')
         <script>
-            function editEuTubeModal(eutubeId) {
+            function editLogoModalForm(eutubeId) {
                 // console.log(brandId);
                 $.ajax({
                         url: '{{ URL::route('admin.eutube.edit', 'eutubeId') }}',
@@ -183,7 +183,7 @@ aria-hidden="true">
 
                     .done(function(data) {
 
-                        $("#UpdateFormModal").html(data.html);
+                        $("#UpdateLogoModalForm").html(data.html);
                         // console.log(data);
 
                     })

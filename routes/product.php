@@ -20,8 +20,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'product'], function () {
         Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
     });
-   
-    
+
+
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');
     Route::get('/product/count_stock', [StockCountController::class, 'create'])->name('product.count_stock');
 
