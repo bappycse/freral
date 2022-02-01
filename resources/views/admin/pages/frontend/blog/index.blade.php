@@ -44,8 +44,8 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
-                                    <th>Title</th>
                                     <th>Image</th>
+                                    <th>Title</th>
                                     <th>Url</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
@@ -67,7 +67,6 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{$blog->title}}</td></a>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/').'/storage'.$blog->image }}"
@@ -76,6 +75,7 @@
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
+                                        <td class="">{{$blog->title}}</td></a>
                                         <td class="">{{$blog->url}}</td>
                                         <td class="">{{$blog->status}}</td>
                                         <td class="">

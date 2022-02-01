@@ -24,22 +24,11 @@ class BlogController extends Controller
         return view('admin.pages.frontend.blog.index', compact('blogs'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
-        //
+        // using modal that's cause this method isn't used.
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this->validate($request, [
@@ -47,10 +36,6 @@ class BlogController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'url' => 'required',
         ]);
-
-        // $file = $request->file('image');
-        // $fileName = time() . '.' . $file->getClientOriginalExtension();
-        // $file->storeAs('public/images/blog/', $fileName);
 
         if( $file = $request->file('image') ) {
             $path = 'blog/b';
@@ -69,23 +54,11 @@ class BlogController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request, $id)
     {
         
@@ -97,13 +70,6 @@ class BlogController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -111,23 +77,12 @@ class BlogController extends Controller
         ]);
 
         $fileName = '';
-		$img = Blog::find($id);
-
-        // if ($request->hasFile('image')) {
-		// 	$file = $request->file('image');
-		// 	$fileName = time() . '.' . $file->getClientOriginalExtension();
-		// 	$file->storeAs('public/images/blog/', $fileName);
-		// 	if ($img->image) {
-		// 		Storage::delete('public/images/blog/' . $img->image);
-		// 	}
-		// } else {
-		// 	$fileName = $request->image;
-		// }
+		$old_img = Blog::find($id);
 
         if( $file = $request->file('image') ) {
 
-            if ($img->image) {
-				Storage::delete('public' . $img->image);
+            if ($old_img->image) {
+				Storage::delete('public' . $old_img->image);
 			}
 
             $path = 'blog/b';
@@ -149,12 +104,6 @@ class BlogController extends Controller
         return redirect()->route('admin.blogs.index')->with('info','Blog Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $blog = Blog::find($id);
