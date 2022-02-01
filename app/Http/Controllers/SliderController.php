@@ -33,6 +33,14 @@ class SliderController extends Controller
     public function store(Request $request)
     {
 
+        $this->validate($request, [
+            // 'title' => 'required',
+            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            // 'photo_alt' => 'required',
+            // 'url' => 'required',
+            // 'phone' => 'required',
+        ]);
+        
         if ($file = $request->file('photo')) {
             $path = 'slider/s';
             $fileName = $this->file($file, $path, 1550, 400);

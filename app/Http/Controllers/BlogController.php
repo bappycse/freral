@@ -13,10 +13,10 @@ class BlogController extends Controller
 
     function __construct()
     {
-         $this->middleware('permission:blogs-list|blogs-create|blogs-edit|blogs-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:blogs-create', ['only' => ['create','store']]);
-         $this->middleware('permission:blogs-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:blogs-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:blogs-list|blogs-create|blogs-edit|blogs-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:blogs-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:blogs-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:blogs-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -37,9 +37,9 @@ class BlogController extends Controller
             'url' => 'required',
         ]);
 
-        if( $file = $request->file('image') ) {
+        if ($file = $request->file('image')) {
             $path = 'blog/b';
-            $fileName = $this->file($file,$path,380,214);
+            $fileName = $this->file($file, $path, 380, 214);
         }
 
         $blog = [
@@ -51,7 +51,6 @@ class BlogController extends Controller
         // return $blog;
         Blog::create($blog);
         return redirect()->route('admin.blogs.index')->with('success', 'Blog Created successfully!');
-
     }
 
     public function show($id)
@@ -61,11 +60,11 @@ class BlogController extends Controller
 
     public function edit(Request $request, $id)
     {
-        
+
         if ($request->ajax()) {
             $id = $request->id;
-		    $blog = Blog::find($id);
-            $view = view('admin.pages.frontend.blog.updateform',compact('blog'))->render();
+            $blog = Blog::find($id);
+            $view = view('admin.pages.frontend.blog.updateform', compact('blog'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -77,20 +76,21 @@ class BlogController extends Controller
         ]);
 
         $fileName = '';
-		$old_img = Blog::find($id);
+        $old_img = Blog::find($id);
 
-        if( $file = $request->file('image') ) {
+        if ($file = $request->file('image')) {
 
             if ($old_img->image) {
-				Storage::delete('public' . $old_img->image);
-			}
+                Storage::delete('public' . $old_img->image);
+            }
 
             $path = 'blog/b';
-            $fileName = $this->file($file,$path,380,214);
-            
+            $fileName = $this->file($file, $path, 380, 214);
+        } else {
+            $fileName = $old_img->image;
         }
 
-		$blog = [
+        $blog = [
             'title' => $request->title,
             'image' => $fileName,
             'url' => $request->url,
@@ -101,16 +101,16 @@ class BlogController extends Controller
 
         Blog::where('id', $id)->update($blog);
 
-        return redirect()->route('admin.blogs.index')->with('info','Blog Updated Successfully!');
+        return redirect()->route('admin.blogs.index')->with('info', 'Blog Updated Successfully!');
     }
 
     public function destroy($id)
     {
         $blog = Blog::find($id);
-		if ($blog->image) {
-			Storage::delete('public' . $blog->image);
-		}
+        if ($blog->image) {
+            Storage::delete('public' . $blog->image);
+        }
         Blog::destroy($id);
-        return redirect()->back()->with('error','Blog Deleted successfully!');
+        return redirect()->back()->with('error', 'Blog Deleted successfully!');
     }
 }
