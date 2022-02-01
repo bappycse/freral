@@ -65,48 +65,50 @@
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th>SKU</th>
-                                    <th>Name</th>
+                                    <th>Product SKU</th>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
                                     <th>Color</th>
                                     <th>Size</th>
-                                    <th>Brand</th>
-                                    <th>Cost Price</th>
                                     <th>Quantity</th>
-                                    <th>Total Cost</th>
+                                    <th>Cost Price</th>
+                                    <th>Total</th>
                                 </tr>
                             </thead>
+                            @php
+                                $total_quantity = 0;
+                                $total_price = 0;
+                            @endphp
                             <tbody>
-                                @php
-                                    $total_quantity = 0;
-                                    $total_price = 0;
-                                @endphp
                                 @foreach ($products as $item)
+                        
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->sku }}</td>
-                                        <td>{{ $item->name }}</td>
-                                        <td>{{ $item->productColor->name }}</td>
-                                        <td>{{ $item->productSize->name }}</td>
-                                        <td>{{ $item->brand->brand_name }}</td>
-                                        <td class="text-right">{{ $item->cost_price }}</td>
-                                        <td class="text-right">{{ $item->productPrices[0]['quantity'] }}</td>
-                                        <td class="text-right">
-                                            {{ $item->productPrices[0]['quantity'] * $item->cost_price }}</td>
+                                        <td>{{ $item->product->sku }}</td>
+                                        <td>{{ $item->product->name }}</td>
+                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                        <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
+                                        <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
+                                        <td>{{ $item->quantity }}</td>
+                                        <td>{{ $item->product->cost_price }}</td>
+                                        <td>{{ $item->product->cost_price * $item->quantity }}</td>
                                     </tr>
+                        
                                     @php
-                                        $total_quantity += $item->productPrices[0]['quantity'];
-                                        $total_price += $item->productPrices[0]['quantity'] * $item->cost_price;
+                                        $total_quantity += $item->quantity;
+                                        $total_price += $item->quantity * $item->product->cost_price;
                                     @endphp
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7" class="text-right">Total</th>
+                                    <th colspan="7" class="text-right">Total:</th>
                                     <th class="text-right">{{ $total_quantity }}</th>
                                     <th class="text-right">{{ $total_price }}</th>
                                 </tr>
                             </tfoot>
                         </table>
+                        
                         {{-- {{  $products->links()}} --}}
                     </div>
                     <br>

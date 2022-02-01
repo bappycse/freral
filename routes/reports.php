@@ -17,7 +17,11 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/export/{warehouse}', [InventoryController::class, 'export'])->name('report.inventory.export');
     Route::get('/pdf/{warehouse}', [InventoryController::class, 'pdf'])->name('report.inventory.pdf');
     Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
-    Route::get('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.inventory.details');
+    // Low Inventory
+    Route::get('/low_inventory', [InventoryController::class, 'low_inventory'])->name('report.low.inventory');
+    Route::post('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.details');
+    Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
+    Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
     //     Route::resource('reports', ReportController::class);
     //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
     //     Route::get('/report/best_sellers', [ReportController::class, 'best_sellers'])->name('report.best_sellers');
