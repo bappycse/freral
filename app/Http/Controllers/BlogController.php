@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
 
 class BlogController extends Controller
 {
+    use File;
+
     function __construct()
     {
          $this->middleware('permission:blogs-list|blogs-create|blogs-edit|blogs-delete', ['only' => ['index','show']]);
@@ -45,9 +48,14 @@ class BlogController extends Controller
             'url' => 'required',
         ]);
 
-        $file = $request->file('image');
-        $fileName = time() . '.' . $file->getClientOriginalExtension();
-        $file->storeAs('public/images/blog/', $fileName);
+        // $file = $request->file('image');
+        // $fileName = time() . '.' . $file->getClientOriginalExtension();
+        // $file->storeAs('public/images/blog/', $fileName);
+
+        if( $file = $request->file('image') ) {
+            $path = 'blog/b';
+            $fileName = $this->file($file,$path,380,214);
+        }
 
         $blog = [
             'title' => $request->title,
@@ -104,16 +112,28 @@ class BlogController extends Controller
 
         $fileName = '';
 		$img = Blog::find($id);
-        if ($request->hasFile('image')) {
-			$file = $request->file('image');
-			$fileName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/blog/', $fileName);
-			if ($img->image) {
-				Storage::delete('public/images/blog/' . $img->image);
+
+        // if ($request->hasFile('image')) {
+		// 	$file = $request->file('image');
+		// 	$fileName = time() . '.' . $file->getClientOriginalExtension();
+		// 	$file->storeAs('public/images/blog/', $fileName);
+		// 	if ($img->image) {
+		// 		Storage::delete('public/images/blog/' . $img->image);
+		// 	}
+		// } else {
+		// 	$fileName = $request->image;
+		// }
+
+        if( $file = $request->file('image') ) {
+
+            if ($img->image) {
+				Storage::delete('public' . $img->image);
 			}
-		} else {
-			$fileName = $request->image;
-		}
+
+            $path = 'blog/b';
+            $fileName = $this->file($file,$path,380,214);
+            
+        }
 
 		$blog = [
             'title' => $request->title,

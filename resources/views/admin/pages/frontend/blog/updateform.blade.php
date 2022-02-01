@@ -12,7 +12,7 @@
             <label for="image">Image</label>
             <input type="file" id="image" name="image" class="form-control">
             <div class="mt-2">
-                <img src="{{ asset('storage/images/blog') }}/{{ $blog->image }}" width="100"
+                <img src="{{ @App::make('url')->to('/').'/storage'.$blog->image }}" width="100"
                     class="img-fluid img-thumbnail">
 
             </div>
@@ -29,6 +29,6 @@
     </div>
 
         <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Add Blog</button>
+            <button class="btn btn-primary">Update Blog</button>
         </div>
 </form>
