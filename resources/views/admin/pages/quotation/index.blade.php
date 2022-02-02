@@ -28,7 +28,7 @@ Expense Quotation List
             </a>
             <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                 <li>
-                    <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
+                    <a href="{{ route('admin.quotations.create') }}" data-toggle="modal" data-target="#modalSubscriptionForm">
                         <i class="fa fa-plus"></i> Add Quotation </a>
                 </li>
                 <li>

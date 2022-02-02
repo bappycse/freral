@@ -22,7 +22,7 @@
                     <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions"></i></a>
                     <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                         <li>
-                            <a href="http://localhost/azanholesale/admin/purchases/add">
+                            <a href="{{ route('admin.purchase.create') }}">
                                 <i class="fa fa-plus-circle"></i> Add Purchase                            </a>
                         </li>
                         <li>
