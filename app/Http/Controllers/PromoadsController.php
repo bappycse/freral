@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\PromoAd;
+use App\Helper\File;
 
 class PromoadsController extends Controller
 {
+    use File;
     function __construct()
     {
          $this->middleware('permission:promo-list|promo-create|promo-edit|promo-delete', ['only' => ['index','show']]);
@@ -22,44 +24,21 @@ class PromoadsController extends Controller
         return view('admin.pages.settings.promoads.index',compact('promoads'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function create()
     {
         //
     }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function edit(Request $request)
     {
         
@@ -71,46 +50,54 @@ class PromoadsController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, $id)
     {
-        $fileName = '';
-        $titleImage = '';
-		$img = PromoAd::find($id);
-        if ($request->hasFile('image')) {
-			$file = $request->file('image');
-			$fileName = time() . '-i.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/offerproduct/', $fileName);
-			if ($img->image) {
-				Storage::delete('public/images/offerproduct/' . $img->image);
-			}
-		} else {
-			$fileName = $request->image;
-		}
+        
+        $fileName1 = '';
+        $fileName2 = '';
+        $oldData = PromoAd::find($id);
 
-        if ($request->hasFile('title_image')) {
-			$file = $request->file('title_image');
-			$titleImage = time() . '-t.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/offerproduct/', $titleImage);
-			if ($img->title_image) {
-				Storage::delete('public/images/offerproduct/' . $img->title_image);
-			}
-		} else {
-			$titleImage = $request->title_image;
-		}
+        if ($file = $request->file('image')) {
+
+            if ($oldData->image) {
+                Storage::delete('public' . $oldData->image);
+            }
+
+            if ($oldData->id==1 ||$oldData->id==2) {
+                $width=760;
+                $height=400;
+            } else {
+                $width=500;
+                $height=300;
+            }
+            
+            $path = 'offerproduct/p';
+            $fileName1 = $this->file($file, $path, $width, $height);
+            
+        } else {
+            $fileName1 = $oldData->image;
+        }
+
+        if ($file = $request->file('title_image')) {
+
+            if ($oldData->title_image) {
+                Storage::delete('public' . $oldData->title_image);
+            }
+
+            $path = 'offerproduct/p';
+            $fileName2 = $this->file($file, $path, 200, 200);
+        } else {
+            $fileName2 = $oldData->title_image;
+        }
+
 
 		$brandData = [
             'name' => $request->name,
             'url' => $request->url, 
             'short_description' => $request->short_description,  
-            'image' => $fileName,
-            'title_image' => $titleImage,
+            'image' => $fileName1,
+            'title_image' => $fileName2,
         ];
 
         // return $brandData;
@@ -119,12 +106,7 @@ class PromoadsController extends Controller
         return redirect()->route('admin.promo.index')->with('info','Promo Ads Updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+ 
     public function destroy($id)
     {
         //
