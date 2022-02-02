@@ -89,9 +89,9 @@ Brand List
                         </td>
                         <td class="">
                            <div class="text-center">
-                              <a href="{{ asset('storage/images/brand') }}/{{ $brand->logo }}"
+                              <a href="{{ @App::make('url')->to('/').'/storage'.$brand->logo }}"
                                  data-toggle="lightbox"><img
-                                 src="{{ asset('storage/images/brand') }}/{{ $brand->logo }}"
+                                 src="{{ @App::make('url')->to('/').'/storage'.$brand->logo }}"
                                  alt="" style="width:30px; height:30px;"></a>
                            </div>
                         </td>
