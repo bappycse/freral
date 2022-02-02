@@ -55,7 +55,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/test-query', [TestJoinQueryController::class, 'index']);
+Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 
 
