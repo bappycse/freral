@@ -144,7 +144,6 @@ class SaleController extends Controller
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
-            'payment_status' => $request->payment_status,
             // 'attachment' => $attachment,
 
             'order_date' => $request->order_date,

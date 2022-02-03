@@ -495,6 +495,11 @@
                                             class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Product</span>
                                     </a>
                                 </li>
+                                <li class="{{ request()->is('admin/report/item-report') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{route('admin.report.item_report')}}"> <i
+                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Item</span>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li id="reports_index">

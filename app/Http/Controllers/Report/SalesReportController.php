@@ -109,4 +109,21 @@ class SalesReportController extends Controller
         return  $product = ProductOrderItem::with('order')->where('product_id', $product_id)->get();
         return view('admin.pages.reports.sales.report-by-product');
     }
+
+    public function getItem()
+    {
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        return view('admin.pages.reports.sales.item-create', compact('warehouses'));
+    }
+
+    public function getItemReport(Request $request)
+    {
+        return $data = ProductOrder::with('order_items')
+            ->withFilters(
+                $request->start_date,
+                $request->end_date
+            )
+            ->get();
+        return view('admin.pages.reports.sales.report-by-item', compact('data'));
+    }
 }
