@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+
 class ProductOrder extends Model
 {
     use SoftDeletes, HasFactory;
-  
+
     protected $guarded = [];
 
     public function order_items(): HasMany
@@ -21,43 +22,65 @@ class ProductOrder extends Model
 
     public function user(): BelongsTo
     {
-       return $this->belongsTo(User::class,'biller_id');
+        return $this->belongsTo(User::class, 'biller_id');
     }
     public function customer(): BelongsTo
     {
-       return $this->belongsTo(Customer::class,'customer_id');
+        return $this->belongsTo(Customer::class, 'customer_id');
     }
     // public function product_order_details(): HasMany
     // {
     //     return $this->hasMany(ProductOrderItem::class);
     // }
-    public function wharehouse(): BelongsTo
+    public function warehouse(): BelongsTo
     {
-        return $this->belongsTo(Warehouse::class,'warehouse_id');
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
     public function area(): BelongsTo
     {
-        return $this->belongsTo(Area::class,'area_id');
+        return $this->belongsTo(Area::class, 'area_id');
     }
     public function district(): BelongsTo
     {
-        return $this->belongsTo(District::class,'district_id');
+        return $this->belongsTo(District::class, 'district_id');
     }
     public function division(): BelongsTo
     {
-        return $this->belongsTo(Division::class,'division_id');
+        return $this->belongsTo(Division::class, 'division_id');
     }
     public function country(): BelongsTo
     {
-        return $this->belongsTo(Country::class,'country_id');
+        return $this->belongsTo(Country::class, 'country_id');
     }
 
     public function tax_rate(): BelongsTo
     {
-        return $this->belongsTo(TaxRate::class,'tax_rate_id');
+        return $this->belongsTo(TaxRate::class, 'tax_rate_id');
     }
     public function product_delivery(): HasOne
     {
         return $this->hasOne(ProductDelivery::class);
+    }
+
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
+    {
+        // \Log::info($price);
+
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('order_date', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('order_date', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            })
+            ->when($order_status, function ($query) use ($order_status) {
+
+                $query->where('order_status', $order_status);
+            });
     }
 }

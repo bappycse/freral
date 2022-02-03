@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 
 class AreaController extends Controller
 {
-    
+
     function __construct()
     {
-         $this->middleware('permission:areas-list|areas-create|areas-edit|areas-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:areas-create', ['only' => ['create','store']]);
-         $this->middleware('permission:areas-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:areas-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:areas-list|areas-create|areas-edit|areas-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:areas-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:areas-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:areas-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -41,7 +41,7 @@ class AreaController extends Controller
      */
     public function store(Request $request)
     {
-        $this-> validate($request,[
+        $this->validate($request, [
             'district_id' => 'required',
             'name' => 'required',
         ]);
@@ -51,9 +51,9 @@ class AreaController extends Controller
             'name' => $request->name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
-        ]) ;
+        ]);
 
-        return redirect()->route('admin.areas.index')->with('success','Area Created successfully!');
+        return redirect()->route('admin.areas.index')->with('success', 'Area Created successfully!');
     }
 
     /**
@@ -79,7 +79,7 @@ class AreaController extends Controller
             $id = $request->id;
             $area = Area::find($id);
             $district = District::orderBy('id', 'ASC')->get();
-            $view = view('admin.pages.settings.location.area.updateform', compact('area','district'))->render();
+            $view = view('admin.pages.settings.location.area.updateform', compact('area', 'district'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -93,7 +93,7 @@ class AreaController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this-> validate($request,[
+        $this->validate($request, [
             'district_id' => 'required',
             'name' => 'required',
         ]);
@@ -103,10 +103,10 @@ class AreaController extends Controller
             'name' => $request->name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
-        ] ;
+        ];
         Area::where('id', $id)->update($areaData);
 
-        return redirect()->route('admin.areas.index')->with('info','Area Updated successfully!');
+        return redirect()->route('admin.areas.index')->with('info', 'Area Updated successfully!');
     }
 
     /**
