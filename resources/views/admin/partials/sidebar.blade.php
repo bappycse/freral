@@ -449,15 +449,15 @@
                             Reports </span> <span class="chevron closed"></span> </a>
                     <ul style="{{ request()->is('admin/report*')  ? 'display: block' : 'display: none' }}">
                             <li class="mm_reports">
-                                <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
+                                <a class="dropmenu" href="#"> <i class="fa fa-arrows-alt"></i> <span
                                         class="text"> Inventory Reports </span> <span class="chevron closed"></span> </a>
-                                <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                                <ul style="{{ request()->is('admin/report/inventory') || request()->is('admin/report/low_inventory')  ? 'display: block' : 'display: none' }}">
                                     <li id="reports_index" class="{{ request()->is('admin/report/inventory*') ? 'active' : '' }}">
-                                        <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-th-large"></i><span class="text"> Inventory Summery</span>
+                                        <a href="{{route('admin.inventory.index')}}"> <i class="fa fa-anchor"></i><span class="text"> Inventory Summery</span>
                                         </a>
                                     </li>
                                     <li id="reports_index" class="{{ request()->is('admin/report/low_inventory') ? 'active' : '' }}">
-                                        <a href="{{ route('admin.report.low.inventory') }}"> <i class="fa fa-th-large"></i><span class="text"> Low Inventory</span>
+                                        <a href="{{ route('admin.report.low.inventory') }}"> <i class="fa fa-balance-scale"></i><span class="text"> Low Inventory</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -466,7 +466,7 @@
                         <li class="mm_reports">
                             <a class="dropmenu" href="#"> <i class="fa fa-line-chart"></i> <span
                                     class="text"> Balance Reports </span> <span class="chevron closed"></span> </a>
-                            <ul style="{{ request()->is('admin/report*') ? 'display: block' : 'display: none' }}">
+                            <ul style="{{ request()->is('admin/report/income') || request()->is('admin/report/expense') ? 'display: block' : 'display: none' }}">
 
                                 <li class="{{ request()->is('admin/report/income') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.income') }}"> <i
@@ -480,7 +480,23 @@
                                 </li>
                             </ul>
                         </li>
+                        <li class="mm_reports">
+                            <a class="dropmenu" href="#"> <i class="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i> <span
+                                    class="text"> Sales Reports </span> <span class="chevron closed"></span> </a>
+                            <ul style="{{ request()->is('admin/report/sales-report/create')  || request()->is('admin/report/report_product') ? 'display: block' : 'display: none' }}">
 
+                                <li class="{{ request()->is('admin/report/sales-report/create') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.sales-report.create') }}"> <i
+                                            class="fa fa-calendar"></i> <span class="text">Report By Date Range</span>
+                                    </a>
+                                </li>
+                                <li class="{{ request()->is('admin/report/report_product') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
+                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Product</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                         <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
