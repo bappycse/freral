@@ -1,8 +1,9 @@
 <?php
 
 use App\Http\Controllers\Report\BalanceReportController;
+use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\Report\InventoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -17,11 +18,17 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/export/{warehouse}', [InventoryController::class, 'export'])->name('report.inventory.export');
     Route::get('/pdf/{warehouse}', [InventoryController::class, 'pdf'])->name('report.inventory.pdf');
     Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
-    // Low Inventory
+    // Low Inventory Report
     Route::get('/low_inventory', [InventoryController::class, 'low_inventory'])->name('report.low.inventory');
     Route::post('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.details');
     Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
     Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
+// Sale Report
+Route::resource('sales-report', SalesReportController::class);
+Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
+Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
+Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
+
     //     Route::resource('reports', ReportController::class);
     //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
     //     Route::get('/report/best_sellers', [ReportController::class, 'best_sellers'])->name('report.best_sellers');

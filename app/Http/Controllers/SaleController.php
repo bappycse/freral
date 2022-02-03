@@ -24,10 +24,10 @@ class SaleController extends Controller
     use ImageUpload;
     function __construct()
     {
-         $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:sales-create', ['only' => ['create','store']]);
-         $this->middleware('permission:sales-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:sales-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:sales-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -240,7 +240,7 @@ class SaleController extends Controller
             $request->session()->put('cart_product_list', $cart_product_list);
         }
 
-        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers','taxes'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes'));
     }
 
     /**
@@ -302,7 +302,7 @@ class SaleController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-       $product_order = [
+        $product_order = [
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
@@ -360,10 +360,10 @@ class SaleController extends Controller
         ProductOrder::find($id)->update($product_order);
         $product_order = ProductOrder::find($id);
         // return $created_order->order_items();
-       $product_order->order_items()->delete();
-       $product_order->order_items()->createMany($product_items);
+        $product_order->order_items()->delete();
+        $product_order->order_items()->createMany($product_items);
 
-        
+
 
         // foreach ($product_items as $item) {
         //     // return  $item['product_id'];
@@ -409,15 +409,13 @@ class SaleController extends Controller
     }
 
     public function generatePDF($id)
-    {
-        {
+    { {
             $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
-            view()->share('order_detail',$data);
-            $customPaper = array(0,0,1000.00,1000.80);
+            view()->share('order_detail', $data);
+            $customPaper = array(0, 0, 1000.00, 1000.80);
             $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
-        
+
             return $pdf->download('order_invoice.pdf');
         }
     }
-
 }
