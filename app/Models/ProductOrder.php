@@ -62,7 +62,7 @@ class ProductOrder extends Model
         return $this->hasOne(ProductDelivery::class);
     }
 
-    public function scopeWithFilters($query, $start_date, $end_date)
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
     {
         // \Log::info($price);
 
@@ -73,6 +73,14 @@ class ProductOrder extends Model
             ->when($end_date, function ($query) use ($end_date) {
 
                 $query->where('order_date', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            })
+            ->when($order_status, function ($query) use ($order_status) {
+
+                $query->where('order_status', $order_status);
             });
     }
 }

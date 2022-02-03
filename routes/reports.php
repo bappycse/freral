@@ -26,6 +26,8 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 // Sale Report
 Route::resource('sales-report', SalesReportController::class);
 Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
+// Route::get('/excel/{data}', [SalesReportController::class, 'excel'])->name('report.excel');
+Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
 Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
 Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
 

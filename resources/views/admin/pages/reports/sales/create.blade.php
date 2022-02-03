@@ -74,7 +74,7 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
                                     <select name="warehouse_id" id="warehouse_id" class="form-control">
-                                        <option value="">Select Warehouse</option>
+                                        <option value="">All</option>
                                         @foreach ($warehouse as $item)
                                         <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
@@ -83,8 +83,9 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="sale_type">Sale Type</label>
-                                    <select name="sale_type" id="sale_type" class="form-control">
+                                    <label data-error="wrong" data-success="right" for="order_status">Sale Type</label>
+                                    <select name="order_status" id="order_status" class="form-control">
+                                        <option value="">All</option>
                                         <option value="1">Pending</option>
                                         <option value="2">Complete</option>
                                         <option value="0">Cancel</option>
