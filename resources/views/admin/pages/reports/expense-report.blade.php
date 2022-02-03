@@ -31,7 +31,7 @@
                                     <i class="fa fa-plus"></i> Add/Update Expense Report by CSV </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
+                                <a href="{{ route('admin.report.expense.excel') }}" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
