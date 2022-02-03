@@ -9,6 +9,7 @@
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
                 <li class="active">Add Sales Report </li>
+                <button onClick="exportData()"> Excel</button>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -31,12 +32,13 @@
                                     <i class="fa fa-plus"></i> Add/Update Sales Report by CSV </a>
                             </li>
                             <li>
-                                {{-- <a href="{{ route('admin.report.inventory.export',$warehouse) }}" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Download to
-                                    Excel file </a> --}}
+                                <a href="" onClick="exportData()">
+                                    <i class="fa fa-file-excel-o"></i>
+                                    Excel file </a>
+
                             </li>
                             <li>
-                                {{-- <a href="{{ route('admin.report.inventory.pdf',$warehouse) }}" id="excel" data-action="export_excel">
+                                {{-- <a href="{{ route('admin.report.pdf') }}" data-action="export_excel">
                                     <i class="fa fa-file-pdf-o
                                     "></i> Download to
                                     Pdf file </a> --}}
@@ -61,55 +63,51 @@
 
 
                     <div class="row">
-                        {{ $data }}
-                        {{-- <table class="table table-bordered table-hover table-striped reports-table">
+                        <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th>Product SKU</th>
-                                    <th>Product Name</th>
-                                    <th>Brand</th>
-                                    <th>Color</th>
-                                    <th>Size</th>
+                                    <th>Order Id</th>
+                                    <th>Date</th>
                                     <th>Quantity</th>
-                                    <th>Cost Price</th>
+                                    <th>Warehouse</th>
+                                    <th>Sold By</th>
+                                    <th>Sold To</th>
+                                    <th>Subtotal</th>
+                                    <th>Discount</th>
+                                    <th>Shipping Charge</th>
+                                    <th>Tax</th>
                                     <th>Total</th>
+                                    <th>Payment Type</th>
                                 </tr>
                             </thead>
-                            @php
-                                $total_quantity = 0;
-                                $total_price = 0;
-                            @endphp
                             <tbody>
-                                @foreach ($products as $item)
-                        
+                                @foreach ($data as $item)
+
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->product->sku }}</td>
-                                        <td>{{ $item->product->name }}</td>
-                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                                        <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
-                                        <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                                        <td>{{ $item->quantity }}</td>
-                                        <td>{{ $item->product->cost_price }}</td>
-                                        <td>{{ $item->product->cost_price * $item->quantity }}</td>
+                                        <td>{{ $item->id }}</td>
+                                        <td>{{ $item->order_date }}</td>
+                                        <td>{{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}</td>
+                                        <td>{{ $item->wharehouse ? $item->wharehouse->name : '' }}</td>
+                                        <td>{{ Auth::user()->name }}</td>
+                                        <td>{{ $item->customer ? $item->customer->name : '' }}</td>
+                                        <td>{{ $item->sub_total }}</td>
+                                        <td>{{ $item->discounts }}</td>
+                                        <td>{{ $item->shipping_charge }}</td>
+                                        <td>{{ $item->taxes_value }}</td>
+                                        <td>{{ $item->grand_total }}</td>
+                                        <td>{{ $item->payment_status }}</td>
                                     </tr>
-                        
-                                    @php
-                                        $total_quantity += $item->quantity;
-                                        $total_price += $item->quantity * $item->product->cost_price;
-                                    @endphp
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7" class="text-right">Total:</th>
-                                    <th class="text-right">{{ $total_quantity }}</th>
-                                    <th class="text-right">{{ $total_price }}</th>
+
                                 </tr>
                             </tfoot>
-                        </table> --}}
-                        
+                        </table>
+
                         {{-- {{  $products->links()}} --}}
                     </div>
                     <br>
@@ -118,8 +116,31 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function exportData() {
+           
+
+            alert('export');
+
+            // $.ajax({
+            //     type: "get",
+            //     url: "{{ route('admin.income.getDataById') }}",
+            //     data: {
+            //         income_source,
+            //         income_source_id
+            //     },
+            //     dataType: "json",
+            //     success: function(response) {
+            //         // console.log(response.name);
+
+            //         $('#income_source_nameByid_' + inc + '').attr('value', response.name);
+
+            //     }
+            // });
+
+        }
+    </script>
     @push('scripts')
-        <script>
-        </script>
     @endpush
 @endsection

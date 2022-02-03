@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\SalesExport;
 use App\Http\Controllers\Controller;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SalesReportController extends Controller
 {
@@ -26,8 +28,8 @@ class SalesReportController extends Controller
      */
     public function create()
     {
-        $warehouse = Warehouse::orderBy('name','ASC')->get();
-        return view('admin.pages.reports.sales.create',compact('warehouse'));
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        return view('admin.pages.reports.sales.create', compact('warehouse'));
     }
 
     /**
@@ -88,16 +90,34 @@ class SalesReportController extends Controller
 
     public function getSalesReport(Request $request)
     {
-        $data = ProductOrder::where('warehouse_id',$request->warehouse_id)
-        ->where('order_status',$request->sale_type)
+        $warehouse = $request->warehouse_id;
+        $data = ProductOrder::with('order_items', 'wharehouse', 'customer')
             ->withFilters(
                 $request->start_date,
-                $request->end_date
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status
             )
             ->get();
-        return view('admin.pages.reports.sales.report-by-date', compact('data'));
+        return view('admin.pages.reports.sales.report-by-date', compact('data', 'warehouse'));
     }
+    public function excel(Request $request,$data)
+    {
 
+        return $data;
+      return  $data = ProductOrder::with('order_items', 'wharehouse', 'customer')
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )
+            ->get();
+
+
+
+        return Excel::download(new SalesExport($data), 'Sale Request.xlsx');
+    }
     public function getProductReport()
     {
         return view('admin.pages.reports.sales.search-by-product');
