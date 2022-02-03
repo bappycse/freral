@@ -98,11 +98,13 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$product->productImages[0]->image }}" data-toggle="lightbox">
+                                                <a href="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                    data-toggle="lightbox">
                                                     @if ($product->productImages)
 
-                                                    <img src="{{ @App::make('url')->to('/').'/storage'.$product->productImages[0]->image }}" alt="" style="width:30px; height:30px;">
-                                                    {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
+                                                        <img src="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                            alt="" style="width:30px; height:30px;">
+                                                        {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     @endif
                                                 </a>
                                             </div>
@@ -140,19 +142,24 @@
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.products.edit',$product->id) }}"
+                                                    <a href="{{ route('admin.products.edit', $product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
 
-                                                    <a class="" href="#" onclick="#">
+                                                    <a class="" href="#"  onclick="
+                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                    if(result){
+                                                    event.preventDefault();
+                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                    }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
-                                                    {{-- <form method="POST" id="delete-form-{{ $warehouse->id }}"
-                                 action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
-                                 {{ csrf_field() }}
-                                 <input type="hidden" name="_method" value="DELETE">
-                              </form> --}}
+                                                    <form method="POST" id="delete-form-{{ $product->id }}"
+                                                        action="{{ route('admin.products.destroy', [$product->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
                                                 </div>
                                             </div>
                                         </td>
@@ -183,39 +190,7 @@
 
                     <span id="details_content"></span>
 
-                    <div class="buttons">
-                        <div class="btn-group btn-group-justified">
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/print_barcodes/370"
-                                    class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
-                                    <i class="fa fa-print"></i>
-                                    <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/pdf/370" class="tip btn btn-primary"
-                                    title="" data-original-title="PDF">
-                                    <i class="fa fa-download"></i>
-                                    <span class="hidden-sm hidden-xs">PDF</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/edit/370"
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
-                                    <i class="fa fa-edit"></i>
-                                    <span class="hidden-sm hidden-xs">Edit</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-danger bpo" title=""
-                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                                    data-html="true" data-placement="top" data-original-title="<b>Delete Product</b>">
-                                    <i class="fa fa-trash-o"></i>
-                                    <span class="hidden-sm hidden-xs">Delete</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                    
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();
@@ -243,7 +218,7 @@
                 .done(function(data) {
 
                     $("#details_content").html(data.html);
-                    console.log(data);
+                    // console.log(data);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {

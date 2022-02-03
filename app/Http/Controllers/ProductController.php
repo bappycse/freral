@@ -26,18 +26,18 @@ class ProductController extends Controller
 {
     use ImageUpload;
     use File;
-    
+
     function __construct()
     {
-         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:products-create', ['only' => ['create','store']]);
-         $this->middleware('permission:products-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:products-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:products-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
 
-        $products = Product::with(['brand', 'categories', 'unit','productImages', 'productPrices' => function ($query) {
+        $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])->where('product_type', 1)->get();
         return view('admin.pages.product.index', compact('products'));
@@ -232,7 +232,7 @@ class ProductController extends Controller
                 $url_l = $this->file($value, $path2, 800, 800);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
-                
+
                 $img = [
                     'image' => $url_n,
                     'large_image' => $url_l,
@@ -398,7 +398,7 @@ class ProductController extends Controller
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
 
-       
+
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
             $path1 = 'product/normal-';
@@ -408,7 +408,7 @@ class ProductController extends Controller
 
             if ($product_model->productImages) {
                 foreach ($product_model->productImages as $olditem) {
-                    
+
                     Storage::delete('public' . $olditem->image);
                     Storage::delete('public' . $olditem->large_image);
                     Storage::delete('public' . $olditem->image_thumb);
@@ -422,7 +422,7 @@ class ProductController extends Controller
                 $url_l = $this->file($value, $path2, 800, 800);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
-                
+
                 $img = [
                     'image' => $url_n,
                     'large_image' => $url_l,
@@ -503,7 +503,24 @@ class ProductController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $product_model = Product::find($id);
+        if ($product_model->productImages) {
+
+            foreach ($product_model->productImages as $olditem) {
+
+                Storage::delete('public' . $olditem->image);
+                Storage::delete('public' . $olditem->large_image);
+                Storage::delete('public' . $olditem->image_thumb);
+                Storage::delete('public' . $olditem->image_thumb2);
+            }
+        }
+
+        $product_model->delete();
+        $product_model->categories()->detach();
+        $product_model->productPrices()->delete();
+        $product_model->productImages()->delete();
+
+        return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
 
     public function import_csv()
