@@ -24,7 +24,7 @@
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->order_date }}</td>
                 <td>{{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}</td>
-                <td>{{ $item->wharehouse ? $item->wharehouse->name : '' }}</td>
+                <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
                 <td>{{ Auth::user()->name }}</td>
                 <td>{{ $item->customer ? $item->customer->name : '' }}</td>
                 <td>{{ $item->sub_total }}</td>

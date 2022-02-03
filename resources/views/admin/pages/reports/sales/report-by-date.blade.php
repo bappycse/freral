@@ -9,7 +9,6 @@
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
                 <li class="active">Add Sales Report </li>
-                <button onClick="exportData()"> Excel</button>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -32,16 +31,15 @@
                                     <i class="fa fa-plus"></i> Add/Update Sales Report by CSV </a>
                             </li>
                             <li>
-                                <a href="" onClick="exportData()">
-                                    <i class="fa fa-file-excel-o"></i>
+                                <a href="{{ route('admin.report.excel') }}" data-action="export_excel">
+                                    <i class="fa fa-file-excel-o"></i> Download to
                                     Excel file </a>
-
                             </li>
                             <li>
-                                {{-- <a href="{{ route('admin.report.pdf') }}" data-action="export_excel">
+                                <a href="{{ route('admin.report.pdf') }}" data-action="export_excel">
                                     <i class="fa fa-file-pdf-o
                                     "></i> Download to
-                                    Pdf file </a> --}}
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -82,14 +80,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($data as $item)
-
+                                @forelse ($data as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->id }}</td>
                                         <td>{{ $item->order_date }}</td>
                                         <td>{{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}</td>
-                                        <td>{{ $item->wharehouse ? $item->wharehouse->name : '' }}</td>
+                                        <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
                                         <td>{{ Auth::user()->name }}</td>
                                         <td>{{ $item->customer ? $item->customer->name : '' }}</td>
                                         <td>{{ $item->sub_total }}</td>
@@ -99,8 +96,11 @@
                                         <td>{{ $item->grand_total }}</td>
                                         <td>{{ $item->payment_status }}</td>
                                     </tr>
-                                @endforeach
-                            </tbody>
+                                @empty
+                                    <tr>
+                                        <th class="text-center" colspan="13">Data Not Found</th>
+                                    </tr>
+                                @endforelse
                             <tfoot>
                                 <tr>
 
@@ -116,31 +116,8 @@
             </div>
         </div>
     </div>
-
-    <script>
-        function exportData() {
-           
-
-            alert('export');
-
-            // $.ajax({
-            //     type: "get",
-            //     url: "{{ route('admin.income.getDataById') }}",
-            //     data: {
-            //         income_source,
-            //         income_source_id
-            //     },
-            //     dataType: "json",
-            //     success: function(response) {
-            //         // console.log(response.name);
-
-            //         $('#income_source_nameByid_' + inc + '').attr('value', response.name);
-
-            //     }
-            // });
-
-        }
-    </script>
     @push('scripts')
+        <script>
+        </script>
     @endpush
 @endsection
