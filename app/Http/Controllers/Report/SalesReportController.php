@@ -8,6 +8,7 @@ use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use Maatwebsite\Excel\Facades\Excel;
 
 class SalesReportController extends Controller
@@ -91,7 +92,7 @@ class SalesReportController extends Controller
     public function getSalesReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'wharehouse', 'customer')
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -99,24 +100,21 @@ class SalesReportController extends Controller
                 $request->order_status
             )
             ->get();
+            $request->session()->put('sale_data',  $data);
+
         return view('admin.pages.reports.sales.report-by-date', compact('data', 'warehouse'));
     }
-    public function excel(Request $request,$data)
+    public function excel(Request $request)
     {
+        $data = $request->session()->get('sale_data');
 
-        return $data;
-      return  $data = ProductOrder::with('order_items', 'wharehouse', 'customer')
-            ->withFilters(
-                $request->start_date,
-                $request->end_date,
-                $request->warehouse_id,
-                $request->order_status
-            )
-            ->get();
+        return Excel::download(new SalesExport($data), 'Sale Report.xlsx');
+    }
 
-
-
-        return Excel::download(new SalesExport($data), 'Sale Request.xlsx');
+    public function pdf(Request $request)
+    {
+        $data = $request->session()->get('sale_data');
+        return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
     public function getProductReport()
     {

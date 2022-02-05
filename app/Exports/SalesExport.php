@@ -18,4 +18,12 @@ class SalesExport implements  FromView
         ]);
 
     }
+
+    public function pdf(): View
+    {
+        return view('admin.pages.reports.sales.pdf',[
+            'data' => $this->data
+        ]);
+
+    }
 }
