@@ -32,7 +32,7 @@ class ProductOrder extends Model
     // {
     //     return $this->hasMany(ProductOrderItem::class);
     // }
-    public function wharehouse(): BelongsTo
+    public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
