@@ -32,6 +32,8 @@ Route::get('/report_product', [SalesReportController::class, 'getProductReport']
 Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
 Route::get('/item-report', [SalesReportController::class, 'getItem'])->name('report.item_report');
 Route::post('/get_item', [SalesReportController::class, 'getItemReport'])->name('report.get_item');
+Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])->name('report.item_excel');
+Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])->name('report.item_pdf');
 
     //     Route::resource('reports', ReportController::class);
     //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');

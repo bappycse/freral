@@ -180,7 +180,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
+        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -409,7 +409,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     { {
-            $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
+            $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
             view()->share('order_detail', $data);
             $customPaper = array(0, 0, 1000.00, 1000.80);
             $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');

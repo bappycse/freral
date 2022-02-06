@@ -31,21 +31,19 @@
                                     <i class="fa fa-plus"></i> Add/Update Sales Report by CSV </a>
                             </li>
                             <li>
-                                {{-- <a href="{{ route('admin.report.inventory.export',$warehouse) }}" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Download to
-                                    Excel file </a> --}}
+                                <a href="{{ route('admin.report.item_excel') }}" data-action="export_excel">
+                                    <i class="fa fa-file-excel-o"></i> Download to Excel file </a>
+                                    
                             </li>
                             <li>
-                                {{-- <a href="{{ route('admin.report.inventory.pdf',$warehouse) }}" id="excel" data-action="export_excel">
+                                <a href="{{ route('admin.report.item_pdf') }}" data-action="export_excel">
                                     <i class="fa fa-file-pdf-o
-                                    "></i> Download to
-                                    Pdf file </a> --}}
+                                    "></i> Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
                                 <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Sales Report </a>
+                                    <i class="fa fa-trash-o"></i> Delete Sales Item Report </a>
                             </li>
                         </ul>
                     </li>
@@ -68,29 +66,40 @@
                                     <th>SL</th>
                                     <th>Order Item Id</th>
                                     <th>Date</th>
-                                    <th>Quantity</th>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
                                     <th>Warehouse</th>
-                                    <th>Sold By</th>
-                                    <th>Sold To</th>
-                                    <th>Subtotal</th>
+                                    <th>Color</th>
+                                    <th>Size</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
                                     <th>Discount</th>
-                                    <th>Shipping Charge</th>
                                     <th>Tax</th>
                                     <th>Total</th>
-                                    <th>Payment Type</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($data as $item)
-
+                                @forelse ($data as $item)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $item->id }}</td>
+                                    <td>{{ $item->created_at }}</td>
+                                    <td>{{ $item->product_name }}</td>
+                                    <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                    <td>{{ $item->order->warehouse ? $item->order->warehouse->name : '' }}</td>
+                                    <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
+                                    <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
+                                    <td>{{ $item->quantity }}</td>
+                                    <td>{{ $item->unit_price }}</td>
+                                    <td>{{ $item->total_discount }}</td>
+                                    <td>{{ $item->taxes_value }}</td>
+                                    <td>{{ $item->total_amount }}</td>
+                                </tr>
+                                @empty
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->id }}</td>
-                                        <td>{{ $item->order_date }}</td>
-                                        <td>{{ $item->order_items[0]->quantity }}</td>
-                                        <td>{{ $item->order_items[0]->quantity }}</td>
+                                        <th class="text-center" colspan="13">Data Not Found</th>
                                     </tr>
-                                @endforeach
+                                @endforelse
                             </tbody>
                             <tfoot>
                                 

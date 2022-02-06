@@ -74,6 +74,7 @@
                                     <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
                                     <select name="warehouse_id" id="warehouse_id" class="form-control">
                                         <option value="">Select Warehouse</option>
+                                        <option value="">All</option>
                                         @foreach ($warehouses as $item)
                                         <option value="{{ $item->id }}">{{ $item->name }}</option>
                                         @endforeach
