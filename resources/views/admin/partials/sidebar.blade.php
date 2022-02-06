@@ -483,7 +483,7 @@
                         <li class="mm_reports">
                             <a class="dropmenu" href="#"> <i class="fa fa-circle-o-notch fa-spin fa-3x fa-fw"></i> <span
                                     class="text"> Sales Reports </span> <span class="chevron closed"></span> </a>
-                            <ul style="{{ request()->is('admin/report/sales-report/create')  || request()->is('admin/report/report_product') || request()->is('admin.report.item_report') ? 'display: block' : 'display: none' }}">
+                            <ul style="{{ request()->is('admin/report/sales-report/create')  || request()->is('admin/report/report_product') || request()->is('admin/report/item-report') ? 'display: block' : 'display: none' }}">
 
                                 <li class="{{ request()->is('admin/report/sales-report/create') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.sales-report.create') }}"> <i
