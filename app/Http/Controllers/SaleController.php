@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SalesDetailsExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
@@ -17,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\Traits\ImageUpload;
+use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
 class SaleController extends Controller
@@ -180,7 +182,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        return $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -417,4 +419,43 @@ class SaleController extends Controller
             return $pdf->download('order_invoice.pdf');
         }
     }
+
+    public function salesSearch($id)
+    {
+        $warehouse = Warehouse::orderBy('id', 'ASC')->get();
+        return view('admin.pages.product.sales-search', compact('warehouse', 'id'));
+    }
+
+    public function saleDetails(Request $request)
+    {
+
+        $warehouse = $request->warehouse_id;
+        $product = $request->product_id;
+
+        return $data = ProductOrder::with(['order_items' => function ($query) use($product){
+            $query->where('product_id', $product);
+        }, 'warehouse'])
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status,
+            )
+            ->get();
+            $request->session()->put('sales_details_data',  $data);
+        return view('admin.pages.product.sales-details', compact('data', 'warehouse'));
+    }
+
+    public function salesDetailsExcel(Request $request)
+    {
+        $data = $request->session()->get('sales_details_data');
+        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.xlsx');
+    }
+
+    public function salesDetailsPdf(Request $request)
+    {
+        $data = $request->session()->get('sales_details_data');
+        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
 }

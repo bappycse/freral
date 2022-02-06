@@ -17,28 +17,68 @@
         </tr>
     </thead>
     <tbody>
-        @foreach ($data as $item)
-
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->id }}</td>
-                <td>{{ $item->created_at }}</td>
-                <td>{{ $item->product_name }}</td>
-                <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                <td>{{ $item->order->warehouse ? $item->order->warehouse->name : '' }}</td>
-                <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
-                <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                <td>{{ $item->quantity }}</td>
-                <td>{{ $item->unit_price }}</td>
-                <td>{{ $item->total_discount }}</td>
-                <td>{{ $item->taxes_value }}</td>
-                <td>{{ $item->total_amount }}</td>
-            </tr>
-        @endforeach
-    </tbody>
-    <tfoot>
+        @php
+        $quantity = NULL;
+        $unit_price = NULL;
+        $total_discount = NULL;
+        $tax = NULL;
+        $total_amount = NULL;
+    @endphp
+    @forelse ($data as $item)
+    <tr>
+        <td>{{ $loop->iteration }}</td>
+        <td>{{ $item->id }}</td>
+        <td>{{ $item->order_items[0]['created_at'] }}</td>
+        <td>{{ $item->order_items[0]['product_name'] }}</td>
+        <td>{{ $item->order_items[0]['product']->brand->brand_name }}</td>
+        <td>{{ $item->warehouse->name }}</td>
+        <td>{{ $item->order_items[0]['product']->productColor->name }}</td>
+        <td>{{ $item->order_items[0]['product']->productSize->name }}</td>
+        <td> 
+            {{ $item->order_items[0]['quantity'] }}
+            @php
+            $quantity += $item->order_items[0]['quantity'];
+            @endphp
+        </td>
+        <td>
+            {{ $item->order_items[0]['unit_price'] }}
+            @php
+            $unit_price += $item->order_items[0]['unit_price'];
+            @endphp
+        </td>
+        <td>
+            {{ $item->order_items[0]['total_discount'] }}
+            @php
+            $total_discount += $item->order_items[0]['total_discount'];
+            @endphp
+        </td>
+        <td>
+            {{ $item->order_items[0]['taxes_value'] }}
+            @php
+            $tax += $item->order_items[0]['taxes_value'];
+            @endphp
+        </td>
+        <td>
+            {{ $item->order_items[0]['total_amount'] }}
+            @php
+            $total_amount += $item->order_items[0]['total_amount'];
+            @endphp
+        </td>
+    </tr>
+    @empty
         <tr>
-            
+            <th class="text-center" colspan="13">Data Not Found</th>
         </tr>
-    </tfoot>
+    @endforelse
+</tbody>
+<tfoot>
+    <tr>
+        <th class="text-center" colspan="8">TOTAL</th>
+        <th>{{$quantity}}</th>
+        <th>{{$unit_price}}</th>
+        <th>{{$total_discount}}</th>
+        <th>{{$tax}}</th>
+        <th>{{$total_amount}}</th>
+    </tr>
+</tfoot>
 </table>

@@ -1,4 +1,8 @@
-@extends('admin.layouts.master') @section('title') Add Sales @endsection @section('content')
+@extends('admin.layouts.master') 
+@section('title') 
+Add Return 
+@endsection 
+@section('content')
 <div class="row">
     <div class="col-sm-12 col-md-12">
         <ul class="breadcrumb">
