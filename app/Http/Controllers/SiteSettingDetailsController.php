@@ -6,9 +6,12 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\SiteSetting;
 use App\Models\SiteSettingDetails;
+use App\Helper\File;
 
 class SiteSettingDetailsController extends Controller
 {
+    use File;
+
     function __construct()
     {
          $this->middleware('permission:sitesettings-list|sitesettings-create|sitesettings-edit|sitesettings-delete', ['only' => ['index','show']]);
@@ -88,28 +91,31 @@ class SiteSettingDetailsController extends Controller
     {
         $imageName = '';
         $iconName = '';
-		$ss = SiteSettingDetails::find($id);
-        if ($request->hasFile('image')) {
-			$file = $request->file('image');
-			$imageName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/setting/', $imageName);
-			if ($ss->image) {
-				Storage::delete('public/images/setting/' . $ss->image);
-			}
-		} else {
-			$imageName = $ss->image;
-		}
+        $oldData = SiteSettingDetails::find($id);
 
-        if ($request->hasFile('icon')) {
-			$file = $request->file('icon');
-			$iconName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/icon/', $iconName);
-			if ($ss->icon) {
-				Storage::delete('public/images/icon/' . $ss->icon);
-			}
-		} else {
-			$iconName = $ss->icon;
-		}
+        if ($file = $request->file('image')) {
+
+            if ($oldData->image) {
+                Storage::delete('public' . $oldData->image);
+            }
+
+            $path = 'setting/s';
+            $imageName = $this->file($file, $path, 200, 95);
+        } else {
+            $imageName = $oldData->image;
+        }
+
+        if ($file = $request->file('icon')) {
+
+            if ($oldData->icon) {
+                Storage::delete('public' . $oldData->icon);
+            }
+
+            $path = 'setting/s';
+            $iconName = $this->file($file, $path, 200, 95);
+        } else {
+            $iconName = $oldData->icon;
+        }
 
 		$siteData = [
             'title' => $request->title,
