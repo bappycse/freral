@@ -65,7 +65,7 @@ class ProductController extends Controller
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('id', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
         return view('admin.pages.product.create', compact(
@@ -344,7 +344,7 @@ class ProductController extends Controller
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('id', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
         return view('admin.pages.product.edit', compact(
@@ -481,8 +481,11 @@ class ProductController extends Controller
         $product_model = Product::find($id);
         $product_model->update($product);
 
-        $product_model->categories()->detach();
-        $product_model->categories()->attach($data['categories']);
+        if ($data['categories']) {
+
+            $product_model->categories()->detach();
+            $product_model->categories()->attach($data['categories']);
+        }
 
         $product_model->productPrices()->delete();
         $product_model->productPrices()->createMany($data['prices']);

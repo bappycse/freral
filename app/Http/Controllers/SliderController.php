@@ -43,7 +43,7 @@ class SliderController extends Controller
         
         if ($file = $request->file('photo')) {
             $path = 'slider/s';
-            $fileName = $this->file($file, $path, 1550, 400);
+            $fileName = $this->file($file, $path, 1920, 450);
         }
 
         $slider = [
@@ -96,7 +96,7 @@ class SliderController extends Controller
             }
 
             $path = 'slider/s';
-            $fileName = $this->file($file, $path, 1550, 400);
+            $fileName = $this->file($file, $path, 1920, 450);
 
         } else {
             $fileName = $request->photo;
