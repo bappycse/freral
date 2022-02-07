@@ -104,7 +104,7 @@ class SaleController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-        $product_order = [
+     return  $product_order = [
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
@@ -152,7 +152,7 @@ class SaleController extends Controller
             'sale_note' => $request->sale_note,
             'staff_note' => $request->staff_note,
 
-            // 'product_items' =>$product_items
+            'product_items' =>$product_items
 
 
         ];
@@ -429,21 +429,22 @@ class SaleController extends Controller
     public function saleDetails(Request $request)
     {
 
-        $warehouse = $request->warehouse_id;
-        $product = $request->product_id;
+        $product_id = $request->product_id;
 
-        return $data = ProductOrder::with(['order_items' => function ($query) use($product){
-            $query->where('product_id', $product);
-        }, 'warehouse'])
+        $data = ProductOrderItem::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize', 'productImages');
+        }])->where('product_id', $product_id)
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
                 $request->warehouse_id,
-                $request->order_status,
+                $request->status,
             )
             ->get();
-            $request->session()->put('sales_details_data',  $data);
-        return view('admin.pages.product.sales-details', compact('data', 'warehouse'));
+
+        $request->session()->put('sales_details_data',  $data);
+
+        return view('admin.pages.product.sales-details', compact('data'));
     }
 
     public function salesDetailsExcel(Request $request)
