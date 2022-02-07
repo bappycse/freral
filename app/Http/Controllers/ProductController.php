@@ -19,24 +19,25 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
 
 class ProductController extends Controller
 {
     use ImageUpload;
     use File;
-    
+
     function __construct()
     {
-         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:products-create', ['only' => ['create','store']]);
-         $this->middleware('permission:products-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:products-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:products-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
 
-        $products = Product::with(['brand', 'categories', 'unit','productImages', 'productPrices' => function ($query) {
+        $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])->where('product_type', 1)->get();
         return view('admin.pages.product.index', compact('products'));
@@ -64,7 +65,7 @@ class ProductController extends Controller
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('id', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
         return view('admin.pages.product.create', compact(
@@ -220,33 +221,29 @@ class ProductController extends Controller
 
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
-            $path = 'product/p';
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
-                $url = $this->file($value, $path, 300, 400);
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, 800, 800);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
                 $img = [
-                    'image' => $url,
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
                 ];
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
         }
-        // multiple image upload using uploadLocal trait//
-        // if ($request->hasfile('image')) {
-        //     $dt['img'] = $request->file('image');
-        //     $folder = 'images/product';
 
-        //     $gg = [];
-        //     foreach ($dt['img'] as $key => $value) {
-        //         $imageName = $this->uploadLocal($value, null, $folder);
-        //         $img = [
-        //             'image' => $imageName,
-        //         ];
-        //         array_push($gg, $img);
-        //     }
-        //     $data['images'] = $gg;
-        // }
 
         // Log::info($data);
 
@@ -347,7 +344,7 @@ class ProductController extends Controller
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('id', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
         return view('admin.pages.product.edit', compact(
@@ -374,6 +371,8 @@ class ProductController extends Controller
     {
         $sdata = $request->session()->get('product');
 
+        $product_model = Product::find($id);
+
         $data = $sdata;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
@@ -398,36 +397,42 @@ class ProductController extends Controller
             $folder = 'files';
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
+
+
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
-            $path = 'product/p';
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
+
+            if ($product_model->productImages) {
+                foreach ($product_model->productImages as $olditem) {
+
+                    Storage::delete('public' . $olditem->image);
+                    Storage::delete('public' . $olditem->large_image);
+                    Storage::delete('public' . $olditem->image_thumb);
+                    Storage::delete('public' . $olditem->image_thumb2);
+                }
+            }
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
-                $url = $this->file($value, $path, 300, 400);
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, 800, 800);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
                 $img = [
-                    'image' => $url,
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
                 ];
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
         }
-
-        // multiple image upload using ImageUpload trait//
-        // if ($request->hasfile('image')) {
-        //     $dt['img'] = $request->file('image');
-        //     $folder = 'images/product';
-
-        //     $gg = [];
-        //     foreach ($dt['img'] as $key => $value) {
-        //         $imageName = $this->uploadLocal($value, null, $folder);
-        //         $img = [
-        //             'image' => $imageName,
-        //         ];
-        //         array_push($gg, $img);
-        //     }
-        //     $data['images'] = $gg;
-        // }
 
         // Log::info($data);
 
@@ -476,8 +481,11 @@ class ProductController extends Controller
         $product_model = Product::find($id);
         $product_model->update($product);
 
-        $product_model->categories()->detach();
-        $product_model->categories()->attach($data['categories']);
+        if ($data['categories']) {
+
+            $product_model->categories()->detach();
+            $product_model->categories()->attach($data['categories']);
+        }
 
         $product_model->productPrices()->delete();
         $product_model->productPrices()->createMany($data['prices']);
@@ -498,7 +506,24 @@ class ProductController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $product_model = Product::find($id);
+        if ($product_model->productImages) {
+
+            foreach ($product_model->productImages as $olditem) {
+
+                Storage::delete('public' . $olditem->image);
+                Storage::delete('public' . $olditem->large_image);
+                Storage::delete('public' . $olditem->image_thumb);
+                Storage::delete('public' . $olditem->image_thumb2);
+            }
+        }
+
+        $product_model->delete();
+        $product_model->categories()->detach();
+        $product_model->productPrices()->delete();
+        $product_model->productImages()->delete();
+
+        return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
 
     public function import_csv()

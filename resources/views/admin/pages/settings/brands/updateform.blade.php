@@ -33,7 +33,7 @@
             <label for="logo">Logo</label>
             <input type="file" id="logo" name="logo" class="form-control">
             <div class="mt-2">
-                <img src="{{ asset('storage/images/brand') }}/{{ $brand->logo }}" width="100" class="img-fluid img-thumbnail">
+                <img src="{{ @App::make('url')->to('/').'/storage'.$brand->logo }}" width="100" class="img-fluid img-thumbnail">
                 
             </div>
         </div>

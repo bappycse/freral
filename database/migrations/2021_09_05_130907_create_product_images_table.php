@@ -19,6 +19,7 @@ class CreateProductImagesTable extends Migration
             $table->foreignId('product_color_id')->nullable()->constrained()->onDelete('cascade');
             $table->boolean('is_default')->default(0);
             $table->string('image')->nullable();
+            $table->string('large_image')->nullable();
             $table->text('image_alt_tag')->nullable();
             $table->longText('image_description')->nullable();
             $table->string('image_thumb')->nullable();
