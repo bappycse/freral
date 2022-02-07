@@ -441,7 +441,9 @@ class SaleController extends Controller
                 $request->order_status,
             )
             ->get();
-            $request->session()->put('sales_details_data',  $data);
+
+        $request->session()->put('sales_details_data',  $data);
+
         return view('admin.pages.product.sales-details', compact('data'));
     }
 

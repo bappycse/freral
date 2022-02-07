@@ -51,7 +51,16 @@
         <div class="col-xs-12">
             <div class="row">
                 <div class="col-xs-4 col-xs-offset-1">
-                    <img id="pr-image" src="{{asset('storage/images/product')}}/{{$data[0]['product']->productImages[0]->image}}" alt="Product-Image" width="300px" height="300px" >    
+                    @if ($data->isNotEmpty())
+                        @if ($data[0]->product->productImages[0]->image)
+                            <img src="{{ @App::make('url')->to('/').'/storage'.$data[0]->product->productImages[0]->image }}" alt="" style="width:300px; height:300px;">
+                        @else
+                            <img src="{{asset('admin/images')}}/female.png" alt="" style="width:300px; height:300px;">
+                        @endif
+                    @else
+                        <img src="" alt="No Images Found">
+                    @endif
+                        
                 <div id="multiimages" class="padding10">
                 <div class="clearfix"></div>
             </div>
@@ -73,12 +82,15 @@
                                 @forelse ($data as $item)
                                 <tr>
                                     <td>{{ $item->product_name }}</td>
-                                    <td>{{ $item->product->brand->brand_name }}</td>
-                                    <td>{{ $item->product->productColor->name }}</td>
-                                    <td>{{ $item->product->productSize->name }}</td>
+                                    <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                    <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
+                                    <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
                                 </tr>
                                 @empty
-                                    Product Price Not Found!
+                                <tr>
+                                    <th class="text-center" colspan="4">Product Not Found!</th>
+                                </tr>
+                                    
                                 @endforelse
                                 
                             </tbody>
