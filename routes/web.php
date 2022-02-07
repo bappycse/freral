@@ -55,7 +55,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/test-query', [TestJoinQueryController::class, 'index']);
+Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 
 
@@ -209,6 +209,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+        Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
+        Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
+        Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
+        Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
 
     });
 

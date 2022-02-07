@@ -6,41 +6,40 @@
         <div id="multiimages" class="padding10">
             <div class="clearfix"></div>
         </div>
-    </div>
-    <div class="col-xs-7">
-        <div class="table-responsive">
-            <table class="table table-borderless table-striped dfTable table-right-left">
-                <tbody>
-                    <tr>
-                        <td colspan="2" style="background-color:#FFF;"></td>
-                    </tr>
-                    <tr>
-                        <td style="width:30%;">Barcode &amp; QRcode</td>
-                        <td style="width:70%;">
-                            <img src="" alt=" 5028197880484" class="bcimg">
-                            <img src="" class="qrimg">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Type</td>
-                        <td>Standard</td>
-                    </tr>
-                    <tr>
-                        <td>Name</td>
-                        <td>{{ $result->name }}</td>
-                    </tr>
-                    <tr>
-                        <td>SKU</td>
-                        <td>{{ $result->sku }}</td>
-                    </tr>
-                    <tr>
-                        <td>Brand</td>
-                        <td>{{ $result->brand->brand_name }}</td>
-                    </tr>
-                    <tr>
-                        <td>Categories</td>
-                        <td>
-                            @forelse ($result->categories as $item)
+        <div class="col-xs-7">
+            <div class="table-responsive">
+                <table class="table table-borderless table-striped dfTable table-right-left">
+                    <tbody>
+                        <tr>
+                            <td colspan="2" style="background-color:#FFF;"></td>
+                        </tr>
+                        <tr>
+                            <td style="width:30%;">Barcode &amp; QRcode</td>
+                            <td style="width:70%;">
+                                <img src="" alt=" 5028197880484" class="bcimg">
+                                <img src="" class="qrimg">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Type</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>Name</td>
+                            <td>{{ $result->name }}</td>
+                        </tr>
+                        <tr>
+                            <td>SKU</td>
+                            <td>{{ $result->sku }}</td>
+                        </tr>
+                        <tr>
+                            <td>Brand</td>
+                            <td>{{ $result->brand ? $result->brand->brand_name : '' }}</td>
+                        </tr>
+                        <tr>
+                            <td>Categories</td>
+                            <td>
+                                @forelse ($result->categories as $item)
                                 @if ($item->parent)
                                     {{ $item->parent->name }},
                                 @endif

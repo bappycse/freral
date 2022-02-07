@@ -28,6 +28,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.details');
     Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
     Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
+<<<<<<< HEAD
     // Sale Report
     Route::resource('sales-report', SalesReportController::class);
     Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
@@ -35,6 +36,19 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
     Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
     Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
+=======
+// Sale Report
+Route::resource('sales-report', SalesReportController::class);
+Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
+Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
+Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
+Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
+Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
+Route::get('/item-report', [SalesReportController::class, 'getItem'])->name('report.item_report');
+Route::post('/get_item', [SalesReportController::class, 'getItemReport'])->name('report.get_item');
+Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])->name('report.item_excel');
+Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])->name('report.item_pdf');
+>>>>>>> 1d04d3746f2b0865fc918284e3cefadf4aea90c7
 
     //     Route::resource('reports', ReportController::class);
     //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
