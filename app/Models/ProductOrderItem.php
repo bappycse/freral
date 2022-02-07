@@ -22,7 +22,7 @@ class ProductOrderItem extends Model
         return $this->belongsTo(Product::class,'product_id');
     }
 
-    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {
         // \Log::info($price);
 
@@ -38,9 +38,9 @@ class ProductOrderItem extends Model
 
                 $query->where('warehouse_id', $warehouse_id);
             })
-            ->when($order_status, function ($query) use ($order_status) {
+            ->when($status, function ($query) use ($status) {
 
-                $query->where('order_status', $order_status);
+                $query->where('status', $status);
             });
     }
 
