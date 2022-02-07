@@ -429,12 +429,11 @@ class SaleController extends Controller
     public function saleDetails(Request $request)
     {
 
-        $warehouse = $request->warehouse_id;
-        $product = $request->product_id;
+        $product_id = $request->product_id;
 
-        return $data = ProductOrder::with(['order_items' => function ($query) use($product){
-            $query->where('product_id', $product);
-        }, 'warehouse'])
+        $data = ProductOrderItem::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize', 'productImages');
+        }])->where('product_id', $product_id)
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -443,7 +442,7 @@ class SaleController extends Controller
             )
             ->get();
             $request->session()->put('sales_details_data',  $data);
-        return view('admin.pages.product.sales-details', compact('data', 'warehouse'));
+        return view('admin.pages.product.sales-details', compact('data'));
     }
 
     public function salesDetailsExcel(Request $request)
