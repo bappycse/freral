@@ -463,14 +463,14 @@
                                 </span>
                             </div>
                             <div>
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                    style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                    style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                    style="width:50px; height:50px;">
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                    style="width:50px; height:50px;">
+                                @forelse ($product->productImages as $item)
+                                    <img src="{{ @App::make('url')->to('/') . '/storage' . $item->image }}" alt=""
+                                        style="width:50px; height:50px;">
+                                @empty
+
+                                    <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                        style="width:50px; height:50px;">
+                                @endforelse
                             </div>
 
                         </div>
