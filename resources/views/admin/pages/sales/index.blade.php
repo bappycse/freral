@@ -79,44 +79,80 @@ Sales List
                   <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
-                           <th style="width: 52px;">Date</th>
-                           <th style="width: 135px;">Reference No</th>
-                           <th style="width: 57px;">Biller</th>
-                           <th style="width: 98px;">Customer</th>
-                           <th style="width: 112px;">Sale Status</th>
-                           <th style="width: 116px;">Grand Total</th>
-                           <th style="width: 48px;">Paid</th>
-                           <th style="width: 80px;">Balance</th>
-                           <th style="width: 156px;">Payment Status</th>
+                           <th style="width: 400px;">Order Date</th>
+                           <th style="width: 650px;">Order ID</th>
+                           <th style="">Reference No</th>
+                           <th style="">Biller</th>
+                           <th style="">Customer Name</th>
+                           <th style="">Customer Phone</th>
+                           <th style=";">Customer Address</th>
+                           <th style=";">Warehouse</th>
+                           <th style="">Sale Status</th>
+                           <th style="">Quantity</th>
+                           <th style="">Grand Total</th>
+                           <th style="">Paid</th>
+                           <th style="">Balance</th>
+                           <th style="">Payment Status</th>
                            <th style="min-width: 30px; width: 24px; text-align: center;" ><i class="fa fa-chain"></i></th>
                            <th style="width: 78px; text-align: center;">Actions</th>
                         </tr>
                      </thead>
                      <tbody role="alert" aria-live="polite" aria-relevant="all">
-                        @forelse ($orders as $order)
+                        @forelse ($orders as $item)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
-                           <td >{{ $order->created_at }}</td>
-                           <td >{{  $order->reference_no }}</td>
-                           <td class="">
-                              @if ($order->user)
-                                  {{ $order->user->name }}
-                              @endif
+                           <td >
+                              @php
+                              $date = \Carbon\Carbon::parse($item->order_date); 
+                           @endphp
+                           {{ $date->format('d-m-Y') }}
                            </td>
-                           <td class="">{{ $order->customer->name }}</td>
+                           <td >
+                              @php
+                                 $extrastr = $item->id;
+                              if (strlen($item->id) < 6) {
+                              $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                } @endphp
+                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                           </td>
+                           <td >{{  $item->reference_no }}</td>
+                           <td class="">{{ Auth::user()->name }}</td>
+                           <td class="">{{ $item->customer->name }}</td>
+                           <td class="">{{ $item->customer->phone }}</td>
+                           <td class="">{{ $item->customer->customer_address->address}}</td>
+                           <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
-                              <div class="text-center"><span class="row_status label label-success">{{ $order->sale_status }}</span></div>
+                              <div class="text-center">
+                                 <span class="row_status label label-success">
+                                    @if ($item->order_status == 1)
+                                       {{ 'Pending' }}
+                                    @else
+                                    {{ 'Complete' }}
+                                    @endif
+                                 </span>
+                              </div>
+                           </td>
+                           <td>{{ $item->order_items[0]->quantity }}</td>
+                           <td class="">
+                              <div class="text-right">{{ $item->grand_total }}</div>
                            </td>
                            <td class="">
-                              <div class="text-right">{{ $order->grand_total }}</div>
-                           </td>
-                           <td class="">
-                              <div class="text-right">{{ $order->paid }}</div>
+                              <div class="text-right">{{ $item->paid }}</div>
                            </td>
                            <td class="">
                               <div class="text-right">0.00</div>
                            </td>
                            <td class="">
-                              <div class="text-center"><span class="payment_status label label-success">{{ $order->payment_status }}</span></div>
+                              <div class="text-center"><span class="payment_status label label-success">
+                                 @if ($item->payment_status == 1)
+                                    {{ 'Pending' }}
+                                    @elseif($item->payment_status == 2)
+                                    {{ 'Due' }}
+                                    @elseif($item->payment_status == 3)
+                                    {{ 'Partial' }}
+                                    @else
+                                    {{ 'Paid' }}
+                                 @endif
+                              </span></div>
                            </td>
                            <td class=""></td>
                            <td class="">
@@ -124,14 +160,14 @@ Sales List
                                  <div class="btn-group text-left">
                                     <button type="button" class="btn btn-default btn-xs btn-primary dropdown-toggle" data-toggle="dropdown">Actions <span class="caret"></span></button>
                                     <ul class="dropdown-menu pull-right" role="menu">
-                                       <li><a href="{{ route('admin.sales.view',$order->id) }}"><i class="fa fa-file-text-o"></i> Sale Details</a></li>
+                                       <li><a href="{{ route('admin.sales.view',$item->id) }}"><i class="fa fa-file-text-o"></i> Sale Details</a></li>
                                        <li><a href=""><i class="fa fa-plus-circle"></i> Duplicate Sale</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-money"></i> View Payments</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-money"></i> Add Payment</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-archive"></i> Packing List</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-truck"></i> Add Delivery</a></li>
-                                       <li><a href="{{ route('admin.sales.edit',$order->id) }}" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
-                                       <li><a href="{{ route('admin.sales.generatePDF',$order->id) }}"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
+                                       <li><a href="{{ route('admin.sales.edit',$item->id) }}" class="sledit"><i class="fa fa-edit"></i> Edit Sale</a></li>
+                                       <li><a href="{{ route('admin.sales.generatePDF',$item->id) }}"><i class="fa fa-file-pdf-o"></i> Download as PDF</a></li>
                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i class="fa fa-envelope"></i> Email Sale</a></li>
                                        <li><a href=""><i class="fa fa-angle-double-left"></i> Return Sale</a></li>
                                        <li><a href="#" class="po" title="<b>Delete Sale</b>" data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='/delete/6456'>Yes I'm sure</a> <button class='btn po-close'>No</button>" rel="popover"><i class="fa fa-trash-o"></i> Delete Sale</a></li>

@@ -31,9 +31,14 @@
                                     <i class="fa fa-plus"></i> Add/Update Expense Report by CSV </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
+                                <a href="{{ route('admin.report.expense.excel') }}" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('admin.report.expense.pdf') }}" id="excel" data-action="export_excel">
+                                    <i class="fa fa-file-pdf-o"></i> Export to
+                                    PDF file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -83,7 +88,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">  </label>
+                                    <label data-error="wrong" data-success="right" for="">&nbsp;&nbsp;&nbsp; </label>
                                     <button onClick="getReport()" class="btn btn-info btn-block">Search
                                     </button>
                                 </div>

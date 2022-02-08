@@ -902,7 +902,7 @@
                     customer_id: customer_id,
                 },
                 success: function(response) {
-                    alert(response);
+                    // alert(response);
                     if (response == 0) {
                         alert('ok');
                     } else {
@@ -1021,5 +1021,8 @@
         }
     }
 </script>
-
+@endpush
+@push('select2_scripts')
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    
 @endpush

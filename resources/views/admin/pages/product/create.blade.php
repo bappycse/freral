@@ -208,19 +208,19 @@
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
                                         <input class="form-control" type="number" min="1" name="quantity[]"
-                                            id="quantity_{{ $item->id }}" required>
+                                            id="quantity_{{ $item->id }}" value="0" required>
                                         <span id="quantity_{{ $item->id }}_error"></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
-                                        <input class="form-control" type="date" name="offer_start_date[]"
+                                        <input class="form-control" type="date" name="offer_start_date[]" value="{{ date('Y-m-d') }}"
                                             id="offer_start_date_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control" type="number" min="1" name="price[]"
+                                        <input class="form-control" type="number" min="1" name="price[]" value="0"
                                             id="price_{{ $item->id }}" required>
                                         <span id="price_{{ $item->id }}_error"></span>
 
@@ -230,13 +230,13 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                        <input class="form-control" type="date" name="offer_end_date[]"
+                                        <input class="form-control" type="date" name="offer_end_date[]" value="{{ date('Y-m-d') }}"
                                             id="offer_end_date_{{ $item->id }}">
 
                                     </div>
                                     <div class="col-md-6">
                                         <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                        <input class="form-control" type="number" min="1" name="offer_price[]"
+                                        <input class="form-control" type="number" min="1" name="offer_price[]" value="0"
                                             id="offer_price_{{ $item->id }}">
 
                                     </div>
@@ -248,36 +248,36 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                        <input class="form-control" type="number" min="1" name="tier_price_one[]" value="0"
                                             id="tier_price_one_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]" value="0"
                                             id="tier_quantity_one_{{ $item->id }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                        <input class="form-control" type="number" min="1" name="tier_price_two[]" value="0"
                                             id="tier_price_two_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]" value="0"
                                             id="tier_quantity_two_{{ $item->id }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                        <input class="form-control" type="number" min="1" name="tier_price_three[]" value="0"
                                             id="tier_price_three_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]" value="0"
                                             id="tier_quantity_three_{{ $item->id }}">
                                     </div>
                                 </div>
@@ -301,7 +301,6 @@
                         <div class="col-md-6">
                             <label for="unit">Product Unit</label>
                             <select class="form-control" name="product_unit_id" id="unit" required>
-                                <option value="">Select One</option>
 
                                 @forelse ($product_units as $item)
                                     <option value="{{ $item->id }}">{{ $item->name }}</option>

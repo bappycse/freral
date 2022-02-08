@@ -6,9 +6,12 @@ use App\Models\Brand;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
 
 class BrandController extends Controller
 {
+    use File;
+    
     function __construct()
     {
          $this->middleware('permission:brands-list|brands-create|brands-edit|brands-delete', ['only' => ['index','show']]);
@@ -22,23 +25,14 @@ class BrandController extends Controller
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
     public function create()
     {
         // $brands = Brand::all();
         // return view('admin.pages.settings.brands.create', compact('brands'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
 
@@ -49,9 +43,10 @@ class BrandController extends Controller
             'logo_description' => 'required',
             'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        $file = $request->file('logo');
-		$fileName = time() . '.' . $file->getClientOriginalExtension();
-		$file->storeAs('public/images/brand/', $fileName);
+        if ($file = $request->file('logo')) {
+            $path = 'brand/b';
+            $fileName = $this->file($file, $path, 200, 95);
+        }
 
 		$brandData = [
             // 'code' => $request->code,
@@ -68,12 +63,7 @@ class BrandController extends Controller
         // return $request->all();
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function show($id)
     {
         //
@@ -101,17 +91,19 @@ class BrandController extends Controller
         ]);
 
         $fileName = '';
-		$img = Brand::find($id);
-        if ($request->hasFile('logo')) {
-			$file = $request->file('logo');
-			$fileName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/brand/', $fileName);
-			if ($img->logo) {
-				Storage::delete('public/images/brand/' . $img->logo);
-			}
-		} else {
-			$fileName = $request->logo;
-		}
+        $oldData = Brand::find($id);
+
+        if ($file = $request->file('logo')) {
+
+            if ($oldData->logo) {
+                Storage::delete('public' . $oldData->logo);
+            }
+
+            $path = 'brand/b';
+            $fileName = $this->file($file, $path, 200, 95);
+        } else {
+            $fileName = $oldData->logo;
+        }
 
 		$brandData = [
             // 'code' => $request->code,
@@ -132,7 +124,7 @@ class BrandController extends Controller
     {
 		$brand = Brand::find($id);
 		if ($brand->logo) {
-			Storage::delete('public/images/brand/' . $brand->logo);
+			Storage::delete('public' . $brand->logo);
 		}
         Brand::destroy($id);
         return redirect()->back()->with('error','Brand Deleted successfully!');

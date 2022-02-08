@@ -36,7 +36,6 @@ class ExpenseController extends Controller
             'expense_date' => 'required',
             'warehouse_id' => 'required',
             'expense_source' => 'required',
-            'expense_name_id' => 'required',
             'transection_type' => 'required',
             'expense_des' => 'required',
             'expense_amount' => 'required',

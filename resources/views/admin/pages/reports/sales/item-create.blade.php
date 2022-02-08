@@ -57,8 +57,8 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="sale_item_type">Sales Item Type</label>
-                                    <select name="sale_item_type" id="sale_item_type" class="form-control">
+                                    <label data-error="wrong" data-success="right" for="order_status">Sales Item Type</label>
+                                    <select name="order_status" id="order_status" class="form-control">
                                         <option value="1">Pending</option>
                                         <option value="2">Complete</option>
                                         <option value="0">Cancel</option>

@@ -54,7 +54,7 @@
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
                             <select class="form-control" name="product_type" id="product_type" required>
-                                <option value="1">Single</option>
+                                <option value="2">Group</option>
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" value="{{ $product->name }}"

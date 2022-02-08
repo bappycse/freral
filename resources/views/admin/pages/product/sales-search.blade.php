@@ -28,7 +28,7 @@
 
 
                     <div class="row">
-                        <form action="{{route('admin.sales.sales_details')}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{route('admin.sales.sales_details')}}" method="POST" enctype="multipart/form-data" onsubmit="return onFormSubmit(this);">
                             
                             @csrf
                             {{-- {{$id}} --}}
@@ -58,8 +58,8 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="sale_details_type">Sales Details Type</label>
-                                    <select name="sale_details_type" id="sale_details_type" class="form-control">
+                                    <label data-error="wrong" data-success="right" for="status">Sales Details Type</label>
+                                    <select name="status" id="status" class="form-control">
                                         <option value="1">Pending</option>
                                         <option value="2">Complete</option>
                                         <option value="0">Cancel</option>

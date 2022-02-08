@@ -53,17 +53,18 @@
                 <div class="col-xs-4 col-xs-offset-1">
                     @if ($data->isNotEmpty())
                         @if ($data[0]->product->productImages[0]->image)
-                            <img src="{{ @App::make('url')->to('/').'/storage'.$data[0]->product->productImages[0]->image }}" alt="" style="width:300px; height:300px;">
+                            <img src="{{ @App::make('url')->to('/') . '/storage' . $data[0]->product->productImages[0]->image }}"
+                                alt="" style="width:300px; height:300px;">
                         @else
-                            <img src="{{asset('admin/images')}}/female.png" alt="" style="width:300px; height:300px;">
+                            <img src="{{ asset('admin/images') }}/female.png" alt="" style="width:300px; height:300px;">
                         @endif
                     @else
                         <img src="" alt="No Images Found">
                     @endif
-                        
-                <div id="multiimages" class="padding10">
-                <div class="clearfix"></div>
-            </div>
+
+                    <div class="padding10">
+                        <div class="clearfix"></div>
+                    </div>
                 </div>
                 <div class="col-xs-6">
 
@@ -80,24 +81,26 @@
                             </thead>
                             <tbody>
                                 @forelse ($data as $item)
-                                <tr>
-                                    <td>{{ $item->product_name }}</td>
-                                    <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                                    <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
-                                    <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                                </tr>
+                                    <tr>
+                                        <td>{{ $item->product_name }}</td>
+                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                        <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                        </td>
+                                        <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                                        </td>
+                                    </tr>
                                 @empty
-                                <tr>
-                                    <th class="text-center" colspan="4">Product Not Found!</th>
-                                </tr>
-                                    
+                                    <tr>
+                                        <th class="text-center" colspan="4">Product Not Found!</th>
+                                    </tr>
+
                                 @endforelse
-                                
+
                             </tbody>
                         </table>
                     </div>
                 </div>
-               
+
             </div>
         </div>
         <div class="box-content">
@@ -127,60 +130,60 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $quantity = NULL;
-                                    $cost_price = NULL;
-                                    $unit_price = NULL;
-                                    $discount = NULL;
-                                    $grand_total_cost = NULL;
-                                    $grand_total_sale = NULL;
+                                    $quantity = null;
+                                    $cost_price = null;
+                                    $unit_price = null;
+                                    $discount = null;
+                                    $grand_total_cost = null;
+                                    $grand_total_sale = null;
                                 @endphp
                                 @forelse ($data as $item)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->created_at }}</td>
-                                    <td>{{ $item->id }}</td>
-                                    <td>{{ $item->order->warehouse->name }}</td>
-                                    <td>
-                                        {{ $item->quantity }}
-                                        @php
-                                            $quantity += $item->quantity
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->cost_price }}
-                                        @php
-                                            $cost_price += $item->cost_price
-                                        @endphp
-                                    </td>
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->created_at }}</td>
+                                        <td>{{ $item->id }}</td>
+                                        <td>{{ $item->order->warehouse->name }}</td>
+                                        <td>
+                                            {{ $item->quantity }}
+                                            @php
+                                                $quantity += $item->quantity;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->cost_price }}
+                                            @php
+                                                $cost_price += $item->cost_price;
+                                            @endphp
+                                        </td>
 
-                                    <td>
-                                        {{ $item->unit_price }}
-                                        @php
-                                            $unit_price += $item->unit_price
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->total_discount }}
-                                        @php
-                                            $discount += $item->total_discount
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        @php
-                                        $total_cost_price = $item->quantity * $item->cost_price;
-                                        $grand_total_cost += $total_cost_price;
-                                        @endphp
-                                        {{ $total_cost_price }}
-                                    </td>
-                                    <td>
-                                        @php
-                                        $total_sale_price = ($item->unit_price - $item->total_discount)*$item->quantity;
-                                        $grand_total_sale += $total_sale_price;
-                                        @endphp
-                                        {{ $total_sale_price }}
-                                    </td>
-                                    
-                                </tr>
+                                        <td>
+                                            {{ $item->unit_price }}
+                                            @php
+                                                $unit_price += $item->unit_price;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->total_discount }}
+                                            @php
+                                                $discount += $item->total_discount;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            @php
+                                                $total_cost_price = $item->quantity * $item->cost_price;
+                                                $grand_total_cost += $total_cost_price;
+                                            @endphp
+                                            {{ $total_cost_price }}
+                                        </td>
+                                        <td>
+                                            @php
+                                                $total_sale_price = ($item->unit_price - $item->total_discount) * $item->quantity;
+                                                $grand_total_sale += $total_sale_price;
+                                            @endphp
+                                            {{ $total_sale_price }}
+                                        </td>
+
+                                    </tr>
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
@@ -199,8 +202,8 @@
                                 </tr>
                             </tfoot>
                         </table>
-                        
-                         {{-- {{  $products->links()}} --}}
+
+                        {{-- {{  $products->links()}} --}}
                     </div>
                     <br>
 
@@ -210,6 +213,9 @@
     </div>
     @push('scripts')
         <script>
+            //         if ( window.history.replaceState ) {
+            //     window.history.replaceState( null, null, window.location.href );
+            // }
         </script>
     @endpush
 @endsection
