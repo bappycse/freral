@@ -23,7 +23,7 @@ class TransferController extends Controller
     }
     public function index()
     {
-        $transfers = Transfer::all();
+        $transfers = Transfer::with('transfer_items')->orderBy('id', 'DESC')->get();
         return view('admin.pages.transfers.index', compact('transfers'));
     }
 

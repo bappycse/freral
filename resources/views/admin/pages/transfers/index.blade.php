@@ -84,7 +84,7 @@
                                             <td>{{ $transfer->warehouse->name}}</td>
                                             <td>{{ $transfer->toWarehouse->name}}</td>
                                             <td>
-                                                <div class="text-right">{{ $transfer->unit_quantity }}</div>
+                                                <div class="text-right">{{ $transfer->transfer_items[0]->unit_quantity }}</div>
                                             </td>
                                             <td class="">
                                                 <div class="text-center"><span
