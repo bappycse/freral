@@ -16,6 +16,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/getsubcate', [ProductController::class, 'getSubCategories'])->name('product.getsubcate');
     Route::get('/product/import_csv', [ProductController::class, 'import_csv'])->name('product.import_csv');
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');
+    Route::get('/filtered-products', [ProductController::class, 'byFilter'])->name('product.filter');
 
     Route::group(['prefix' => 'product'], function () {
         Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
