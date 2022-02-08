@@ -106,13 +106,8 @@ Brand List
                                  class="fa fa-print"></i>
                               </a>
                               <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
-<<<<<<< HEAD
-                                 data-target="#modalEditForm" class="tip"
-                                 data-original-title="Edit Brand"><i class="fa fa-edit"></i>
-=======
                                  data-target="#modalEditBrandForm" class="tip"
                                  data-original-title="Edit Category"><i class="fa fa-edit"></i>
->>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
                               </a>
                               <a class="" href="#" onclick="
                                  var result = confirm('Are you sure you want to delete this record?');
@@ -140,11 +135,7 @@ Brand List
 </div>
 
 {{-- Start Insert Modal --}}
-<<<<<<< HEAD
-<div class="modal fade" id="modalBrandsForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-=======
 <div class="modal fade" id="addBrandModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
->>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
    aria-hidden="true">
    <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -175,7 +166,7 @@ Brand List
                </div>
                <div class="md-form mb-4">
                   <label data-error="wrong" data-success="right" for="logo_description">Description</label>
-                  <textarea name="logo_description" id="logo_description" cols="30" rows="10"></textarea>
+                  <textarea name="logo_description" id="logo_description" cols="30" rows="10" style="width: 565px; height: 148px;"></textarea>
               </div>
                <div class="md-form mb-4">
                   {{-- <label data-error="wrong" data-success="right" for="form2">Image</label>
@@ -209,11 +200,7 @@ Brand List
          </div>
 
          {{-- Start Update Modal --}}
-<<<<<<< HEAD
-         <div id="BrandUpdateFormModal">
-=======
          <div id="UpdateBrandFormModal">
->>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
          </div>
 
          {{-- End Update Modal --}}
@@ -242,11 +229,7 @@ Brand List
                // $("#show_image").html(
                //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
    
-<<<<<<< HEAD
-               $("#BrandUpdateFormModal").html(data.html);
-=======
                $("#UpdateBrandFormModal").html(data.html);
->>>>>>> 233a1305556dd8abe6a13a7af009b31792356cbf
                console.log(data);
    
            })

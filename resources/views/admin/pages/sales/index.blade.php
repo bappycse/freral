@@ -76,6 +76,26 @@ Sales List
             <p class="introtext">Please use the table below to navigate or filter the results. You can download the table as excel and pdf.</p>
             <div class="table-responsive">
                <div>
+                  <div>
+                     <div class="text-left" >
+                        <select name="per_page" id="per_page" onChange="getDataWithFilter()">
+                           <option value="">Select One</option>
+                           <option value="10">10</option>
+                           <option value="20">20</option>
+                           <option value="50">50</option>
+                           <option value="100">100</option>
+                        </select>
+                     </div>
+                     <div class="text-right">
+                        <select name="column_name" id="column_name">
+                           <option value="id">Order Id</option>
+                           <option value="phone">Phone</option>
+                           <option value="reference_no">Reference No</option>
+               </select>
+                        <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
+                           placeholder="Search by Name or SKU">
+                  </div>
+               </div>
                   <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
@@ -97,14 +117,14 @@ Sales List
                            <th style="width: 78px; text-align: center;">Actions</th>
                         </tr>
                      </thead>
-                     <tbody role="alert" aria-live="polite" aria-relevant="all">
+                     <tbody id="tbody">
                         @forelse ($orders as $item)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
                            <td >
                               @php
                               $date = \Carbon\Carbon::parse($item->order_date); 
                            @endphp
-                           {{ $date->format('d-m-Y') }}
+                           {{ $date->format('Y-m-d') }}
                            </td>
                            <td >
                               @php
@@ -116,9 +136,9 @@ Sales List
                            </td>
                            <td >{{  $item->reference_no }}</td>
                            <td class="">{{ Auth::user()->name }}</td>
-                           <td class="">{{ $item->customer->name }}</td>
-                           <td class="">{{ $item->customer->phone }}</td>
-                           <td class="">{{ $item->customer->customer_address->address}}</td>
+                           <td class="">{{ $item->name }}</td>
+                           <td class="">{{ $item->phone }}</td>
+                           <td class="">{{ $item->address}}</td>
                            <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">
@@ -177,7 +197,7 @@ Sales List
                            </td>
                         </tr>
                         @empty
-                            
+                        
                         @endforelse
 
                      </tbody>
@@ -192,5 +212,32 @@ Sales List
 
 
 @push('scripts')
-    
+    <script>
+       function getDataWithFilter() {
+            per_page = $("#per_page").val();
+            column_name = $("#column_name").val();
+            keyword = $("#keyword").val();
+            
+            $.ajax({
+                    url: '{{ URL::route('admin.sale.filter') }}',
+                    type: 'GET',
+                    data: {
+                        per_page: per_page,
+                        keyword: keyword,
+                        column_name: column_name,
+                    },
+
+                })
+                
+                .done(function(data) {
+
+                    $("#tbody").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
 @endpush

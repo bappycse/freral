@@ -33,10 +33,25 @@ class SaleController extends Controller
     }
     public function index()
     {
+        $per_page = \Request::get('per_page') ?: 20;
         $orders = ProductOrder::with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
-        }])->get();
+        }]) ->paginate($per_page);
         return view('admin.pages.sales.index', compact('orders'));
+    }
+
+    public function byFilter(Request $request)
+    {
+        $per_page = $request->per_page ?: 20;
+
+        $orders = ProductOrder::with(['order_items', 'customer' => function ($query) {
+            $query->with('customer_address');
+        }])
+            ->withSaleFilters($request->keyword, $request->column_name)
+            ->paginate($per_page);
+
+        $view = view('admin.pages.sales.sale-filtered-list', compact('orders'))->render();
+        return response()->json(['html' => $view]);
     }
 
     /**
