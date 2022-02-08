@@ -850,6 +850,8 @@
 </div>
 </div>
 @endsection
+
+
 @push('scripts')
 <script>
     $("#customer_id").select2();

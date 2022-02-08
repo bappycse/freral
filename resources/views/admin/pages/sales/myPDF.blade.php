@@ -38,10 +38,10 @@
 
                     <div class="col-xs-4">
                         <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-                        @if ($order_detail->wharehouse)
+                        @if ($order_detail->warehouse)
                             <div class="col-xs-10">
-                                <h2 class="">{{ $order_detail->wharehouse->name }}</h2>
-                                {!! $order_detail->wharehouse->address !!}
+                                <h2 class="">{{ $order_detail->warehouse->name }}</h2>
+                                {!! $order_detail->warehouse->address !!}
                                 <br>
                             </div>
                         @endif

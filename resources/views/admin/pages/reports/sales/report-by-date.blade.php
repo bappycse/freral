@@ -67,34 +67,72 @@
                                     <th>SL</th>
                                     <th>Order Id</th>
                                     <th>Date</th>
-                                    <th>Quantity</th>
                                     <th>Warehouse</th>
                                     <th>Sold By</th>
                                     <th>Sold To</th>
+                                    <th>Payment Type</th>
+                                    <th>Quantity</th>
                                     <th>Subtotal</th>
                                     <th>Discount</th>
                                     <th>Shipping Charge</th>
                                     <th>Tax</th>
                                     <th>Total</th>
-                                    <th>Payment Type</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                @php
+                                    $sub_total = NULL;
+                                    $quantity = NULL;
+                                    $discounts = NULL;
+                                    $shipping_charge = NULL;
+                                    $tax = NULL;
+                                    $grand_total = NULL;
+                                @endphp
                                 @forelse ($data as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->id }}</td>
                                         <td>{{ $item->order_date }}</td>
-                                        <td>{{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}</td>
                                         <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
                                         <td>{{ Auth::user()->name }}</td>
                                         <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                        <td>{{ $item->sub_total }}</td>
-                                        <td>{{ $item->discounts }}</td>
-                                        <td>{{ $item->shipping_charge }}</td>
-                                        <td>{{ $item->taxes_value }}</td>
-                                        <td>{{ $item->grand_total }}</td>
                                         <td>{{ $item->payment_status }}</td>
+                                        <td>
+                                            {{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}
+                                            @php
+                                                $quantity += $item->order_items[0]['quantity'];
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->sub_total }}
+                                            @php
+                                                $sub_total += $item->sub_total;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->discounts }}
+                                            @php
+                                                $discounts += $item->discounts;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->shipping_charge }}
+                                            @php
+                                                $shipping_charge += $item->shipping_charge;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->taxes_value }}
+                                            @php
+                                                $tax += $item->taxes_value;
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            {{ $item->grand_total }}
+                                            @php
+                                                $grand_total += $item->grand_total;
+                                            @endphp
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -103,7 +141,13 @@
                                 @endforelse
                             <tfoot>
                                 <tr>
-
+                                    <th colspan="7">TOTAL</th>
+                                    <th>{{$quantity}}</th>
+                                    <th>{{$sub_total}}</th>
+                                    <th>{{$discounts}}</th>
+                                    <th>{{$shipping_charge}}</th>
+                                    <th>{{$tax}}</th>
+                                    <th>{{$grand_total}}</th>
                                 </tr>
                             </tfoot>
                         </table>

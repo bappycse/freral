@@ -27,7 +27,7 @@ Add Purchase
       <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-tasks tip"
               data-placement="left" title="" data-original-title="Actions"></i></a>
       <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-          <li><a href=""><i class="fa fa-plus"></i>Add Purchase</a>
+          <li><a href="{{route('admin.purchase.create')}}"><i class="fa fa-plus"></i>Add Purchase</a>
           </li>
           <li><a href="#" id="excel" data-action="export_excel"><i class="fa fa-file-excel-o"></i> Export to Excel file </a>
           </li>

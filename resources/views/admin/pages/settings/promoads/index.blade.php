@@ -62,9 +62,9 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/offerproduct') }}/{{ $promoad->image }}"
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$promoad->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/offerproduct') }}/{{ $promoad->image }}"
+                                                        src="{{ @App::make('url')->to('/').'/storage'.$promoad->image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
@@ -76,9 +76,9 @@
                                                 
                                           
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/offerproduct') }}/{{ $promoad->title_image }}"
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$promoad->title_image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/offerproduct') }}/{{ $promoad->title_image }}"
+                                                        src="{{ @App::make('url')->to('/').'/storage'.$promoad->title_image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                             @endif

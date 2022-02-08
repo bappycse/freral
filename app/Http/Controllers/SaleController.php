@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SalesDetailsExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
@@ -17,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\Traits\ImageUpload;
+use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
 class SaleController extends Controller
@@ -24,10 +26,10 @@ class SaleController extends Controller
     use ImageUpload;
     function __construct()
     {
-        $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:sales-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:sales-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
+         $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:sales-create', ['only' => ['create','store','salesAdd']]);
+         $this->middleware('permission:sales-edit', ['only' => ['edit','update','salesAdd']]);
+         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -102,7 +104,7 @@ class SaleController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-        $product_order = [
+     return   $product_order = [
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
@@ -144,14 +146,13 @@ class SaleController extends Controller
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
-            'payment_status' => $request->payment_status,
             // 'attachment' => $attachment,
 
             'order_date' => $request->order_date,
             'sale_note' => $request->sale_note,
             'staff_note' => $request->staff_note,
 
-            // 'product_items' =>$product_items
+            'product_items' =>$product_items
 
 
         ];
@@ -181,7 +182,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
+        return $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -410,7 +411,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     { {
-            $data =  ProductOrder::with('order_items', 'area', 'district', 'wharehouse')->find($id);
+            $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
             view()->share('order_detail', $data);
             $customPaper = array(0, 0, 1000.00, 1000.80);
             $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
@@ -418,4 +419,44 @@ class SaleController extends Controller
             return $pdf->download('order_invoice.pdf');
         }
     }
+
+    public function salesSearch($id)
+    {
+        $warehouse = Warehouse::orderBy('id', 'ASC')->get();
+        return view('admin.pages.product.sales-search', compact('warehouse', 'id'));
+    }
+
+    public function saleDetails(Request $request)
+    {
+
+        $product_id = $request->product_id;
+
+        $data = ProductOrderItem::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize', 'productImages');
+        }])->where('product_id', $product_id)
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status,
+            )
+            ->get();
+
+        $request->session()->put('sales_details_data',  $data);
+
+        return view('admin.pages.product.sales-details', compact('data'));
+    }
+
+    public function salesDetailsExcel(Request $request)
+    {
+        $data = $request->session()->get('sales_details_data');
+        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.xlsx');
+    }
+
+    public function salesDetailsPdf(Request $request)
+    {
+        $data = $request->session()->get('sales_details_data');
+        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
 }

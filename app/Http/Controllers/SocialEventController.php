@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\SocialEvent;
 use Illuminate\Http\Request;
-use App\Traits\ImageUpload;
 use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
 
 class SocialEventController extends Controller
 {
-    use ImageUpload;
+    use File;
+
     function __construct()
     {
          $this->middleware('permission:social_events-list|social_events-create|social_events-edit|social_events-delete', ['only' => ['index','show']]);
@@ -23,22 +24,13 @@ class SocialEventController extends Controller
         return view('admin.pages.frontend.social_event.index', compact('socialEvents'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+  
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+    
     public function store(Request $request)
     {
         $this->validate($request, [
@@ -47,14 +39,13 @@ class SocialEventController extends Controller
             'url' => 'required',
         ]);
 
-        if ($request->has('image')) {
-            $image = $request->file('image');
-            $folder = 'images/social_event';
-            $imageName = $this->uploadLocal($image, null, $folder);
+        if( $file = $request->file('image') ) {
+            $path = 'social_event/s';
+            $fileName = $this->file($file,$path,290,290);
         }
         $socialEvent = [
             'name' => $request->name,
-            'image' => $imageName,
+            'image' => $fileName,
             'url' => $request->url,
             'status' => 1,
         ];
@@ -63,23 +54,11 @@ class SocialEventController extends Controller
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -90,13 +69,6 @@ class SocialEventController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -104,17 +76,23 @@ class SocialEventController extends Controller
             'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'url' => 'required',
         ]);
-        $event = SocialEvent::find($id);
-        if ($request->has('image')) {
-            $image = $request->file('image');
-            $folder = 'images/social_event';
-            $oldfile = $event->image;
 
-            $imageName = $this->uploadLocal($image, $oldfile, $folder);
+        $fileName = '';
+		$old_img = SocialEvent::find($id);
+
+        if( $file = $request->file('image') ) {
+
+            if ($old_img->image) {
+				Storage::delete('public' . $old_img->image);
+			}
+
+            $path = 'social_event/s';
+            $fileName = $this->file($file,$path,290,290);
+            
         }
         $socialEvent = [
             'name' => $request->name,
-            'image' => $imageName,
+            'image' => $fileName,
             'url' => $request->url,
             'status' => 1,
         ];
@@ -124,17 +102,11 @@ class SocialEventController extends Controller
         return redirect()->route('admin.social_events.index')->with('info', 'Social Event Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $event = SocialEvent::find($id);
 		if ($event->image) {
-			Storage::delete('public/images/social_event/' . $event->image);
+			Storage::delete('public' . $event->image);
 		}
         SocialEvent::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');

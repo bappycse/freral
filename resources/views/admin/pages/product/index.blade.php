@@ -109,7 +109,7 @@
                                         </td>
                                         <td class="">{{ $product->sku }}</td>
                                         <td class="">{{ $product->name }}</td>
-                                        <td class="">{{ $product->brand->brand_name }}</td>
+                                        <td class="">{{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">{{ $product->categories[0]->name }}</td>
                                         <td class="">{{ $product->cost_price }}</td>
 
@@ -139,6 +139,10 @@
                                                         data-toggle="modal" data-target="#modalDetails"
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
+                                                    </a>
+                                                    <a href="{{ route('admin.sales.sales_search',$product->id) }}"
+                                                        class="tip" data-original-title="Sale Details"><i
+                                                            class="fa fa-file"></i>
                                                     </a>
                                                     <a href="{{ route('admin.products.edit',$product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i

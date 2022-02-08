@@ -44,8 +44,8 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         <input class="checkbox checkth" type="checkbox" name="check" />
                                     </th>
-                                    <th>Title</th>
                                     <th>Image</th>
+                                    <th>Title</th>
                                     <th>Url</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
@@ -67,15 +67,15 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="">{{$blog->title}}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/blog') }}/{{ $blog->image }}"
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$blog->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/blog') }}/{{ $blog->image }}"
+                                                        src="{{ @App::make('url')->to('/').'/storage'.$blog->image }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
+                                        <td class="">{{$blog->title}}</td></a>
                                         <td class="">{{$blog->url}}</td>
                                         <td class="">{{$blog->status}}</td>
                                         <td class="">
@@ -150,7 +150,7 @@ aria-hidden="true">
             </div>
 
                 <div class="modal-footer d-flex justify-content-center">
-                    <button class="btn btn-primary">Add Slider</button>
+                    <button class="btn btn-primary">Add Blog</button>
                 </div>
         </form>
     </div>
@@ -164,7 +164,7 @@ aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
         <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Add Blog</h4>
+            <h4 class="modal-title w-100 font-weight-bold">Edit Blog</h4>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
             </button>

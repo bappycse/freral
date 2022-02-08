@@ -15,16 +15,8 @@ class TestJoinQueryController extends Controller
      */
     public function index()
     {
-        // $results = DB::table('product_orders')
-        //     ->select('*')
-        //     ->join('product_order_items', 'product_order_items.product_order_id', '=', 'product_orders.id')
-        //     ->get();
-
-      return  $results = ProductOrder::leftJoin('product_order_items', 'product_order_items.product_order_id', '=', 'product_orders.id')
-            ->get();
-
-           return $results = ProductOrder::with('order_items')->get();
-            return view('test-join-query',compact('results'));
+       
+        return view('test-join-query');
     }
 
     /**

@@ -26,7 +26,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="http://localhost/azanholesale/admin/transfers/add">
+                                <a href="{{route('admin.transfer.create')}}">
                                     <i class="fa fa-plus-circle"></i> Add Transfer</a>
                             </li>
                             <li>

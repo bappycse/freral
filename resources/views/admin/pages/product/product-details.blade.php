@@ -37,7 +37,7 @@
                         </tr>
                         <tr>
                             <td>Brand</td>
-                            <td>{{ $result->brand->brand_name }}</td>
+                            <td>{{ $result->brand ? $result->brand->brand_name : '' }}</td>
                         </tr>
                         <tr>
                             <td>Categories</td>

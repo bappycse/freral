@@ -64,9 +64,9 @@
                                         <td class="">{{ $slider->title }}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                <a href="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ asset('storage/images/slider') }}/{{ $slider->photo }}"
+                                                        src="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}"
                                                         alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
