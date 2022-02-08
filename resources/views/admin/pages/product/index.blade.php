@@ -62,19 +62,23 @@
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <div>
-                            <div class="text-left">
-                                <select name="per_page" id="per_page" onChange="getDataWithFilter()">
-                                    <option value="">Select One</option>
-                                    <option value="5">5</option>
-                                    <option value="20">20</option>
-                                    <option value="50">50</option>
-                                    <option value="100">100</option>
-                                </select>
-                            </div>
-                            <div class="text-right">
-                                <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
-                                    placeholder="Search by Name or SKU">
-                            </div>
+                            {{-- <form action="{{ route('admin.product.filter') }}" method="POST">
+                                @csrf --}}
+
+                                <div class="text-left">
+                                    <select name="per_page" id="per_page" onChange="getDataWithFilter()">
+                                        <option value="">Select One</option>
+                                        <option value="5">5</option>
+                                        <option value="20">20</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </div>
+                                <div class="text-right">
+                                    <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
+                                        placeholder="Search by Name or SKU">
+                                </div>
+                            {{-- </form> --}}
                         </div>
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
@@ -167,11 +171,11 @@
                                                     </a>
 
                                                     <a class="" href="#" onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        if(result){
-                                                        event.preventDefault();
-                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                        }">
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                            }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -186,6 +190,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $products->links() }}
                     </div>
                 </div>
             </div>

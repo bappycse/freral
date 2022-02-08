@@ -36,7 +36,7 @@ class ProductController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
+        $per_page = \Request::get('per_page') ?: 5;
 
         $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
@@ -49,7 +49,7 @@ class ProductController extends Controller
 
     public function byFilter(Request $request)
     {
-        $per_page = $request->per_page ?: 20;
+        $per_page = $request->per_page ?: 5;
 
         $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
