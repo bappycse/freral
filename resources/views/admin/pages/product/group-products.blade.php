@@ -27,7 +27,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
 
                             <li>
-                                <a href="{{ route('admin.products.create') }}">
+                                <a href="{{ route('admin.group-products.create') }}">
                                     <i class="fa fa-plus"></i> Add Products </a>
                             </li>
                             <li>

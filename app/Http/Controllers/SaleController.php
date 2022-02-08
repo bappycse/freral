@@ -31,13 +31,18 @@ class SaleController extends Controller
         $this->middleware('permission:sales-edit', ['only' => ['edit', 'update', 'salesAdd']]);
         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
+        $per_page = \Request::get('per_page') ?: 5;
+        $keyword = $request->keyword;
+        $column_name = $request->column_name;
         $orders = ProductOrder::with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
-        }]) ->paginate($per_page);
-        return view('admin.pages.sales.index', compact('orders'));
+        }])
+        ->WithSaleFilters($request->keyword, $request->column_name) 
+        ->paginate($per_page)
+        ->withPath('list?keyword='.$request->keyword.'&column_name='.$request->column_name);
+        return view('admin.pages.sales.index', compact('orders','per_page','keyword','column_name'));
     }
 
     public function byFilter(Request $request)

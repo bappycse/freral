@@ -77,28 +77,32 @@ Sales List
             <div class="table-responsive">
                <div>
                   <div>
+                     <form action="{{ route('admin.sales.index') }}" method="GET">
                      <div class="text-left" >
-                        <select name="per_page" id="per_page" onChange="getDataWithFilter()">
+                        <select name="per_page" id="per_page" >
                            <option value="">Select One</option>
-                           <option value="10">10</option>
-                           <option value="20">20</option>
-                           <option value="50">50</option>
-                           <option value="100">100</option>
+                           <option value="10" {{ $per_page=='10' ? 'selected': ''}}>5</option>
+                           <option value="20" {{ $per_page=='20' ? 'selected': ''}}>20</option>
+                           <option value="50" {{ $per_page=='50' ? 'selected': ''}}>50</option>
+                           <option value="100" {{ $per_page=='100' ? 'selected': ''}}>100</option>
                         </select>
                      </div>
                      <div class="text-right">
                         <select name="column_name" id="column_name">
-                           <option value="id">Order Id</option>
-                           <option value="phone">Phone</option>
-                           <option value="reference_no">Reference No</option>
+                           <option value="id" {{ $column_name=='id' ? 'selected': ''}}>Order Id</option>
+                           <option value="phone" {{ $column_name=='phone' ? 'selected': ''}}>Phone</option>
+                           <option value="reference_no" {{ $column_name=='reference_no' ? 'selected': ''}}>Reference No</option>
                </select>
-                        <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
-                           placeholder="Search by Name or SKU">
+                        <input type="text"  id="keyword" name="keyword"
+                           placeholder="Search by Name or SKU" value="{{ @$keyword }}">
+                           <input type="submit" class="btn btn-info" value="Search" >
                   </div>
+                  </form>
                </div>
                   <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
+                           <th>SL</th>
                            <th style="width: 400px;">Order Date</th>
                            <th style="width: 650px;">Order ID</th>
                            <th style="">Reference No</th>
@@ -120,7 +124,8 @@ Sales List
                      <tbody id="tbody">
                         @forelse ($orders as $item)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
-                           <td >
+                           <td>{{ $loop->iteration  }}</td>
+                           <td>
                               @php
                               $date = \Carbon\Carbon::parse($item->order_date); 
                            @endphp
@@ -202,6 +207,7 @@ Sales List
 
                      </tbody>
                   </table>
+                  {{ $orders->links() }}
                </div>
             </div>
          </div>

@@ -36,32 +36,18 @@ class ProductController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
-
-        $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
-            $query->with('warehouse');
-        }])
-            ->where('product_type', 1)
-            ->paginate($per_page);
-
-        return view('admin.pages.product.index', compact('products'));
-    }
-
-    public function byFilter(Request $request)
-    {
-        $per_page = $request->per_page ?: 20;
-
+        $per_page = \Request::get('per_page') ?: 5;
+        $keyword = $request->keyword;
         $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
             ->where('product_type', 1)
             ->withFilters($request->keyword)
-            ->paginate($per_page);
+            ->paginate($per_page)
+            ->withPath('products?keyword='.$request->keyword);
 
-        $view = view('admin.pages.product.product-filtered-list', compact('products'))->render();
-        return response()->json(['html' => $view]);
+        return view('admin.pages.product.index', compact('products','per_page','keyword'));
     }
-
 
     public function create(Request $request)
     {

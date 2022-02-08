@@ -1,5 +1,6 @@
 @forelse ($orders as $item)
     <tr class="invoice_link renull" id="6456" data-return-id="null">
+        <td>{{ $loop->iteration  }}</td>
         <td>
             @php
                 $date = \Carbon\Carbon::parse($item->order_date);
