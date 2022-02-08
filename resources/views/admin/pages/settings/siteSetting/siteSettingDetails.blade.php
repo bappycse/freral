@@ -19,7 +19,7 @@
                     
                     <table id="example" class="table table-bordered table-hover table-striped reports-table">
                         @php
-                            $segment = Request::segment(3);
+                            $segment = Request::segment(4);
                         @endphp
                         <caption style="font-size: 18px"><b>{{$siteSetting->title}}</b></caption>
                         <thead>

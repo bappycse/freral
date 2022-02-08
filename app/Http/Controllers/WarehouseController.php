@@ -10,10 +10,10 @@ class WarehouseController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:warehouses-create', ['only' => ['create','store']]);
-         $this->middleware('permission:warehouses-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:warehouses-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:warehouses-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:warehouses-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:warehouses-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -48,8 +48,8 @@ class WarehouseController extends Controller
             // 'address' => 'required',
         ]);
         // $file = $request->file('map');
-		// $fileName = time() . '.' . $file->getClientOriginalExtension();
-		// $file->storeAs('public/images/map/', $fileName);
+        // $fileName = time() . '.' . $file->getClientOriginalExtension();
+        // $file->storeAs('public/images/map/', $fileName);
 
         $warehouseData = [
             // 'map' => $request->map,
@@ -62,7 +62,7 @@ class WarehouseController extends Controller
         ];
 
         Warehouse::create($warehouseData);
-        return redirect()->route('admin.warehouses.index')->with('success','Warehouse Created successfully!');
+        return redirect()->route('admin.warehouses.index')->with('success', 'Warehouse Created successfully!');
     }
 
     /**
@@ -86,7 +86,7 @@ class WarehouseController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $warehouse = Warehouse::find($id);
+            $warehouse = Warehouse::find($id);
             $view = view('admin.pages.settings.warehouse.updateform', compact('warehouse'))->render();
             return response()->json(['html' => $view]);
         }
@@ -111,19 +111,19 @@ class WarehouseController extends Controller
         ]);
 
         // $fileName = '';
-		// $img = Warehouse::find($id);
+        // $img = Warehouse::find($id);
         // if ($request->hasFile('map')) {
-		// 	$file = $request->file('map');
-		// 	$fileName = time() . '.' . $file->getClientOriginalExtension();
-		// 	$file->storeAs('public/images/map/', $fileName);
-		// 	if ($img->map) {
-		// 		Storage::delete('public/images/map/' . $img->map);
-		// 	}
-		// } else {
-		// 	$fileName = $request->map;
-		// }
+        // 	$file = $request->file('map');
+        // 	$fileName = time() . '.' . $file->getClientOriginalExtension();
+        // 	$file->storeAs('public/images/map/', $fileName);
+        // 	if ($img->map) {
+        // 		Storage::delete('public/images/map/' . $img->map);
+        // 	}
+        // } else {
+        // 	$fileName = $request->map;
+        // }
 
-		$warehouseData = [
+        $warehouseData = [
             // 'map' => $request->map,
             // 'code' => $request->code,
             'name' => $request->name,
@@ -137,7 +137,7 @@ class WarehouseController extends Controller
 
         Warehouse::where('id', $id)->update($warehouseData);
 
-        return redirect()->route('admin.warehouses.index')->with('info','Warehouse Updated Successfully!');
+        return redirect()->route('admin.warehouses.index')->with('info', 'Warehouse Updated Successfully!');
     }
 
     /**
@@ -149,11 +149,10 @@ class WarehouseController extends Controller
     public function destroy($id)
     {
         $warehouse = Warehouse::find($id);
-		// if ($warehouse->logo) {
-		// 	Storage::delete('public/images/brand/' . $warehouse->logo);
-		// }
+        // if ($warehouse->logo) {
+        // 	Storage::delete('public/images/brand/' . $warehouse->logo);
+        // }
         Warehouse::destroy($id);
-        return redirect()->back()->with('error','Warehouse Deleted successfully!');
-
+        return redirect()->back()->with('error', 'Warehouse Deleted successfully!');
     }
 }

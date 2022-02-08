@@ -372,13 +372,13 @@
                                     class="text"> Site Settings</span> </a>
                         </li>
                         <li class="mm_products">
-                            <a class="dropmenu" href="#"> <i class="fa fa-map-marker"></i> <span
+                            <a class="dropmenu" href="#"> <i class="fa fa-globe fa-spin fa-3x fa-fw"></i> <span
                                     class="text"> Location </span> <span class="chevron closed"></span> </a>
-                            <ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none' }}">
+                            <ul style="{{ request()->is('admin/settings') || request()->is('admin/settings/divisions') || request()->is('admin/settings/districts') || request()->is('admin/settings/areas') ? 'display: block' : 'display: none' }}">
                                 <li id="site_logs_index"
                                     class="{{ request()->is('admin/settings/divisions') ? 'active' : '' }}">
                                     <a class="submenu " href="{{ route('admin.divisions.index') }}"> <i
-                                            class="fa fa-map-marker"></i> <span class="text">Division</span>
+                                            class="fa fa-location-arrow"></i> <span class="text">Division</span>
                                     </a>
                                 </li>
                                 <li id="site_logs_index"
@@ -390,7 +390,7 @@
                                 <li id="site_logs_index"
                                     class="{{ request()->is('admin/settings/areas') ? 'active' : '' }}">
                                     <a class="submenu " href="{{ route('admin.areas.index') }}"> <i
-                                            class="fa fa-map-marker"></i> <span class="text">Area</span> </a>
+                                            class="fa fa-street-view"></i> <span class="text">Area</span> </a>
                                 </li>
                             </ul>
                         </li>

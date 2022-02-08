@@ -61,7 +61,21 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-
+                        <div>
+                            <div class="text-left">
+                                <select name="per_page" id="per_page" onChange="getDataWithFilter()">
+                                    <option value="">Select One</option>
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="text-right">
+                                <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
+                                    placeholder="Search by Name or SKU">
+                            </div>
+                        </div>
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -81,7 +95,7 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody id="tbody">
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
@@ -111,7 +125,8 @@
                                         </td>
                                         <td class="">{{ $product->sku }}</td>
                                         <td class="">{{ $product->name }}</td>
-                                        <td class="">{{ $product->brand ? $product->brand->brand_name : '' }}</td>
+                                        <td class="">
+                                            {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">{{ $product->categories[0]->name }}</td>
                                         <td class="">{{ $product->cost_price }}</td>
 
@@ -142,21 +157,21 @@
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.sales.sales_search',$product->id) }}"
+                                                    <a href="{{ route('admin.sales.sales_search', $product->id) }}"
                                                         class="tip" data-original-title="Sale Details"><i
                                                             class="fa fa-file"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.products.edit',$product->id) }}"
+                                                    <a href="{{ route('admin.products.edit', $product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
 
-                                                    <a class="" href="#"  onclick="
-                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                    if(result){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                    }">
+                                                    <a class="" href="#" onclick="
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        if(result){
+                                                        event.preventDefault();
+                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                        }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -194,7 +209,7 @@
 
                     <span id="details_content"></span>
 
-                    
+
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();
@@ -209,7 +224,7 @@
 @push('scripts')
     <script>
         function productDetails(productId) {
-            console.log(productId);
+            // console.log(productId);
             $.ajax({
                     url: '{{ URL::route('admin.products.show', 'productId') }}',
                     type: 'GET',
@@ -222,6 +237,32 @@
                 .done(function(data) {
 
                     $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+
+        function getDataWithFilter() {
+            per_page = $("#per_page").val();
+            keyword = $("#keyword").val();
+            console.log(keyword);
+            $.ajax({
+                    url: '{{ URL::route('admin.product.filter') }}',
+                    type: 'GET',
+                    data: {
+                        per_page: per_page,
+                        keyword: keyword,
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#tbody").html(data.html);
                     // console.log(data);
 
                 })

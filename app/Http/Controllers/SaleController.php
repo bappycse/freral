@@ -26,14 +26,16 @@ class SaleController extends Controller
     use ImageUpload;
     function __construct()
     {
-         $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:sales-create', ['only' => ['create','store','salesAdd']]);
-         $this->middleware('permission:sales-edit', ['only' => ['edit','update','salesAdd']]);
-         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:sales-create', ['only' => ['create', 'store', 'salesAdd']]);
+        $this->middleware('permission:sales-edit', ['only' => ['edit', 'update', 'salesAdd']]);
+        $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
-        $orders = ProductOrder::with('customer')->get();
+        $orders = ProductOrder::with(['order_items', 'customer' => function ($query) {
+            $query->with('customer_address');
+        }])->get();
         return view('admin.pages.sales.index', compact('orders'));
     }
 
@@ -104,7 +106,7 @@ class SaleController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-      $product_order = [
+        $product_order = [
             'customer_id' => $request->customer_id,
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
@@ -152,7 +154,7 @@ class SaleController extends Controller
             'sale_note' => $request->sale_note,
             'staff_note' => $request->staff_note,
 
-            // 'product_items' =>$product_items
+            // 'product_items' => $product_items
 
 
         ];
@@ -182,7 +184,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        return $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -458,5 +460,4 @@ class SaleController extends Controller
         $data = $request->session()->get('sales_details_data');
         return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
-
 }

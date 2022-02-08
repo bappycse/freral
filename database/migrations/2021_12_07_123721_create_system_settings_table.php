@@ -19,7 +19,7 @@ class CreateSystemSettingsTable extends Migration
             $table->string('logo2')->nullable();
             $table->string('site_name')->nullable();
             $table->string('language')->nullable();
-            $table->integer('warehouse_id')->nullable();;
+            $table->foreignId('warehouse_id')->nullable()->constrained('warehouses');
             $table->string('accounting_method')->nullable();
             $table->integer('default_currency')->nullable();
             $table->integer('default_tax_rate')->nullable();

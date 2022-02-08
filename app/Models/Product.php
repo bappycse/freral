@@ -15,7 +15,7 @@ class Product extends Model
   use HasFactory, SoftDeletes;
 
   protected $guarded = [];
-  
+
   protected $casts = [
     'hide_shop' => 'boolean',
     'hide_pos' => 'boolean',
@@ -85,7 +85,7 @@ class Product extends Model
   {
     return $this->hasMany(ProductReceived::class);
   }
-  
+
   public function product_order_details(): HasMany
   {
     return $this->hasMany(ProductOrderDetails::class);
@@ -101,5 +101,11 @@ class Product extends Model
     return $this->belongsTo(ProductUnit::class, 'product_unit_id');
   }
 
-
+  public function scopeWithFilters($query, $keyword)
+  {
+    return $query->when($keyword, function ($query) use ($keyword) {
+      $query->where('sku', 'LIKE', "%$keyword%")
+      ->orWhere('name', 'LIKE', "%$keyword%");
+    });
+  }
 }

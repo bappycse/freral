@@ -79,15 +79,20 @@ Sales List
                   <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
-                           <th style="width: 52px;">Date</th>
-                           <th style="width: 135px;">Reference No</th>
-                           <th style="width: 57px;">Biller</th>
-                           <th style="width: 98px;">Customer</th>
-                           <th style="width: 112px;">Sale Status</th>
-                           <th style="width: 116px;">Grand Total</th>
-                           <th style="width: 48px;">Paid</th>
-                           <th style="width: 80px;">Balance</th>
-                           <th style="width: 156px;">Payment Status</th>
+                           <th style="width: 400px;">Order Date</th>
+                           <th style="width: 650px;">Order ID</th>
+                           <th style="">Reference No</th>
+                           <th style="">Biller</th>
+                           <th style="">Customer Name</th>
+                           <th style="">Customer Phone</th>
+                           <th style=";">Customer Address</th>
+                           <th style=";">Warehouse</th>
+                           <th style="">Sale Status</th>
+                           <th style="">Quantity</th>
+                           <th style="">Grand Total</th>
+                           <th style="">Paid</th>
+                           <th style="">Balance</th>
+                           <th style="">Payment Status</th>
                            <th style="min-width: 30px; width: 24px; text-align: center;" ><i class="fa fa-chain"></i></th>
                            <th style="width: 78px; text-align: center;">Actions</th>
                         </tr>
@@ -95,20 +100,38 @@ Sales List
                      <tbody role="alert" aria-live="polite" aria-relevant="all">
                         @forelse ($orders as $item)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
-                           <td >{{ $item->created_at }}</td>
-                           <td >{{  $item->reference_no }}</td>
-                           <td class="">
-                              @if ($item->user)
-                                  {{ $item->user->name }}
-                              @endif
+                           <td >
+                              @php
+                              $date = \Carbon\Carbon::parse($item->order_date); 
+                           @endphp
+                           {{ $date->format('d-m-Y') }}
                            </td>
+                           <td >
+                              @php
+                                 $extrastr = $item->id;
+                              if (strlen($item->id) < 6) {
+                              $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                } @endphp
+                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                           </td>
+                           <td >{{  $item->reference_no }}</td>
+                           <td class="">{{ Auth::user()->name }}</td>
                            <td class="">{{ $item->customer->name }}</td>
+                           <td class="">{{ $item->customer->phone }}</td>
+                           <td class="">{{ $item->customer->customer_address->address}}</td>
+                           <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">
-                                 <span class="row_status label label-success">{{ $item->status }}
+                                 <span class="row_status label label-success">
+                                    @if ($item->order_status == 1)
+                                       {{ 'Pending' }}
+                                    @else
+                                    {{ 'Complete' }}
+                                    @endif
                                  </span>
                               </div>
                            </td>
+                           <td>{{ $item->order_items[0]->quantity }}</td>
                            <td class="">
                               <div class="text-right">{{ $item->grand_total }}</div>
                            </td>
@@ -119,7 +142,17 @@ Sales List
                               <div class="text-right">0.00</div>
                            </td>
                            <td class="">
-                              <div class="text-center"><span class="payment_status label label-success">{{ $item->payment_status }}</span></div>
+                              <div class="text-center"><span class="payment_status label label-success">
+                                 @if ($item->payment_status == 1)
+                                    {{ 'Pending' }}
+                                    @elseif($item->payment_status == 2)
+                                    {{ 'Due' }}
+                                    @elseif($item->payment_status == 3)
+                                    {{ 'Partial' }}
+                                    @else
+                                    {{ 'Paid' }}
+                                 @endif
+                              </span></div>
                            </td>
                            <td class=""></td>
                            <td class="">
