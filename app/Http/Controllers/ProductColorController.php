@@ -109,4 +109,15 @@ class ProductColorController extends Controller
         ProductColor::destroy($id);
         return redirect()->back()->with('error', 'Color Deleted successfully!');
     }
+
+    public function status($id)
+    {
+        $color = ProductColor::find($id);
+        if ($color->status == 0) {
+            ProductColor::where('id', $id)->update(['status'=>1]);
+        } else {
+            ProductColor::where('id', $id)->update(['status'=>0]);
+        }
+        return redirect()->route('admin.productcolor.index')->with('success', 'Product Color Update successfully!');
+    }
 }

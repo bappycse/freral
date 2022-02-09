@@ -113,4 +113,15 @@ class ProductSizeController extends Controller
         ProductSize::destroy($id);
         return redirect()->back()->with('error', 'Size Deleted successfully!');
     }
+
+    public function status($id)
+    {
+        $size = ProductSize::find($id);
+        if ($size->status == 0) {
+            ProductSize::where('id', $id)->update(['status'=>1]);
+        } else {
+            ProductSize::where('id', $id)->update(['status'=>0]);
+        }
+        return redirect()->route('admin.productsize.index')->with('success', 'Product Size Update successfully!');
+    }
 }

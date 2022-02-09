@@ -185,7 +185,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::patch('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
         
         Route::resource('productcolor', ProductColorController::class);
+        Route::get('productcolor-status/{id}',[ProductColorController::class, 'status'])->name('productcolor.status');
         Route::resource('productsize', ProductSizeController::class);
+        Route::get('productsize-status/{id}',[ProductSizeController::class, 'status'])->name('productsize.status');
+        
 
     });
 

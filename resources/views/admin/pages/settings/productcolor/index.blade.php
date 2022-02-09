@@ -52,7 +52,7 @@ Product Color
                         <th>Name</th>
                         <th>Color Image</th>
                         <th>Status</th>
-                        <th style="width:100px;">Actions</th>
+                        <th style="width:200px;">Actions</th>
                      </tr>
                   </thead>
                   <tbody role="alert" aria-live="polite" aria-relevant="all">
@@ -68,13 +68,32 @@ Product Color
                                         alt="" style="width:30px; height:30px;"></a>
                             </div>
                         </td>
-                        <td>{{ $item->status }}</td>
+                        <td class="text-center">
+
+                           @if ($item->status == 1)
+                           <strong class="text-success">Active</strong>
+                           @else
+                              <strong class="text-warning">InActive</strong>
+                           @endif
+
+                        </td>
                         <td class="">
                            <div class="text-center">
+                              @if ($item->status == 1)
+                                 <a href="{{ route('admin.productcolor.status', $item->id) }}"> 
+                                       <i class="fa fa-unlock"></i>
+                                 </a>
+                              @else
+                                 <a href="{{ route('admin.productcolor.status', $item->id) }}"> 
+                                    <i class="fa fa-lock"></i>
+                                 </a>
+                              @endif
+                              <span> &nbsp; &nbsp; &nbsp; </span>
                               <a href="" onclick="editColorModalForm({{$item->id}})" data-toggle="modal"
                                  data-target="#editColorModalForm" class="tip"
                                  data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
                               </a>
+                              <span> &nbsp;</span>
                               <a class="" href="#" onclick="
                                  var result = confirm('Are you sure you want to delete this record?');
                                  if(result){
