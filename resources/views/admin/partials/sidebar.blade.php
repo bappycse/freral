@@ -486,7 +486,7 @@
                                 </li>
                                 <li class="{{ request()->is('admin/report/report_product') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
-                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Product</span>
+                                            class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By Product</span>
                                     </a>
                                 </li>
                                 <li class="{{ request()->is('admin/report/item-report') ? 'active' : '' }}">

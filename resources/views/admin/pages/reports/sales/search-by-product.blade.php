@@ -66,6 +66,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="">&nbsp;&nbsp;&nbsp;</label>
                                     <input type="submit" class="btn btn-info btn-block" value="Search">
                                 </div>
                             </div>
