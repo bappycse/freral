@@ -78,25 +78,34 @@ Sales List
                <div>
                   <div>
                      <form action="{{ route('admin.sales.index') }}" method="GET">
-                     <div class="text-left" >
-                        <select name="per_page" id="per_page" >
-                           <option value="">Select One</option>
-                           <option value="10" {{ $per_page=='10' ? 'selected': ''}}>5</option>
-                           <option value="20" {{ $per_page=='20' ? 'selected': ''}}>20</option>
-                           <option value="50" {{ $per_page=='50' ? 'selected': ''}}>50</option>
-                           <option value="100" {{ $per_page=='100' ? 'selected': ''}}>100</option>
-                        </select>
-                     </div>
-                     <div class="text-right">
-                        <select name="column_name" id="column_name">
-                           <option value="id" {{ $column_name=='id' ? 'selected': ''}}>Order Id</option>
-                           <option value="phone" {{ $column_name=='phone' ? 'selected': ''}}>Phone</option>
-                           <option value="reference_no" {{ $column_name=='reference_no' ? 'selected': ''}}>Reference No</option>
-               </select>
-                        <input type="text"  id="keyword" name="keyword"
-                           placeholder="Search by Name or SKU" value="{{ @$keyword }}">
-                           <input type="submit" class="btn btn-info" value="Search" >
-                  </div>
+                        <table class="table table-bordered">
+                           <th style="width: 10%">
+                              <select name="per_page" id="per_page" class="form-control">
+                                 <option value="">Select One</option>
+                                 <option value="10" {{ $per_page=='10' ? 'selected': ''}}>5</option>
+                                 <option value="20" {{ $per_page=='20' ? 'selected': ''}}>20</option>
+                                 <option value="50" {{ $per_page=='50' ? 'selected': ''}}>50</option>
+                                 <option value="100" {{ $per_page=='100' ? 'selected': ''}}>100</option>
+                              </select>
+                           </th>
+                           <th>
+
+                           </th>
+                           <th style="width: 15%">
+                              <select name="column_name" id="column_name" class="form-control">
+                                 <option value="id" {{ $column_name=='id' ? 'selected': ''}}>Order Id</option>
+                                 <option value="phone" {{ $column_name=='phone' ? 'selected': ''}}>Phone</option>
+                                 <option value="reference_no" {{ $column_name=='reference_no' ? 'selected': ''}}>Reference No</option>
+                     </select>
+                           </th>
+                           <th style="width: 20.5%">
+                              <input type="text"  id="keyword" name="keyword" class="form-control"
+                              placeholder="Order ID | Phone | Reference No" value="{{ @$keyword }}" >
+                           </th>
+                        <th style="width: 10%">
+                        <input type="submit" class="btn btn-info btn-block" value="Search" >
+                     </th>
+               </table>
                   </form>
                </div>
                   <table class="table table-bordered table-hover table-striped dataTable">
