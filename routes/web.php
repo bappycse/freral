@@ -38,7 +38,9 @@ use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DeliveryManController;
+use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
+use App\Http\Controllers\ProductSizeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -181,6 +183,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
         Route::patch('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
+        
+        Route::resource('productcolor', ProductColorController::class);
+        Route::get('productcolor-status/{id}',[ProductColorController::class, 'status'])->name('productcolor.status');
+        Route::resource('productsize', ProductSizeController::class);
+        Route::get('productsize-status/{id}',[ProductSizeController::class, 'status'])->name('productsize.status');
+        
 
     });
 

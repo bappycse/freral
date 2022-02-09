@@ -165,8 +165,8 @@ Brand List
                   <input type="text" name="slug" id="slug" class="form-control validate" required>
                </div>
                <div class="md-form mb-4">
-                  <label data-error="wrong" data-success="right" for="logo_description">Description</label>
-                  <textarea name="logo_description" id="logo_description" cols="30" rows="10" style="width: 565px; height: 148px;"></textarea>
+                  <label data-error="wrong" data-success="right" for="description">Description</label>
+                  <textarea name="description" id="description" cols="30" rows="10" style="width: 565px; height:148px;"></textarea>
               </div>
                <div class="md-form mb-4">
                   {{-- <label data-error="wrong" data-success="right" for="form2">Image</label>

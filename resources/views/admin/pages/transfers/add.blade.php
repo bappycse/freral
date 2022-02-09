@@ -20,7 +20,8 @@
         <div class="row">
             <div class="col-lg-12">
                 <p class="introtext">Please fill in the information below. The field labels marked with * are
-                    required input fields.</p>@include('admin.alert_message')
+                    required input fields.</p>
+                    @include('admin.alert_message')
                 <form action="{{ route('admin.transfer.store') }}" enctype="multipart/form-data" method="post"
                     onSubmit="return checkValue()">
                     @csrf
@@ -522,7 +523,7 @@
                     supplier_id: supplier_id,
                 },
                 success: function(response) {
-                    alert(response);
+                    // alert(response);
                     if (response == 0) {
                         alert('ok');
                     } else {
@@ -663,4 +664,8 @@
             });
         }
 </script>
+@endpush
+@push('select2_scripts')
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    
 @endpush

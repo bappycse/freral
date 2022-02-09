@@ -374,6 +374,16 @@
                             <a href="{{ route('admin.sitesettings.index') }}"> <i class="fa fa-file-text"></i><span
                                     class="text"> Site Settings</span> </a>
                         </li>
+                        <li id="site_logs_index"
+                            class="{{ request()->is('admin/settings/productcolor') ? 'active' : '' }}">
+                            <a href="{{ route('admin.productcolor.index') }}"> <i class="fa fa-paint-brush"></i><span
+                                    class="text"> Product Color</span> </a>
+                        </li>
+                        <li id="site_logs_index"
+                            class="{{ request()->is('admin/settings/productsize') ? 'active' : '' }}">
+                            <a href="{{ route('admin.productsize.index') }}"> <i class="fa fa-file-text"></i><span
+                                    class="text"> Product Size</span> </a>
+                        </li>
                         <li class="mm_products">
                             <a class="dropmenu" href="#"> <i class="fa fa-globe fa-spin fa-3x fa-fw"></i> <span
                                     class="text"> Location </span> <span class="chevron closed"></span> </a>
@@ -645,9 +655,10 @@
                                     class="text"> Send SMS</span> </a>
                         </li>
                         <li id="shop_settings_sms_log">
-                            <a href="admin/shop_settings/sms_log"> <i class="fa fa-file-text-o"></i><span
-                                    class="text"> SMS Log</span> </a>
+                            <a href="admin/shop_settings/sms_log"> <i class="fa fa-file-text-o"></i>
+                                <span class="text"> SMS Log</span> </a>
                         </li>
+                        
                     </ul>
                 </li>
             @else
