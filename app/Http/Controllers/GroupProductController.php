@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
 class GroupProductController extends Controller
@@ -26,10 +27,10 @@ class GroupProductController extends Controller
 
     function __construct()
     {
-         $this->middleware('permission:group-products-list|group-products-create|group-products-edit|group-products-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:group-products-create', ['only' => ['create','store']]);
-         $this->middleware('permission:group-products-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:group-products-list|group-products-create|group-products-edit|group-products-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:group-products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:group-products-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -99,7 +100,7 @@ class GroupProductController extends Controller
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
 
                 if ($request->category_id) {
-                    
+
                     $cc = [];
                     foreach ($request->category_id as $key => $value) {
                         $category = [
@@ -108,6 +109,8 @@ class GroupProductController extends Controller
                         array_push($cc, $category);
                     }
                     $data['categories'] = $cc;
+                } else {
+                    $data['categories'] = [];
                 }
                 // Log::info($data);
 
@@ -200,34 +203,28 @@ class GroupProductController extends Controller
 
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
-            $path = 'product/p';
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
-                $url = $this->file($value, $path, 300, 400);
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, 800, 800);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
                 $img = [
-                    'image' => $url,
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
                 ];
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
         }
-
-        // multiple image upload using ImageUpload trait//
-        // if ($request->hasfile('image')) {
-        //     $dt['img'] = $request->file('image');
-        //     $folder = 'images/product';
-
-        //     $gg = [];
-        //     foreach ($dt['img'] as $key => $value) {
-        //         $imageName = $this->uploadLocal($value, null, $folder);
-        //         $img = [
-        //             'image' => $imageName,
-        //         ];
-        //         array_push($gg, $img);
-        //     }
-        //     $data['images'] = $gg;
-        // }
 
         // Log::info($data);
 
@@ -273,7 +270,7 @@ class GroupProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return redirect()->route('admin.group-products.index');
+        return redirect()->route('admin.group-products.index')->with('success', 'Product Deleted successfully!');
     }
 
 
@@ -291,12 +288,12 @@ class GroupProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with('categories', 'productPrices','groupProducts')->find($id);
+        $product = Product::with('categories', 'productPrices', 'groupProducts')->find($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
-        
+
         $singleProducts = Product::with('brand')->orderBy('name', 'ASC')->where('product_type', 1)->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
@@ -324,6 +321,7 @@ class GroupProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
+        $product_model = Product::find($id);
 
         $data = $sdata;
         $data['visibility'] = $request->visibility;
@@ -351,35 +349,40 @@ class GroupProductController extends Controller
 
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
-            $path = 'product/p';
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
+
+            if ($product_model->productImages) {
+                foreach ($product_model->productImages as $olditem) {
+
+                    Storage::delete('public' . $olditem->image);
+                    Storage::delete('public' . $olditem->large_image);
+                    Storage::delete('public' . $olditem->image_thumb);
+                    Storage::delete('public' . $olditem->image_thumb2);
+                }
+            }
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
-                $url = $this->file($value, $path, 300, 400);
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, 800, 800);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
                 $img = [
-                    'image' => $url,
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
                 ];
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
+        } else {
+            $data['images'] = [];
         }
-
-        // multiple image upload using ImageUpload trait//
-        // if ($request->hasfile('image')) {
-        //     $dt['img'] = $request->file('image');
-        //     $folder = 'images/product';
-
-        //     $gg = [];
-        //     foreach ($dt['img'] as $key => $value) {
-        //         $imageName = $this->uploadLocal($value, null, $folder);
-        //         $img = [
-        //             'image' => $imageName,
-        //         ];
-        //         array_push($gg, $img);
-        //     }
-        //     $data['images'] = $gg;
-        // }
-
         // Log::info($data);
 
         $product = Arr::only($data, [
@@ -417,39 +420,62 @@ class GroupProductController extends Controller
         // return $data;
         $product_model = Product::find($id);
         $product_model->update($product);
-        
-        $product_model->categories()->detach();
-        $product_model->categories()->attach($data['categories']);
+
+        if ($data['categories'] != []) {
+
+            $product_model->categories()->detach();
+            $product_model->categories()->attach($data['categories']);
+        }
 
         $product_model->groupProducts()->delete();
         $product_model->groupProducts()->createMany($data['product_id']);
-        
+
         $product_model->productPrices()->delete();
         $product_model->productPrices()->createMany($data['prices']);
-        
-        $product_model->productImages()->delete();
-        $product_model->productImages()->createMany($data['images']);
+
+        if ($data['images'] != []) {
+
+            $product_model->productImages()->delete();
+            $product_model->productImages()->createMany($data['images']);
+        }
 
         // Log::info($data);
         $request->session()->forget('product');
-        return back();
+        return redirect()->route('admin.group-products.index')->with('info', 'Product Updated successfully!');
     }
 
 
     public function destroy($id)
     {
-        //
+        $product_model = Product::find($id);
+        if ($product_model->productImages) {
+
+            foreach ($product_model->productImages as $olditem) {
+
+                Storage::delete('public' . $olditem->image);
+                Storage::delete('public' . $olditem->large_image);
+                Storage::delete('public' . $olditem->image_thumb);
+                Storage::delete('public' . $olditem->image_thumb2);
+            }
+        }
+
+        $product_model->delete();
+        $product_model->categories()->detach();
+        $product_model->productPrices()->delete();
+        $product_model->productImages()->delete();
+        $product_model->groupProducts()->delete();
+
+        return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
 
 
     public function getSingleProducts(Request $request)
     {
         $singleProducts = Product::with('brand')
-        ->orderBy('name', 'ASC')
-        ->withFilters($request->keyword)
-        ->where('product_type', 1)->get();
+            ->orderBy('name', 'ASC')
+            ->withFilters($request->keyword)
+            ->where('product_type', 1)->get();
         $view = view('admin.pages.product.single-products-for-group', compact('singleProducts'))->render();
         return response()->json(['html' => $view]);
     }
-
 }

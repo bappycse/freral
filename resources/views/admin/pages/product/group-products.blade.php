@@ -142,7 +142,7 @@
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.group-products.edit',$product->id) }}"
+                                                    <a href="{{ route('admin.group-products.edit', $product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
@@ -150,11 +150,21 @@
                                                     <a class="" href="#" onclick="#">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
-                                                    {{-- <form method="POST" id="delete-form-{{ $warehouse->id }}"
-                                 action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
-                                 {{ csrf_field() }}
-                                 <input type="hidden" name="_method" value="DELETE">
-                              </form> --}}
+
+                                                    <a class="" href="#" onclick="
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        if(result){
+                                                        event.preventDefault();
+                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                        }">
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $product->id }}"
+                                                        action="{{ route('admin.group-products.destroy', [$product->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+
                                                 </div>
                                             </div>
                                         </td>
@@ -185,7 +195,7 @@
 
                     <span id="details_content"></span>
 
-                  
+
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();

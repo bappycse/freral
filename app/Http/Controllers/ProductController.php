@@ -44,9 +44,9 @@ class ProductController extends Controller
             ->where('product_type', 1)
             ->withFilters($request->keyword)
             ->paginate($per_page)
-            ->withPath('products?keyword='.$request->keyword);
+            ->withPath('products?keyword=' . $request->keyword);
 
-        return view('admin.pages.product.index', compact('products','per_page','keyword'));
+        return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
     }
 
     public function create(Request $request)
@@ -297,7 +297,7 @@ class ProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return back();
+        return back()->with('success', 'Product Created successfully!');
 
         // dd($data);
 
@@ -482,7 +482,7 @@ class ProductController extends Controller
         $product_model = Product::find($id);
         $product_model->update($product);
 
-        if ($data['categories']) {
+        if ($data['categories'] != []) {
 
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
@@ -491,12 +491,15 @@ class ProductController extends Controller
         $product_model->productPrices()->delete();
         $product_model->productPrices()->createMany($data['prices']);
 
-        $product_model->productImages()->delete();
-        $product_model->productImages()->createMany($data['images']);
+        if ($data['images'] != []) {
 
+            $product_model->productImages()->delete();
+            $product_model->productImages()->createMany($data['images']);
+        }
+        
         // Log::info($data);
         $request->session()->forget('product');
-        return redirect()->route('admin.products.index');
+        return redirect()->route('admin.products.index')->with('info', 'Product Updated successfully!');
     }
 
     /**
@@ -557,7 +560,10 @@ class ProductController extends Controller
         $warehouse_id = $request->warehouse_id;
         $sale_quantity = $request->sale_quantity;
         $customer_id = $request->customer_id;
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
@@ -708,7 +714,9 @@ class ProductController extends Controller
         $warehouse_id = $request->warehouse_id;
         $sale_quantity = $request->sale_quantity;
         $customer_id = $request->customer_id;
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');

@@ -464,8 +464,11 @@
                             </div>
                             <div>
                                 @forelse ($product->productImages as $item)
-                                    <img src="{{ @App::make('url')->to('/') . '/storage' . $item->image }}" alt=""
-                                        style="width:50px; height:50px;">
+                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $item->image }}"
+                                        data-toggle="lightbox">
+                                        <img src="{{ @App::make('url')->to('/') . '/storage' . $item->image }}" alt=""
+                                            style="width:50px; height:50px;">
+                                    </a>
                                 @empty
 
                                     <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
@@ -523,12 +526,7 @@
                         $("#product_exp_date_error").html(
                             '<b style="color:red;">Expired date is required</b><br/>');
                         return false;
-                    } else if ($('#image').val() == "") {
-                        $("#image_error").html(
-                            '<b style="color:red;">Image is required</b><br/>');
-                        return false;
-
-                    } else {
+                    }else {
                         $('#step-4 form').submit();
                     }
 
