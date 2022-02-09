@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class ProductColor extends Model
 {
     use SoftDeletes, HasFactory;
+    protected $guarded = [];
 
    public function product(): HasMany
    {

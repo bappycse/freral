@@ -43,7 +43,7 @@ class PurchaseController extends Controller
         }
         $billers = Auth::user();
         $taxes = TaxRate::orderBy('name','ASC')->get();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
         return view('admin.pages.purchases.add',compact('warehouses','suppliers','taxes','billers'));
     }
