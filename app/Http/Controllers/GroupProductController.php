@@ -32,12 +32,20 @@ class GroupProductController extends Controller
         $this->middleware('permission:group-products-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
+        $per_page = \Request::get('per_page') ?: 20;
+        $keyword = $request->keyword;
+        
         $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->where('product_type', 2)->get();
-        return view('admin.pages.product.group-products', compact('products'));
+        }])
+        ->where('product_type', 2)
+        ->withFilters($request->keyword)
+        ->paginate($per_page)
+        ->withPath('group-products?keyword=' . $request->keyword);
+
+        return view('admin.pages.product.group-products', compact('products', 'per_page', 'keyword'));
     }
 
 

@@ -61,7 +61,31 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
+                        <form action="{{ route('admin.group-products.index') }}" method="GET">
 
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width: 20%">
+                                        <select class="form-control" name="per_page" id="per_page">
+                                            <option value="">Select Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th style="width: 20%">
+                                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
+                                            placeholder="Search by Name or SKU">
+                                    </th>
+                                    <th style="width: 10%">
+                                        <input type="submit" class="btn btn-info btn-block" value="Search">
+                                    </th>
+                                </tr>
+                            </table>
+                            
+                        </form>
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -172,6 +196,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $products->links() }}
                     </div>
                 </div>
             </div>
