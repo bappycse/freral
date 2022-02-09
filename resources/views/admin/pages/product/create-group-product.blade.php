@@ -201,16 +201,20 @@
                                 <thead>
                                     <tr>
                                         <th></th>
-                                        <th>Name</th>
+                                        <th>
+                                            <input type="text" name="product_id" id="keyword" onKeyup="getProductList()"
+                                                class="form-control" placeholder="Search products by SKU or Name">
+                                        </th>
                                         <th>SKU</th>
                                         <th>Brand</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="single_products">
                                     @forelse ($singleProducts as $product)
 
                                         <tr>
-                                            <td><input type="checkbox" name="product_id[]" id="product"
+                                            <td>
+                                                <input type="checkbox" name="product_id[]" id="product"
                                                     value="{{ $product->id }}">
                                             </td>
                                             <td>{{ $product->name }}</td>
@@ -255,11 +259,11 @@
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
-                                            id="tier_quantity_one_{{ $item->id }}">
+                                            value="0" id="tier_quantity_one_{{ $item->id }}">
 
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                            id="tier_price_one_{{ $item->id }}">
+                                            value="0" id="tier_price_one_{{ $item->id }}">
                                     </div>
 
                                 </div>
@@ -271,20 +275,20 @@
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                            id="tier_quantity_two_{{ $item->id }}">
+                                            value="0" id="tier_quantity_two_{{ $item->id }}">
 
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                            id="tier_price_two_{{ $item->id }}">
+                                            value="0" id="tier_price_two_{{ $item->id }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                            id="tier_quantity_three_{{ $item->id }}">
+                                            value="0" id="tier_quantity_three_{{ $item->id }}">
 
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
                                         <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                            id="tier_price_three_{{ $item->id }}">
+                                            value="0" id="tier_price_three_{{ $item->id }}">
                                     </div>
                                 </div>
 
@@ -591,7 +595,7 @@
 
         });
     </script>
-    
+
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
@@ -640,7 +644,7 @@
                     'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
                 },
                 success: function(res) {
-                    console.log(res);
+                    // console.log(res);
                     if (res == 0) {
                         $("#slug").val(Text);
 
@@ -758,6 +762,31 @@
                 document.getElementById('image').files = dt.files;
             });
         });
+    </script>
+
+    <script>
+        function getProductList() {
+            var keyword = $('#keyword').val();
+            // console.log(product_id);
+            $.ajax({
+                    url: '{{ URL::route('admin.single.products') }}',
+                    type: 'GET',
+                    data: {
+                        keyword: keyword
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#single_products").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
     </script>
 
 @endpush

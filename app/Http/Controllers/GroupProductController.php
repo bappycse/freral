@@ -440,4 +440,16 @@ class GroupProductController extends Controller
     {
         //
     }
+
+
+    public function getSingleProducts(Request $request)
+    {
+        $singleProducts = Product::with('brand')
+        ->orderBy('name', 'ASC')
+        ->withFilters($request->keyword)
+        ->where('product_type', 1)->get();
+        $view = view('admin.pages.product.single-products-for-group', compact('singleProducts'))->render();
+        return response()->json(['html' => $view]);
+    }
+
 }
