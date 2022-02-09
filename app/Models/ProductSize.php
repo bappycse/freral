@@ -11,6 +11,7 @@ class ProductSize extends Model
 {
     use SoftDeletes;
     use HasFactory;
+    protected $guarded = [];
 
     public function products(): HasMany
     {

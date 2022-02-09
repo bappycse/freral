@@ -127,15 +127,6 @@ Product Color
                   <label for="color_image">Color Image</label>
                   <input type="file" name="color_image" id="color_image" class="form-control" required>
                </div>
-               {{-- <div class="md-form mb-4">
-                  <label for="status" >Status</label>
-                  <select name="status" id="status" class="form-control">
-                      @foreach ($productcolor as $item)
-                        <option value="1">1</option>
-                      @endforeach
-                      <option value="">{{$item->status}}</option>
-                  </select>
-              </div> --}}
             </div>
             <div class="modal-footer d-flex justify-content-center">
                <button class="btn btn-primary">Add Product Color</button>
