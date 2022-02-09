@@ -76,9 +76,42 @@ Sales List
             <p class="introtext">Please use the table below to navigate or filter the results. You can download the table as excel and pdf.</p>
             <div class="table-responsive">
                <div>
+                  <div>
+                     <form action="{{ route('admin.sales.index') }}" method="GET">
+                        <table class="table table-bordered">
+                           <th style="width: 10%">
+                              <select name="per_page" id="per_page" class="form-control">
+                                 <option value="">Select One</option>
+                                 <option value="10" {{ $per_page=='10' ? 'selected': ''}}>5</option>
+                                 <option value="20" {{ $per_page=='20' ? 'selected': ''}}>20</option>
+                                 <option value="50" {{ $per_page=='50' ? 'selected': ''}}>50</option>
+                                 <option value="100" {{ $per_page=='100' ? 'selected': ''}}>100</option>
+                              </select>
+                           </th>
+                           <th>
+
+                           </th>
+                           <th style="width: 15%">
+                              <select name="column_name" id="column_name" class="form-control">
+                                 <option value="id" {{ $column_name=='id' ? 'selected': ''}}>Order Id</option>
+                                 <option value="phone" {{ $column_name=='phone' ? 'selected': ''}}>Phone</option>
+                                 <option value="reference_no" {{ $column_name=='reference_no' ? 'selected': ''}}>Reference No</option>
+                     </select>
+                           </th>
+                           <th style="width: 20.5%">
+                              <input type="text"  id="keyword" name="keyword" class="form-control"
+                              placeholder="Order ID | Phone | Reference No" value="{{ @$keyword }}" >
+                           </th>
+                        <th style="width: 10%">
+                        <input type="submit" class="btn btn-info btn-block" value="Search" >
+                     </th>
+               </table>
+                  </form>
+               </div>
                   <table class="table table-bordered table-hover table-striped dataTable">
                      <thead>
                         <tr role="row">
+                           <th>SL</th>
                            <th style="width: 400px;">Order Date</th>
                            <th style="width: 650px;">Order ID</th>
                            <th style="">Reference No</th>
@@ -95,14 +128,15 @@ Sales List
                            <th style="width: 78px; text-align: center;">Actions</th>
                         </tr>
                      </thead>
-                     <tbody role="alert" aria-live="polite" aria-relevant="all">
+                     <tbody id="tbody">
                         @forelse ($orders as $item)
                         <tr class="invoice_link renull" id="6456" data-return-id="null">
-                           <td >
+                           <td>{{ $loop->iteration  }}</td>
+                           <td>
                               @php
                               $date = \Carbon\Carbon::parse($item->order_date); 
                            @endphp
-                           {{ $date->format('d-m-Y') }}
+                           {{ $date->format('Y-m-d') }}
                            </td>
                            <td >
                               @php
@@ -114,6 +148,7 @@ Sales List
                            </td>
                            <td >{{  $item->reference_no }}</td>
                            <td class="">{{ Auth::user()->name }}</td>
+<<<<<<< HEAD
                            <td class="">
                               <span>
                                  Name:
@@ -121,6 +156,11 @@ Sales List
                            </td>
                            <td class="">{{ $item->customer->phone }}</td>
                            <td class="">{{ $item->customer->customer_address->address}}</td>
+=======
+                           <td class="">{{ $item->name }}</td>
+                           <td class="">{{ $item->phone }}</td>
+                           <td class="">{{ $item->address}}</td>
+>>>>>>> 966eb107e1010f46798f0e2f8a8c990cbbf70a74
                            <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">
@@ -179,11 +219,12 @@ Sales List
                            </td>
                         </tr>
                         @empty
-                            
+                        
                         @endforelse
 
                      </tbody>
                   </table>
+                  {{ $orders->links() }}
                </div>
             </div>
          </div>
@@ -194,5 +235,32 @@ Sales List
 
 
 @push('scripts')
-    
+    <script>
+       function getDataWithFilter() {
+            per_page = $("#per_page").val();
+            column_name = $("#column_name").val();
+            keyword = $("#keyword").val();
+            
+            $.ajax({
+                    url: '{{ URL::route('admin.sale.filter') }}',
+                    type: 'GET',
+                    data: {
+                        per_page: per_page,
+                        keyword: keyword,
+                        column_name: column_name,
+                    },
+
+                })
+                
+                .done(function(data) {
+
+                    $("#tbody").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
 @endpush

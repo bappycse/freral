@@ -221,6 +221,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
         Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
         Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
+        Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
 
     });
 

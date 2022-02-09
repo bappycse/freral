@@ -83,4 +83,24 @@ class ProductOrder extends Model
                 $query->where('order_status', $order_status);
             });
     }
+
+    public function scopeWithSaleFilters($query, $keyword, $column_name)
+    {
+        if ($column_name == 'id') {
+            $lenth = strlen($keyword);
+            if ($lenth == 19) {
+                $rest = str_replace('ORD-', '', $keyword);
+                $rest = substr($rest, 9);
+            } else {
+                $remove_number = $lenth - 7;
+                $rest = substr($keyword, $remove_number);
+            }
+            $keyword = $rest;
+        } else {
+        }
+
+        return $query->when($keyword, function ($query) use ($keyword, $column_name) {
+            $query->orWhere("$column_name", 'LIKE', "%$keyword%");
+        });
+    }
 }

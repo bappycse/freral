@@ -62,21 +62,33 @@
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <div>
-                            <div class="text-left">
-                                <select name="per_page" id="per_page" onChange="getDataWithFilter()">
-                                    <option value="">Select One</option>
-                                    <option value="10">10</option>
-                                    <option value="20">20</option>
-                                    <option value="50">50</option>
-                                    <option value="100">100</option>
-                                </select>
-                            </div>
-                            <div class="text-right">
-                                <input type="text" onKeyup="getDataWithFilter()" id="keyword" name="keyword"
-                                    placeholder="Search by Name or SKU">
-                            </div>
+                            <form action="{{ route('admin.products.index') }}" method="GET">
+
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th style="width: 20%">
+                                            <select class="form-control" name="per_page" id="per_page">
+                                                <option value="">Select Per Page</option>
+                                                <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                                <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                                <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                                <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                            </select>
+                                        </th>
+                                        <th></th>
+                                        <th style="width: 20%">
+                                            <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
+                                                placeholder="Search by Name or SKU">
+                                        </th>
+                                        <th style="width: 10%">
+                                            <input type="submit" class="btn btn-info btn-block" value="Search">
+                                        </th>
+                                    </tr>
+                                </table>
+                                
+                            </form>
                         </div>
-                        <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
+                        <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
@@ -167,11 +179,11 @@
                                                     </a>
 
                                                     <a class="" href="#" onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        if(result){
-                                                        event.preventDefault();
-                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                        }">
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -186,6 +198,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $products->links() }}
                     </div>
                 </div>
             </div>
@@ -237,32 +250,6 @@
                 .done(function(data) {
 
                     $("#details_content").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-
-
-        function getDataWithFilter() {
-            per_page = $("#per_page").val();
-            keyword = $("#keyword").val();
-            console.log(keyword);
-            $.ajax({
-                    url: '{{ URL::route('admin.product.filter') }}',
-                    type: 'GET',
-                    data: {
-                        per_page: per_page,
-                        keyword: keyword,
-                    },
-
-                })
-
-                .done(function(data) {
-
-                    $("#tbody").html(data.html);
                     // console.log(data);
 
                 })

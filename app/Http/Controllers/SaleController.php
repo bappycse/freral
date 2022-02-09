@@ -31,13 +31,20 @@ class SaleController extends Controller
         $this->middleware('permission:sales-edit', ['only' => ['edit', 'update', 'salesAdd']]);
         $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $orders = ProductOrder::with(['order_items', 'customer' => function ($query) {
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+        $column_name = $request->column_name;
+        $orders = ProductOrder::orderBy('id','DESC')->with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
-        }])->get();
-        return view('admin.pages.sales.index', compact('orders'));
+        }])
+        ->WithSaleFilters($request->keyword, $request->column_name) 
+        ->paginate($per_page)
+        ->withPath('list?keyword='.$request->keyword.'&column_name='.$request->column_name);
+        return view('admin.pages.sales.index', compact('orders','per_page','keyword','column_name'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -67,7 +74,7 @@ class SaleController extends Controller
         $grand_total_2 = ceil(($grand_total * $tax) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
-        // $customer_details = Customer::where('id', $customer_id)->with('customer_address')->first();
+        $customer = Customer::where('id', $customer_id)->first();
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
         // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
@@ -121,9 +128,9 @@ class SaleController extends Controller
 
             'customer_type' => 'register',
 
-            'name' => $customer_details->name,
-            'phone' => $customer_details->phone,
-            'email' => $customer_details->email,
+            'name' => $customer->name,
+            'phone' => $customer->phone,
+            'email' => $customer->email,
             'address' => $customer_details->address,
 
             'company' => 'ABCD',

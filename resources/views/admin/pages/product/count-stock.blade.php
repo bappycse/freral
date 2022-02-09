@@ -1,8 +1,9 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    Add Product
+   Count Stock
 @endsection
+
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -25,11 +26,10 @@
 
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    <form action="http://localhost/azanholesale/admin/products/count_stock" data-toggle="validator"
-                        role="form" id="stForm" enctype="multipart/form-data" method="post" accept-charset="utf-8"
-                        novalidate="novalidate" class="bv-form"><button type="submit" class="bv-hidden-submit"
+                    <form action=""  enctype="multipart/form-data" method="POST">
+                        <button type="submit" class="bv-hidden-submit"
                             style="display: none; width: 0px; height: 0px;"></button>
-                        <input type="hidden" name="token" value="a87bb44939469f870da2265662b35dba">
+                      
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">

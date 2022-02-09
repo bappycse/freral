@@ -35,14 +35,14 @@
                                     class="fa fa-plus-circle"></i> <span class="text"> Add Group Products</span>
                             </a>
                         </li>
-                        <li id="products_import_csv">
+                        {{-- <li id="products_import_csv">
                             <a class="submenu" href="#"> <i class="fa fa-file-text"></i> <span
                                     class="text"> Import Products</span> </a>
                         </li>
                         <li id="products_print_barcodes">
                             <a class="submenu" href="#"> <i class="fa fa-tags"></i> <span class="text">
                                     Print Barcode/Label</span> </a>
-                        </li>
+                        </li> --}}
                         <li id="products_quantity_adjustments"
                             class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i
@@ -496,7 +496,7 @@
                                 </li>
                                 <li class="{{ request()->is('admin/report/report_product') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
-                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Product</span>
+                                            class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By Product</span>
                                     </a>
                                 </li>
                                 <li class="{{ request()->is('admin/report/item-report') ? 'active' : '' }}">
