@@ -61,7 +61,31 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
+                        <form action="{{ route('admin.group-products.index') }}" method="GET">
 
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width: 20%">
+                                        <select class="form-control" name="per_page" id="per_page">
+                                            <option value="">Select Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th style="width: 20%">
+                                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
+                                            placeholder="Search by Name or SKU">
+                                    </th>
+                                    <th style="width: 10%">
+                                        <input type="submit" class="btn btn-info btn-block" value="Search">
+                                    </th>
+                                </tr>
+                            </table>
+                            
+                        </form>
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -98,9 +122,14 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" data-toggle="lightbox">
-                                                    <img src="" alt="" style="width:30px; height:30px;">
-                                                    {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
+                                                <a href="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                    data-toggle="lightbox">
+                                                    @if ($product->productImages)
+
+                                                        <img src="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                            alt="" style="width:30px; height:30px;">
+                                                        {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
+                                                    @endif
                                                 </a>
                                             </div>
                                         </td>
@@ -137,7 +166,7 @@
                                                         class="tip" data-original-title="Details Product"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
-                                                    <a href="{{ route('admin.group-products.edit',$product->id) }}"
+                                                    <a href="{{ route('admin.group-products.edit', $product->id) }}"
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
@@ -145,11 +174,21 @@
                                                     <a class="" href="#" onclick="#">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
-                                                    {{-- <form method="POST" id="delete-form-{{ $warehouse->id }}"
-                                 action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
-                                 {{ csrf_field() }}
-                                 <input type="hidden" name="_method" value="DELETE">
-                              </form> --}}
+
+                                                    <a class="" href="#" onclick="
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        if(result){
+                                                        event.preventDefault();
+                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                        }">
+                                                        <i class="fa fa-trash-o"></i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $product->id }}"
+                                                        action="{{ route('admin.group-products.destroy', [$product->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+
                                                 </div>
                                             </div>
                                         </td>
@@ -157,6 +196,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $products->links() }}
                     </div>
                 </div>
             </div>
@@ -180,7 +220,7 @@
 
                     <span id="details_content"></span>
 
-                  
+
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();

@@ -61,7 +61,6 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <div>
                             <form action="{{ route('admin.products.index') }}" method="GET">
 
                                 <table class="table table-bordered">
@@ -87,7 +86,6 @@
                                 </table>
                                 
                             </form>
-                        </div>
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>

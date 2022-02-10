@@ -21,20 +21,21 @@
                             <a class="submenu " href="{{ route('admin.products.index') }}"> <i
                                     class="fa fa-list"></i> <span class="text"> List Products</span> </a>
                         </li>
+                        <li id="products_add" class="{{ request()->is('admin/products/create') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.products.create') }}"> <i
+                                    class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
+                        </li>
                         <li id="group_index" class="{{ request()->is('admin/group-products') ? 'active' : '' }}">
                             <a class="submenu " href="{{ route('admin.group-products.index') }}"> <i
                                     class="fa fa-list"></i> <span class="text"> List Group Products</span>
                             </a>
                         </li>
-                        <li id="products_add" class="{{ request()->is('admin/products/create') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.products.create') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text"> Add Product</span> </a>
-                        </li>
                         <li id="group_add" class="{{ request()->is('admin/group-products/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.group-products.create') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text"> Add Group Products</span>
+                                    class="fa fa-plus-circle"></i> <span class="text"> Add Group Product</span>
                             </a>
                         </li>
+
                         {{-- <li id="products_import_csv">
                             <a class="submenu" href="#"> <i class="fa fa-file-text"></i> <span
                                     class="text"> Import Products</span> </a>
@@ -43,7 +44,8 @@
                             <a class="submenu" href="#"> <i class="fa fa-tags"></i> <span class="text">
                                     Print Barcode/Label</span> </a>
                         </li> --}}
-                        <li id="products_quantity_adjustments"
+
+                        {{-- <li id="products_quantity_adjustments"
                             class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i
                                     class="fa fa-filter"></i> <span class="text"> Quantity Adjustments</span>
@@ -63,7 +65,8 @@
                             class="{{ request()->is('admin/product/count_stock') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.product.count_stock') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text"> Count Stock</span> </a>
-                        </li>
+                        </li> --}}
+
                     </ul>
                 </li>
             @else

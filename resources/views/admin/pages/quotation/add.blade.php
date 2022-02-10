@@ -24,7 +24,7 @@ Add Product
          <div class="col-lg-12">
             <p class="introtext">Please fill in the information below. The field labels marked with * are required input fields.
             </p>
-            <form action="http://localhost/azanholesale/admin/quotes/add" data-toggle="validator" role="form" enctype="multipart/form-data" method="post" class="bv-form">
+            <form action="" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('POST')
 
@@ -122,21 +122,13 @@ Add Product
                      </div>
                      <div class="col-md-4">
                         <div class="form-group">
-                           <label for="document">Attach Document</label> 
-                           <span
-                              class="file-input file-input-new">
-                              <div class="input-group ">
-                                 <div tabindex="-1" class="form-control file-caption  kv-fileinput-caption">
-                                    <div class="file-caption-name"></div>
-                                 </div>
-                                 <div class="input-group-btn">
-                                    <div class="btn btn-primary btn-file">
-                                       <input id="document" type="file" data-browse-label="Browse ..." name="document" data-show-upload="false" data-show-preview="false" class="form-control file">
-                                    </div>
-                                 </div>
-                              </div>
-                           </span>
-                        </div>
+                           <label for="attachment">Attach Document</label> <span
+                               class="file-input file-input-new">
+                               <input type="file" data-browse-label="Browse ..." name="attachment"
+                                   data-show-upload="false" data-show-preview="false"
+                                   class="form-control file">
+                               </span>
+                       </div>
                      </div>
                      <div class="col-md-12">
                         <div class="panel panel-warning">

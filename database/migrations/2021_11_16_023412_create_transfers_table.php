@@ -19,12 +19,8 @@ class CreateTransfersTable extends Migration
             $table->foreignId('to_warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
             
             $table->text('note')->nullable();
-            $table->text('total')->nullable();
-            $table->text('total_tax')->nullable();
-            $table->text('grand_total')->nullable();
             $table->date('date')->nullable();
 
-            $table->decimal('shipping')->nullable();
             $table->string('attachment')->nullable();
 
             $table->string('reference_no')->nullable();

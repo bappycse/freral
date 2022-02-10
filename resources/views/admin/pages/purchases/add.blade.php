@@ -381,8 +381,8 @@
                                         <input type="file" data-browse-label="Browse ..." name="attachment"
                                             data-show-upload="false" data-show-preview="false"
                                             class="form-control file">
+                                        </span>
                                 </div>
-                                </span>
                             </div>
 
 

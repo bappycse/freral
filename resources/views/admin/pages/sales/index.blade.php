@@ -158,6 +158,8 @@ Sales List
                                  {{ $item->address}}
                               </small>
                            </td>
+                           <td class="">{{ $item->customer->phone }}</td>
+                           <td class="">{{ $item->customer->customer_address->address}}</td>
                            <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">
