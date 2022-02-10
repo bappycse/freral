@@ -116,7 +116,7 @@ Sales List
                            <th style="width: 650px;">Order ID</th>
                            <th style="">Reference No</th>
                            <th style="">Biller</th>
-                           <th style="">Customer</th>
+                           <th style="width: 400px;">Customer</th>
                            <th style=";">Warehouse</th>
                            <th style="">Sale Status</th>
                            <th style="">Quantity</th>
@@ -148,19 +148,16 @@ Sales List
                            </td>
                            <td >{{  $item->reference_no }}</td>
                            <td class="">{{ Auth::user()->name }}</td>
-<<<<<<< HEAD
                            <td class="">
-                              <span>
-                                 Name:
-                              </span>{{ $item->customer->name }}
+                              <small>
+                                 <span style="font-weight: bold">Name: </span>
+                                 {{ $item->name }} <br>
+                                 <span style="font-weight: bold">Phone: </span>
+                                 {{ $item->phone }} <br>
+                                 <span style="font-weight: bold">Address: </span>
+                                 {{ $item->address}}
+                              </small>
                            </td>
-                           <td class="">{{ $item->customer->phone }}</td>
-                           <td class="">{{ $item->customer->customer_address->address}}</td>
-=======
-                           <td class="">{{ $item->name }}</td>
-                           <td class="">{{ $item->phone }}</td>
-                           <td class="">{{ $item->address}}</td>
->>>>>>> 966eb107e1010f46798f0e2f8a8c990cbbf70a74
                            <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">

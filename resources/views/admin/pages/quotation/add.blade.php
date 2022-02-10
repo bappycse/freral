@@ -36,7 +36,7 @@ Add Product
                      <div class="col-md-4">
                         <div class="form-group">
                            <label for="date">Date *</label> 
-                           <input type="date" name="date" value="" class="form-control" id="date" required >
+                           <input type="date" name="date" value="{{date('Y-m-d')}}" class="form-control" id="date" required >
                         </div>
                      </div>
 
