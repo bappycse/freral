@@ -927,13 +927,13 @@
                         }
                         $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name}</th>
-                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                         <th class="col-md-1">${unit_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
-                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                        <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
-                        <th id="subTotal_${response.id}">${sub_total}</th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                        <th class="col-md-1" id="discount_${response.product_id}">${discount}</th>
+                        <th class="col-md-1" id="tax_${response.product_id}">${tax_value}(${tax_rate})</th>
+                        <th id="subTotal_${response.product_id}">${sub_total}</th>
                         <th style="width: 30px !important; text-align: center;">
                         <i class="fa fa-trash-o"
                         style="opacity:0.5; filter:alpha(opacity=50);"></i>

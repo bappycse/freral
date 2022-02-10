@@ -73,7 +73,7 @@ class PurchaseController extends Controller
 
 
         $products = Session::get('cart_purchase_list');
-            // $products;
+        return $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [
