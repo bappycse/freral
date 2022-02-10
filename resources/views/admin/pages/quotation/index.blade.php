@@ -28,7 +28,7 @@ Expense Quotation List
             </a>
             <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                 <li>
-                    <a href="{{ route('admin.quotations.create') }}" data-toggle="modal" data-target="#modalSubscriptionForm">
+                    <a href="{{ route('admin.quotations.create') }}" >
                         <i class="fa fa-plus"></i> Add Quotation </a>
                 </li>
                 <li>
@@ -85,7 +85,7 @@ Expense Quotation List
                                 <td class="">{{$quote->status}}</td>
                                 <td class="">
                                     <div class="text-center">
-                                        <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
+                                        <a href="#"
                                             title="" class="tip"
                                             data-original-title="Print Barcodes"><i
                                                 class="fa fa-print"></i></a>

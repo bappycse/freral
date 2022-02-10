@@ -80,7 +80,7 @@ class SaleController extends Controller
 
 
         $products = Session::get('cart_product_list');
-        // return $products;
+        return $products;
         $product_items = [];
         foreach ($products as $product) {
             $product_item = [

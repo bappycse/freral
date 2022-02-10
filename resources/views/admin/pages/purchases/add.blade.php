@@ -266,7 +266,6 @@
                                                             <th class="col-md-1">
                                                                 <input type="number" name="quantity"
                                                                     value="{{ $sale_quantity }}" min="0"
-                                                                    max="{{ $quantity }}"
                                                                     onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
                                                                     onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
                                                                     id="quantity_{{ $product_id }}"
@@ -379,8 +378,8 @@
                                         <input type="file" data-browse-label="Browse ..." name="attachment"
                                             data-show-upload="false" data-show-preview="false"
                                             class="form-control file">
+                                        </span>
                                 </div>
-                                </span>
                             </div>
 
 
@@ -931,7 +930,7 @@
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                         <th class="col-md-1">${unit_price}</th>
                         <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
                         <th class="col-md-1" id="discount_${response.id}">${discount}</th>
                         <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
                         <th id="subTotal_${response.id}">${sub_total}</th>
@@ -956,13 +955,13 @@
         var max = parseInt($("#quantity_" + id + "").attr('max'));
         var min = parseInt($("#quantity_" + id + "").attr('min'));
         // alert('pk');
-        if ($("#quantity_" + id + "").val() > max) {
-            $("#quantity_" + id + "").val(max);
-            alert('Maximun Value is ' + max + '');
-        } else if ($("#quantity_" + id + "").val() < min) {
-            $("#quantity_" + id + "").val(min);
+        // if ($("#quantity_" + id + "").val() > max) {
+        //     $("#quantity_" + id + "").val(max);
+        //     alert('Maximun Value is ' + max + '');
+        // } else if ($("#quantity_" + id + "").val() < min) {
+        //     $("#quantity_" + id + "").val(min);
 
-        }
+        // }
         var quantity = $("#quantity_" + id + "").val();
         $.ajax({
             type: "get",
