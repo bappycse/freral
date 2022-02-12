@@ -55,15 +55,15 @@
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" required>
-                            <span id="name_error"></span>
+                            <div class="error-msg" id="name_error"></div>
 
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" required>
-                            <span id="sku_error"></span>
+                            <div class="error-msg" id="sku_error"></div>
 
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" required>
-                            <span id="slug_error"></span>
+                            <div class="error-msg" id="slug_error"></div>
 
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
@@ -71,7 +71,6 @@
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
 
@@ -82,12 +81,11 @@
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
                                 @empty
-
                                 @endforelse
                             </select>
 
                             <label for="top_selling">Top Selling</label>
-                            <select class="form-control" name="top_selling" id="top_selling">
+                            <select class="form-control" name="top_selling" id="top_selling" required>
                                 <option value="0">No</option>
                                 <option value="1">Yes</option>
                             </select>
@@ -125,13 +123,7 @@
                                 @empty
                                 @endforelse
                             </select>
-                            <span id="category_id_error"></span>
-
-                            <label for="bar_code">Barcode Symbology </label>
-                            <select class="form-control" name="bar_code" id="bar_code">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
+                            <div class="error-msg" id="category_id_error"></div>
 
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
@@ -139,10 +131,9 @@
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
-                            <span id="brand_error"></span>
+                            <div class="error-msg" id="brand_error"></div>
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
@@ -161,25 +152,28 @@
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
-                            <span id="product_availability_error"></span>
+                            <div class="error-msg" id="product_availability_error"></div>
 
                             <label for="stock_avilability">Stock Avilability</label>
                             <select class="form-control" name="stock_avilability" id="stock_avilability" required>
                                 <option value="1">Yes</option>
                                 <option value="0">No</option>
                             </select>
+
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
-
                                     <option value="{{ $m_country->id }}">{{ $m_country->name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
+
+                            <label for="cost_price">Cost Price </label>
+                            <input class="form-control" name="cost_price" id="cost_price" required />
+                            <div class="error-msg" id="cost_price_error"></div>
+
                         </div>
                     </div>
                 </form>
@@ -190,237 +184,249 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
-                        <div class="row">
-                            <div class="col-md-6">
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="warehouse_id[]"
-                                            id="warehouse_{{ $item->id }}" required>
-
-                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                ({{ $item->type }})
-                                            </option>
-
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control" type="number" min="1" name="quantity[]"
-                                            id="quantity_{{ $item->id }}" value="0" required>
-                                        <span id="quantity_{{ $item->id }}_error"></span>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
-                                        <input class="form-control" type="date" name="offer_start_date[]" value="{{ date('Y-m-d') }}"
-                                            id="offer_start_date_{{ $item->id }}">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control" type="number" min="1" name="price[]" value="0"
-                                            id="price_{{ $item->id }}" required>
-                                        <span id="price_{{ $item->id }}_error"></span>
-
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                        <input class="form-control" type="date" name="offer_end_date[]" value="{{ date('Y-m-d') }}"
-                                            id="offer_end_date_{{ $item->id }}">
-
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                        <input class="form-control" type="number" min="1" name="offer_price[]" value="0"
-                                            id="offer_price_{{ $item->id }}">
-
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="col-md-6">
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one[]" value="0"
-                                            id="tier_price_one_{{ $item->id }}">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]" value="0"
-                                            id="tier_quantity_one_{{ $item->id }}">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two[]" value="0"
-                                            id="tier_price_two_{{ $item->id }}">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]" value="0"
-                                            id="tier_quantity_two_{{ $item->id }}">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three[]" value="0"
-                                            id="tier_price_three_{{ $item->id }}">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]" value="0"
-                                            id="tier_quantity_three_{{ $item->id }}">
-                                    </div>
-                                </div>
+                        @if ($item->id == 1)
+                            <div class="row">
+                            @else
+                                <div class="row" style="display: none">
+                        @endif
 
 
-                            </div>
-                        </div>
-
-                        <hr style="border: solid 1px black;">
-                    @empty
-
-                    @endforelse
-                </form>
-            </div>
-
-            <div id="step-3" class="tab-pane" role="tabpanel">
-                <form action="" enctype="multipart/form-data">
-                    {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_3">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label for="unit">Product Unit</label>
-                            <select class="form-control" name="product_unit_id" id="unit" required>
-
-                                @forelse ($product_units as $item)
-                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
-                                @empty
-                                    <option value="">Data Not Found!</option>
-                                @endforelse
-                            </select>
-                            <span id="unit_error"></span>
-
-                            <label for="weight">Weight</label>
-                            <input class="form-control" type="text" name="weight" id="weight">
-                            <label for="length">length</label>
-                            <input class="form-control" type="text" name="length" id="length">
-                            <label for="width">Width</label>
-                            <input class="form-control" type="text" name="width" id="width">
-                            <label for="height">Height</label>
-                            <input class="form-control" type="text" name="height" id="height">
-                        </div>
                         <div class="col-md-6">
 
-
-                            <label for="tax_rate">Tax Rate </label>
-                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
-                            <label for="featured">Featured</label>
-                            <input class="form-control" type="text" name="featured" id="featured">
-                            <label for="hsn_code">HSN Code</label>
-                            <input class="form-control" type="text" name="hsn_code" id="hsn_code">
-
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <input type="hidden" name="step" value="step_4">
-                    <div class="row">
-                        <div class="col-md-6">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="product_created_date">Product Created Date</label>
-                                    <input class="form-control" type="date" name="product_created_date"
-                                        id="product_created_date" required>
-                                    <span id="product_created_date_error"></span>
+                                    <label for="warehouse_{{ $item->id }}">Warehouse</label>
+                                    <select class="form-control" name="warehouse_id[]" id="warehouse_{{ $item->id }}"
+                                        required>
 
-                                    <label for="visibility">Visibility</label>
-                                    <select class="form-control" name="visibility" id="visibility">
-                                        <option value="CatalogSearch">CatalogSearch</option>
-                                        <option value="Catalog">Catalog</option>
+                                        <option value="{{ $item->id }}">{{ $item->name }}
+                                            ({{ $item->type }})
+                                        </option>
+
                                     </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="quantity_{{ $item->id }}">Quantity</label>
+                                    <input class="form-control" type="number" min="1" name="quantity[]"
+                                        id="quantity_{{ $item->id }}" value="0" required>
+                                    <span class="error-msg" id="quantity_{{ $item->id }}_error"></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
+                                    <input class="form-control" type="date" name="offer_start_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="price_{{ $item->id }}">Price</label>
+                                    <input class="form-control" type="number" min="1" name="price[]" value="0"
+                                        id="price_{{ $item->id }}" required>
+                                    <span class="error-msg" id="price_{{ $item->id }}_error"></span>
+
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
+                                    <input class="form-control" type="date" name="offer_end_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
 
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
-                                        required>
-                                    <span id="product_exp_date_error"></span>
-
-                                    <label for="group_display_type">Group Display Type</label>
-                                    <select class="form-control" name="group_display_type" id="group_display_type">
-                                        <option value="0">Single</option>
-                                        <option value="1">Group</option>
-                                    </select>
+                                    <label for="offer_price_{{ $item->id }}">Offer Price</label>
+                                    <input class="form-control" type="number" min="1" name="offer_price[]" value="0"
+                                        id="offer_price_{{ $item->id }}">
 
                                 </div>
-                            </div>
-
-                            <label for="mfr_part_number">MFR Part Number</label>
-                            <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
-                            <label for="packaging">Packaging</label>
-                            <input class="form-control" type="text" name="packaging" id="packaging">
-
-                            <label for="manual">Manual</label>
-                            <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
-
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
-                                        Module</strong></label>
-
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
-                                        Module</strong></label>
-                            </div>
-
-                            <div class="">
-                                <label for="image">
-                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
-                                        Image</a>
-
-                                </label>
-                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
-                                    style="visibility: hidden; position: absolute;" multiple required />
-                                <span id="image_error"></span>
-                            </div>
-                            <div id="files-area">
-                                <span id="filesList">
-                                    <span id="files-names"></span>
-                                </span>
                             </div>
 
                         </div>
                         <div class="col-md-6">
-                            <label for="method">Description</label>
-                            <textarea name="description" id="description" cols="30" rows="10"></textarea>
-                            <label for="short_description">Short Description</label>
-                            <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
-                            <label for="specifications">Specifications</label>
-                            <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
-                            <label for="warning">Warning</label>
-                            <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
-                        </div>
-                    </div>
 
-                </form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_one[]" value="0"
+                                        id="tier_price_one_{{ $item->id }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_one[]" value="0"
+                                        id="tier_quantity_one_{{ $item->id }}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_two[]" value="0"
+                                        id="tier_price_two_{{ $item->id }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]" value="0"
+                                        id="tier_quantity_two_{{ $item->id }}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_three[]" value="0"
+                                        id="tier_price_three_{{ $item->id }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                        value="0" id="tier_quantity_three_{{ $item->id }}">
+                                </div>
+                            </div>
+
+
+                        </div>
             </div>
 
+            {{-- <hr style="border: solid 1px black;"> --}}
+        @empty
 
+            @endforelse
+            </form>
         </div>
+
+        <div id="step-3" class="tab-pane" role="tabpanel">
+            <form action="" enctype="multipart/form-data">
+                {{-- @csrf --}}
+                <input type="hidden" name="step" value="step_3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="unit">Product Unit</label>
+                        <select class="form-control" name="product_unit_id" id="unit" required>
+
+                            @forelse ($product_units as $item)
+                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                            @empty
+                                <option value="">Data Not Found!</option>
+                            @endforelse
+                        </select>
+                        <span class="error-msg" id="unit_error"></span>
+
+                        <label for="weight">Weight</label>
+                        <input class="form-control" type="text" name="weight" id="weight">
+                        <label for="length">length</label>
+                        <input class="form-control" type="text" name="length" id="length">
+                        <label for="width">Width</label>
+                        <input class="form-control" type="text" name="width" id="width">
+                        <label for="height">Height</label>
+                        <input class="form-control" type="text" name="height" id="height">
+                    </div>
+                    <div class="col-md-6">
+
+                        <label for="tax_rate">Tax Rate </label>
+                        <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
+                        <label for="featured">Featured</label>
+                        <input class="form-control" type="text" name="featured" id="featured">
+                        <label for="hsn_code">HSN Code</label>
+                        <input class="form-control" type="text" name="hsn_code" id="hsn_code">
+
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="step-4" class="tab-pane" role="tabpanel">
+            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="step" value="step_4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="product_created_date">Product Created Date</label>
+                                <input class="form-control" type="date" name="product_created_date"
+                                    id="product_created_date" required>
+                                <span class="error-msg" id="product_created_date_error"></span>
+
+                                <label for="visibility">Visibility</label>
+                                <select class="form-control" name="visibility" id="visibility">
+                                    <option value="CatalogSearch">CatalogSearch</option>
+                                    <option value="Catalog">Catalog</option>
+                                </select>
+
+                            </div>
+                            <div class="col-md-6">
+                                <label for="product_exp_date">Product Expired Date</label>
+                                <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
+                                    required>
+                                <span class="error-msg" id="product_exp_date_error"></span>
+
+                                <label for="group_display_type">Group Display Type</label>
+                                <select class="form-control" name="group_display_type" id="group_display_type">
+                                    <option value="0">Single</option>
+                                    <option value="1">Group</option>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <label for="mfr_part_number">MFR Part Number</label>
+                        <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                        <label for="packaging">Packaging</label>
+                        <input class="form-control" type="text" name="packaging" id="packaging">
+
+                        <label for="manual">Manual</label>
+                        <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
+
+                        <label for="meta_title">Meta Title</label>
+                        <input class="form-control" type="text"  name="meta_title" id="meta_title">
+                        <label for="meta_keyword">Meta Keyword</label>
+                        <input class="form-control" type="text"  name="meta_keyword" id="meta_keyword">
+                        <label for="meta_description">Meta Description</label>
+                        <input class="form-control" type="text"  name="meta_description" id="meta_description">
+
+                        <div class="checkbox">
+                            <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
+                                    Module</strong></label>
+
+                        </div>
+                        <div class="checkbox">
+                            <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
+                                    Module</strong></label>
+                        </div>
+
+                        <div class="">
+                            <label for="image">
+                                <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
+                                    Image</a>
+
+                            </label>
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
+                                style="visibility: hidden; position: absolute;" multiple required />
+                            <span class="error-msg" id="image_error"></span>
+                        </div>
+                        <div id="files-area">
+                            <span id="filesList">
+                                <span id="files-names"></span>
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label for="method">Description</label>
+                        <textarea name="description" id="description" cols="30" rows="10"></textarea>
+                        <label for="short_description">Short Description</label>
+                        <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
+                        <label for="specifications">Specifications</label>
+                        <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
+                        <label for="warning">Warning</label>
+                        <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+
+    </div>
     </div>
 
 @endsection
@@ -521,6 +527,10 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
+                            return false;
+                        } else if ($('#cost_price').val() == "") {
+                            $("#cost_price_error").html(
+                                '<b style="color:red;">Product Price field is required</b><br/>');
                             return false;
                         } else {
                             return true;
@@ -668,7 +678,7 @@
 
         });
     </script>
-    
+
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();

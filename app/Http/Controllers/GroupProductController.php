@@ -196,6 +196,10 @@ class GroupProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
+        
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
 
         $data['hide_pos'] = $request->has('hide_pos');
         $data['hide_shop'] = $request->has('hide_shop');
@@ -265,6 +269,10 @@ class GroupProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
+            
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
 
         ]);
 
@@ -342,6 +350,10 @@ class GroupProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
+        
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
 
         $data['hide_pos'] = $request->has('hide_pos');
         $data['hide_shop'] = $request->has('hide_shop');
@@ -422,6 +434,10 @@ class GroupProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
+            
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
 
         ]);
 

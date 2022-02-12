@@ -74,7 +74,6 @@
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}">{{ $size->name }}</option>
                                 @empty
-
                                 @endforelse
 
                             </select>
@@ -86,12 +85,11 @@
                                     <option value="{{ $color->id }}">{{ $color->name }}</option>
 
                                 @empty
-
                                 @endforelse
                             </select>
 
                             <label for="top_selling">Top Selling</label>
-                            <select class="form-control" name="top_selling" id="top_selling">
+                            <select class="form-control" name="top_selling" id="top_selling" required>
                                 <option value="0">No</option>
                                 <option value="1">Yes</option>
                             </select>
@@ -130,11 +128,6 @@
                                 @endforelse
                             </select>
 
-                            <label for="bar_code">Barcode Symbology </label>
-                            <select class="form-control" name="bar_code" id="bar_code">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select>
 
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
@@ -142,7 +135,6 @@
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
                             <span id="brand_error"></span>
@@ -165,7 +157,6 @@
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}">{{ $iten->title }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
                             <span id="product_availability_error"></span>
@@ -179,10 +170,8 @@
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
-
                                     <option value="{{ $m_country->id }}">{{ $m_country->name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
 
@@ -211,7 +200,6 @@
                                 </thead>
                                 <tbody id="single_products">
                                     @forelse ($singleProducts as $product)
-
                                         <tr>
                                             <td>
                                                 <input type="checkbox" name="product_id[]" id="product"
@@ -297,7 +285,6 @@
 
                         <hr style="border: solid 1px black;">
                     @empty
-
                     @endforelse
                 </form>
             </div>
@@ -343,6 +330,13 @@
 
                             <label for="manual">Manual</label>
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
+
+                            <label for="meta_title">Meta Title</label>
+                            <input class="form-control" type="text" name="meta_title" id="meta_title">
+                            <label for="meta_keyword">Meta Keyword</label>
+                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
+                            <label for="meta_description">Meta Description</label>
+                            <input class="form-control" type="text" name="meta_description" id="meta_description">
 
                             <div class="checkbox">
                                 <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS

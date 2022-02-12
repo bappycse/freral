@@ -56,17 +56,17 @@
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" value="{{ $product->name }}"
                                 required>
-                            <span id="name_error"></span>
+                            <div id="name_error"></div>
 
                             <label for="sku">SKU </label>
                             <input class="form-control" type="text" name="sku" id="sku" value="{{ $product->sku }}"
                                 required>
-                            <span id="sku_error"></span>
+                            <div id="sku_error"></div>
 
                             <label for="slug">Slug </label>
                             <input class="form-control" type="text" name="slug" id="slug" value="{{ $product->slug }}"
                                 required>
-                            <span id="slug_error"></span>
+                            <div id="slug_error"></div>
 
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
@@ -76,7 +76,6 @@
                                         {{ $product->product_size_id ? $size->id : 'selected' }}>{{ $size->name }}
                                     </option>
                                 @empty
-
                                 @endforelse
                             </select>
 
@@ -89,12 +88,11 @@
                                     </option>
 
                                 @empty
-
                                 @endforelse
                             </select>
 
                             <label for="top_selling">Top Selling</label>
-                            <select class="form-control" name="top_selling" id="top_selling">
+                            <select class="form-control" name="top_selling" id="top_selling" required>
                                 <option value="0" {{ $product->top_selling == '0' ? 'selected' : '' }}>No</option>
                                 <option value="1" {{ $product->top_selling == '1' ? 'selected' : '' }}>Yes</option>
                             </select>
@@ -133,7 +131,7 @@
                                 @empty
                                 @endforelse
                             </select>
-                            <span id="category_id_error"></span>
+                            <div class="error-msg" id="category_id_error"></div>
 
                             <div class="text-right">
                                 @forelse ($product->categories as $item)
@@ -143,12 +141,6 @@
                                 @endforelse
                             </div>
 
-                            {{-- <label for="bar_code">Barcode Symbology </label>
-                            <select class="form-control" name="bar_code" id="bar_code">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select> --}}
-
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
                                 <option value="" disabled> -----Select Brand----- </option>
@@ -157,10 +149,9 @@
                                         {{ $product->brand_id ? $brand->id : 'selected' }}>{{ $brand->brand_name }}
                                     </option>
                                 @empty
-
                                 @endforelse
                             </select>
-                            <span id="brand_error"></span>
+                            <div class="error-msg" id="brand_error"></div>
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
@@ -187,27 +178,31 @@
                                         {{ $product->product_availability_id ? $iten->id : 'selected' }}>
                                         {{ $iten->title }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
-                            <span id="product_availability_error"></span>
+                            <div class="error-msg" id="product_availability_error"></div>
 
                             <label for="stock_avilability">Stock Avilability</label>
                             <select class="form-control" name="stock_avilability" id="stock_avilability" required>
                                 <option value="1" {{ $product->stock_avilability == '1' ? 'selected' : '' }}>Yes</option>
                                 <option value="0" {{ $product->stock_avilability == '0' ? 'selected' : '' }}>No</option>
                             </select>
+
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
-
                                     <option value="{{ $m_country->id }}"
                                         {{ $product->manufacture_country_id ? $m_country->id : 'selected' }}>
                                         {{ $m_country->name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
+
+                            <label for="cost_price">Cost Price </label>
+                            <input class="form-control" name="cost_price" value="{{ $product->cost_price }}"
+                                id="cost_price" required />
+                            <div class="error-msg" id="cost_price_error"></div>
+
                         </div>
                     </div>
                 </form>
@@ -238,7 +233,7 @@
                                         <input class="form-control" type="number" min="1" name="quantity[]"
                                             id="quantity_{{ $item->id }}"
                                             value="{{ $product->productPrices[$loop->index]['quantity'] }}" required>
-                                        <span id="quantity_{{ $item->id }}_error"></span>
+                                        <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -253,7 +248,7 @@
                                         <input class="form-control" type="number" min="1" name="price[]"
                                             id="price_{{ $item->id }}" required
                                             value="{{ $product->productPrices[$loop->index]['price'] }}">
-                                        <span id="price_{{ $item->id }}_error"></span>
+                                        <div class="error-msg" id="price_{{ $item->id }}_error"></div>
 
                                     </div>
                                 </div>
@@ -327,7 +322,6 @@
 
                         <hr style="border: solid 1px black;">
                     @empty
-
                     @endforelse
                 </form>
             </div>
@@ -350,7 +344,7 @@
                                     <option value="">Data Not Found!</option>
                                 @endforelse
                             </select>
-                            <span id="unit_error"></span>
+                            <div class="error-msg" id="unit_error"></div>
 
                             <label for="weight">Weight</label>
                             <input class="form-control" type="text" name="weight" value="{{ $product->weight }}"
@@ -395,7 +389,7 @@
                                     <label for="product_created_date">Product Created Date</label>
                                     <input class="form-control" type="date" name="product_created_date"
                                         value="{{ $product->product_created_date }}" id="product_created_date" required>
-                                    <span id="product_created_date_error"></span>
+                                    <div class="error-msg" id="product_created_date_error"></div>
 
                                     <label for="visibility">Visibility</label>
                                     <select class="form-control" name="visibility" id="visibility">
@@ -412,7 +406,7 @@
                                     <label for="product_exp_date">Product Expired Date</label>
                                     <input class="form-control" type="date" name="product_exp_date"
                                         value="{{ $product->product_exp_date }}" id="product_exp_date" required>
-                                    <span id="product_exp_date_error"></span>
+                                    <div class="error-msg" id="product_exp_date_error"></div>
 
                                     <label for="group_display_type">Group Display Type</label>
                                     <select class="form-control" name="group_display_type" id="group_display_type">
@@ -435,6 +429,13 @@
                             <label for="manual">Manual</label>
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
+                            <label for="meta_title">Meta Title</label>
+                            <input class="form-control" type="text" name="meta_title" id="meta_title" value="{{ $product->meta_title }}">
+                            <label for="meta_keyword">Meta Keyword</label>
+                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword" value="{{ $product->meta_keyword }}">
+                            <label for="meta_description">Meta Description</label>
+                            <input class="form-control" type="text" name="meta_description" id="meta_description" value="{{ $product->meta_description }}">
+
                             <div class="checkbox">
                                 <label><input type="checkbox" name="hide_pos" id="hide_pos"
                                         {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
@@ -455,7 +456,7 @@
                                 </label>
                                 <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
                                     style="visibility: hidden; position: absolute;" multiple required />
-                                <span id="image_error"></span>
+                                <div class="error-msg" id="image_error"></div>
                             </div>
                             <div id="files-area">
                                 <span id="filesList">
@@ -526,7 +527,7 @@
                         $("#product_exp_date_error").html(
                             '<b style="color:red;">Expired date is required</b><br/>');
                         return false;
-                    }else {
+                    } else {
                         $('#step-4 form').submit();
                     }
 
@@ -592,6 +593,10 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
+                            return false;
+                        } else if ($('#cost_price').val() == "") {
+                            $("#cost_price_error").html(
+                                '<b style="color:red;">Product Price field is required</b><br/>');
                             return false;
                         } else {
                             return true;
