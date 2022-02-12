@@ -25,7 +25,7 @@ class PurchaseController extends Controller
     }
     public function index()
     {
-        $purchases = Purchase::with('supplier')->get();
+       return $purchases = Purchase::with('supplier')->get();
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
@@ -73,7 +73,7 @@ class PurchaseController extends Controller
 
 
         $products = Session::get('cart_purchase_list');
-        return $products;
+        // return $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -235,7 +235,7 @@ class PurchaseController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->first();
 
         if ($product_details) {
-            $order_warehouse_supplier = $request->session()->get('`order_warehouse_supplier`');
+            $order_warehouse_supplier = $request->session()->get('order_warehouse_supplier');
             if (!$order_warehouse_supplier) {
                 $order_warehouse_suppliers = array(
 
@@ -276,17 +276,17 @@ class PurchaseController extends Controller
                 foreach ($cart_list as $key => $value) {
 
                     if ($cart_purchase_list_pp[$key]['product_id'] == $product_id && $cart_purchase_list_pp[$key]['warehouse_id'] == $warehouse_id) {
-                        if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
-                            $sale_price = $product_details->tier_price_three;
-                        } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
-                            $sale_price = $product_details->tier_price_two;
-                        } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
-                            $sale_price = $product_details->tier_price_one;
-                        } elseif ($product_details->offer_price > 0) {
-                            $sale_price = $product_details->offer_price;
-                        } else {
+                        // if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                        //     $sale_price = $product_details->tier_price_three;
+                        // } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                        //     $sale_price = $product_details->tier_price_two;
+                        // } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                        //     $sale_price = $product_details->tier_price_one;
+                        // } elseif ($product_details->offer_price > 0) {
+                        //     $sale_price = $product_details->offer_price;
+                        // } else {
                             $sale_price = $product_details->price;
-                        }
+                        // }
                         $cart_purchase_list_ar = array(
                             "product_id" => $product_details->product_id,
                             "warehouse_id" => $product_details->warehouse_id,

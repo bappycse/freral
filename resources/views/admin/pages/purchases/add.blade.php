@@ -973,24 +973,24 @@
             },
             success: function(result) {
                 //alert('here');
-                var tier_quantity_three = result.tier_quantity_three;
-                var tier_quantity_two = result.tier_quantity_two;
-                var tier_quantity_one = result.tier_quantity_one;
+                // var tier_quantity_three = result.tier_quantity_three;
+                // var tier_quantity_two = result.tier_quantity_two;
+                // var tier_quantity_one = result.tier_quantity_one;
                 var tax_rate = result.tax_rate;
 
 
-                if (quantity >= tier_quantity_three) {
-                    var sale_price = result.tier_price_three;
+                // if (quantity >= tier_quantity_three) {
+                //     var sale_price = result.tier_price_three;
 
-                } else if (quantity >= tier_quantity_two) {
-                    var sale_price = result.tier_price_two;
+                // } else if (quantity >= tier_quantity_two) {
+                //     var sale_price = result.tier_price_two;
 
-                } else if (quantity >= tier_quantity_one) {
-                    var sale_price = result.tier_price_one;
+                // } else if (quantity >= tier_quantity_one) {
+                //     var sale_price = result.tier_price_one;
 
-                } else {
+                // } else {
                     var sale_price = salePrice;
-                }
+                // }
                 //alert(sale_price);
 
                 var unit_price = result.price;
