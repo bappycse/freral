@@ -176,7 +176,6 @@
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
                                 required>
-                                <option value="" disabled> -----Select One----- </option>
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}"
                                         {{ $product->product_availability_id ? $iten->id : 'selected' }}>

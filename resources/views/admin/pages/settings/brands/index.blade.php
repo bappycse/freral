@@ -152,7 +152,7 @@ Brand List
          <form action="{{ route('admin.brands.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="modal-body mx-3">
-               <div class="md-form mb-5">
+               <div class="md-form mb-4">
                   <label data-error="wrong" data-success="right" for="code">Code</label>
                   <input type="text" id="code" name="code" class="form-control validate">
                </div>
@@ -169,11 +169,30 @@ Brand List
                   <textarea name="description" id="description" cols="30" rows="10" style="width: 565px; height:148px;"></textarea>
               </div>
                <div class="md-form mb-4">
-                  {{-- <label data-error="wrong" data-success="right" for="form2">Image</label>
-                  <input type="file" name="image" class="form-control"> --}}
                   <label for="logo">Logo</label>
                   <input type="file" id="logo" name="logo" class="form-control">
                </div>
+               <div class="md-form mb-4">
+                  <label data-error="wrong" data-success="right" for="meta_title">Meta Title</label>
+                  <input type="text"  name="meta_title" id="meta_title" class="form-control validate" required>
+                  @error('meta_title')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
+              </div>
+              <div class="md-form mb-4">
+                  <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword</label>
+                  <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                  @error('meta_keyword')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
+              </div>
+              <div class="md-form mb-4">
+                  <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
+                  <input type="text" name="meta_description" id="meta_description" class="form-control validate" required>
+                  @error('meta_description')
+                      <div class="alert alert-danger">{{ $message }}</div>
+                  @enderror
+              </div>
             </div>
             <div class="modal-footer d-flex justify-content-center">
                <button class="btn btn-primary">Add Brand</button>

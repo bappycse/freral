@@ -95,17 +95,17 @@
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/').'/storage'.$category->cover_photo }}"
+                                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $category->cover_photo }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/').'/storage'.$category->cover_photo }}"
+                                                            src="{{ @App::make('url')->to('/') . '/storage' . $category->cover_photo }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/').'/storage'.$category->banner_photo }}"
+                                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $category->banner_photo }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/').'/storage'.$category->banner_photo }}"
+                                                            src="{{ @App::make('url')->to('/') . '/storage' . $category->banner_photo }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>
@@ -130,12 +130,12 @@
                                                             class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#" onclick="
-                                    var result = confirm('Are you sure you want to delete this record?');
-                                    
-                                    if(result){
-                                        event.preventDefault();
-                                        document.getElementById('delete-form-{{ $category->id }}').submit();
-                                    }">
+                                        var result = confirm('Are you sure you want to delete this record?');
+                                        
+                                        if(result){
+                                            event.preventDefault();
+                                            document.getElementById('delete-form-{{ $category->id }}').submit();
+                                        }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
 
@@ -166,7 +166,7 @@
 
     <div class="modal fade" id="modalAddCategoryForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title w-100 font-weight-bold">Add Categories</h4>
@@ -181,90 +181,124 @@
                 <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body mx-3">
-                        <div class="md-form mb-5">
-                            <label data-error="wrong" data-success="right" for="form3">Category Code</label>
-                            <input type="text" id="form3" name="code" class="form-control validate">
-                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="md-form mb-5">
+                                    <label data-error="wrong" data-success="right" for="form3">Category Code</label>
+                                    <input type="text" id="form3" name="code" class="form-control validate">
+                                </div>
 
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="name">Category Name</label>
-                            <input type="text" id="name" name="name" class="form-control validate" required>
-                            @error('name')
-                                <div class="alert alert-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="name">Category Name</label>
+                                    <input type="text" id="name" name="name" class="form-control validate" required>
+                                    @error('name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="slug">Slug</label>
-                            <input type="text" id="slug" name="slug" class="form-control validate" required>
-                            @error('slug')
-                                <div class="alert alert-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="slug">Slug</label>
+                                    <input type="text" id="slug" name="slug" class="form-control validate" required>
+                                    @error('slug')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="meta_title">Meta Title</label>
+                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" required>
+                                    @error('meta_title')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword</label>
+                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                                    @error('meta_keyword')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
+                                    <input type="text" name="meta_description" id="meta_description" class="form-control validate" required>
+                                    @error('meta_description')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
-                                Description</label>
-                            <input type="text" id="cover_photo_description" name="cover_photo_description"
-                                class="form-control validate">
-                        </div>
+                            </div>
+                            <div class="col-md-6">
 
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo</label>
-                            <input type="file" value="" id="cover_photo" name="cover_photo" class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="banner_photo_description">Banner
-                                Description</label>
-                            <input type="text" id="banner_photo_description" name="banner_photo_description"
-                                class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo</label>
-                            <input type="file" value="" id="banner_photo" name="banner_photo" class="form-control validate">
-                        </div>
-                        <div class="md-form mb-4">
-                            <label for="parent_id">Parent Category</label>
-                            {{-- <select id="parent_id" name="parent_id" class="form-control">
-<option disabled selected>Select Category</option>
-@foreach ($parent_categories as $parent_category)
-<option value="{{ $parent_category->id }}">{{ $parent_category->name }}
-</option>
-@endforeach
+                                <div class="md-form mb-4">
+                                    <label for="parent_id">Parent Category</label>
+                                    {{-- <select id="parent_id" name="parent_id" class="form-control">
+                                <option disabled selected>Select Category</option>
+                                @foreach ($parent_categories as $parent_category)
+                                <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
+                                </option>
+                                @endforeach
+                                </select> --}}
 
-</select> --}}
+                                    <select name="parent_id" class="form-control">
+                                        <option value="">Select Category</option>
 
-                            <select name="parent_id" class="form-control">
-                                <option value="">Select Category</option>
+                                        @forelse($parent_categories as $category)
+                                            <option value="{{ $category->id }}"> <strong>
+                                                    {{ Str::upper($category->name) }}</strong></option>
 
-                                @forelse($parent_categories as $category)
-                                    <option value="{{ $category->id }}"> <strong>
-                                            {{ Str::upper($category->name) }}</strong></option>
+                                            <optgroup label="Sub For {{ Str::upper($category->name) }}">
 
-                                    <optgroup label="Sub For {{ Str::upper($category->name) }}">
+                                                @forelse($category->subcategories as $subcategory)
 
-                                        @forelse($category->subcategories as $subcategory)
+                                                    <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
+                                                    </option>
+                                                @empty
+                                                @endforelse
+                                            </optgroup>
 
-                                            <option value="{{ $subcategory->id }}">{{ $subcategory->name }}
-                                            </option>
                                         @empty
                                         @endforelse
-                                    </optgroup>
 
-                                @empty
-                                @endforelse
+                                    </select>
 
-                            </select>
 
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
+                                    <select id="top_menu" name="top_menu" class="form-control">
+                                        <option value="0" selected>No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
+                                        Description</label>
+                                    <input type="text" id="cover_photo_description" name="cover_photo_description"
+                                        class="form-control validate">
+                                </div>
+
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo</label>
+                                    <input type="file" value="" id="cover_photo" name="cover_photo"
+                                        class="form-control validate">
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="banner_photo_description">Banner
+                                        Description</label>
+                                    <input type="text" id="banner_photo_description" name="banner_photo_description"
+                                        class="form-control validate">
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo</label>
+                                    <input type="file" value="" id="banner_photo" name="banner_photo"
+                                        class="form-control validate">
+                                </div>
+
+                            </div>
 
                         </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
-                            <select id="top_menu" name="top_menu" class="form-control">
-                                <option value="0" selected>No</option>
-                                <option value="1">Yes</option>
-                            </select>
-                        </div>
+
 
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
@@ -278,7 +312,7 @@
     {{-- Start Edit Modal --}}
     <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
 
             <div class="modal-content">
 

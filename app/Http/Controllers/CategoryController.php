@@ -49,6 +49,8 @@ class CategoryController extends Controller
             // 'code' => 'required',
             'name' => 'required',
             'slug' => 'required',
+            'meta_title' => 'required',
+            'meta_keyword' => 'required',
             'cover_photo_description' => 'required',
             'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'banner_photo_description' => 'required',
@@ -71,12 +73,17 @@ class CategoryController extends Controller
             'code' => $request->code,
             'name' => $request->name,
             'slug' => $request->slug, 
+
             'cover_photo_description' => $request->cover_photo_description,  
             'cover_photo' => $coverName,
             'banner_photo_description' => $request->banner_photo_description,  
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id, 
+
+            'meta_title' => $request->meta_title, 
+            'meta_keyword' => $request->meta_keyword, 
+            'meta_description' => $request->meta_description, 
             'status' =>1, 
         ];
         
@@ -131,6 +138,8 @@ class CategoryController extends Controller
            // 'code' => 'required',
            'name' => 'required',
            'slug' => 'required',
+           'meta_title' => 'required',
+           'meta_keyword' => 'required',
            'cover_photo_description' => 'required',
            'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
            'banner_photo_description' => 'required',
@@ -173,12 +182,18 @@ class CategoryController extends Controller
             'code' => $request->code,
             'name' => $request->name,
             'slug' => $request->slug, 
+
             'cover_photo_description' => $request->cover_photo_description,  
             'cover_photo' => $coverName,
             'banner_photo_description' => $request->banner_photo_description,  
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id, 
+            
+            'meta_title' => $request->meta_title, 
+            'meta_keyword' => $request->meta_keyword, 
+            'meta_description' => $request->meta_description, 
+
             'status' =>1, 
         ];
 
@@ -197,10 +212,10 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-		$cat = Category::find($id);
-		if ($cat->cover_photo) {
-			Storage::delete('public' . $cat->cover_photo);
-		}
+		// $cat = Category::find($id);
+		// if ($cat->cover_photo) {
+		// 	Storage::delete('public' . $cat->cover_photo);
+		// }
         Category::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
 
