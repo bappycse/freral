@@ -79,7 +79,6 @@
                                         {{ $product->product_size_id ? $size->id : 'selected' }}>{{ $size->name }}
                                     </option>
                                 @empty
-
                                 @endforelse
                             </select>
 
@@ -92,12 +91,11 @@
                                     </option>
 
                                 @empty
-
                                 @endforelse
                             </select>
 
                             <label for="top_selling">Top Selling</label>
-                            <select class="form-control" name="top_selling" id="top_selling">
+                            <select class="form-control" name="top_selling" id="top_selling" required>
                                 <option value="0" {{ $product->top_selling == '0' ? 'selected' : '' }}>No</option>
                                 <option value="1" {{ $product->top_selling == '1' ? 'selected' : '' }}>Yes</option>
                             </select>
@@ -146,11 +144,6 @@
                                 @endforelse
                             </div>
 
-                            {{-- <label for="bar_code">Barcode Symbology </label>
-                            <select class="form-control" name="bar_code" id="bar_code">
-                                <option value="0">Single</option>
-                                <option value="1">Group</option>
-                            </select> --}}
 
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
@@ -160,7 +153,6 @@
                                         {{ $product->brand_id ? $brand->id : 'selected' }}>{{ $brand->brand_name }}
                                     </option>
                                 @empty
-
                                 @endforelse
                             </select>
                             <span id="brand_error"></span>
@@ -190,7 +182,6 @@
                                         {{ $product->product_availability_id ? $iten->id : 'selected' }}>
                                         {{ $iten->title }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
                             <span id="product_availability_error"></span>
@@ -203,12 +194,10 @@
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
-
                                     <option value="{{ $m_country->id }}"
                                         {{ $product->manufacture_country_id ? $m_country->id : 'selected' }}>
                                         {{ $m_country->name }}</option>
                                 @empty
-
                                 @endforelse
                             </select>
                         </div>
@@ -233,7 +222,6 @@
                                 </thead>
                                 <tbody>
                                     @forelse ($singleProducts as $item)
-
                                         <tr>
                                             <td>
 
@@ -243,21 +231,18 @@
                                                     @if ($groupItem->product_id == $item->id)
 
                                                         @php $ii = 1; @endphp
-
                                                     @endif
                                                 @empty
 
                                                 @endforelse
 
                                                 @if ($ii == 1)
-
                                                     <input type="checkbox" name="product_id[]" id="product"
                                                         value="{{ $item->id }}" checked>
 
                                                 @else
                                                     <input type="checkbox" name="product_id[]" id="product"
                                                         value="{{ $item->id }}">
-
                                                 @endif
 
 
@@ -349,7 +334,6 @@
 
                         <hr style="border: solid 1px black;">
                     @empty
-
                     @endforelse
                 </form>
             </div>
@@ -404,6 +388,16 @@
                             <label for="manual">Manual</label>
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
+                            <label for="meta_title">Meta Title</label>
+                            <input class="form-control" type="text" name="meta_title" id="meta_title"
+                                value="{{ $product->meta_title }}">
+                            <label for="meta_keyword">Meta Keyword</label>
+                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword"
+                                value="{{ $product->meta_keyword }}">
+                            <label for="meta_description">Meta Description</label>
+                            <input class="form-control" type="text" name="meta_description" id="meta_description"
+                                value="{{ $product->meta_description }}">
+                                
                             <div class="checkbox">
                                 <label><input type="checkbox" name="hide_pos" id="hide_pos"
                                         {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS

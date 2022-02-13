@@ -13,10 +13,8 @@ use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
-use App\Http\Controllers\DivisonController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
-use App\Http\Controllers\LocationController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PosController;
@@ -31,12 +29,10 @@ use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
-use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
-use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
@@ -54,9 +50,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 
