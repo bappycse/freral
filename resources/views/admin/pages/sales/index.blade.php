@@ -134,8 +134,8 @@ Sales List
                            <td>{{ $loop->iteration  }}</td>
                            <td>
                               @php
-                              $date = \Carbon\Carbon::parse($item->order_date); 
-                           @endphp
+                                 $date = \Carbon\Carbon::parse($item->order_date); 
+                              @endphp
                            {{ $date->format('Y-m-d') }}
                            </td>
                            <td >
@@ -158,8 +158,6 @@ Sales List
                                  {{ $item->address}}
                               </small>
                            </td>
-                           <td class="">{{ $item->customer->phone }}</td>
-                           <td class="">{{ $item->customer->customer_address->address}}</td>
                            <td class="">{{ $item->warehouse->name }}</td>
                            <td class="">
                               <div class="text-center">

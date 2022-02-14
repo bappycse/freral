@@ -161,7 +161,6 @@
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td class="">
                                             <div class="text-center">
-                                                <div class="text-center">
                                                     <a href="#" onclick="productDetails({{ $product->id }})"
                                                         data-toggle="modal" data-target="#modalDetails"
                                                         class="tip" data-original-title="Details Product"><i
@@ -172,7 +171,7 @@
                                                             class="fa fa-file"></i>
                                                     </a>
                                                     <a href="{{ route('admin.products.edit', $product->id) }}"
-                                                        class="tip" data-original-title="Edit Product"><i
+                                                        class="tip" data-original-title="LOCK"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
 
@@ -189,7 +188,6 @@
                                                         {{ csrf_field() }}
                                                         <input type="hidden" name="_method" value="DELETE">
                                                     </form>
-                                                </div>
                                             </div>
                                         </td>
                                     </tr>
