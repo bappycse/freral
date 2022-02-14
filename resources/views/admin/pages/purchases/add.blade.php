@@ -1,9 +1,9 @@
-@extends('admin.layouts.master') @section('title') Add Sales @endsection @section('content')
+@extends('admin.layouts.master') @section('title') Add Purchase @endsection @section('content')
 <div class="row">
     <div class="col-sm-12 col-md-12">
         <ul class="breadcrumb">
             <li><a href="#">Home</a></li>
-            <li class="active">Add Sales</li>
+            <li class="active">Add Purchase</li>
             <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                     15:11 )</span> </li>
         </ul>
@@ -11,7 +11,7 @@
 </div>
 <div class="box">
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Purchase</h2>
     </div>
     <div class="box-content">
         <div class="row">
@@ -28,16 +28,20 @@
                                 <div class="form-group">
                                     <label for="order_date">Date</label>
                                     <input type="date" name="order_date" value="" class="form-control input-tip "
-                                        id="order_date" data-bv-field="order_date"> @error('order_date')
-                                    <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                        id="order_date" data-bv-field="order_date" required> 
+                                        @error('order_date')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="reference_no">Reference No</label>
                                     <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                        id="reference_no"> @error('reference_no')
-                                    <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                        id="reference_no" required> 
+                                        @error('reference_no')
+                                    <div class="alert alert-danger">{{ $message }}</div> 
+                                    @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -87,7 +91,7 @@
                                                 <label for="">Suppliers </label>
                                                 <div class="input-group">
                                                     <select name="supplier_id" id="supplier_id"
-                                                        class="form-control select">
+                                                        class="form-control select" required>
                                                         @if (Session::has('order_warehouse_supplier'))
                                                         @foreach (Session::get('order_warehouse_supplier') as $key => $value)
                                                             @php
@@ -177,7 +181,7 @@
                                                     <th class="col-md-4">Product (Code - Name)</th>
                                                     <th class="col-md-2">Serial No</th>
                                                     <th class="col-md-1">Unit Price</th>
-                                                    <th class="col-md-1">Sale Price</th>
+                                                    <th class="col-md-1">Purchase Price</th>
                                                     <th class="col-md-1">Quantity</th>
                                                     <th class="col-md-1">Discount</th>
                                                     <th class="col-md-1">Product Tax</th>
@@ -207,6 +211,7 @@
                                                         @php
                                                             $cart_purchase_list = Session::get('cart_purchase_list');
                                                             $product_name = $cart_purchase_list[$key]['name'];
+                                                            $product_sku = $cart_purchase_list[$key]['sku'];
                                                             $product_price = $cart_purchase_list[$key]['price'];
                                                             $product_tax_rate = $cart_purchase_list[$key]['tax_rate'];
                                                             $product_id = $cart_purchase_list[$key]['product_id'];
@@ -244,7 +249,7 @@
                                                             
                                                         @endphp
                                                         <tr>
-                                                            <th class="col-md-4">{{ $product_name }}
+                                                            <th class="col-md-4">{{ $product_name }} <br> <strong>SKU: </strong> <small>{{ $product_sku }}</small>
                                                                 <input type="hidden" value="{{ $product_id }}"
                                                                     name="product_id[]">
                                                             </th>
@@ -385,7 +390,7 @@
 
                             <div class="col-sm-4">
                                 <div class="form-group">
-                                    <label for="sale_status">Sale Status</label>
+                                    <label for="sale_status">Purchase Status</label>
 
                                     <select name="sale_status" required="required"
                                         class="form-control input-tip select">
@@ -411,7 +416,7 @@
                                 <div class="form-group">
                                     <label for="payment_status">Payment Status</label>
                                     <select name="payment_status" required class="form-control input-tip select">
-                                        <option value="1" selected="selected">Pending</option>
+                                        <option value="1">Pending</option>
                                         <option value="2">Due</option>
                                         <option value="3">Partial</option>
                                         <option value="4">Paid</option>
@@ -661,7 +666,7 @@
                                 <div class="col-md-12">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label for="sale_note">Sale Note</label>
+                                            <label for="sale_note">Purchase Note</label>
                                             <div>
                                                 <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                     id="sale_note" dir="ltr">
@@ -926,7 +931,7 @@
                             var sub_total = sale_price + tax_value;
                         }
                         $('.ui-sortable').prepend(` <tr>
-                        <th class="col-md-4">${response.name}</th>
+                        <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                         <th class="col-md-1">${unit_price}</th>
                         <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>

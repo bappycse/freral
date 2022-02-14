@@ -25,7 +25,7 @@ class PurchaseController extends Controller
     }
     public function index()
     {
-       return $purchases = Purchase::with('supplier')->get();
+        $purchases = Purchase::with('supplier')->get();
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
