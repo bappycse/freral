@@ -4,14 +4,10 @@
     Update Products
 @endsection
 @push('styles')
-
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
-
-
-
 @endpush
 @section('content')
     <div class="box-header">
@@ -118,7 +114,6 @@
                                     {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
                                     @forelse($category->subcategories as $subcategory)
-
                                         <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
                                         </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
@@ -228,11 +223,9 @@
 
                                                 @forelse ($product->groupProducts as $groupItem)
                                                     @if ($groupItem->product_id == $item->id)
-
                                                         @php $ii = 1; @endphp
                                                     @endif
                                                 @empty
-
                                                 @endforelse
 
                                                 @if ($ii == 1)
@@ -268,202 +261,204 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_3">
                     @forelse ($warehouses as $item)
-                        <div class="row">
-                            <div class="col-md-6">
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                        <select class="form-control" name="warehouse_id[]"
-                                            id="warehouse_{{ $item->id }}" required>
-                                            {{-- @forelse ($warehouses as $item) --}}
-                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                ({{ $item->type }})
-                                            </option>
-
-                                            {{-- @empty
-
-                                            @endforelse --}}
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
-                                            id="tier_quantity_one_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
-
-                                        <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
-                                            id="tier_price_one_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
-                                    </div>
-
-                                </div>
-
-                            </div>
-                            <div class="col-md-6">
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
-                                            id="tier_quantity_two_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
-
-                                        <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
-                                            id="tier_price_two_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                            id="tier_quantity_three_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
-
-                                        <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
-                                            id="tier_price_three_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <hr style="border: solid 1px black;">
-                    @empty
-                    @endforelse
-                </form>
-            </div>
-
-
-            <div id="step-4" class="tab-pane" role="tabpanel">
-                <form action="{{ route('admin.group-products.update', $product->id) }}" method="POST"
-                    enctype="multipart/form-data">
-                    @method('PATCH')
-                    @csrf
-                    <input type="hidden" name="step" value="step_4">
-                    <div class="row">
+                        @if ($item->id == 1)
+                            <div class="row">
+                            @else
+                                <div class="row" style="display: none">
+                        @endif
                         <div class="col-md-6">
+
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="product_created_date">Product Created Date</label>
-                                    <input class="form-control" type="date" name="product_created_date"
-                                        id="product_created_date" value="{{ $product->product_created_date }}" required>
-                                    <span id="product_created_date_error"></span>
-
-                                    <label for="visibility">Visibility</label>
-                                    <select class="form-control" name="visibility" id="visibility">
-                                        <option value="CatalogSearch"
-                                            {{ $product->visibility == 'CatalogSearch' ? 'selected' : '' }}>CatalogSearch
+                                    <label for="warehouse_{{ $item->id }}">Warehouse</label>
+                                    <select class="form-control" name="warehouse_id[]" id="warehouse_{{ $item->id }}"
+                                        required>
+                                        {{-- @forelse ($warehouses as $item) --}}
+                                        <option value="{{ $item->id }}">{{ $item->name }}
+                                            ({{ $item->type }})
                                         </option>
-                                        <option value="Catalog"
-                                            {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>Catalog</option>
-                                    </select>
 
+                                        {{-- @empty
+
+                                            @endforelse --}}
+                                    </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="product_exp_date">Product Expired Date</label>
-                                    <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
-                                        value="{{ $product->product_exp_date }}" required>
-                                    <span id="product_exp_date_error"></span>
+                                    <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                        id="tier_quantity_one_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
 
-                                    <label for="group_display_type">Group Display Type</label>
-                                    <select class="form-control" name="group_display_type" id="group_display_type">
-                                        <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>
-                                            Single</option>
-                                        <option value="1" {{ $product->group_display_type == '1' ? 'selected' : '' }}>
-                                            Group</option>
-                                    </select>
+                                    <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                        id="tier_price_one_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
+                                </div>
 
+                            </div>
+
+                        </div>
+                        <div class="col-md-6">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                        id="tier_quantity_two_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
+
+                                    <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                        id="tier_price_two_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                        id="tier_quantity_three_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
+
+                                    <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
+                                    <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                        id="tier_price_three_{{ $item->id }}"
+                                        value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
                                 </div>
                             </div>
 
-                            <label for="packaging">Packaging</label>
-                            <input class="form-control" type="text" name="packaging" id="packaging"
-                                value="{{ $product->packaging }}">
-
-                            <label for="manual">Manual</label>
-                            <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
-
-                            <label for="meta_title">Meta Title</label>
-                            <input class="form-control" type="text" name="meta_title" id="meta_title"
-                                value="{{ $product->meta_title }}">
-                            <label for="meta_keyword">Meta Keyword</label>
-                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword"
-                                value="{{ $product->meta_keyword }}">
-                            <label for="meta_description">Meta Description</label>
-                            <input class="form-control" type="text" name="meta_description" id="meta_description"
-                                value="{{ $product->meta_description }}">
-                                
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos"
-                                        {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
-                                        Module</strong></label>
-
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="hide_shop" id="hide_shop"
-                                        {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
-                                        Module</strong></label>
-                            </div>
-
-                            <div class="">
-                                <label for="image">
-                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
-                                        Image</a>
-                                </label>
-                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
-                                    style="visibility: hidden; position: absolute;" multiple required />
-                                <span id="image_error"></span>
-                            </div>
-                            <div id="files-area">
-                                <span id="filesList">
-                                    <span id="files-names"></span>
-                                </span>
-                            </div>
-                            <div>
-                                @forelse ($product->productImages as $item)
-                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $item->image }}"
-                                        data-toggle="lightbox">
-                                        <img src="{{ @App::make('url')->to('/') . '/storage' . $item->image }}" alt=""
-                                            style="width:50px; height:50px;">
-                                    </a>
-                                @empty
-
-                                    <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                        style="width:50px; height:50px;">
-                                @endforelse
-                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <label for="method">Description</label>
-                            <textarea name="description" id="description" cols="30"
-                                rows="10">{!! $product->description !!}</textarea>
-                            <label for="short_description">Short Description</label>
-                            <textarea name="short_description" id="short_description" cols="30"
-                                rows="10">{!! $product->short_description !!}</textarea>
-                            <label for="specifications">Specifications</label>
-                            <textarea name="specifications" id="specifications" cols="30"
-                                rows="10">{!! $product->specifications !!}</textarea>
-                            <label for="warning">Warning</label>
-                            <textarea name="warning" id="warning" cols="30" rows="10">{!! $product->warning !!}</textarea>
-                        </div>
-                    </div>
-
-                </form>
             </div>
 
-
+            {{-- <hr style="border: solid 1px black;"> --}}
+        @empty
+            @endforelse
+            </form>
         </div>
+
+
+        <div id="step-4" class="tab-pane" role="tabpanel">
+            <form action="{{ route('admin.group-products.update', $product->id) }}" method="POST"
+                enctype="multipart/form-data">
+                @method('PATCH')
+                @csrf
+                <input type="hidden" name="step" value="step_4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="product_created_date">Product Created Date</label>
+                                <input class="form-control" type="date" name="product_created_date"
+                                    id="product_created_date" value="{{ $product->product_created_date }}" required>
+                                <span id="product_created_date_error"></span>
+
+                                <label for="visibility">Visibility</label>
+                                <select class="form-control" name="visibility" id="visibility">
+                                    <option value="CatalogSearch"
+                                        {{ $product->visibility == 'CatalogSearch' ? 'selected' : '' }}>CatalogSearch
+                                    </option>
+                                    <option value="Catalog" {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>
+                                        Catalog</option>
+                                </select>
+
+                            </div>
+                            <div class="col-md-6">
+                                <label for="product_exp_date">Product Expired Date</label>
+                                <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
+                                    value="{{ $product->product_exp_date }}" required>
+                                <span id="product_exp_date_error"></span>
+
+                                <label for="group_display_type">Group Display Type</label>
+                                <select class="form-control" name="group_display_type" id="group_display_type">
+                                    <option value="0" {{ $product->group_display_type == '0' ? 'selected' : '' }}>
+                                        Single</option>
+                                    <option value="1" {{ $product->group_display_type == '1' ? 'selected' : '' }}>
+                                        Group</option>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <label for="packaging">Packaging</label>
+                        <input class="form-control" type="text" name="packaging" id="packaging"
+                            value="{{ $product->packaging }}">
+
+                        <label for="manual">Manual</label>
+                        <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
+
+                        <label for="meta_title">Meta Title</label>
+                        <input class="form-control" type="text" name="meta_title" id="meta_title"
+                            value="{{ $product->meta_title }}">
+                        <label for="meta_keyword">Meta Keyword</label>
+                        <input class="form-control" type="text" name="meta_keyword" id="meta_keyword"
+                            value="{{ $product->meta_keyword }}">
+                        <label for="meta_description">Meta Description</label>
+                        <input class="form-control" type="text" name="meta_description" id="meta_description"
+                            value="{{ $product->meta_description }}">
+
+                        <div class="checkbox">
+                            <label><input type="checkbox" name="hide_pos" id="hide_pos"
+                                    {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
+                                    Module</strong></label>
+
+                        </div>
+                        <div class="checkbox">
+                            <label><input type="checkbox" name="hide_shop" id="hide_shop"
+                                    {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
+                                    Module</strong></label>
+                        </div>
+
+                        <div class="">
+                            <label for="image">
+                                <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
+                                    Image</a>
+                            </label>
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
+                                style="visibility: hidden; position: absolute;" multiple required />
+                            <span id="image_error"></span>
+                        </div>
+                        <div id="files-area">
+                            <span id="filesList">
+                                <span id="files-names"></span>
+                            </span>
+                        </div>
+                        <div>
+                            @forelse ($product->productImages as $item)
+                                <a href="{{ @App::make('url')->to('/') . '/storage' . $item->image }}"
+                                    data-toggle="lightbox">
+                                    <img src="{{ @App::make('url')->to('/') . '/storage' . $item->image }}" alt=""
+                                        style="width:50px; height:50px;">
+                                </a>
+                            @empty
+
+                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
+                                    style="width:50px; height:50px;">
+                            @endforelse
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="method">Description</label>
+                        <textarea name="description" id="description" cols="30" rows="10">{!! $product->description !!}</textarea>
+                        <label for="short_description">Short Description</label>
+                        <textarea name="short_description" id="short_description" cols="30"
+                            rows="10">{!! $product->short_description !!}</textarea>
+                        <label for="specifications">Specifications</label>
+                        <textarea name="specifications" id="specifications" cols="30"
+                            rows="10">{!! $product->specifications !!}</textarea>
+                        <label for="warning">Warning</label>
+                        <textarea name="warning" id="warning" cols="30" rows="10">{!! $product->warning !!}</textarea>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+
+    </div>
     </div>
 
 @endsection
 
 
 @push('scripts')
-
     <!-- Include SmartWizard JavaScript source -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
@@ -828,5 +823,4 @@
             });
         });
     </script>
-
 @endpush
