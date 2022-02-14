@@ -529,16 +529,6 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product_model = Product::find($id);
-        if ($product_model->productImages) {
-
-            foreach ($product_model->productImages as $olditem) {
-
-                Storage::delete('public' . $olditem->image);
-                Storage::delete('public' . $olditem->large_image);
-                Storage::delete('public' . $olditem->image_thumb);
-                Storage::delete('public' . $olditem->image_thumb2);
-            }
-        }
 
         $product_model->delete();
         $product_model->categories()->detach();

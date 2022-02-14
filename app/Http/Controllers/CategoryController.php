@@ -20,7 +20,9 @@ class CategoryController extends Controller
     }
     public function index()
     {
-         $categories = Category::orderBy('name','ASC')->get();
+        $per_page = \Request::get('per_page') ?: 20;
+
+         $categories = Category::orderBy('name','ASC')->paginate($per_page);
          $parent_categories = Category::whereNull('parent_id')->get();
 
          return view('admin.pages.settings.category.index',compact('categories','parent_categories'));

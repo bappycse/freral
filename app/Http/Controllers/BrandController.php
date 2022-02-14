@@ -21,7 +21,9 @@ class BrandController extends Controller
     }
     public function index()
     {
-        $brands = Brand::orderBy('brand_name','ASC')->get();
+        $per_page = \Request::get('per_page') ?: 20;
+
+        $brands = Brand::orderBy('brand_name','ASC')->paginate($per_page);
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
@@ -134,10 +136,6 @@ class BrandController extends Controller
     
     public function destroy($id)
     {
-		$brand = Brand::find($id);
-		if ($brand->logo) {
-			Storage::delete('public' . $brand->logo);
-		}
         Brand::destroy($id);
         return redirect()->back()->with('error','Brand Deleted successfully!');
 

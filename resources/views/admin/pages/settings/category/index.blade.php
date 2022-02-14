@@ -152,6 +152,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $categories->links() }}
                     </div>
                 </div>
             </div>
@@ -230,13 +231,6 @@
 
                                 <div class="md-form mb-4">
                                     <label for="parent_id">Parent Category</label>
-                                    {{-- <select id="parent_id" name="parent_id" class="form-control">
-                                <option disabled selected>Select Category</option>
-                                @foreach ($parent_categories as $parent_category)
-                                <option value="{{ $parent_category->id }}">{{ $parent_category->name }}
-                                </option>
-                                @endforeach
-                                </select> --}}
 
                                     <select name="parent_id" class="form-control">
                                         <option value="">Select Category</option>
