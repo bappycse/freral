@@ -81,10 +81,12 @@ Product Size
                                  </a>
                               @endif
                               <span> &nbsp; &nbsp; &nbsp; </span>
+
                               <a href="" onclick="editSizeModal({{$item->id}})" data-toggle="modal"
                                  data-target="#editSizeModalForm" class="tip"
                                  data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
                               </a>
+                              
                               <span> &nbsp; </span>
                               <a class="" href="#" onclick="
                                  var result = confirm('Are you sure you want to delete this record?');

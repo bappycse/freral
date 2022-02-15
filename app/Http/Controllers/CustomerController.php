@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Area;
 use App\Models\Customer;
+use App\Models\CustomerAddress;
 use App\Models\District;
 use App\Models\Division;
 use Illuminate\Http\Request;
@@ -14,14 +15,14 @@ class CustomerController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:customers-list|customers-create|customers-edit|customers-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:customers-create', ['only' => ['create','store']]);
-         $this->middleware('permission:customers-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:customers-list|customers-create|customers-edit|customers-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:customers-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:customers-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:customers-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
-        $customers = Customer::orderBy('id','DESC')->get();
+        $customers = Customer::orderBy('id', 'DESC')->get();
         $divisons = Division::orderBy('division_name', 'ASC')->get();
         return view('admin.pages.people.customer.index', compact('customers', 'divisons'));
     }
@@ -65,18 +66,30 @@ class CustomerController extends Controller
             // 'Deposit' => 'required',
             // 'Award Points' => 'required',
         ]);
+
+        $customer_details = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'division_id' => $request->divisons,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
+        ];
+
         $customerData = [
             // 'company' => $request->company,
             'name' => $request->name,
             'phone' => $request->phone,
-            'email' => $request->email, 
-            'password' => $request->password,
-            // 'address' => $request->address,
+            'email' => $request->email,
+            'customer_details' => $customer_details
         ];
 
         // $customer->save();
 
-        Customer::create($customerData);
+        $created_customer = Customer::create($customerData);
+        $created_customer->customer_address()->create($customer_details);
         return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
     }
 
@@ -101,10 +114,10 @@ class CustomerController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $customer = Customer::with('customer_address','customer_address.division','customer_address.district','customer_address.area')->find($id);
+            $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($id);
             $divisons = Division::orderBy('division_name', 'ASC')->get();
 
-            $view = view('admin.pages.people.customer.updateform', compact('customer','divisons'))->render();
+            $view = view('admin.pages.people.customer.updateform', compact('customer', 'divisons'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -132,17 +145,29 @@ class CustomerController extends Controller
         ]);
 
 
-		$customerData = [
+        $customer_details = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'division_id' => $request->divisons,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
+        ];
+
+        $customerData = [
             // 'company' => $request->company,
             'name' => $request->name,
             'phone' => $request->phone,
-            'email' => $request->email, 
-            'password' => $request->password,
-            // 'address' => $request->address,
+            'email' => $request->email,
         ];
 
+        // $customer->save();
+
         Customer::where('id', $id)->update($customerData);
-        return redirect()->route('admin.customers.index')->with('info','Customer Updated Successfully!');
+        CustomerAddress::where('customer_id', $id)->update($customer_details);
+        return redirect()->route('admin.customers.index')->with('info', 'Customer Updated Successfully!');
     }
 
     /**
@@ -154,12 +179,11 @@ class CustomerController extends Controller
     public function destroy($id)
     {
         $customer = Customer::find($id);
-		// if ($warehouse->logo) {
-		// 	Storage::delete('public/images/brand/' . $warehouse->logo);
-		// }
+        // if ($warehouse->logo) {
+        // 	Storage::delete('public/images/brand/' . $warehouse->logo);
+        // }
         Customer::destroy($id);
-        return redirect()->back()->with('error','Customer Deleted successfully!');
-
+        return redirect()->back()->with('error', 'Customer Deleted successfully!');
     }
 
     public function getDistrict(Request $request)
@@ -171,7 +195,7 @@ class CustomerController extends Controller
             return response()->json($data);
         }
     }
-    
+
     public function getArea(Request $request)
     {
         if ($request->ajax()) {

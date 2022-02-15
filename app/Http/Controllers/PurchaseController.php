@@ -6,12 +6,14 @@ use App\Models\CustomerAddress;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
+use App\Models\PurchaseItem;
 use App\Models\Supplier;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
 use PDF;
 
 class PurchaseController extends Controller
@@ -56,7 +58,7 @@ class PurchaseController extends Controller
      */
     public function store(Request $request)
     {
-        //    return $request->all();
+
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_charge;
@@ -73,7 +75,7 @@ class PurchaseController extends Controller
 
 
         $products = Session::get('cart_purchase_list');
-        //    return $products;
+        // return $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -85,17 +87,16 @@ class PurchaseController extends Controller
                 'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
-                //    'unit_price' => $product['price'],
+                // 'unit_price' => $product['price'],
                 //    'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
-                'quantity' => $product['sale_quantity'],
+                'quantity' => intval($product['sale_quantity']),
                 //    'total_discount' => $request->discounts,
-                'tax_rate_id' => $request->tax_rate_id,
-                'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                // 'tax_rate_id' => $request->tax_rate_id,
+                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
                 'product_type' => $product['product_type'],
-
-                'supplier_id' => intval($product['supplier_id']),
+                'supplier_id' => $request->supplier_id,
             ];
             array_push($purchase_items, $product_item);
         }
@@ -157,19 +158,35 @@ class PurchaseController extends Controller
             //    'product_items' =>$purchase_items 
 
         ];
-        
+
+        $created_purchase = Purchase::create($product_purchase);
+        $created_purchase->purchase_items()->createMany($purchase_items);
+
         foreach ($purchase_items as $item) {
             // return  $item['product_id'];
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
+
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_amount) as total_amount'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
 
-        $created_purchase = Purchase::create($product_purchase);
-        $created_purchase->purchase_items()->createMany($purchase_items);
+
         $request->session()->forget('cart_purchase_list');
         $request->session()->forget('order_warehouse_supplier');
-        return redirect()->back()->with('success', 'Product Sale Successfully!!!');
+
+
+        return redirect()->back()->with('success', 'Purchase Successfully!!!');
     }
 
     /**
@@ -180,7 +197,11 @@ class PurchaseController extends Controller
      */
     public function show($id)
     {
-        $purchase_details = Purchase::with('purchase_items')->find($id);
+        $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->find($id);
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
     }
@@ -234,10 +255,10 @@ class PurchaseController extends Controller
         $warehouse_id = $request->warehouse_id;
         $sale_quantity = $request->sale_quantity;
         $supplier_id = $request->supplier_id;
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->first();
 
         if ($product_details) {
-            $order_warehouse_supplier = $request->session()->get('`order_warehouse_supplier`');
+            $order_warehouse_supplier = $request->session()->get('order_warehouse_supplier');
             if (!$order_warehouse_supplier) {
                 $order_warehouse_suppliers = array(
 
@@ -264,9 +285,9 @@ class PurchaseController extends Controller
                     "offer_price" => $product_details->offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
-                    "tax_rate" => $product_details->tax_rate,
-                    "offer_start_date" => $product_details->offer_start_date,
-                    "offer_end_date" => $product_details->offer_end_date,
+                    // "tax_rate" => $product_details->tax_rate,
+                    // "offer_start_date" => $product_details->offer_start_date,
+                    // "offer_end_date" => $product_details->offer_end_date,
 
                     "supplier_id" => $supplier_id,
                 );
@@ -278,17 +299,17 @@ class PurchaseController extends Controller
                 foreach ($cart_list as $key => $value) {
 
                     if ($cart_purchase_list_pp[$key]['product_id'] == $product_id && $cart_purchase_list_pp[$key]['warehouse_id'] == $warehouse_id) {
-                        if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
-                            $sale_price = $product_details->tier_price_three;
-                        } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
-                            $sale_price = $product_details->tier_price_two;
-                        } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
-                            $sale_price = $product_details->tier_price_one;
-                        } elseif ($product_details->offer_price > 0) {
-                            $sale_price = $product_details->offer_price;
-                        } else {
-                            $sale_price = $product_details->price;
-                        }
+                        // if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                        //     $sale_price = $product_details->tier_price_three;
+                        // } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                        //     $sale_price = $product_details->tier_price_two;
+                        // } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                        //     $sale_price = $product_details->tier_price_one;
+                        // } elseif ($product_details->offer_price > 0) {
+                        //     $sale_price = $product_details->offer_price;
+                        // } else {
+                        $sale_price = $product_details->price;
+                        // }
                         $cart_purchase_list_ar = array(
                             "product_id" => $product_details->product_id,
                             "warehouse_id" => $product_details->warehouse_id,
@@ -303,9 +324,6 @@ class PurchaseController extends Controller
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
-                            "tax_rate" => $product_details->tax_rate,
-                            "offer_start_date" => $product_details->offer_start_date,
-                            "offer_end_date" => $product_details->offer_end_date,
 
                             "supplier_id" => $supplier_id,
                         );
@@ -328,9 +346,9 @@ class PurchaseController extends Controller
                             "offer_price" => $cart_purchase_list_pp[$key]['offer_price'],
                             "quantity" => $cart_purchase_list_pp[$key]['quantity'],
                             "sale_quantity" => $cart_purchase_list_pp[$key]['sale_quantity'],
-                            "tax_rate" => $cart_purchase_list_pp[$key]['tax_rate'],
-                            "offer_start_date" => $cart_purchase_list_pp[$key]['offer_start_date'],
-                            "offer_end_date" => $cart_purchase_list_pp[$key]['offer_end_date'],
+                            // "tax_rate" => $cart_purchase_list_pp[$key]['tax_rate'],
+                            // "offer_start_date" => $cart_purchase_list_pp[$key]['offer_start_date'],
+                            // "offer_end_date" => $cart_purchase_list_pp[$key]['offer_end_date'],
 
                             "supplier_id" => $supplier_id,
                         );
@@ -357,9 +375,9 @@ class PurchaseController extends Controller
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
-                        "tax_rate" => $product_details->tax_rate,
-                        "offer_start_date" => $product_details->offer_start_date,
-                        "offer_end_date" => $product_details->offer_end_date,
+                        // "tax_rate" => $product_details->tax_rate,
+                        // "offer_start_date" => $product_details->offer_start_date,
+                        // "offer_end_date" => $product_details->offer_end_date,
 
                         "supplier_id" => $supplier_id,
                     );
