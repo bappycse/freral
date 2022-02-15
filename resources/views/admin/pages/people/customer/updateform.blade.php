@@ -47,14 +47,14 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="md-form mb-4">
+                {{-- <div class="md-form mb-4">
                     <label  for="type">Price Group</label>
                     <select name="type" id="type" class="form-control">
                         <option value="retailer">Retailer</option>
                         <option value="wholesaler">Wholesaler</option>
                         <option value="shop">Shop</option>
                     </select>
-                </div>
+                </div> --}}
                 <div class="md-form mb-4">
                     <label  for="country">Country</label>
                     <input type="text" name="country" class="form-control" value="Bangladesh" readonly>
@@ -71,11 +71,11 @@
                     <label  for="divison">Divison</label>
                     <select class="form-control" name="divisons" id="divison_id_modal" onChange="getDistrictModal()">
                         <option
-                            value="{{ $customer->customer_address ? $customer->customer_address->division_id : '' }} ">
+                            value="{{ $customer->customer_address ? $customer->customer_address->division_id : '' }}" {{ $district->division->id == $item->id ? 'selected' : '' }}>
                             {{ $customer->customer_address ? $customer->customer_address->division->division_name : '' }}
                         </option>
                         @foreach ($divisons as $item)
-                            <option value="{{ $item->id }}">{{ $item->division_name }}</option>
+                            <option value="{{ $item->id }} {{ (  $item->id == $item->id) ? 'selected' : '' }}">{{ $item->division_name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -106,7 +106,7 @@
                 
                 <div class="md-form mb-4">
                     <label  for="zip">Postal Code</label>
-                    <input type="text" name="zip" class="form-control" value="{{  $customer->customer_address->zip }}">
+                    <input type="text" name="zip" class="form-control" value="{{ $customer->customer_address ? $customer->customer_address->zip : ''}}">
                 </div>
             </div>
         </div>
