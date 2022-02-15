@@ -7,6 +7,7 @@ use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\District;
+use App\Models\Division;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
@@ -208,6 +209,9 @@ class SaleController extends Controller
         $product_orders = ProductOrder::where('id', $id)->first();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $order_items = ProductOrderItem::where('product_order_id', $id)->get();
+        $district = District::orderBy('id', 'ASC')->get();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('cart_product_list')) {
             $request->session()->forget('cart_product_list');
@@ -250,7 +254,7 @@ class SaleController extends Controller
             $request->session()->put('cart_product_list', $cart_product_list);
         }
 
-        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes', 'district', 'order_district_area'));
     }
 
     /**
@@ -419,14 +423,13 @@ class SaleController extends Controller
     }
 
     public function generatePDF($id)
-    { {
+    { 
             $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
             view()->share('order_detail', $data);
             $customPaper = array(0, 0, 1000.00, 1000.80);
             $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
 
             return $pdf->download('order_invoice.pdf');
-        }
     }
 
     public function salesSearch($id)
@@ -466,5 +469,38 @@ class SaleController extends Controller
     {
         $data = $request->session()->get('sales_details_data');
         return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function customerUpdate(Request $request, $id)
+    {
+        $this-> validate($request,[
+            'name' => 'required',
+            'phone' => 'required',
+            'address' => 'required',
+        ]);
+
+        $customer = [
+            'company' => $request->company,
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'address' => $request->address,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+        ] ;
+
+        ProductOrder::where('id', $id)->update($customer);
+
+        return redirect()->route('admin.sales.edit', $id)->with('info','Customer Info Updated successfully!');
+    }
+
+    public function getCustomerArea(Request $request)
+    {
+        if ($request->ajax()) {
+            $district_id = $request->district_id;
+
+            $data['areas'] = Area::where('district_id', $district_id)->get();
+            return response()->json($data);
+        }
     }
 }

@@ -218,7 +218,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
         Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
         Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
-
+        Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
+        Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
     });
 
     Route::resource('delivery', ProductDeliveryController::class);
