@@ -142,9 +142,10 @@
                                     <thead>
                                         <tr>
                                             <th>No.</th>
-                                            <th>Description</th>
+                                            <th>Product Name</th>
+                                            <th>Brand Name</th>
                                             <th>Quantity</th>
-                                            <th style="padding-right:20px;">Unit Cost</th>
+                                            <th style="padding-right:20px;">Purchase Cost</th>
                                             <th style="padding-right:20px;">Subtotal</th>
                                         </tr>
                                     </thead>
