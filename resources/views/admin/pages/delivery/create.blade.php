@@ -98,6 +98,9 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="2">Total</th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
                                                     </tr>
 
                                                 </tfoot>
@@ -228,4 +231,9 @@
         }
     </script>
 
+@endpush
+
+@push('select2_scripts')
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    
 @endpush
