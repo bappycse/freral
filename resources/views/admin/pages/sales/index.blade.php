@@ -121,12 +121,12 @@
                                 <thead>
                                     <tr role="row">
                                         <th>SL</th>
-                                        <th style="width: 400px;">Order Date</th>
-                                        <th style="width: 650px;">Order ID</th>
+                                        <th style="">Order Date</th>
+                                        <th style="">Order ID</th>
                                         <th style="">Reference No</th>
                                         <th style="">Biller</th>
                                         <th style="">Customer</th>
-                                        <th style=";">Warehouse</th>
+                                        <th style="">Warehouse</th>
                                         <th style="">Sale Status</th>
                                         <th style="">Quantity</th>
                                         <th style="">Grand Total</th>
@@ -157,9 +157,9 @@
                                             <td>{{ $item->reference_no }}</td>
                                             <td>{{ Auth::user()->name }}</td>
                                             <td>
-                                                <span>Name:</span>{{ $item->customer->name }}
-                                                <span>Phone:</span>{{ $item->customer->phone }}
-                                                <span>Addr:</span>{{ $item->customer->customer_address->address }}
+                                                <strong>Name:&nbsp;</strong>{{ $item->customer->name }}
+                                                <strong>Phone:&nbsp;</strong>{{ $item->customer->phone }}
+                                                <strong>Addr:&nbsp;</strong>{{ $item->customer->customer_address->address }}
 
                                             </td>
                                             <td>{{ $item->warehouse->name }}</td>
