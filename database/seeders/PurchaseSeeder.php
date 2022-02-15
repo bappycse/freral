@@ -15,6 +15,7 @@ class PurchaseSeeder extends Seeder
     public function run()
     {
         DB::table('purchases')->insert([
+            'order_date' => '2022-01-15',
             'supplier_id' =>1,
             'warehouse_id' =>1,
             'biller_id' =>1,
@@ -62,6 +63,7 @@ class PurchaseSeeder extends Seeder
         ]);
 
         DB::table('purchases')->insert([
+            'order_date' => '2022-01-16',
             'supplier_id' =>1,
             'warehouse_id' =>1,
             'biller_id' =>1,
@@ -109,6 +111,7 @@ class PurchaseSeeder extends Seeder
         ]);
 
         DB::table('purchases')->insert([
+            'order_date' => '2022-01-17',
             'supplier_id' =>1,
             'warehouse_id' =>1,
             'biller_id' =>1,
