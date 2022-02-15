@@ -71,7 +71,7 @@
                     <label  for="divison">Divison</label>
                     <select class="form-control" name="divisons" id="divison_id_modal" onChange="getDistrictModal()">
                         <option
-                            value="{{ $customer->customer_address ? $customer->customer_address->division_id : '' }}" {{ $district->division->id == $item->id ? 'selected' : '' }}>
+                            value="{{ $customer->customer_address ? $customer->customer_address->division_id : '' }}" >
                             {{ $customer->customer_address ? $customer->customer_address->division->division_name : '' }}
                         </option>
                         @foreach ($divisons as $item)
