@@ -929,9 +929,9 @@
                         $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
-                        <th class="col-md-1">${unit_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                        <th class="col-md-1">${response.cost_price}</th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${response.cost_price}" class="form-control"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
     
                         <th id="subTotal_${response.product_id}">${sub_total}</th>
                         <th style="width: 30px !important; text-align: center;">
