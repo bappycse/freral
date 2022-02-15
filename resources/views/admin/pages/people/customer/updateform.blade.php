@@ -22,14 +22,14 @@
                     <input type="text" name="name" id="name" value="{{ $customer->name }}"
                         class="form-control validate" required>
                 </div>
-                <div class="md-form mb-4">
+                {{-- <div class="md-form mb-4">
                     <label  for="">Vat Number</label>
                     <input type="text" name="" class="form-control validate">
                 </div>
                 <div class="md-form mb-4">
                     <label  for="">GST Number</label>
                     <input type="text" name="" class="form-control validate">
-                </div>
+                </div> --}}
                 <div class="md-form mb-4">
                     <label  for="email">Email</label>
                     <input type="email" name="email" id="email" value="{{ $customer->email }}"
