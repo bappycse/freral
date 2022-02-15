@@ -27,19 +27,11 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="order_date">Date</label>
-<<<<<<< HEAD
                                     <input type="date" name="order_date" value="{{date('Y-m-d')}}" class="form-control input-tip "
                                         id="order_date" data-bv-field="order_date"> 
                                         @error('order_date')
                                             <div class="alert alert-danger">{{ $message }}</div> 
                                         @enderror
-=======
-                                    <input type="date" name="order_date" value="" class="form-control input-tip "
-                                        id="order_date" data-bv-field="order_date" required> 
-                                        @error('order_date')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                            @enderror
->>>>>>> f1169baf5e860ffebcd3f98575077f67bb295409
                                 </div>
                             </div>
                             <div class="col-md-4">
