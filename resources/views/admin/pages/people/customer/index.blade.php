@@ -156,7 +156,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Group</label>
+                                    <label for="">Customer Group</label>
                                     <select name="" id="type" class="form-control">
                                         <option value="retailer">Gold</option>
                                         <option value="wholesaler">Sliver</option>
@@ -164,31 +164,31 @@
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Company</label>
+                                    <label for="">Company</label>
                                     <input type="text" id="" name="" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
+                                    <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Vat Number</label>
+                                    <label for="">Vat Number</label>
                                     <input type="text" name="" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">GST Number</label>
+                                    <label for="">GST Number</label>
                                     <input type="text" name="" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                                    <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                    <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="password">Password</label>
+                                    <label for="password">Password</label>
                                     <input type="password" name="password" id="password" class="form-control validate"
                                         value="12345">
                                 </div>
@@ -196,7 +196,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="type">Price Group</label>
+                                    <label for="type">Price Group</label>
                                     <select name="type" id="type" class="form-control">
                                         <option value="retailer">Retailer</option>
                                         <option value="wholesaler">Wholesaler</option>
@@ -204,17 +204,17 @@
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="country">Country</label>
+                                    <label for="country">Country</label>
                                     <input type="text" name="country" class="form-control validate" value="Bangladesh"
                                         readonly>
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Address</label>
+                                    <label for="address">Address</label>
                                     <input type="text" name="address" id="address" Class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="divison">Divison</label>
+                                    <label for="divison">Divison</label>
                                     <select class="form-control" name="divisons" id="divison_id" onChange="getDistrict()">
                                         <option value="">Select Divison</option>
                                         @foreach ($divisons as $item)
@@ -232,7 +232,7 @@
                                     <span id="district"></span>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="state">Area</label>
+                                    <label for="state">Area</label>
                                     <span id="ar">
                                         <select class="form-control">
                                             <option value="">Select Area</option>
@@ -242,8 +242,8 @@
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Postal Code</label>
-                                    <input type="text" name="" class="form-control validate">
+                                    <label  for="zip">Postal Code</label>
+                                    <input type="text" name="zip" class="form-control validate">
                                 </div>
 
                             </div>
