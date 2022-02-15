@@ -157,7 +157,7 @@
                                                 <td style="text-align:center; width:40px; vertical-align:middle;">
                                                     {{ $loop->iteration }}</td>
                                                 <td style="vertical-align:middle;">
-                                                    {{ $item->product_name }} </td>
+                                                    {{ $item->product->name }} </td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">
                                                     {{ $item->quantity }}
                                                 </td>
