@@ -83,9 +83,9 @@
                                         @if ($segment == 5 || $segment == 7 || $segment == 8 || $segment == 9)
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="{{ asset('storage/images/icon') }}/{{ $siteSettingsDetial->icon }}"
+                                                    <a href="{{ asset('storage/images/setting') }}/{{ $siteSettingsDetial->icon }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ asset('storage/images/icon') }}/{{ $siteSettingsDetial->icon }}"
+                                                            src="{{ asset('storage/images/setting') }}/{{ $siteSettingsDetial->icon }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>

@@ -49,8 +49,8 @@ Product Color
                   <thead>
                      <tr>
                         <th>SL</th>
+                        <th>Image</th>
                         <th>Name</th>
-                        <th>Color Image</th>
                         <th>Status</th>
                         <th style="width:200px;">Actions</th>
                      </tr>
@@ -59,7 +59,6 @@ Product Color
                      @foreach ($productcolor as $item)
                      <tr>
                          <td>{{ $loop->iteration }}</td>
-                        <td>{{ $item->name }}</td>
                         <td>
                             <div class="text-center">
                                 <a href="{{ @App::make('url')->to('/').'/storage'.$item->color_image }}"
@@ -68,6 +67,7 @@ Product Color
                                         alt="" style="width:30px; height:30px;"></a>
                             </div>
                         </td>
+                        <td>{{ $item->name }}</td>
                         <td class="text-center">
 
                            @if ($item->status == 1)

@@ -17,13 +17,20 @@ class CreateBrandsTable extends Migration
             $table->id();
             $table->string('code')->nullable();
             $table->string('brand_name')->nullable();
+
             $table->string('logo')->nullable();
             $table->string('logo_alt')->nullable();
             $table->string('logo_description')->nullable();
+            
             $table->string('banner')->nullable();
             $table->string('banner_alt')->nullable();
             $table->string('banner_description')->nullable();
             $table->string('slug')->unique();
+            
+            $table->text('meta_title')->nullable();
+            $table->text('meta_keyword')->nullable();
+            $table->text('meta_description')->nullable();
+
             $table->boolean('status')->default(1);
             $table->integer('updated_by')->nullable();
             $table->integer('created_by')->nullable();

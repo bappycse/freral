@@ -21,7 +21,9 @@ class BrandController extends Controller
     }
     public function index()
     {
-        $brands = Brand::orderBy('brand_name','ASC')->get();
+        $per_page = \Request::get('per_page') ?: 20;
+
+        $brands = Brand::orderBy('brand_name','ASC')->paginate($per_page);
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
@@ -39,6 +41,8 @@ class BrandController extends Controller
         $this->validate($request, [
             // 'code' => 'required',
             'brand_name' => 'required',
+            'meta_title' => 'required',
+            'meta_keyword' => 'required',
             'slug' => 'required',
             'logo_description' => 'required',
             'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -54,6 +58,9 @@ class BrandController extends Controller
             'slug' => $request->slug, 
             'logo_description' => $request->logo_description,  
             'logo' => $fileName,
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
         ];
 		Brand::create($brandData);
 
@@ -85,6 +92,8 @@ class BrandController extends Controller
     {
         $this->validate($request, [
             // 'code'=> 'required',
+            'meta_title' => 'required',
+            'meta_keyword' => 'required',
             'brand_name' => 'required',
             'slug' => 'required',
             'logo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -104,13 +113,18 @@ class BrandController extends Controller
         } else {
             $fileName = $oldData->logo;
         }
-
+        
+        
+        
 		$brandData = [
             // 'code' => $request->code,
             'brand_name' => $request->brand_name,
             'slug' => $request->slug, 
             'logo_description' => $request->logo_description,  
             'logo' => $fileName,
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
         ];
 
         // return $brandData;
@@ -122,10 +136,6 @@ class BrandController extends Controller
     
     public function destroy($id)
     {
-		$brand = Brand::find($id);
-		if ($brand->logo) {
-			Storage::delete('public' . $brand->logo);
-		}
         Brand::destroy($id);
         return redirect()->back()->with('error','Brand Deleted successfully!');
 

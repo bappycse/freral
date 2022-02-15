@@ -163,7 +163,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="http://localhost/azanwholesale/admin/sales/edit_delivery/1"
+                                                            <a href="#"
                                                                 data-toggle="modal" data-target="#myModal">
                                                                 <i class="fa fa-edit">
                                                                 </i> Edit Delivery
@@ -171,7 +171,7 @@
                                                         </li>
                                                         <li>
                                                             <a
-                                                                href="http://localhost/azanwholesale/admin/sales/pdf_delivery/1">
+                                                                href="#">
                                                                 <i class="fa fa-file-pdf-o">
                                                                 </i> Download as PDF
                                                             </a>
@@ -222,21 +222,21 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/print_barcodes/370"
+                                <a href="#"
                                     class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
                                     <i class="fa fa-print"></i>
                                     <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/pdf/370" class="tip btn btn-primary"
+                                <a href="#" class="tip btn btn-primary"
                                     title="" data-original-title="PDF">
                                     <i class="fa fa-download"></i>
                                     <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/products/edit/370"
+                                <a href="#"
                                     class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
                                     <i class="fa fa-edit"></i>
                                     <span class="hidden-sm hidden-xs">Edit</span>

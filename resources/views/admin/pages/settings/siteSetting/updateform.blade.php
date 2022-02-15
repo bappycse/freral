@@ -24,7 +24,7 @@
         <label for="icon">Icon</label>
         <input type="file" id="icon" name="icon" value="{{ $siteSettings->icon }}" class="form-control" required>
         <div class="mt-2">
-            <img src="{{ asset('storage/images/icon') }}/{{ $siteSettings->icon }}" width="100"
+            <img src="{{ asset('storage/images/setting') }}/{{ $siteSettings->icon }}" width="100"
                 class="img-fluid img-thumbnail">
         </div>
         @endif

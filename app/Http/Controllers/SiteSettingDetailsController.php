@@ -103,9 +103,9 @@ class SiteSettingDetailsController extends Controller
         if ($request->hasFile('icon')) {
 			$file = $request->file('icon');
 			$iconName = time() . '.' . $file->getClientOriginalExtension();
-			$file->storeAs('public/images/icon/', $iconName);
+			$file->storeAs('public/images/setting/', $iconName);
 			if ($ss->icon) {
-				Storage::delete('public/images/icon/' . $ss->icon);
+				Storage::delete('public/images/setting/' . $ss->icon);
 			}
 		} else {
 			$iconName = $ss->icon;

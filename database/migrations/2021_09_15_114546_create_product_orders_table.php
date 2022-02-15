@@ -31,7 +31,7 @@ class CreateProductOrdersTable extends Migration
             $table->foreignId('billing_area_id')->nullable()->constrained('areas')->onDelete('cascade');
 
             $table->boolean('product_order_publish')->default(1);
-            $table->enum('customer_type',['register','guest'])->default('register');//n
+            $table->enum('customer_type',['register','guest'])->default('register');
 
             $table->string('name')->nullable();
             $table->string('email')->nullable();
@@ -53,35 +53,36 @@ class CreateProductOrdersTable extends Migration
             $table->decimal('discounts')->default(0);
 
             $table->string('coupon_code')->nullable();
-            $table->string('coupon_type')->nullable();//n
+            $table->string('coupon_type')->nullable();
             $table->decimal('coupon_discount')->nullable();
 
-            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');//n
+            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->default(0);
 
             $table->decimal('sub_total')->nullable();
-            // $table->decimal('delivary_charge')->nullable();
-            $table->string('shipping_type')->nullable();//n
-            $table->string('shipping_time')->nullable();//n
+            $table->string('shipping_type')->nullable();
+            $table->string('shipping_time')->nullable();
             $table->decimal('shipping_charge')->nullable();
 
             $table->decimal('grand_total')->nullable();
             
-            $table->decimal('paid')->nullable();//n
-            $table->decimal('due')->nullable();//n
+            $table->decimal('paid')->nullable();
+            $table->decimal('due')->nullable();
+            $table->date('due_date')->nullable();
             $table->string('payment_status')->nullable();
+
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();
-            $table->tinyInteger('order_status')->default(1)->comment('pending=1, complete=2, cancel=0');
+            $table->tinyInteger('order_status')->default(1)->comment('Cancel=0, Pending=1, Confirm=2, Hold=3, Shipped=4, Delivered=5');
 
-            $table->string('reson_for_cancellation')->nullable();//n
-            $table->string('terms_and_condition')->nullable();//n
+            $table->string('reson_for_cancellation')->nullable();
+            $table->string('terms_and_condition')->nullable();
             $table->string('transaction_id')->nullable();
-            $table->integer('process_by')->nullable();//n
+            $table->integer('process_by')->nullable();
 
-            $table->date('order_date')->nullable();//n
-            $table->string('sale_note')->nullable();//n
-            $table->string('staff_note')->nullable();//n
+            $table->date('order_date')->nullable();
+            $table->string('sale_note')->nullable();
+            $table->string('staff_note')->nullable();
 
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
