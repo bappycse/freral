@@ -152,6 +152,9 @@ class SaleController extends Controller
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
 
+            'paid' => $request->paid,
+            'due' => $request->due,
+
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
@@ -350,6 +353,9 @@ class SaleController extends Controller
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
+
+            'paid' => $request->paid,
+            'due' => $request->due,
 
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
