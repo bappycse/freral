@@ -7,7 +7,7 @@
             <label for="district_id">District Name <span style="color: red">*</span> </label>
             <select name="district_id" id="district_id" class="form-control" required>
                 @foreach ($district as $item)
-                    <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                    <option value="{{ $item->id }}" >{{ $item->district_name }}</option>
                 @endforeach
             </select>
         </div>

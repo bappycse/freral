@@ -1,14 +1,14 @@
 @extends('admin.layouts.master')
 @section('title')
-    Customer List
+    District List
 @endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">District</a></li>
-                <li class="active">List Districts</li>
+                <li><a href="#">Location</a></li>
+                <li class="active">District List</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -132,8 +132,7 @@
                         </div>
                         <div class="md-form mb-4">
                             <label for="district_name">District Name <span style="color: red">*</span> </label>
-                            <input type="text" name="district_name" id="district_name" class="form-control"
-                                required>
+                            <input type="text" name="district_name" id="district_name" class="form-control" required>
                         </div>
                         <div class="md-form mb-4">
                             <label for="bn_name">Bangla Name <span style="color: red">*</span> </label>
@@ -147,9 +146,9 @@
                     </div>
 
                     <div class="modal-footer mx-3 d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Division</button>
+                        <button class="btn btn-primary">Add District</button>
                     </div>
-                    
+
                 </form>
             </div>
         </div>
@@ -162,7 +161,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Update Division</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Update District</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -185,7 +184,7 @@
 @push('scripts')
     <script>
         function editDistrictModal(districtId) {
-            console.log(districtId);
+            // console.log(districtId);
             $.ajax({
                     url: '{{ URL::route('admin.districts.edit', 'districtId') }}',
                     type: 'GET',
@@ -198,7 +197,7 @@
                 .done(function(data) {
 
                     $("#UpdateDistModalForm").html(data.html);
-                    console.log(data);
+                    // console.log(data);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
@@ -206,4 +205,9 @@
                 })
         }
     </script>
+@endpush
+
+@push('select2_scripts')
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    
 @endpush
