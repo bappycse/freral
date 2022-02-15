@@ -58,7 +58,7 @@ class PurchaseController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_charge;
@@ -168,25 +168,24 @@ class PurchaseController extends Controller
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
 
-        $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-        ->where('product_id', $item['product_id'])
-        ->first();
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item['product_id'])
+                ->first();
 
-        $amount = PurchaseItem::select(DB::raw('SUM(total_amount) as total_amount'))
-        ->where('product_id', $item['product_id'])
-        ->first();
+            $amount = PurchaseItem::select(DB::raw('SUM(total_amount) as total_amount'))
+                ->where('product_id', $item['product_id'])
+                ->first();
 
-        $averages = ceil($amount->total_amount/$quantity->total_quantity);
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
 
-        Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
-
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
 
 
         $request->session()->forget('cart_purchase_list');
         $request->session()->forget('order_warehouse_supplier');
 
-        
+
         return redirect()->back()->with('success', 'Purchase Successfully!!!');
     }
 
@@ -198,8 +197,10 @@ class PurchaseController extends Controller
      */
     public function show($id)
     {
-        $purchase_details = Purchase::with(['purchase_items'=>function ($q){
-           $q->with('product'); 
+        $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
         }])->find($id);
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
@@ -307,7 +308,7 @@ class PurchaseController extends Controller
                         // } elseif ($product_details->offer_price > 0) {
                         //     $sale_price = $product_details->offer_price;
                         // } else {
-                            $sale_price = $product_details->price;
+                        $sale_price = $product_details->price;
                         // }
                         $cart_purchase_list_ar = array(
                             "product_id" => $product_details->product_id,

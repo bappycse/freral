@@ -70,11 +70,12 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->supplier->name }}</h2>
+                                        <h2 class="">{{ $purchase_details->supplier->company }}</h2>
                                         Attn: {{ $purchase_details->supplier->name }}
                                         <br> <br>
-                                        <p></p>Tel:{{ $purchase_details->supplier->phone }}
-                                        <br>Email:{{ $purchase_details->supplier->email }}
+                                        <p></p>Tel: {{ $purchase_details->supplier->phone }}
+                                        <br>Email: {{ $purchase_details->supplier->email }}
+                                        <br>Address: {{ $purchase_details->supplier->address }}
                                     </div>
                                     <div class="clearfix"></div>
                                 </div>
@@ -100,22 +101,22 @@
                                             class="fa fa-3x fa-file-text-o padding010 text-muted"></i></div>
                                     <div class="col-xs-10">
                                         <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
-                                        <p style="font-weight:bold;">Date: {{ $purchase_details->order_date }}</p>
+                                        <p style="font-weight:bold;">Date: {{ $purchase_details->purchase_date }}</p>
                                         <p style="font-weight:bold;">Status:
-                                            @if ($purchase_details->order_status == 1)
+                                            @if ($purchase_details->status == 1)
                                                 Pending
-                                            @elseif($purchase_details->order_status == 2)
+                                            @elseif($purchase_details->status == 2)
                                                 Complete
                                             @else
                                                 Cancel
                                             @endif
                                         </p>
                                         <p style="font-weight:bold;">Payment Status:
-                                            @if ($purchase_details->order_status == 1)
+                                            @if ($purchase_details->payment_status == 1)
                                                 Pending
-                                            @elseif($purchase_details->order_status == 2)
+                                            @elseif($purchase_details->payment_status == 2)
                                                 Paid
-                                            @elseif($purchase_details->order_status == 3)
+                                            @elseif($purchase_details->payment_status == 3)
                                                 Partial
                                             @else
                                                 Due
@@ -159,14 +160,15 @@
                                                     {{ $loop->iteration }}</td>
                                                 <td style="vertical-align:middle;">
                                                     {{ $item->product->name }} </td>
+                                                    <td>{{ $item->product->brand->brand_name }}</td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">
                                                     {{ $item->quantity }}
                                                 </td>
                                                 <td style="text-align:right; width:120px; padding-right:10px;">
-                                                    {{ $item->price }} </td>
+                                                    {{ $item->purchase_cost }} </td>
                                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                                     @php
-                                                        $sub_total = $item->quantity * $item->price;
+                                                        $sub_total = $item->quantity * $item->purchase_cost;
                                                         $grand_total += $sub_total;
                                                     @endphp
                                                     {{ $sub_total }}
@@ -176,7 +178,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount
                                                 (BDT)
                                             </td>
                                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
@@ -184,7 +186,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                             </td>
                                             <td style="text-align:right; font-weight:bold;">
                                                 @php
@@ -194,7 +196,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Balance (BDT)
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Due (BDT)
                                             </td>
                                             <td style="text-align:right; font-weight:bold;">
                                                 @php
@@ -217,7 +219,7 @@
                                     <div class="well well-sm">
                                         <p>Created by : {{ Auth::user()->name }} </p>
 
-                                        <p>Date: {{ $purchase_details->order_date }} </p>
+                                        <p>Date: {{ $purchase_details->created_at }} </p>
                                     </div>
 
                                 </div>
