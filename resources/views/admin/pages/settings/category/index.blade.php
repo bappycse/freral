@@ -185,8 +185,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="md-form mb-5">
-                                    <label data-error="wrong" data-success="right" for="form3">Category Code</label>
-                                    <input type="text" id="form3" name="code" class="form-control validate">
+                                    <label data-error="wrong" data-success="right" for="code">Category Code</label>
+                                    <input type="text" id="code" name="code" class="form-control validate">
                                 </div>
 
                                 <div class="md-form mb-4">

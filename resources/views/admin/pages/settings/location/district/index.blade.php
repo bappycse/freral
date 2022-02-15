@@ -58,10 +58,10 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                        <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    
+
                                     <th>SL</th>
                                     <th>Division Name</th>
                                     <th>District Name</th>
@@ -75,7 +75,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($districts as $district)
                                     <tr>
-                                        <td class="">{{ $loop->iteration}}</td></a>
+                                        <td class="">{{ $loop->iteration }}</td></a>
                                         <td class="">{{ $district->division->division_name }}</td></a>
                                         <td class="">{{ $district->district_name }}</td></a>
                                         <td class="">{{ $district->bn_name }}</td>
@@ -84,30 +84,19 @@
                                         <td class="">{{ $district->url }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onClick="editDistrictModal({{$district->id}})" data-toggle="modal"
-                                                    data-target="#editDistModalForm" class="tip"
-                                                    data-original-title="Edit District"><i class="fa fa-edit"></i>
+                                                <a href="" onClick="editDistrictModal({{ $district->id }})"
+                                                    data-toggle="modal" data-target="#editDistModalForm"
+                                                    class="tip" data-original-title="Edit District"><i
+                                                        class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="
-                                                var result = confirm('Are you sure you want to delete this record?');
-                                                if(result){
-                                                event.preventDefault();
-                                                document.getElementById('delete-form-{{ $district->id }}').submit();
-                                                }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $district->id }}"
-                                                    action="{{ route('admin.districts.destroy', [$district->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
                                             </div>
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
+                        {{ $districts->links() }}
                     </div>
                 </div>
             </div>
@@ -128,39 +117,39 @@
                 <div class="modal-body mx-6">
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
-                <form action="{{route('admin.districts.store')}}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.districts.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
-                    <div class="modal-body mx-3 col-md-12">
+                    <div class="modal-body mx-3">
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="division_id">Division Name</label>
+                            <label for="division_id">Division Name <span style="color: red">*</span> </label>
                             <select name="division_id" id="division_id" class="form-control" required>
                                 @foreach ($divisions as $item)
-                                <option value="{{ $item->id }}">{{ $item->division_name }}</option>
+                                    <option value="{{ $item->id }}">{{ $item->division_name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="district_name">District Name</label>
-                            <input type="text" name="district_name" id="district_name" class="form-control validate" required>
+                            <label for="district_name">District Name <span style="color: red">*</span> </label>
+                            <input type="text" name="district_name" id="district_name" class="form-control"
+                                required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="bn_name">District Bangla Name</label>
-                            <input type="text" name="bn_name" id="bn_name" class="form-control validate" required>
+                            <label for="bn_name">Bangla Name <span style="color: red">*</span> </label>
+                            <input type="text" name="bn_name" id="bn_name" class="form-control" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="url">Url</label>
-                            <input type="text" name="url" id="url" class="form-control validate">
+                            <label for="url">Url</label>
+                            <input type="text" name="url" id="url" class="form-control">
                         </div>
 
                     </div>
-                    <div class="modal-footer">
 
-                        <div class="modal-footer d-flex justify-content-center">
-                            <button class="btn btn-primary">Add Division</button>
-                        </div>
+                    <div class="modal-footer mx-3 d-flex justify-content-center">
+                        <button class="btn btn-primary">Add Division</button>
                     </div>
+                    
                 </form>
             </div>
         </div>
@@ -168,61 +157,53 @@
     {{-- End Insert Modal
 
 {{-- Start Edit Modal --}}
-<div class="modal fade" id="editDistModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-   aria-hidden="true">
-   <div class="modal-dialog" role="document">
-      <div class="modal-content">
-         <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Update Division</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button>
-         </div>
-         <div class="modal-body mx-6">
-            <p>Please update the information below. The field labels marked with * are required input fields.</p>
-         </div>
+    <div class="modal fade" id="editDistModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Update Division</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                </div>
 
-         {{-- Start Update Modal --}}
-         <div id="UpdateDistModalForm">
-         </div>
+                {{-- Start Update Modal --}}
+                <div id="UpdateDistModalForm">
+                </div>
 
-         {{-- End Update Modal --}}
-      </div>
-   </div>
-</div>
-{{-- End Edit Modal --}}
-
+                {{-- End Update Modal --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Edit Modal --}}
 @endsection
 
 @push('scripts')
-<script>
-   function editDistrictModal(districtId) {
-       console.log(districtId);
-       $.ajax({
-               url: '{{ URL::route('admin.districts.edit', 'districtId') }}',
-               type: 'GET',
-               data: {
-                   id: districtId
-               },
-   
-           })
-   
-           .done(function(data) {
-   
-               $("#UpdateDistModalForm").html(data.html);
-               console.log(data);
-   
-           })
-           .fail(function(jqXHR, ajaxOptions, thrownError) {
-               alert("server not responding....");
-           })
-   }
-   $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+    <script>
+        function editDistrictModal(districtId) {
+            console.log(districtId);
+            $.ajax({
+                    url: '{{ URL::route('admin.districts.edit', 'districtId') }}',
+                    type: 'GET',
+                    data: {
+                        id: districtId
+                    },
 
-           
-        });
-</script>
+                })
+
+                .done(function(data) {
+
+                    $("#UpdateDistModalForm").html(data.html);
+                    console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
 @endpush
