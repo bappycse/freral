@@ -104,7 +104,7 @@
                                         <th class="sorting"> Purchase Status </th>
                                         <th class="sorting"> Grand Total </th>
                                         <th class="sorting"> Paid </th>
-                                        <th class="sorting"> Balance </th>
+                                        <th class="sorting"> Due </th>
                                         <th class="sorting"> Payment Status </th>
                                         <th style="min-width: 30px; width: 12px; text-align: center;"
                                             class="sorting_disabled" role="columnheader" rowspan="1" colspan="1"
@@ -122,7 +122,7 @@
 
                                     @forelse ($purchases as $purchase)
                                         <tr>
-                                            <td class=" sorting_1">{{ $purchase->order_date }}</td>
+                                            <td class=" sorting_1">{{ $purchase->purchase_date }}</td>
                                             <td class=" sorting_2">{{ $purchase->reference_no }} </td>
                                             <td class="">
                                                 <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
@@ -141,15 +141,15 @@
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">{{ $purchase->grand_total }}
+                                                <div class="text-right">{{ $purchase->total_amount }}
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">0.00
+                                                <div class="text-right">{{ $purchase->paid }}
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">50.00
+                                                <div class="text-right">{{ $purchase->total_amount - $purchase->paid }}
                                                 </div>
                                             </td>
                                             <td class="">
@@ -256,42 +256,7 @@
         </div>
     @endsection
     @push('scripts')
+        
         <script>
-            $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    responsive: true
-                });
-
-                new $.fn.dataTable.FixedHeader(table);
-            });
-        </script>
-        <script>
-            (jQuery);
-            $.extend(true, $.fn.dataTable.defaults, {
-                "oLanguage": {
-                    "sEmptyTable": "No data available in table",
-                    "sInfo": "Showing _START_ to _END_ of _TOTAL_ entries",
-                    "sInfoEmpty": "Showing 0 to 0 of 0 entries",
-                    "sInfoFiltered": "(filtered from _MAX_ total entries)",
-                    "sInfoPostFix": "",
-                    "sInfoThousands": ",",
-                    "sLengthMenu": "Show _MENU_ ",
-                    "sLoadingRecords": "Loading...",
-                    "sProcessing": "Processing...",
-                    "sSearch": "Search",
-                    "sZeroRecords": "No matching records found",
-                    "oAria": {
-                        "sSortAscending": ": activate to sort column ascending",
-                        "sSortDescending": ": activate to sort column descending"
-                    },
-                    "oPaginate": {
-                        "sFirst": "<< First",
-                        "sLast": "Last >>",
-                        "sNext": "Next >",
-                        "sPrevious": "< Previous"
-                    }
-                }
-            });
-            // $.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
         </script>
     @endpush
