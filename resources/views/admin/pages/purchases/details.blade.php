@@ -6,8 +6,8 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
-                <li><a href="http://localhost/azanwholesale/">Home</a></li>
-                <li><a href="http://localhost/azanwholesale/admin/purchases">Purchases</a></li>
+                <li><a href="">Home</a></li>
+                <li><a href="">Purchases</a></li>
                 <li class="active">View</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 14/11/2021 18:13 )</span> </li>
@@ -30,25 +30,25 @@
                                 </a>
                                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/payments/2586"
+                                        <a href=""
                                             data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> View Payments </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/add_payment/2586"
+                                        <a href=""
                                             data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> Add Payment </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/edit/2586">
+                                        <a href="">
                                             <i class="fa fa-edit"></i> Edit Purchase </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/email/2586">
+                                        <a href="">
                                             <i class="fa fa-envelope-o"></i> Send Email </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/pdf/2586">
+                                        <a href="">
                                             <i class="fa fa-file-pdf-o"></i> Export to PDF file </a>
                                     </li>
                                 </ul>
@@ -61,7 +61,7 @@
                         <div class="col-lg-12">
                             <div class="clearfix"></div>
                             <div class="print-only col-xs-12">
-                                <img src="http://localhost/azanwholesale/assets/uploads/logos/logo2.png"
+                                <img src=""
                                     alt="Azan Wholesale">
                             </div>
                             <div class="well well-sm">
@@ -229,7 +229,7 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/payments/2586" data-toggle="modal"
+                                <a href="" data-toggle="modal"
                                     data-target="#myModal" class="tip btn btn-primary tip" title=""
                                     data-original-title="View Payments">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View
@@ -237,27 +237,27 @@
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/add_payment/2586"
+                                <a href=""
                                     class="tip btn btn-primary tip" title="" data-target="#myModal" data-toggle="modal"
                                     data-original-title="Add Payment">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/email/2586" data-toggle="modal"
+                                <a href="" data-toggle="modal"
                                     data-target="#myModal" class="tip btn btn-primary tip" title=""
                                     data-original-title="Email">
                                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/pdf/2586"
+                                <a href=""
                                     class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/edit/2586"
+                                <a href=""
                                     class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>

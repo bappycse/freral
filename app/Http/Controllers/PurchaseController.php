@@ -198,7 +198,7 @@ class PurchaseController extends Controller
      */
     public function show($id)
     {
-        $purchase_details = Purchase::with('purchase_items')->find($id);
+        $purchase_details = Purchase::with(['purchase_items'])->find($id);
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
     }
