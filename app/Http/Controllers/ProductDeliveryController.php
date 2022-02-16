@@ -159,4 +159,11 @@ class ProductDeliveryController extends Controller
             ->first();
          return response()->json($details);
     }
+
+    public function status(Request $request, $id)
+    {
+
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status));
+        return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
+    }
 }

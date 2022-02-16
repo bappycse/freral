@@ -111,8 +111,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($delivery as $item)
                                     {{-- {{ $item }} --}}
-                                    <tr onclick="deliveryDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDeliveryDetails">
+                                    <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
@@ -138,8 +137,22 @@
                 </td> --}}
                                         <td class="">
                                             <div class="text-center">
-                                                <span class="label label-warning">{{ $item->delivery_status }}
+                                                
+                                                    @if ($item->delivery_status == 1)
+                                                    <span class="label label-warning">
+                                                    {{ 'Pending' }} 
                                                 </span>
+                                                    @elseif($item->delivery_status == 2)
+                                                    <span class="label label-info">
+                                                        {{ 'Delivery' }}
+                                                    </span>
+                                                        @else
+                                                        <span class="label label-danger">
+                                                        {{ 'Cancel' }}
+                                                    </span>
+                                                    @endif
+                                             
+                                                
                                             </div>
                                         </td>
                                         <td class="">
