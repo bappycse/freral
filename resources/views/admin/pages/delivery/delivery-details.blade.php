@@ -174,6 +174,7 @@
                     <select name="delivery_status" id="delivery_status" class="form-control">
                         <option value="2">Complete </option>
                         <option value="0" onclick="addRow()">Cancel </option>
+                        <span id="tbody"></span>
                     </select>
                     <input type="submit" value="Submit" class="btn btn-info">
                 </form>
@@ -239,3 +240,13 @@
     </div>
 </div>
 </div>
+<script>
+        function addRow() {
+          alert('ok');
+            $("#tbody").append(`
+           
+               
+            `);
+            $('#countRow').val(i);
+        }
+</script>
