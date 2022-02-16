@@ -170,32 +170,32 @@
             <div class="row">
                 <div class="col-xs-6">
 
-                    <form action="{{ route('admin.delivery.status',$result->id) }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.delivery.status', $result->product_delivery->product_order_id) }}" method="POST"
+                        enctype="multipart/form-data">
                         @csrf
                         <div class="row">
-                            
+
                             <div class="col-md-5">
-                                <select name="delivery_status" id="delivery_status" class="form-control">
+                                <select name="delivery_status" id="delivery_status"
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')"
+                                    class="form-control" >
                                     <option value="">Select Status </option>
-                                    <option value="2">Delivered </option>
+                                    <option value="5">Delivered </option>
                                     <option value="6">Partial </option>
                                     <option value="0">Cancel </option>
                                 </select>
-                               
+
                             </div>
                             <div class="col-md-7">
-                                <select name="" id="" class="form-control">
+                                <select name="" id="reason_status" class="form-control" style="display: none">
                                     <option value="">Select Reason </option>
-                                    <option value="A">A </option>
-                                    <option value="A">B </option>
-                                    <option value="C">C </option>
                                 </select>
                             </div>
-                           
+
                         </div>
                         <br>
                         <input type="submit" value="Submit" class="btn btn-info">
-                </form>
+                    </form>
                 </div>
 
                 <div class="col-xs-6">
@@ -241,7 +241,8 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.delivery.edit',$result->id) }}" class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
+                <a href="{{ route('admin.delivery.edit', $result->id) }}" class="tip btn btn-warning tip sledit"
+                    title="" data-original-title="Edit">
                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
@@ -259,12 +260,29 @@
 </div>
 </div>
 <script>
-        function addRow() {
-          alert('ok');
-            $("#tbody").append(`
-           
-               <input type="text" name="">
-            `);
-            $('#countRow').val(i);
+    function getReasonStatus(delivery_status, reason_status) {
+
+        var delivery_status = $('#' + delivery_status + '').val();
+        // console.log(delivery_status);
+        if (delivery_status == '0' || delivery_status == '6') {
+
+            var ht = `<option value="">Selecet Reason</option>`;
+
+            ht += `<option value="A">A</option>`;
+            ht += `<option value="B">B</option>`;
+            ht += `<option value="C">C</option>`;
+            ht += `<option value="D">D</option>`;
+            // console.log(value);
+            $('#' + reason_status + '').show();
+
+            $('#' + reason_status + '').html(ht);
+        }else if(delivery_status == '5') {
+            
+            
+            $('#' + reason_status + '').hide();
+            
+        
         }
+
+    }
 </script>
