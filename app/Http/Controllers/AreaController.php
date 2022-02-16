@@ -20,15 +20,16 @@ class AreaController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
+        $district_id = $request->district_id;
 
         $areas = Area::orderby('id', 'DESC')
-            ->withFilters($request->keyword)
+            ->withFilters($request->keyword,$request->district_id)
             ->paginate($per_page)
             ->withPath('areas?keyword=' . $request->keyword);
 
-        $districts = District::orderby('id', 'ASC')->get();
+        $districts = District::orderby('district_name', 'ASC')->get();
 
-        return view('admin.pages.settings.location.area.index', compact('areas', 'districts', 'per_page', 'keyword'));
+        return view('admin.pages.settings.location.area.index', compact('areas', 'districts', 'per_page', 'keyword','district_id'));
     }
 
     /**

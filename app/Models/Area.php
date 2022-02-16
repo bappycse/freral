@@ -22,11 +22,14 @@ class Area extends Model
 	{
 	    return $this->belongsTo(District::class, 'district_id');
 	}
-	public function scopeWithFilters($query, $keyword)
+	public function scopeWithFilters($query, $keyword, $district_id)
     {
         return $query->when($keyword, function ($query) use ($keyword) {
             $query->where('name', 'LIKE', "%$keyword%")
             ->orWhere('bn_name', 'LIKE', "%$keyword%");
+        })
+		->when($district_id, function ($query) use ($district_id) {
+            $query->where('district_id', $district_id);
         });
     }
 }

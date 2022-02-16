@@ -71,13 +71,23 @@
                                         </select>
                                     </th>
                                     <th style="width: 20%">
-                                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
-                                            placeholder="Search by Name">
+                                        <input type="text" class="form-control" id="keyword" name="keyword"
+                                            value="{{ @$keyword }}" placeholder="Search by Name">
+                                    </th>
+                                    <th style="width: 10%">
+                                        <select class="form-control" name="district_id" id="district_id">
+                                            <option value="">Select District</option>
+                                            @forelse ($districts as $item)
+                                                <option value="{{ $item->id }}" {{ $item->id == $district_id ? 'selected' : '' }}>{{ $item->district_name }}
+                                                </option>
+                                            @empty
+                                            @endforelse
+                                        </select>
                                     </th>
                                     <th style="width: 10%">
                                         <input type="submit" class="btn btn-info btn-block" value="Search">
                                     </th>
-                                    
+
                                     <th></th>
                                 </tr>
                             </table>
@@ -228,6 +238,5 @@
 @endpush
 
 @push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush
