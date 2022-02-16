@@ -169,14 +169,32 @@
 
             <div class="row">
                 <div class="col-xs-6">
+
                     <form action="{{ route('admin.delivery.status',$result->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                    <select name="delivery_status" id="delivery_status" class="form-control">
-                        <option value="2">Complete </option>
-                        <option value="0" onclick="addRow()">Cancel </option>
-                        <span id="tbody"></span>
-                    </select>
-                    <input type="submit" value="Submit" class="btn btn-info">
+                        <div class="row">
+                            
+                            <div class="col-md-5">
+                                <select name="delivery_status" id="delivery_status" class="form-control">
+                                    <option value="">Select Status </option>
+                                    <option value="2">Delivered </option>
+                                    <option value="6">Partial </option>
+                                    <option value="0">Cancel </option>
+                                </select>
+                               
+                            </div>
+                            <div class="col-md-7">
+                                <select name="" id="" class="form-control">
+                                    <option value="">Select Reason </option>
+                                    <option value="A">A </option>
+                                    <option value="A">B </option>
+                                    <option value="C">C </option>
+                                </select>
+                            </div>
+                           
+                        </div>
+                        <br>
+                        <input type="submit" value="Submit" class="btn btn-info">
                 </form>
                 </div>
 
@@ -245,7 +263,7 @@
           alert('ok');
             $("#tbody").append(`
            
-               
+               <input type="text" name="">
             `);
             $('#countRow').val(i);
         }
