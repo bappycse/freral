@@ -242,16 +242,14 @@
                                     <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                     </td>
                                     <td style="text-align:right; font-weight:bold;">
-                                        @php
-                                            $paid = $order_detail->paid;
-                                        @endphp
-                                        {{ $paid }}
+                                       
+                                        {{ $order_detail->paid }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td colspan="5" style="text-align:right; font-weight:bold;">Balance (BDT)
+                                    <td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
                                     </td>
-                                    <td style="text-align:right; font-weight:bold;">{{ $total - $paid }}</td>
+                                    <td style="text-align:right; font-weight:bold;">{{ $order_detail->due }}</td>
                                 </tr>
 
                             </tfoot>
