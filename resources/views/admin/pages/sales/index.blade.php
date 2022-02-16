@@ -94,9 +94,7 @@
                                                 </option>
                                             </select>
                                         </th>
-                                        <th>
-
-                                        </th>
+                                        
                                         <th style="width: 15%">
                                             <select name="column_name" id="column_name" class="form-control">
                                                 <option value="id" {{ $column_name == 'id' ? 'selected' : '' }}>Order Id
@@ -116,6 +114,7 @@
                                         <th style="width: 10%">
                                             <input type="submit" class="btn btn-info btn-block" value="Search">
                                         </th>
+                                        <th> </th>
                                     </table>
                                 </form>
                             </div>
