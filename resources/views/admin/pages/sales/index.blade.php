@@ -159,9 +159,9 @@
                                             <td>{{ $item->reference_no }}</td>
                                             <td>{{ Auth::user()->name }}</td>
                                             <td>
-                                                <strong>Name:&nbsp;</strong>{{ $item->customer->name }}
-                                                <strong>Phone:&nbsp;</strong>{{ $item->customer->phone }}
-                                                <strong>Addr:&nbsp;</strong>{{ $item->customer->customer_address->address }}
+                                                <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
+                                                <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }} <br>
+                                                <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
                                             <td>{{ $item->warehouse->name }}</td>
