@@ -163,7 +163,7 @@ class ProductDeliveryController extends Controller
     public function status(Request $request, $id)
     {
 
-        ProductOrder::where('id', $id)->update(array('order_status' => $request->delivery_status));
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status));
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
 }

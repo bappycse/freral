@@ -138,19 +138,19 @@
                                         <td class="">
                                             <div class="text-center">
                                                 
-                                                    @if ($item->product_order->order_status == 1)
+                                                    @if ($item->delivery_status == 1)
                                                     <span class="label label-info">
                                                     {{ 'Pending' }} 
                                                 </span>
-                                                    @elseif($item->product_order->order_status == 5)
+                                                    @elseif($item->delivery_status == 5)
                                                     <span class="label label-success">
                                                         {{ 'Delivered' }}
                                                     </span>
-                                                        @elseif($item->product_order->order_status == 6)
+                                                        @elseif($item->delivery_status == 6)
                                                         <span class="label label-warning">
                                                             {{ 'Partial' }}
                                                         </span>
-                                                        @elseif($item->product_order->order_status == 0)
+                                                        @elseif($item->delivery_status == 0)
                                                         <span class="label label-danger">
                                                         {{ 'Cancel' }}
                                                     </span>

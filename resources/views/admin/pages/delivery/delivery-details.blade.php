@@ -170,7 +170,7 @@
             <div class="row">
                 <div class="col-xs-6">
 
-                    <form action="{{ route('admin.delivery.status', $result->product_delivery->product_order_id) }}" method="POST"
+                    <form action="{{ route('admin.delivery.status', $result->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
                         <div class="row">
