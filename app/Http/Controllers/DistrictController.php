@@ -10,18 +10,24 @@ class DistrictController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:districts-list|districts-create|districts-edit|districts-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:districts-create', ['only' => ['create','store']]);
-         $this->middleware('permission:districts-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:districts-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:districts-list|districts-create|districts-edit|districts-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:districts-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:districts-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:districts-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 20;
-        $districts = District::orderBy('id', 'ASC')
-        ->paginate($per_page);
+        $keyword = $request->keyword;
+
+        $districts = District::orderBy('division_id', 'ASC')
+            ->withFilters($request->keyword)
+            ->paginate($per_page)
+            ->withPath('districts?keyword=' . $request->keyword);
+
         $divisions = Division::orderBy('id', 'ASC')->get();
-        return view('admin.pages.settings.location.district.index', compact('districts','divisions'));
+
+        return view('admin.pages.settings.location.district.index', compact('districts', 'divisions', 'per_page', 'keyword'));
     }
 
     /**
@@ -43,7 +49,7 @@ class DistrictController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
-        $this-> validate($request,[
+        $this->validate($request, [
             'division_id' => 'required',
             'district_name' => 'required',
         ]);
@@ -53,10 +59,9 @@ class DistrictController extends Controller
             'district_name' => $request->district_name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
-        ]) ;
+        ]);
 
-        return redirect()->route('admin.districts.index')->with('success','District Created successfully!');
-
+        return redirect()->route('admin.districts.index')->with('success', 'District Created successfully!');
     }
 
     /**
@@ -82,7 +87,7 @@ class DistrictController extends Controller
             $id = $request->id;
             $district = District::find($id);
             $divisions = Division::orderBy('id', 'ASC')->get();
-            $view = view('admin.pages.settings.location.district.updateform', compact('district','divisions'))->render();
+            $view = view('admin.pages.settings.location.district.updateform', compact('district', 'divisions'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -96,7 +101,7 @@ class DistrictController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this-> validate($request,[
+        $this->validate($request, [
             'division_id' => 'required',
             'district_name' => 'required',
         ]);
@@ -106,10 +111,10 @@ class DistrictController extends Controller
             'district_name' => $request->district_name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
-        ] ;
+        ];
         District::where('id', $id)->update($districtData);
 
-        return redirect()->route('admin.districts.index')->with('info','District Updated successfully!');
+        return redirect()->route('admin.districts.index')->with('info', 'District Updated successfully!');
     }
 
     /**
@@ -122,6 +127,6 @@ class DistrictController extends Controller
     {
         $brand = District::find($id);
         District::destroy($id);
-        return redirect()->back()->with('error','District Deleted successfully!');
+        return redirect()->back()->with('error', 'District Deleted successfully!');
     }
 }

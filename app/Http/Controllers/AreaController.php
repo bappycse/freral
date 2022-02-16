@@ -16,13 +16,19 @@ class AreaController extends Controller
         $this->middleware('permission:areas-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:areas-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 20;
+        $keyword = $request->keyword;
+
         $areas = Area::orderby('id', 'DESC')
-        ->paginate($per_page);
+            ->withFilters($request->keyword)
+            ->paginate($per_page)
+            ->withPath('areas?keyword=' . $request->keyword);
+
         $districts = District::orderby('id', 'ASC')->get();
-        return view('admin.pages.settings.location.area.index', compact('areas', 'districts'));
+
+        return view('admin.pages.settings.location.area.index', compact('areas', 'districts', 'per_page', 'keyword'));
     }
 
     /**
