@@ -905,35 +905,18 @@
                         alert('ok');
                     } else {
                         $('#cart_quantity').val(1);
-                        var unit_price = response.price;
-                        var offer_price = response.offer_price;
+                        var unit_price = response.cost_price;
+                        var offer_price = response.cost_price;
                         var quantity = response.quantity;
-                        // var tax_rate = response.tax_rate;
-
-                        var offer_start_date = Date.parse(response.offer_start_date);
-                        var offer_end_date = Date.parse(response.offer_end_date);
-
-                        if (offer_price > 0 && offer_start_date <= Date.now() &&
-                            offer_end_date >=
-                            Date.now()) {
-                            var discount = unit_price - offer_price;
-                            var sale_price = offer_price;
-                            // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                            var sub_total = sale_price;
-                        } else {
-                            var sale_price = unit_price;
-                            var discount = 0;
-                            // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                            var sub_total = sale_price;
-                        }
+                        
                         $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                         <th class="col-md-1">${response.cost_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${response.cost_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" onKeyup="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" name="net_price" value="${response.cost_price}" class="form-control"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="1" onKeyup="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
     
-                        <th id="subTotal_${response.product_id}">${sub_total}</th>
+                        <th id="subTotal_${response.product_id}">${offer_price}</th>
                         <th style="width: 30px !important; text-align: center;">
                         <i class="fa fa-trash-o"
                         style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -951,18 +934,10 @@
     });
 
 
-    function maxMumQuentityCheck(salePrice, id, warehouse_id) {
-        var max = parseInt($("#quantity_" + id + "").attr('max'));
-        var min = parseInt($("#quantity_" + id + "").attr('min'));
-        // alert('pk');
-        // if ($("#quantity_" + id + "").val() > max) {
-        //     $("#quantity_" + id + "").val(max);
-        //     alert('Maximun Value is ' + max + '');
-        // } else if ($("#quantity_" + id + "").val() < min) {
-        //     $("#quantity_" + id + "").val(min);
+    function countPurchasePrice(salePrice, id, warehouse_id) {
 
-        // }
         var quantity = $("#quantity_" + id + "").val();
+
         $.ajax({
             type: "get",
             url: '{{ URL::route('admin.purchase_product_details') }}',
