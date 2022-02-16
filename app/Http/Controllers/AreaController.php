@@ -18,7 +18,9 @@ class AreaController extends Controller
     }
     public function index()
     {
-        $areas = Area::orderby('id', 'ASC')->get();
+        $per_page = \Request::get('per_page') ?: 20;
+        $areas = Area::orderby('id', 'DESC')
+        ->paginate($per_page);
         $districts = District::orderby('id', 'ASC')->get();
         return view('admin.pages.settings.location.area.index', compact('areas', 'districts'));
     }

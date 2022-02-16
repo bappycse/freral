@@ -17,7 +17,9 @@ class DistrictController extends Controller
     }
     public function index()
     {
-        $districts = District::orderBy('id', 'ASC')->get();
+        $per_page = \Request::get('per_page') ?: 20;
+        $districts = District::orderBy('id', 'ASC')
+        ->paginate($per_page);
         $divisions = Division::orderBy('id', 'ASC')->get();
         return view('admin.pages.settings.location.district.index', compact('districts','divisions'));
     }

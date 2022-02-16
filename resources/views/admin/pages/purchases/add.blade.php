@@ -905,7 +905,7 @@
                         alert('ok');
                     } else {
                         $('#cart_quantity').val(1);
-                        var cost_price = response.cost_price;
+                        var unit_price = response.price;
                         var offer_price = response.offer_price;
                         var quantity = response.quantity;
                         // var tax_rate = response.tax_rate;
@@ -916,12 +916,12 @@
                         if (offer_price > 0 && offer_start_date <= Date.now() &&
                             offer_end_date >=
                             Date.now()) {
-                            var discount = cost_price - offer_price;
+                            var discount = unit_price - offer_price;
                             var sale_price = offer_price;
                             // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                             var sub_total = sale_price;
                         } else {
-                            var sale_price = cost_price;
+                            var sale_price = unit_price;
                             var discount = 0;
                             // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                             var sub_total = sale_price;
@@ -929,9 +929,9 @@
                         $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
-                        <th class="col-md-1">${cost_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${cost_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${cost_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                        <th class="col-md-1">${unit_price}</th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
     
                         <th id="subTotal_${response.product_id}">${sub_total}</th>
                         <th style="width: 30px !important; text-align: center;">
@@ -980,26 +980,26 @@
 
 
                 // if (quantity >= tier_quantity_three) {
-                //     var cost_price = result.tier_price_three;
+                //     var sale_price = result.tier_price_three;
 
                 // } else if (quantity >= tier_quantity_two) {
-                //     var cost_price = result.tier_price_two;
+                //     var sale_price = result.tier_price_two;
 
                 // } else if (quantity >= tier_quantity_one) {
-                //     var cost_price = result.tier_price_one;
+                //     var sale_price = result.tier_price_one;
 
                 // } else {
-                    var cost_price = salePrice;
+                    var sale_price = salePrice;
                 // }
-                //alert(cost_price);
+                //alert(sale_price);
 
                 var unit_price = result.price;
-                var discount_price = quantity * unit_price - cost_price * quantity;
-                var total_product_price = cost_price * quantity;
+                var discount_price = quantity * unit_price - sale_price * quantity;
+                var total_product_price = sale_price * quantity;
                 // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                 var sub_total = total_product_price ;
                 // alert(discount_price);
-                $("#net_price_" + id + "").val(cost_price);
+                $("#net_price_" + id + "").val(sale_price);
                 $("#discount_" + id + "").html(discount_price);
                 $("#subTotal_" + id + "").html(sub_total);
                 // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');

@@ -13,10 +13,8 @@ use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
-use App\Http\Controllers\DivisonController;
 use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
-use App\Http\Controllers\LocationController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PosController;
@@ -31,12 +29,10 @@ use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
-use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TestJoinQueryController;
 use App\Http\Controllers\TransferController;
-use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
@@ -54,9 +50,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 
@@ -185,7 +181,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::patch('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
         
         Route::resource('productcolor', ProductColorController::class);
+        Route::get('productcolor-status/{id}',[ProductColorController::class, 'status'])->name('productcolor.status');
         Route::resource('productsize', ProductSizeController::class);
+        Route::get('productsize-status/{id}',[ProductSizeController::class, 'status'])->name('productsize.status');
+        
 
     });
 
@@ -219,7 +218,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
         Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
         Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
-
+        Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
+        Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
     });
 
     Route::resource('delivery', ProductDeliveryController::class);

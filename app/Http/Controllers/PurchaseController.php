@@ -324,9 +324,6 @@ class PurchaseController extends Controller
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
-                            // "tax_rate" => $product_details->tax_rate,
-                            // "offer_start_date" => $product_details->offer_start_date,
-                            // "offer_end_date" => $product_details->offer_end_date,
 
                             "supplier_id" => $supplier_id,
                         );

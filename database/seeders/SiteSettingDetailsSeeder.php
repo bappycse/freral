@@ -246,7 +246,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>6,
             'title' => 'Mastercard',
-            'image' =>'01.png',
+            'image' =>'py-01.png',
             'icon' => NULL,
             'url' => 'https://youtube/.com/',
             'short_info' => NULL,
@@ -255,7 +255,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>6,
             'title' => 'Visa',
-            'image' =>'02.png',
+            'image' =>'py-02.png',
             'icon' => NULL,
             'url' => 'https://youtube/.com/',
             'short_info' => NULL,
@@ -264,7 +264,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>6,
             'title' => 'Bkash',
-            'image' =>'03.png',
+            'image' =>'py-03.png',
             'icon' => NULL,
             'url' => 'https://youtube/.com/',
             'short_info' => NULL,
@@ -273,7 +273,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>6,
             'title' => 'DBBL',
-            'image' =>'04.png',
+            'image' =>'py-04.png',
             'icon' => NULL,
             'url' => 'https://youtube/.com/',
             'short_info' => NULL,
@@ -282,7 +282,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>6,
             'title' => 'Cash On Delivery',
-            'image' =>'05.png',
+            'image' =>'py-05.png',
             'icon' => NULL,
             'url' => 'https://youtube/.com/',
             'short_info' => NULL,
@@ -363,7 +363,7 @@ class SiteSettingDetailsSeeder extends Seeder
         DB::table('site_setting_details')->insert([
             'site_setting_id'=>10,
             'title' => 'Logo',
-            'image' =>'01.png',
+            'image' =>'logo-01.png',
             'icon' => NULL,
             'url' => 'https://eurasiasupplies.com/',
             'short_info' => NULL,

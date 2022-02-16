@@ -42,6 +42,7 @@ class ProductController extends Controller
             $query->with('warehouse');
         }])
             ->where('product_type', 1)
+            ->orderBy('id','DESC')
             ->withFilters($request->keyword)
             ->paginate($per_page)
             ->withPath('products?keyword=' . $request->keyword);
@@ -114,6 +115,7 @@ class ProductController extends Controller
                 $data['product_availability_id'] = $request->product_availability_id;
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
+                $data['cost_price'] = $request->cost_price;
 
                 if ($request->category_id) {
 
@@ -125,6 +127,8 @@ class ProductController extends Controller
                         array_push($cc, $category);
                     }
                     $data['categories'] = $cc;
+                }else {
+                    $data['categories'] = [];
                 }
                 // Log::info($data);
 
@@ -208,6 +212,10 @@ class ProductController extends Controller
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
 
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
+
         $data['hide_pos'] = $request->has('hide_pos');
         $data['hide_shop'] = $request->has('hide_shop');
 
@@ -263,6 +271,7 @@ class ProductController extends Controller
             'stock_avilability',
             'shipping_type',
             'flat_rate_value',
+            'cost_price',
 
             'product_unit_id',
             'weight',
@@ -287,6 +296,9 @@ class ProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
 
         ]);
 
@@ -297,7 +309,7 @@ class ProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return back()->with('success', 'Product Created successfully!');
+        return redirect()->route('admin.products.index')->with('success', 'Product Created successfully!');
 
         // dd($data);
 
@@ -387,6 +399,10 @@ class ProductController extends Controller
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
 
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
+
         $data['hide_pos'] = $request->has('hide_pos');
         $data['hide_shop'] = $request->has('hide_shop');
 
@@ -433,6 +449,8 @@ class ProductController extends Controller
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
+        }else{
+            $data['images'] = [];
         }
 
         // Log::info($data);
@@ -452,6 +470,7 @@ class ProductController extends Controller
             'stock_avilability',
             'shipping_type',
             'flat_rate_value',
+            'cost_price',
 
             'product_unit_id',
             'weight',
@@ -476,6 +495,10 @@ class ProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
+            
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
 
         ]);
 
@@ -496,7 +519,7 @@ class ProductController extends Controller
             $product_model->productImages()->delete();
             $product_model->productImages()->createMany($data['images']);
         }
-        
+
         // Log::info($data);
         $request->session()->forget('product');
         return redirect()->route('admin.products.index')->with('info', 'Product Updated successfully!');
@@ -511,16 +534,6 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product_model = Product::find($id);
-        if ($product_model->productImages) {
-
-            foreach ($product_model->productImages as $olditem) {
-
-                Storage::delete('public' . $olditem->image);
-                Storage::delete('public' . $olditem->large_image);
-                Storage::delete('public' . $olditem->image_thumb);
-                Storage::delete('public' . $olditem->image_thumb2);
-            }
-        }
 
         $product_model->delete();
         $product_model->categories()->detach();
@@ -562,8 +575,8 @@ class ProductController extends Controller
         $customer_id = $request->customer_id;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-        ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->first();
+            ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
@@ -715,8 +728,8 @@ class ProductController extends Controller
         $sale_quantity = $request->sale_quantity;
         $customer_id = $request->customer_id;
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-        ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->first();
+            ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');

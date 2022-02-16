@@ -61,6 +61,10 @@ class CreateProductsTable extends Migration
             $table->text('short_description')->nullable();
             $table->longText('specifications')->nullable();
             $table->longText('warning')->nullable();
+            
+            $table->text('meta_title')->nullable();
+            $table->text('meta_keyword')->nullable();
+            $table->text('meta_description')->nullable();
 
             $table->integer('views')->nullable();
             $table->boolean('hide_shop')->default(0);
