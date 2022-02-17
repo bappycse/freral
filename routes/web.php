@@ -226,6 +226,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('delivery', ProductDeliveryController::class);
     Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
     Route::get('details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    Route::post('status/{id}', [ProductDeliveryController::class, 'status'])->name('delivery.status');
     
 
     Route::resource('delivery_man', DeliveryManController::class);

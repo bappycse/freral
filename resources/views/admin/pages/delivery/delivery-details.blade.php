@@ -15,13 +15,16 @@
                         <h2 class="">{{ $result->customer->name }}</h2>
 
                         {{ $result->area->name }}<br>{{ $result->district->district_name }}<br>
-                        @if ($result->country) {{ $result->country->name }} @endif<p></p>Tel: {{ $result->phone }}<br>Email:
+                        @if ($result->country)
+                            {{ $result->country->name }}
+                        @endif
+                        <p></p>Tel: {{ $result->phone }}<br>Email:
                         {{ $result->email }}
                     </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-4">
-                            {{-- <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
+                    {{-- <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
                             @if ($item->wharehouse)
                                 <div class="col-xs-10">
                                     <h2 class="">{{ $item->wharehouse->name }}</h2>
@@ -30,8 +33,8 @@
                                 </div>
                             @endif --}}
 
-                            <div class="clearfix"></div>
-                        </div>
+                    <div class="clearfix"></div>
+                </div>
 
                 <div class="col-xs-4 border-right">
                     <span>Delivery Man Information</span>
@@ -94,7 +97,6 @@
                                     {{ $sub_total }}
                                 </td>
                             </tr>
-
                         @endforeach
                     </tbody>
                     <tfoot>
@@ -168,64 +170,43 @@
             <div class="row">
                 <div class="col-xs-6">
 
+                    <form action="{{ route('admin.delivery.status', $result->id) }}" method="POST"
+                        enctype="multipart/form-data">
+                        @csrf
+                        <div class="row">
+
+                            <div class="col-md-5">
+                                <select name="delivery_status" id="delivery_status"
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')"
+                                    class="form-control" >
+                                    <option value="">Select Status </option>
+                                    <option value="5">Delivered </option>
+                                    <option value="6">Partial </option>
+                                    <option value="0">Cancel </option>
+                                </select>
+
+                            </div>
+                            <div class="col-md-7">
+                                <select name="" id="reason_status" class="form-control" style="display: none">
+                                    <option value="">Select Reason </option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <br>
+                        <input type="submit" value="Submit" class="btn btn-info">
+                    </form>
                 </div>
 
                 <div class="col-xs-6">
-                            <div class="well well-sm">
-                                <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
-                                <p>Date: {{$result->product_delivery->admin_user->created_at }}</p>
-                            </div>
-                        </div>
+                    <div class="well well-sm">
+                        <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
+                        <p>Date: {{ $result->product_delivery->admin_user->created_at }}</p>
+                    </div>
+                </div>
             </div>
 
-            <div id="payment_buttons" class="row text-center padding10 no-print">
 
-                <div class="col-xs-6 text-center">
-                    <form action="" method="post">
-                        <input type="hidden" name="cmd" value="_xclick">
-                        <input type="hidden" name="business" value="mypaypal@paypal.com">
-                        <input type="hidden" name="item_name" value="SALE6010">
-                        <input type="hidden" name="item_number" value="6457">
-                        <input type="hidden" name="image_url" value="">
-                        <input type="hidden" name="amount" value="2389.4">
-                        <input type="hidden" name="no_shipping" value="1">
-                        <input type="hidden" name="no_note" value="1">
-                        <input type="hidden" name="currency_code" value="BDT">
-                        <input type="hidden" name="bn" value="FC-BuyNow">
-                        <input type="hidden" name="rm" value="2">
-                        <input type="hidden" name="return" value="">
-                        <input type="hidden" name="cancel_return" value="">
-                        <input type="hidden" name="notify_url" value="">
-                        <input type="hidden" name="custom" value="SALE6010__2389.4__0">
-                        <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
-                                class="fa fa-money"></i> Pay by Paypal</button>
-                    </form>
-                </div>
-
-
-                <div class="col-xs-6 text-center">
-                    <form action="" method="post">
-                        <input type="hidden" name="pay_to_email" value="testaccount2@moneybookers.com">
-                        <input type="hidden" name="status_url" value="">
-                        <input type="hidden" name="cancel_url" value="">
-                        <input type="hidden" name="return_url" value="">
-                        <input type="hidden" name="language" value="EN">
-                        <input type="hidden" name="ondemand_note" value="SALE6010">
-                        <input type="hidden" name="merchant_fields" value="item_name,item_number">
-                        <input type="hidden" name="item_name" value="SALE6010">
-                        <input type="hidden" name="item_number" value="6457">
-                        <input type="hidden" name="amount" value="2389.4">
-                        <input type="hidden" name="currency" value="BDT">
-                        <input type="hidden" name="detail1_description" value="SALE6010">
-                        <input type="hidden" name="detail1_text"
-                            value="Payment for the sale invoice SALE6010: 2389.4000(+ fee: 0) = 2,389.40">
-                        <input type="hidden" name="logo_url" value="">
-                        <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
-                                class="fa fa-money"></i> Pay by Skrill</button>
-                    </form>
-                </div>
-                <div class="clearfix"></div>
-            </div>
         </div>
     </div>
     <div class="buttons">
@@ -260,7 +241,8 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
+                <a href="{{ route('admin.delivery.edit', $result->id) }}" class="tip btn btn-warning tip sledit"
+                    title="" data-original-title="Edit">
                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
@@ -277,3 +259,30 @@
     </div>
 </div>
 </div>
+<script>
+    function getReasonStatus(delivery_status, reason_status) {
+
+        var delivery_status = $('#' + delivery_status + '').val();
+        // console.log(delivery_status);
+        if (delivery_status == '0' || delivery_status == '6') {
+
+            var ht = `<option value="">Selecet Reason</option>`;
+
+            ht += `<option value="A">A</option>`;
+            ht += `<option value="B">B</option>`;
+            ht += `<option value="C">C</option>`;
+            ht += `<option value="D">D</option>`;
+            // console.log(value);
+            $('#' + reason_status + '').show();
+
+            $('#' + reason_status + '').html(ht);
+        }else if(delivery_status == '5') {
+            
+            
+            $('#' + reason_status + '').hide();
+            
+        
+        }
+
+    }
+</script>

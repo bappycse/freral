@@ -102,24 +102,26 @@
                                     <div class="col-xs-10">
                                         <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
                                         <p style="font-weight:bold;">Date: {{ $purchase_details->purchase_date }}</p>
-                                        <p style="font-weight:bold;">Status:
-                                            @if ($purchase_details->status == 1)
+                                        <p style="font-weight:bold;">Payment Status:
+                                            @if ($purchase_details->payment_status == 1)
                                                 Pending
-                                            @elseif($purchase_details->status == 2)
+                                            @elseif($purchase_details->payment_status == 2)
                                                 Complete
                                             @else
                                                 Cancel
                                             @endif
                                         </p>
-                                        <p style="font-weight:bold;">Payment Status:
-                                            @if ($purchase_details->payment_status == 1)
-                                                Pending
-                                            @elseif($purchase_details->payment_status == 2)
-                                                Paid
-                                            @elseif($purchase_details->payment_status == 3)
-                                                Partial
-                                            @else
-                                                Due
+                                        <p style="font-weight:bold;">Payment Gateway:
+                                            @if ($purchase_details->payment_gateway == 'Cash')
+                                            Cash
+                                            @elseif($purchase_details->payment_gateway == 'Bank')
+                                            Bank
+                                            @elseif($purchase_details->payment_gateway == 'Bkash')
+                                            Bkash
+                                            @elseif($purchase_details->payment_gateway == 'Nagad')
+                                            Nagad
+                                            @elseif($purchase_details->payment_gateway == 'Rocket')
+                                            Rocket
                                             @endif
                                         </p>
                                     </div>

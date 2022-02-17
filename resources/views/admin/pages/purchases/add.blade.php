@@ -27,11 +27,11 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="order_date">Date</label>
-                                    <input type="date" name="order_date" value="{{date('Y-m-d')}}" class="form-control input-tip "
-                                        id="order_date" data-bv-field="order_date"> 
+                                    <input type="date" name="order_date" value="" class="form-control input-tip "
+                                        id="order_date" data-bv-field="order_date" required> 
                                         @error('order_date')
-                                            <div class="alert alert-danger">{{ $message }}</div> 
-                                        @enderror
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -62,26 +62,13 @@
                                                 <label for="warehouse_id">Warehouse </label>
                                                 <select name="warehouse_id" id="warehouse_id" required="required"
                                                     class="form-control input-tip select">
-                                                    @if (Session::has('order_warehouse_supplier'))
-                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
-                                                            @php
-                                                                $warehouse = Session::get('order_warehouse_supplier');
-                                                                $warehouse_id = $warehouse['warehouse_id'];
-                                                            @endphp
-                                                            @foreach ($warehouses as $item)
-                                                                @if ($warehouse_id == $item->id)
-                                                                    <option value="{{ $warehouse_id }}"> {{ $item->name }}</option>
-                                                                @endif
-                                                            @endforeach
-                                                        @endforeach
-                                                    @else
                                                     <option value="">Select Warehouse
                                                     </option>
                                                         @foreach ($warehouses as $item)
                                                             <option value="{{ $item->id }}">{{ $item->name }}
                                                             </option>
                                                         @endforeach
-                                                    @endif
+                                                 
                                                 </select>
 
                                             </div>
@@ -92,26 +79,13 @@
                                                 <div class="input-group">
                                                     <select name="supplier_id" id="supplier_id"
                                                         class="form-control select" required>
-                                                        @if (Session::has('order_warehouse_supplier'))
-                                                        @foreach (Session::get('order_warehouse_supplier') as $key => $value)
-                                                            @php
-                                                                $customer = Session::get('order_warehouse_supplier');
-                                                                $supplier_id = $warehouse['supplier_id'];
-                                                            @endphp
-                                                            @foreach ($suppliers as $item)
-                                                                @if ($supplier_id == $item->id)
-                                                                    <option value="{{ $supplier_id }}"> {{ $item->name }}</option>
-                                                                @endif
-                                                            @endforeach
-                                                        @endforeach
-                                                    @else
                                                     <option value="">Select Supplier
                                                     </option>
                                                         @foreach ($suppliers as $item)
                                                             <option value="{{ $item->id }}">{{ $item->name }}
                                                             </option>
                                                         @endforeach
-                                                    @endif
+                                                   
                                                     </select>
                                                     <div class="input-group-addon no-print"
                                                         style="padding: 2px 8px; border-left: 0;">
@@ -191,11 +165,7 @@
                                                 @php
                                                     
                                                     $pr = 0;
-                                                    $offer_pr = 0;
                                                     $qty = 0;
-                                                    $disc = 0;
-                                                    $s_total = 0;
-                                                    $total_tax = 0;
                                                     
                                                 @endphp
                                                 @if (Session::has('cart_purchase_list'))
@@ -203,47 +173,21 @@
                                                     @php
                                                         $cart_quantity = 1;
                                                     @endphp
-
+                                                    
                                                     @foreach (Session::get('cart_purchase_list') as $key => $value)
-
+                                                    @php
+                                                       print_r($value);
+                                                    @endphp
                                                         @php
                                                             $cart_purchase_list = Session::get('cart_purchase_list');
                                                             $product_name = $cart_purchase_list[$key]['name'];
                                                             $product_sku = $cart_purchase_list[$key]['sku'];
-                                                            $product_price = $cart_purchase_list[$key]['price'];
-                                                            // $product_tax_rate = $cart_purchase_list[$key]['tax_rate'];
+                                                            $product_price = $cart_purchase_list[$key]['purchase_price'];
                                                             $product_id = $cart_purchase_list[$key]['product_id'];
                                                             $warehouse_id = $cart_purchase_list[$key]['warehouse_id'];
-                                                            $quantity = $cart_purchase_list[$key]['quantity'];
-                                                            $sale_quantity = $cart_purchase_list[$key]['sale_quantity'];
-                                                            
-                                                            if ($cart_purchase_list[$key]['offer_price'] > 0) {
-                                                                // $discount = ($cart_purchase_list[$key]['price'] - $cart_purchase_list[$key]['offer_price']) * $cart_purchase_list[$key]['sale_quantity'];
-                                                                // $tax_value = ceil(($cart_purchase_list[$key]['offer_price'] / 100) * $cart_purchase_list[$key]['tax_rate'] * $cart_purchase_list[$key]['sale_quantity']);
-                                                                $total_sale = $cart_purchase_list[$key]['offer_price'] * $cart_purchase_list[$key]['sale_quantity'];
-                                                                $sub_total = $total_sale;
-                                                                $sale_price = $cart_purchase_list[$key]['offer_price'];
-                                                            
-                                                                $pr += $cart_purchase_list[$key]['price'];
-                                                                $offer_pr += $cart_purchase_list[$key]['offer_price'];
-                                                                $qty += $cart_purchase_list[$key]['sale_quantity'];
-                                                                // $disc += $discount;
-                                                                $s_total += $sub_total;
-                                                                // $total_tax += $tax_value;
-                                                            } else {
-                                                                $discount = 0;
-                                                                // $tax_value = ceil(($cart_purchase_list[$key]['price'] / 100) * $cart_purchase_list[0]['tax_rate'] * $cart_purchase_list[$key]['sale_quantity']);
-                                                                $total_sale = $cart_purchase_list[$key]['price'] * $cart_purchase_list[$key]['sale_quantity'];
-                                                                $sub_total = $total_sale;
-                                                                $sale_price = $cart_purchase_list[$key]['price'];
-                                                            
-                                                                $pr += $cart_purchase_list[$key]['price'];
-                                                                $offer_pr += $cart_purchase_list[$key]['offer_price'];
-                                                                $qty += $cart_purchase_list[$key]['sale_quantity'];
-                                                                // $disc += $discount;
-                                                                $s_total += $sub_total;
-                                                                // $total_tax += $tax_value;
-                                                            }
+                                                            $purchase_quantity = $cart_purchase_list[$key]['purchase_quantity'];
+                                                            $total_purchase_amount = $cart_purchase_list[$key]['purchase_price'] * $cart_purchase_list[$key]['purchase_quantity'];
+                                                                
                                                             
                                                         @endphp
                                                         <tr>
@@ -263,33 +207,21 @@
                                                             </th>
                                                             <th class="col-md-1">
                                                                 <input type="number" id="net_price_{{ $product_id }}"
-                                                                    name="net_price[]" value="{{ $sale_price }}"
+                                                                    name="net_price[]" value="{{ $product_price }}"
                                                                     class="form-control">
                                                             </th>
                                                             <th class="col-md-1">
                                                                 <input type="number" name="quantity"
-                                                                    value="{{ $sale_quantity }}" min="0"
-                                                                    onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
-                                                                    onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                    value="{{ $purchase_quantity }}" min="0"
+                                                                    onKeyup="maxMumQuentityCheck({{ $product_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                    onchange="maxMumQuentityCheck({{ $product_price }},{{ $product_id }},{{ $warehouse_id }})"
                                                                     id="quantity_{{ $product_id }}"
                                                                     class="form-control">
                                                             </th>
-                                                            {{-- <th class="col-md-1"
-                                                                id="discount_{{ $product_id }}">{{ $discount }}
-                                                                <input type="hidden" name="discount"
-                                                                    value="{{ $discount }}">
-                                                            </th> --}}
-                                                            {{-- <th class="col-md-1" id="tax_{{ $product_id }}">
-                                                                {{ $tax_value }}({{ $product_tax_rate }})
-                                                                <input type="hidden" name="tax_value"
-                                                                    value=" {{ $tax_value }}">
-                                                                <input type="hidden" name="product_tax_rate"
-                                                                    value=" {{ $product_tax_rate }}">
-                                                            </th> --}}
                                                             <th id="subTotal_{{ $product_id }}">
-                                                                {{ $sub_total }}
+                                                                {{ $total_purchase_amount }}
                                                                 <input type="hidden" name="sub_total"
-                                                                    value="{{ $sub_total }}">
+                                                                    value="{{ $total_purchase_amount }}">
                                                             </th>
                                                             <th style="width: 30px !important; text-align: center;">
                                                                 <i class="fa fa-trash-o"
@@ -317,13 +249,13 @@
                                             <tfoot>
                                                 <tr id="tfoot" class="tfoot active">
                                                     <th colspan="2">Total</th>
-                                                    <th class="text-center">{{ $pr }} <input type="hidden"
+                                                    {{-- <th class="text-center">{{ $pr }} <input type="hidden"
                                                             name="total_price" value="{{ $pr }}"></th>
                                                     <th class="text-right">{{ $offer_pr }}</th>
                                                     <th class="text-right">{{ $qty }}
                                                         <input type="hidden" name="quantity1"
                                                             value="{{ $qty }}">
-                                                    </th>
+                                                    </th> --}}
                                                     {{-- <th class="text-right">{{ $disc }}
                                                         <input type="hidden" name="discounts"
                                                             value="{{ $disc }}">
@@ -331,7 +263,7 @@
                                                     {{-- <th class="text-right">{{ $total_tax }}
                                                         <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                     </th> --}}
-                                                    <th class="text-right">{{ $s_total }}
+                                                    {{-- <th class="text-right">{{ $s_total }}
                                                         <input type="hidden" name="sub_total_amount"
                                                             value="{{ $s_total }}">
                                                     </th>
@@ -340,7 +272,7 @@
                                                             style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                                         <input type="hidden" id="cart_quantity"
                                                             value="{{ $cart_quantity }}" name="cart_quantity">
-                                                    </th>
+                                                    </th> --}}
                                                 </tr>
 
                                             </tfoot>
@@ -906,17 +838,17 @@
                     } else {
                         $('#cart_quantity').val(1);
                         var unit_price = response.cost_price;
-                        var offer_price = response.cost_price;
+                        var offer_price = response.offer_price;
                         var quantity = response.quantity;
-                        
+                       
                         $('.ui-sortable').prepend(` <tr>
                         <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                         <th class="col-md-1">${response.cost_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" onKeyup="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" name="net_price" value="${response.cost_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="1" onKeyup="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="countPurchasePrice(${response.cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                        <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${response.cost_price}" class="form-control" onKeyup="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})"  ></th>
+                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="1" onKeyup="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${response.cost_price},${response.product_id},${response.warehouse_id})" id="quantity_${response.product_id}" class="form-control" ></th>
     
-                        <th id="subTotal_${response.product_id}">${offer_price}</th>
+                        <th id="subTotal_${response.product_id}">${unit_price}</th>
                         <th style="width: 30px !important; text-align: center;">
                         <i class="fa fa-trash-o"
                         style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -934,17 +866,18 @@
     });
 
 
-    function countPurchasePrice(salePrice, id, warehouse_id) {
-
+    function maxMumQuentityCheck(id, warehouse_id) {
+        
         var quantity = $("#quantity_" + id + "").val();
-
+        var purchasePrice = $("#net_price_" + id + "").val();
         $.ajax({
             type: "get",
             url: '{{ URL::route('admin.purchase_product_details') }}',
             data: {
                 product_id: id,
                 warehouse_id: warehouse_id,
-                sale_quantity: quantity
+                purchase_quantity: quantity,
+                purchasePrice: purchasePrice
             },
             success: function(result) {
                 //alert('here');
@@ -964,17 +897,17 @@
                 //     var sale_price = result.tier_price_one;
 
                 // } else {
-                    var sale_price = salePrice;
+                    var sale_price = purchasePrice;
                 // }
                 //alert(sale_price);
 
-                var unit_price = result.price;
+                var unit_price = sale_price;
                 var discount_price = quantity * unit_price - sale_price * quantity;
                 var total_product_price = sale_price * quantity;
                 // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                 var sub_total = total_product_price ;
                 // alert(discount_price);
-                $("#net_price_" + id + "").val(sale_price);
+                // $("#net_price_" + id + "").val(sale_price);
                 $("#discount_" + id + "").html(discount_price);
                 $("#subTotal_" + id + "").html(sub_total);
                 // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
