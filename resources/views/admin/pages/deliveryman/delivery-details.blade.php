@@ -13,7 +13,7 @@
                     <div class="col-xs-10">
                         <span>Customer Information</span>
                         <h2 class="">
-                            {{ $result->customer->name }}
+                            {{$result->customer ? $result->customer->name : '' }}
                         </h2>
 
                         {{ $result->area->name }}<br>{{ $result->district->district_name }}<br>
@@ -179,7 +179,32 @@
 
             <div class="row">
                 <div class="col-xs-6">
+                    <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
+                        enctype="multipart/form-data">
+                        @csrf
+                        <div class="row">
 
+                            <div class="col-md-5">
+                                <select name="delivery_status" id="delivery_status"
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')"
+                                    class="form-control" >
+                                    <option value="">Select Status </option>
+                                    <option value="5">Delivered </option>
+                                    <option value="6">Partial </option>
+                                    <option value="0">Cancel </option>
+                                </select>
+
+                            </div>
+                            <div class="col-md-7">
+                                <select name="reason_status" id="reason_status" class="form-control" style="display: none">
+                                    <option value="">Select Reason </option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <br>
+                        <input type="submit" value="Submit" class="btn btn-info">
+                    </form>
                 </div>
 
                 <div class="col-xs-6">
@@ -194,3 +219,30 @@
     </div>
 </div>
 </div>
+<script>
+    function getReasonStatus(delivery_status, reason_status) {
+
+        var delivery_status = $('#' + delivery_status + '').val();
+        // console.log(delivery_status);
+        if (delivery_status == '0' || delivery_status == '6') {
+
+            var ht = `<option value="">Selecet Reason</option>`;
+
+            ht += `<option value="A">A</option>`;
+            ht += `<option value="B">B</option>`;
+            ht += `<option value="C">C</option>`;
+            ht += `<option value="D">D</option>`;
+            // console.log(value);
+            $('#' + reason_status + '').show();
+
+            $('#' + reason_status + '').html(ht);
+        }else if(delivery_status == '5') {
+            
+            
+            $('#' + reason_status + '').hide();
+            
+        
+        }
+
+    }
+</script>
