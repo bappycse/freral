@@ -35,7 +35,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.delivery.create') }}" >
+                                <a href="{{ route('admin.delivery.create') }}">
                                     <i class="fa fa-file-excel-o">
                                     </i> Add Delivery
                                 </a>
@@ -73,37 +73,14 @@
                             aria-describedby="DOData_info">
                             <thead>
                                 <tr role="row">
-                                    <th>SL</th>
-                                    <th class="sorting_desc" role="columnheader" tabindex="0" aria-controls="DOData"
-                                        rowspan="1" colspan="1" aria-label="Date: activate to sort column ascending"
-                                        style="width: 137px;">Date
-                                    </th>
-                                    <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData"
-                                        rowspan="1" colspan="1"
-                                        aria-label="Delivery Reference No: activate to sort column ascending"
-                                        style="width: 142px;">Product Order
-                                    </th>
-                                    <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData"
-                                        rowspan="1" colspan="1"
-                                        aria-label="Sale Reference No: activate to sort column ascending"
-                                        style="width: 142px;">Delivery Man
-                                    </th>
-                                    {{-- <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData" rowspan="1" colspan="1" aria-label="Customer: activate to sort column ascending" style="width: 142px;">Customer
-                </th>
-                <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData" rowspan="1" colspan="1" aria-label="Address: activate to sort column ascending" style="width: 383px;">Address
-                </th> --}}
-                                    <th class="sorting" role="columnheader" tabindex="0" aria-controls="DOData"
-                                        rowspan="1" colspan="1" aria-label="Status: activate to sort column ascending"
-                                        style="width: 57px;">Status
-                                    </th>
-                                    <th style="min-width: 30px; width: 18px; text-align: center;" class="sorting_disabled"
-                                        role="columnheader" rowspan="1" colspan="1" aria-label="">
-                                        <i class="fa fa-chain">
-                                        </i>
-                                    </th>
-                                    <th style="width: 50px; text-align: center;" class="sorting_disabled"
-                                        role="columnheader" rowspan="1" colspan="1" aria-label="Actions">Actions
-                                    </th>
+                                    <th> SL </th>
+                                    <th> Date </th>
+                                    <th> Product Order </th>
+                                    <th> Delivery Man </th>
+                                    <th> Status </th>
+                                    <th> Status Reason </th>
+                                    <th><i class="fa fa-chain"></i></th>
+                                    <th> Actions </th>
                                 </tr>
                             </thead>
                             <tfoot class="dtFilter">
@@ -129,35 +106,45 @@
                                         <td class="">{{ $item->user->name }}
                                         </td>
                                         {{-- <td class="">Rasel 
-                </td>
-                <td class="">
-                  <p>mohakhali Dohs Dhaka   Bangladesh
-                    <br>Tel: 01855102220 Email:
-                  </p>
-                </td> --}}
+                                            </td>
+                                            <td class="">
+                                                <p>mohakhali Dohs Dhaka   Bangladesh
+                                                <br>Tel: 01855102220 Email:
+                                                </p>
+                                            </td> --}}
                                         <td class="">
                                             <div class="text-center">
-                                                
-                                                    @if ($item->delivery_status == 1)
+
+                                                @if ($item->delivery_status == 1)
                                                     <span class="label label-info">
-                                                    {{ 'Pending' }} 
-                                                </span>
-                                                    @elseif($item->delivery_status == 5)
+                                                        {{ 'Pending' }}
+                                                    </span>
+                                                @elseif($item->delivery_status == 5)
                                                     <span class="label label-success">
                                                         {{ 'Delivered' }}
                                                     </span>
-                                                        @elseif($item->delivery_status == 6)
-                                                        <span class="label label-warning">
-                                                            {{ 'Partial' }}
-                                                        </span>
-                                                        @elseif($item->delivery_status == 0)
-                                                        <span class="label label-danger">
-                                                        {{ 'Cancel' }}
+                                                @elseif($item->delivery_status == 6)
+                                                    <span class="label label-warning">
+                                                        {{ 'Partial' }}
+
                                                     </span>
-                                                    @endif
-                                             
-                                                
+                                                @elseif($item->delivery_status == 0)
+                                                    <span class="label label-danger">
+                                                        {{ 'Cancel' }}
+
+                                                    </span>
+                                                @endif
+
                                             </div>
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($item->delivery_status == 6 || $item->delivery_status == 0)
+                                                {{ $item->reason_status }}
+                                            @elseif ($item->delivery_status == 5)
+                                                <i class="fa fa-check-square fa-2x"></i>
+                                            @else
+                                                <i class="fa fa-spinner fa-spin fa-2x fa-fw">Pending</i>
+                                            @endif
                                         </td>
                                         <td class="">
                                         </td>
@@ -172,7 +159,8 @@
                                                     </button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="#" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                            <a href="#"
+                                                                onclick="deliveryDetails({{ $item->product_order_id }})"
                                                                 data-toggle="modal" data-target="#modalDeliveryDetails"
                                                                 class="tip"
                                                                 data-original-title="Delivery Details"><i
@@ -180,15 +168,13 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="#"
-                                                                data-toggle="modal" data-target="#myModal">
+                                                            <a href="#" data-toggle="modal" data-target="#myModal">
                                                                 <i class="fa fa-edit">
                                                                 </i> Edit Delivery
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a
-                                                                href="#">
+                                                            <a href="#">
                                                                 <i class="fa fa-file-pdf-o">
                                                                 </i> Download as PDF
                                                             </a>
@@ -208,7 +194,6 @@
                                         </td>
                                     </tr>
                                 @empty
-
                                 @endforelse
                             </tbody>
                         </table>
@@ -219,10 +204,10 @@
     </div>
     {{-- Modal Start --}}
     <div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true" >
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content" style="height: 700px;
-            overflow: scroll;">
+    overflow: scroll;">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -239,22 +224,19 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="#"
-                                    class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
+                                <a href="#" class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
                                     <i class="fa fa-print"></i>
                                     <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="#" class="tip btn btn-primary"
-                                    title="" data-original-title="PDF">
+                                <a href="#" class="tip btn btn-primary" title="" data-original-title="PDF">
                                     <i class="fa fa-download"></i>
                                     <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="#"
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
+                                <a href="#" class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
                                     <i class="fa fa-edit"></i>
                                     <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
@@ -278,7 +260,7 @@
             </div>
         </div>
     </div>
-     {{-- Modal End --}}
+    {{-- Modal End --}}
 @endsection
 @push('scripts')
     <script>

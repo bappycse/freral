@@ -269,7 +269,7 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht += `<option value="A">A</option>`;
+            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
             ht += `<option value="B">B</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;

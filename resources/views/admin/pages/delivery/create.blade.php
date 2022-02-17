@@ -29,9 +29,11 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" value="" class="form-control input-tip "
-                                            id="order_date" data-bv-field="order_date" required> @error('order_date')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}" class="form-control input-tip "
+                                            id="order_date" data-bv-field="order_date" required> 
+                                            @error('order_date')
+                                        <div class="alert alert-danger">{{ $message }}</div> 
+                                            @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -196,7 +198,7 @@
                         var pad = "00000"
                         var ans = pad.substring(0, pad.length - str.length) + str
                         var check_order_id = $('#checkOrderId').val()
-                        if (check_order_id != response.id && response.id != NULL) {
+                        if (check_order_id != response.id && response.id != 0) {
                             $('.ui-sortable').prepend(` <tr>
                             <th class="col-md-4">
                                 ORD-${response.order_date.split('-').join('')}-${ans}
@@ -211,7 +213,9 @@
                             </th>
                             </tr>
                             `);
-                        } 
+                        } else {
+                            
+                        }
                         
                     },
                     dataType: 'json',
@@ -221,9 +225,6 @@
 
             }
         });
-
-
-
 
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
@@ -236,6 +237,8 @@
         function set_null(){
 		    document.getElementById("add_item").value = "";
 	    }
+
+        
     </script>
 
 @endpush

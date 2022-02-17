@@ -57,15 +57,19 @@ class ProductDeliveryController extends Controller
     public function store(Request $request)
     {
         $condition = $request->product_order_id;
-        foreach ($condition as $key => $condition) {
-            $delivery = new ProductDelivery;
-            $delivery->product_order_id = $request->product_order_id[$key];
-            $delivery->created_at = $request->order_date;
-            $delivery->user_id = $request->delivery_man;
-            $delivery->created_by = Auth::user()->id;
-            $delivery->save();
-        }
-        return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
+            if (is_array($condition) || is_object($condition)) {
+                foreach ($condition as $key => $condition) {
+                    $delivery = new ProductDelivery;
+                    $delivery->product_order_id = $request->product_order_id[$key];
+                    $delivery->created_at = $request->order_date;
+                    $delivery->user_id = $request->delivery_man;
+                    $delivery->created_by = Auth::user()->id;
+                    $delivery->save();
+                }
+                return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
+            } else {
+                return back()->with('error', "Please select must be one order.");
+            }
     }
 
     /**
@@ -131,7 +135,7 @@ class ProductDeliveryController extends Controller
 
         if ($product_delivery) {
             $order = "Already added this order";
-            $results[] = array('value' =>  $order, 'data' => NULL);
+            $results[] = array('value' =>  $order, 'data' =>0);
             return response()->json($results);
         } else {
             $product_orders = ProductOrder::select("id", "order_date")
@@ -140,7 +144,7 @@ class ProductDeliveryController extends Controller
             
                 if ($product_orders->isEmpty()) {
                     $order = "Order Not Found";
-                    $results[] = array('value' =>  $order, 'data' => NULL);
+                    $results[] = array('value' =>  $order, 'data' =>0);
                     return response()->json($results);
                 } else {
                     foreach ($product_orders as $product_order) {
@@ -164,18 +168,24 @@ class ProductDeliveryController extends Controller
         $quantitytSum = ProductOrderItem::selectRaw('sum(quantity)')
             ->whereColumn('product_order_id', 'product_orders.id')
             ->getQuery();
-
-        $details = ProductOrder::select('product_orders.*')
+        if ($request->id == 0) {
+            $details['id'] = $request->id;
+            return response()->json($details);
+        } else {
+            $details = ProductOrder::select('product_orders.*')
             ->selectSub($quantitytSum, 'totalQuantity')
             ->where('id', $request->id)
             ->first();
-        return response()->json($details);
+            return response()->json($details);
+        }
+        
+        
     }
 
     public function status(Request $request, $id)
     {
 
-        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status));
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status ));
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
 }
