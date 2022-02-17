@@ -500,6 +500,19 @@ class SaleController extends Controller
         return redirect()->route('admin.sales.edit', $id)->with('info','Customer Info Updated successfully!');
     }
 
+    public function customerShow(Request $request, $id)
+    {
+
+        return 'OK';
+        // $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
+        //     $query->with('parent');
+        // }, 'productPrices' => function ($query) {
+        //     $query->with('warehouse');
+        // }])->find($request->id);
+        // $view = view('admin.pages.sales.customer-details');
+        // return response()->json(['html' => $view]);
+    }
+
     public function getCustomerArea(Request $request)
     {
         if ($request->ajax()) {

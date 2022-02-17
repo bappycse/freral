@@ -220,6 +220,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
         Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
         Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
+        Route::get('customer-view/{id}', [SaleController::class, 'customerShow'])->name('customer.view');
     });
 
     Route::resource('delivery', ProductDeliveryController::class);
