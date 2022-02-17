@@ -170,7 +170,7 @@
             <div class="row">
                 <div class="col-xs-6">
 
-                    <form action="{{ route('admin.delivery.status', $result->id) }}" method="POST"
+                    <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
                         <div class="row">
@@ -187,7 +187,7 @@
 
                             </div>
                             <div class="col-md-7">
-                                <select name="" id="reason_status" class="form-control" style="display: none">
+                                <select name="reason_status" id="reason_status" class="form-control" style="display: none">
                                     <option value="">Select Reason </option>
                                 </select>
                             </div>

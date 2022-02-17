@@ -108,8 +108,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($orders as $item)
 
-                                    <tr onclick="deliveryDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDeliveryManDetails">
+                                    <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class=" sorting_1">{{ $item->product_order->order_date }}
                                         </td>
@@ -135,8 +134,23 @@
                 </td> --}}
                                         <td class="">
                                             <div class="text-center">
-                                                <span class="label label-warning">{{ $item->delivery_status }}
+                                                @if ($item->delivery_status == 1)
+                                                    <span class="label label-info">
+                                                    {{ 'Pending' }} 
                                                 </span>
+                                                    @elseif($item->delivery_status == 5)
+                                                    <span class="label label-success">
+                                                        {{ 'Delivered' }}
+                                                    </span>
+                                                        @elseif($item->delivery_status == 6)
+                                                        <span class="label label-warning">
+                                                            {{ 'Partial' }}
+                                                        </span>
+                                                        @elseif($item->delivery_status == 0)
+                                                        <span class="label label-danger">
+                                                        {{ 'Cancel' }}
+                                                    </span>
+                                                    @endif
                                             </div>
                                         </td>
                                         <td class="">
