@@ -73,8 +73,8 @@
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
 
-                                {{ $order_detail->area->name }}<br>{{ $order_detail->district->district_name }}<br>
-                                @if ($order_detail->country) {{ $order_detail->country->name }} @endif<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area ? $order_detail->area->name : '' }}<br>{{ $order_detail->district ? $order_detail->district->district_name : ''}}<br>
+                                {{$order_detail->country ? $order_detail->country->name : '' }}<p></p>Tel: {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
@@ -242,16 +242,14 @@
                                     <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                     </td>
                                     <td style="text-align:right; font-weight:bold;">
-                                        @php
-                                            $paid = $order_detail->paid;
-                                        @endphp
-                                        {{ $paid }}
+                                       
+                                        {{ $order_detail->paid }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td colspan="5" style="text-align:right; font-weight:bold;">Balance (BDT)
+                                    <td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
                                     </td>
-                                    <td style="text-align:right; font-weight:bold;">{{ $total - $paid }}</td>
+                                    <td style="text-align:right; font-weight:bold;">{{ $order_detail->due }}</td>
                                 </tr>
 
                             </tfoot>

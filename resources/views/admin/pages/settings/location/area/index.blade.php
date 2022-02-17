@@ -58,6 +58,41 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
+
+                        <form action="{{ route('admin.areas.index') }}" method="GET">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width: 10%">
+                                        <select class="form-control" name="per_page" id="per_page">
+                                            <option value="">Select Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                        </select>
+                                    </th>
+                                    <th style="width: 20%">
+                                        <input type="text" class="form-control" id="keyword" name="keyword"
+                                            value="{{ @$keyword }}" placeholder="Search by Name">
+                                    </th>
+                                    <th style="width: 10%">
+                                        <select class="form-control" name="district_id" id="district_id">
+                                            <option value="">Select District</option>
+                                            @forelse ($districts as $item)
+                                                <option value="{{ $item->id }}" {{ $item->id == $district_id ? 'selected' : '' }}>{{ $item->district_name }}
+                                                </option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <input type="submit" class="btn btn-info btn-block" value="Search">
+                                    </th>
+
+                                    <th></th>
+                                </tr>
+                            </table>
+                        </form>
+
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -203,6 +238,5 @@
 @endpush
 
 @push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush
