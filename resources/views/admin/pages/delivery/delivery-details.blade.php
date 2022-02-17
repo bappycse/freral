@@ -170,7 +170,7 @@
             <div class="row">
                 <div class="col-xs-6">
 
-                    <form action="{{ route('admin.delivery.status', $result->id) }}" method="POST"
+                    <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
                         <div class="row">
@@ -179,15 +179,16 @@
                                 <select name="delivery_status" id="delivery_status"
                                     onChange="getReasonStatus('delivery_status', 'reason_status')"
                                     class="form-control" >
-                                    <option value="">Select Status </option>
-                                    <option value="5">Delivered </option>
-                                    <option value="6">Partial </option>
-                                    <option value="0">Cancel </option>
+                                    <option value=""> Select Status </option>
+                                    <option value="1"> Pending </option>
+                                    <option value="5"> Delivered </option>
+                                    <option value="6"> Partial </option>
+                                    <option value="0"> Cancel </option>
                                 </select>
 
                             </div>
                             <div class="col-md-7">
-                                <select name="" id="reason_status" class="form-control" style="display: none">
+                                <select name="reason_status" id="reason_status" class="form-control" style="display: none">
                                     <option value="">Select Reason </option>
                                 </select>
                             </div>
