@@ -118,11 +118,11 @@ Order List
                               <span class="label label-info">
                               {{ 'Pending' }} 
                               </span>
-                              @elseif($item->delivery_status == 5)
+                              @elseif($item->delivery_status == 2)
                               <span class="label label-success">
                               {{ 'Delivered' }}
                               </span>
-                              @elseif($item->delivery_status == 6)
+                              @elseif($item->delivery_status == 3)
                               <span class="label label-warning">
                               {{ 'Partial' }}
                               </span>
@@ -134,12 +134,12 @@ Order List
                            </div>
                         </td>
                         <td class="text-center">
-                          @if ($item->delivery_status == 6 || $item->delivery_status == 0)
+                          @if ($item->delivery_status == 3 || $item->delivery_status == 0)
                            {{ $item->reason_status }}
-                           @elseif ($item->delivery_status == 5)
+                           @elseif ($item->delivery_status == 2)
                            <i class="fa fa-check-square fa-2x"></i>
                            @else
-                           <i class="fa fa-spinner fa-spin fa-2x fa-fw">Pending</i>
+                           <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
                            @endif
                         </td>
                         <td class="">

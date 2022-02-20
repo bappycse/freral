@@ -89,6 +89,7 @@
                     </thead>
 
                     <tbody>
+                        
                         @php
                             $grand_total = null;
                         @endphp
@@ -186,32 +187,34 @@
 
             <div class="row">
                 <div class="col-xs-6">
-                    <form action="{{ route('admin.delivery.status', $result->product_delivery->id) }}" method="POST"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <div class="row">
+                    @if ($result->product_delivery->delivery_status==1)
+                        <form action="{{ route('admin.deliveryman.status', $result->product_delivery->id) }}" method="POST"
+                            enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
 
-                            <div class="col-md-5">
-                                <select name="delivery_status" id="delivery_status"
-                                    onChange="getReasonStatus('delivery_status', 'reason_status')"
-                                    class="form-control" >
-                                    <option value="">Select Status </option>
-                                    <option value="5">Delivered </option>
-                                    <option value="6">Partial </option>
-                                    <option value="0">Cancel </option>
-                                </select>
+                                <div class="col-md-5">
+                                    <select name="delivery_status" id="delivery_status"
+                                        onChange="getReasonStatus('delivery_status', 'reason_status')"
+                                        class="form-control" >
+                                        <option value="">Select Status </option>
+                                        <option value="2">Delivered </option>
+                                        <option value="3">Partial </option>
+                                        <option value="0">Cancel </option>
+                                    </select>
+
+                                </div>
+                                <div class="col-md-7">
+                                    <select name="reason_status" id="reason_status" class="form-control" style="display: none">
+                                        <option value="">Select Reason </option>
+                                    </select>
+                                </div>
 
                             </div>
-                            <div class="col-md-7">
-                                <select name="reason_status" id="reason_status" class="form-control" style="display: none">
-                                    <option value="">Select Reason </option>
-                                </select>
-                            </div>
-
-                        </div>
-                        <br>
-                        <input type="submit" value="Submit" class="btn btn-info">
-                    </form>
+                            <br>
+                            <input type="submit" value="Submit" class="btn btn-info">
+                        </form>
+                    @endif
                 </div>
 
                 <div class="col-xs-6">
@@ -231,19 +234,19 @@
 
         var delivery_status = $('#' + delivery_status + '').val();
         // console.log(delivery_status);
-        if (delivery_status == '0' || delivery_status == '6') {
+        if (delivery_status == '0' || delivery_status == '3') {
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht += `<option value="A">A</option>`;
-            ht += `<option value="B">B</option>`;
+            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
+            ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;
             // console.log(value);
             $('#' + reason_status + '').show();
 
             $('#' + reason_status + '').html(ht);
-        }else if(delivery_status == '5') {
+        }else if(delivery_status == '2') {
             
             
             $('#' + reason_status + '').hide();
