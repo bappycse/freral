@@ -3,7 +3,7 @@
     <div class="clearfix"></div>
     <div class="col-xs-12">
         <div class="row">
-            <div class="col-xs-5">
+            <div class="col-xs-12">
 
                 <h3 class="bold">Customer Details</h3>
                 <div class="table-responsive">
@@ -11,23 +11,25 @@
                         <thead>
                             <tr>
                                 <th>Customer Name</th>
-                                <th>Customer Address</th>
-                                <th>Sale Price</th>
+                                <th>Customer email</th>
+                                <th>Customer phone</th>
+                                <th>Customer address</th>
                             </tr>
                         </thead>
                         <tbody>
                                 <tr>
-                                    <td>{{ $result->name }}</td>
+                                    <td class="text-center"><strong>{{ $result->name }}</strong></td>
                                     <td class="text-center"><strong>{{ $result->email }}</strong></td>
                                     <td class="text-center"><strong>{{ $result->phone }}</strong></td>
+                                    <td class="text-center"><strong>{{ $result->address }}</strong></td>
                                 </tr>
 
                         </tbody>
                     </table>
                 </div>
             </div>
-            <div class="col-xs-7">
-            </div>
+            {{-- <div class="col-xs-7">
+            </div> --}}
         </div>
     </div>
 

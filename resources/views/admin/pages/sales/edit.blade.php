@@ -432,7 +432,7 @@
 
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
+                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                             class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <button type="button" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</button>
@@ -576,7 +576,7 @@
             {{-- Start Insert Modal --}}
             <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
                 aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
