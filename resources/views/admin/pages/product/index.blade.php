@@ -74,7 +74,6 @@
                                                 <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
                                             </select>
                                         </th>
-                                        <th></th>
                                         <th style="width: 20%">
                                             <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
                                                 placeholder="Search by Name or SKU">
@@ -82,6 +81,7 @@
                                         <th style="width: 10%">
                                             <input type="submit" class="btn btn-info btn-block" value="Search">
                                         </th>
+                                        <th></th>
                                     </tr>
                                 </table>
                                 

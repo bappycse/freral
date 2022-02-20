@@ -94,9 +94,7 @@
                                                 </option>
                                             </select>
                                         </th>
-                                        <th>
-
-                                        </th>
+                                        
                                         <th style="width: 15%">
                                             <select name="column_name" id="column_name" class="form-control">
                                                 <option value="id" {{ $column_name == 'id' ? 'selected' : '' }}>Order Id
@@ -116,6 +114,7 @@
                                         <th style="width: 10%">
                                             <input type="submit" class="btn btn-info btn-block" value="Search">
                                         </th>
+                                        <th> </th>
                                     </table>
                                 </form>
                             </div>
@@ -159,9 +158,9 @@
                                             <td>{{ $item->reference_no }}</td>
                                             <td>{{ Auth::user()->name }}</td>
                                             <td>
-                                                <strong>Name:&nbsp;</strong>{{ $item->customer->name }}
-                                                <strong>Phone:&nbsp;</strong>{{ $item->customer->phone }}
-                                                <strong>Addr:&nbsp;</strong>{{ $item->customer->customer_address->address }}
+                                                <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
+                                                <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }} <br>
+                                                <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
                                             <td>{{ $item->warehouse->name }}</td>

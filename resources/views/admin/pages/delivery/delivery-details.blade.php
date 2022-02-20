@@ -179,10 +179,11 @@
                                 <select name="delivery_status" id="delivery_status"
                                     onChange="getReasonStatus('delivery_status', 'reason_status')"
                                     class="form-control" >
-                                    <option value="">Select Status </option>
-                                    <option value="5">Delivered </option>
-                                    <option value="6">Partial </option>
-                                    <option value="0">Cancel </option>
+                                    <option value=""> Select Status </option>
+                                    <option value="1"> Pending </option>
+                                    <option value="5"> Delivered </option>
+                                    <option value="6"> Partial </option>
+                                    <option value="0"> Cancel </option>
                                 </select>
 
                             </div>
@@ -268,7 +269,7 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht += `<option value="A">A</option>`;
+            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
             ht += `<option value="B">B</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;

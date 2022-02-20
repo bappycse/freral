@@ -37,13 +37,13 @@ class SaleController extends Controller
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
         $column_name = $request->column_name;
-        $orders = ProductOrder::orderBy('id','DESC')->with(['order_items', 'customer' => function ($query) {
+        $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
         }])
-        ->WithSaleFilters($request->keyword, $request->column_name) 
-        ->paginate($per_page)
-        ->withPath('list?keyword='.$request->keyword.'&column_name='.$request->column_name);
-        return view('admin.pages.sales.index', compact('orders','per_page','keyword','column_name'));
+            ->WithSaleFilters($request->keyword, $request->column_name)
+            ->paginate($per_page)
+            ->withPath('list?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
+        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword', 'column_name'));
     }
 
 
@@ -77,11 +77,10 @@ class SaleController extends Controller
         $customer_id = $request->customer_id;
         $customer = Customer::where('id', $customer_id)->first();
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
-        // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
 
         $products = Session::get('cart_product_list');
-        return $products;
+        // return $products;
         $product_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -119,27 +118,27 @@ class SaleController extends Controller
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
 
-            'division_id' => $customer_details->division_id,
-            'district_id' => $customer_details->district_id,
-            'area_id' => $customer_details->area_id,
+            'division_id' => $customer_details ? $customer_details->division_id : NUll,
+            'district_id' => $customer_details ? $customer_details->district_id : NUll,
+            'area_id' => $customer_details ? $customer_details->area_id : NUll,
 
-            'billing_division_id' => $customer_details->division_id,
-            'billing_district_id' => $customer_details->district_id,
-            'billing_area_id' => $customer_details->area_id,
+            'billing_division_id' => $customer_details ? $customer_details->division_id : NUll,
+            'billing_district_id' => $customer_details ? $customer_details->district_id : NUll,
+            'billing_area_id' => $customer_details ? $customer_details->area_id : NUll,
 
             'customer_type' => 'register',
 
             'name' => $customer->name,
             'phone' => $customer->phone,
             'email' => $customer->email,
-            'address' => $customer_details->address,
+            'address' =>$customer->address,
 
             'company' => 'ABCD',
 
-            'billing_name' => $customer_details->name,
-            'billing_phone' => $customer_details->phone,
-            'billing_email' => $customer_details->email,
-            'billing_address' => $customer_details->address,
+            'billing_name' => $customer_details ? $customer_details->name : NUll,
+            'billing_phone' => $customer_details ? $customer_details->phone : NUll,
+            'billing_email' => $customer_details ? $customer_details->email : NUll,
+            'billing_address' => $customer_details ? $customer_details->address : NUll,
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,
@@ -429,13 +428,13 @@ class SaleController extends Controller
     }
 
     public function generatePDF($id)
-    { 
-            $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-            view()->share('order_detail', $data);
-            $customPaper = array(0, 0, 1000.00, 1000.80);
-            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
+    {
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        view()->share('order_detail', $data);
+        $customPaper = array(0, 0, 1000.00, 1000.80);
+        $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
 
-            return $pdf->download('order_invoice.pdf');
+        return $pdf->download('order_invoice.pdf');
     }
 
     public function salesSearch($id)
@@ -479,7 +478,7 @@ class SaleController extends Controller
 
     public function customerUpdate(Request $request, $id)
     {
-        $this-> validate($request,[
+        $this->validate($request, [
             'name' => 'required',
             'phone' => 'required',
             'address' => 'required',
@@ -493,11 +492,24 @@ class SaleController extends Controller
             'address' => $request->address,
             'district_id' => $request->district_id,
             'area_id' => $request->area_id,
-        ] ;
+        ];
 
         ProductOrder::where('id', $id)->update($customer);
 
-        return redirect()->route('admin.sales.edit', $id)->with('info','Customer Info Updated successfully!');
+        return redirect()->route('admin.sales.edit', $id)->with('info', 'Customer Info Updated successfully!');
+    }
+
+    public function customerShow(Request $request, $id)
+    {
+
+        return 'OK';
+        // $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
+        //     $query->with('parent');
+        // }, 'productPrices' => function ($query) {
+        //     $query->with('warehouse');
+        // }])->find($request->id);
+        // $view = view('admin.pages.sales.customer-details');
+        // return response()->json(['html' => $view]);
     }
 
     public function getCustomerArea(Request $request)
