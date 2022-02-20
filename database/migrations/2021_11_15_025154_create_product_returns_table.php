@@ -24,8 +24,8 @@ class CreateProductReturnsTable extends Migration
             $table->boolean('product_return_publish')->default(1);
             $table->decimal('total_amount')->nullable();
 
-            $table->longText('return_note')->nullable();
             $table->date('return_date')->nullable();
+            $table->longText('return_note')->nullable();
             $table->string('reson_for_cancellation')->nullable();
 
             $table->integer('created_by')->nullable();
