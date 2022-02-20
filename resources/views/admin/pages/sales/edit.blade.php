@@ -805,7 +805,7 @@
         function customerView(orderId) {
             // console.log(orderId);
             $.ajax({
-                    url: '{{ URL::route('admin.customer.view', 'orderId') }}',
+                    url: '{{ URL::route('admin.customer.view') }}',
                     type: 'GET',
                     data: {
                         id: orderId,

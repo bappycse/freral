@@ -499,7 +499,7 @@ class SaleController extends Controller
         return redirect()->route('admin.sales.edit', $id)->with('info', 'Customer Info Updated successfully!');
     }
 
-    public function customerShow(Request $request, $id)
+    public function customerShow(Request $request)
     {
         $result = ProductOrder::find($request->id);
         $view = view('admin.pages.sales.customer-details',compact('result'))->render();
