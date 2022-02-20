@@ -181,8 +181,8 @@
                                     class="form-control" >
                                     <option value=""> Select Status </option>
                                     <option value="1"> Pending </option>
-                                    <option value="5"> Delivered </option>
-                                    <option value="6"> Partial </option>
+                                    <option value="2"> Delivered </option>
+                                    <option value="3"> Partial </option>
                                     <option value="0"> Cancel </option>
                                 </select>
 
@@ -265,19 +265,19 @@
 
         var delivery_status = $('#' + delivery_status + '').val();
         // console.log(delivery_status);
-        if (delivery_status == '0' || delivery_status == '6') {
+        if (delivery_status == '0' || delivery_status == '3') {
 
             var ht = `<option value="">Selecet Reason</option>`;
 
             ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
-            ht += `<option value="B">B</option>`;
+            ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;
             // console.log(value);
             $('#' + reason_status + '').show();
 
             $('#' + reason_status + '').html(ht);
-        }else if(delivery_status == '5') {
+        }else if(delivery_status == '2') {
             
             
             $('#' + reason_status + '').hide();

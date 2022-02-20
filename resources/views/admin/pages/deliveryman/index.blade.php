@@ -80,7 +80,6 @@ Order List
                         <th> Delivery Man </th>
                         <th> Status </th>
                         <th> Status Reason </th>
-                        <th><i class="fa fa-chain"></i></th>
                         <th> Actions </th>
                      </tr>
                   </thead>
@@ -118,11 +117,11 @@ Order List
                               <span class="label label-info">
                               {{ 'Pending' }} 
                               </span>
-                              @elseif($item->delivery_status == 5)
+                              @elseif($item->delivery_status == 2)
                               <span class="label label-success">
                               {{ 'Delivered' }}
                               </span>
-                              @elseif($item->delivery_status == 6)
+                              @elseif($item->delivery_status == 3)
                               <span class="label label-warning">
                               {{ 'Partial' }}
                               </span>
@@ -134,60 +133,25 @@ Order List
                            </div>
                         </td>
                         <td class="text-center">
-                          @if ($item->delivery_status == 6 || $item->delivery_status == 0)
+                          @if ($item->delivery_status == 3 || $item->delivery_status == 0)
                            {{ $item->reason_status }}
-                           @elseif ($item->delivery_status == 5)
+                           @elseif ($item->delivery_status == 2)
                            <i class="fa fa-check-square fa-2x"></i>
                            @else
                            <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
                            @endif
                         </td>
                         <td class="">
-                        </td>
-                        <td class="">
                            <div class="text-center">
-                              <div class="btn-group text-left">
-                                 <button type="button"
-                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                    data-toggle="dropdown">Actions
-                                 <span class="caret">
-                                 </span>
-                                 </button>
-                                 <ul class="dropdown-menu pull-right" role="menu">
-                                    <li>
-                                       <a href="#"
+                              <div class="modal-header">
+                                 <a href="#"
                                           onclick="deliveryDetails({{ $item->product_order_id }})"
                                           data-toggle="modal" data-target="#modalDeliveryManDetails"
                                           class="tip"
                                           data-original-title="Delivery Details"><i
-                                          class="fa fa-file-text-o"></i>Delivery Details
+                                          class="fa fa-file-text-o"></i>
                                        </a>
-                                    </li>
-                                    <li>
-                                       <a href="http://localhost/azanwholesale/admin/sales/edit_delivery/1"
-                                          data-toggle="modal" data-target="#myModal">
-                                       <i class="fa fa-edit">
-                                       </i> Edit Delivery
-                                       </a>
-                                    </li>
-                                    <li>
-                                       <a
-                                          href="http://localhost/azanwholesale/admin/sales/pdf_delivery/1">
-                                       <i class="fa fa-file-pdf-o">
-                                       </i> Download as PDF
-                                       </a>
-                                    </li>
-                                    <li>
-                                       <a href="#" class="po"
-                                          title="<b>Delete Delivery</b>"
-                                          data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/sales/delete_delivery/1'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                          rel="popover">
-                                       <i class="fa fa-trash-o">
-                                       </i> Delete Delivery
-                                       </a>
-                                    </li>
-                                 </ul>
-                              </div>
+                             </div>
                            </div>
                         </td>
                      </tr>
