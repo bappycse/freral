@@ -94,8 +94,8 @@
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" onclick="customerView({{ $product_orders->id }})"
-                                                                id="view-customer" class="external"
+                                                            <a href="#" onClick="customerView({{ $product_orders->id }})"
+                                                                    class="external"
                                                                 data-toggle="modal" data-target="#customerModalView"
                                                                 tabindex="-1"> <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
@@ -802,13 +802,14 @@
             });
         }
 
-        function customerView(customerId) {
-            // console.log(productId);
+        function customerView(orderId) {
+            // console.log(orderId);
             $.ajax({
-                    url: '{{ URL::route('admin.customer.view', 'customerId') }}',
+                    url: '{{ URL::route('admin.customer.view', 'orderId') }}',
                     type: 'GET',
                     data: {
-                        id: customerId
+                        id: orderId,
+
                     },
 
                 })

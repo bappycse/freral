@@ -501,15 +501,9 @@ class SaleController extends Controller
 
     public function customerShow(Request $request, $id)
     {
-
-        return 'OK';
-        // $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
-        //     $query->with('parent');
-        // }, 'productPrices' => function ($query) {
-        //     $query->with('warehouse');
-        // }])->find($request->id);
-        // $view = view('admin.pages.sales.customer-details');
-        // return response()->json(['html' => $view]);
+        $result = ProductOrder::find($request->id);
+        $view = view('admin.pages.sales.customer-details',compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     public function getCustomerArea(Request $request)

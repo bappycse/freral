@@ -1,4 +1,3 @@
-<h3><b></b></h3>
 <div class="row">
 
     <div class="clearfix"></div>
@@ -6,26 +5,22 @@
         <div class="row">
             <div class="col-xs-5">
 
-                <h3 class="bold">Warehouse Quantity</h3>
+                <h3 class="bold">Customer Details</h3>
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped table-condensed dfTable three-columns">
                         <thead>
                             <tr>
-                                <th>Warehouse Name</th>
-                                <th>Quantity (Racks)</th>
+                                <th>Customer Name</th>
+                                <th>Customer Address</th>
                                 <th>Sale Price</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- @forelse ($result->productPrices as $item)
                                 <tr>
-                                    <td>{{ $item->warehouse->name }}</td>
-                                    <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
-                                    <td class="text-center"><strong>{{ $item->price }}</strong></td>
+                                    <td>{{ $result->name }}</td>
+                                    <td class="text-center"><strong>{{ $result->email }}</strong></td>
+                                    <td class="text-center"><strong>{{ $result->phone }}</strong></td>
                                 </tr>
-                            @empty
-                                Product Price Not Found!
-                            @endforelse --}}
 
                         </tbody>
                     </table>
