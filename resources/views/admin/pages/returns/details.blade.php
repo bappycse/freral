@@ -24,8 +24,7 @@
             </div>
             <div class="well well-sm">
                 <div class="row bold">
-                    <div class="col-xs-4">Date: {{ $return_details->date }} <br>Reference:
-                        {{ $return_details->reference_no }} </div>
+                    <div class="col-xs-4">Date: {{ $return_details->return_date }} <br>Reference:</div>
                     <div class="col-xs-6 pull-right text-right order_barcodes">
                         <img src="http://localhost/azanwholesale/admin/misc/barcode/VFIxNzM4/code128/74/0/1" alt="TR1738"
                             class="bcimg">

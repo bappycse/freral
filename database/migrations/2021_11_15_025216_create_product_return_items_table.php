@@ -36,7 +36,7 @@ class CreateProductReturnItemsTable extends Migration
             $table->decimal('total_amount')->nullable();
 
             $table->boolean('status')->default(1);
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps();
             $table->softDeletes();
             
         });

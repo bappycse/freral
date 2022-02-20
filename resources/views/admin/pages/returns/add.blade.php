@@ -42,7 +42,8 @@
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
                                         <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no"> @error('reference_no')
+                                            id="reference_no">
+                                        @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -63,7 +64,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <select name="warehouse_id" id="warehouse_id" required="required"
+                                                    <select name="warehouse_id" id="warehouse_id"
                                                         class="form-control input-tip select">
 
                                                         <option value="">Select Warehouse
@@ -157,9 +158,10 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="col-md-4">Product (Code - Name)</th>
-                                                        <th class="col-md-2">SKU No</th>
+                                                        <th class="col-md-4">Product (Name,SKU)</th>
                                                         <th class="col-md-1">Cost Price</th>
+                                                        <th class="col-md-1">Unit Price</th>
+                                                        <th class="col-md-1">Unit Discount</th>
                                                         <th class="col-md-1">Sale Price</th>
                                                         <th class="col-md-1">Quantity</th>
                                                         <th class="col-md-1">Discount</th>
@@ -172,17 +174,11 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="2">Total</th>
-                                                        <th class="text-center"><input type="hidden" name="total_price"
-                                                                value=""></th>
-                                                        <th class="text-right"></th>
+                                                        <th colspan="5">Total</th>
                                                         <th class="text-right">
                                                             <input type="hidden" name="quantity1" value="">
                                                         </th>
-                                                        <th class="text-right">
-                                                            <input type="hidden" name="discounts" value="">
-                                                        </th>
-
+                                                        <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <input type="hidden" name="sub_total_amount" value="">
                                                         </th>
@@ -211,12 +207,22 @@
 
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
-                                        <div class="col-md-12">
+                                        <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="return_note">Staff Note</label>
                                                 <div>
                                                     <textarea name="return_note" cols="40" rows="10" class="form-control"
                                                         id="return_note" dir="ltr"></textarea>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="return_note">Reson for cancellation</label>
+                                                <div>
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control"
+                                                        id="reson_for_cancellation" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>

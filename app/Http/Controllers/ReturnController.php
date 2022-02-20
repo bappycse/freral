@@ -49,10 +49,55 @@ class ReturnController extends Controller
 
     public function store(Request $request)
     {
+        // return $request->all();
+        if ($request->product_id) {
 
+            $product_order_data = $request->session()->get('product_order_data');
+            $grand_total_amount = 0;
+            $return_items = [];
+            foreach ($request->product_id as $key => $value) {
+                $return_item = [
+                    'warehouse_id' => $product_order_data->warehouse_id,
+                    'customer_id' => $product_order_data->customer_id,
+                    'product_id' => $request->product_id[$key],
+                    'product_name' => $request->product_name[$key],
+                    'product_sku' => $request->product_sku[$key],
+                    'product_type' => $request->product_type[$key],
+                    'brand_id' => $request->brand_id[$key],
+                    'product_size_id' => $request->product_size_id[$key],
+                    'product_color_id' => $request->product_color_id[$key],
+                    'cost_price' => $request->cost_price[$key],
+                    'unit_price' => $request->unit_price[$key],
+                    'unit_discount' => $request->unit_discount[$key],
+                    'price' => $request->price[$key],
+                    'quantity' => $request->quantity[$key],
+                    'total_discount' => $request->total_discount[$key],
+                    'total_amount' => $request->total_amount[$key],
+                ];
+                array_push($return_items, $return_item);
+                $grand_total_amount += $request->total_amount[$key];
+            }
 
-        $created_order = ProductReturn::create();
-        $created_order->product_return_item()->createMany();
+            $product_return = [
+                'order_id' => $product_order_data->id,
+                'biller_id' => $request->biller_id,
+                'warehouse_id' => $product_order_data->warehouse_id,
+                'customer_id' => $product_order_data->customer_id,
+                'product_return_publish' => 1,
+                'total_amount' => $grand_total_amount,
+                'return_date' => $request->return_date,
+                'return_note' => $request->return_note,
+                'reson_for_cancellation' => $request->reson_for_cancellation,
+                'created_by' => Auth::user()->id,
+                // 'return_items'=>$return_items,
+            ];
+        }
+
+        $created_order = ProductReturn::create($product_return);
+        $created_order->product_return_item()->createMany($return_items);
+
+        $request->session()->forget('product_order_data');
+
         return redirect()->back()->with('success', 'Product Return Successfully!!!');
     }
 
@@ -83,26 +128,6 @@ class ReturnController extends Controller
     }
 
 
-    // public function return_order(Request $request)
-    // {
-    //     $products = [];
-    //     $search_result = $request->term;
-
-    //     $products = Product::select("id", "name")
-    //         ->where('name', 'LIKE', "%$search_result%")
-    //         ->get();
-
-    //     // $products = ProductOrder::select("id", "order_no")
-    //     //     ->where('order_no', 'LIKE', "%$search_result%")
-    //     //     ->orWhere('id', 'LIKE', "%$search_result%")
-    //     //     ->get();
-    //     // return ($products);
-
-    //     foreach ($products as $product) {
-    //         $results[] = array('value' => $product->name, 'data' => $product->id);
-    //     }
-    //     return  response()->json($results);
-    // }
 
     public function search_order_for_return(Request $request)
     {
@@ -132,8 +157,8 @@ class ReturnController extends Controller
 
     public function return_order_details(Request $request)
     {
-        $order_id = $request->id;
-        $order_details = ProductOrder::with('order_items')->find($order_id);
+        $order_details = ProductOrder::with('order_items')->find($request->id);
+        $request->session()->put('product_order_data', $order_details);
 
         if ($order_details) {
 
