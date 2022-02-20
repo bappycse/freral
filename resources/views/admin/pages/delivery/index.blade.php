@@ -95,26 +95,23 @@
                                         <td class="">
                                             @php
                                                 $extrastr = $item->product_order_id;
-                                                
                                                 if (strlen($item->product_order_id) < 6) {
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
                                                 }
-                                                
                                             @endphp
                                             ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                         </td>
                                         <td class="">{{ $item->user->name }}
                                         </td>
                                         {{-- <td class="">Rasel 
-                                            </td>
-                                            <td class="">
-                                                <p>mohakhali Dohs Dhaka   Bangladesh
-                                                <br>Tel: 01855102220 Email:
-                                                </p>
-                                            </td> --}}
+                        </td>
+                        <td class="">
+                           <p>mohakhali Dohs Dhaka   Bangladesh
+                              <br>Tel: 01855102220 Email:
+                           </p>
+                        </td> --}}
                                         <td class="">
                                             <div class="text-center">
-
                                                 @if ($item->delivery_status == 1)
                                                     <span class="label label-info">
                                                         {{ 'Pending' }}
@@ -126,15 +123,12 @@
                                                 @elseif($item->delivery_status == 6)
                                                     <span class="label label-warning">
                                                         {{ 'Partial' }}
-
                                                     </span>
                                                 @elseif($item->delivery_status == 0)
                                                     <span class="label label-danger">
                                                         {{ 'Cancel' }}
-
                                                     </span>
                                                 @endif
-
                                             </div>
                                         </td>
                                         <td class="text-center">
@@ -143,7 +137,7 @@
                                             @elseif ($item->delivery_status == 5)
                                                 <i class="fa fa-check-square fa-2x"></i>
                                             @else
-                                                <i class="fa fa-spinner fa-spin fa-2x fa-fw">Pending</i>
+                                                <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
                                             @endif
                                         </td>
                                         <td class="">
@@ -207,7 +201,7 @@
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content" style="height: 700px;
-    overflow: scroll;">
+             overflow: scroll;">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -218,39 +212,7 @@
                     <h4 class="modal-title" id="myModalLabel">Delivery Details</h4>
                 </div>
                 <div class="modal-body">
-
                     <span id="details_content"></span>
-
-                    <div class="buttons">
-                        <div class="btn-group btn-group-justified">
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
-                                    <i class="fa fa-print"></i>
-                                    <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-primary" title="" data-original-title="PDF">
-                                    <i class="fa fa-download"></i>
-                                    <span class="hidden-sm hidden-xs">PDF</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
-                                    <i class="fa fa-edit"></i>
-                                    <span class="hidden-sm hidden-xs">Edit</span>
-                                </a>
-                            </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-danger bpo" title=""
-                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                                    data-html="true" data-placement="top" data-original-title="<b>Delete Product</b>">
-                                    <i class="fa fa-trash-o"></i>
-                                    <span class="hidden-sm hidden-xs">Delete</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('.tip').tooltip();

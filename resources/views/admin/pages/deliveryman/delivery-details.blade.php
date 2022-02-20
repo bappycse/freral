@@ -16,8 +16,15 @@
                             {{$result->customer ? $result->customer->name : '' }}
                         </h2>
 
-                        {{ $result->area->name }}<br>{{ $result->district->district_name }}<br>
-                        @if ($result->country) {{ $result->country->name }} @endif<p></p>Tel: {{ $result->phone }}<br>Email:
+                        {{ $result->area->name }} <br>
+                        {{ $result->district->district_name }} <br>
+
+                        @if ($result->country) 
+                        {{ $result->country->name }} 
+                        @endif
+                        <p></p>
+                        Tel: {{ $result->phone }} <br>
+                        Email:
                         {{ $result->email }}
                     </div>
                     <div class="clearfix"></div>

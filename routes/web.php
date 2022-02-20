@@ -231,6 +231,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
+    Route::post('status/{id}', [DeliveryManController::class, 'status'])->name('delivery.status');
 
     //Quotations
     Route::resource('quotations', QuotationController::class);

@@ -11,7 +11,7 @@ class DeliveryManController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','show','status']]);
          $this->middleware('permission:delivery_man-create', ['only' => ['create','store']]);
          $this->middleware('permission:delivery_man-edit', ['only' => ['edit','update']]);
          $this->middleware('permission:delivery_man-delete', ['only' => ['destroy']]);
@@ -51,7 +51,7 @@ class DeliveryManController extends Controller
      */
     public function show(Request $request, $id)
     {
-      $result = ProductOrder::with(['customer','order_items','product_delivery'
+        $result = ProductOrder::with(['customer','order_items','product_delivery'
         =>function($query){
             $query->with('user');
         }
@@ -97,5 +97,12 @@ class DeliveryManController extends Controller
     public function profile()
     {
         return view('admin.pages.deliveryman.profile');
+    }
+
+    public function status(Request $request, $id)
+    {
+
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status ));
+        return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
 }
