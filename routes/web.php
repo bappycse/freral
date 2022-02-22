@@ -238,6 +238,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('returns', ReturnController::class);
         Route::get('return-order', [ReturnController::class, 'search_order_for_return'])->name('product.return_order');
         Route::get('return-order-details', [ReturnController::class, 'return_order_details'])->name('product.return_order_details');
+        Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])->name('product.total_return');
         // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 

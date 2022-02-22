@@ -1,5 +1,5 @@
 @forelse ($order_details->order_items as $item)
-    <tr>
+    <tr id="rowId_{{ $item->id }}">
         <th class="col-md-4">
             <strong>Name: </strong>{{ $item->product_name }}
             <br>SKU: {{ $item->product_sku }}
@@ -21,26 +21,26 @@
         </th>
         <th class="col-md-1 text-center">
             {{ $item->unit_discount }}
-            <input type="hidden" name="unit_discount[]" value="{{ $item->unit_discount }}">
+            <input type="hidden" name="unit_discount[]" id="unit_discount_{{ $item->id }}" value="{{ $item->unit_discount }}">
         </th>
         <th class="col-md-1 text-center">
             {{ $item->price }}
-            <input type="hidden" name="price[]" value="{{ $item->price }}">
+            <input type="hidden" name="price[]" id="price_{{ $item->id }}" value="{{ $item->price }}">
         </th>
         <th class="col-md-1 text-center">
-            <input type="number" name="quantity[]" value="{{ $item->quantity }}" min="0" max="" id="quantity_"
+            <input type="number" name="quantity[]" id="quantity_{{ $item->id }}" onKeyup="cal({{ $item->id }})" value="{{ $item->quantity }}" min="0" max="" 
                 class="form-control">
         </th>
-        <th class="col-md-1 text-center" id="discount_">
+        <th class="col-md-1 text-center" id="totalDiscount_{{ $item->id }}">
             {{ $item->total_discount }}
-            <input type="hidden" name="total_discount[]" value="{{ $item->total_discount }}">
+            <input type="hidden" name="total_discount[]" id="total_discount_{{ $item->id }}" value="{{ $item->total_discount }}">
         </th>
-        <th class="text-center" id="subTotal_">
+        <th class="text-center"  id="subTotal_{{ $item->id }}">
             {{ $item->total_amount }}
-            <input type="hidden" name="total_amount[]" value="{{ $item->total_amount }}">
+            <input type="hidden" class="subTotal" name="total_amount[]" id="total_amount_{{ $item->id }}" value="{{ $item->total_amount }}">
         </th>
         <th style="width: 30px !important; text-align: center;">
-            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+           <i onClick="deleteRow({{ $item->id }})" class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
         </th>
     </tr>
 

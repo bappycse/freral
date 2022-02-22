@@ -43,6 +43,9 @@ class ReturnController extends Controller
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
+
+        // $request->session()->forget('product_order_data');
+
         return view('admin.pages.returns.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
     }
 
@@ -158,7 +161,38 @@ class ReturnController extends Controller
     public function return_order_details(Request $request)
     {
         $order_details = ProductOrder::with('order_items')->find($request->id);
-        $request->session()->put('product_order_data', $order_details);
+
+       
+        foreach ($order_details->order_items as $item) {
+           
+
+            $return_item_list[] = array(
+                "product_order_id" => $request->id,
+                "warehouse_id" => $item->warehouse_id,
+                "customer_id" => $order_details->customer_id,
+                "product_id" => $item->product_id,
+
+                "product_name" => $item->product_name,
+                "product_sku" => $item->product_sku,
+                "product_type" => $item->product_type,
+
+                "brand_id" => $item->brand_id,
+                "product_size_id" => $item->product_size_id,
+                "product_color_id" => $item->product_color_id,
+
+                "cost_price" => $item->cost_price,
+                "unit_price" => $item->unit_price,
+                "unit_discount" => $item->unit_discount,
+                "price" => $item->price,
+                "quantity" => $item->quantity,
+                "total_discount" => $item->total_discount,
+                "total_amount" => $item->total_amount,
+            );
+           
+        }
+        $request->session()->put('product_order_data', $return_item_list);
+        // return $order_details;
+
 
         if ($order_details) {
 
@@ -167,6 +201,17 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
+    }
+    public function returnTotalAmount(Request $request)
+    {
+        $sessionTotal =   $request->session()->get('product_order_data');
+
+       
+        // }
+        // $request->session()->forget('product_order_data');
+
+        // $total = $sessionTotal->amount;
+        return  response()->json($sessionTotal);
     }
 
     public function return_details()

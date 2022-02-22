@@ -170,23 +170,28 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable" id="tbody">
-
+                                                    {{-- @php
+                                                         $sessionTotal = Session::get('product_order_data');
+                                                    print_r($sessionTotal);
+                                                    @endphp --}}
+                                                    
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total</th>
                                                         <th class="text-right">
-                                                            <input type="hidden" name="quantity1" value="">
+                                                            <input type="hidden" name="totalQuantity" id="totalQuantity"
+                                                                value="">
                                                         </th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right">
-                                                            <input type="hidden" name="sub_total_amount" value="">
+                                                        <th class="text-right" id="grandTotalAmount">
+                                                            <input type="hidden" name="grand_total_amount"
+                                                                id="grand_total_amount" value="">
                                                         </th>
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"
                                                                 style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                            <input type="hidden" id="cart_quantity" value=""
-                                                                name="cart_quantity">
+
                                                         </th>
                                                     </tr>
 
@@ -221,8 +226,9 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control"
-                                                        id="reson_for_cancellation" dir="ltr"></textarea>
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10"
+                                                        class="form-control" id="reson_for_cancellation"
+                                                        dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -317,7 +323,7 @@
                         id: order_id,
                     },
                     success: function(response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('Server Not Responding!');
                         } else {
@@ -333,8 +339,62 @@
             }
         });
 
+        function cal(id) {
+            var unit_discount = $("#unit_discount_" + id + "").val();
+            var price = $("#price_" + id + "").val();
+            var quantity = $("#quantity_" + id + "").val();
+
+            var total_discount = $("#total_discount_" + id + "").val();
+            total_discount = (unit_discount * quantity).toFixed(2);
+
+            sub_total_amount = (price * quantity).toFixed(2);
+
+            // console.log(total_discount);
+
+            $("#totalDiscount_" + id + "").text(total_discount);
+            $("#total_discount_" + id + "").val(total_discount);
+
+            $("#subTotal_" + id + "").text(sub_total_amount);
+            $("#total_amount_" + id + "").val(sub_total_amount);
+            // calc_total(id);
+
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.total_return') }}',
+                data: {
+                    product_id: id,
+                    totalAmount: sub_total_amount,
+                },
+                success: function(response) {
+                    console.log(response);
+                    if (response == 0) {
+                        alert('Server Not Responding!');
+                    } else {
+                        // $('#grandTotalAmount').text(response);
+                        // $('#grand_total_amount').val(response);
+
+                    }
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
 
 
+
+
+
+
+
+
+        }
+
+
+
+        function deleteRow(id) {
+            $("#rowId_" + id + "").remove();
+
+        }
 
         function set_null() {
             document.getElementById("add_item").value = "";
