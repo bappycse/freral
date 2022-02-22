@@ -324,7 +324,6 @@
                                             <option value="4">Paid</option>
                                             <option value="1">Pending</option>
                                             <option value="2">Due</option>
-                                            <option value="3">Partial</option>
 
                                         </select>
 
