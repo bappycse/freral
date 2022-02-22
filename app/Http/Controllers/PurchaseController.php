@@ -106,7 +106,7 @@ class PurchaseController extends Controller
             'sub_total' => $request->sub_total,
             'total_amount' => $request->purchase_total_amount,
             'paid' => $request->paid,
-            'due' => $request->purchase_total_amount - $request->paid,
+            'due' => $request->due,
             'due_date' => $request->due_date,
             'process_by' => Auth::user()->id,
             'status' => 1,
@@ -317,6 +317,21 @@ class PurchaseController extends Controller
             return 'Session Destroy Successfully!!!';
         }
     }
+
+    public function get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_purchase_list');
+        $data['quantity'] = 0;
+        $data['amount'] = 0;
+        foreach($cart_list as $key => $value){
+            
+            $data['quantity'] +=  $value['quantity'];
+            $data['amount'] +=  $value['quantity']*$value['price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
     public function purchase_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;

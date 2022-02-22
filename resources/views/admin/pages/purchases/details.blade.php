@@ -106,9 +106,11 @@
                                             @if ($purchase_details->payment_status == 1)
                                                 Pending
                                             @elseif($purchase_details->payment_status == 2)
-                                                Complete
-                                            @else
-                                                Cancel
+                                                Delivered
+                                            @elseif($purchase_details->payment_status == 3)
+                                                Partial
+                                                @elseif($purchase_details->payment_status == 0)
+                                                Partial
                                             @endif
                                         </p>
                                         <p style="font-weight:bold;">Payment Gateway:

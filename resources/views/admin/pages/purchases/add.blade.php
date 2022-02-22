@@ -31,7 +31,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="purchase_date">Date</label>
-                                        <input type="date" name="purchase_date" value="" class="form-control input-tip "
+                                        <input type="date" name="purchase_date" value="{{ date('Y-m-d') }}" class="form-control input-tip "
                                             id="purchase_date" data-bv-field="purchase_date" required>
                                         @error('purchase_date')
                                             <div class="alert alert-danger">{{ $message }}</div>
@@ -215,7 +215,7 @@
                                                                 $quantity = $cart_purchase_list[$key]['quantity'];
                                                                 $purchase_price = $cart_purchase_list[$key]['price'];
                                                                 $prchase_total_price = $cart_purchase_list[$key]['price'] * $cart_purchase_list[$key]['quantity'];
-                                                                $pr += $cart_purchase_list[$key]['price'];
+                                                                $pr += $prchase_total_price;
                                                                 $qty += $cart_purchase_list[$key]['quantity'];
                                                                 
                                                             @endphp
@@ -279,13 +279,14 @@
                                                         <th class="text-center"><input type="hidden" name="total_price"
                                                                 value="{{ $pr }}"></th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right" id="total_purchase_qty">
-                                                            {{ $qty }}
+                                                        <th class="text-right">
+                                                            <strong id="total_purchase_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" id="purchase_total_qty" name="quantity1"
                                                                 value="{{ $qty }}">
                                                         </th>
-                                                        <th class="text-right" id="total_purchase_price">
-                                                            {{ $pr }}
+                                                        <th class="text-right">
+                                                            <strong id="total_purchase_price"> {{ $pr }}
+                                                            </strong>
                                                             <input type="hidden" id="purchase_total_amount"
                                                                 name="purchase_total_amount" value="{{ $pr }}">
                                                         </th>
@@ -308,8 +309,8 @@
 
                                         <select name="sale_status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="1">Pending</option>
                                             <option value="2">Completed</option>
+                                            <option value="1">Pending</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
                                             data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
@@ -320,10 +321,11 @@
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" required class="form-control input-tip select">
+                                            <option value="4">Paid</option>
                                             <option value="1">Pending</option>
                                             <option value="2">Due</option>
                                             <option value="3">Partial</option>
-                                            <option value="4">Paid</option>
+
                                         </select>
 
                                         <small class="help-block" data-bv-validator="notEmpty"
@@ -346,7 +348,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="0" class="form-control">
+                                        <input type="text" name="paid" id="paid" value="{{ $pr }}"
+                                            class="form-control" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
@@ -368,42 +371,43 @@
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
-                                    <div class="col-sm-4">
-                                        <div class="form-group">
-                                            <label for="payment_term">Payment Term</label>
-                                            <input type="text" name="payment_term" value="" class="form-control tip"
-                                                data-trigger="focus" data-placement="top" title=""
-                                                data-original-title="Please type the number of days (integer) only">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_term">Payment Term</label>
+                                        <input type="text" name="payment_term" value="" class="form-control tip"
+                                            data-trigger="focus" data-placement="top" title=""
+                                            data-original-title="Please type the number of days (integer) only">
 
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="note">Payment Gateway</label>
+                                        <div>
+                                            <select name="payment_gateway" id="payment_gateway" class="form-control"
+                                                onChange="paymentGateway('payment_gateway','transation_id')">
+                                                <option value="cash">Cash</option>
+                                                <option value="check">Check</option>
+                                                <option value="bkash">Bkash</option>
+                                                <option value="bkash">Bkash</option>
+                                                <option value="nagad">Nagad</option>
+                                                <option value="rocket">Rocket</option>
+                                            </select>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label for="note">Payment Gateway</label>
-                                            <div>
-                                                <select name="payment_gateway" id="payment_gateway" class="form-control"
-                                                    onChange="paymentGateway('payment_gateway','transation_id')">
-                                                    <option value="cash">Cash</option>
-                                                    <option value="bkash">Bkash</option>
-                                                    <option value="bkash">Bkash</option>
-                                                    <option value="nagad">Nagad</option>
-                                                    <option value="rocket">Rocket</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        &nbsp; &nbsp; &nbsp;
-                                        <span id="transation_id">
-                                        </span>
-                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    &nbsp; &nbsp; &nbsp;
+                                    <span id="transation_id">
+                                    </span>
+                                </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
                                         <div>
                                             <textarea name="note" cols="20" rows="10" class="form-control" id="note"
                                                 dir="ltr">
-                                                            </textarea>
+                                                                        </textarea>
                                         </div>
 
                                     </div>
@@ -632,6 +636,7 @@
                         </tr>
                         `);
                         }
+                        get_cart_total_amount_quantity();
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -641,6 +646,43 @@
             }
         });
 
+        function get_cart_total_amount_quantity() {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.get_total_amount_quantity') }}',
+                data: {
+
+                },
+                success: function(result) {
+
+                    // alert(result.amount);
+                    $("#total_purchase_qty").html(result.quantity);
+                    $("#total_purchase_price").html(result.amount);
+
+                    $("#purchase_total_qty").val(result.quantity);
+                    $("#purchase_total_amount").val(result.amount);
+
+                    $("#paid").val(result.amount);
+
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function paidAmount() {
+            var paid = parseInt($('#paid').val());
+            var total_amount = parseInt($('#purchase_total_amount').val());
+            var total_due = parseInt(total_amount - paid);
+            if (paid <= total_amount) {
+                $("#due").val(total_due);
+            }else{
+                alert('Paid Amount More Than Total Amount');
+                $("#due").val(total_due);
+            }
+        }
 
         function count_purchase_total(id) {
             var purchase_price = $("#net_price_" + id + "").val();
@@ -657,6 +699,9 @@
                     var total_product_price = purchase_price * quantity;
                     $("#net_price_" + id + "").val(purchase_price);
                     $("#subTotal_" + id + "").html(total_product_price);
+
+                    get_cart_total_amount_quantity();
+
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -705,6 +750,8 @@
                     });
                     $("#total_purchase_qty").html(total_qty);
                     $("#total_purchase_price").html(total_product_price);
+
+                    get_cart_total_amount_quantity();
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -718,16 +765,21 @@
 
         function paymentGateway(payment_gateway, transation_id) {
             var payment_gateway = $('#' + payment_gateway + '').val();
-            if (payment_gateway != 'cash') {
-                var ht = `<input type=text name=transaction_id class="form-control" placeholder="Enter Transaction ID">`;
-                $('#' + transation_id + '').show();
-                $('#' + transation_id + '').html(ht);
-            } else if (payment_gateway == 'cash') {
-
+            if (payment_gateway == 'cash') {
 
                 $('#' + transation_id + '').hide();
 
+            } else if (payment_gateway == 'check') {
 
+                var ht = `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
+
+            } else {
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Transaction ID" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
             }
         }
     </script>
