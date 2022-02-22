@@ -162,9 +162,9 @@ class ReturnController extends Controller
     {
         $order_details = ProductOrder::with('order_items')->find($request->id);
 
-       
+
         foreach ($order_details->order_items as $item) {
-           
+
 
             $return_item_list[] = array(
                 "product_order_id" => $request->id,
@@ -188,11 +188,11 @@ class ReturnController extends Controller
                 "total_discount" => $item->total_discount,
                 "total_amount" => $item->total_amount,
             );
-           
         }
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
 
+        $order_details =  $request->session()->get('product_order_data');
 
         if ($order_details) {
 
@@ -202,24 +202,142 @@ class ReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }
+
+    function return_order_details_updated(Request $request)
+    {
+        $product_id = $request->product_id;
+        $quantity = $request->return_quantity;
+
+        $order_details =  $request->session()->get('product_order_data');
+
+        foreach ($order_details as $key => $returnItem) {
+            if ($returnItem['product_id'] == $product_id) {
+                $return_total_amount = $quantity * $returnItem['price'];
+                $cart_return_list = array(
+                    "product_order_id" => $returnItem['product_order_id'],
+                    "warehouse_id" => $returnItem['warehouse_id'],
+                    "customer_id" => $returnItem['customer_id'],
+                    "product_id" => $returnItem['product_id'],
+
+                    "product_name" => $returnItem['product_name'],
+                    "product_sku" => $returnItem['product_sku'],
+                    "product_type" => $returnItem['product_type'],
+
+                    "brand_id" => $returnItem['brand_id'],
+                    "product_size_id" => $returnItem['product_size_id'],
+                    "product_color_id" => $returnItem['product_color_id'],
+
+                    "cost_price" => $returnItem['cost_price'],
+                    "unit_price" => $returnItem['unit_price'],
+                    "unit_discount" => $returnItem['unit_discount'],
+                    "price" => $returnItem['price'],
+                    "quantity" => $quantity,
+                    "total_discount" =>$returnItem['unit_discount']*$quantity,
+                    "total_amount" => $return_total_amount,
+                );
+            } else {
+                $cart_return_list = array(
+                    "product_order_id" => $returnItem['product_order_id'],
+                    "warehouse_id" => $returnItem['warehouse_id'],
+                    "customer_id" => $returnItem['customer_id'],
+                    "product_id" => $returnItem['product_id'],
+
+                    "product_name" => $returnItem['product_name'],
+                    "product_sku" => $returnItem['product_sku'],
+                    "product_type" => $returnItem['product_type'],
+
+                    "brand_id" => $returnItem['brand_id'],
+                    "product_size_id" => $returnItem['product_size_id'],
+                    "product_color_id" => $returnItem['product_color_id'],
+
+                    "cost_price" => $returnItem['cost_price'],
+                    "unit_price" => $returnItem['unit_price'],
+                    "unit_discount" => $returnItem['unit_discount'],
+                    "price" => $returnItem['price'],
+                    "quantity" => $returnItem['quantity'],
+                    "total_discount" => $returnItem['total_discount'],
+                    "total_amount" => $returnItem['total_amount'],
+                );
+            }
+            $cart_return_lists[] = $cart_return_list;
+        }
+        $request->session()->forget('product_order_data');
+        $request->session()->put('product_order_data', $cart_return_lists);
+        $order_details = $request->session()->get('product_order_data');
+
+        if ($order_details) {
+
+            $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
+            return response()->json(['html' => $view]);
+        } else {
+            return 'Order Not Found!!!';
+        }
+
+    }
+
+    function return_order_details_deleted(Request $request)
+    {
+        $product_id = $request->product_id;
+       
+        $order_details =  $request->session()->get('product_order_data');
+
+        foreach ($order_details as $key => $returnItem) {
+            if ($returnItem['product_id'] == $product_id) {
+                
+            } else {
+                $cart_return_list = array(
+                    "product_order_id" => $returnItem['product_order_id'],
+                    "warehouse_id" => $returnItem['warehouse_id'],
+                    "customer_id" => $returnItem['customer_id'],
+                    "product_id" => $returnItem['product_id'],
+
+                    "product_name" => $returnItem['product_name'],
+                    "product_sku" => $returnItem['product_sku'],
+                    "product_type" => $returnItem['product_type'],
+
+                    "brand_id" => $returnItem['brand_id'],
+                    "product_size_id" => $returnItem['product_size_id'],
+                    "product_color_id" => $returnItem['product_color_id'],
+
+                    "cost_price" => $returnItem['cost_price'],
+                    "unit_price" => $returnItem['unit_price'],
+                    "unit_discount" => $returnItem['unit_discount'],
+                    "price" => $returnItem['price'],
+                    "quantity" => $returnItem['quantity'],
+                    "total_discount" => $returnItem['total_discount'],
+                    "total_amount" => $returnItem['total_amount'],
+                );
+                $cart_return_lists[] = $cart_return_list;
+            }
+            
+        }
+        $request->session()->forget('product_order_data');
+        $request->session()->put('product_order_data', $cart_return_lists);
+        $order_details = $request->session()->get('product_order_data');
+
+        if ($order_details) {
+
+            $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
+            return response()->json(['html' => $view]);
+        } else {
+            return 'Order Not Found!!!';
+        }
+
+    }
+
     public function returnTotalAmount(Request $request)
     {
         $return_list =   $request->session()->get('product_order_data');
 
         $data['quantity'] = 0;
-        $data['total_amount'] = 0;
-        foreach($return_list as $key => $value){
-            
+        $data['amount'] = 0;
+        foreach ($return_list as $key => $value) {
+
             $data['quantity'] +=  $value['quantity'];
-            $data['total_amount'] +=  $value['total_amount'];
+            $data['amount'] +=  $value['total_amount'];
         }
         return response()->json($data);
-        // return $amount;
-      
-        // $request->session()->forget('product_order_data');
-
-        // $total = $sessionTotal->amount;
-        // return  response()->json($sessionTotal);
+        
     }
 
     public function return_details()

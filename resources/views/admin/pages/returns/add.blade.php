@@ -174,17 +174,19 @@
                                                          $sessionTotal = Session::get('product_order_data');
                                                     print_r($sessionTotal);
                                                     @endphp --}}
-                                                    
+
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total</th>
                                                         <th class="text-right">
-                                                            <input type="hidden" name="totalQuantity" id="totalQuantity"
+                                                            <strong id="totalReturnQuantity"></strong>
+                                                            <input type="hidden" name="totalQuantity" id="total_return_quantity"
                                                                 value="">
                                                         </th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right" id="grandTotalAmount">
+                                                        <th class="text-right">
+                                                            <strong id="grandTotalAmount"></strong>
                                                             <input type="hidden" name="grand_total_amount"
                                                                 id="grand_total_amount" value="">
                                                         </th>
@@ -328,6 +330,7 @@
                             alert('Server Not Responding!');
                         } else {
                             $('#tbody').html(response.html);
+                            get_return_total_amount_quantity();
 
                         }
                     },
@@ -339,61 +342,71 @@
             }
         });
 
-        function cal(id) {
-            var unit_discount = $("#unit_discount_" + id + "").val();
-            var price = $("#price_" + id + "").val();
-            var quantity = $("#quantity_" + id + "").val();
 
-            var total_discount = $("#total_discount_" + id + "").val();
-            total_discount = (unit_discount * quantity).toFixed(2);
-
-            sub_total_amount = (price * quantity).toFixed(2);
-
-            // console.log(total_discount);
-
-            $("#totalDiscount_" + id + "").text(total_discount);
-            $("#total_discount_" + id + "").val(total_discount);
-
-            $("#subTotal_" + id + "").text(sub_total_amount);
-            $("#total_amount_" + id + "").val(sub_total_amount);
-            // calc_total(id);
-
+        function get_return_total_amount_quantity() {
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.total_return') }}',
                 data: {
-                    product_id: id,
-                    totalAmount: sub_total_amount,
-                },
-                success: function(response) {
-                    console.log(response);
-                    if (response == 0) {
-                        alert('Server Not Responding!');
-                    } else {
-                        // $('#grandTotalAmount').text(response);
-                        // $('#grand_total_amount').val(response);
 
-                    }
+                },
+                success: function(result) {
+
+                    // alert(result.amount);
+                    $("#totalReturnQuantity").html(result.quantity);
+                    $("#grandTotalAmount").html(result.amount);
+
+                    $("#total_return_quantity").val(result.quantity);
+                    $("#grand_total_amount").val(result.amount);
+
+
+
                 },
                 dataType: 'json',
                 maxResults: 10,
                 delay: 100
             });
+        }
 
-
-
-
-
-
-
-
+        function count_return_total(id) {
+            var quantity = $("#quantity_" + id + "").val();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.total_return_update') }}',
+                data: {
+                    product_id: id,
+                    return_quantity: quantity,
+                },
+                success: function(response) {
+                    $('#tbody').html(response.html);
+                    // console.log(response.html);
+                    get_return_total_amount_quantity();
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
         }
 
 
-
         function deleteRow(id) {
-            $("#rowId_" + id + "").remove();
-
+          
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.total_return_delete') }}',
+                data: {
+                    product_id: id,
+                },
+                success: function(response) {
+                    $('#tbody').html(response.html);
+                    // console.log(response.html);
+                    get_return_total_amount_quantity();
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+            
         }
 
         function set_null() {
