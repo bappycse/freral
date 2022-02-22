@@ -204,14 +204,22 @@ class ReturnController extends Controller
     }
     public function returnTotalAmount(Request $request)
     {
-        $sessionTotal =   $request->session()->get('product_order_data');
+        $return_list =   $request->session()->get('product_order_data');
 
-       
-        // }
+        $data['quantity'] = 0;
+        $data['total_amount'] = 0;
+        foreach($return_list as $key => $value){
+            
+            $data['quantity'] +=  $value['quantity'];
+            $data['total_amount'] +=  $value['total_amount'];
+        }
+        return response()->json($data);
+        // return $amount;
+      
         // $request->session()->forget('product_order_data');
 
         // $total = $sessionTotal->amount;
-        return  response()->json($sessionTotal);
+        // return  response()->json($sessionTotal);
     }
 
     public function return_details()
