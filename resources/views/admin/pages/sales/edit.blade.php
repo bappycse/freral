@@ -37,7 +37,8 @@
                                         <input type="date" name="order_date" readonly
                                             value="{{ $product_orders->order_date }}" class="form-control input-tip"
                                             id="order_date" data-bv-field="order_date"> @error('order_date')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -46,7 +47,8 @@
                                         <input type="text" name="reference_no" readonly
                                             value="{{ $product_orders->reference_no }}" class="form-control input-tip"
                                             id="reference_no"> @error('reference_no')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -92,13 +94,16 @@
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
+                                                            <a href="#" onClick="customerView({{ $product_orders->id }})"
+                                                                    class="external"
+                                                                data-toggle="modal" data-target="#customerModalView"
+                                                                tabindex="-1"> <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                    </div> @error('customer_id')
-                                                    <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                                    </div>
+                                                    @error('customer_id')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                    @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
                                                         data-bv-for="customer" data-bv-result="NOT_VALIDATED"
                                                         style="display: none;">Please enter/select a value</small>
@@ -172,7 +177,6 @@
                                                         @endphp
 
                                                         @foreach (Session::get('cart_product_list') as $key => $value)
-
                                                             @php
                                                                 $cart_product_list = Session::get('cart_product_list');
                                                                 $product_name = $cart_product_list[$key]['name'];
@@ -276,7 +280,6 @@
                                                             $total_tax = 0;
                                                             $cart_quantity = 0;
                                                         @endphp
-
                                                     @endif
 
                                                 </tbody>
@@ -407,7 +410,7 @@
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                         id="sale_note" dir="ltr">{{ $product_orders->sale_note }}
-                        </textarea>
+                            </textarea>
                                                 </div>
 
                                             </div>
@@ -429,7 +432,7 @@
 
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
+                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                             class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <button type="button" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</button>
@@ -475,7 +478,8 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="{{route('admin.customer.update',$product_orders->id)}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.customer.update', $product_orders->id) }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
                             @method('put')
 
@@ -484,7 +488,7 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Customer Type</label>
                                     <select name="" id="type" class="form-control">
-                                        <option>{{$product_orders->customer_type}}</option>
+                                        <option>{{ $product_orders->customer_type }}</option>
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
@@ -495,7 +499,7 @@
                                 <div class="md-form mb-4">
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name" value="{{ $product_orders->name }}"
-                                        class="form-control validate" required> 
+                                        class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label>
@@ -523,14 +527,15 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="district_id">District</label>
-                                    <select name="district_id" id="district_id" class="form-control tip" onChange="getCustomerArea()">
+                                    <select name="district_id" id="district_id" class="form-control tip"
+                                        onChange="getCustomerArea()">
                                         @foreach ($district as $item)
-                                        @if ($item->id==$product_orders->district_id)
-                                            <option selected value="{{ $item->id }}">{{ $item->district_name }}</option>
-                                        @else
-                                            <option value="{{ $item->id }}">{{ $item->district_name }}</option>
-                                        @endif
-                                        
+                                            @if ($item->id == $product_orders->district_id)
+                                                <option selected value="{{ $item->id }}">{{ $item->district_name }}
+                                                </option>
+                                            @else
+                                                <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                                            @endif
                                         @endforeach
                                     </select>
                                 </div>
@@ -540,9 +545,10 @@
                                         <select class="form-control">
                                             @foreach ($order_district_area as $areas)
                                                 @if ($areas->id == $product_orders->area_id)
-                                                    <option selected value="{{$areas->id}}">{{$areas->name}}</option>
+                                                    <option selected value="{{ $areas->id }}">{{ $areas->name }}
+                                                    </option>
                                                 @else
-                                                    <option value="{{$areas->id}}">{{$areas->name}}</option>
+                                                    <option value="{{ $areas->id }}">{{ $areas->name }}</option>
                                                 @endif
                                             @endforeach
                                         </select>
@@ -568,99 +574,33 @@
             {{-- End Insert Modal --}}
 
             {{-- Start Insert Modal --}}
-            {{-- <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
                         </div>
-                        <div class="modal-body mx-6">
-                            <p>Please update the information below. The field labels marked with * are required input
-                                fields.</p>
+                        <div class="modal-body">
+
+                            <span id="details_content"></span>
+
+
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
                         </div>
-                        <form action="" method="POST" enctype="multipart/form-data">
-                            @csrf
-
-                            <div class="modal-body mx-3 col-md-6">
-
-                                <div class="md-form mb-4">
-                                    <label for="">Customer Group</label>
-                                    <select name="" id="type" class="form-control">
-                                        <option value="retailer">Gold</option>
-                                        <option value="wholesaler">Sliver</option>
-                                        <option value="shop">Platinum</option>
-                                    </select>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="company">Company</label>
-                                    <input type="text" id="company" value="{{ $product_orders->company }}" name="company"
-                                        class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="name">Name</label>
-                                    <input type="text" name="name" id="name" value="{{ $product_orders->name }}"
-                                        class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="email">Email Address</label>
-                                    <input type="email" name="email" id="email" value="{{ $product_orders->email }}"
-                                        class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" value="{{ $product_orders->phone }}"
-                                        class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="password">Password</label>
-                                    <input type="password" name="password" id="password" value="12345"
-                                        class="form-control validate" value="12345">
-                                </div>
-
-                            </div>
-
-                            <div class="modal-body mx-3 col-md-6">
-                                <div class="md-form mb-4">
-                                    <label for="type">Price Group</label>
-                                    <select name="type" id="type" class="form-control">
-                                        <option value="retailer">Retailer</option>
-                                        <option value="wholesaler">Wholesaler</option>
-                                        <option value="shop">Shop</option>
-                                    </select>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="address">Address</label>
-                                    <input type="text" name="address" id="address" value="{{ $product_orders->address }}"
-                                        Class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="city">City</label>
-                                    <input type="text" name="city" id="city" value="{{ $product_orders->city }}"
-                                        class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="state">State</label>
-                                    <input type="text" name="state" id="state" value="{{ $product_orders->state }}"
-                                        class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="">Postal Code</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="country">Country</label>
-                                    <input type="text" name="country" class="form-control validate" value="Bangladesh"
-                                        readonly>
-                                </div>
-                            </div>
-                        </form>
                     </div>
                 </div>
-            </div> --}}
+            </div>
             {{-- End Insert Modal --}}
 
         </div>
@@ -838,7 +778,7 @@
 
         function getCustomerArea() {
             var district_id = $('#district_id').val();
-            console.log(district_id); 
+            console.log(district_id);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.customer.getArea') }}",
@@ -861,8 +801,30 @@
                 }
             });
         }
-    </script>
 
+        function customerView(orderId) {
+            // console.log(orderId);
+            $.ajax({
+                    url: '{{ URL::route('admin.customer.view') }}',
+                    type: 'GET',
+                    data: {
+                        id: orderId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
 @endpush
 @push('select2_scripts')
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>

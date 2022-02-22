@@ -30,13 +30,11 @@
                                 </a>
                                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                                     <li>
-                                        <a href=""
-                                            data-target="#myModal" data-toggle="modal">
+                                        <a href="" data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> View Payments </a>
                                     </li>
                                     <li>
-                                        <a href=""
-                                            data-target="#myModal" data-toggle="modal">
+                                        <a href="" data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> Add Payment </a>
                                     </li>
                                     <li>
@@ -61,8 +59,7 @@
                         <div class="col-lg-12">
                             <div class="clearfix"></div>
                             <div class="print-only col-xs-12">
-                                <img src=""
-                                    alt="Azan Wholesale">
+                                <img src="" alt="Azan Wholesale">
                             </div>
                             <div class="well well-sm">
 
@@ -102,24 +99,27 @@
                                     <div class="col-xs-10">
                                         <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
                                         <p style="font-weight:bold;">Date: {{ $purchase_details->purchase_date }}</p>
-                                        <p style="font-weight:bold;">Status:
-                                            @if ($purchase_details->status == 1)
-                                                Pending
-                                            @elseif($purchase_details->status == 2)
-                                                Complete
-                                            @else
-                                                Cancel
-                                            @endif
-                                        </p>
                                         <p style="font-weight:bold;">Payment Status:
                                             @if ($purchase_details->payment_status == 1)
                                                 Pending
                                             @elseif($purchase_details->payment_status == 2)
-                                                Paid
-                                            @elseif($purchase_details->payment_status == 3)
-                                                Partial
-                                            @else
                                                 Due
+                                            @else
+                                                Paid
+                                            @endif
+                                        </p>
+                                        <p style="font-weight:bold;">Payment Gateway:
+                                            @if ($purchase_details->payment_gateway == 'cash')
+                                                Cash
+                                            @elseif($purchase_details->payment_gateway == 'check')
+                                                Check 
+                                                {{-- {{ $purchase_details->transaction_id }} --}}
+                                            @elseif($purchase_details->payment_gateway == 'bkash')
+                                                Bkash
+                                            @elseif($purchase_details->payment_gateway == 'Nagad')
+                                                Nagad
+                                            @elseif($purchase_details->payment_gateway == 'Rocket')
+                                                Rocket
                                             @endif
                                         </p>
                                     </div>
@@ -160,7 +160,7 @@
                                                     {{ $loop->iteration }}</td>
                                                 <td style="vertical-align:middle;">
                                                     {{ $item->product->name }} </td>
-                                                    <td>{{ $item->product->brand->brand_name }}</td>
+                                                <td>{{ $item->product->brand->brand_name }}</td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">
                                                     {{ $item->quantity }}
                                                 </td>
@@ -232,36 +232,31 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="" data-toggle="modal"
-                                    data-target="#myModal" class="tip btn btn-primary tip" title=""
-                                    data-original-title="View Payments">
+                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                                    title="" data-original-title="View Payments">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View
                                         Payments</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href=""
-                                    class="tip btn btn-primary tip" title="" data-target="#myModal" data-toggle="modal"
-                                    data-original-title="Add Payment">
+                                <a href="" class="tip btn btn-primary tip" title="" data-target="#myModal"
+                                    data-toggle="modal" data-original-title="Add Payment">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="" data-toggle="modal"
-                                    data-target="#myModal" class="tip btn btn-primary tip" title=""
-                                    data-original-title="Email">
+                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                                    title="" data-original-title="Email">
                                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href=""
-                                    class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href=""
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                <a href="" class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>

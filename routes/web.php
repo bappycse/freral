@@ -220,15 +220,18 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
         Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
         Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
+        Route::get('customer-view', [SaleController::class, 'customerShow'])->name('customer.view');
     });
 
     Route::resource('delivery', ProductDeliveryController::class);
     Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
-    Route::get('details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    Route::get('delivery-details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    Route::post('status/{id}', [ProductDeliveryController::class, 'status'])->name('delivery.status');
     
 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
+    Route::post('deliveryman/{id}', [DeliveryManController::class, 'deliverymanStatus'])->name('deliveryman.status');
 
     //Quotations
     Route::resource('quotations', QuotationController::class);

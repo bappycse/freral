@@ -499,6 +499,13 @@ class SaleController extends Controller
         return redirect()->route('admin.sales.edit', $id)->with('info', 'Customer Info Updated successfully!');
     }
 
+    public function customerShow(Request $request)
+    {
+        $result = ProductOrder::find($request->id);
+        $view = view('admin.pages.sales.customer-details',compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
+
     public function getCustomerArea(Request $request)
     {
         if ($request->ajax()) {

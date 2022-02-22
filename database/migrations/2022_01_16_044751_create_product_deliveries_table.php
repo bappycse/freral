@@ -17,7 +17,8 @@ class CreateProductDeliveriesTable extends Migration
             $table->id();
             $table->foreignId('product_order_id')->constrained('product_orders')->onDelete('cascade');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->tinyInteger('delivery_status')->default(1)->comment('pending=1, complete=2, return=0');
+            $table->tinyInteger('delivery_status')->default(1)->comment('Cancel=0, Pending=1, Delivered=2, Partial-Delivered=3');
+            $table->string('reason_status')->nullable();
             $table->boolean('status')->default(1);
             $table->foreignId('created_by')->nullable()->constrained('users');
             $table->integer('updated_by')->nullable();

@@ -29,9 +29,11 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" value="" class="form-control input-tip "
-                                            id="order_date" data-bv-field="order_date" required> @error('order_date')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}" class="form-control input-tip "
+                                            id="order_date" data-bv-field="order_date" required> 
+                                            @error('order_date')
+                                        <div class="alert alert-danger">{{ $message }}</div> 
+                                            @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -59,7 +61,7 @@
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
                                                 <input type="text" name="`" value=""
-                                                    class="form-control ui-autocomplete-input input-lg" id="add_item"
+                                                    class="form-control ui-autocomplete-input input-lg" onClick="set_null();" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
@@ -195,21 +197,26 @@
                         var str = "" + response.id
                         var pad = "00000"
                         var ans = pad.substring(0, pad.length - str.length) + str
-                        $('.ui-sortable').prepend(` <tr>
-                        <th class="col-md-4">
-                            ORD-${response.order_date.split('-').join('')}-${ans}
-                        <input type="hidden" name="product_order_id[]"  value="${response.id}" class="form-control">
-                        </th>
-                        <th class="col-md-2">${date}</th>
-                        <th class="col-md-2">${parseInt(response.totalQuantity)}</th>
-                        <th class="col-md-1">${response.grand_total}</th>
-                        <th style="width: 30px !important; text-align: center;">
-                        <i class="fa fa-trash-o"
-                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                        </th>
-                        </tr>
-                        `);
-
+                        var check_order_id = $('#checkOrderId').val()
+                        if (check_order_id != response.id && response.id != 0) {
+                            $('.ui-sortable').prepend(` <tr>
+                            <th class="col-md-4">
+                                ORD-${response.order_date.split('-').join('')}-${ans}
+                            <input type="hidden" name="product_order_id[]" id="checkOrderId"  value="${response.id}" class="form-control">
+                            </th>
+                            <th class="col-md-2">${date}</th>
+                            <th class="col-md-2">${parseInt(response.totalQuantity)}</th>
+                            <th class="col-md-1">${response.grand_total}</th>
+                            <th style="width: 30px !important; text-align: center;">
+                            <i class="fa fa-trash-o"
+                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                            </th>
+                            </tr>
+                            `);
+                        } else {
+                            
+                        }
+                        
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -219,9 +226,6 @@
             }
         });
 
-
-
-
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
             if (cart_quantity == 0) {
@@ -229,6 +233,12 @@
                 return false;
             }
         }
+
+        function set_null(){
+		    document.getElementById("add_item").value = "";
+	    }
+
+        
     </script>
 
 @endpush
