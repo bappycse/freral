@@ -388,7 +388,6 @@
                                                 <option value="cash">Cash</option>
                                                 <option value="check">Check</option>
                                                 <option value="bkash">Bkash</option>
-                                                <option value="bkash">Bkash</option>
                                                 <option value="nagad">Nagad</option>
                                                 <option value="rocket">Rocket</option>
                                             </select>
