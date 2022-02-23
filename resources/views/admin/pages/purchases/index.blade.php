@@ -200,7 +200,7 @@
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="">
+                                                                <a href="{{ route('admin.purchase.edit',$purchase->id) }}">
                                                                     <i class="fa fa-edit">
                                                                     </i> Edit Purchase
                                                                 </a>

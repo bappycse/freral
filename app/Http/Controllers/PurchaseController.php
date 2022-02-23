@@ -170,7 +170,11 @@ class PurchaseController extends Controller
      */
     public function edit($id)
     {
-        //
+        $purchase = Purchase::with('purchase_items')->first();
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+        return view('admin.pages.purchases.edit',compact('billers','warehouses','suppliers','purchase'));
     }
 
     /**
