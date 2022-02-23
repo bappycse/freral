@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Product;
 use App\Models\ProductOrder;
+use App\Models\ProductPrice;
 use Illuminate\Support\Str;
 use App\Models\ProductReturn;
 use App\Models\TaxRate;
@@ -32,14 +33,8 @@ class ReturnController extends Controller
 
     public function create(Request $request)
     {
-        
-        $request->session()->forget('product_order_data');
 
-        // if ($request->session()->has('product')) {
-        //     $product = $request->session()->get('product');
-        // } else {
-        //     $product = NULL;
-        // }
+        $request->session()->forget('product_order_data');
 
         $billers = Auth::user();
 
@@ -61,8 +56,8 @@ class ReturnController extends Controller
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
                 $return_item = [
-                    'warehouse_id' => $product_order_data->warehouse_id,
-                    'customer_id' => $product_order_data->customer_id,
+                    'warehouse_id' => $product_order_data[0]['warehouse_id'],
+                    'customer_id' => $product_order_data[0]['customer_id'],
                     'product_id' => $request->product_id[$key],
                     'product_name' => $request->product_name[$key],
                     'product_sku' => $request->product_sku[$key],
@@ -82,11 +77,11 @@ class ReturnController extends Controller
                 $grand_total_amount += $request->total_amount[$key];
             }
 
-            $product_return = [
-                'order_id' => $product_order_data->id,
+             $product_return = [
+                'order_id' => $product_order_data[0]['product_order_id'],
                 'biller_id' => $request->biller_id,
-                'warehouse_id' => $product_order_data->warehouse_id,
-                'customer_id' => $product_order_data->customer_id,
+                'warehouse_id' => $product_order_data[0]['warehouse_id'],
+                'customer_id' => $product_order_data[0]['customer_id'],
                 'product_return_publish' => 1,
                 'total_amount' => $grand_total_amount,
                 'return_date' => $request->return_date,
@@ -99,6 +94,13 @@ class ReturnController extends Controller
 
         $created_order = ProductReturn::create($product_return);
         $created_order->product_return_item()->createMany($return_items);
+
+        foreach ($return_items as $item) {
+            // return  $item['product_id'];
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('quantity', $item['quantity']);
+        }
 
         $request->session()->forget('product_order_data');
 
@@ -138,30 +140,42 @@ class ReturnController extends Controller
         $product_orders = [];
         $search_result = $request->term;
 
-        $product_orders = ProductOrder::select("id")
-            ->where('id', 'LIKE', "%$search_result%")
-            ->get();
+        $product_return = ProductReturn::where('order_id', $search_result)->first();
 
-        // return ($orders);
-
-
-        foreach ($product_orders as $product_order) {
-            $extrastr = $product_order->id;
-
-            if (strlen($product_order->id) < 6) {
-                $extrastr = substr('000000', 0, floor(6 - strlen($product_order->id)));
-            }
-
-            $order =  'ORD' . '-' . date('Ymd', strtotime($product_order->order_date)) . '-' . $extrastr . $product_order->id;
-            $results[] = array('value' =>  $order, 'data' => $product_order->id);
+        if ($product_return) {
+            $order = "Already added this order";
+            $results[] = array('value' =>  $order, 'data' =>0);
+            return response()->json($results);
+        } else {
+            $product_orders = ProductOrder::select("id")
+                ->where('id', 'LIKE', "%$search_result%")
+                ->get();
+            
+                if ($product_orders->isEmpty()) {
+                    $order = "Order Not Found";
+                    $results[] = array('value' =>  $order, 'data' =>0);
+                    return response()->json($results);
+                } else {
+                    foreach ($product_orders as $product_order) {
+                        $extrastr = $product_order->id;
+        
+                        if (strlen($product_order->id) < 6) {
+                            $extrastr = substr('000000', 0, floor(6 - strlen($product_order->id)));
+                        }
+        
+                        $order =  'ORD' . '-' . date('Ymd', strtotime($product_order->order_date)) . '-' . $extrastr . $product_order->id;
+                        $results[] = array('value' =>  $order, 'data' => $product_order->id);
+                    }
+                    return  response()->json($results);
+                }
         }
-        return  response()->json($results);
     }
 
 
     public function return_order_details(Request $request)
     {
-        $order_details = ProductOrder::with(['warehouse','order_items'])->find($request->id);
+        if ($request->id != 0) {
+        $order_details = ProductOrder::with(['warehouse', 'order_items'])->find($request->id);
 
 
         foreach ($order_details->order_items as $item) {
@@ -191,20 +205,20 @@ class ReturnController extends Controller
             );
         }
 
-        $data['warehouseId']=$order_details->warehouse_id;
-        $data['warehouseName']=$order_details->warehouse->name;
-        $data['customerId']=$order_details->customer_id;
-        $data['customerName']=$order_details->name;
+        $data['warehouseId'] = $order_details->warehouse_id;
+        $data['warehouseName'] = $order_details->warehouse->name;
+        $data['customerId'] = $order_details->customer_id;
+        $data['customerName'] = $order_details->name;
 
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
 
         $order_details =  $request->session()->get('product_order_data');
 
-        if ($order_details) {
+        
 
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-            return response()->json(['html' => $view,'data'=>$data]);
+            return response()->json(['html' => $view, 'data' => $data]);
         } else {
             return 'Order Not Found!!!';
         }
@@ -239,7 +253,7 @@ class ReturnController extends Controller
                     "unit_discount" => $returnItem['unit_discount'],
                     "price" => $returnItem['price'],
                     "quantity" => $quantity,
-                    "total_discount" =>$returnItem['unit_discount']*$quantity,
+                    "total_discount" => $returnItem['unit_discount'] * $quantity,
                     "total_amount" => $return_total_amount,
                 );
             } else {
@@ -279,18 +293,16 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
-
     }
 
     function return_order_details_deleted(Request $request)
     {
         $product_id = $request->product_id;
-       
+
         $order_details =  $request->session()->get('product_order_data');
 
         foreach ($order_details as $key => $returnItem) {
             if ($returnItem['product_id'] == $product_id) {
-                
             } else {
                 $cart_return_list = array(
                     "product_order_id" => $returnItem['product_order_id'],
@@ -316,7 +328,6 @@ class ReturnController extends Controller
                 );
                 $cart_return_lists[] = $cart_return_list;
             }
-            
         }
         $request->session()->forget('product_order_data');
         $request->session()->put('product_order_data', $cart_return_lists);
@@ -329,7 +340,6 @@ class ReturnController extends Controller
         } else {
             return 'Order Not Found!!!';
         }
-
     }
 
     public function returnTotalAmount(Request $request)
@@ -344,7 +354,6 @@ class ReturnController extends Controller
             $data['amount'] +=  $value['total_amount'];
         }
         return response()->json($data);
-        
     }
 
     public function return_details()

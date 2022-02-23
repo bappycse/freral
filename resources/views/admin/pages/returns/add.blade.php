@@ -30,10 +30,10 @@
                             <div class="col-lg-12">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control input-tip " id="order_date" data-bv-field="order_date">
-                                        @error('order_date')
+                                        <label for="return_date">Date</label>
+                                        <input type="date" name="return_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control input-tip " id="return_date" data-bv-field="return_date">
+                                        @error('return_date')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -64,6 +64,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
+                                                    <input type="text" class="form-control" id="warehouseID" value="" readonly>
                                                     <select name="warehouse_id" id="warehouse_id"
                                                         class="form-control">
 
@@ -76,6 +77,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
+                                                    <input type="text" class="form-control" id="customerID" value="" readonly>
                                                     <div class="input-group">
                                                         <select name="customer_id" id="customer_id"
                                                             class="form-control">
@@ -330,6 +332,9 @@
 
                             $('#warehouse_id').html(htW);
                             $('#customer_id').html(htC);
+
+                            $('#warehouseID').val(response.data.warehouseName);
+                            $('#customerID').val(response.data.customerName);
 
                             get_return_total_amount_quantity();
 
