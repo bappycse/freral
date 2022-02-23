@@ -65,14 +65,10 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <select name="warehouse_id" id="warehouse_id"
-                                                        class="form-control input-tip select">
+                                                        class="form-control">
 
-                                                        <option value="">Select Warehouse
-                                                        </option>
-                                                        @foreach ($warehouses as $item)
-                                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                            </option>
-                                                        @endforeach
+                                                        <option value="">Select Warehouse</option>
+
                                                     </select>
 
                                                 </div>
@@ -82,14 +78,10 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <select name="customer_id" id="customer_id"
-                                                            class="form-control select">
+                                                            class="form-control">
 
-                                                            <option value="">Select Customer
-                                                            </option>
-                                                            @foreach ($customers as $item)
-                                                                <option value="{{ $item->id }}">{{ $item->name }}
-                                                                </option>
-                                                            @endforeach
+                                                            <option value="">Select Customer</option>
+
                                                         </select>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 8px; border-left: 0;">
@@ -181,8 +173,8 @@
                                                         <th colspan="5">Total</th>
                                                         <th class="text-right">
                                                             <strong id="totalReturnQuantity"></strong>
-                                                            <input type="hidden" name="totalQuantity" id="total_return_quantity"
-                                                                value="">
+                                                            <input type="hidden" name="totalQuantity"
+                                                                id="total_return_quantity" value="">
                                                         </th>
                                                         <th class="text-right"></th>
                                                         <th class="text-right">
@@ -325,11 +317,20 @@
                         id: order_id,
                     },
                     success: function(response) {
-                        // console.log(response);
+                        console.log(response);
                         if (response == 0) {
                             alert('Server Not Responding!');
                         } else {
                             $('#tbody').html(response.html);
+
+                            var htW =
+                                `<option value="${response.data.warehouseId}" selected>${response.data.warehouseName}</option>`;
+                            var htC =
+                                `<option value="${response.data.customerId}" selected>${response.data.customerName}</option>`;
+
+                            $('#warehouse_id').html(htW);
+                            $('#customer_id').html(htC);
+
                             get_return_total_amount_quantity();
 
                         }
@@ -390,7 +391,7 @@
 
 
         function deleteRow(id) {
-          
+
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.total_return_delete') }}',
@@ -406,7 +407,7 @@
                 maxResults: 10,
                 delay: 100
             });
-            
+
         }
 
         function set_null() {

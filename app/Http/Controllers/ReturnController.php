@@ -32,21 +32,22 @@ class ReturnController extends Controller
 
     public function create(Request $request)
     {
-        if ($request->session()->has('product')) {
-            $product = $request->session()->get('product');
-        } else {
-            $product = NULL;
-        }
+        
+        $request->session()->forget('product_order_data');
+
+        // if ($request->session()->has('product')) {
+        //     $product = $request->session()->get('product');
+        // } else {
+        //     $product = NULL;
+        // }
 
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
-        $customers = Customer::orderBy('name', 'ASC')->get();
-        $products = Product::orderBy('name', 'ASC')->get();
-        $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
-        // $request->session()->forget('product_order_data');
+        // $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        // $customers = Customer::orderBy('name', 'ASC')->get();
 
-        return view('admin.pages.returns.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
+
+        return view('admin.pages.returns.add', compact('billers'));
     }
 
 
@@ -160,7 +161,7 @@ class ReturnController extends Controller
 
     public function return_order_details(Request $request)
     {
-        $order_details = ProductOrder::with('order_items')->find($request->id);
+        $order_details = ProductOrder::with(['warehouse','order_items'])->find($request->id);
 
 
         foreach ($order_details->order_items as $item) {
@@ -189,6 +190,12 @@ class ReturnController extends Controller
                 "total_amount" => $item->total_amount,
             );
         }
+
+        $data['warehouseId']=$order_details->warehouse_id;
+        $data['warehouseName']=$order_details->warehouse->name;
+        $data['customerId']=$order_details->customer_id;
+        $data['customerName']=$order_details->name;
+
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
 
@@ -197,7 +204,7 @@ class ReturnController extends Controller
         if ($order_details) {
 
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
-            return response()->json(['html' => $view]);
+            return response()->json(['html' => $view,'data'=>$data]);
         } else {
             return 'Order Not Found!!!';
         }

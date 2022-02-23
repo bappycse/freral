@@ -28,7 +28,7 @@
             <input type="hidden" name="price[]" id="price_{{ $item['product_id'] }}" value="{{ $item['price'] }}">
         </th>
         <th class="col-md-1 text-center">
-            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" value="{{ $item['quantity'] }}" min="0" max="" 
+            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" value="{{ $item['quantity'] }}" min="1" max="{{ $item['quantity'] }}" 
                 class="form-control">
         </th>
         <th class="col-md-1 text-center" id="totalDiscount_{{ $item['product_id'] }}">
