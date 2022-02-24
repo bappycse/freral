@@ -92,6 +92,7 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.
                     </p>
+                    @include('admin.alert_message')
                     <div class="table-responsive">
                         <div id="POData_wrapper" class="dataTables_wrapper form-inline" role="grid">
                             <table id="example"
@@ -231,13 +232,22 @@
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="#" class="po"
-                                                                    title="<b>Delete Purchase</b>"
-                                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/purchases/delete/2586'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                    rel="popover">
-                                                                    <i class="fa fa-trash-o">
-                                                                    </i> Delete Purchase
-                                                                </a>
+                                                                <a class="" href="#" class="po"
+                                                                title="<b>Delete Purchase</b>"
+                                                                rel="popover" onclick="
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                }">
+                                                        <i class="fa fa-trash-o">
+                                                    </i> Delete Purchase
+                                                </a>
+                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
+                                                    action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form>
                                                             </li>
                                                         </ul>
                                                     </div>

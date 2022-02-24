@@ -12,6 +12,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Route::get('add_expenses', [PurchaseController::class, 'add_expenses'])->name('add_expenses');
     Route::get('/purchase-product-details', [PurchaseController::class, 'purchase_product_details'])->name('purchase_product_details');
     Route::get('/purchase-cart-product-delete', [PurchaseController::class, 'purchase_cart_product_delete'])->name('purchase_cart_product_delete');
+    Route::get('/purchase-item-delete', [PurchaseController::class, 'purchase_item_delete'])->name('purchase_item_delete');
     Route::get('/get-total-amount-quantity', [PurchaseController::class, 'get_total_amount_quantity'])->name('get_total_amount_quantity');
     
 

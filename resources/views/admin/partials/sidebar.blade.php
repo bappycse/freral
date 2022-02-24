@@ -153,7 +153,7 @@
                     <ul style="{{ request()->is('admin/purchase*') ? 'display: block' : 'display: none' }}">
                         <li id="purchases_index" class="{{ request()->is('admin/purchase') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase.index') }}"> <i
-                                    class="fa fa-star"></i> <span class="text"> List Purchases</span> </a>
+                                    class="fa fa-list-ul"></i> <span class="text"> List Purchases</span> </a>
                         </li>
                         <li id="purchases_add" class="{{ request()->is('admin/purchase/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase.create') }}"> <i
@@ -287,7 +287,7 @@
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_system_settings mm_pos">
-                    <a class="dropmenu " href=""> <i class="fa fa-cog"></i><span class="text">
+                    <a class="dropmenu " href=""> <i class="fa fa-cog fa-spin"></i><span class="text">
                             Settings </span> <span class="chevron opened"></span> </a>
                     <ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none' }}">
                         <li id="system_settings_index"
