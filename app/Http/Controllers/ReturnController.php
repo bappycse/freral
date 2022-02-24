@@ -145,7 +145,8 @@ class ReturnController extends Controller
             ->where('warehouse_id', $item->warehouse_id)
             ->decrement('quantity', $item->quantity);
         }
-
+        ProductReturn::destroy($id);
+        return redirect()->back()->with('error', ' Return Product Deleted successfully!');
         
     }
 
