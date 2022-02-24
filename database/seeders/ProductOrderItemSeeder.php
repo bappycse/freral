@@ -17,7 +17,7 @@ class ProductOrderItemSeeder extends Seeder
         DB::table('product_order_items')->insert([
             'product_order_id' =>1,
             'brand_id' =>4,
-            'product_id' =>20,
+            'product_id' =>19,
             'warehouse_id'=>1,
             'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
             'product_type'=>1,

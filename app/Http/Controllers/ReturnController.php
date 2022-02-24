@@ -24,10 +24,18 @@ class ReturnController extends Controller
         $this->middleware('permission:returns-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:returns-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $returns = ProductReturn::all();
-        return view('admin.pages.returns.index', compact('returns'));
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword; 
+        $column_name = $request->column_name;
+
+        $returns = ProductReturn::with('product_return_item','order','customer','warehouse','user')
+        ->WithFilters($request->keyword, $request->column_name)
+        ->paginate($per_page)
+        ->withPath('returns?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
+
+        return view('admin.pages.returns.index', compact('returns','per_page', 'keyword', 'column_name'));
     }
 
 
