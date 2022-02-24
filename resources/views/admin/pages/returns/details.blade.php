@@ -50,44 +50,47 @@
                         <tr>
                             <th style="text-align:center; vertical-align:middle;">No.</th>
                             <th style="vertical-align:middle;">Description</th>
+                            <th style="text-align:center; vertical-align:middle;">Cost Price</th>
+                            <th style="text-align:center; vertical-align:middle;">Unit Price</th>
+                            <th style="text-align:center; vertical-align:middle;">Unit Discount</th>
+                            <th style="text-align:center; vertical-align:middle;">Sale Price</th>
                             <th style="text-align:center; vertical-align:middle;">Quantity</th>
-                            <th style="text-align:center; vertical-align:middle;">Unit Cost</th>
-                            <th style="text-align:center; vertical-align:middle;">Tax</th>
                             <th style="text-align:center; vertical-align:middle;">Subtotal</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @php
+                            $totalItemQuantity = 0;
+                        @endphp
                         @forelse ($return_details->product_return_item as $item)
                             <tr>
-                                <td style="text-align:center; width:25px;">1</td>
+                                <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    {{ $item->product_return_id }} - {{ $item->product->name }}
+                                    {{ $item->product->name }} - ({{ $item->product_sku }})
                                 </td>
                                 <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                                <td style="text-align:center; width:80px; ">12 (Pcs)</td>
-                                <td style="width: 100px; text-align:right; vertical-align:middle;">780.00</td>
-                                <td style="width: 80px; text-align:right; vertical-align:middle;"> 0.00</td>
-                                <td style="width:100px; text-align:right; vertical-align:middle;">9,360.00</td>
+                                <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->cost_price }}
+                                </td>
+                                <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_price }}
+                                </td>
+                                <td style="width: 80px; text-align:right; vertical-align:middle;">
+                                    {{ $item->unit_discount }}</td>
+                                <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td>
+                                <td style="width:80px; text-align:center; ">{{ $item->quantity }}</td>
+                                <td style="width:100px; text-align:right; vertical-align:middle;">
+                                    {{ $item->total_amount }}</td>
                             </tr>
+                            @php
+                                $totalItemQuantity += $item->quantity;
+                            @endphp
                         @empty
-
                         @endforelse
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="4" style="text-align:right;">Total (BDT)
-                            </td>
-                            <td style="text-align:right;">
-                                0.00
-                            </td>
-                            <td style="text-align:right;">
-                                162,710.00
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount (BDT)
-                            </td>
-                            <td style="text-align:right; font-weight:bold;">162,710.00</td>
+                            <td colspan="6" style="text-align:right; font-weight:bold;">Total: </td>
+                            <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
+                            <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
                         </tr>
                     </tfoot>
                 </table>
