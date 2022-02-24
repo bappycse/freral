@@ -31,11 +31,6 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
         if ($request->session()->has('product')) {
@@ -50,12 +45,6 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.add', compact('warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
 
@@ -77,7 +66,7 @@ class PurchaseController extends Controller
                 'previous_average_cost' => $product['ave_cost_price'],
                 'quantity' => intval($product['quantity']),
                 'total_cost' => ($product['price']) * $product['quantity'],
-                'status' =>1,
+                'status' => 1,
             ];
             array_push($purchase_items, $product_item);
         }
@@ -132,7 +121,7 @@ class PurchaseController extends Controller
                 ->where('product_id', $item['product_id'])
                 ->first();
 
-        $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
@@ -145,12 +134,6 @@ class PurchaseController extends Controller
         return redirect()->back()->with('success', 'Purchase Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -162,42 +145,53 @@ class PurchaseController extends Controller
         // return 'opps';
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        $purchase = Purchase::with('purchase_items')->first();
+        $product_details = Purchase::with(['purchase_items' => function ($q) {
+            $q->with('product');
+        }])->find($id);
         $billers = Auth::user();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
-        return view('admin.pages.purchases.edit',compact('billers','warehouses','suppliers','purchase'));
+        return view('admin.pages.purchases.edit', compact('billers', 'warehouses', 'suppliers', 'product_details'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    public function purchase_item_delete(Request $request)
+    {
+        $whereArray = array('purchase_id' => $request->purchase_id, 'product_id' => $request->product_id);
+
+        $query = DB::table('purchase_items');
+        foreach ($whereArray as $field => $value) {
+            $query->where($field, $value);
+        }
+        $query->update(['deleted_at'=>now()]);
+        ProductPrice::where('product_id',$request->product_id)
+            ->where('warehouse_id', $request->warehouseID)
+            ->decrement('quantity', $request->itemQuantity);
+            return back();
+
+    
+    }
+
     public function update(Request $request, $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        //
+
+        $purchaseItems = Purchase::with('purchase_items')->find($id);
+
+        foreach ($purchaseItems->purchase_items as $item) {
+            ProductPrice::where('product_id', $item->product_id)
+            ->where('warehouse_id', $item->warehouse_id)
+            ->decrement('quantity', $item->quantity);
+        }
+
+        $purchase = Purchase::find($id);
+        Purchase::destroy($id);
+        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
     public function expenses()
     {
@@ -327,10 +321,10 @@ class PurchaseController extends Controller
         $cart_list = $request->session()->get('cart_purchase_list');
         $data['quantity'] = 0;
         $data['amount'] = 0;
-        foreach($cart_list as $key => $value){
-            
+        foreach ($cart_list as $key => $value) {
+
             $data['quantity'] +=  $value['quantity'];
-            $data['amount'] +=  $value['quantity']*$value['price'];
+            $data['amount'] +=  $value['quantity'] * $value['price'];
         }
         return response()->json($data);
         // return $amount;

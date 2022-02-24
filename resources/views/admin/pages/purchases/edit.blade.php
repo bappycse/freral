@@ -24,7 +24,7 @@
                 <p class="introtext">Please fill in the information below. The field labels marked with * are
                     required input fields.</p>
                 @include('admin.alert_message')
-                <form action="{{ route('admin.purchase.update',$purchase->id) }}" enctype="multipart/form-data" method="post"
+                <form action="{{ route('admin.purchase.update',$product_details->id) }}" enctype="multipart/form-data" method="post"
                     onSubmit="return checkValue()">
                     @csrf
                     <div class="row">
@@ -32,7 +32,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="purchase_date">Date</label>
-                                    <input type="date" name="purchase_date" value="{{ $purchase->purchase_date }}" class="form-control input-tip "
+                                    <input type="date" name="purchase_date" value="{{ $product_details->purchase_date }}" class="form-control input-tip "
                                         id="purchase_date" data-bv-field="purchase_date" required>
                                     @error('purchase_date')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -42,7 +42,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="reference_no">Reference No</label>
-                                    <input type="text" name="reference_no" value="{{ $purchase->reference_no }}" class="form-control input-tip"
+                                    <input type="text" name="reference_no" value="{{ $product_details->reference_no }}" class="form-control input-tip"
                                         id="reference_no" required>
                                     @error('reference_no')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -82,7 +82,7 @@
                                                     @else
                                                         <option value="">Select Warehouse</option>
                                                         @foreach ($warehouses as $wlitem)
-                                                            <option value="{{ $wlitem->id }}" {{$purchase->warehouse_id == $wlitem->id  ? 'selected' : ''}}>{{ $wlitem->name }}
+                                                            <option value="{{ $wlitem->id }}" {{$product_details->warehouse_id == $wlitem->id  ? 'selected' : ''}}>{{ $wlitem->name }}
                                                             </option>
                                                         @endforeach
                                                     @endif
@@ -112,7 +112,7 @@
                                                             <option value="">Select Supplier
                                                             </option>
                                                             @foreach ($suppliers as $item)
-                                                                <option value="{{ $item->id }}" {{$purchase->supplier_id == $item->id  ? 'selected' : ''}}>
+                                                                <option value="{{ $item->id }}" {{$product_details->supplier_id == $item->id  ? 'selected' : ''}}>
                                                                     {{ $item->name }}
                                                                 </option>
                                                             @endforeach
@@ -194,6 +194,22 @@
                                                 </tr>
                                             </thead>
                                             <tbody class="ui-sortable">
+                                                @forelse ($product_details->purchase_items as $item)
+                                                <tr id="row_id_{{ $item->id }}">
+                                                    <th class="col-md-4"> {{  $item->product->name }}<br> <strong>SKU: {{  $item->product->sku }} </strong> <small></small></th>
+                                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_" value="" class="form-control"></th>
+                                                    <th class="col-md-1">{{  $item->purchase_cost }}</th>
+                                                    <th class="col-md-1"><input type="number" id="net_price_" name="net_price" onKeyup="count_purchase_total()" onchange="count_purchase_total()"  value="{{  $item->purchase_cost }}" class="form-control"  ></th>
+                                                    <th class="col-md-1"><input type="number" name="quantity" value="{{  $item->quantity }}" min="0" onKeyup="count_purchase_total()" onchange="count_purchase_total()" id="quantity_" class="form-control" ></th>
+                                
+                                                    <th id="subTotal_">{{  $item->purchase_cost * $item->quantity }}</th>
+                                                    <th style="width: 30px !important; text-align: center;">
+                                                        <i class="fa fa-trash-o" onClick=" confirm('Are you sure you want to delete this record?'); delete_purech_items({{ $item->purchase_id}},{{$item->product_id }},{{ $item->quantity }},{{ $item->warehouse_id }}, {{ $item->id }})" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                    </th>
+                                                    </tr>
+                                                @empty
+                                                    
+                                                @endforelse
                                                 @php
                                                     
                                                     $pr = 0;
@@ -322,9 +338,9 @@
                                 <div class="form-group">
                                     <label for="payment_status">Payment Status</label>
                                     <select name="payment_status" required class="form-control input-tip select">
-                                        <option value="4" {{$purchase->payment_status == 4 ? 'selected' : ''}}>Paid</option>
-                                        <option value="1" {{$purchase->payment_status == 1 ? 'selected' : ''}}>Pending</option>
-                                        <option value="2" {{$purchase->payment_status == 2 ? 'selected' : ''}}>Due</option>
+                                        <option value="4" {{$product_details->payment_status == 4 ? 'selected' : ''}}>Paid</option>
+                                        <option value="1" {{$product_details->payment_status == 1 ? 'selected' : ''}}>Pending</option>
+                                        <option value="2" {{$product_details->payment_status == 2 ? 'selected' : ''}}>Due</option>
 
                                     </select>
 
@@ -356,14 +372,14 @@
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label for="due">Due Amount</label>
-                                    <input type="text" name="due" id="due" value="{{ $purchase->due }}" class="form-control">
+                                    <input type="text" name="due" id="due" value="{{ $product_details->due }}" class="form-control">
 
                                 </div>
                             </div>
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label for="due_date">Due Date</label>
-                                    <input type="date" name="due_date" id="due_date" value="{{ $purchase->purchase_date }}" class="form-control">
+                                    <input type="date" name="due_date" id="due_date" value="{{ $product_details->purchase_date }}" class="form-control">
 
                                 </div>
                             </div>
@@ -374,7 +390,7 @@
                             <div class="col-sm-4">
                                 <div class="form-group">
                                     <label for="payment_term">Payment Term</label>
-                                    <input type="text" name="payment_term" value="{{ $purchase->payment_term }}" class="form-control tip"
+                                    <input type="text" name="payment_term" value="{{ $product_details->payment_term }}" class="form-control tip"
                                         data-trigger="focus" data-placement="top" title=""
                                         data-original-title="Please type the number of days (integer) only">
 
@@ -386,19 +402,19 @@
                                     <div>
                                         <select name="payment_gateway" id="payment_gateway" class="form-control"
                                             onChange="paymentGateway('payment_gateway','transation_id')">
-                                            <option value="cash" {{$purchase->payment_gateway == 'cash' ? 'selected' : ''}}>Cash</option>
-                                            <option value="check" {{$purchase->payment_gateway == 'check' ? 'selected' : ''}}>Check</option>
-                                            <option value="bkash" {{$purchase->payment_gateway == 'bkash' ? 'selected' : ''}}>Bkash</option>
-                                            <option value="nagad" {{$purchase->payment_gateway == 'nagad' ? 'selected' : ''}}>Nagad</option>
-                                            <option value="rocket" {{$purchase->payment_gateway == 'rocket' ? 'selected' : ''}}>Rocket</option>
+                                            <option value="cash" {{$product_details->payment_gateway == 'cash' ? 'selected' : ''}}>Cash</option>
+                                            <option value="check" {{$product_details->payment_gateway == 'check' ? 'selected' : ''}}>Check</option>
+                                            <option value="bkash" {{$product_details->payment_gateway == 'bkash' ? 'selected' : ''}}>Bkash</option>
+                                            <option value="nagad" {{$product_details->payment_gateway == 'nagad' ? 'selected' : ''}}>Nagad</option>
+                                            <option value="rocket" {{$product_details->payment_gateway == 'rocket' ? 'selected' : ''}}>Rocket</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <label for=""> &nbsp; &nbsp; &nbsp;</label>
-                                @if ($purchase->payment_gateway != 'cash')
-                                <input type=text name=transaction_id class="form-control" value="{{ $purchase->transaction_id }}" required>
+                                @if ($product_details->payment_gateway != 'cash')
+                                <input type=text name=transaction_id class="form-control" value="{{ $product_details->transaction_id }}" required>
                                 @endif
                                 {{-- <span id="transation_id">
                                 </span> --}}
@@ -407,7 +423,7 @@
                                 <div class="form-group">
                                     <label for="note">Purchase Note</label>
                                     <div>
-                                        <textarea name="note" cols="20" rows="10" class="form-control">{{ $purchase->note }}</textarea>
+                                        <textarea name="note" cols="20" rows="10" class="form-control">{{ $product_details->note }}</textarea>
                                     </div>
 
                                 </div>
@@ -717,46 +733,51 @@
         }
     }
 
-    function delete_purech_items(id) {
+    function delete_purech_items(purchase_id,product_id,itemQuantity,warehouseID,itemID) {
         $.ajax({
             type: "get",
-            url: '{{ URL::route('admin.purchase_cart_product_delete') }}',
+            url: '{{ URL::route('admin.purchase_item_delete') }}',
             data: {
-                product_id: id,
+                product_id: product_id,
+                purchase_id: purchase_id,
+                itemQuantity: itemQuantity,
+                warehouseID: warehouseID,
             },
             success: function(response) {
-                $('.ui-sortable').html('');
-                var total_qty = 0;
-                var total_product_price = 0;
-                $.each(response, function(key, value) {
+                // $('.ui-sortable').html('');
+                // var total_qty = 0;
+                // var total_product_price = 0;
+                // $.each(response, function(key, value) {
 
-                    var sub_total = value.price * value.quantity;
-                    $('.ui-sortable').prepend(`<tr>
-                        <th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
-                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
-                        <th class="col-md-1">${value.ave_cost_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
+                //     var sub_total = value.price * value.quantity;
+                //     $('.ui-sortable').prepend(`<tr>
+                //         <th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
+                //         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
+                //         <th class="col-md-1">${value.ave_cost_price}</th>
+                //         <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
+                //         <th class="col-md-1"><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
     
-                        <th id="subTotal_${value.product_id}">${sub_total}</th>
-                        <th style="width: 30px !important; text-align: center;">
-                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                        </th>
-                    </tr>`);
+                //         <th id="subTotal_${value.product_id}">${sub_total}</th>
+                //         <th style="width: 30px !important; text-align: center;">
+                //             <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                //         </th>
+                //     </tr>`);
 
-                    total_qty = total_qty + value.quantity;
-                    total_product_price = total_product_price + value.price;
+                //     total_qty = total_qty + value.quantity;
+                //     total_product_price = total_product_price + value.price;
 
-                });
-                $("#total_purchase_qty").html(total_qty);
-                $("#total_purchase_price").html(total_product_price);
+                // });
+                // $("#total_purchase_qty").html(total_qty);
+                // $("#total_purchase_price").html(total_product_price);
 
-                get_cart_total_amount_quantity();
+                // get_cart_total_amount_quantity();
             },
             dataType: 'json',
             maxResults: 10,
             delay: 100
         });
+        $("#row_id_"+itemID+"").remove();
+        // window.location.reload();
     }
 
     function set_null() {
