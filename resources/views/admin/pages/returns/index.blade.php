@@ -36,7 +36,7 @@
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
                             </li>
                             <li class="divider"></li>
-                           
+
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -48,12 +48,10 @@
                             <li class="divider"></li>
                             <li><a href="#"><i class="fa fa-building"></i>Azan
                                     Wholesale</a></li>
-                            <li><a href="#"><i
-                                        class="fa fa-building"></i>Eurasia Supplies</a></li>
+                            <li><a href="#"><i class="fa fa-building"></i>Eurasia Supplies</a></li>
                             <li><a href="#"><i class="fa fa-building"></i>Shop
                                     Eurasia Supplies</a></li>
-                            <li><a href="#"><i
-                                        class="fa fa-building"></i>Eurasia SKS Shop</a></li>
+                            <li><a href="#"><i class="fa fa-building"></i>Eurasia SKS Shop</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -77,13 +75,14 @@
                                         </option>
                                     </select>
                                 </th>
-                                
+
                                 <th style="width: 15%">
                                     <select name="column_name" id="column_name" class="form-control">
                                         <option value="return_date" {{ $column_name == 'return_date' ? 'selected' : '' }}>
                                             Return Date
                                         </option>
-                                        <option value="order_id" {{ $column_name == 'order_id' ? 'selected' : '' }}>Order Id
+                                        <option value="order_id" {{ $column_name == 'order_id' ? 'selected' : '' }}>Order
+                                            Id
                                         </option>
                                     </select>
                                 </th>
@@ -134,6 +133,7 @@
                                             </th>
                                             <th></th>
                                             <th></th>
+                                            <th></th>
                                             <th style="width:80px; text-align:center;" rowspan="1" colspan="1">Actions</th>
                                         </tr>
                                     </tfoot>
@@ -144,11 +144,11 @@
                                                 <td>{{ $return->return_date }}</td>
                                                 <td>
                                                     @php
-                                                    $extrastr = $return->order_id;
-                                                    if (strlen($return->order_id) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($return->order_id)));
-                                                } @endphp
-                                                ORD-{{ date('Ymd', strtotime($return->order->order_date)) . '-' . $extrastr . $return->order_id }}
+                                                        $extrastr = $return->order_id;
+                                                        if (strlen($return->order_id) < 6) {
+                                                            $extrastr = substr('000000', 0, floor(6 - strlen($return->order_id)));
+                                                    } @endphp
+                                                    ORD-{{ date('Ymd', strtotime($return->order->order_date)) . '-' . $extrastr . $return->order_id }}
                                                 </td>
                                                 <td class="">
                                                     @if ($return->user)
@@ -161,7 +161,8 @@
                                                     <div class="text-right">{{ $return->return_note }}</div>
                                                 </td>
                                                 <td class="">{{ $return->reson_for_cancellation }}</td>
-                                                <td class="text-right"><strong>{{ $return->total_amount }}</strong></td>
+                                                <td class="text-right"><strong>{{ $return->total_amount }}</strong>
+                                                </td>
                                                 <td class="">
                                                     <div class="text-center">
 
@@ -170,22 +171,25 @@
                                                             data-original-title="Return Details">
                                                             <i class="fa fa-file-text-o"></i>
                                                         </a>
-                                                        <a href="#"
-                                                            class="tip" title=""
-                                                            data-original-title="Edit Return">
-                                                            <i class="fa fa-edit"></i>
-                                                        </a>
-                                                        <a href="#" class="tip po" title=""
-                                                            data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/returns/delete/246'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                            rel="popover" data-original-title="Delete Return">
+                                                        <a href="#" class="tip" title=""
+                                                            data-original-title="Delete Return" onclick="
+                                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                                            if(result){
+                                                                            event.preventDefault();
+                                                                            document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                            }">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
+                                                        <form method="POST" id="delete-form-{{ $return->id }}"
+                                                            action="{{ route('admin.returns.destroy', [$return->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
                                                     </div>
                                                 </td>
 
                                             </tr>
                                         @empty
-
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -196,6 +200,4 @@
                 </div>
             </div>
         </div>
-
     @endsection
-

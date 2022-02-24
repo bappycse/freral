@@ -138,7 +138,15 @@ class ReturnController extends Controller
 
     public function destroy($id)
     {
-        //
+        $returnItems = ProductReturn::with('product_return_item')->find($id);
+
+        foreach ($returnItems->product_return_item as $item) {
+            ProductPrice::where('product_id', $item->product_id)
+            ->where('warehouse_id', $item->warehouse_id)
+            ->decrement('quantity', $item->quantity);
+        }
+
+        
     }
 
 
