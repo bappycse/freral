@@ -120,7 +120,6 @@
                                 </thead>
 
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-
                                     @forelse ($purchases as $purchase)
                                         <tr>
                                             <td class=" sorting_1">{{ $purchase->purchase_date }}</td>
@@ -255,6 +254,11 @@
                                             </td>
                                         </tr>
                                         @empty
+                                        <tr>
+                                            <td class="text-center">
+                                                No Data Available
+                                            </td>
+                                        </tr>
                                         @endforelse
                                     </tbody>
                                 </table>
