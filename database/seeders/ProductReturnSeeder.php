@@ -16,14 +16,13 @@ class ProductReturnSeeder extends Seeder
     public function run()
     {
         DB::table('product_returns')->insert([
+            'order_id' =>1,
             'customer_id' =>1,
             'biller_id' =>1,
             'warehouse_id' =>1,
             'product_return_publish'=>1,
             
             'total_amount' =>1024,
-           
-            'return_note' =>1,
             'return_date' =>'2022-01-03',
 
             'created_by' => 1,
@@ -31,14 +30,13 @@ class ProductReturnSeeder extends Seeder
         ]);
 
         DB::table('product_returns')->insert([
+            'order_id' =>2,
             'customer_id' =>1,
             'biller_id' =>1,
             'warehouse_id' =>1,
             'product_return_publish'=>1,
            
             'total_amount' =>1024,
-            
-            'return_note' =>1,
             'return_date' =>'2022-01-03',
 
           
@@ -47,14 +45,13 @@ class ProductReturnSeeder extends Seeder
         ]);
 
         DB::table('product_returns')->insert([
+            'order_id' =>3,
             'customer_id' =>1,
             'biller_id' =>1,
             'warehouse_id' =>1,
             'product_return_publish'=>1,
            
             'total_amount' =>1024,
-            
-            'return_note' =>1,
             'return_date' =>'2022-01-03',
 
             'created_by' => 1,

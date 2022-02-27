@@ -31,14 +31,14 @@ class ProductReturnItemSeeder extends Seeder
             'unit_price' =>150,
             'unit_discount' =>5,
             'price' =>145,
-            'quantity' =>5,
+            'quantity' =>3,
             'total_discount' =>25,
             'total_amount' =>725,
         ]);
 
         DB::table('product_return_items')->insert([
-            'product_return_id' =>1,
-            'product_id' =>1,
+            'product_return_id' =>2,
+            'product_id' =>9,
             'customer_id' =>2,
             'warehouse_id' =>1,
             'brand_id' =>1,
@@ -53,14 +53,14 @@ class ProductReturnItemSeeder extends Seeder
             'unit_price' =>150,
             'unit_discount' =>5,
             'price' =>145,
-            'quantity' =>5,
+            'quantity' =>2,
             'total_discount' =>25,
             'total_amount' =>725,
         ]);
 
         DB::table('product_return_items')->insert([
-            'product_return_id' =>1,
-            'product_id' =>1,
+            'product_return_id' =>3,
+            'product_id' =>13,
             'customer_id' =>1,
             'warehouse_id' =>1,
             'brand_id' =>1,

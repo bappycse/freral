@@ -59,53 +59,20 @@
                                 <div class="clearfix"></div>
                                 <div class="col-md-12">
                                     <div class="panel panel-warning">
-                                        <div class="panel-heading">Please select these before adding any product</div>
+                                        <div class="panel-heading"></div>
                                         <div class="panel-body" style="padding: 5px;">
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <input type="text" class="form-control" id="warehouseID" value="" readonly>
-                                                    <select name="warehouse_id" id="warehouse_id"
-                                                        class="form-control">
-
-                                                        <option value="">Select Warehouse</option>
-
-                                                    </select>
-
+                                                    
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <input type="text" class="form-control" id="customerID" value="" readonly>
-                                                    <div class="input-group">
-                                                        <select name="customer_id" id="customer_id"
-                                                            class="form-control">
-
-                                                            <option value="">Select Customer</option>
-
-                                                        </select>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 8px; border-left: 0;">
-                                                            <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                            <a href="" id="add-customer" class="external"
-                                                                data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                    </div>
+                                                    
                                                     @error('customer_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -325,13 +292,6 @@
                         } else {
                             $('#tbody').html(response.html);
 
-                            var htW =
-                                `<option value="${response.data.warehouseId}" selected>${response.data.warehouseName}</option>`;
-                            var htC =
-                                `<option value="${response.data.customerId}" selected>${response.data.customerName}</option>`;
-
-                            $('#warehouse_id').html(htW);
-                            $('#customer_id').html(htC);
 
                             $('#warehouseID').val(response.data.warehouseName);
                             $('#customerID').val(response.data.customerName);
