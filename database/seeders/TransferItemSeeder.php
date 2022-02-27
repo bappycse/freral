@@ -21,10 +21,7 @@ class TransferItemSeeder extends Seeder
             'warehouse_id'=>1,
             'to_warehouse_id'=>2,
             'quantity_balance'=>50,
-            'unit_quantity'=>20,
-            'status'=>1,
-            'updated_by'=>1,
-            'created_by'=>1,
+            'unit_quantity'=>5
         ]);
         DB::table('transfer_items')->insert([
             'transfer_id'=>1,
@@ -33,10 +30,7 @@ class TransferItemSeeder extends Seeder
             'warehouse_id'=>1,
             'to_warehouse_id'=>2,
             'quantity_balance'=>50,
-            'unit_quantity'=>20,
-            'status'=>1,
-            'updated_by'=>1,
-            'created_by'=>1,
+            'unit_quantity'=>5
         ]);
         DB::table('transfer_items')->insert([
             'transfer_id'=>2,
@@ -45,10 +39,7 @@ class TransferItemSeeder extends Seeder
             'warehouse_id'=>1,
             'to_warehouse_id'=>2,
             'quantity_balance'=>50,
-            'unit_quantity'=>20,
-            'status'=>1,
-            'updated_by'=>1,
-            'created_by'=>1,
+            'unit_quantity'=>5
         ]);
         DB::table('transfer_items')->insert([
             'transfer_id'=>2,
@@ -57,10 +48,7 @@ class TransferItemSeeder extends Seeder
             'warehouse_id'=>1,
             'to_warehouse_id'=>2,
             'quantity_balance'=>50,
-            'unit_quantity'=>20,
-            'status'=>1,
-            'updated_by'=>1,
-            'created_by'=>1,
+            'unit_quantity'=>5
         ]);
     }
 }

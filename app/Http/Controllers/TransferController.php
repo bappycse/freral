@@ -158,9 +158,9 @@ class TransferController extends Controller
      * @param  \App\Models\Transfer  $transfer
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Transfer $transfer)
+    public function destroy($id)
     {
-        //
+        
     }
 
     public function transfer_details(Request $request)

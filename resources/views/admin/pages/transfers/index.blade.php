@@ -26,7 +26,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{route('admin.transfer.create')}}">
+                                <a href="{{ route('admin.transfer.create') }}">
                                     <i class="fa fa-plus-circle"></i> Add Transfer</a>
                             </li>
                             <li>
@@ -61,14 +61,12 @@
                                 aria-describedby="TOData_info">
                                 <thead>
                                     <tr class="active" role="row">
+                                        <th style="width: 145px;">Transfer ID</th>
                                         <th style="width: 145px;">Date</th>
                                         <th style="width: 153px;">Reference No</th>
                                         <th style="width: 154px;">Warehouse (From)</th>
                                         <th style="width: 155px;">Warehouse (To)</th>
                                         <th style="width: 145px;">Quantity</th>
-                                        <th style="width: 42px;">Status</th>
-                                        <th style="min-width: 30px; width: 18px; text-align: center;"><i
-                                                class="fa fa-chain"></i></th>
                                         <th style="width: 50px;">Actions</th>
                                     </tr>
 
@@ -77,21 +75,24 @@
                                 </tfoot>
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
-
                                         <tr class="transfer_link" id="1741">
-                                            <td>{{ $transfer->created_at }}</td>
-                                            <td>{{ $transfer->reference_no }}</td>
-                                            <td>{{ $transfer->warehouse->name}}</td>
-                                            <td>{{ $transfer->toWarehouse->name}}</td>
-                                            <td>
-                                                <div class="text-right">{{ $transfer->transfer_items[0]->unit_quantity }}</div>
+                                            <td class="text-center">
+                                                @php
+                                                    $extrastr = $transfer->id;
+                                                    if (strlen($transfer->id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($transfer->id)));
+                                                    }
+                                                @endphp
+                                                TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
                                             </td>
-                                            <td class="">
-                                                <div class="text-center"><span
-                                                        class="row_status label label-success">{{ $transfer->status }}</span>
-                                                </div>
+                                            <td class="text-center">{{ $transfer->date }}</td>
+                                            <td class="text-center">{{ $transfer->reference_no }}</td>
+                                            <td class="text-center">{{ ucfirst($transfer->warehouse->name) }}</td>
+                                            <td class="text-center">{{ ucfirst($transfer->toWarehouse->name) }}</td>
+                                            <td class="text-center">
+                                                <div class="text-right">
+                                                    {{ $transfer->quantity }}</div>
                                             </td>
-                                            <td class=""></td>
                                             <td class="">
                                                 <div class="text-center">
                                                     <div class="btn-group text-left">
@@ -100,9 +101,11 @@
                                                             data-toggle="dropdown">Actions <span
                                                                 class="caret"></span></button>
                                                         <ul class="dropdown-menu pull-right" role="menu">
-                                                            <li><a href="{{ route('admin.transfer.show',$transfer->id) }}" ><i class="fa fa-file-text-o"></i> Transfer Details</a>
+                                                            <li><a
+                                                                    href="{{ route('admin.transfer.show', $transfer->id) }}"><i
+                                                                        class="fa fa-file-text-o"></i> Transfer Details</a>
                                                             </li>
-                                                            <li><a href="#"><i class="fa fa-edit"></i> Edit Transfer</a>
+                                                            <li><a href="{{ route('admin.transfer.show', $transfer->id) }}"><i class="fa fa-edit"></i> Edit Transfer</a>
                                                             </li>
                                                             <li><a href="#"><i class="fa fa-file-pdf-o"></i> Download as
                                                                     PDF</a></li>
@@ -110,11 +113,23 @@
                                                                         class="fa fa-envelope"></i> Email Transfer</a></li>
                                                             <li><a href="#"><i class="fa fa-print"></i> Print
                                                                     Barcodes</a></li>
-                                                            <li><a href="#" class="tip po" title=""
-                                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' id='a__1741' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                    rel="popover"
-                                                                    data-original-title="<b>Delete Transfer</b>"><i
-                                                                        class="fa fa-trash-o"></i> Delete Transfer</a></li>
+                                                            <li>
+                                                                <a href="#" class="tip" title=""
+                                                                    data-original-title="Delete Transfer" onclick="
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $transfer->id }}').submit();
+                                                                                    }">
+                                                                    <i class="fa fa-trash-o"></i>Delete Transfer
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $transfer->id }}"
+                                                                    action="{{ route('admin.transfer.destroy', [$transfer->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+
+                                                            </li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -291,44 +306,6 @@
                     </div>
                 </div>
             </div> --}}
-        @endsection
-        @push('scripts')
-            <script>
-                $(document).ready(function() {
-                    var table = $('#example').DataTable({
-                        responsive: true
-                    });
-
-                    // new $.fn.dataTable.FixedHeader(table);
-                });
-            </script>
-            <script>
-                (jQuery);
-                $.extend(true, $.fn.dataTable.defaults, {
-                    "oLanguage": {
-                        "sEmptyTable": "No data available in table",
-                        "sInfo": "Showing _START_ to _END_ of _TOTAL_ entries",
-                        "sInfoEmpty": "Showing 0 to 0 of 0 entries",
-                        "sInfoFiltered": "(filtered from _MAX_ total entries)",
-                        "sInfoPostFix": "",
-                        "sInfoThousands": ",",
-                        "sLengthMenu": "Show _MENU_ ",
-                        "sLoadingRecords": "Loading...",
-                        "sProcessing": "Processing...",
-                        "sSearch": "Search",
-                        "sZeroRecords": "No matching records found",
-                        "oAria": {
-                            "sSortAscending": ": activate to sort column ascending",
-                            "sSortDescending": ": activate to sort column descending"
-                        },
-                        "oPaginate": {
-                            "sFirst": "<< First",
-                            "sLast": "Last >>",
-                            "sNext": "Next >",
-                            "sPrevious": "< Previous"
-                        }
-                    }
-                });
-                // $.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
-            </script>
-        @endpush
+        </div>
+    </div>
+@endsection
