@@ -47,21 +47,10 @@ class SaleController extends Controller
     }
 
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         // return $request->all();
@@ -131,7 +120,7 @@ class SaleController extends Controller
             'name' => $customer->name,
             'phone' => $customer->phone,
             'email' => $customer->email,
-            'address' =>$customer->address,
+            'address' => $customer->address,
 
             'company' => 'ABCD',
 
@@ -185,12 +174,51 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    public function sales_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $customer_id = $request->customer_id;
+        $cart_list = $request->session()->get('cart_product_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_product_list');
+            return 0;
+        } else {
+            $cart_product_list_pp = Session::get('cart_product_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_product_list_ar = array(
+                        "product_id" => $cart_product_list_pp[$key]['product_id'],
+                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
+                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
+                        "sku" => $cart_product_list_pp[$key]['sku'],
+                        "product_type" => $cart_product_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
+                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
+                        "name" => $cart_product_list_pp[$key]['name'],
+                        "price" => $cart_product_list_pp[$key]['price'],
+                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
+                        "quantity" => $cart_product_list_pp[$key]['quantity'],
+                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
+                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
+                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
+                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+
+                        "customer_id" => $customer_id,
+                    );
+                    $cart_product_list[] = $cart_product_list_ar;
+                }
+            }
+            $request->session()->forget('cart_product_list');
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+            return response()->json($cart_product_list);
+        }
+    }
+
     public function show($id)
     {
 
@@ -198,12 +226,6 @@ class SaleController extends Controller
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request, $id)
     {
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
@@ -259,13 +281,6 @@ class SaleController extends Controller
         return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes', 'district', 'order_district_area'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         // return $request->all();
@@ -502,7 +517,7 @@ class SaleController extends Controller
     public function customerShow(Request $request)
     {
         $result = ProductOrder::find($request->id);
-        $view = view('admin.pages.sales.customer-details',compact('result'))->render();
+        $view = view('admin.pages.sales.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 

@@ -303,7 +303,7 @@
                                                                 </th>
                                                                 <th style="width: 30px !important; text-align: center;">
                                                                     <i class="fa fa-trash-o"
-                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                        style="opacity:0.5; filter:alpha(opacity=50);"  onclick="removeRow({{ $product_id }})"></i>
                                                                 </th>
                                                             </tr>
                                                         @endforeach
@@ -683,7 +683,7 @@
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);" 
-                                    onclick="removeRow(${response.id})"><i>
+                                    onclick="removeRow(${response.product_id})"><i>
                                     </th>
                             </tr>`);
                             } else {
@@ -701,7 +701,63 @@
         });
 
         function removeRow(id) {
-           console.log(id);
+            console.log(id);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.sales_cart_product_delete') }}',
+                data: {
+                    product_id: id,
+                },
+                success: function(response) {
+                    $('.ui-sortable').html('');
+                        if (response == 0) {
+                            alert('ok');
+                        } else {
+                            $('#cart_quantity').val(1);
+                            var unit_price = response.price;
+                            var offer_price = response.offer_price;
+                            var quantity = response.quantity;
+                            var tax_rate = response.tax_rate;
+
+                            var offer_start_date = Date.parse(response.offer_start_date);
+                            var offer_end_date = Date.parse(response.offer_end_date);
+
+                            if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                offer_end_date >=
+                                Date.now()) {
+                                var discount = unit_price - offer_price;
+                                var sale_price = offer_price;
+                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price + tax_value;
+                            } else {
+                                var sale_price = unit_price;
+                                var discount = 0;
+                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price + tax_value;
+                            }
+                            console.log(response);
+                            $.each(response, function(key, value) {
+                                $('.ui-sortable').prepend(`<tr>
+                                    <th class="col-md-4">${value.name}</th>
+                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.id}" value="" class="form-control"></th>
+                                    <th class="col-md-1">${unit_price}</th>
+                                    <th class="col-md-1"><input type="number" id="net_price_${value.id}" name="net_price" value="${value.sale_price}" class="form-control"  ></th>
+                                    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.sale_price},${value.id},${value.warehouse_id})" onchange="maxMumQuentityCheck(${value.sale_price},${value.id},${value.warehouse_id})" id="quantity_${value.id}" class="form-control" ></th>
+                                    <th class="col-md-1" id="discount_${value.id}">${value.discount}</th>
+                                    <th class="col-md-1" id="tax_${value.id}">${value.tax_value}(${value.tax_rate})</th>
+                                    <th id="subTotal_${value.id}">${value.sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o"
+                                    style="opacity:0.5; filter:alpha(opacity=50);"><i>
+                                    </th>
+                            </tr>`);
+                            });
+                        }
+                    },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
         }
 
         function maxMumQuentityCheck(salePrice, id, warehouse_id) {
