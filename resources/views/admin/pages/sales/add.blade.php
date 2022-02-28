@@ -161,7 +161,8 @@
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
                                                 <input type="text" name="add_item" value=""
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="on">
+                                                    placeholder="Please add products to order list" autocomplete="on"
+                                                    onclick="set_null();">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -461,7 +462,7 @@
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                         id="sale_note" dir="ltr">
-                                            </textarea>
+                                                </textarea>
                                                 </div>
 
                                             </div>
@@ -670,7 +671,7 @@
                                 var sub_total = sale_price + tax_value;
                             }
                             if (response.quantity > 0) {
-                                $('.ui-sortable').prepend(`<tr>
+                                $('.ui-sortable').prepend(`<tr id="rowID_${response.id}">
                                     <th class="col-md-4">${response.name}</th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                     <th class="col-md-1">${unit_price}</th>
@@ -681,11 +682,12 @@
                                     <th id="subTotal_${response.id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
-                                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                    style="opacity:0.5; filter:alpha(opacity=50);" 
+                                    onclick="removeRow(${response.id})"><i>
                                     </th>
-                              </tr>`);
+                            </tr>`);
                             } else {
-                                alert('Quantity Not Avialable');
+                                console.log('No Data Found');
                             }
 
                         }
@@ -698,6 +700,9 @@
             }
         });
 
+        function removeRow(id) {
+           console.log(id);
+        }
 
         function maxMumQuentityCheck(salePrice, id, warehouse_id) {
             var max = parseInt($("#quantity_" + id + "").attr('max'));
@@ -764,6 +769,10 @@
                 alert('Select Mimimum One Product in the cart');
                 return false;
             }
+        }
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
         }
     </script>
 @endpush
