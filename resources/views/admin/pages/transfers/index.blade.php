@@ -125,7 +125,7 @@
                                                                 </a>
                                                                 <form method="POST" id="delete-form-{{ $transfer->id }}"
                                                                     action="{{ route('admin.transfer.destroy', [$transfer->id]) }}">
-                                                                    {{ csrf_field() }}
+                                                                    @csrf
                                                                     <input type="hidden" name="_method" value="DELETE">
                                                                 </form>
 

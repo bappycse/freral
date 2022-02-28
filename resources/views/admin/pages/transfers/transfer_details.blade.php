@@ -66,9 +66,16 @@
                     <tbody>
                         @forelse ($transfer_details->transfer_items as $item)
                             <tr>
-                                <td style="text-align:center; width:25px;">1</td>
+                                <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    {{ $item->transfer_id }} - {{ $item->product->name }}
+                                    @php
+                                        $extrastr = $transfer_details->id;
+                                        if (strlen($transfer_details->id) < 6) {
+                                            $extrastr = substr('000000', 0, floor(6 - strlen($transfer_details->id)));
+                                        }
+                                    @endphp
+                                    TRF-{{ date('Ymd', strtotime($transfer_details->date)) . '-' . $extrastr . $transfer_details->id }}
+                                     - {{ $item->product->name }}
                                 </td>
                                 <td style="text-align:right; width:80px; ">{{ $item->unit_quantity }}</td>
                             </tr>
@@ -138,4 +145,3 @@
         </div>
     </div>
 @endsection
-
