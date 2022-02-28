@@ -44,19 +44,7 @@ class ProductReturnSeeder extends Seeder
             'updated_by' => 1,
         ]);
 
-        DB::table('product_returns')->insert([
-            'order_id' =>3,
-            'customer_id' =>1,
-            'biller_id' =>1,
-            'warehouse_id' =>1,
-            'product_return_publish'=>1,
-           
-            'total_amount' =>1024,
-            'return_date' =>'2022-01-03',
-
-            'created_by' => 1,
-            'updated_by' => 1,
-        ]);
+        
     }
 
 }

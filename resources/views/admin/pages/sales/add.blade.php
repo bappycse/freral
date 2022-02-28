@@ -461,7 +461,7 @@
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                         id="sale_note" dir="ltr">
-                                            </textarea>
+                                                            </textarea>
                                                 </div>
 
                                             </div>
@@ -643,10 +643,9 @@
                         customer_id: customer_id,
                     },
                     success: function(response) {
-                        // alert(response);
-                        if (response == 0) {
-                            alert('ok');
-                        } else {
+                        console.log(response);
+                        if (response) {
+                        
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -669,9 +668,17 @@
                                 var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price + tax_value;
                             }
-                            if (response.quantity > 0) {
-                                $('.ui-sortable').prepend(`<tr>
-                                    <th class="col-md-4">${response.name}</th>
+                            
+                            var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.id + '').val();
+                                oldQty ++;
+                                $('#quantity_' + response.id + '').val(oldQty);
+                            } else {
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.id}">
+                                    <th class="col-md-4">${response.name}
+                                    <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.id}" value="${response.id}">
+                                    </th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                     <th class="col-md-1">${unit_price}</th>
                                     <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
@@ -683,11 +690,11 @@
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                     </th>
-                              </tr>`);
-                            } else {
-                                alert('Quantity Not Avialable');
+                                </tr>`);
                             }
 
+                        } else {
+                            alert('product not response!');
                         }
                     },
                     dataType: 'json',

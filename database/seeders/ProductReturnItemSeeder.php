@@ -59,7 +59,7 @@ class ProductReturnItemSeeder extends Seeder
         ]);
 
         DB::table('product_return_items')->insert([
-            'product_return_id' =>3,
+            'product_return_id' =>2,
             'product_id' =>13,
             'customer_id' =>1,
             'warehouse_id' =>1,
