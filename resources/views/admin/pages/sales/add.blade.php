@@ -306,7 +306,6 @@
                                                                 </th>
                                                             </tr>
                                                         @endforeach
-
                                                     @else
                                                         @php
                                                             
@@ -462,7 +461,7 @@
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                         id="sale_note" dir="ltr">
-                                        </textarea>
+                                            </textarea>
                                                 </div>
 
                                             </div>
@@ -559,13 +558,13 @@
                                     <label data-error="wrong" data-success="right" for="address">Address</label>
                                     <input type="text" name="address" id="address" Class="form-control validate" required>
                                 </div>
-                               
+
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Postal Code</label>
                                     <input type="text" name="" class="form-control validate">
                                 </div>
-                               
-                                
+
+
 
                             </div>
                             <div class="modal-footer">
@@ -593,19 +592,28 @@
 
             minLength: 2,
             source: function(request, response) {
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product') }}',
-                    data: {
-                        term: request.term
-                    },
-                    success: response,
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                if (warehouse_id == '') {
 
+                    alert('Please Select Warehouse');
 
+                } else if (customer_id == '') {
+
+                    alert('Please Select Customer');
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product') }}',
+                        data: {
+                            term: request.term
+                        },
+                        success: response,
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             },
 
             // response: function(event, ui){
@@ -661,21 +669,25 @@
                                 var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price + tax_value;
                             }
-                            $('.ui-sortable').prepend(` <tr>
-                        <th class="col-md-4">${response.name}</th>
-                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                        <th class="col-md-1">${unit_price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
-                        <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                        <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
-                        <th id="subTotal_${response.id}">${sub_total}</th>
-                        <th style="width: 30px !important; text-align: center;">
-                        <i class="fa fa-trash-o"
-                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                        </th>
-                        </tr>
-                        `);
+                            if (response.quantity > 0) {
+                                $('.ui-sortable').prepend(`<tr>
+                                    <th class="col-md-4">${response.name}</th>
+                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                                    <th class="col-md-1">${unit_price}</th>
+                                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                                    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                                    <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                                    <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                                    <th id="subTotal_${response.id}">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o"
+                                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                    </th>
+                              </tr>`);
+                            } else {
+                                alert('Quantity Not Avialable');
+                            }
+
                         }
                     },
                     dataType: 'json',
