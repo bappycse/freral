@@ -142,7 +142,7 @@ class TransferController extends Controller
 
         }
         Transfer::destroy($id);
-        return redirect()->back()->with('error', 'Transfer Deleted successfully!');
+        return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
 
     }
 

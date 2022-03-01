@@ -39,7 +39,7 @@
             <div class="row">
                 <div class="col-xs-6">
                     To:<br>
-                    <h3 style="margin-top:10px;">{{ $transfer_details->warehouse->name }} ( 3 )</h3>
+                    <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->warehouse->name) }}</h3>
                     <p></p>
                     <p>Gulshan Shopping Center Gulshan Dhaka &nbsp;</p>
                     <p></p>
@@ -47,7 +47,7 @@
                 </div>
                 <div class="col-xs-6">
                     From:
-                    <h3 style="margin-top:10px;">{{ $transfer_details->toWarehouse->name }} ( 2 )</h3>
+                    <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->toWarehouse->name) }}</h3>
                     <p></p>
                     <p>DOHS Mohakhali Dhaka</p>
                     <p></p>
@@ -134,11 +134,25 @@
                     </div>
                     <div class="btn-group">
                         <a href="#" class="tip btn btn-danger bpo" title=""
+                        data-original-title="Delete Transfer" onclick="
+                                        var result = confirm('Are you sure you want to delete this record?');
+                                        if(result){
+                                        event.preventDefault();
+                                        document.getElementById('delete-form-{{ $transfer_details->id }}').submit();
+                                        }">
+                        <i class="fa fa-trash-o"></i>Delete Transfer
+                    </a>
+                    <form method="POST" id="delete-form-{{ $transfer_details->id }}"
+                        action="{{ route('admin.transfer.destroy', [$transfer_details->id]) }}">
+                        @csrf
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                        {{-- <a href="#" class="tip btn btn-danger bpo" title=""
                             data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                             data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
-                        </a>
+                        </a> --}}
                     </div>
                 </div>
             </div>

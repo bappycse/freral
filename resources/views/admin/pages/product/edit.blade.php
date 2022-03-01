@@ -855,7 +855,7 @@
                 success: function(res) {
                     // console.log(res);
                     if (res == 0) {
-                        $("#sku").val(sku);
+                        // $("#sku").val(sku);
                         $("#sku_error").html(' ');
                     } else {
 
