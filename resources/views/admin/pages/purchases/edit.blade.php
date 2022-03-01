@@ -253,19 +253,19 @@
                                                                     id="serial_no_{{ $product_id }}" value=""
                                                                     class="form-control">
                                                             </th>
-                                                            <th class="col-md-1">
+                                                            <th class="col-md-1 text-right">
                                                                 {{ $product_price }}
                                                                 <input type="hidden" name="unit_price[]"
                                                                     value="{{ $product_price }}">
                                                             </th>
-                                                            <th class="col-md-1">
+                                                            <th class="col-md-1 text-right">
                                                                 <input type="number" id="net_price_{{ $product_id }}"
                                                                     name="net_price[]" value="{{ $purchase_price }}"
                                                                     onKeyup="count_purchase_total({{ $product_id }})"
                                                                     onchange="count_purchase_total({{ $product_id }})"
                                                                     class="form-control">
                                                             </th>
-                                                            <th class="col-md-1">
+                                                            <th class="col-md-1 text-right">
                                                                 <input type="number" name="quantity"
                                                                     value="{{ $quantity }}" min="0"
                                                                     onKeyup="count_purchase_total({{ $product_id }})"
@@ -273,7 +273,7 @@
                                                                     id="quantity_{{ $product_id }}"
                                                                     class="form-control">
                                                             </th>
-                                                            <th id="subTotal_{{ $product_id }}">
+                                                            <th id="subTotal_{{ $product_id }}" class="text-right">
                                                                 {{ $prchase_total_price }}
                                                                 <input type="hidden" name="sub_total"
                                                                     value="{{ $prchase_total_price }}">
@@ -640,9 +640,9 @@
                         $('.ui-sortable').prepend(`<tr>
                     <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                    <th class="col-md-1">${price}</th>
-                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
-                    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
+                    <th class="col-md-1 text-right">${price}</th>
+                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
+                    <th class="col-md-1 text-right"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
 
                     <th id="subTotal_${response.id}">${sub_total}</th>
                     <th style="width: 30px !important; text-align: center;">
