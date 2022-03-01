@@ -147,9 +147,34 @@ class PurchaseController extends Controller
 
     public function edit(Request $request, $id)
     {
+        $request->session()->forget('cart_purchase_list');
+
         $product_details = Purchase::with(['purchase_items' => function ($q) {
             $q->with('product');
         }])->find($id);
+
+        // $cart_purchase_list = [];
+        foreach ($product_details->purchase_items as $item) {
+            // return $product;
+            $purchase_items[] = array(
+                "product_id" => $item->product_id,
+                "brand_id" => $item->product->brand_id,
+                "sku" => $item->product->sku,
+                "product_type" => $item->product->product_type,
+                "product_size_id" => $item->product->product_size_id,
+                "product_color_id" => $item->product->product_color_id,
+                "name" => $item->product->name,
+                "product_exp_date" => $item->product->product_exp_date,
+                "ave_cost_price" => $item->previous_average_cost,
+                "price" => $item->purchase_cost,
+                "quantity" => $item->quantity
+            );
+            // array_push($cart_purchase_list, $purchase_items);
+            $request->session()->put('cart_purchase_list', $purchase_items);
+        }
+        // return $cart_purchase_list;
+
+
         $billers = Auth::user();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
@@ -164,11 +189,11 @@ class PurchaseController extends Controller
         foreach ($whereArray as $field => $value) {
             $query->where($field, $value);
         }
-        $query->update(['deleted_at'=>now()]);
-        ProductPrice::where('product_id',$request->product_id)
+        $query->update(['deleted_at' => now()]);
+        ProductPrice::where('product_id', $request->product_id)
             ->where('warehouse_id', $request->warehouseID)
             ->decrement('quantity', $request->itemQuantity);
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+        $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             ->where('product_id', $request->product_id)
             ->first();
 
@@ -179,14 +204,12 @@ class PurchaseController extends Controller
         $averages = ceil($amount->total_amount / $quantity->total_quantity);
 
         Product::where('id', $request->product_id)->update(array('cost_price' => $averages));
-            return back();
-
-    
+        return back();
     }
 
     public function update(Request $request, $id)
     {
-        //
+       return $products = Session::get('cart_purchase_list');
     }
 
     public function destroy($id)
@@ -195,12 +218,12 @@ class PurchaseController extends Controller
         $purchase = Purchase::with('purchase_items')->find($id);
 
         Purchase::destroy($id);
-        
+
         foreach ($purchase->purchase_items as $item) {
             // return  $item['product_id'];
             ProductPrice::where('product_id', $item->product_id)
-            ->where('warehouse_id', $item->warehouse_id)
-            ->decrement('quantity', $item->quantity);
+                ->where('warehouse_id', $item->warehouse_id)
+                ->decrement('quantity', $item->quantity);
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 ->where('product_id', $item['product_id'])
@@ -214,9 +237,8 @@ class PurchaseController extends Controller
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
-        
-        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
 
+        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
     public function expenses()
     {
