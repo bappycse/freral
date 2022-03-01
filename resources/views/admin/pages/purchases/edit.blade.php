@@ -194,15 +194,25 @@
                                                 </tr>
                                             </thead>
                                             <tbody class="ui-sortable">
+                                                @php
+                                                    $qty = 0;
+                                                    $pr = 0;
+                                                @endphp
                                                 @forelse ($product_details->purchase_items as $item)
                                                 <tr id="row_id_{{ $item->id }}">
                                                     <th class="col-md-4"> {{  $item->product->name }}<br> <strong>SKU: {{  $item->product->sku }} </strong> <small></small></th>
                                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_" value="" class="form-control"></th>
-                                                    <th class="col-md-1">{{  $item->purchase_cost }}</th>
-                                                    <th class="col-md-1"><input type="number" id="net_price_" name="net_price" onKeyup="count_purchase_total()" onchange="count_purchase_total()"  value="{{  $item->purchase_cost }}" class="form-control"  ></th>
-                                                    <th class="col-md-1"><input type="number" name="quantity" value="{{  $item->quantity }}" min="0" onKeyup="count_purchase_total()" onchange="count_purchase_total()" id="quantity_" class="form-control" ></th>
+                                                    <th class="col-md-1 text-right">{{  $item->purchase_cost }}</th>
+                                                    <th class="col-md-1 text-right"><input type="number" id="net_price_" name="net_price" onKeyup="count_purchase_total()" onchange="count_purchase_total()"  value="{{  $item->purchase_cost }}" class="form-control"  ></th>
+                                                    <th class="col-md-1 text-right" ><input type="number" name="quantity" value="{{  $item->quantity }}" min="0" onKeyup="count_purchase_total()" onchange="count_purchase_total()" id="quantity_" class="form-control" ></th>
                                 
-                                                    <th id="subTotal_">{{  $item->purchase_cost * $item->quantity }}</th>
+                                                    <th id="subTotal_" class="text-right">
+                                                        @php
+                                                            $qty += $item->quantity;
+                                                            $pr += $item->purchase_cost * $item->quantity;
+                                                        @endphp
+                                                        {{ $item->purchase_cost * $item->quantity }}
+                                                    </th>
                                                     <th style="width: 30px !important; text-align: center;">
                                                         <i class="fa fa-trash-o" onClick=" confirm('Are you sure you want to delete this record?'); delete_purech_items({{ $item->purchase_id}},{{$item->product_id }},{{ $item->quantity }},{{ $item->warehouse_id }}, {{ $item->id }})" style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                                     </th>
@@ -210,11 +220,6 @@
                                                 @empty
                                                     
                                                 @endforelse
-                                                @php
-                                                    
-                                                    $pr = 0;
-                                                    $qty = 0;
-                                                @endphp
                                                 @if (Session::has('cart_purchase_list'))
                                                     @php
                                                         $cart_quantity = 1;
@@ -282,11 +287,6 @@
                                                     @endforeach
 
                                                 @else
-                                                    @php
-                                                        
-                                                        $pr = 0;
-                                                        $qty = 0;
-                                                    @endphp
                                                 @endif
 
                                             </tbody>
@@ -767,17 +767,16 @@
                 //     total_product_price = total_product_price + value.price;
 
                 // });
-                // $("#total_purchase_qty").html(total_qty);
-                // $("#total_purchase_price").html(total_product_price);
+                $("#total_purchase_qty").html(total_qty);
+                $("#total_purchase_price").html(total_product_price);
 
-                // get_cart_total_amount_quantity();
+                get_cart_total_amount_quantity();
             },
             dataType: 'json',
             maxResults: 10,
             delay: 100
         });
         $("#row_id_"+itemID+"").remove();
-        // window.location.reload();
     }
 
     function set_null() {
