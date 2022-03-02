@@ -252,7 +252,7 @@ class PurchaseController extends Controller
     {
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
-        $supplier_id = $request->warehouse_id;
+        $warehouse_id = $request->warehouse_id;
 
         $purchases = Purchase::with('purchase_items')->find($id);
 
@@ -325,7 +325,7 @@ class PurchaseController extends Controller
         
         foreach ($data as $item) {
             ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
+                ->where('warehouse_id', $request->warehouse_id)
                 ->increment('quantity', $item['quantity']);
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
@@ -346,7 +346,7 @@ class PurchaseController extends Controller
         $request->session()->forget('purchase_warehouse_supplier');
 
 
-        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
+        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Update Successfully!!!');
     }
 
     public function destroy($id)
