@@ -297,7 +297,7 @@ class PurchaseController extends Controller
             PurchaseItem::create($purchase_item);
             
         }
-            $purchase = [
+        $purchase = [
                 'reference_no' => $request->reference_no,
 
                 'note' => $request->note,
@@ -306,7 +306,7 @@ class PurchaseController extends Controller
                 'payment_gateway' => $request->payment_gateway,
                 'transaction_id' => $request->transaction_id,
                 'payment_status' => $request->payment_status,
-                'total_qty' => $request->total_purchase_qty,
+                'total_qty' => $request->purchase_total_qty,
                 'total_amount' => $request->purchase_total_amount,
                 'paid' => $request->paid,
                 'due' => $request->due,
