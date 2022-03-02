@@ -24,8 +24,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.purchase.update', $product_details->id) }}" enctype="multipart/form-data"
-                        method="POST" onSubmit="return checkValue()">
+                    <form action="{{ route('admin.purchase.update', $product_details->id) }}"
+                        enctype="multipart/form-data" method="POST" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
                         <div class="row">
@@ -185,6 +185,7 @@
                                                             @php
                                                                 
                                                                 $cart_purchase_list = Session::get('cart_purchase_list');
+                                                                $purchase_item_id =  $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
                                                                 $product_name = $cart_purchase_list[$key]['name'];
                                                                 $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
                                                                 $product_sku = $cart_purchase_list[$key]['sku'];
@@ -201,7 +202,8 @@
                                                                 <th class="col-md-4">{{ $product_name }} <br>
                                                                     <strong>SKU: </strong>
                                                                     <small>{{ $product_sku }}</small>
-                                                                    <input id="checkDuplicate_{{ $product_id }}" type="hidden" value="{{ $product_id }}"
+                                                                    <input id="checkDuplicate_{{ $product_id }}"
+                                                                        type="hidden" value="{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
                                                                 <th class="col-md-2">
@@ -237,7 +239,7 @@
                                                                 </th>
                                                                 <th style="width: 30px !important; text-align: center;">
                                                                     <i class="fa fa-trash-o"
-                                                                        onclick="delete_purech_items({{ $product_id }})"
+                                                                        onclick="delete_purech_items({{ $product_id }},{{ $purchase_item_id }})"
                                                                         style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                                                 </th>
                                                             </tr>
@@ -295,12 +297,14 @@
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" required class="form-control input-tip select">
                                             <option value="4"
-                                                {{ $product_details->payment_status == 4 ? 'selected' : '' }}>Paid</option>
+                                                {{ $product_details->payment_status == 4 ? 'selected' : '' }}>Paid
+                                            </option>
                                             <option value="1"
                                                 {{ $product_details->payment_status == 1 ? 'selected' : '' }}>Pending
                                             </option>
                                             <option value="2"
-                                                {{ $product_details->payment_status == 2 ? 'selected' : '' }}>Due</option>
+                                                {{ $product_details->payment_status == 2 ? 'selected' : '' }}>Due
+                                            </option>
 
                                         </select>
 
@@ -407,7 +411,7 @@
 
                             </div>
                             <div class="col-md-12">
-                                <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
+                                <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                         class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                     <button type="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</button>
                                 </div>
@@ -611,6 +615,7 @@
                             var price = response.cost_price;
                             var quantity = 1;
                             var sub_total = price * quantity;
+
                             var ckdup = $('#checkDuplicate_' + response.id + '').val();
                             if (ckdup) {
                                 var oldQty = $('#quantity_' + response.id + '').val();
@@ -622,13 +627,13 @@
                                     <th class="col-md-4">${response.name} <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                     <th class="col-md-1 text-right">${price}</th>
-                                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
-                                    <th class="col-md-1 text-right"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
+                                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"></th>
+                                    <th class="col-md-1 text-right"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control"></th>
 
                                     <th id="subTotal_${response.id}" class="text-right">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
-                                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                    style="opacity:0.5; filter:alpha(opacity=50);" onClick="delete_purech_items(${response.id},0)"></i>
                                     </th>
                                 </tr>`);
                             }
@@ -715,51 +720,50 @@
             }
         }
 
-        function delete_purech_items(purchase_id, product_id, itemQuantity, warehouseID, itemID) {
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.purchase_item_delete') }}',
-                data: {
-                    product_id: product_id,
-                    purchase_id: purchase_id,
-                    itemQuantity: itemQuantity,
-                    warehouseID: warehouseID,
-                },
-                success: function(response) {
-                    // $('.ui-sortable').html('');
-                    // var total_qty = 0;
-                    // var total_product_price = 0;
-                    // $.each(response, function(key, value) {
+        function delete_purech_items(product_id,purchase_item_id) {
+            // console.log(product_id);
+            // console.log(purchase_item_id);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.purchase_item_delete') }}',
+                        data: {
+                            product_id: product_id,
+                            purchase_item_id: purchase_item_id,
+                        },
+                        success: function(response) {
+                            $('.ui-sortable').html('');
+                            var total_qty = 0;
+                            var total_product_price = 0;
+                            $.each(response, function(key, value) {
 
-                    //     var sub_total = value.price * value.quantity;
-                    //     $('.ui-sortable').prepend(`<tr>
-                //         <th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
-                //         <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
-                //         <th class="col-md-1">${value.ave_cost_price}</th>
-                //         <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
-                //         <th class="col-md-1"><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
+                                var sub_total = value.price * value.quantity;
+                                $('.ui-sortable').prepend(`<tr>
+							<th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
+							<th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
+							<th class="col-md-1 text-right">${value.ave_cost_price}</th>
+							<th class="col-md-1 text-right"><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
+							<th class="col-md-1 text-right"><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
+		
+							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
+							<th style="width: 30px !important; text-align: center;">
+								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+							</th>
+                        </tr>`);
 
-                //         <th id="subTotal_${value.product_id}">${sub_total}</th>
-                //         <th style="width: 30px !important; text-align: center;">
-                //             <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                //         </th>
-                //     </tr>`);
+                                total_qty = total_qty + value.quantity;
+                                total_product_price = total_product_price + value.price;
 
-                    //     total_qty = total_qty + value.quantity;
-                    //     total_product_price = total_product_price + value.price;
+                            });
+                            $("#total_purchase_qty").html(total_qty);
+                            $("#total_purchase_price").html(total_product_price);
 
-                    // });
-                    $("#total_purchase_qty").html(total_qty);
-                    $("#total_purchase_price").html(total_product_price);
-
-                    get_cart_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-            $("#row_id_" + itemID + "").remove();
-        }
+                            get_cart_total_amount_quantity();
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
 
         function set_null() {
             document.getElementById("add_item").value = "";
