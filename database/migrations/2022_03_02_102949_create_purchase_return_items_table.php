@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreatePurchaseReturnItemsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('purchase_return_items', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('purchase_return_id')->constrained('purchase_returns')->onDelete('cascade');
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');  
+            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');    
+            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
+            $table->foreignId('product_size_id')->nullable()->constrained('product_sizes')->onDelete('cascade');
+            $table->foreignId('product_color_id')->nullable()->constrained('product_colors')->onDelete('cascade');
+  
+            $table->string('product_name')->nullable();
+            $table->string('product_sku')->nullable();
+            $table->string('product_type')->nullable();
+            $table->decimal('cost_price')->nullable();
+            $table->decimal('unit_price')->nullable();
+            $table->decimal('unit_discount')->nullable();
+            $table->decimal('price')->nullable();
+            $table->decimal('quantity')->nullable();
+            $table->decimal('total_discount')->nullable();
+            $table->decimal('subtotal')->nullable(); 
+            $table->decimal('total_amount')->nullable();
+
+            $table->boolean('status')->default(1);
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('purchase_return_items');
+    }
+}

@@ -169,6 +169,26 @@
             @else
 
             @endhasanyrole
+            
+            @hasanyrole('SuperAdmin')
+            <li class="mm_purchases">
+                <a class="dropmenu" href="#"> <i class="fa fa-registered"></i> <span class="text">
+                        Purchases Return </span> <span class="chevron closed"></span> </a>
+                <ul style="{{ request()->is('admin/purchase-return*') ? 'display: block' : 'display: none' }}">
+                    <li id="purchases_index" class="{{ request()->is('admin/purchase-return') ? 'active' : '' }}">
+                        <a class="submenu" href="{{ route('admin.purchase-return.index') }}"> <i
+                                class="fa fa-list-ul"></i> <span class="text"> List Purchases Return</span> </a>
+                    </li>
+                    <li id="purchases_add" class="{{ request()->is('admin/purchase-return/create') ? 'active' : '' }}">
+                        <a class="submenu" href="{{ route('admin.purchase-return.create') }}"> <i
+                                class="fa fa-plus-circle"></i> <span class="text"> Add Purchase Return</span> </a>
+                    </li>
+                    
+                </ul>
+            </li>
+        @else
+
+        @endhasanyrole
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_transfers">

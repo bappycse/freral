@@ -123,6 +123,9 @@ require __DIR__ . '/account.php';
 // Purchase
 require __DIR__ . '/purchase.php';
 
+// Purchase Return
+require __DIR__ . '/purchaseReturn.php';
+
 // Reports 
 require __DIR__ . '/reports.php';
 

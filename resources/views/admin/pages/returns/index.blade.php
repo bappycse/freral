@@ -62,6 +62,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
+                        @include('admin.alert_message')
                     <div class="table-responsive">
                         <form action="{{ route('admin.returns.index') }}" method="GET">
                             <table class="table table-bordered">
