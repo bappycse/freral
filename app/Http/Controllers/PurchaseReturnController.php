@@ -9,16 +9,16 @@ use App\Models\PurchaseReturn;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-// function __construct()
-// {
-//     $this->middleware('permission:sales-list|sales-create|sales-edit|sales-delete', ['only' => ['index', 'show']]);
-//     $this->middleware('permission:sales-create', ['only' => ['create', 'store', 'salesAdd']]);
-//     $this->middleware('permission:sales-edit', ['only' => ['edit', 'update', 'salesAdd']]);
-//     $this->middleware('permission:sales-delete', ['only' => ['destroy']]);
-// }
+
 class PurchaseReturnController extends Controller
 {
-    
+    function __construct()
+{
+    $this->middleware('permission:purchase-return-list|purchase-return-create|purchase-return-edit|purchase-return-delete', ['only' => ['index', 'show']]);
+    $this->middleware('permission:purchase-return-create', ['only' => ['create', 'store']]);
+    $this->middleware('permission:purchase-return-edit', ['only' => ['edit', 'update']]);
+    $this->middleware('permission:purchase-return-delete', ['only' => ['destroy']]);
+}
     public function index(Request $request)
     {
         $per_page = \Request::get('per_page') ?: 10;

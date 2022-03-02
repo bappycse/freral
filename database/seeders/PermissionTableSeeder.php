@@ -407,6 +407,16 @@ class PermissionTableSeeder extends Seeder
                     'purchase-delete'
                 ]
             ],
+            //purchase-return 
+            [
+                'group_name' => 'purchase-return',
+                'permissions' => [
+                    'purchase-return-list',
+                    'purchase-return-create',
+                    'purchase-return-edit',
+                    'purchase-return-delete'
+                ]
+            ],
             //system_settings 
             [
                 'group_name' => 'system_settings',
