@@ -71,10 +71,10 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label for="">Customer </label>
-                                                    <input type="text" class="form-control" id="customerID" value="" readonly>
+                                                    <label for="">Supplier </label>
+                                                    <input type="text" class="form-control" id="supplierID" value="" readonly>
                                                     
-                                                    @error('customer_id')
+                                                    @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
@@ -114,19 +114,18 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
-                                        <label class="table-label">Order Items </label>
+                                        <label class="table-label">Purchase Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
                                                         <th class="col-md-4">Product (Name,SKU)</th>
-                                                        <th class="col-md-1">Cost Price</th>
-                                                        <th class="col-md-1">Unit Price</th>
-                                                        <th class="col-md-1">Unit Discount</th>
-                                                        <th class="col-md-1">Sale Price</th>
+                                                        <th class="col-md-1">Purchase Date</th>
+                                                        <th class="col-md-1">Expire Date</th>
+                                                        <th class="col-md-1">Average Cost</th>
+                                                        <th class="col-md-1">Purchase Cost</th>
                                                         <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Discount</th>
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
@@ -140,13 +139,12 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="5">Total</th>
+                                                        <th colspan="5">Total:</th>
                                                         <th class="text-right">
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="">
                                                         </th>
-                                                        <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="grandTotalAmount"></strong>
                                                             <input type="hidden" name="grand_total_amount"
@@ -242,7 +240,7 @@
 @endsection
 @push('scripts')
     <script>
-        $("#customer_id").select2();
+        // $("#customer_id").select2();
 
         $("#add_item").autocomplete({
 
@@ -277,14 +275,14 @@
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
             },
             select: function(event, ui) {
-                var order_id = ui.item.data;
+                var purchase_id = ui.item.data;
                 // var warehouse_id = $('#warehouse_id').val();
                 // var customer_id = $('#customer_id').val();
                 $.ajax({
                     type: "get",
                     url: '{{ URL::route('admin.return_purchase_details') }}',
                     data: {
-                        id: order_id,
+                        id: purchase_id,
                     },
                     success: function(response) {
                         console.log(response);
@@ -295,7 +293,7 @@
 
 
                             $('#warehouseID').val(response.data.warehouseName);
-                            $('#customerID').val(response.data.customerName);
+                            $('#supplierID').val(response.data.supplierName);
 
                             get_return_total_amount_quantity();
 
@@ -313,7 +311,7 @@
         function get_return_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.total_return') }}',
+                url: '{{ URL::route('admin.purchase.total_return') }}',
                 data: {
 
                 },
@@ -337,9 +335,10 @@
 
         function count_return_total(id) {
             var quantity = $("#quantity_" + id + "").val();
+            console.log(quantity);
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.total_return_update') }}',
+                url: '{{ URL::route('admin.purchase.total_return_update') }}',
                 data: {
                     product_id: id,
                     return_quantity: quantity,
@@ -360,7 +359,7 @@
 
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.product.total_return_delete') }}',
+                url: '{{ URL::route('admin.purchase.total_return_delete') }}',
                 data: {
                     product_id: id,
                 },

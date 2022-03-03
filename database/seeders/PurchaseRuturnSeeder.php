@@ -16,29 +16,35 @@ class PurchaseRuturnSeeder extends Seeder
     {
         DB::table('purchase_returns')->insert([
             'purchase_id' =>1,
-            'customer_id' =>1,
+            'supplier_id' =>1,
             'biller_id' =>1,
             'warehouse_id' =>1,
-            'product_return_publish'=>1,
             
+            'total_qty' =>10,
             'total_amount' =>1024,
-            'return_date' =>'2022-01-03',
+            'purchase_return_date' =>'2022-01-03',
+            'purchase_return_note' =>'hsiudhikudhfiushkjsdhfisuhfi sadfkjsf',
 
+            'payment_term' =>'kdjshfkdsjhfksfjh',
+            'payment_gateway' =>'Cash',
             'created_by' => 1,
             'updated_by' => 1,
         ]);
 
         DB::table('purchase_returns')->insert([
             'purchase_id' =>2,
-            'customer_id' =>1,
+            'supplier_id' =>1,
             'biller_id' =>1,
             'warehouse_id' =>1,
-            'product_return_publish'=>1,
            
+            'total_qty' =>5,
             'total_amount' =>1024,
-            'return_date' =>'2022-01-03',
+            'purchase_return_date' =>'2022-01-03',
+            'purchase_return_note' =>'hsiudhikudhfiushkjsdhfisuhfi sadfkjsf',
 
-          
+            'payment_term' =>'kdjshfkdsjhfksfjh',
+            'payment_gateway' =>'Bank',
+            'transaction_id' =>'483563s665366',
             'created_by' => 1,
             'updated_by' => 1,
         ]);
