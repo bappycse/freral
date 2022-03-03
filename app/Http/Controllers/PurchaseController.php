@@ -33,6 +33,8 @@ class PurchaseController extends Controller
 
     public function create(Request $request)
     {
+        // $request->session()->forget('cart_purchase_list');
+
         if ($request->session()->has('product')) {
             $product = $request->session()->get('product');
         } else {

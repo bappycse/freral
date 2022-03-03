@@ -43,7 +43,7 @@
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
                                         <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no" required>
+                                            id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -405,7 +405,7 @@
                                         <div>
                                             <textarea name="note" cols="20" rows="10" class="form-control" id="note"
                                                 dir="ltr">
-                                                                            </textarea>
+                                                                                </textarea>
                                         </div>
 
                                     </div>
@@ -566,180 +566,185 @@
 
         $("#add_item").autocomplete({
 
-                    minLength: 2,
-                    source: function(request, response) {
-                        var warehouse_id = $('#warehouse_id').val();
-                        var supplier_id = $('#supplier_id').val();
-                        if (warehouse_id == '') {
+            minLength: 2,
+            source: function(request, response) {
+                var warehouse_id = $('#warehouse_id').val();
+                var supplier_id = $('#supplier_id').val();
+                if (warehouse_id == '') {
 
-                            alert('Please Select Warehouse');
+                    alert('Please Select Warehouse');
 
-                        } else if (supplier_id == '') {
+                } else if (supplier_id == '') {
 
-                            alert('Please Select Supplier');
+                    alert('Please Select Supplier');
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product') }}',
+                        data: {
+                            term: request.term
+                        },
+                        success: response,
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var supplier_id = $('#supplier_id').val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    data: {
+                        product_id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        supplier_id: supplier_id,
+                    },
+                    success: function(response) {
+                        // alert(response);
+                        if (response == 0) {
+                            alert('Error Corrued');
                         } else {
-                            $.ajax({
-                                type: "get",
-                                url: '{{ URL::route('admin.product.search_product') }}',
-                                data: {
-                                    term: request.term
-                                },
-                                success: response,
-                                dataType: 'json',
-                                maxResults: 10,
-                                delay: 100
-                            });
-                        }
+                            $('#cart_quantity').val(1);
+                            var price = response.cost_price;
+                            var quantity = 1;
+                            var sub_total = price * quantity;
 
-                        },
-
-                        // response: function(event, ui){
-                        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-                        // },
-                        //minLength: 2,
-                        autoFocus: true,
-                            open: function(event) {},
-                            close: function() {},
-                            focus: function(event, ui) {
-
-                            },
-                            open: function() {
-                                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-                            },
-                            select: function(event, ui) {
-                                var product_id = ui.item.data;
-                                var warehouse_id = $('#warehouse_id').val();
-                                var supplier_id = $('#supplier_id').val();
-                                $.ajax({
-                                    type: "get",
-                                    url: '{{ URL::route('admin.purchase_product_details') }}',
-                                    data: {
-                                        product_id: product_id,
-                                        warehouse_id: warehouse_id,
-                                        sale_quantity: 1,
-                                        supplier_id: supplier_id,
-                                    },
-                                    success: function(response) {
-                                        // alert(response);
-                                        if (response == 0) {
-                                            alert('Error Corrued');
-                                        } else {
-                                            $('#cart_quantity').val(1);
-                                            var price = response.cost_price;
-                                            var quantity = 1;
-                                            var sub_total = price * quantity;
-
-                                            $('.ui-sortable').prepend(`<tr>
-                        <th class="col-md-4">${response.name} <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
-                        <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                        <th class="col-md-1">${price}</th>
-                        <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
-                        <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
-    
-                        <th id="subTotal_${response.id}">${sub_total}</th>
-                        <th style="width: 30px !important; text-align: center;">
-                        <i class="fa fa-trash-o"
-                        style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.id})"></i>
-                        </th>
-                        </tr>
-                        `);
-                                        }
-                                        get_cart_total_amount_quantity();
-                                    },
-                                    dataType: 'json',
-                                    maxResults: 10,
-                                    delay: 100
-                                });
-
-                            }
-                    });
-
-                function get_cart_total_amount_quantity() {
-                    $.ajax({
-                        type: "get",
-                        url: '{{ URL::route('admin.get_total_amount_quantity') }}',
-                        data: {
-
-                        },
-                        success: function(result) {
-
-                            // alert(result.amount);
-                            $("#total_purchase_qty").html(result.quantity);
-                            $("#total_purchase_price").html(result.amount);
-
-                            $("#purchase_total_qty").val(result.quantity);
-                            $("#purchase_total_amount").val(result.amount);
-
-                            $("#paid").val(result.amount);
-
-
-                        },
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
-                    });
-                }
-
-                function paidAmount() {
-                    var paid = parseInt($('#paid').val());
-                    var total_amount = parseInt($('#purchase_total_amount').val());
-                    var total_due = parseInt(total_amount - paid);
-                    if (paid <= total_amount) {
-                        $("#due").val(total_due);
-                    } else {
-                        alert('Paid Amount More Than Total Amount');
-                        $("#due").val(total_due);
-                    }
-                }
-
-                function count_purchase_total(id) {
-                    var purchase_price = $("#net_price_" + id + "").val();
-                    var quantity = $("#quantity_" + id + "").val();
-                    $.ajax({
-                        type: "get",
-                        url: '{{ URL::route('admin.purchase_product_details') }}',
-                        data: {
-                            product_id: id,
-                            sale_quantity: quantity,
-                            purchase_price: purchase_price
-                        },
-                        success: function(result) {
-                            var total_product_price = purchase_price * quantity;
-                            $("#net_price_" + id + "").val(purchase_price);
-                            $("#subTotal_" + id + "").html(total_product_price);
-
-                            get_cart_total_amount_quantity();
-
-                        },
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
-                    });
-                }
-
-                function checkValue() {
-                    var cart_quantity = $('#cart_quantity').val();
-                    if (cart_quantity == 0) {
-                        alert('Select Mimimum One Product in the cart');
-                        return false;
-                    }
-                }
-
-                function delete_purech_items(id) {
-                    $.ajax({
-                        type: "get",
-                        url: '{{ URL::route('admin.purchase_cart_product_delete') }}',
-                        data: {
-                            product_id: id,
-                        },
-                        success: function(response) {
-                            $('.ui-sortable').html('');
-                            var total_qty = 0;
-                            var total_product_price = 0;
-                            $.each(response, function(key, value) {
-
-                                var sub_total = value.price * value.quantity;
+                            var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.id + '').val();
+                                oldQty++;
+                                $('#quantity_' + response.id + '').val(oldQty);
+                                count_purchase_total(response.id);
+                            } else {
                                 $('.ui-sortable').prepend(`<tr>
+                                    <th class="col-md-4">${response.name}<input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
+                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                                    <th class="col-md-1">${price}</th>
+                                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
+                                    <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
+                                    <th id="subTotal_${response.id}">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.id})"></i>
+                                    </th>
+                                </tr>`);
+                            }
+                        }
+                        get_cart_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function get_cart_total_amount_quantity() {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.get_total_amount_quantity') }}',
+                data: {
+
+                },
+                success: function(result) {
+
+                    // alert(result.amount);
+                    $("#total_purchase_qty").html(result.quantity);
+                    $("#total_purchase_price").html(result.amount);
+
+                    $("#purchase_total_qty").val(result.quantity);
+                    $("#purchase_total_amount").val(result.amount);
+
+                    $("#paid").val(result.amount);
+
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function paidAmount() {
+            var paid = parseInt($('#paid').val());
+            var total_amount = parseInt($('#purchase_total_amount').val());
+            var total_due = parseInt(total_amount - paid);
+            if (paid <= total_amount) {
+                $("#due").val(total_due);
+            } else {
+                alert('Paid Amount More Than Total Amount');
+                $("#due").val(total_due);
+            }
+        }
+
+        function count_purchase_total(id) {
+            var purchase_price = $("#net_price_" + id + "").val();
+            var quantity = $("#quantity_" + id + "").val();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.purchase_product_details') }}',
+                data: {
+                    product_id: id,
+                    sale_quantity: quantity,
+                    purchase_price: purchase_price
+                },
+                success: function(result) {
+                    var total_product_price = purchase_price * quantity;
+                    $("#net_price_" + id + "").val(purchase_price);
+                    $("#subTotal_" + id + "").html(total_product_price);
+
+                    get_cart_total_amount_quantity();
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function checkValue() {
+            var cart_quantity = $('#cart_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
+
+        function delete_purech_items(id) {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.purchase_cart_product_delete') }}',
+                data: {
+                    product_id: id,
+                },
+                success: function(response) {
+                    $('.ui-sortable').html('');
+                    var total_qty = 0;
+                    var total_product_price = 0;
+                    $.each(response, function(key, value) {
+
+                        var sub_total = value.price * value.quantity;
+                        $('.ui-sortable').prepend(`<tr>
 							<th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
 							<th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
 							<th class="col-md-1">${value.ave_cost_price}</th>
@@ -752,45 +757,45 @@
 							</th>
                         </tr>`);
 
-                                total_qty = total_qty + value.quantity;
-                                total_product_price = total_product_price + value.price;
+                        total_qty = total_qty + value.quantity;
+                        total_product_price = total_product_price + value.price;
 
-                            });
-                            $("#total_purchase_qty").html(total_qty);
-                            $("#total_purchase_price").html(total_product_price);
-
-                            get_cart_total_amount_quantity();
-                        },
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
                     });
-                }
+                    $("#total_purchase_qty").html(total_qty);
+                    $("#total_purchase_price").html(total_product_price);
 
-                function set_null() {
-                    document.getElementById("add_item").value = "";
-                }
+                    get_cart_total_amount_quantity();
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
 
-                function paymentGateway(payment_gateway, transation_id) {
-                    var payment_gateway = $('#' + payment_gateway + '').val();
-                    if (payment_gateway == 'cash') {
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
 
-                        $('#' + transation_id + '').hide();
+        function paymentGateway(payment_gateway, transation_id) {
+            var payment_gateway = $('#' + payment_gateway + '').val();
+            if (payment_gateway == 'cash') {
 
-                    } else if (payment_gateway == 'check') {
+                $('#' + transation_id + '').hide();
 
-                        var ht =
-                            `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
-                        $('#' + transation_id + '').show();
-                        $('#' + transation_id + '').html(ht);
+            } else if (payment_gateway == 'check') {
 
-                    } else {
-                        var ht =
-                            `<input type=text name=transaction_id class="form-control" placeholder="Enter Transaction ID" required>`;
-                        $('#' + transation_id + '').show();
-                        $('#' + transation_id + '').html(ht);
-                    }
-                }
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
+
+            } else {
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Transaction ID" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
+            }
+        }
     </script>
 @endpush
 @push('select2_scripts')
