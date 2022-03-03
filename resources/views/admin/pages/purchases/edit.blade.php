@@ -295,16 +295,18 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="1"
-                                                {{ $product_details->payment_status == 1 ? 'selected' : '' }}>Paid
-                                            </option>
-                                            <option value="2"
-                                                {{ $product_details->payment_status == 2 ? 'selected' : '' }}>Partial
-                                            </option>
-                                            <option value="0"
-                                                {{ $product_details->payment_status == 0 ? 'selected' : '' }}>Due
-                                            </option>
+                                        <select name="payment_status" id="payment_status" class="form-control input-tip select" required>
+                                            @if ($product_details->payment_status==0)
+                                            <option value="0">Due</option>
+                                            @endif
+                                            @if ($product_details->payment_status==1)
+                                            <option value="1">Paid</option>
+                                            @endif
+                                            @if ($product_details->payment_status==2)
+                                            <option value="2">Partial</option> 
+                                            @endif
+                                            
+                                           
 
                                         </select>
 
@@ -676,6 +678,12 @@
                 alert('Paid Amount More Than Total Amount');
             } else {
                 $("#due").val(total_due);
+            }
+
+            if (paid == 0) {
+                $("#payment_status").html(`<option value="0">Due</option>`);
+            } else {
+                $("#payment_status").html(`<option value="2">Partial</option>`);
             }
         }
 
