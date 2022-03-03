@@ -48,7 +48,80 @@ class PurchaseReturnController extends Controller
 
     public function store(Request $request)
     {
-        //
+        // return $request->all();
+        if ($request->product_id) {
+
+            $return_purchase_data = $request->session()->get('return_purchase_data');
+            // $grand_total_amount = 0;
+            $return_items = [];
+            foreach ($request->product_id as $key => $value) {
+                $return_item = [
+                    'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+                    'supplier_id' => $return_purchase_data[0]['supplier_id'],
+                    "product_id" => $request->product_id[$key],
+
+                    "previous_average_cost" => $request->previous_average_cost[$key],
+                    "purchase_cost" => $request->purchase_cost[$key],
+
+                    "expire_date" => $request->expire_date[$key],
+                    "purchase_date" => $request->purchase_date[$key],
+
+                    "quantity" => $request->quantity[$key],
+                    "total_cost" => $request->total_cost[$key],
+                ];
+                array_push($return_items, $return_item);
+                // $grand_total_amount += $request->total_cost[$key];
+            }
+
+            $purchase_return = [
+                'purchase_id' => $return_purchase_data[0]['purchase_id'],
+                'biller_id' => $request->biller_id,
+                'warehouse_id' => $return_purchase_data[0]['warehouse_id'],
+                'supplier_id' => $return_purchase_data[0]['supplier_id'],
+
+                'purchase_return_date' => $request->purchase_return_date,
+                'reference_no' => $request->reference_no,
+                'purchase_return_note' => $request->purchase_return_note,
+                'payment_term' => $request->payment_term,
+                'payment_gateway' => $request->payment_gateway,
+                'transaction_id' => $request->transaction_id,
+
+                'total_qty' => $request->totalQuantity,
+                'total_amount' => $request->grand_total_amount,
+                'created_by' => Auth::user()->id,
+                // 'return_items'=>$return_items,
+            ];
+        }
+
+        $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
+        $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
+
+        foreach ($return_purchase_data as $item) {
+            // return  $item['product_id'];
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->decrement('quantity', $item['old_qty']);
+
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('quantity', $item['quantity']);
+        
+
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+        }
+        $request->session()->forget('return_purchase_data');
+
+        return redirect()->back()->with('success', 'Purchase Return Successfully!!!');
     }
 
     public function show($id)
@@ -144,7 +217,8 @@ class PurchaseReturnController extends Controller
 
 
                 $return_item_list[] = array(
-                    "purchase_id" => $request->id,
+                    "purchase_id" => $purchase_details->id,
+                    "purchase_item_id" => $purchase_details->purchase_items->id,
                     "warehouse_id" => $item->warehouse_id,
                     "supplier_id" => $purchase_details->supplier_id,
 
@@ -158,6 +232,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $item->expire_date,
                     "purchase_date" => $item->purchase_date,
 
+                    "old_qty" => $item->quantity,
                     "quantity" => $item->quantity,
                     "total_cost" => $item->total_cost,
                 );
@@ -200,14 +275,16 @@ class PurchaseReturnController extends Controller
     {
         $product_id = $request->product_id;
         $quantity = $request->return_quantity;
-
         $purchase_details =  $request->session()->get('return_purchase_data');
+
         $cart_return_lists = [];
         foreach ($purchase_details as $key => $returnItem) {
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['purchase_cost'];
                 $cart_return_list = array(
                     "purchase_id" => $returnItem['purchase_id'],
+                    "purchase_item_id" => $returnItem['purchase_item_id'],
+
                     "warehouse_id" => $returnItem['warehouse_id'],
                     "supplier_id" => $returnItem['supplier_id'],
 
@@ -221,12 +298,15 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $returnItem['expire_date'],
                     "purchase_date" => $returnItem['purchase_date'],
 
+                    "old_qty" => $returnItem['quantity'],
                     "quantity" =>  $quantity,
                     "total_cost" => $return_total_amount
                 );
             } else {
                 $cart_return_list = array(
                     "purchase_id" => $returnItem['purchase_id'],
+                    "purchase_item_id" => $returnItem['purchase_item_id'],
+                    
                     "warehouse_id" => $returnItem['warehouse_id'],
                     "supplier_id" => $returnItem['supplier_id'],
 
@@ -240,6 +320,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $returnItem['expire_date'],
                     "purchase_date" => $returnItem['purchase_date'],
 
+                    "old_qty" => $returnItem['quantity'],
                     "quantity" => $returnItem['quantity'],
                     "total_cost" => $returnItem['total_cost']
                 );
@@ -271,6 +352,8 @@ class PurchaseReturnController extends Controller
             } else {
                 $cart_return_list = array(
                     "purchase_id" => $returnItem['purchase_id'],
+                    "purchase_item_id" => $returnItem['purchase_item_id'],
+
                     "warehouse_id" => $returnItem['warehouse_id'],
                     "supplier_id" => $returnItem['supplier_id'],
 

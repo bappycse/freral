@@ -24,17 +24,16 @@
                         required input fields.</p>
                         @include('admin.alert_message')
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.returns.store') }}" enctype="multipart/form-data" method="post"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="return_date">Date</label>
-                                        <input type="date" name="return_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control input-tip " id="return_date" data-bv-field="return_date">
-                                        @error('return_date')
+                                        <label for="purchase_return_date">Date</label>
+                                        <input type="date" name="purchase_return_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control input-tip " id="purchase_return_date">
+                                        @error('purchase_return_date')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
@@ -176,10 +175,10 @@
                                     <div class="col-md-12">
                                         <div class="col-md-6">
                                             <div class="form-group">
-                                                <label for="return_note">Staff Note</label>
+                                                <label for="purchase_return_note">Purchase Return Note</label>
                                                 <div>
-                                                    <textarea name="return_note" cols="40" rows="10" class="form-control"
-                                                        id="return_note" dir="ltr"></textarea>
+                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control"
+                                                        id="purchase_return_note" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
