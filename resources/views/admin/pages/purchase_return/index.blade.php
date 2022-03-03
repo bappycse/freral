@@ -79,10 +79,10 @@
 
                                 <th style="width: 15%">
                                     <select name="column_name" id="column_name" class="form-control">
-                                        <option value="return_date" {{ $column_name == 'return_date' ? 'selected' : '' }}>
+                                        <option value="purchase_return_date" {{ $column_name == 'purchase_return_date' ? 'selected' : '' }}>
                                             Return Date
                                         </option>
-                                        <option value="order_id" {{ $column_name == 'order_id' ? 'selected' : '' }}>Order
+                                        <option value="order_id" {{ $column_name == 'purchase_id' ? 'selected' : '' }}>Order
                                             Id
                                         </option>
                                     </select>
@@ -104,12 +104,11 @@
                                     <thead>
                                         <tr role="row">
                                             <th>Date</th>
-                                            <th>Order No</th>
+                                            <th>Purchase No</th>
                                             <th>Biller</th>
-                                            <th>Customer</th>
+                                            <th>Supplier</th>
                                             <th>Warehouse</th>
-                                            <th>Return note</th>
-                                            <th>Resion for return</th>
+                                            <th>Purchase note</th>
                                             <th>Total</th>
                                             <th style="width: 62px; text-align: center;" class="sorting_disabled">Actions
                                             </th>
@@ -117,37 +116,26 @@
                                     </thead>
                                     <tfoot>
                                         <tr class="active">
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-                                                <div class="text-right"></div>
-                                            </th>
                                             <th></th>
                                             <th></th>
                                             <th></th>
-                                            <th style="width:80px; text-align:center;" rowspan="1" colspan="1">Actions</th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th style="width:80px; text-align:center;">Actions</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
 
-                                        @forelse ($returns as $return)
-                                            <tr class="oreturn_link" id="246">
-                                                <td>{{ $return->return_date }}</td>
+                                        @forelse ($returns_purchases as $return)
+                                            <tr>
+                                                <td>{{ $return->purchase_return_date }}</td>
                                                 <td>
                                                     @php
-                                                        $extrastr = $return->order_id;
-                                                        if (strlen($return->order_id) < 6) {
-                                                            $extrastr = substr('000000', 0, floor(6 - strlen($return->order_id)));
+                                                        $extrastr = $return->purchase_id;
+                                                        if (strlen($return->purchase_id) < 6) {
+                                                            $extrastr = substr('000000', 0, floor(6 - strlen($return->purchase_id)));
                                                     } @endphp
                                                     PRS-{{ date('Ymd', strtotime($return->id)) . '-' . $extrastr . $return->id }}
                                                 </td>
@@ -156,12 +144,11 @@
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
-                                                <td class="">{{ $return->customer->name }}</td>
+                                                <td class="">{{ $return->supplier->name }}</td>
                                                 <td class="">{{ ucfirst($return->warehouse->name) }}</td>
                                                 <td class="">
-                                                    <div class="text-right">{{ $return->return_note }}</div>
+                                                    <div class="text-right">{{ $return->purchase_return_note }}</div>
                                                 </td>
-                                                <td class="">{{ $return->reson_for_cancellation }}</td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
@@ -194,7 +181,7 @@
                                         @endforelse
                                     </tbody>
                                 </table>
-                                {{ $returns->links() }}
+                                {{ $returns_purchases->links() }}
                             </div>
                         </div>
                     </div>
