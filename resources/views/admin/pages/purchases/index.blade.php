@@ -136,7 +136,7 @@
                                                             {{ 'Pending' }}
                                                         @else
                                                             {{ 'Complete' }}
-                                                            @endif
+                                                        @endif
                                                     </span>
                                                 </div>
                                             </td>
@@ -149,23 +149,21 @@
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">{{ $purchase->total_amount - $purchase->paid }}
+                                                <div class="text-right">
+                                                    {{ $purchase->total_amount - $purchase->paid }}
                                                 </div>
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <span
-                                                        class="payment_status label label-warning">
-                                                      @if($purchase->payment_status == 1)
-                                                        {{ 'Pending' }}
-                                                        @elseif($purchase->payment_status == 2)
-                                                          {{ 'Due' }}
-                                                            @elseif($purchase->payment_status == 3)
-                                                            {{ 'Partial' }}
-                                                            @else
-                                                            {{ 'Paid' }}
-                                                            @endif
-                                                    </span>
+
+                                                    @if ($purchase->payment_status == 1)
+                                                    <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                    @elseif($purchase->payment_status == 2)
+                                                    <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                    @else
+                                                    <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                    @endif
+
                                                 </div>
                                             </td>
                                             <td class="">
@@ -200,7 +198,8 @@
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="{{ route('admin.purchase.edit',$purchase->id) }}">
+                                                                <a
+                                                                    href="{{ route('admin.purchase.edit', $purchase->id) }}">
                                                                     <i class="fa fa-edit">
                                                                     </i> Edit Purchase
                                                                 </a>
@@ -232,45 +231,43 @@
                                                             </li>
                                                             <li>
                                                                 <a class="" href="#" class="po"
-                                                                title="<b>Delete Purchase</b>"
-                                                                rel="popover" onclick="
-                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                }">
-                                                        <i class="fa fa-trash-o">
-                                                    </i> Delete Purchase
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
-                                                    action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                                    title="<b>Delete Purchase</b>" rel="popover" onclick="
+                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                    if(result){
+                                                                    event.preventDefault();
+                                                                    document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                    }">
+                                                                    <i class="fa fa-trash-o">
+                                                                    </i> Delete Purchase
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
+                                                                    action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
                                                             </li>
                                                         </ul>
                                                     </div>
                                                 </div>
                                             </td>
                                         </tr>
-                                        @empty
+                                    @empty
                                         <tr>
                                             <td class="text-center">
                                                 No Data Available
                                             </td>
                                         </tr>
-                                        @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
+                                    @endforelse
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    @endsection
-    @push('scripts')
-        
-        <script>
-        </script>
-    @endpush
+    </div>
+@endsection
+@push('scripts')
+    <script>
+    </script>
+@endpush
