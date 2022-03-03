@@ -390,10 +390,13 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label for=""> &nbsp; &nbsp; &nbsp;</label>
-                                    @if ($product_details->payment_gateway != 'cash')
+                                    <span id="transation_id">
+                                        @if ($product_details->payment_gateway != 'cash')
                                         <input type=text name=transaction_id class="form-control"
                                             value="{{ $product_details->transaction_id }}" required>
-                                    @endif
+                                        @endif
+                                    </span>
+                                    
                                     {{-- <span id="transation_id">
                                 </span> --}}
                                 </div>
@@ -661,12 +664,17 @@
 
         function paidAmount() {
             var paid = parseInt($('#paid').val());
+            if ($('#paid').val().length === 0) {
+                paid = 0;
+            }
             var total_amount = parseInt($('#purchase_total_amount').val());
             var total_due = parseInt(total_amount - paid);
+
             if (paid <= total_amount) {
                 $("#due").val(total_due);
-            } else {
+            } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
+            } else {
                 $("#due").val(total_due);
             }
         }
@@ -757,11 +765,15 @@
             var payment_gateway = $('#' + payment_gateway + '').val();
             if (payment_gateway == 'cash') {
 
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No">`;
+                $('#' + transation_id + '').html(ht);
                 $('#' + transation_id + '').hide();
 
             } else if (payment_gateway == 'check') {
 
-                var ht = `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
                 $('#' + transation_id + '').show();
                 $('#' + transation_id + '').html(ht);
 

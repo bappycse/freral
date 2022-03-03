@@ -390,7 +390,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    &nbsp; &nbsp; &nbsp;
+                                    <label for=""> &nbsp; &nbsp; &nbsp;</label>
                                     <span id="transation_id">
                                     </span>
                                 </div>
@@ -785,6 +785,9 @@
             var payment_gateway = $('#' + payment_gateway + '').val();
             if (payment_gateway == 'cash') {
 
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No">`;
+                $('#' + transation_id + '').html(ht);
                 $('#' + transation_id + '').hide();
 
             } else if (payment_gateway == 'check') {
