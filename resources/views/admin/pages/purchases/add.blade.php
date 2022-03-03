@@ -408,9 +408,9 @@
 
                             </div>
                             <div class="col-md-12">
-                                <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
-                                        class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                    <button type="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</button>
+                                <div class="fprom-group">
+                                    <input type="submit" value="Submit" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
+                                    <a href="{{ route('admin.purchase_product_details') }}" class="btn btn-danger">Reset</a>
                                 </div>
                             </div>
                             <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -443,14 +443,7 @@
 
                         <div class="modal-body mx-3 col-md-6">
 
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Group</label>
-                                <select name="" id="type" class="form-control">
-                                    <option value="retailer">Gold</option>
-                                    <option value="wholesaler">Sliver</option>
-                                    <option value="shop">Platinum</option>
-                                </select>
-                            </div>
+                           
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="">Company</label>
                                 <input type="text" id="" name="" class="form-control validate">
@@ -496,14 +489,7 @@
                         </div>
 
                         <div class="modal-body mx-3 col-md-6">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="type">Price Group</label>
-                                <select name="type" id="type" class="form-control">
-                                    <option value="retailer">Retailer</option>
-                                    <option value="wholesaler">Wholesaler</option>
-                                    <option value="shop">Shop</option>
-                                </select>
-                            </div>
+                           
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="">Postal Code</label>
                                 <input type="text" name="" class="form-control validate">
@@ -513,30 +499,7 @@
                                 <input type="text" name="country" class="form-control validate" value="Bangladesh"
                                     readonly>
                             </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
+                            
 
                         </div>
                         <div class="modal-footer">

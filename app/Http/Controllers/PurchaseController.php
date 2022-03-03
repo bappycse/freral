@@ -498,7 +498,7 @@ class PurchaseController extends Controller
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
-            return 'Session Destroy Successfully!!!';
+            return back()->with('info','Purchases Reset Successfuly');
         }
     }
 

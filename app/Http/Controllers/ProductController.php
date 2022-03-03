@@ -716,7 +716,7 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            return 'Session Destroy Successfully!!!';
+            return back()->with('info','Sale Product Reset Successfuly');
         }
     }
 

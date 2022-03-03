@@ -410,13 +410,14 @@
 
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="attachment">Attach Document</label> <span
-                                            class="file-input file-input-new">
+                                        <label for="attachment">Attach Document</label>
+                                        <span class="file-input file-input-new">
                                             <input type="file" data-browse-label="Browse ..." name="attachment"
                                                 data-show-upload="false" data-show-preview="false"
                                                 class="form-control file">
+                                        </span>
                                     </div>
-                                    </span>
+
                                 </div>
 
                                 <div class="col-sm-4">
@@ -430,8 +431,7 @@
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty"
                                             data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
+                                            style="display: none;">Please enter/select a value</small>
                                     </div>
                                 </div>
 
@@ -464,8 +464,7 @@
                                                 <label for="sale_note">Sale Note</label>
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
-                                                        id="sale_note" dir="ltr">
-                                                                        </textarea>
+                                                        id="sale_note" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -486,10 +485,9 @@
 
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
-                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                        <button type="button" class="btn btn-danger" id="reset"
-                                            tabindex="-1">Reset</button>
+                                    <div class="fprom-group">
+                                        <input type="submit" value="Submit" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
+                                        <a href="{{ route('admin.product.search_product_details') }}" class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"

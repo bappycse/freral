@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\QuantityAdjustmentController;
 use Illuminate\Support\Facades\Route;
