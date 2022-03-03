@@ -256,7 +256,7 @@
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="" class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}" class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>

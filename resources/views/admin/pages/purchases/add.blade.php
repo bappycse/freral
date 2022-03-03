@@ -252,7 +252,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
-                                                                <th id="subTotal_{{ $product_id }}">
+                                                                <th class="text-right" id="subTotal_{{ $product_id }}">
                                                                     {{ $prchase_total_price }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $prchase_total_price }}">
@@ -320,23 +320,17 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="4">Paid</option>
-                                            <option value="1">Pending</option>
-                                            <option value="2">Due</option>
-
+                                        <select name="payment_status" id="payment_status"
+                                            class="form-control input-tip select" required>
+                                            <option value="1">Paid</option>
                                         </select>
 
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="attachment">Attach Document</label> <span
-                                            class="file-input file-input-new">
+                                        <label for="attachment">Attach Document</label>
+                                        <span class="file-input file-input-new">
                                             <input type="file" data-browse-label="Browse ..." name="attachment"
                                                 data-show-upload="false" data-show-preview="false"
                                                 class="form-control file">
@@ -404,8 +398,7 @@
                                         <label for="note">Purchase Note</label>
                                         <div>
                                             <textarea name="note" cols="20" rows="10" class="form-control" id="note"
-                                                dir="ltr">
-                                                                                </textarea>
+                                                dir="ltr"></textarea>
                                         </div>
 
                                     </div>
@@ -642,7 +635,7 @@
                                     <th class="col-md-1">${price}</th>
                                     <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
                                     <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
-                                    <th id="subTotal_${response.id}">${sub_total}</th>
+                                    <th class="text-right" id="subTotal_${response.id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.id})"></i>
                                     </th>
@@ -694,6 +687,12 @@
             } else {
                 alert('Paid Amount More Than Total Amount');
                 $("#due").val(total_due);
+            }
+
+            if (paid==0) {
+                $("#payment_status").html(`<option value="0">Due</option>`);
+            } else {
+                $("#payment_status").html(`<option value="2">Partial</option>`);
             }
         }
 

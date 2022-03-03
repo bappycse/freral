@@ -296,14 +296,14 @@
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="4"
-                                                {{ $product_details->payment_status == 4 ? 'selected' : '' }}>Paid
-                                            </option>
                                             <option value="1"
-                                                {{ $product_details->payment_status == 1 ? 'selected' : '' }}>Pending
+                                                {{ $product_details->payment_status == 1 ? 'selected' : '' }}>Paid
                                             </option>
                                             <option value="2"
-                                                {{ $product_details->payment_status == 2 ? 'selected' : '' }}>Due
+                                                {{ $product_details->payment_status == 2 ? 'selected' : '' }}>Partial
+                                            </option>
+                                            <option value="0"
+                                                {{ $product_details->payment_status == 0 ? 'selected' : '' }}>Due
                                             </option>
 
                                         </select>
@@ -447,28 +447,12 @@
                         <div class="modal-body mx-3 col-md-6">
 
                             <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Customer Group</label>
-                                <select name="" id="type" class="form-control">
-                                    <option value="retailer">Gold</option>
-                                    <option value="wholesaler">Sliver</option>
-                                    <option value="shop">Platinum</option>
-                                </select>
-                            </div>
-                            <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="">Company</label>
                                 <input type="text" id="" name="" class="form-control validate">
                             </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="name">Name</label>
                                 <input type="text" name="name" id="name" class="form-control validate" required>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Vat Number</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">GST Number</label>
-                                <input type="text" name="" class="form-control validate">
                             </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
