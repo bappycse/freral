@@ -84,13 +84,13 @@
                             <a class="submenu" href="{{ route('admin.sales.index') }}"> <i
                                     class="fa fa-list"></i> <span class="text"> List Sales</span> </a>
                         </li>
-                        <li id="pos_sales">
-                            <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
-                                    POS Sales</span> </a>
-                        </li>
                         <li id="sales_add" class="{{ request()->is('admin/sales/add') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.add') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text"> Add Sale</span> </a>
+                        </li>
+                        <li id="pos_sales">
+                            <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
+                                    POS Sales</span> </a>
                         </li>
                         <li id="sales_sale_by_csv">
                             <a class="submenu" href="#"> <i class="fa fa-plus-circle"></i> <span

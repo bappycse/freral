@@ -216,6 +216,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+        
         Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
         Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
         Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])->name('sales_cart_product_delete');

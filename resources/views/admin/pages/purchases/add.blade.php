@@ -452,14 +452,7 @@
                                 <label data-error="wrong" data-success="right" for="name">Name</label>
                                 <input type="text" name="name" id="name" class="form-control validate" required>
                             </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Vat Number</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">GST Number</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
+                          
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
                                 <input type="email" name="email" id="email" class="form-control validate">
