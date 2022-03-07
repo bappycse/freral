@@ -202,7 +202,7 @@ class TransferController extends Controller
                             "sku" => $product_details->sku,
                             "warehouse_id" => $product_details->warehouse_id,
                             "quantity" => $product_details->quantity,
-                            "sale_quantity" => $sale_quantity,
+                            "sale_quantity" => $value['sale_quantity']+$sale_quantity,
                         );
 
                         $product_has = 1;
@@ -246,7 +246,7 @@ class TransferController extends Controller
             $request->session()->forget('from_warehouse_id');
             $request->session()->forget('to_warehouse_id');
             $request->session()->forget('session_transfer_list');
-            return 'Session Destroy Successfully!!!';
+            return back()->with('info','Transfer Reset Successfuly');
         }
     }
 

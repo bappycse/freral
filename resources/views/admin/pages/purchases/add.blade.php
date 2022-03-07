@@ -224,7 +224,7 @@
                                                                 <th class="col-md-4">{{ $product_name }} <br>
                                                                     <strong>SKU: </strong>
                                                                     <small>{{ $product_sku }}</small>
-                                                                    <input type="hidden" value="{{ $product_id }}"
+                                                                    <input type="hidden" value="{{ $product_id }}" id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
                                                                 <th class="col-md-2">
@@ -580,6 +580,7 @@
                             var sub_total = price * quantity;
 
                             var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            // alert(ckdup);
                             if (ckdup) {
                                 var oldQty = $('#quantity_' + response.id + '').val();
                                 oldQty++;
