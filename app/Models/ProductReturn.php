@@ -16,6 +16,10 @@ class ProductReturn extends Model
     {
         return $this->hasMany(ProductReturnItem::class);
     }
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(ProductOrder::class,'order_id');
+    }
 
     public function product(): BelongsTo
     {
@@ -24,12 +28,12 @@ class ProductReturn extends Model
 
     public function user(): BelongsTo
     {
-       return $this->belongsTo(User::class,'biller_id');
+        return $this->belongsTo(User::class,'biller_id');
     }
     
     public function customer(): BelongsTo
     {
-       return $this->belongsTo(Customer::class,'customer_id');
+        return $this->belongsTo(Customer::class,'customer_id');
     }
 
     public function warehouse(): BelongsTo
@@ -50,5 +54,25 @@ class ProductReturn extends Model
     public function tax_rate(): BelongsTo
     {
         return $this->belongsTo(TaxRate::class, 'tax_rate_id');
+    }
+
+    public function scopeWithFilters($query, $keyword, $column_name)
+    {
+        // if ($column_name == 'id') {
+        //     $lenth = strlen($keyword);
+        //     if ($lenth == 19) {
+        //         $rest = str_replace('ORD-', '', $keyword);
+        //         $rest = substr($rest, 9);
+        //     } else {
+        //         $remove_number = $lenth - 7;
+        //         $rest = substr($keyword, $remove_number);
+        //     }
+        //     $keyword = $rest;
+        // } else {
+        // }
+
+        return $query->when($keyword, function ($query) use ($keyword, $column_name) {
+            $query->orWhere("$column_name", 'LIKE', "%$keyword%");
+        });
     }
 }

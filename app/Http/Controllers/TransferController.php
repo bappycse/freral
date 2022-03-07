@@ -28,11 +28,6 @@ class TransferController extends Controller
         return view('admin.pages.transfers.index', compact('transfers'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
         if ($request->session()->has('product')) {
@@ -45,12 +40,7 @@ class TransferController extends Controller
         return view('admin.pages.transfers.add', compact('warehouses', 'billers'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+
     public function store(Request $request)
     {
        
@@ -114,12 +104,7 @@ class TransferController extends Controller
         return redirect()->back()->with('success', 'Transfer Added Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Transfer  $transfer
-     * @return \Illuminate\Http\Response
-     */
+
     public function show($id)
     {
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
@@ -129,38 +114,36 @@ class TransferController extends Controller
         // return 'opps';
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Transfer  $transfer
-     * @return \Illuminate\Http\Response
-     */
+
     public function edit(Transfer $transfer)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Transfer  $transfer
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, Transfer $transfer)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Transfer  $transfer
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Transfer $transfer)
+    public function destroy($id)
     {
-        //
+        $transfer =Transfer::with('transfer_items')->find($id);
+
+        foreach ($transfer->transfer_items as $item) {
+            // return  $item['to_warehouse_id'];
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('quantity', $item['unit_quantity']);
+
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['to_warehouse_id'])
+               ->decrement('quantity', $item['unit_quantity']);
+
+        }
+        Transfer::destroy($id);
+        return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
+
     }
 
     public function transfer_details(Request $request)

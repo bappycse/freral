@@ -6,8 +6,8 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
-                <li><a href="http://localhost/azanwholesale/">Home</a></li>
-                <li><a href="http://localhost/azanwholesale/admin/purchases">Purchases</a></li>
+                <li><a href="">Home</a></li>
+                <li><a href="">Purchases</a></li>
                 <li class="active">View</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 14/11/2021 18:13 )</span> </li>
@@ -30,25 +30,23 @@
                                 </a>
                                 <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/payments/2586"
-                                            data-target="#myModal" data-toggle="modal">
+                                        <a href="" data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> View Payments </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/add_payment/2586"
-                                            data-target="#myModal" data-toggle="modal">
+                                        <a href="" data-target="#myModal" data-toggle="modal">
                                             <i class="fa fa-money"></i> Add Payment </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/edit/2586">
+                                        <a href="">
                                             <i class="fa fa-edit"></i> Edit Purchase </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/email/2586">
+                                        <a href="">
                                             <i class="fa fa-envelope-o"></i> Send Email </a>
                                     </li>
                                     <li>
-                                        <a href="http://localhost/azanwholesale/admin/purchases/pdf/2586">
+                                        <a href="">
                                             <i class="fa fa-file-pdf-o"></i> Export to PDF file </a>
                                     </li>
                                 </ul>
@@ -61,8 +59,7 @@
                         <div class="col-lg-12">
                             <div class="clearfix"></div>
                             <div class="print-only col-xs-12">
-                                <img src="http://localhost/azanwholesale/assets/uploads/logos/logo2.png"
-                                    alt="Azan Wholesale">
+                                <img src="" alt="Azan Wholesale">
                             </div>
                             <div class="well well-sm">
 
@@ -70,11 +67,12 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->supplier->name }}</h2>
+                                        <h2 class="">{{ $purchase_details->supplier->company }}</h2>
                                         Attn: {{ $purchase_details->supplier->name }}
                                         <br> <br>
-                                        <p></p>Tel:{{ $purchase_details->supplier->phone }}
-                                        <br>Email:{{ $purchase_details->supplier->email }}
+                                        <p></p>Tel: {{ $purchase_details->supplier->phone }}
+                                        <br>Email: {{ $purchase_details->supplier->email }}
+                                        <br>Address: {{ $purchase_details->supplier->address }}
                                     </div>
                                     <div class="clearfix"></div>
                                 </div>
@@ -100,25 +98,28 @@
                                             class="fa fa-3x fa-file-text-o padding010 text-muted"></i></div>
                                     <div class="col-xs-10">
                                         <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
-                                        <p style="font-weight:bold;">Date: {{ $purchase_details->order_date }}</p>
-                                        <p style="font-weight:bold;">Status:
-                                            @if ($purchase_details->order_status == 1)
+                                        <p style="font-weight:bold;">Date: {{ $purchase_details->purchase_date }}</p>
+                                        <p style="font-weight:bold;">Payment Status:
+                                            @if ($purchase_details->payment_status == 1)
                                                 Pending
-                                            @elseif($purchase_details->order_status == 2)
-                                                Complete
+                                            @elseif($purchase_details->payment_status == 2)
+                                                Due
                                             @else
-                                                Cancel
+                                                Paid
                                             @endif
                                         </p>
-                                        <p style="font-weight:bold;">Payment Status:
-                                            @if ($purchase_details->order_status == 1)
-                                                Pending
-                                            @elseif($purchase_details->order_status == 2)
-                                                Paid
-                                            @elseif($purchase_details->order_status == 3)
-                                                Partial
-                                            @else
-                                                Due
+                                        <p style="font-weight:bold;">Payment Gateway:
+                                            @if ($purchase_details->payment_gateway == 'cash')
+                                                Cash
+                                            @elseif($purchase_details->payment_gateway == 'check')
+                                                Check 
+                                                {{-- {{ $purchase_details->transaction_id }} --}}
+                                            @elseif($purchase_details->payment_gateway == 'bkash')
+                                                Bkash
+                                            @elseif($purchase_details->payment_gateway == 'Nagad')
+                                                Nagad
+                                            @elseif($purchase_details->payment_gateway == 'Rocket')
+                                                Rocket
                                             @endif
                                         </p>
                                     </div>
@@ -142,9 +143,10 @@
                                     <thead>
                                         <tr>
                                             <th>No.</th>
-                                            <th>Description</th>
+                                            <th>Product Name</th>
+                                            <th>Brand Name</th>
                                             <th>Quantity</th>
-                                            <th style="padding-right:20px;">Unit Cost</th>
+                                            <th style="padding-right:20px;">Purchase Cost</th>
                                             <th style="padding-right:20px;">Subtotal</th>
                                         </tr>
                                     </thead>
@@ -157,15 +159,16 @@
                                                 <td style="text-align:center; width:40px; vertical-align:middle;">
                                                     {{ $loop->iteration }}</td>
                                                 <td style="vertical-align:middle;">
-                                                    {{ $item->product_name }} </td>
+                                                    {{ $item->product->name }} </td>
+                                                <td>{{ $item->product->brand->brand_name }}</td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">
                                                     {{ $item->quantity }}
                                                 </td>
                                                 <td style="text-align:right; width:120px; padding-right:10px;">
-                                                    {{ $item->price }} </td>
+                                                    {{ $item->purchase_cost }} </td>
                                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                                     @php
-                                                        $sub_total = $item->quantity * $item->price;
+                                                        $sub_total = $item->quantity * $item->purchase_cost;
                                                         $grand_total += $sub_total;
                                                     @endphp
                                                     {{ $sub_total }}
@@ -175,7 +178,7 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount
                                                 (BDT)
                                             </td>
                                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
@@ -183,7 +186,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                             </td>
                                             <td style="text-align:right; font-weight:bold;">
                                                 @php
@@ -193,7 +196,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="4" style="text-align:right; font-weight:bold;">Balance (BDT)
+                                            <td colspan="5" style="text-align:right; font-weight:bold;">Due (BDT)
                                             </td>
                                             <td style="text-align:right; font-weight:bold;">
                                                 @php
@@ -216,7 +219,7 @@
                                     <div class="well well-sm">
                                         <p>Created by : {{ Auth::user()->name }} </p>
 
-                                        <p>Date: {{ $purchase_details->order_date }} </p>
+                                        <p>Date: {{ $purchase_details->created_at }} </p>
                                     </div>
 
                                 </div>
@@ -229,36 +232,31 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/payments/2586" data-toggle="modal"
-                                    data-target="#myModal" class="tip btn btn-primary tip" title=""
-                                    data-original-title="View Payments">
+                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                                    title="" data-original-title="View Payments">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View
                                         Payments</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/add_payment/2586"
-                                    class="tip btn btn-primary tip" title="" data-target="#myModal" data-toggle="modal"
-                                    data-original-title="Add Payment">
+                                <a href="" class="tip btn btn-primary tip" title="" data-target="#myModal"
+                                    data-toggle="modal" data-original-title="Add Payment">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/email/2586" data-toggle="modal"
-                                    data-target="#myModal" class="tip btn btn-primary tip" title=""
-                                    data-original-title="Email">
+                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                                    title="" data-original-title="Email">
                                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/pdf/2586"
-                                    class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="http://localhost/azanwholesale/admin/purchases/edit/2586"
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}" class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>

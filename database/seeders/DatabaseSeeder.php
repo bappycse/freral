@@ -59,8 +59,12 @@ class DatabaseSeeder extends Seeder
             PurchaseItemSeeder::class,
             TransferSeeder::class,
             TransferItemSeeder::class,
+            ProductReturnSeeder::class,
+            ProductReturnItemSeeder::class,
             QuotationSeeder::class,
             SystemSettingSeeder::class,
+            PurchaseRuturnSeeder::class,
+            PurchaseRuturnItemSeeder::class,
 
         ]);
     }

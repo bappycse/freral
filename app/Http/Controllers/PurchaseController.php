@@ -31,13 +31,10 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
+        // $request->session()->forget('cart_purchase_list');
+
         if ($request->session()->has('product')) {
             $product = $request->session()->get('product');
         } else {
@@ -50,29 +47,12 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.add', compact('warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
 
         $total = $request->sub_total_amount;
-        $order_discount = $request->discounts;
-        $shipping = $request->shipping_charge;
-        $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
-        $grand_total = $total - $order_discount;
-        $taxes_value = ceil(($total * $tax) / 100);
-        $grand_total_2 = ceil(($grand_total * $tax) / 100 + $grand_total) + $shipping;
-
         $supplier_id = $request->supplier_id;
-        // $customer_details = Customer::where('id', $supplier_id)->with('customer_address')->first();
-        //$customer_details = CustomerAddress::where('supplier_id', $supplier_id)->first();
-        // $customer_address = CustomerAddress::where('id', $supplier_id)->first();
-
+        $supplier_id = $request->warehouse_id;
 
         $products = Session::get('cart_purchase_list');
         // return $products;
@@ -80,23 +60,15 @@ class PurchaseController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
-                'product_name' => $product['name'],
-                'product_sku' => $product['sku'],
-                //    'cost_price' => $product['cost_price'],
-                'warehouse_id' => intval($product['warehouse_id']),
-                'brand_id' => $product['brand_id'],
-                'product_size_id' => $product['product_size_id'],
-                'product_color_id' => $product['product_color_id'],
-                // 'unit_price' => $product['price'],
-                //    'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['offer_price'],
-                'quantity' => intval($product['sale_quantity']),
-                //    'total_discount' => $request->discounts,
-                // 'tax_rate_id' => $request->tax_rate_id,
-                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
-                'product_type' => $product['product_type'],
+                'warehouse_id' => $request->warehouse_id,
                 'supplier_id' => $request->supplier_id,
+                'purchase_date' => $request->purchase_date,
+                'purchase_cost' => $product['price'],
+                'expire_date' => $product['product_exp_date'],
+                'previous_average_cost' => $product['ave_cost_price'],
+                'quantity' => intval($product['quantity']),
+                'total_cost' => ($product['price']) * $product['quantity'],
+                'status' => 1,
             ];
             array_push($purchase_items, $product_item);
         }
@@ -109,53 +81,28 @@ class PurchaseController extends Controller
 
         $product_purchase = [
             'supplier_id' => $request->supplier_id,
-            'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
+            'biller_id' => Auth::user()->id,
 
-            //    'division_id' => $customer_details->division_id,
-            //    'district_id' => $customer_details->district_id,
-            //    'area_id' => $customer_details->area_id,
-
-            //    'billing_division_id' => $customer_details->division_id,
-            //    'billing_district_id' => $customer_details->district_id,
-            //    'billing_area_id' => $customer_details->area_id,
-
-
-            //    'name' => $customer_details->name,
-            //    'phone' => $customer_details->phone,
-            //    'email' => $customer_details->email,
-            //    'address' => $customer_details->address,
-
-            //    'company' => 'ABCD',
-
-            //    'billing_name' => $customer_details->name,
-            //    'billing_phone' => $customer_details->phone,
-            //    'billing_email' => $customer_details->email,
-            //    'billing_address' => $customer_details->address,
-            //    'billing_company' => 'ABCD',
-
-            'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $taxes_value,
-
+            'purchase_date' => $request->purchase_date,
+            'purchase_order_publish' => 1,
             'reference_no' => $request->reference_no,
-            'total_amount' => $request->total_price,
-            'taxes_value' => $request->taxes_id,
-            'sub_total' => $total,
-            'grand_total' => $grand_total_2,
-            'shipping_charge' => $request->shipping_charge,
-            'shipping_charge' => $request->shipping_charge,
 
-            'order_status' => $request->sale_status,
+            'note' => $request->note,
+            'attachment' => 1,
             'payment_term' => $request->payment_term,
+            'payment_gateway' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
             'payment_status' => $request->payment_status,
-            'payment_status' => $request->payment_status,
-            // 'attachment' => $attachment,
+            'total_qty' => $request->total_purchase_qty,
+            'total_amount' => $request->purchase_total_amount,
+            'paid' => $request->paid,
+            'due' => $request->due,
+            'due_date' => $request->due_date,
+            'process_by' => Auth::user()->id,
+            'status' => 1,
 
-            'order_date' => $request->order_date,
-            'sale_note' => $request->sale_note,
-            'staff_note' => $request->staff_note,
-
-            //    'product_items' =>$purchase_items 
+            //'product_items' =>$purchase_items 
 
         ];
 
@@ -172,7 +119,7 @@ class PurchaseController extends Controller
                 ->where('product_id', $item['product_id'])
                 ->first();
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_amount) as total_amount'))
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 ->where('product_id', $item['product_id'])
                 ->first();
 
@@ -189,12 +136,6 @@ class PurchaseController extends Controller
         return redirect()->back()->with('success', 'Purchase Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
@@ -206,38 +147,237 @@ class PurchaseController extends Controller
         // return 'opps';
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
-        //
+        $request->session()->forget('cart_purchase_list');
+
+        $product_details = Purchase::with(['purchase_items' => function ($q) {
+            $q->with('product');
+        }])->find($id);
+
+        // $cart_purchase_list = [];
+        foreach ($product_details->purchase_items as $item) {
+            // return $product;
+            $purchase_items[] = array(
+                "purchase_item_id" => $item->id,
+                "product_id" => $item->product_id,
+                "brand_id" => $item->product->brand_id,
+                "sku" => $item->product->sku,
+                "product_type" => $item->product->product_type,
+                "product_size_id" => $item->product->product_size_id,
+                "product_color_id" => $item->product->product_color_id,
+                "name" => $item->product->name,
+                "product_exp_date" => $item->product->product_exp_date,
+                "ave_cost_price" => $item->previous_average_cost,
+                "price" => $item->purchase_cost,
+                "quantity" => $item->quantity
+            );
+            // array_push($cart_purchase_list, $purchase_items);
+            $request->session()->put('cart_purchase_list', $purchase_items);
+        }
+        // return $cart_purchase_list;
+
+
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+        return view('admin.pages.purchases.edit', compact('billers', 'warehouses', 'suppliers', 'product_details'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    public function purchase_item_delete(Request $request)
+    {
+
+
+        $product_id = $request->product_id;
+        $purchase_item_id = $request->purchase_item_id;
+
+
+        if ($purchase_item_id > 0) {
+
+            $purchase_item = PurchaseItem::find($purchase_item_id);
+
+            ProductPrice::where('product_id', $request->product_id)
+                ->where('warehouse_id', $purchase_item->warehouse_id)
+                ->decrement('quantity', $purchase_item->quantity);
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $product_id)
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $product_id)
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $product_id)->update(array('cost_price' => $averages));
+
+            PurchaseItem::destroy($purchase_item_id);
+            // return back();
+        }
+
+        $cart_list = $request->session()->get('cart_purchase_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_purchase_list');
+            return 0;
+        } else {
+            $cart_purchase_list_pp = Session::get('cart_purchase_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_purchase_list_ar = array(
+                        "product_id" => $cart_purchase_list_pp[$key]['product_id'],
+                        "brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
+                        "sku" => $cart_purchase_list_pp[$key]['sku'],
+                        "product_exp_date" => $cart_purchase_list_pp[$key]['product_exp_date'],
+                        "product_type" => $cart_purchase_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
+                        "name" => $cart_purchase_list_pp[$key]['name'],
+                        "price" => $cart_purchase_list_pp[$key]['price'],
+                        "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
+                        "quantity" => $cart_purchase_list_pp[$key]['quantity']
+                    );
+                    $cart_purchase_list[] = $cart_purchase_list_ar;
+                }
+            }
+
+            $request->session()->forget('cart_purchase_list');
+
+            $request->session()->put('cart_purchase_list', $cart_purchase_list);
+            return response()->json($cart_purchase_list);
+        }
+    }
+
     public function update(Request $request, $id)
     {
-        //
+        $total = $request->sub_total_amount;
+        $supplier_id = $request->supplier_id;
+        $warehouse_id = $request->warehouse_id;
+
+        $purchases = Purchase::with('purchase_items')->find($id);
+
+        foreach($purchases->purchase_items as $item){
+
+            ProductPrice::where('product_id', $item->product_id)
+            ->where('warehouse_id', $item->warehouse_id)
+            ->decrement('quantity', $item->quantity);
+
+        $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+            ->where('product_id', $item->product_id)
+            ->first();
+
+        $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            ->where('product_id', $item->product_id)
+            ->first();
+
+        $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+        Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
+
+        }
+        $purchase_item_id = $purchases->purchase_items()->pluck('id')->toArray();
+        PurchaseItem::destroy($purchase_item_id);
+
+        $data = Session::get('cart_purchase_list');
+
+        foreach ($data as $item) {
+            $purchase_item = [
+                'purchase_id' => $id,
+                'product_id' => $item['product_id'],
+                'warehouse_id' => $request->warehouse_id,
+                'supplier_id' => $request->supplier_id,
+                'purchase_date' => $request->purchase_date,
+                'purchase_cost' => $item['price'],
+                'expire_date' => $item['product_exp_date'],
+                'previous_average_cost' => $item['ave_cost_price'],
+                'quantity' => intval($item['quantity']),
+                'total_cost' => ($item['price']) * $item['quantity'],
+                'status' => 1,
+            ];
+            PurchaseItem::create($purchase_item);
+            
+        }
+        $purchase = [
+                'reference_no' => $request->reference_no,
+
+                'note' => $request->note,
+                'attachment' => 1,
+                'payment_term' => $request->payment_term,
+                'payment_gateway' => $request->payment_gateway,
+                'transaction_id' => $request->transaction_id,
+                'payment_status' => $request->payment_status,
+                'total_qty' => $request->purchase_total_qty,
+                'total_amount' => $request->purchase_total_amount,
+                'paid' => $request->paid,
+                'due' => $request->due,
+                'due_date' => $request->due_date,
+                'process_by' => Auth::user()->id,
+                'status' => 1,
+            ];
+            Purchase::where('id',$id)->update($purchase);
+
+        // if ($request->hasfile('attachment')) {
+        //     $attachment = $request->file('attachment');
+        //     $folder = 'files';
+        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+        // }
+
+        
+        foreach ($data as $item) {
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $request->warehouse_id)
+                ->increment('quantity', $item['quantity']);
+
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+        }
+
+
+        $request->session()->forget('cart_purchase_list');
+        $request->session()->forget('purchase_warehouse_supplier');
+
+
+        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Update Successfully!!!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        //
+
+        $purchase = Purchase::with('purchase_items')->find($id);
+
+        Purchase::destroy($id);
+
+        foreach ($purchase->purchase_items as $item) {
+            // return  $item['product_id'];
+            ProductPrice::where('product_id', $item->product_id)
+                ->where('warehouse_id', $item->warehouse_id)
+                ->decrement('quantity', $item->quantity);
+
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $item['product_id'])
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+        }
+
+        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
     public function expenses()
     {
@@ -258,7 +398,6 @@ class PurchaseController extends Controller
         $product_details = Product::where('id', $product_id)->first();
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
-			
             if (!$purchase_warehouse_supplier) {
                 $purchase_warehouse_suppliers = array(
 
@@ -279,11 +418,11 @@ class PurchaseController extends Controller
                     "product_size_id" => $product_details->product_size_id,
                     "product_color_id" => $product_details->product_color_id,
                     "name" => $product_details->name,
+                    "product_exp_date" => $product_details->product_exp_date,
                     "ave_cost_price" => $product_details->cost_price,
                     "price" => $product_details->cost_price,
                     "quantity" => 1
                 );
-				
                 $request->session()->put('cart_purchase_list', $cart_purchase_list);
             } else {
 
@@ -291,9 +430,9 @@ class PurchaseController extends Controller
                 $cart_purchase_list_pp = Session::get('cart_purchase_list');
                 foreach ($cart_list as $key => $value) {
 
-                    if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
-                        
-                        
+                    if ($value['product_id'] == $product_id) {
+
+
                         $purchase_price = $request->purchase_price;
                         $cart_purchase_list_ar = array(
                             "product_id" => $product_details->id,
@@ -303,6 +442,7 @@ class PurchaseController extends Controller
                             "product_size_id" => $product_details->product_size_id,
                             "product_color_id" => $product_details->product_color_id,
                             "name" => $product_details->name,
+                            "product_exp_date" => $product_details->product_exp_date,
                             "ave_cost_price" => $product_details->cost_price,
                             "price" => $purchase_price,
                             "quantity" => $purchase_quantity
@@ -311,16 +451,17 @@ class PurchaseController extends Controller
                     } else {
 
                         $cart_purchase_list_ar = array(
-                            "product_id" => $cart_purchase_list_pp[$key]['product_id'],
-                            "brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
-                            "sku" => $cart_purchase_list_pp[$key]['sku'],
-                            "product_type" => $cart_purchase_list_pp[$key]['product_type'],
-                            "product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
-                            "product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
-                            "name" => $cart_purchase_list_pp[$key]['name'],
-                            "price" => $cart_purchase_list_pp[$key]['price'],
-                            "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
-                            "quantity" => $cart_purchase_list_pp[$key]['quantity']
+                            "product_id" => $value['product_id'],
+                            "brand_id" => $value['brand_id'],
+                            "sku" => $value['sku'],
+                            "product_type" => $value['product_type'],
+                            "product_size_id" => $value['product_size_id'],
+                            "product_color_id" => $value['product_color_id'],
+                            "name" => $value['name'],
+                            "product_exp_date" => $value['product_exp_date'],
+                            "price" => $value['price'],
+                            "ave_cost_price" => $value['ave_cost_price'],
+                            "quantity" => $value['quantity']
                         );
                     }
                     $cart_purchase_list[] = $cart_purchase_list_ar;
@@ -334,6 +475,7 @@ class PurchaseController extends Controller
                     $cart_purchase_list = array(
                         "product_id" => $product_details->id,
                         "name" => $product_details->name,
+                        "product_exp_date" => $product_details->product_exp_date,
                         "brand_id" => $product_details->brand_id,
                         "sku" => $product_details->sku,
                         "product_type" => $product_details->product_type,
@@ -354,56 +496,68 @@ class PurchaseController extends Controller
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
-            return 'Session Destroy Successfully!!!';
+            return back()->with('info','Purchases Reset Successfuly');
         }
     }
-	public function purchase_cart_product_delete(Request $request){
-		$product_id=$request->product_id;
-		$cart_list = $request->session()->get('cart_purchase_list');
-		if(!$cart_list){
-			$request->session()->forget('cart_purchase_list');
-			return 0;
-		}else{
-			$cart_purchase_list_pp = Session::get('cart_purchase_list');
-			foreach ($cart_list as $key => $value) {
 
-				if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
-					
-				} else {
+    public function get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_purchase_list');
+        $data['quantity'] = 0;
+        $data['amount'] = 0;
+        foreach ($cart_list as $key => $value) {
 
-					$cart_purchase_list_ar = array(
-						"product_id" => $cart_purchase_list_pp[$key]['product_id'],
-						"brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
-						"sku" => $cart_purchase_list_pp[$key]['sku'],
-						"product_type" => $cart_purchase_list_pp[$key]['product_type'],
-						"product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
-						"product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
-						"name" => $cart_purchase_list_pp[$key]['name'],
-						"price" => $cart_purchase_list_pp[$key]['price'],
-						"ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
-						"quantity" => $cart_purchase_list_pp[$key]['quantity']
-					);
-					$cart_purchase_list[] = $cart_purchase_list_ar;
-				}
-				
-			}
+            $data['quantity'] +=  $value['quantity'];
+            $data['amount'] +=  $value['quantity'] * $value['price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
 
-			$request->session()->forget('cart_purchase_list');
+    public function purchase_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $cart_list = $request->session()->get('cart_purchase_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_purchase_list');
+            return 0;
+        } else {
+            $cart_purchase_list_pp = Session::get('cart_purchase_list');
+            foreach ($cart_list as $key => $value) {
 
-			$request->session()->put('cart_purchase_list', $cart_purchase_list);
-			return response()->json($cart_purchase_list);
-		}
-		
-		
-	}
+                if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_purchase_list_ar = array(
+                        "product_id" => $cart_purchase_list_pp[$key]['product_id'],
+                        "brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
+                        "sku" => $cart_purchase_list_pp[$key]['sku'],
+                        "product_exp_date" => $cart_purchase_list_pp[$key]['product_exp_date'],
+                        "product_type" => $cart_purchase_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
+                        "name" => $cart_purchase_list_pp[$key]['name'],
+                        "price" => $cart_purchase_list_pp[$key]['price'],
+                        "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
+                        "quantity" => $cart_purchase_list_pp[$key]['quantity']
+                    );
+                    $cart_purchase_list[] = $cart_purchase_list_ar;
+                }
+            }
+
+            $request->session()->forget('cart_purchase_list');
+
+            $request->session()->put('cart_purchase_list', $cart_purchase_list);
+            return response()->json($cart_purchase_list);
+        }
+    }
     public function generatePDF($id)
     {
-		$data =  $purchase_details = Purchase::with('purchase_items')->find($id);;
-		view()->share('purchase_details', $data);
-		$pdf = PDF::loadView('admin.pages.purchases.myPDF', $data);
+        $data =  $purchase_details = Purchase::with('purchase_items')->find($id);;
+        view()->share('purchase_details', $data);
+        $pdf = PDF::loadView('admin.pages.purchases.myPDF', $data);
 
-		return $pdf->download('order_ddetail.pdf');
-        
+        return $pdf->download('order_ddetail.pdf');
     }
 
     public function checkPurchaseDetails()

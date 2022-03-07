@@ -30,8 +30,7 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="{{ route('admin.sales.add') }}">
-                                    <i class="fa fa-plus-circle"></i> Add Sale
-                                </a>
+                                    <i class="fa fa-plus-circle"></i> Add Sale </a>
                             </li>
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
@@ -74,6 +73,7 @@
                 </ul>
             </div>
         </div>
+
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
@@ -90,17 +90,17 @@
                                                 <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
                                                 <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
                                                 <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                                <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                                <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
+                                                </option>
                                             </select>
                                         </th>
-                                        <th>
-
-                                        </th>
+                                        
                                         <th style="width: 15%">
                                             <select name="column_name" id="column_name" class="form-control">
                                                 <option value="id" {{ $column_name == 'id' ? 'selected' : '' }}>Order Id
                                                 </option>
-                                                <option value="phone" {{ $column_name == 'phone' ? 'selected' : '' }}>Phone
+                                                <option value="phone" {{ $column_name == 'phone' ? 'selected' : '' }}>
+                                                    Phone
                                                 </option>
                                                 <option value="reference_no"
                                                     {{ $column_name == 'reference_no' ? 'selected' : '' }}>Reference No
@@ -114,6 +114,7 @@
                                         <th style="width: 10%">
                                             <input type="submit" class="btn btn-info btn-block" value="Search">
                                         </th>
+                                        <th> </th>
                                     </table>
                                 </form>
                             </div>
@@ -121,12 +122,12 @@
                                 <thead>
                                     <tr role="row">
                                         <th>SL</th>
-                                        <th style="width: 400px;">Order Date</th>
-                                        <th style="width: 650px;">Order ID</th>
+                                        <th style="">Order Date</th>
+                                        <th style="">Order ID</th>
                                         <th style="">Reference No</th>
                                         <th style="">Biller</th>
                                         <th style="">Customer</th>
-                                        <th style=";">Warehouse</th>
+                                        <th style="">Warehouse</th>
                                         <th style="">Sale Status</th>
                                         <th style="">Quantity</th>
                                         <th style="">Grand Total</th>
@@ -157,45 +158,45 @@
                                             <td>{{ $item->reference_no }}</td>
                                             <td>{{ Auth::user()->name }}</td>
                                             <td>
-                                                <span>Name:</span>{{ $item->customer->name }}
-                                                <span>Phone:</span>{{ $item->customer->phone }}
-                                                <span>Addr:</span>{{ $item->customer->customer_address->address }}
+                                                <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
+                                                <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }} <br>
+                                                <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
                                             <td>{{ $item->warehouse->name }}</td>
                                             <td>
-                                             <div class="text-center">
-                                                <span class="row_status label label-success">
-                                                    @if ($item->order_status == 1)
-                                                        {{ 'Pending' }}
-                                                    @else
-                                                        {{ 'Complete' }}
-                                                    @endif
-                                                </span>
-                                            </div>
+                                                <div class="text-center">
+                                                    <span class="row_status label label-success">
+                                                        @if ($item->order_status == 1)
+                                                            {{ 'Pending' }}
+                                                        @else
+                                                            {{ 'Complete' }}
+                                                        @endif
+                                                    </span>
+                                                </div>
                                             </td>
                                             <td>{{ $item->order_items[0]->quantity }}</td>
                                             <td>
-                                             <div class="text-right">{{ $item->grand_total }}</div>
+                                                <div class="text-right">{{ $item->grand_total }}</div>
                                             </td>
                                             <td>{{ $item->paid }}</td>
                                             <td>{{ $item->due }}</td>
                                             <td>
-                                             <div class="text-center">
-                                                 <span class="payment_status label label-success">
-                                                     @if ($item->payment_status == 1)
-                                                         {{ 'Pending' }}
-                                                     @elseif($item->payment_status == 2)
-                                                         {{ 'Due' }}
-                                                     @elseif($item->payment_status == 3)
-                                                         {{ 'Partial' }}
-                                                     @else
-                                                         {{ 'Paid' }}
-                                                     @endif
-                                                 </span>
-                                             </div>
-                                         </td>
-                                            
+                                                <div class="text-center">
+                                                    <span class="payment_status label label-success">
+                                                        @if ($item->payment_status == 1)
+                                                            {{ 'Pending' }}
+                                                        @elseif($item->payment_status == 2)
+                                                            {{ 'Due' }}
+                                                        @elseif($item->payment_status == 3)
+                                                            {{ 'Partial' }}
+                                                        @else
+                                                            {{ 'Paid' }}
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </td>
+
                                             <td>
                                                 <div class="text-center">
                                                     <div class="btn-group text-left">

@@ -7,6 +7,7 @@ use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\District;
+use App\Models\Division;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
@@ -36,31 +37,20 @@ class SaleController extends Controller
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
         $column_name = $request->column_name;
-        $orders = ProductOrder::orderBy('id','DESC')->with(['order_items', 'customer' => function ($query) {
+        $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
         }])
-        ->WithSaleFilters($request->keyword, $request->column_name) 
-        ->paginate($per_page)
-        ->withPath('list?keyword='.$request->keyword.'&column_name='.$request->column_name);
-        return view('admin.pages.sales.index', compact('orders','per_page','keyword','column_name'));
+            ->WithSaleFilters($request->keyword, $request->column_name)
+            ->paginate($per_page)
+            ->withPath('list?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
+        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword', 'column_name'));
     }
 
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         // return $request->all();
@@ -76,7 +66,6 @@ class SaleController extends Controller
         $customer_id = $request->customer_id;
         $customer = Customer::where('id', $customer_id)->first();
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
-        // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
 
         $products = Session::get('cart_product_list');
@@ -118,27 +107,27 @@ class SaleController extends Controller
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
 
-            'division_id' => $customer_details->division_id,
-            'district_id' => $customer_details->district_id,
-            'area_id' => $customer_details->area_id,
+            'division_id' => $customer_details ? $customer_details->division_id : NUll,
+            'district_id' => $customer_details ? $customer_details->district_id : NUll,
+            'area_id' => $customer_details ? $customer_details->area_id : NUll,
 
-            'billing_division_id' => $customer_details->division_id,
-            'billing_district_id' => $customer_details->district_id,
-            'billing_area_id' => $customer_details->area_id,
+            'billing_division_id' => $customer_details ? $customer_details->division_id : NUll,
+            'billing_district_id' => $customer_details ? $customer_details->district_id : NUll,
+            'billing_area_id' => $customer_details ? $customer_details->area_id : NUll,
 
             'customer_type' => 'register',
 
             'name' => $customer->name,
             'phone' => $customer->phone,
             'email' => $customer->email,
-            'address' => $customer_details->address,
+            'address' => $customer->address,
 
             'company' => 'ABCD',
 
-            'billing_name' => $customer_details->name,
-            'billing_phone' => $customer_details->phone,
-            'billing_email' => $customer_details->email,
-            'billing_address' => $customer_details->address,
+            'billing_name' => $customer_details ? $customer_details->name : NUll,
+            'billing_phone' => $customer_details ? $customer_details->phone : NUll,
+            'billing_email' => $customer_details ? $customer_details->email : NUll,
+            'billing_address' => $customer_details ? $customer_details->address : NUll,
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,
@@ -151,6 +140,9 @@ class SaleController extends Controller
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
+
+            'paid' => $request->paid,
+            'due' => $request->due,
 
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
@@ -182,12 +174,73 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list');
+        $data['sale_quantity'] = 0;
+        $data['sale_amount'] = 0;
+        $data['unit_price'] = 0;
+        $data['offer_price'] = 0;
+        $data['discount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['unit_price'] +=  $value['price'];
+            $data['offer_price'] +=  $value['offer_price'];
+            $data['discount'] +=  $value['price'] - $value['offer_price'];
+            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
+
+    public function sales_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $customer_id = $request->customer_id;
+        $cart_list = $request->session()->get('cart_product_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_product_list');
+            return 0;
+        } else {
+            $cart_product_list_pp = Session::get('cart_product_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_product_list_ar = array(
+                        "product_id" => $cart_product_list_pp[$key]['product_id'],
+                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
+                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
+                        "sku" => $cart_product_list_pp[$key]['sku'],
+                        "product_type" => $cart_product_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
+                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
+                        "name" => $cart_product_list_pp[$key]['name'],
+                        "price" => $cart_product_list_pp[$key]['price'],
+                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
+                        "quantity" => $cart_product_list_pp[$key]['quantity'],
+                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
+                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
+                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
+                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+
+                        "customer_id" => $customer_id,
+                    );
+                    $cart_product_list[] = $cart_product_list_ar;
+                }
+            }
+            $request->session()->forget('cart_product_list');
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+            return response()->json($cart_product_list);
+        }
+    }
+
     public function show($id)
     {
 
@@ -195,12 +248,6 @@ class SaleController extends Controller
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request, $id)
     {
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
@@ -208,6 +255,9 @@ class SaleController extends Controller
         $product_orders = ProductOrder::where('id', $id)->first();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $order_items = ProductOrderItem::where('product_order_id', $id)->get();
+        $district = District::orderBy('id', 'ASC')->get();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('cart_product_list')) {
             $request->session()->forget('cart_product_list');
@@ -250,16 +300,9 @@ class SaleController extends Controller
             $request->session()->put('cart_product_list', $cart_product_list);
         }
 
-        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes', 'district', 'order_district_area'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         // return $request->all();
@@ -351,6 +394,9 @@ class SaleController extends Controller
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
 
+            'paid' => $request->paid,
+            'due' => $request->due,
+
             'order_status' => $request->sale_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
@@ -419,14 +465,13 @@ class SaleController extends Controller
     }
 
     public function generatePDF($id)
-    { {
-            $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-            view()->share('order_detail', $data);
-            $customPaper = array(0, 0, 1000.00, 1000.80);
-            $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
+    {
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        view()->share('order_detail', $data);
+        $customPaper = array(0, 0, 1000.00, 1000.80);
+        $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
 
-            return $pdf->download('order_invoice.pdf');
-        }
+        return $pdf->download('order_invoice.pdf');
     }
 
     public function salesSearch($id)
@@ -466,5 +511,45 @@ class SaleController extends Controller
     {
         $data = $request->session()->get('sales_details_data');
         return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+
+    public function customerUpdate(Request $request, $id)
+    {
+        $this->validate($request, [
+            'name' => 'required',
+            'phone' => 'required',
+            'address' => 'required',
+        ]);
+
+        $customer = [
+            'company' => $request->company,
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'address' => $request->address,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+        ];
+
+        ProductOrder::where('id', $id)->update($customer);
+
+        return redirect()->route('admin.sales.edit', $id)->with('info', 'Customer Info Updated successfully!');
+    }
+
+    public function customerShow(Request $request)
+    {
+        $result = ProductOrder::find($request->id);
+        $view = view('admin.pages.sales.customer-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
+
+    public function getCustomerArea(Request $request)
+    {
+        if ($request->ajax()) {
+            $district_id = $request->district_id;
+
+            $data['areas'] = Area::where('district_id', $district_id)->get();
+            return response()->json($data);
+        }
     }
 }

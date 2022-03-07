@@ -36,12 +36,13 @@ class ProductController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
+        $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
         $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
             ->where('product_type', 1)
+            ->orderBy('id','DESC')
             ->withFilters($request->keyword)
             ->paginate($per_page)
             ->withPath('products?keyword=' . $request->keyword);
@@ -126,6 +127,8 @@ class ProductController extends Controller
                         array_push($cc, $category);
                     }
                     $data['categories'] = $cc;
+                }else {
+                    $data['categories'] = [];
                 }
                 // Log::info($data);
 
@@ -306,7 +309,7 @@ class ProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return back()->with('success', 'Product Created successfully!');
+        return redirect()->route('admin.products.index')->with('success', 'Product Created successfully!');
 
         // dd($data);
 
@@ -446,6 +449,8 @@ class ProductController extends Controller
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
+        }else{
+            $data['images'] = [];
         }
 
         // Log::info($data);
@@ -711,7 +716,7 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            return 'Session Destroy Successfully!!!';
+            return back()->with('info','Sale Product Reset Successfuly');
         }
     }
 

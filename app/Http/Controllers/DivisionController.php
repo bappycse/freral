@@ -91,11 +91,11 @@ class DivisionController extends Controller
     public function update(Request $request, $id)
     {
         $this-> validate($request,[
-            'name' => 'required',
+            'division_name' => 'required',
         ]);
 
         $divisionData = [
-            'name' => $request->name,
+            'division_name' => $request->division_name,
             'bn_name' => $request->bn_name,
             'url' => $request->url,
         ] ;
@@ -112,8 +112,7 @@ class DivisionController extends Controller
      */
     public function destroy($id)
     {
-        $brand = Division::find($id);
-        Division::destroy($id);
-        return redirect()->back()->with('error','Brand Deleted successfully!');
+        // Division::destroy($id);
+        // return redirect()->back()->with('error','Division Deleted successfully!');
     }
 }

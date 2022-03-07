@@ -39,15 +39,15 @@
             <div class="row">
                 <div class="col-xs-6">
                     To:<br>
-                    <h3 style="margin-top:10px;">{{ $transfer_details->warehouse->name }} ( 3 )</h3>
+                    <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->warehouse->name) }}</h3>
                     <p></p>
-                    <p>Gulshan Shopping Center Gulshan Dhaka&nbsp;</p>
+                    <p>Gulshan Shopping Center Gulshan Dhaka &nbsp;</p>
                     <p></p>
                     <p><br></p>
                 </div>
                 <div class="col-xs-6">
                     From:
-                    <h3 style="margin-top:10px;">{{ $transfer_details->toWarehouse->name }} ( 2 )</h3>
+                    <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->toWarehouse->name) }}</h3>
                     <p></p>
                     <p>DOHS Mohakhali Dhaka</p>
                     <p></p>
@@ -61,43 +61,32 @@
                             <th style="text-align:center; vertical-align:middle;">No.</th>
                             <th style="vertical-align:middle;">Description</th>
                             <th style="text-align:center; vertical-align:middle;">Quantity</th>
-                            <th style="text-align:center; vertical-align:middle;">Unit Cost</th>
-                            <th style="text-align:center; vertical-align:middle;">Tax</th>
-                            <th style="text-align:center; vertical-align:middle;">Subtotal</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($transfer_details->transfer_items as $item)
                             <tr>
-                                <td style="text-align:center; width:25px;">1</td>
+                                <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    {{ $item->transfer_id }} - {{ $item->product->name }}
+                                    @php
+                                        $extrastr = $transfer_details->id;
+                                        if (strlen($transfer_details->id) < 6) {
+                                            $extrastr = substr('000000', 0, floor(6 - strlen($transfer_details->id)));
+                                        }
+                                    @endphp
+                                    TRF-{{ date('Ymd', strtotime($transfer_details->date)) . '-' . $extrastr . $transfer_details->id }}
+                                     - {{ $item->product->name }}
                                 </td>
-                                <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                                <td style="text-align:center; width:80px; ">12 (Pcs)</td>
-                                <td style="width: 100px; text-align:right; vertical-align:middle;">780.00</td>
-                                <td style="width: 80px; text-align:right; vertical-align:middle;"> 0.00</td>
-                                <td style="width:100px; text-align:right; vertical-align:middle;">9,360.00</td>
+                                <td style="text-align:right; width:80px; ">{{ $item->unit_quantity }}</td>
                             </tr>
                         @empty
-
                         @endforelse
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="4" style="text-align:right;">Total (BDT)
+                            <td colspan="2" style="text-align:right; font-weight:bold;">Total Quantity
                             </td>
-                            <td style="text-align:right;">
-                                0.00
-                            </td>
-                            <td style="text-align:right;">
-                                162,710.00
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount (BDT)
-                            </td>
-                            <td style="text-align:right; font-weight:bold;">162,710.00</td>
+                            <td style="text-align:right; font-weight:bold;">{{ $transfer_details->quantity }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -145,54 +134,28 @@
                     </div>
                     <div class="btn-group">
                         <a href="#" class="tip btn btn-danger bpo" title=""
+                        data-original-title="Delete Transfer" onclick="
+                                        var result = confirm('Are you sure you want to delete this record?');
+                                        if(result){
+                                        event.preventDefault();
+                                        document.getElementById('delete-form-{{ $transfer_details->id }}').submit();
+                                        }">
+                        <i class="fa fa-trash-o"></i>Delete Transfer
+                    </a>
+                    <form method="POST" id="delete-form-{{ $transfer_details->id }}"
+                        action="{{ route('admin.transfer.destroy', [$transfer_details->id]) }}">
+                        @csrf
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                        {{-- <a href="#" class="tip btn btn-danger bpo" title=""
                             data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                             data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
-                        </a>
+                        </a> --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 @endsection
-@push('scripts')
-    <script>
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-            // new $.fn.dataTable.FixedHeader(table);
-        });
-    </script>
-    <script>
-        (jQuery);
-        $.extend(true, $.fn.dataTable.defaults, {
-            "oLanguage": {
-                "sEmptyTable": "No data available in table",
-                "sInfo": "Showing _START_ to _END_ of _TOTAL_ entries",
-                "sInfoEmpty": "Showing 0 to 0 of 0 entries",
-                "sInfoFiltered": "(filtered from _MAX_ total entries)",
-                "sInfoPostFix": "",
-                "sInfoThousands": ",",
-                "sLengthMenu": "Show _MENU_ ",
-                "sLoadingRecords": "Loading...",
-                "sProcessing": "Processing...",
-                "sSearch": "Search",
-                "sZeroRecords": "No matching records found",
-                "oAria": {
-                    "sSortAscending": ": activate to sort column ascending",
-                    "sSortDescending": ": activate to sort column descending"
-                },
-                "oPaginate": {
-                    "sFirst": "<< First",
-                    "sLast": "Last >>",
-                    "sNext": "Next >",
-                    "sPrevious": "< Previous"
-                }
-            }
-        });
-        // $.fn.modal.prototype.constructor.Constructor.DEFAULTS.backdrop = 'static';
-    </script>
-@endpush

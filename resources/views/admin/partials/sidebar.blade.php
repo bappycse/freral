@@ -78,32 +78,49 @@
                     <a class="dropmenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
                             Sales</span> <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/sales*') || request()->is('admin/delivery') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/sales*') ? 'display: block' : 'display: none' }}">
                         <li id="sales_index"
                             class="{{ request()->is('admin/sales/list') || request()->is('admin/sales/view/' . Request::segment(4)) ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.index') }}"> <i
                                     class="fa fa-list"></i> <span class="text"> List Sales</span> </a>
                         </li>
-                        <li id="pos_sales">
-                            <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
-                                    POS Sales</span> </a>
-                        </li>
                         <li id="sales_add" class="{{ request()->is('admin/sales/add') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.add') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text"> Add Sale</span> </a>
+                        </li>
+                        <li id="pos_sales">
+                            <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
+                                    POS Sales</span> </a>
                         </li>
                         <li id="sales_sale_by_csv">
                             <a class="submenu" href="#"> <i class="fa fa-plus-circle"></i> <span
                                     class="text"> Add Sale by CSV</span> </a>
                         </li>
-                        <li id="sales_deliveries" class="{{ request()->is('admin/delivery') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.delivery.index') }}"> <i
-                                    class="fa fa-truck"></i> <span class="text"> Deliveries</span> </a>
-                        </li>
+                        
                         <li id="sales_gift_cards" class="{{ request()->is('admin/sales/giftcard') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.giftcard') }}"> <i
                                     class="fa fa-gift"></i> <span class="text"> List Gift Cards</span> </a>
                         </li>
+                    </ul>
+                </li>
+            @else
+            @endhasanyrole
+
+            @hasanyrole('SuperAdmin')
+                <li class="">
+                    <a class="dropmenu" href="#"> <i class="fa fa-truck"></i> <span class="text">
+                        Deliveries</span> <span class="chevron closed"></span> </a>
+                    <ul
+                        style="{{ request()->is('admin/delivery*') ? 'display: block' : 'display: none' }}">
+                        <li id="sales_deliveries" class="{{ request()->is('admin/delivery') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.delivery.index') }}"> <i
+                                    class="fa fa-truck"></i> <span class="text"> Delivery list</span> </a>
+                        </li>
+                        <li id="sales_add" class="{{ request()->is('admin/delivery/create') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.delivery.create') }}"> <i
+                                    class="fa fa-plus-circle"></i> <span class="text"> Add Delivery</span> </a>
+                        </li>
+                       
                     </ul>
                 </li>
             @else
@@ -136,7 +153,7 @@
                     <ul style="{{ request()->is('admin/purchase*') ? 'display: block' : 'display: none' }}">
                         <li id="purchases_index" class="{{ request()->is('admin/purchase') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase.index') }}"> <i
-                                    class="fa fa-star"></i> <span class="text"> List Purchases</span> </a>
+                                    class="fa fa-list-ul"></i> <span class="text"> List Purchases</span> </a>
                         </li>
                         <li id="purchases_add" class="{{ request()->is('admin/purchase/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase.create') }}"> <i
@@ -152,6 +169,26 @@
             @else
 
             @endhasanyrole
+            
+            @hasanyrole('SuperAdmin')
+            <li class="mm_purchases">
+                <a class="dropmenu" href="#"> <i class="fa fa-registered"></i> <span class="text">
+                        Purchases Return </span> <span class="chevron closed"></span> </a>
+                <ul style="{{ request()->is('admin/purchase-return*') ? 'display: block' : 'display: none' }}">
+                    <li id="purchases_index" class="{{ request()->is('admin/purchase-return') ? 'active' : '' }}">
+                        <a class="submenu" href="{{ route('admin.purchase-return.index') }}"> <i
+                                class="fa fa-list-ul"></i> <span class="text"> List Purchases Return</span> </a>
+                    </li>
+                    <li id="purchases_add" class="{{ request()->is('admin/purchase-return/create') ? 'active' : '' }}">
+                        <a class="submenu" href="{{ route('admin.purchase-return.create') }}"> <i
+                                class="fa fa-plus-circle"></i> <span class="text"> Add Purchase Return</span> </a>
+                    </li>
+                    
+                </ul>
+            </li>
+        @else
+
+        @endhasanyrole
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_transfers">
@@ -270,7 +307,7 @@
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_system_settings mm_pos">
-                    <a class="dropmenu " href=""> <i class="fa fa-cog"></i><span class="text">
+                    <a class="dropmenu " href=""> <i class="fa fa-cog fa-spin"></i><span class="text">
                             Settings </span> <span class="chevron opened"></span> </a>
                     <ul style="{{ request()->is('admin/settings*') ? 'display: block' : 'display: none' }}">
                         <li id="system_settings_index"
@@ -387,7 +424,9 @@
                         <li class="mm_products">
                             <a class="dropmenu" href="#"> <i class="fa fa-globe fa-spin fa-3x fa-fw"></i> <span
                                     class="text"> Location </span> <span class="chevron closed"></span> </a>
+
                             <ul style="{{ request()->is('admin/settings') || request()->is('admin/settings/divisions') || request()->is('admin/settings/districts') || request()->is('admin/settings/areas') ? 'display: block' : 'display: none' }}">
+
                                 <li id="site_logs_index"
                                     class="{{ request()->is('admin/settings/divisions') ? 'active' : '' }}">
                                     <a class="submenu " href="{{ route('admin.divisions.index') }}"> <i
@@ -405,6 +444,7 @@
                                     <a class="submenu " href="{{ route('admin.areas.index') }}"> <i
                                             class="fa fa-street-view"></i> <span class="text">Area</span> </a>
                                 </li>
+                                
                             </ul>
                         </li>
                         <!-- <li id="system_settings_backups">
@@ -499,7 +539,7 @@
                                 </li>
                                 <li class="{{ request()->is('admin/report/report_product') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
-                                            class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span class="text">Report By Product</span>
+                                            class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By Product</span>
                                     </a>
                                 </li>
                                 <li class="{{ request()->is('admin/report/item-report') ? 'active' : '' }}">

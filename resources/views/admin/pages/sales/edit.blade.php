@@ -17,7 +17,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Edit Sale</h2>
         </div>
         <div class="box-content">
             <div class="row">
@@ -25,8 +25,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.sales.update',$product_orders->id) }}" enctype="multipart/form-data" method="POST"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.sales.update', $product_orders->id) }}" enctype="multipart/form-data"
+                        method="POST" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
                         <div class="row">
@@ -34,25 +34,30 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" value="{{ $product_orders->order_date }}" class="form-control input-tip "
+                                        <input type="date" name="order_date" readonly
+                                            value="{{ $product_orders->order_date }}" class="form-control input-tip"
                                             id="order_date" data-bv-field="order_date"> @error('order_date')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="{{ $product_orders->reference_no }}" class="form-control input-tip"
+                                        <input type="text" name="reference_no" readonly
+                                            value="{{ $product_orders->reference_no }}" class="form-control input-tip"
                                             id="reference_no"> @error('reference_no')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="biller_id">Biller </label>
-                                        <input name="biller_id" type="hidden" class="form-control"
+                                        <input name="biller_id" readonly type="hidden" class="form-control"
                                             value="{{ Auth::user()->id }}">
-                                        <input type="text" class="form-control" value="{{ Auth::user()->name }}" readonly>
+                                        <input type="text" class="form-control" value="{{ Auth::user()->name }}"
+                                            readonly>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
@@ -63,68 +68,42 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <select name="warehouse_id" id="warehouse_id" required="required"
-                                                        class="form-control input-tip select">
-                                                        @if (Session::has('order_warehouse_customer'))
-                                                            {{-- @foreach (Session::get('order_warehouse_customer') as $key => $value) --}}
-                                                                @php
-                                                                    $warehouse_customer = Session::get('order_warehouse_customer');
-                                                                    $warehouse_id = $warehouse_customer['warehouse_id'];
-                                                                @endphp
-                                                                @foreach ($warehouses as $item)
-                                                                    @if ($warehouse_id == $item->id) --}}
-                                                                        <option value="{{ $warehouse_id }}"> {{ $item->name }}</option>
-                                                                    @endif
-                                                                @endforeach
-                                                            {{-- @endforeach --}}
-                                                       
-                                                        @endif
-                                                    </select>
-    
+                                                    <input name="biller_id" readonly type="hidden" class="form-control"
+                                                        value="{{ $product_orders->warehouse }}">
+                                                    <input type="text" class="form-control"
+                                                        value="{{ $product_orders->warehouse->name }}" readonly>
+
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
-                                                        <select name="customer_id" id="customer_id"
-                                                            class="form-control select">
-                                                            @if (Session::has('order_warehouse_customer'))
-                                                            {{-- @foreach (Session::get('order_warehouse_customer') as  $data) --}}
-                                                                @php
-                                                                    $customer_id = $warehouse_customer['customer_id'];
-                                                                @endphp
-                                                                @foreach ($customers as $item)
-                                                                    @if ($customer_id == $item->id)
-                                                                        <option value="{{ $customer_id }}"> {{ $item->name }}</option>
-                                                                    @endif
-                                                                @endforeach
-                                                            {{-- @endforeach --}}
-                                                        
-                                                        @endif
-                                                        </select>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 8px; border-left: 0;">
-                                                            <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
+                                                        <input name="biller_id" readonly type="hidden"
+                                                            class="form-control" value="{{ $product_orders->name }}">
+                                                        <input type="text" class="form-control"
+                                                            value="{{ $product_orders->name }}">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
+                                                                tabindex="-1">
+                                                                <i class="fa fa-pencil" id="addIcon"
+                                                                    style="font-size: 1.2em;">
+                                                                </i>
+                                                            </a>
+                                                        </div>
+                                                        <div class="input-group-addon no-print"
+                                                            style="padding: 2px 7px; border-left: 0;">
+                                                            <a href="#" onClick="customerView({{ $product_orders->id }})"
+                                                                    class="external"
+                                                                data-toggle="modal" data-target="#customerModalView"
+                                                                tabindex="-1"> <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                    </div> @error('customer_id')
-                                                    <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                                    </div>
+                                                    @error('customer_id')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                    @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
                                                         data-bv-for="customer" data-bv-result="NOT_VALIDATED"
                                                         style="display: none;">Please enter/select a value</small>
@@ -146,14 +125,16 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
-                                                        data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                        data-original-title="Add Product Manually" tabindex="-1">
+                                                        <i class="fa fa-plus-circle addIcon fa-2x" id="addIcon"> </i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
-                                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                        data-original-title="Sell Gift Card" tabindex="-1">
+                                                        <i class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -191,13 +172,11 @@
                                                         
                                                     @endphp
                                                     @if (Session::has('cart_product_list'))
-    
                                                         @php
                                                             $cart_quantity = 1;
                                                         @endphp
-    
+
                                                         @foreach (Session::get('cart_product_list') as $key => $value)
-    
                                                             @php
                                                                 $cart_product_list = Session::get('cart_product_list');
                                                                 $product_name = $cart_product_list[$key]['name'];
@@ -288,9 +267,8 @@
                                                                         style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                                                 </th>
                                                             </tr>
-    
                                                         @endforeach
-    
+
                                                     @else
                                                         @php
                                                             
@@ -302,9 +280,8 @@
                                                             $total_tax = 0;
                                                             $cart_quantity = 0;
                                                         @endphp
-    
                                                     @endif
-    
+
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
@@ -334,13 +311,13 @@
                                                                 value="{{ $cart_quantity }}" name="cart_quantity">
                                                         </th>
                                                     </tr>
-    
+
                                                 </tfoot>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
-    
+
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
@@ -350,22 +327,23 @@
                                                 <option value="{{ $tax->id }}">{{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
-    
+
                                         @error('taxes_id')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
                                 </div>
-    
+
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="text" name="shipping_charge" value="{{ $product_orders->shipping_charge }}" class="form-control input-tip"
-                                            id="shipping_charge">
-    
+                                        <input type="text" name="shipping_charge"
+                                            value="{{ $product_orders->shipping_charge }}"
+                                            class="form-control input-tip" id="shipping_charge">
+
                                     </div>
                                 </div>
-    
+
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="attachment">Attach Document</label> <span
@@ -376,12 +354,12 @@
                                     </div>
                                     </span>
                                 </div>
-    
-    
+
+
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sale_status">Sale Status</label>
-    
+
                                         <select name="sale_status" required="required"
                                             class="form-control input-tip select">
                                             <option value="1">Pending</option>
@@ -396,10 +374,11 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value="{{ $product_orders->payment_term }}" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title="" 
+                                        <input type="text" name="payment_term"
+                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
+                                            data-trigger="focus" data-placement="top" title=""
                                             data-original-title="Please type the number of days (integer) only">
-    
+
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -411,247 +390,18 @@
                                             <option value="3">Partial</option>
                                             <option value="4">Paid</option>
                                         </select>
-    
+
                                         <small class="help-block" data-bv-validator="notEmpty"
                                             data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
+                                            style="display: none;">Please enter/select a value</small>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
-    
-    
-                                {{-- Gift Card Start --}}
-                                {{-- <div id="payments" style="display: none;">
-            <div class="col-md-12">
-                <div class="well well-sm well_1">
-                    <div class="col-md-12">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="payment_reference_no">Payment Reference No</label>
-                                    <input type="text" name="payment_reference_no" value=""
-                                        class="form-control tip" id="payment_reference_no"
-                                        data-original-title="" title="">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="payment">
-                                    <div class="form-group ngc">
-                                        <label for="amount_1">Amount</label> <input name="amount-paid"
-                                            type="text" id="amount_1"
-                                            class="pa form-control kb-pad amount">
-                                    </div>
-                                    <div class="form-group gc" style="display: none;">
-                                        <label for="gift_card_no">Gift Card No</label> <input
-                                            name="gift_card_no" type="text" id="gift_card_no"
-                                            class="pa form-control kb-pad">
-    
-                                        <div id="gc_details"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="form-group">
-                                    <label for="paid_by_1">Paying by</label>
-                                    <div class="select2-container form-control paid_by"
-                                        id="s2id_paid_by_1"><a href="javascript:void(0)"
-                                            class="select2-choice" tabindex="-1"> <span
-                                                class="select2-chosen"
-                                                id="select2-chosen-7">Cash</span><abbr
-                                                class="select2-search-choice-close"></abbr> <span
-                                                class="select2-arrow" role="presentation"><b
-                                                    role="presentation"></b></span></a><label
-                                            for="s2id_autogen7" class="select2-offscreen">Paying
-                                            by</label><input class="select2-focusser select2-offscreen"
-                                            type="text" aria-haspopup="true" role="button"
-                                            aria-labelledby="select2-chosen-7" id="s2id_autogen7">
-                                        <div
-                                            class="select2-drop select2-display-none select2-with-searchbox">
-                                            <div class="select2-search"> <label
-                                                    for="s2id_autogen7_search"
-                                                    class="select2-offscreen">Paying by</label>
-                                                <input type="text" autocomplete="off" autocorrect="off"
-                                                    autocapitalize="off" spellcheck="false"
-                                                    class="select2-input" role="combobox"
-                                                    aria-expanded="true" aria-autocomplete="list"
-                                                    aria-owns="select2-results-7"
-                                                    id="s2id_autogen7_search" placeholder="">
-                                            </div>
-                                            <ul class="select2-results" role="listbox"
-                                                id="select2-results-7"> </ul>
-                                        </div>
-                                    </div><select name="paid_by" id="paid_by_1"
-                                        class="form-control paid_by" tabindex="-1" title="Paying by"
-                                        style="display: none;">
-    
-                                        <option value="cash">Cash</option>
-                                        <option value="gift_card">Gift Card</option>
-                                        <option value="CC">Credit Card</option>
-                                        <option value="Cheque">Cheque</option>
-                                        <option value="other">Other</option>
-                                        <option value="deposit">Deposit</option>
-                                    </select>
-                                </div>
-                            </div>
-    
-                        </div>
-                        <div class="clearfix"></div>
-                        <div class="pcc_1" style="display:none;">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <input name="pcc_no" type="text" id="pcc_no_1"
-                                            class="form-control" placeholder="Credit Card No">
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <input name="pcc_holder" type="text" id="pcc_holder_1"
-                                            class="form-control" placeholder="Holder Name">
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <div class="select2-container form-control pcc_type"
-                                            id="s2id_pcc_type_1"><a href="javascript:void(0)"
-                                                class="select2-choice" tabindex="-1"> <span
-                                                    class="select2-chosen"
-                                                    id="select2-chosen-8">Visa</span><abbr
-                                                    class="select2-search-choice-close"></abbr>
-                                                <span class="select2-arrow" role="presentation"><b
-                                                        role="presentation"></b></span></a><label
-                                                for="s2id_autogen8"
-                                                class="select2-offscreen"></label><input
-                                                class="select2-focusser select2-offscreen" type="text"
-                                                aria-haspopup="true" role="button"
-                                                aria-labelledby="select2-chosen-8" id="s2id_autogen8">
-                                            <div
-                                                class="select2-drop select2-display-none select2-with-searchbox">
-                                                <div class="select2-search"> <label
-                                                        for="s2id_autogen8_search"
-                                                        class="select2-offscreen"></label> <input
-                                                        type="text" autocomplete="off" autocorrect="off"
-                                                        autocapitalize="off" spellcheck="false"
-                                                        class="select2-input" role="combobox"
-                                                        aria-expanded="true" aria-autocomplete="list"
-                                                        aria-owns="select2-results-8"
-                                                        id="s2id_autogen8_search" placeholder="">
-                                                </div>
-                                                <ul class="select2-results" role="listbox"
-                                                    id="select2-results-8"> </ul>
-                                            </div>
-                                        </div><select name="pcc_type" id="pcc_type_1"
-                                            class="form-control pcc_type" placeholder="Card Type"
-                                            tabindex="-1" title="" style="display: none;">
-                                            <option value="Visa">Visa</option>
-                                            <option value="MasterCard">MasterCard</option>
-                                            <option value="Amex">Amex</option>
-                                            <option value="Discover">Discover</option>
-                                        </select>
-                                        <!-- <input type="text" id="pcc_type_1" class="form-control" placeholder="Card Type" />-->
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <input name="pcc_month" type="text" id="pcc_month_1"
-                                            class="form-control" placeholder="Month">
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-    
-                                        <input name="pcc_year" type="text" id="pcc_year_1"
-                                            class="form-control" placeholder="Year">
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-    
-                                        <input name="pcc_ccv" type="text" id="pcc_cvv2_1"
-                                            class="form-control" placeholder="CVV2">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="pcheque_1" style="display:none;">
-                            <div class="form-group"><label for="cheque_no_1">Cheque No</label>
-                                <input name="cheque_no" type="text" id="cheque_no_1"
-                                    class="form-control cheque_no">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="payment_note_1">Payment Note</label>
-                            <div class="redactor_box">
-                                <ul class="redactor_toolbar" id="redactor_toolbar_3">
-                                    <div class="redactor_dropdown redactor_dropdown_box_formatting"
-                                        style="display: none;"><a href="#" class=" redactor_dropdown_p"
-                                            tabindex="-1">Normal
-                                            text</a><a href="#"
-                                            class="redactor_format_pre redactor_dropdown_pre"
-                                            tabindex="-1">Code</a><a href="#"
-                                            class="redactor_format_h3 redactor_dropdown_h3"
-                                            tabindex="-1">Header 3</a><a href="#"
-                                            class="redactor_format_h4 redactor_dropdown_h4"
-                                            tabindex="-1">Header 4</a></div>
-                                    <li><a href="javascript:;" title="Formatting" tabindex="-1"
-                                            class="redactor_btn redactor_btn_formatting"></a></li>
-                                    <li class="redactor_separator"></li>
-                                    <li><a href="javascript:;" title="Align text to the left"
-                                            tabindex="-1"
-                                            class="redactor_btn redactor_btn_alignleft"></a></li>
-                                    <li><a href="javascript:;" title="Center text" tabindex="-1"
-                                            class="redactor_btn redactor_btn_aligncenter"></a></li>
-                                    <li><a href="javascript:;" title="Align text to the right"
-                                            tabindex="-1"
-                                            class="redactor_btn redactor_btn_alignright"></a></li>
-                                    <li><a href="javascript:;" title="Justify text" tabindex="-1"
-                                            class="redactor_btn redactor_btn_justify"></a></li>
-                                    <li class="redactor_separator"></li>
-                                    <li><a href="javascript:;" title="Bold" tabindex="-1"
-                                            class="redactor_btn redactor_btn_bold"></a></li>
-                                    <li><a href="javascript:;" title="Italic" tabindex="-1"
-                                            class="redactor_btn redactor_btn_italic"></a></li>
-                                    <li><a href="javascript:;" title="Underline" tabindex="-1"
-                                            class="redactor_btn redactor_btn_underline"></a></li>
-                                    <li class="redactor_separator"></li>
-                                    <li><a href="javascript:;" title="• Unordered List" tabindex="-1"
-                                            class="redactor_btn redactor_btn_unorderedlist"></a>
-                                    </li>
-                                    <li><a href="javascript:;" title="1. Ordered List" tabindex="-1"
-                                            class="redactor_btn redactor_btn_orderedlist"></a></li>
-                                    <li class="redactor_separator"></li>
-                                    <div class="redactor_dropdown redactor_dropdown_box_link"
-                                        style="display: none;"><a href="#"
-                                            class=" redactor_dropdown_link" tabindex="-1">Insert
-                                            link</a><a href="#" class=" redactor_dropdown_unlink"
-                                            tabindex="-1">Unlink</a></div>
-                                    <li><a href="javascript:;" title="Link" tabindex="-1"
-                                            class="redactor_btn redactor_btn_link"></a></li>
-                                    <li class="redactor_separator"></li>
-                                    <li><a href="javascript:;" title="HTML" tabindex="-1"
-                                            class="redactor_btn redactor_btn_html"></a></li>
-                                </ul>
-                                <div class="redactor_pa redactor_form-control redactor_kb-text redactor_payment_note redactor_editor"
-                                    contenteditable="true" dir="ltr" style="min-height: 100px;">
-                                    <p>?</p>
-                                </div><textarea name="payment_note" id="payment_note_1"
-                                    class="pa form-control kb-text payment_note" dir="ltr"
-                                    style="display: none;"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-            </div>
-        </div> --}}
-    
-                                {{-- Gift Card End --}}
-    
-    
+
+
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
-    
+
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
                                         <div class="col-md-6">
@@ -660,9 +410,9 @@
                                                 <div>
                                                     <textarea name="sale_note" cols="40" rows="10" class="form-control"
                                                         id="sale_note" dir="ltr">{{ $product_orders->sale_note }}
-                                </textarea>
+                            </textarea>
                                                 </div>
-    
+
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -670,18 +420,19 @@
                                                 <label for="staff_note">Staff Note</label>
                                                 <div>
                                                     <textarea name="staff_note" cols="40" rows="10" class="form-control"
-                                                        id="staff_note" dir="ltr" >{{ $product_orders->staff_note }}</textarea>
+                                                        id="staff_note"
+                                                        dir="ltr">{{ $product_orders->staff_note }}</textarea>
                                                 </div>
-    
+
                                             </div>
                                         </div>
-    
-    
+
+
                                     </div>
-    
+
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
+                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                             class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <button type="button" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</button>
@@ -707,19 +458,18 @@
                                 <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
                             </tr>
                         </tbody>
-    
+
                     </table>
                 </div>
-    
+
                 </form>
             </div>
-            {{-- Start Insert Modal --}}
-            <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-                aria-hidden="true">
+            {{-- Start Edit Modal --}}
+            <div class="modal fade" id="modalCustomerADD">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                            <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
@@ -728,111 +478,93 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.customer.update', $product_orders->id) }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
-    
+                            @method('put')
+
                             <div class="modal-body mx-3 col-md-6">
-    
+
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Group</label>
+                                    <label data-error="wrong" data-success="right" for="">Customer Type</label>
                                     <select name="" id="type" class="form-control">
-                                        <option value="retailer">Gold</option>
-                                        <option value="wholesaler">Sliver</option>
-                                        <option value="shop">Platinum</option>
+                                        <option>{{ $product_orders->customer_type }}</option>
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Company</label>
-                                    <input type="text" id="" name="" class="form-control validate">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" value="{{ $product_orders->company }}" name="company"
+                                        class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
+                                    <label for="name">Name</label>
+                                    <input type="text" name="name" id="name" value="{{ $product_orders->name }}"
+                                        class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Vat Number</label>
-                                    <input type="text" name="" class="form-control validate">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" name="email" id="email" value="{{ $product_orders->email }}"
+                                        class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">GST Number</label>
-                                    <input type="text" name="" class="form-control validate">
+                                    <label for="phone">Phone</label>
+                                    <input type="text" name="phone" id="phone" value="{{ $product_orders->phone }}"
+                                        class="form-control validate" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                                    <input type="email" name="email" id="email" class="form-control validate">
+                                    <label for="password">Password</label>
+                                    <input type="password" name="password" id="password" value="12345"
+                                        class="form-control validate" value="12345">
                                 </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="password">Password</label>
-                                    <input type="password" name="password" id="password" class="form-control validate"
-                                        value="12345">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Address</label>
-                                    <input type="text" name="address" id="address" Class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="city">City</label>
-                                    <input type="text" name="city" id="city" class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="state">State</label>
-                                    <input type="text" name="state" id="state" class="form-control validate">
-                                </div>
-    
+
                             </div>
-    
+
                             <div class="modal-body mx-3 col-md-6">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="type">Price Group</label>
-                                    <select name="type" id="type" class="form-control">
-                                        <option value="retailer">Retailer</option>
-                                        <option value="wholesaler">Wholesaler</option>
-                                        <option value="shop">Shop</option>
+                                    <label for="address">Address</label>
+                                    <input type="text" name="address" id="address" value="{{ $product_orders->address }}"
+                                        Class="form-control validate" required>
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">District</label>
+                                    <select name="district_id" id="district_id" class="form-control tip"
+                                        onChange="getCustomerArea()">
+                                        @foreach ($district as $item)
+                                            @if ($item->id == $product_orders->district_id)
+                                                <option selected value="{{ $item->id }}">{{ $item->district_name }}
+                                                </option>
+                                            @else
+                                                <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                                            @endif
+                                        @endforeach
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Postal Code</label>
-                                    <input type="text" name="" class="form-control validate">
+                                    <label for="area_id">Area</label>
+                                    <span id="ar">
+                                        <select class="form-control">
+                                            @foreach ($order_district_area as $areas)
+                                                @if ($areas->id == $product_orders->area_id)
+                                                    <option selected value="{{ $areas->id }}">{{ $areas->name }}
+                                                    </option>
+                                                @else
+                                                    <option value="{{ $areas->id }}">{{ $areas->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                    </span>
+                                    <span id="area"></span>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="country">Country</label>
+                                    <label for="country">Country</label>
                                     <input type="text" name="country" class="form-control validate" value="Bangladesh"
                                         readonly>
                                 </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-    
                             </div>
                             <div class="modal-footer">
-    
+
                                 <div class="modal-footer d-flex justify-content-center">
-                                    <button class="btn btn-primary">Add Customer</button>
+                                    <button class="btn btn-primary">Update Customer</button>
                                 </div>
                             </div>
                         </form>
@@ -840,16 +572,47 @@
                 </div>
             </div>
             {{-- End Insert Modal --}}
+
+            {{-- Start Insert Modal --}}
+            <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+                        </div>
+                        <div class="modal-body">
+
+                            <span id="details_content"></span>
+
+
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Insert Modal --}}
+
         </div>
     </div>
     </div>
-    @endsection
-    @push('scripts')
+@endsection
+@push('scripts')
     <script>
         $("#customer_id").select2();
-    
+
         $("#add_item").autocomplete({
-    
+
             minLength: 2,
             source: function(request, response) {
                 $.ajax({
@@ -863,10 +626,10 @@
                     maxResults: 10,
                     delay: 100
                 });
-    
-    
+
+
             },
-    
+
             // response: function(event, ui){
             // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
             // },
@@ -875,7 +638,7 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
-    
+
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -903,10 +666,10 @@
                             var offer_price = response.offer_price;
                             var quantity = response.quantity;
                             var tax_rate = response.tax_rate;
-    
+
                             var offer_start_date = Date.parse(response.offer_start_date);
                             var offer_end_date = Date.parse(response.offer_end_date);
-    
+
                             if (offer_price > 0 && offer_start_date <= Date.now() &&
                                 offer_end_date >=
                                 Date.now()) {
@@ -921,31 +684,31 @@
                                 var sub_total = sale_price + tax_value;
                             }
                             $('.ui-sortable').prepend(` <tr>
-                            <th class="col-md-4">${response.name}</th>
-                            <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                            <th class="col-md-1">${unit_price}</th>
-                            <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                            <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
-                            <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                            <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
-                            <th id="subTotal_${response.id}">${sub_total}</th>
-                            <th style="width: 30px !important; text-align: center;">
-                            <i class="fa fa-trash-o"
-                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                            </th>
-                            </tr>
-                            `);
+                <th class="col-md-4">${response.name}</th>
+                <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                <th class="col-md-1">${unit_price}</th>
+                <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
+                <th class="col-md-1"><input type="number" name="quantity" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" id="quantity_${response.id}" class="form-control" ></th>
+                <th class="col-md-1" id="discount_${response.id}">${discount}</th>
+                <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                <th id="subTotal_${response.id}">${sub_total}</th>
+                <th style="width: 30px !important; text-align: center;">
+                <i class="fa fa-trash-o"
+                style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                </th>
+                </tr>
+                `);
                         }
                     },
                     dataType: 'json',
                     maxResults: 10,
                     delay: 100
                 });
-    
+
             }
         });
-    
-    
+
+
         function maxMumQuentityCheck(salePrice, id, warehouse_id) {
             var max = parseInt($("#quantity_" + id + "").attr('max'));
             var min = parseInt($("#quantity_" + id + "").attr('min'));
@@ -955,7 +718,7 @@
                 alert('Maximun Value is ' + max + '');
             } else if ($("#quantity_" + id + "").val() < min) {
                 $("#quantity_" + id + "").val(min);
-    
+
             }
             var quantity = $("#quantity_" + id + "").val();
             $.ajax({
@@ -972,22 +735,22 @@
                     var tier_quantity_two = result.tier_quantity_two;
                     var tier_quantity_one = result.tier_quantity_one;
                     var tax_rate = result.tax_rate;
-    
-    
+
+
                     if (quantity >= tier_quantity_three) {
                         var sale_price = result.tier_price_three;
-    
+
                     } else if (quantity >= tier_quantity_two) {
                         var sale_price = result.tier_price_two;
-    
+
                     } else if (quantity >= tier_quantity_one) {
                         var sale_price = result.tier_price_one;
-    
+
                     } else {
                         var sale_price = salePrice;
                     }
                     //alert(sale_price);
-    
+
                     var unit_price = result.price;
                     var discount_price = quantity * unit_price - sale_price * quantity;
                     var total_product_price = sale_price * quantity;
@@ -1004,7 +767,7 @@
                 delay: 100
             });
         }
-    
+
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
             if (cart_quantity == 0) {
@@ -1012,9 +775,57 @@
                 return false;
             }
         }
+
+        function getCustomerArea() {
+            var district_id = $('#district_id').val();
+            console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.customer.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.areas);
+                    var ht = `<select class="form-control" id="area_id" name="area_id">
+                        <option value="">Selecet Area</option>`;
+                    $.each(response.areas, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar').hide();
+                    $('#area').html(ht);
+
+                }
+            });
+        }
+
+        function customerView(orderId) {
+            // console.log(orderId);
+            $.ajax({
+                    url: '{{ URL::route('admin.customer.view') }}',
+                    type: 'GET',
+                    data: {
+                        id: orderId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
     </script>
-    
 @endpush
 @push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

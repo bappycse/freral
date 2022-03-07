@@ -34,7 +34,7 @@ class GroupProductController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
+        $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
         
         $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
@@ -61,7 +61,7 @@ class GroupProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = Product::with('brand')->orderBy('name', 'ASC')->where('product_type', 1)->get();
+        $singleProducts = Product::with('brand')->orderBy('id', 'DESC')->where('product_type', 1)->paginate(15);
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
@@ -310,7 +310,7 @@ class GroupProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = Product::with('brand')->orderBy('name', 'ASC')->where('product_type', 1)->get();
+        $singleProducts = Product::with('brand')->orderBy('id', 'DESC')->where('product_type', 1)->paginate(15);
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();

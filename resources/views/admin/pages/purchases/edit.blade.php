@@ -7,1161 +7,793 @@
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
-                <li><a href="http://localhost/azanwholesale/" tabindex="-1">Home</a></li>
-                <li><a href="http://localhost/azanwholesale/admin/purchases" tabindex="-1">Purchases</a></li>
+                <li><a href="#">Home</a></li>
                 <li class="active">Edit Purchase</li>
-                <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 14/11/2021 18:13 )</span> </li>
+                <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
+                        15:11 )</span> </li>
             </ul>
         </div>
     </div>
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="alerts-con"></div>
-            <script type="text/javascript">
-                var count = 1,
-                    an = 1,
-                    po_edit = true,
-                    product_variant = 0,
-                    DT = 1,
-                    DC = 'BDT',
-                    shipping = 0,
-                    product_tax = 0,
-                    invoice_tax = 0,
-                    total_discount = 0,
-                    total = 0,
-                    tax_rates = [{
-                        "id": "1",
-                        "name": "No Tax",
-                        "code": "NT",
-                        "rate": "0.0000",
-                        "type": "2"
-                    }, {
-                        "id": "2",
-                        "name": "VAT @10%",
-                        "code": "VAT10",
-                        "rate": "10.0000",
-                        "type": "1"
-                    }, {
-                        "id": "3",
-                        "name": "GST @6%",
-                        "code": "GST",
-                        "rate": "6.0000",
-                        "type": "1"
-                    }, {
-                        "id": "4",
-                        "name": "VAT @20%",
-                        "code": "VT20",
-                        "rate": "20.0000",
-                        "type": "1"
-                    }, {
-                        "id": "5",
-                        "name": "VAT@2",
-                        "code": "VAT2",
-                        "rate": "2.0000",
-                        "type": "1"
-                    }],
-                    poitems = {},
-                    audio_success = new Audio('http://localhost/azanwholesale/themes/default/admin/assets/sounds/sound2.mp3'),
-                    audio_error = new Audio('http://localhost/azanwholesale/themes/default/admin/assets/sounds/sound3.mp3');
-                $(window).bind("load", function() {
-                    $(".rec_con").show();
-                });
-                $(document).ready(function() {
-                    $(".rec_con").show();
-                    $('#postatus').change(function() {
-                        var st = $(this).val();
-                        if (st == 'received' || st == 'partial') {
-                            $(".rec_con").show();
-                        } else {
-                            $(".rec_con").hide();
-                        }
-                    });
-                    localStorage.setItem('podate', '27/09/2021 12:17');
-                    localStorage.setItem('posupplier', '22');
-                    localStorage.setItem('poref', 'PO2478');
-                    localStorage.setItem('powarehouse', '7');
-                    localStorage.setItem('postatus', 'received');
-                    localStorage.setItem('ponote', '');
-                    localStorage.setItem('podiscount', '');
-                    localStorage.setItem('potax2', '1');
-                    localStorage.setItem('poshipping', '0.0000');
-                    localStorage.setItem('popayment_term', '0');
-                    if (parseFloat(localStorage.getItem('potax2')) >= 1 || localStorage.getItem('podiscount').length >= 1 ||
-                        parseFloat(localStorage.getItem('poshipping')) >= 1) {
-                        localStorage.setItem('poextras', '1');
-                    }
-                    localStorage.setItem('poitems', JSON.stringify({
-                        "3379920": {
-                            "id": 3379920,
-                            "item_id": "5781",
-                            "label": "Test Product  (00000000000)",
-                            "row": {
-                                "id": "5781",
-                                "code": "00000000000",
-                                "name": "Test Product ",
-                                "unit": "5",
-                                "cost": "10.00",
-                                "alert_quantity": "0.0000",
-                                "image": "no_image.png",
-                                "category_id": "136",
-                                "subcategory_id": null,
-                                "cf1": "",
-                                "cf2": "",
-                                "cf3": "",
-                                "cf4": "",
-                                "cf5": "",
-                                "cf6": "",
-                                "quantity": "15.0000",
-                                "tax_rate": "1",
-                                "track_quantity": "1",
-                                "warehouse": null,
-                                "barcode_symbology": "code128",
-                                "tax_method": "1",
-                                "type": "standard",
-                                "supplier1": "0",
-                                "supplier1price": null,
-                                "supplier2": null,
-                                "supplier2price": null,
-                                "supplier3": null,
-                                "supplier3price": null,
-                                "supplier4": null,
-                                "supplier4price": null,
-                                "supplier5": null,
-                                "supplier5price": null,
-                                "promotion": null,
-                                "promo_price": null,
-                                "start_date": null,
-                                "end_date": null,
-                                "supplier1_part_no": "",
-                                "supplier2_part_no": null,
-                                "supplier3_part_no": null,
-                                "supplier4_part_no": null,
-                                "supplier5_part_no": null,
-                                "sale_unit": "5",
-                                "purchase_unit": "5",
-                                "brand": "334",
-                                "slug": "test-product",
-                                "featured": "1",
-                                "weight": "0.0000",
-                                "hsn_code": null,
-                                "views": "14",
-                                "hide": "0",
-                                "second_name": "",
-                                "hide_pos": "0",
-                                "expiry": "",
-                                "base_quantity": "5.0000",
-                                "base_unit": "5",
-                                "base_unit_cost": "0.0000",
-                                "qty": "5.0000",
-                                "oqty": "5.0000",
-                                "supplier_part_no": null,
-                                "received": "5.0000",
-                                "quantity_balance": 5,
-                                "discount": "0",
-                                "option": null,
-                                "real_unit_cost": "10.0000"
-                            },
-                            "tax_rate": {
-                                "id": "1",
-                                "name": "No Tax",
-                                "code": "NT",
-                                "rate": "0.0000",
-                                "type": "2"
-                            },
-                            "units": [{
-                                "id": "5",
-                                "code": "1",
-                                "name": "Pcs",
-                                "base_unit": null,
-                                "operator": null,
-                                "unit_value": null,
-                                "operation_value": null
-                            }],
-                            "options": false
-                        }
-                    }));
-
-                    $(document).on('change', '#podate', function(e) {
-                        localStorage.setItem('podate', $(this).val());
-                    });
-                    if (podate = localStorage.getItem('podate')) {
-                        $('#podate').val(podate);
-                    }
-                    ItemnTotals();
-                    $("#add_item").autocomplete({
-                        source: 'http://localhost/azanwholesale/admin/purchases/suggestions',
-                        minLength: 1,
-                        autoFocus: false,
-                        delay: 250,
-                        response: function(event, ui) {
-                            if ($(this).val().length >= 16 && ui.content[0].id == 0) {
-                                bootbox.alert(
-                                    'No matching result found! Product might be out of stock in the selected warehouse.',
-                                    function() {
-                                        $('#add_item').focus();
-                                    });
-                                $(this).removeClass('ui-autocomplete-loading');
-                                $(this).val('');
-                            } else if (ui.content.length == 1 && ui.content[0].id != 0) {
-                                ui.item = ui.content[0];
-                                $(this).data('ui-autocomplete')._trigger('select', 'autocompleteselect', ui);
-                                $(this).autocomplete('close');
-                                $(this).removeClass('ui-autocomplete-loading');
-                            } else if (ui.content.length == 1 && ui.content[0].id == 0) {
-                                bootbox.alert(
-                                    'No matching result found! Product might be out of stock in the selected warehouse.',
-                                    function() {
-                                        $('#add_item').focus();
-                                    });
-                                $(this).removeClass('ui-autocomplete-loading');
-                                $(this).val('');
-                            }
-                        },
-                        select: function(event, ui) {
-                            event.preventDefault();
-                            if (ui.item.id !== 0) {
-                                var row = add_purchase_item(ui.item);
-                                if (row)
-                                    $(this).val('');
-                            } else {
-                                bootbox.alert(
-                                    'No matching result found! Product might be out of stock in the selected warehouse.'
-                                );
-                            }
-                        }
-                    });
-
-                    $(document).on('click', '#addItemManually', function(e) {
-                        if (!$('#mcode').val()) {
-                            $('#mError').text('Product Code is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-                        if (!$('#mname').val()) {
-                            $('#mError').text('Product Name is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-                        if (!$('#mcategory').val()) {
-                            $('#mError').text('Product Category is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-                        if (!$('#munit').val()) {
-                            $('#mError').text('Product Unit is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-                        if (!$('#mcost').val()) {
-                            $('#mError').text('Product Cost is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-                        if (!$('#mprice').val()) {
-                            $('#mError').text('Product Price is required');
-                            $('#mError-con').show();
-                            return false;
-                        }
-
-                        var msg, row = null,
-                            product = {
-                                type: 'standard',
-                                code: $('#mcode').val(),
-                                name: $('#mname').val(),
-                                tax_rate: $('#mtax').val(),
-                                tax_method: $('#mtax_method').val(),
-                                category_id: $('#mcategory').val(),
-                                unit: $('#munit').val(),
-                                cost: $('#mcost').val(),
-                                price: $('#mprice').val()
-                            };
-
-                        $.ajax({
-                            type: "get",
-                            async: false,
-                            url: site.base_url + "products/addByAjax",
-                            data: {
-                                token: "yPwH9ThLr3B1oXF7jkWE",
-                                product: product
-                            },
-                            dataType: "json",
-                            success: function(data) {
-                                if (data.msg == 'success') {
-                                    row = add_purchase_item(data.result);
-                                } else {
-                                    msg = data.msg;
-                                }
-                            }
-                        });
-                        if (row) {
-                            $('#mModal').modal('hide');
-                        } else {
-                            $('#mError').text(msg);
-                            $('#mError-con').show();
-                        }
-                        return false;
-
-                    });
-                    $(window).bind('beforeunload', function(e) {
-                        $.get('http://localhost/azanwholesale/admin/welcome/set_data/remove_pols/1');
-                        if (count > 1) {
-                            var message = "You will loss data!";
-                            return message;
-                        }
-                    });
-                    $('#reset').click(function(e) {
-                        $(window).unbind('beforeunload');
-                    });
-                    $('#edit_pruchase').click(function() {
-                        $(window).unbind('beforeunload');
-                        $('form.edit-po-form').submit();
-                    });
-
-                });
-            </script>
-
-            <div class="box">
-                <div class="box-header">
-                    <h2 class="blue"><i class="fa-fw fa fa-edit"></i>Edit Purchase</h2>
-                </div>
-                <div class="box-content">
-                    <div class="row">
-                        <div class="col-lg-12">
-
-                            <p class="introtext">Please fill in the information below. The field labels marked with
-                                * are required input fields.</p>
-                            <form action="http://localhost/azanwholesale/admin/purchases/edit/2586" data-toggle="validator"
-                                role="form" class="edit-po-form bv-form" enctype="multipart/form-data" method="post"
-                                accept-charset="utf-8" novalidate="novalidate"><button type="submit"
-                                    class="bv-hidden-submit" style="display: none; width: 0px; height: 0px;"
-                                    tabindex="-1"></button>
-                                <input type="hidden" name="token" value="fa9ea494c5ea19c72d9cf1a4d6ce4074">
-
-
-                                <div class="row">
-                                    <div class="col-lg-12">
-
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="podate">Date *</label> <input type="text" name="date"
-                                                    value="27/09/2021 12:17" class="form-control input-tip datetime"
-                                                    id="podate" required="required" data-original-title="" title=""
-                                                    data-bv-field="date">
-                                                <small class="help-block" data-bv-validator="notEmpty"
-                                                    data-bv-for="date" data-bv-result="NOT_VALIDATED"
-                                                    style="display: none;">Please enter/select a value</small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="poref">Reference No *</label> <input type="text"
-                                                    name="reference_no" value="PO2478" class="form-control input-tip"
-                                                    id="poref" required="required" data-original-title="" title=""
-                                                    data-bv-field="reference_no">
-                                                <small class="help-block" data-bv-validator="notEmpty"
-                                                    data-bv-for="reference_no" data-bv-result="NOT_VALIDATED"
-                                                    style="display: none;">Please enter/select a value</small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="powarehouse">Warehouse *</label>
-                                                <div class="select2-container form-control input-tip select"
-                                                    id="s2id_powarehouse" style="width:100%;" data-original-title=""
-                                                    title=""><a href="javascript:void(0)" class="select2-choice"
-                                                        tabindex="-1"> <span class="select2-chosen"
-                                                            id="select2-chosen-1">Eurasia Supplies</span><abbr
-                                                            class="select2-search-choice-close"></abbr> <span
-                                                            class="select2-arrow" role="presentation"><b
-                                                                role="presentation"></b></span></a><label
-                                                        for="s2id_autogen1"
-                                                        class="select2-offscreen">Warehouse</label><input
-                                                        class="select2-focusser select2-offscreen" type="text"
-                                                        aria-haspopup="true" role="button"
-                                                        aria-labelledby="select2-chosen-1" id="s2id_autogen1">
-                                                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                        <div class="select2-search"> <label for="s2id_autogen1_search"
-                                                                class="select2-offscreen">Warehouse</label> <input
-                                                                type="text" autocomplete="off" autocorrect="off"
-                                                                autocapitalize="off" spellcheck="false"
-                                                                class="select2-input" role="combobox" aria-expanded="true"
-                                                                aria-autocomplete="list" aria-owns="select2-results-1"
-                                                                id="s2id_autogen1_search" placeholder=""> </div>
-                                                        <ul class="select2-results" role="listbox" id="select2-results-1">
-                                                        </ul>
-                                                    </div>
-                                                </div><select name="warehouse" id="powarehouse"
-                                                    class="form-control input-tip select"
-                                                    data-placeholder="Select Warehouse" required="required"
-                                                    style="width: 100%; display: none;" tabindex="-1" title=""
-                                                    data-original-title="Warehouse" data-bv-field="warehouse">
-                                                    <option value=""></option>
-                                                    <option value="6">Azan Wholesale</option>
-                                                    <option value="7" selected="selected">Eurasia Supplies</option>
-                                                    <option value="8">Shop Eurasia Supplies</option>
-                                                    <option value="9">Eurasia SKS Shop</option>
-                                                </select>
-                                                <small class="help-block" data-bv-validator="notEmpty"
-                                                    data-bv-for="warehouse" data-bv-result="NOT_VALIDATED"
-                                                    style="display: none;">Please enter/select a value</small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="postatus">Status *</label>
-                                                <div class="select2-container form-control input-tip select"
-                                                    id="s2id_postatus" style="width:100%;" data-original-title="" title="">
-                                                    <a href="javascript:void(0)" class="select2-choice" tabindex="-1"> <span
-                                                            class="select2-chosen"
-                                                            id="select2-chosen-2">Received</span><abbr
-                                                            class="select2-search-choice-close"></abbr> <span
-                                                            class="select2-arrow" role="presentation"><b
-                                                                role="presentation"></b></span></a><label
-                                                        for="s2id_autogen2" class="select2-offscreen">Status</label><input
-                                                        class="select2-focusser select2-offscreen" type="text"
-                                                        aria-haspopup="true" role="button"
-                                                        aria-labelledby="select2-chosen-2" id="s2id_autogen2">
-                                                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                        <div class="select2-search"> <label for="s2id_autogen2_search"
-                                                                class="select2-offscreen">Status</label> <input type="text"
-                                                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                                spellcheck="false" class="select2-input" role="combobox"
-                                                                aria-expanded="true" aria-autocomplete="list"
-                                                                aria-owns="select2-results-2" id="s2id_autogen2_search"
-                                                                placeholder=""> </div>
-                                                        <ul class="select2-results" role="listbox" id="select2-results-2">
-                                                        </ul>
-                                                    </div>
-                                                </div><select name="status" id="postatus"
-                                                    class="form-control input-tip select" data-placeholder="Select Status"
-                                                    required="required" style="width: 100%; display: none;" tabindex="-1"
-                                                    title="" data-original-title="Status" data-bv-field="status">
-                                                    <option value="received" selected="selected">Received</option>
-                                                    <option value="partial">Partial</option>
-                                                    <option value="pending">Pending</option>
-                                                    <option value="ordered">Ordered</option>
-                                                </select>
-                                                <small class="help-block" data-bv-validator="notEmpty"
-                                                    data-bv-for="status" data-bv-result="NOT_VALIDATED"
-                                                    style="display: none;">Please enter/select a value</small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label for="document">Attach Document</label> <span
-                                                    class="file-input file-input-new">
-                                                    <input id="document" type="file"
-                                                    data-browse-label="Browse ..." name="document"
-                                                    data-show-upload="false" data-show-preview="false"
-                                                    class="form-control file">
-                                                    {{-- <div class="input-group ">
-                                                        <div tabindex="-1"
-                                                            class="form-control file-caption  kv-fileinput-caption">
-                                                            <div class="file-caption-name"></div>
-                                                        </div>
-                                                        <div class="input-group-btn">
-                                                            <button type="button"
-                                                                class="btn btn-default btn-danger fileinput-remove fileinput-remove-button"
-                                                                tabindex="-1"><i class="fa fa-ban-circle"></i>
-                                                                Remove</button>
-
-                                                            <div class="btn btn-primary btn-file"> <i
-                                                                    class="fa fa-folder-open"></i> &nbsp;Browse ...
-                                                                <input id="document" type="file"
-                                                                    data-browse-label="Browse ..." name="document"
-                                                                    data-show-upload="false" data-show-preview="false"
-                                                                    class="form-control file">
-                                                            </div>
-                                                        </div>
-                                                    </div> --}}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-12">
-                                            <div class="panel panel-warning">
-                                                <div class="panel-heading">Please select these before adding any
-                                                    product</div>
-                                                <div class="panel-body" style="padding: 5px;">
-                                                    <div class="col-md-4">
-                                                        <div class="form-group">
-                                                            <label for="posupplier">Supplier</label>
-                                                            <div class="input-group">
-                                                                <div class="select2-container select2-container-disabled form-control"
-                                                                    id="s2id_posupplier" style="width:100%;"><a
-                                                                        href="javascript:void(0)" class="select2-choice"
-                                                                        tabindex="-1"> <span class="select2-chosen"
-                                                                            id="select2-chosen-8"></span><abbr
-                                                                            class="select2-search-choice-close"></abbr>
-                                                                        <span class="select2-arrow" role="presentation"><b
-                                                                                role="presentation"></b></span></a><label
-                                                                        for="s2id_autogen8"
-                                                                        class="select2-offscreen">Supplier</label><input
-                                                                        class="select2-focusser select2-offscreen"
-                                                                        type="text" aria-haspopup="true" role="button"
-                                                                        aria-labelledby="select2-chosen-8"
-                                                                        id="s2id_autogen8" disabled="">
-                                                                    <div
-                                                                        class="select2-drop select2-display-none select2-with-searchbox">
-                                                                        <div class="select2-search"> <label
-                                                                                for="s2id_autogen8_search"
-                                                                                class="select2-offscreen">Supplier</label>
-                                                                            <input type="text" autocomplete="off"
-                                                                                autocorrect="off" autocapitalize="off"
-                                                                                spellcheck="false" class="select2-input"
-                                                                                role="combobox" aria-expanded="true"
-                                                                                aria-autocomplete="list"
-                                                                                aria-owns="select2-results-8"
-                                                                                id="s2id_autogen8_search" placeholder="">
-                                                                        </div>
-                                                                        <ul class="select2-results" role="listbox"
-                                                                            id="select2-results-8"> </ul>
-                                                                    </div>
-                                                                </div><input type="hidden" name="supplier" value="22"
-                                                                    id="posupplier" class="form-control"
-                                                                    style="width: 100%; display: none;"
-                                                                    placeholder="Select Supplier" tabindex="-1"
-                                                                    title="Supplier" readonly="">
-
-                                                                <div class="input-group-addon"
-                                                                    style="padding-left: 10px; padding-right: 10px;">
-                                                                    <a href="#" id="removeReadonly" tabindex="-1">
-                                                                        <i class="fa fa-unlock" id="unLock"></i>
-                                                                    </a>
-                                                                </div>
-                                                            </div>
-                                                            <input type="hidden" name="supplier_id" value=""
-                                                                id="supplier_id" class="form-control">
-                                                        </div>
-                                                    </div>
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Edit Purchase</h2>
+        </div>
+        <div class="box-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="introtext">Please fill in the information below. The field labels marked with * are
+                        required input fields.</p>
+                    @include('admin.alert_message')
+                    <form action="{{ route('admin.purchase.update', $product_details->id) }}"
+                        enctype="multipart/form-data" method="POST" onSubmit="return checkValue()">
+                        @csrf
+                        @method('PATCH')
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="purchase_date">Date</label>
+                                        <input type="date" name="purchase_date"
+                                            value="{{ $product_details->purchase_date }}" class="form-control input-tip "
+                                            id="purchase_date" data-bv-field="purchase_date" required>
+                                        @error('purchase_date')
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="reference_no">Reference No</label>
+                                        <input type="text" name="reference_no"
+                                            value="{{ $product_details->reference_no }}" class="form-control input-tip"
+                                            id="reference_no" required>
+                                        @error('reference_no')
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="biller_id">Biller </label>
+                                        <input name="biller_id" type="hidden" class="form-control"
+                                            value="{{ $billers->id }}">
+                                        <input type="text" class="form-control" value="{{ $billers->name }}" readonly>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="col-md-12">
+                                    <div class="panel panel-warning">
+                                        <div class="panel-heading">Please select these before adding any product</div>
+                                        <div class="panel-body" style="padding: 5px;">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="warehouse_id">Warehouse </label>
+                                                    <select name="warehouse_id" id="warehouse_id" required="required"
+                                                        class="form-control input-tip select">
+                                                        <option value="">Select Warehouse</option>
+                                                        @foreach ($warehouses as $wlitem)
+                                                            <option value="{{ $wlitem->id }}"
+                                                                {{ $product_details->warehouse_id == $wlitem->id ? 'selected' : '' }}>
+                                                                {{ $wlitem->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
 
                                                 </div>
                                             </div>
-                                            <div class="clearfix"></div>
-                                        </div>
-
-                                        <div class="col-md-12" id="sticker"
-                                            style="width: 1581px; z-index: 2; top: 0px;">
-                                            <div class="well well-sm">
-                                                <div class="form-group" style="margin-bottom:0;">
-                                                    <div class="input-group wide-tip">
-                                                        <div class="input-group-addon"
-                                                            style="padding-left: 10px; padding-right: 10px;">
-                                                            <i class="fa fa-barcode addIcon fa-2x"></i>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="">Suppliers </label>
+                                                    <div class="input-group">
+                                                        <select name="supplier_id" id="supplier_id"
+                                                            class="form-control select" required>
+                                                            <option value="">Select Supplier
+                                                            </option>
+                                                            @foreach ($suppliers as $item)
+                                                                <option value="{{ $item->id }}"
+                                                                    {{ $product_details->supplier_id == $item->id ? 'selected' : '' }}>
+                                                                    {{ $item->name }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <div class="input-group-addon no-print"
+                                                            style="padding: 2px 8px; border-left: 0;">
+                                                            <a href="#" id="toogle-customer-read-attr"
+                                                                class="external" tabindex="-1"> <i
+                                                                    class="fa fa-pencil" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                        <input type="text" name="add_item" value=""
-                                                            class="form-control ui-autocomplete-input input-lg"
-                                                            id="add_item" placeholder="Please add products to order list"
-                                                            autocomplete="off" tabindex="1">
-                                                        <div class="input-group-addon"
-                                                            style="padding-left: 10px; padding-right: 10px;">
-                                                            <a href="#" id="addManually" tabindex="-1"><i
-                                                                    class="fa fa-plus-circle addIcon fa-2x"
-                                                                    id="addIcon"></i></a>
+                                                        <div class="input-group-addon no-print"
+                                                            style="padding: 2px 7px; border-left: 0;">
+                                                            <a href="#" id="view-customer" class="external"
+                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
+                                                                    class="fa fa-eye" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                    </div>
+                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
+                                                            <a href="" id="add-customer" class="external"
+                                                                data-toggle="modal" data-target="#modalPurchaseADD"
+                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i> </a>
+                                                        </div>
+                                                    </div> @error('supplier_id')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                    @enderror
+                                                    <small class="help-block" data-bv-validator="notEmpty"
+                                                        data-bv-for="customer" data-bv-result="NOT_VALIDATED"
+                                                        style="display: none;">Please enter/select a value</small>
                                                 </div>
-                                                <div class="clearfix"></div>
                                             </div>
                                         </div>
-
-                                        <div class="col-md-12">
-                                            <div class="control-group table-group">
-                                                <label class="table-label">Order Items</label>
-
-                                                <div class="controls table-controls">
-                                                    <table id="poTable"
-                                                        class="table items table-striped table-bordered table-condensed table-hover sortable_table">
-                                                        <thead>
-                                                            <tr>
-                                                                <th class="col-md-4">Product (Code - Name)</th>
-                                                                <th class="col-md-1">Net Unit Cost</th>
-                                                                <th class="col-md-1">Quantity</th>
-                                                                <th class="col-md-1 rec_con">Received</th>
-                                                                <th class="col-md-1">Discount</th>
-                                                                <th class="col-md-1">Product Tax</th>
-                                                                <th>Subtotal (<span class="currency">BDT</span>)
-                                                                </th>
-                                                                <th style="width: 30px !important; text-align: center;">
-                                                                    <i class="fa fa-trash-o"
-                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                                </th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody class="ui-sortable">
-                                                            <tr id="row_3379920" class="row_3379920 warning"
-                                                                data-item-id="3379920">
-                                                                <td><input name="product_id[]" type="hidden"
-                                                                        class="rid" value="5781"><input
-                                                                        name="product[]" type="hidden"
-                                                                        class="rcode" value="00000000000"><input
-                                                                        name="product_name[]" type="hidden"
-                                                                        class="rname" value="Test Product "><input
-                                                                        name="product_option[]" type="hidden"
-                                                                        class="roption" value="null"><input
-                                                                        name="part_no[]" type="hidden"
-                                                                        class="rpart_no" value=""><span
-                                                                        class="sname"
-                                                                        id="name_3379920">00000000000 - Test Product
-                                                                        <span class="label label-default"></span></span>
-                                                                    <i class="pull-right fa fa-edit tip edit" id="3379920"
-                                                                        data-item="3379920" title="Edit"
-                                                                        style="cursor:pointer;"></i>
-                                                                </td>
-                                                                <td class="text-right"><input
-                                                                        class="form-control input-sm text-right rcost"
-                                                                        name="net_cost[]" type="hidden" id="cost_3379920"
-                                                                        value="10"><input class="rucost"
-                                                                        name="unit_cost[]" type="hidden" value="10"><input
-                                                                        class="realucost" name="real_unit_cost[]"
-                                                                        type="hidden" value="10.0000"><input type="number"
-                                                                        class="form-control text-right scost"
-                                                                        id="scost_3379920" value="10.00"></td>
-                                                                <td><input name="quantity_balance[]" type="hidden"
-                                                                        class="rbqty" value="5"><input
-                                                                        class="form-control text-center rquantity"
-                                                                        name="quantity[]" type="text" tabindex="2" value="5"
-                                                                        data-id="3379920" data-item="3379920"
-                                                                        id="quantity_3379920"
-                                                                        onclick="this.select();"><input
-                                                                        name="product_unit[]" type="hidden"
-                                                                        class="runit" value="5"><input
-                                                                        name="product_base_quantity[]" type="hidden"
-                                                                        class="rbase_quantity" value="5.0000"></td>
-                                                                <td class="rec_con"><input name="ordered_quantity[]"
-                                                                        type="hidden" class="oqty"
-                                                                        value="5.0000"><input
-                                                                        class="form-control text-center received"
-                                                                        name="received[]" type="text" value="5"
-                                                                        data-id="3379920" data-item="3379920"
-                                                                        id="received_3379920"
-                                                                        onclick="this.select();"><input
-                                                                        name="received_base_quantity[]" type="hidden"
-                                                                        class="rrbase_quantity" value="5.0000"></td>
-                                                                <td class="text-right"><input
-                                                                        class="form-control input-sm rdiscount"
-                                                                        name="product_discount[]" type="hidden"
-                                                                        id="discount_3379920" value="0"><span
-                                                                        class="text-right sdiscount text-danger"
-                                                                        id="sdiscount_3379920">0.00</span></td>
-                                                                <td class="text-right"><input
-                                                                        class="form-control input-sm text-right rproduct_tax"
-                                                                        name="product_tax[]" type="hidden"
-                                                                        id="product_tax_3379920" value="1"><span
-                                                                        class="text-right sproduct_tax"
-                                                                        id="sproduct_tax_3379920"> 0.00</span></td>
-                                                                <td class="text-right"><span
-                                                                        class="text-right ssubtotal"
-                                                                        id="subtotal_3379920">50.00</span></td>
-                                                                <td class="text-center"><i
-                                                                        class="fa fa-times tip podel" id="3379920"
-                                                                        title="Remove" style="cursor:pointer;"></i></td>
-                                                            </tr>
-                                                        </tbody>
-                                                        <tfoot>
-                                                            <tr id="tfoot" class="tfoot active">
-                                                                <th colspan="2">Total</th>
-                                                                <th class="text-center">5.00</th>
-                                                                <th class="rec_con"></th>
-                                                                <th class="text-right">0.00</th>
-                                                                <th class="text-right">0.00</th>
-                                                                <th class="text-right">50.00</th>
-                                                                <th class="text-center"><i class="fa fa-trash-o"
-                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                                </th>
-                                                            </tr>
-                                                        </tfoot>
-                                                    </table>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
+                                    <div class="well well-sm">
+                                        <div class="form-group" style="margin-bottom:0;">
+                                            <div class="input-group wide-tip">
+                                                <div class="input-group-addon"
+                                                    style="padding-left: 10px; padding-right: 10px;"> <i
+                                                        class="fa fa-barcode addIcon fa-2x"></i> </div>
+                                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                                    class="form-control ui-autocomplete-input input-lg" id="add_item"
+                                                    placeholder="Please add products to order list" autocomplete="on">
+                                                <div class="input-group-addon"
+                                                    style="padding-left: 10px; padding-right: 10px;">
+                                                    <a href="#" id="addManually" class="tip" title=""
+                                                        data-original-title="Add Product Manually" tabindex="-1"> <i
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                </div>
+                                                <div class="input-group-addon"
+                                                    style="padding-left: 10px; padding-right: 10px;">
+                                                    <a href="#" id="sellGiftCard" class="tip" title=""
+                                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="clearfix"></div>
-                                        <input type="hidden" name="total_items" value="" id="total_items"
-                                            required="required" data-bv-field="total_items">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="control-group table-group">
+                                        <label class="table-label">Order Items </label>
+                                        <div class="controls table-controls">
+                                            <table id="slTable"
+                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="col-md-4">Product (Code - Name)</th>
+                                                        <th class="col-md-2">Serial No</th>
+                                                        <th class="col-md-1">Unit Price</th>
+                                                        <th class="col-md-1">Purchase Price</th>
+                                                        <th class="col-md-1">Quantity</th>
+                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="ui-sortable">
+                                                    @php
+                                                        $qty = 0;
+                                                        $pr = 0;
+                                                    @endphp
+                                                    @if (Session::has('cart_purchase_list'))
+                                                        @php
+                                                            $cart_quantity = 1;
+                                                        @endphp
 
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <div class="icheckbox_square-blue checked" aria-checked="true"
-                                                    aria-disabled="false" style="position: relative;"><input type="checkbox"
-                                                        class="checkbox" id="extras" value=""
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"><ins
-                                                        class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                </div>
-                                                <label for="extras" class="padding05">More Options</label>
-                                            </div>
-                                            <div class="row" id="extras-con" style="">
-                                                <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label for="potax2">Order Tax</label>
-                                                        <div class="select2-container form-control input-tip select"
-                                                            id="s2id_potax2" style="width:100%;" data-original-title=""
-                                                            title=""><a href="javascript:void(0)" class="select2-choice"
-                                                                tabindex="-1"> <span class="select2-chosen"
-                                                                    id="select2-chosen-3">No
-                                                                    Tax</span><abbr
-                                                                    class="select2-search-choice-close"></abbr> <span
-                                                                    class="select2-arrow" role="presentation"><b
-                                                                        role="presentation"></b></span></a><label
-                                                                for="s2id_autogen3" class="select2-offscreen">Order
-                                                                Tax</label><input
-                                                                class="select2-focusser select2-offscreen" type="text"
-                                                                aria-haspopup="true" role="button"
-                                                                aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                                            <div
-                                                                class="select2-drop select2-display-none select2-with-searchbox">
-                                                                <div class="select2-search"> <label
-                                                                        for="s2id_autogen3_search"
-                                                                        class="select2-offscreen">Order Tax</label>
-                                                                    <input type="text" autocomplete="off" autocorrect="off"
-                                                                        autocapitalize="off" spellcheck="false"
-                                                                        class="select2-input" role="combobox"
-                                                                        aria-expanded="true" aria-autocomplete="list"
-                                                                        aria-owns="select2-results-3"
-                                                                        id="s2id_autogen3_search" placeholder="">
-                                                                </div>
-                                                                <ul class="select2-results" role="listbox"
-                                                                    id="select2-results-3"> </ul>
-                                                            </div>
-                                                        </div><select name="order_tax" id="potax2"
-                                                            class="form-control input-tip select"
-                                                            style="width: 100%; display: none;" tabindex="-1" title=""
-                                                            data-original-title="Order Tax">
-                                                            <option value="" selected="selected"></option>
-                                                            <option value="1">No Tax</option>
-                                                            <option value="2">VAT @10%</option>
-                                                            <option value="3">GST @6%</option>
-                                                            <option value="4">VAT @20%</option>
-                                                            <option value="5">VAT@2</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
+                                                        @foreach (Session::get('cart_purchase_list') as $key => $value)
+                                                            @php
+                                                                
+                                                                $cart_purchase_list = Session::get('cart_purchase_list');
+                                                                $purchase_item_id =  $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
+                                                                $product_name = $cart_purchase_list[$key]['name'];
+                                                                $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
+                                                                $product_sku = $cart_purchase_list[$key]['sku'];
+                                                                $product_price = $cart_purchase_list[$key]['ave_cost_price'];
+                                                                $product_id = $cart_purchase_list[$key]['product_id'];
+                                                                $quantity = $cart_purchase_list[$key]['quantity'];
+                                                                $purchase_price = $cart_purchase_list[$key]['price'];
+                                                                $prchase_total_price = $cart_purchase_list[$key]['price'] * $cart_purchase_list[$key]['quantity'];
+                                                                $pr += $prchase_total_price;
+                                                                $qty += $cart_purchase_list[$key]['quantity'];
+                                                                
+                                                            @endphp
+                                                            <tr>
+                                                                <th class="col-md-4">{{ $product_name }} <br>
+                                                                    <strong>SKU: </strong>
+                                                                    <small>{{ $product_sku }}</small>
+                                                                    <input id="checkDuplicate_{{ $product_id }}"
+                                                                        type="hidden" value="{{ $product_id }}"
+                                                                        name="product_id[]">
+                                                                </th>
+                                                                <th class="col-md-2">
+                                                                    <input type="text" name="serial_no"
+                                                                        id="serial_no_{{ $product_id }}" value=""
+                                                                        class="form-control">
+                                                                </th>
+                                                                <th class="col-md-1 text-right">
+                                                                    {{ $product_price }}
+                                                                    <input type="hidden" name="unit_price[]"
+                                                                        value="{{ $product_price }}">
+                                                                </th>
+                                                                <th class="col-md-1 text-right">
+                                                                    <input type="number" id="net_price_{{ $product_id }}"
+                                                                        name="net_price[]" value="{{ $purchase_price }}"
+                                                                        onKeyup="count_purchase_total({{ $product_id }})"
+                                                                        onchange="count_purchase_total({{ $product_id }})"
+                                                                        class="form-control">
+                                                                </th>
+                                                                <th class="col-md-1 text-right">
+                                                                    <input type="number" name="quantity"
+                                                                        value="{{ $quantity }}" min="0"
+                                                                        onKeyup="count_purchase_total({{ $product_id }})"
+                                                                        onchange="count_purchase_total({{ $product_id }})"
+                                                                        id="quantity_{{ $product_id }}"
+                                                                        class="form-control">
+                                                                </th>
+                                                                <th id="subTotal_{{ $product_id }}"
+                                                                    class="text-right">
+                                                                    {{ $prchase_total_price }}
+                                                                    <input type="hidden" name="sub_total"
+                                                                        value="{{ $prchase_total_price }}">
+                                                                </th>
+                                                                <th style="width: 30px !important; text-align: center;">
+                                                                    <i class="fa fa-trash-o"
+                                                                        onclick="delete_purech_items({{ $product_id }},{{ $purchase_item_id }})"
+                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                </th>
+                                                            </tr>
+                                                        @endforeach
+                                                    @else
+                                                    @endif
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label for="podiscount">Discount (5/5%)</label> <input type="text"
-                                                            name="discount" value="" class="form-control input-tip"
-                                                            id="podiscount" data-original-title="" title="">
-                                                    </div>
-                                                </div>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th colspan="2">Total</th>
+                                                        <th class="text-center"><input type="hidden" name="total_price"
+                                                                value="{{ $pr }}"></th>
+                                                        <th class="text-right"></th>
+                                                        <th class="text-right">
+                                                            <strong id="total_purchase_qty"> {{ $qty }} </strong>
+                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
+                                                                value="{{ $qty }}">
+                                                        </th>
+                                                        <th class="text-right">
+                                                            <strong id="total_purchase_price"> {{ $pr }}
+                                                            </strong>
+                                                            <input type="hidden" id="purchase_total_amount"
+                                                                name="purchase_total_amount" value="{{ $pr }}">
+                                                        </th>
+                                                        <th class="text-center">
+                                                            <i class="fa fa-trash-o"
+                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label for="poshipping">Shipping</label> <input type="text"
-                                                            name="shipping" value="" class="form-control input-tip"
-                                                            id="poshipping" data-original-title="" title="">
-                                                    </div>
-                                                </div>
+                                                        </th>
+                                                    </tr>
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group">
-                                                        <label for="popayment_term">Payment Term</label> <input type="text"
-                                                            name="payment_term" value="" class="form-control tip"
-                                                            data-trigger="focus" data-placement="top" title=""
-                                                            id="popayment_term"
-                                                            data-original-title="Please type the number of days (integer) only">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="clearfix"></div>
-                                            <div class="form-group">
-                                                <label for="ponote">Note</label>
-                                                <div class="redactor_box">
-                                                    <ul class="redactor_toolbar" id="redactor_toolbar_1">
-                                                        <div class="redactor_dropdown redactor_dropdown_box_formatting"
-                                                            style="display: none;"><a href="#" class=" redactor_dropdown_p"
-                                                                tabindex="-1">Normal
-                                                                text</a><a href="#"
-                                                                class="redactor_format_pre redactor_dropdown_pre"
-                                                                tabindex="-1">Code</a><a href="#"
-                                                                class="redactor_format_h3 redactor_dropdown_h3"
-                                                                tabindex="-1">Header 3</a><a href="#"
-                                                                class="redactor_format_h4 redactor_dropdown_h4"
-                                                                tabindex="-1">Header 4</a></div>
-                                                        <li><a href="javascript:;" title="Formatting" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_formatting"></a></li>
-                                                        <li class="redactor_separator"></li>
-                                                        <li><a href="javascript:;" title="Align text to the left"
-                                                                tabindex="-1"
-                                                                class="redactor_btn redactor_btn_alignleft"></a></li>
-                                                        <li><a href="javascript:;" title="Center text" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_aligncenter"></a></li>
-                                                        <li><a href="javascript:;" title="Align text to the right"
-                                                                tabindex="-1"
-                                                                class="redactor_btn redactor_btn_alignright"></a></li>
-                                                        <li><a href="javascript:;" title="Justify text" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_justify"></a></li>
-                                                        <li class="redactor_separator"></li>
-                                                        <li><a href="javascript:;" title="Bold" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_bold"></a></li>
-                                                        <li><a href="javascript:;" title="Italic" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_italic"></a></li>
-                                                        <li><a href="javascript:;" title="Underline" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_underline"></a></li>
-                                                        <li class="redactor_separator"></li>
-                                                        <li><a href="javascript:;" title="• Unordered List" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_unorderedlist"></a>
-                                                        </li>
-                                                        <li><a href="javascript:;" title="1. Ordered List" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_orderedlist"></a></li>
-                                                        <li class="redactor_separator"></li>
-                                                        <div class="redactor_dropdown redactor_dropdown_box_link"
-                                                            style="display: none;"><a href="#"
-                                                                class=" redactor_dropdown_link" tabindex="-1">Insert
-                                                                link</a><a href="#" class=" redactor_dropdown_unlink"
-                                                                tabindex="-1">Unlink</a></div>
-                                                        <li><a href="javascript:;" title="Link" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_link"></a></li>
-                                                        <li class="redactor_separator"></li>
-                                                        <li><a href="javascript:;" title="HTML" tabindex="-1"
-                                                                class="redactor_btn redactor_btn_html"></a></li>
-                                                    </ul>
-                                                    <div class="redactor_form-control redactor_editor"
-                                                        contenteditable="true" dir="ltr" style="min-height: 100px;">
-                                                        <p>​</p>
-                                                    </div><textarea name="note" cols="40" rows="10" class="form-control"
-                                                        id="ponote" style="margin-top: 10px; height: 100px; display: none;"
-                                                        dir="ltr"></textarea>
-                                                </div>
-                                            </div>
-
+                                                </tfoot>
+                                            </table>
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="from-group"><input type="submit" name="edit_pruchase"
-                                                    value="Submit" id="edit_pruchase" class="btn btn-primary"
-                                                    style="padding: 6px 15px; margin:15px 0;">
-                                                <button type="button" class="btn btn-danger" id="reset"
-                                                    tabindex="-1">Reset</button>
-                                            </div>
-                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="sale_status">Purchase Status</label>
+
+                                        <select name="sale_status" required="required"
+                                            class="form-control input-tip select">
+                                            <option value="2">Completed</option>
+                                            <option value="1">Pending</option>
+                                        </select>
+                                        <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
+                                            data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
+                                            value</small>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_status">Payment Status</label>
+                                        <select name="payment_status" id="payment_status" class="form-control input-tip select" required>
+                                            @if ($product_details->payment_status==0)
+                                            <option value="0">Due</option>
+                                            @endif
+                                            @if ($product_details->payment_status==1)
+                                            <option value="1">Paid</option>
+                                            @endif
+                                            @if ($product_details->payment_status==2)
+                                            <option value="2">Partial</option> 
+                                            @endif
+                                            
+                                           
+
+                                        </select>
+
                                         <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="total_items" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a value</small>
+                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
+                                            style="display: none;">Please enter/select a
+                                            value</small>
                                     </div>
                                 </div>
-                                <div id="bottom-total" class="well well-sm"
-                                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1581px; z-index: 2;">
-                                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                                        <tbody>
-                                            <tr class="warning">
-                                                <td>Items <span class="totals_val pull-right" id="titems">1
-                                                        (5.00)</span></td>
-                                                <td>Total <span class="totals_val pull-right" id="total">50.00</span>
-                                                </td>
-                                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span>
-                                                </td>
-                                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span>
-                                                </td>
-                                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span>
-                                                </td>
-                                                <td>Grand Total <span class="totals_val pull-right"
-                                                        id="gtotal">50.00</span></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                            </form>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal" id="prModal" tabindex="-1" role="dialog" aria-labelledby="prModalLabel"
-                aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                                    aria-hidden="true"><i class="fa fa-2x">×</i></span><span
-                                    class="sr-only">Close</span></button>
-                            <h4 class="modal-title" id="prModalLabel"></h4>
-                        </div>
-                        <div class="modal-body" id="pr_popover_content">
-                            <form class="form-horizontal" role="form">
-                                <div class="form-group">
-                                    <label class="col-sm-4 control-label">Product Tax</label>
-                                    <div class="col-sm-8">
-                                        <div class="select2-container form-control pos-input-tip" id="s2id_ptax"
-                                            style="width:100%;"><a href="javascript:void(0)"
-                                                class="select2-choice select2-default" tabindex="-1"> <span
-                                                    class="select2-chosen" id="select2-chosen-4"></span><abbr
-                                                    class="select2-search-choice-close"></abbr> <span
-                                                    class="select2-arrow" role="presentation"><b
-                                                        role="presentation"></b></span></a><label for="s2id_autogen4"
-                                                class="select2-offscreen"></label><input
-                                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                                role="button" aria-labelledby="select2-chosen-4" id="s2id_autogen4">
-                                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                <div class="select2-search"> <label for="s2id_autogen4_search"
-                                                        class="select2-offscreen"></label> <input type="text"
-                                                        autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                        spellcheck="false" class="select2-input" role="combobox"
-                                                        aria-expanded="true" aria-autocomplete="list"
-                                                        aria-owns="select2-results-4" id="s2id_autogen4_search"
-                                                        placeholder=""> </div>
-                                                <ul class="select2-results" role="listbox" id="select2-results-4">
-                                                </ul>
-                                            </div>
-                                        </div><select name="ptax" id="ptax" class="form-control pos-input-tip"
-                                            style="width: 100%; display: none;" tabindex="-1" title="">
-                                            <option value="" selected="selected"></option>
-                                            <option value="1">No Tax</option>
-                                            <option value="2">VAT @10%</option>
-                                            <option value="3">GST @6%</option>
-                                            <option value="4">VAT @20%</option>
-                                            <option value="5">VAT@2</option>
-                                        </select>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="attachment">Attach Document</label> <span
+                                            class="file-input file-input-new">
+                                            <input type="file" data-browse-label="Browse ..." name="attachment"
+                                                data-show-upload="false" data-show-preview="false"
+                                                class="form-control file">
+                                        </span>
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="pquantity" class="col-sm-4 control-label">Quantity</label>
 
-                                    <div class="col-sm-8">
-                                        <input type="text" class="form-control" id="pquantity">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="punit" class="col-sm-4 control-label">Product Unit</label>
-                                    <div class="col-sm-8">
-                                        <div id="punits-div"></div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="poption" class="col-sm-4 control-label">Product Option</label>
-                                    <div class="col-sm-8">
-                                        <div id="poptions-div"></div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="pdiscount" class="col-sm-4 control-label">Product Discount</label>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="paid">Paid Amount</label>
+                                        <input type="text" name="paid" id="paid" value="{{ $pr }}"
+                                            class="form-control" onKeyup="paidAmount()">
 
-                                    <div class="col-sm-8">
-                                        <input type="text" class="form-control" id="pdiscount">
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="pcost" class="col-sm-4 control-label">Unit Cost</label>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="due">Due Amount</label>
+                                        <input type="text" name="due" id="due" value="{{ $product_details->due }}"
+                                            class="form-control">
 
-                                    <div class="col-sm-8">
-                                        <input type="text" class="form-control" id="pcost">
                                     </div>
                                 </div>
-                                <table class="table table-bordered table-striped">
-                                    <tbody>
-                                        <tr>
-                                            <th style="width:25%;">Net Unit Cost</th>
-                                            <th style="width:25%;"><span id="net_cost"></span></th>
-                                            <th style="width:25%;">Product Tax</th>
-                                            <th style="width:25%;"><span id="pro_tax"></span></th>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <div class="panel panel-default">
-                                    <div class="panel-heading">Calculate Unit Cost</div>
-                                    <div class="panel-body">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="due_date">Due Date</label>
+                                        <input type="date" name="due_date" id="due_date"
+                                            value="{{ $product_details->purchase_date }}" class="form-control">
 
-                                        <div class="form-group">
-                                            <label for="pcost" class="col-sm-4 control-label">Subtotal</label>
-                                            <div class="col-sm-8">
-                                                <div class="input-group">
-                                                    <input type="text" class="form-control" id="psubtotal">
-                                                    <div class="input-group-addon" style="padding: 2px 8px;">
-                                                        <a href="#" id="calculate_unit_price" class="tip"
-                                                            title="" data-original-title="Calculate Unit Cost"
-                                                            tabindex="-1">
-                                                            <i class="fa fa-calculator"></i>
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+
+                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
+                                    data-bv-field="total_items">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_term">Payment Term</label>
+                                        <input type="text" name="payment_term"
+                                            value="{{ $product_details->payment_term }}" class="form-control tip"
+                                            data-trigger="focus" data-placement="top" title=""
+                                            data-original-title="Please type the number of days (integer) only">
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="note">Payment Gateway</label>
+                                        <div>
+                                            <select name="payment_gateway" id="payment_gateway" class="form-control"
+                                                onChange="paymentGateway('payment_gateway','transation_id')">
+                                                <option value="cash"
+                                                    {{ $product_details->payment_gateway == 'cash' ? 'selected' : '' }}>
+                                                    Cash</option>
+                                                <option value="check"
+                                                    {{ $product_details->payment_gateway == 'check' ? 'selected' : '' }}>
+                                                    Check</option>
+                                                <option value="bkash"
+                                                    {{ $product_details->payment_gateway == 'bkash' ? 'selected' : '' }}>
+                                                    Bkash</option>
+                                                <option value="nagad"
+                                                    {{ $product_details->payment_gateway == 'nagad' ? 'selected' : '' }}>
+                                                    Nagad</option>
+                                                <option value="rocket"
+                                                    {{ $product_details->payment_gateway == 'rocket' ? 'selected' : '' }}>
+                                                    Rocket</option>
+                                            </select>
                                         </div>
                                     </div>
                                 </div>
-                                <input type="hidden" id="punit_cost" value="">
-                                <input type="hidden" id="old_tax" value="">
-                                <input type="hidden" id="old_qty" value="">
-                                <input type="hidden" id="old_cost" value="">
-                                <input type="hidden" id="row_id" value="">
-                            </form>
+                                <div class="col-md-4">
+                                    <label for=""> &nbsp; &nbsp; &nbsp;</label>
+                                    <span id="transation_id">
+                                        @if ($product_details->payment_gateway != 'cash')
+                                        <input type=text name=transaction_id class="form-control"
+                                            value="{{ $product_details->transaction_id }}" required>
+                                        @endif
+                                    </span>
+                                    
+                                    {{-- <span id="transation_id">
+                                </span> --}}
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="note">Purchase Note</label>
+                                        <div>
+                                            <textarea name="note" cols="20" rows="10"
+                                                class="form-control">{{ $product_details->note }}</textarea>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="fprom-group">
+                                    <input type="submit" value="Update" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
+                                    <a href="{{ route('admin.purchase.edit',Request::segment(3) ) }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                </div>
+                            </div>
+                            <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
+                                data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
+                                value
+                            </small>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-primary" id="editItem" tabindex="-1">Submit</button>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <div class="modal" id="mModal" tabindex="-1" role="dialog" aria-labelledby="mModalLabel"
-                aria-hidden="true">
-                <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                                    aria-hidden="true"><i class="fa fa-2x">×</i></span><span
-                                    class="sr-only">Close</span></button>
-                            <h4 class="modal-title" id="mModalLabel">Add Standard Product</h4>
-                        </div>
-                        <div class="modal-body" id="pr_popover_content">
-                            <div class="alert alert-danger" id="mError-con" style="display: none;">
-                                <!--<button data-dismiss="alert" class="close" type="button">×</button>-->
-                                <span id="mError"></span>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 col-sm-6">
-                                    <div class="form-group">
-                                        <label for="mcode">Product Code</label> *
-                                        <input type="text" class="form-control" id="mcode">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="mname">Product Name</label> *
-                                        <input type="text" class="form-control" id="mname">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="mcategory">Category</label> *
-                                        <div class="select2-container form-control select" id="s2id_mcategory"
-                                            style="width:100%"><a href="javascript:void(0)"
-                                                class="select2-choice select2-default" tabindex="-1"> <span
-                                                    class="select2-chosen" id="select2-chosen-5">Select
-                                                    Category</span><abbr class="select2-search-choice-close"></abbr>
-                                                <span class="select2-arrow" role="presentation"><b
-                                                        role="presentation"></b></span></a><label for="s2id_autogen5"
-                                                class="select2-offscreen">Category</label><input
-                                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                                role="button" aria-labelledby="select2-chosen-5" id="s2id_autogen5">
-                                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                <div class="select2-search"> <label for="s2id_autogen5_search"
-                                                        class="select2-offscreen">Category</label> <input type="text"
-                                                        autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                        spellcheck="false" class="select2-input" role="combobox"
-                                                        aria-expanded="true" aria-autocomplete="list"
-                                                        aria-owns="select2-results-5" id="s2id_autogen5_search"
-                                                        placeholder=""> </div>
-                                                <ul class="select2-results" role="listbox" id="select2-results-5">
-                                                </ul>
-                                            </div>
-                                        </div><select name="category" class="form-control select" id="mcategory"
-                                            placeholder="Select Category" style="width: 100%; display: none;" tabindex="-1"
-                                            title="Category">
-                                            <option value="" selected="selected"></option>
-                                            <option value="167">Baby Care</option>
-                                            <option value="173">Beauty Care</option>
-                                            <option value="170">Body Care</option>
-                                            <option value="176">Dental Care</option>
-                                            <option value="171">Eye Care</option>
-                                            <option value="172">Face Care</option>
-                                            <option value="178">Female Hygiene</option>
-                                            <option value="133">Food Supplement</option>
-                                            <option value="177">Food's</option>
-                                            <option value="136">Gift Set</option>
-                                            <option value="168">Hair Care</option>
-                                            <option value="191">Hand Care</option>
-                                            <option value="197">Home &amp; Lifestyle</option>
-                                            <option value="175">Lip's</option>
-                                            <option value="174">Men's</option>
-                                            <option value="179">Personal Care</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="munit">Unit</label> *
-                                        <input type="text" class="form-control" id="munit">
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-sm-6">
-                                    <div class="form-group">
-                                        <label for="mcost">Cost</label> *
-                                        <input type="text" class="form-control" id="mcost">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="mprice">Price</label> *
-                                        <input type="text" class="form-control" id="mprice">
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="mtax">Product Tax</label>
-                                        <div class="select2-container form-control input-tip select" id="s2id_mtax"
-                                            style="width:100%;" data-original-title="" title=""><a href="javascript:void(0)"
-                                                class="select2-choice select2-default" tabindex="-1"> <span
-                                                    class="select2-chosen" id="select2-chosen-6"></span><abbr
-                                                    class="select2-search-choice-close"></abbr> <span
-                                                    class="select2-arrow" role="presentation"><b
-                                                        role="presentation"></b></span></a><label for="s2id_autogen6"
-                                                class="select2-offscreen">Product Tax</label><input
-                                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                                role="button" aria-labelledby="select2-chosen-6" id="s2id_autogen6">
-                                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                <div class="select2-search"> <label for="s2id_autogen6_search"
-                                                        class="select2-offscreen">Product Tax</label> <input type="text"
-                                                        autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                        spellcheck="false" class="select2-input" role="combobox"
-                                                        aria-expanded="true" aria-autocomplete="list"
-                                                        aria-owns="select2-results-6" id="s2id_autogen6_search"
-                                                        placeholder=""> </div>
-                                                <ul class="select2-results" role="listbox" id="select2-results-6">
-                                                </ul>
-                                            </div>
-                                        </div><select name="mtax" id="mtax" class="form-control input-tip select"
-                                            style="width: 100%; display: none;" tabindex="-1" title=""
-                                            data-original-title="Product Tax">
-                                            <option value="" selected="selected"></option>
-                                            <option value="1">No Tax</option>
-                                            <option value="2">VAT @10%</option>
-                                            <option value="3">GST @6%</option>
-                                            <option value="4">VAT @20%</option>
-                                            <option value="5">VAT@2</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group all">
-                                        <label for="mtax_method">Tax Method</label>
-                                        <div class="select2-container form-control select" id="s2id_mtax_method"
-                                            style="width:100%"><a href="javascript:void(0)" class="select2-choice"
-                                                tabindex="-1"> <span class="select2-chosen"
-                                                    id="select2-chosen-7">Inclusive</span><abbr
-                                                    class="select2-search-choice-close"></abbr> <span
-                                                    class="select2-arrow" role="presentation"><b
-                                                        role="presentation"></b></span></a><label for="s2id_autogen7"
-                                                class="select2-offscreen">Tax Method</label><input
-                                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                                role="button" aria-labelledby="select2-chosen-7" id="s2id_autogen7">
-                                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                <div class="select2-search"> <label for="s2id_autogen7_search"
-                                                        class="select2-offscreen">Tax Method</label> <input type="text"
-                                                        autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                        spellcheck="false" class="select2-input" role="combobox"
-                                                        aria-expanded="true" aria-autocomplete="list"
-                                                        aria-owns="select2-results-7" id="s2id_autogen7_search"
-                                                        placeholder=""> </div>
-                                                <ul class="select2-results" role="listbox" id="select2-results-7">
-                                                </ul>
-                                            </div>
-                                        </div><select name="tax_method" class="form-control select" id="mtax_method"
-                                            placeholder="Select Tax Method" style="width: 100%; display: none;"
-                                            tabindex="-1" title="Tax Method">
-                                            <option value="0">Inclusive</option>
-                                            <option value="1">Exclusive</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-primary" id="addItemManually"
-                                tabindex="-1">Submit</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="clearfix"></div>
+            </form>
         </div>
-    </div>
+        {{-- Start Insert Modal --}}
+        <div class="modal fade" id="modalPurchaseADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input
+                            fields.</p>
+                    </div>
+                    <form action="" method="POST" enctype="multipart/form-data">
+                        @csrf
 
+                        <div class="modal-body mx-3 col-md-6">
+
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Company</label>
+                                <input type="text" id="" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="name">Name</label>
+                                <input type="text" name="name" id="name" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                                <input type="email" name="email" id="email" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                <input type="text" name="phone" id="phone" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="password">Password</label>
+                                <input type="password" name="password" id="password" class="form-control validate"
+                                    value="12345">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="address">Address</label>
+                                <input type="text" name="address" id="address" Class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="city">City</label>
+                                <input type="text" name="city" id="city" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="state">State</label>
+                                <input type="text" name="state" id="state" class="form-control validate">
+                            </div>
+
+                        </div>
+
+                        <div class="modal-body mx-3 col-md-6">
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="type">Price Group</label>
+                                <select name="type" id="type" class="form-control">
+                                    <option value="retailer">Retailer</option>
+                                    <option value="wholesaler">Wholesaler</option>
+                                    <option value="shop">Shop</option>
+                                </select>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="country">Country</label>
+                                <input type="text" name="country" class="form-control validate" value="Bangladesh"
+                                    readonly>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 1</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 2</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 3</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 4</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 5</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Customer Custom Field 6</label>
+                                <input type="text" name="" class="form-control validate">
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+
+                            <div class="modal-footer d-flex justify-content-center">
+                                <button class="btn btn-primary">Add Customer</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {{-- End Insert Modal --}}
+    </div>
+    </div>
+    </div>
 @endsection
+@push('scripts')
+    <script>
+        $("#supplier_id").select2();
+
+        $("#add_item").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var supplier_id = $('#supplier_id').val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    data: {
+                        product_id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        supplier_id: supplier_id,
+                    },
+                    success: function(response) {
+                        // alert(response);
+                        if (response == 0) {
+                            alert('Error Corrued');
+                        } else {
+                            $('#cart_quantity').val(1);
+                            var price = response.cost_price;
+                            var quantity = 1;
+                            var sub_total = price * quantity;
+
+                            var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.id + '').val();
+                                oldQty++;
+                                $('#quantity_' + response.id + '').val(oldQty);
+                                count_purchase_total(response.id);
+                            } else {
+                                $('.ui-sortable').prepend(`<tr>
+                                    <th class="col-md-4">${response.name} <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
+                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
+                                    <th class="col-md-1 text-right">${price}</th>
+                                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"></th>
+                                    <th class="col-md-1 text-right"><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control"></th>
+
+                                    <th id="subTotal_${response.id}" class="text-right">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o"
+                                    style="opacity:0.5; filter:alpha(opacity=50);" onClick="delete_purech_items(${response.id},0)"></i>
+                                    </th>
+                                </tr>`);
+                            }
+
+                        }
+                        get_cart_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function get_cart_total_amount_quantity() {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.get_total_amount_quantity') }}',
+                data: {
+
+                },
+                success: function(result) {
+
+                    // alert(result.amount);
+                    $("#total_purchase_qty").html(result.quantity);
+                    $("#total_purchase_price").html(result.amount);
+
+                    $("#purchase_total_qty").val(result.quantity);
+                    $("#purchase_total_amount").val(result.amount);
+
+                    $("#paid").val(result.amount);
+
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function paidAmount() {
+            var paid = parseInt($('#paid').val());
+            if ($('#paid').val().length === 0) {
+                paid = 0;
+            }
+            var total_amount = parseInt($('#purchase_total_amount').val());
+            var total_due = parseInt(total_amount - paid);
+
+            if (paid <= total_amount) {
+                $("#due").val(total_due);
+            } else if (total_amount < paid) {
+                alert('Paid Amount More Than Total Amount');
+            } else {
+                $("#due").val(total_due);
+            }
+
+            if (paid == 0) {
+                $("#payment_status").html(`<option value="0">Due</option>`);
+            } else {
+                $("#payment_status").html(`<option value="2">Partial</option>`);
+            }
+        }
+
+        function count_purchase_total(id) {
+            var purchase_price = $("#net_price_" + id + "").val();
+            var quantity = $("#quantity_" + id + "").val();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.purchase_product_details') }}',
+                data: {
+                    product_id: id,
+                    sale_quantity: quantity,
+                    purchase_price: purchase_price
+                },
+                success: function(result) {
+                    var total_product_price = purchase_price * quantity;
+                    $("#net_price_" + id + "").val(purchase_price);
+                    $("#subTotal_" + id + "").html(total_product_price);
+
+                    get_cart_total_amount_quantity();
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function checkValue() {
+            var cart_quantity = $('#cart_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
+
+        function delete_purech_items(product_id,purchase_item_id) {
+            // console.log(product_id);
+            // console.log(purchase_item_id);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.purchase_item_delete') }}',
+                        data: {
+                            product_id: product_id,
+                            purchase_item_id: purchase_item_id,
+                        },
+                        success: function(response) {
+                            $('.ui-sortable').html('');
+                            var total_qty = 0;
+                            var total_product_price = 0;
+                            $.each(response, function(key, value) {
+
+                                var sub_total = value.price * value.quantity;
+                                $('.ui-sortable').prepend(`<tr>
+							<th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
+							<th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
+							<th class="col-md-1 text-right">${value.ave_cost_price}</th>
+							<th class="col-md-1 text-right"><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
+							<th class="col-md-1 text-right"><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
+		
+							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
+							<th style="width: 30px !important; text-align: center;">
+								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+							</th>
+                        </tr>`);
+
+                                total_qty = total_qty + value.quantity;
+                                total_product_price = total_product_price + value.price;
+
+                            });
+                            $("#total_purchase_qty").html(total_qty);
+                            $("#total_purchase_price").html(total_product_price);
+
+                            get_cart_total_amount_quantity();
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
+
+        function paymentGateway(payment_gateway, transation_id) {
+            var payment_gateway = $('#' + payment_gateway + '').val();
+            if (payment_gateway == 'cash') {
+
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No">`;
+                $('#' + transation_id + '').html(ht);
+                $('#' + transation_id + '').hide();
+
+            } else if (payment_gateway == 'check') {
+
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Check No" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
+
+            } else {
+                var ht =
+                    `<input type=text name=transaction_id class="form-control" placeholder="Enter Transaction ID" required>`;
+                $('#' + transation_id + '').show();
+                $('#' + transation_id + '').html(ht);
+            }
+        }
+    </script>
+@endpush
 @push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

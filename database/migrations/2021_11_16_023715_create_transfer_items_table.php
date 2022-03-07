@@ -23,13 +23,7 @@ class CreateTransferItemsTable extends Migration
 
             $table->decimal('quantity_balance')->nullable();
             $table->decimal('unit_quantity')->nullable();
-            $table->string('gst')->nullable();
-            $table->decimal('cgst')->nullable();
-            $table->decimal('sgst')->nullable();
-            $table->decimal('igst')->nullable();
-            $table->boolean('status')->default(1);
-            $table->integer('updated_by')->nullable();
-            $table->integer('created_by')->nullable();
+            
             $table->timestamps();
             $table->softDeletes();
         });

@@ -50,9 +50,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+Route::get('/', function () {
+    return view('welcome');
+});
 Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 
@@ -122,6 +122,9 @@ require __DIR__ . '/account.php';
 
 // Purchase
 require __DIR__ . '/purchase.php';
+
+// Purchase Return
+require __DIR__ . '/purchaseReturn.php';
 
 // Reports 
 require __DIR__ . '/reports.php';
@@ -213,21 +216,28 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
         Route::post('store', [SaleController::class, 'store'])->name('sales.store');
         Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+        
         Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
         Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
+        Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])->name('sales_get_total_amount_quantity');
+        Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])->name('sales_cart_product_delete');
         Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
         Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
         Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
-
+        Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
+        Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
+        Route::get('customer-view', [SaleController::class, 'customerShow'])->name('customer.view');
     });
 
     Route::resource('delivery', ProductDeliveryController::class);
     Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
-    Route::get('details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    Route::get('delivery-details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
+    Route::post('status/{id}', [ProductDeliveryController::class, 'status'])->name('delivery.status');
     
 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
+    Route::post('deliveryman/{id}', [DeliveryManController::class, 'deliverymanStatus'])->name('deliveryman.status');
 
     //Quotations
     Route::resource('quotations', QuotationController::class);
@@ -235,9 +245,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
    
     // Returns
         Route::resource('returns', ReturnController::class);
-        Route::get('return-order', [ReturnController::class, 'return_order'])->name('product.return_order');
+        Route::get('return-order', [ReturnController::class, 'search_order_for_return'])->name('product.return_order');
         Route::get('return-order-details', [ReturnController::class, 'return_order_details'])->name('product.return_order_details');
-    
+        Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])->name('product.total_return');
+        Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])->name('product.total_return_update');
+        Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])->name('product.total_return_delete');
         // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 

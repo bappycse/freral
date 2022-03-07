@@ -26,4 +26,11 @@ class District extends Model
     {
         return $this->belongsTo(Division::class, 'division_id');
     }
+    public function scopeWithFilters($query, $keyword)
+    {
+        return $query->when($keyword, function ($query) use ($keyword) {
+            $query->where('district_name', 'LIKE', "%$keyword%")
+            ->orWhere('bn_name', 'LIKE', "%$keyword%");
+        });
+    }
 }

@@ -59,7 +59,7 @@
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Warehouse </label>
-                                    <select name="warehoue_id" id="" class="form-control">
+                                    <select name="warehoue_id" id="" class="form-control" required>
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -71,6 +71,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
+                                    <label for=""> &nbsp; </label>
                                     <input type="submit" class="btn btn-info btn-block" value="Next">
                                 </div>
                             </div>
