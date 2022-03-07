@@ -432,7 +432,7 @@ class PurchaseController extends Controller
                 $cart_purchase_list_pp = Session::get('cart_purchase_list');
                 foreach ($cart_list as $key => $value) {
 
-                    if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
+                    if ($value['product_id'] == $product_id) {
 
 
                         $purchase_price = $request->purchase_price;
@@ -453,17 +453,17 @@ class PurchaseController extends Controller
                     } else {
 
                         $cart_purchase_list_ar = array(
-                            "product_id" => $cart_purchase_list_pp[$key]['product_id'],
-                            "brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
-                            "sku" => $cart_purchase_list_pp[$key]['sku'],
-                            "product_type" => $cart_purchase_list_pp[$key]['product_type'],
-                            "product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
-                            "product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
-                            "name" => $cart_purchase_list_pp[$key]['name'],
-                            "product_exp_date" => $cart_purchase_list_pp[$key]['product_exp_date'],
-                            "price" => $cart_purchase_list_pp[$key]['price'],
-                            "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
-                            "quantity" => $cart_purchase_list_pp[$key]['quantity']
+                            "product_id" => $value['product_id'],
+                            "brand_id" => $value['brand_id'],
+                            "sku" => $value['sku'],
+                            "product_type" => $value['product_type'],
+                            "product_size_id" => $value['product_size_id'],
+                            "product_color_id" => $value['product_color_id'],
+                            "name" => $value['name'],
+                            "product_exp_date" => $value['product_exp_date'],
+                            "price" => $value['price'],
+                            "ave_cost_price" => $value['ave_cost_price'],
+                            "quantity" => $value['quantity']
                         );
                     }
                     $cart_purchase_list[] = $cart_purchase_list_ar;
