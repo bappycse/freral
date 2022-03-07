@@ -174,6 +174,28 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 
+
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list');
+        $data['sale_quantity'] = 0;
+        $data['sale_amount'] = 0;
+        $data['unit_price'] = 0;
+        $data['offer_price'] = 0;
+        $data['discount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['unit_price'] +=  $value['price'];
+            $data['offer_price'] +=  $value['offer_price'];
+            $data['discount'] +=  $value['price'] - $value['offer_price'];
+            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
+
     public function sales_cart_product_delete(Request $request)
     {
         $product_id = $request->product_id;

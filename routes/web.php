@@ -219,6 +219,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         
         Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
         Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
+        Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])->name('sales_get_total_amount_quantity');
         Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])->name('sales_cart_product_delete');
         Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
         Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
