@@ -17,7 +17,15 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-file"></i>{{ $order_detail->id }}</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-file"></i>
+                @php
+                    $extrastr = $order_detail->id;
+                    if (strlen($order_detail->id) < 6) {
+                        $extrastr = substr('000000', 0, floor(6 - strlen($order_detail->id)));
+                    }
+                @endphp
+                ORD-{{ date('Ymd', strtotime($order_detail->order_date)) . '-' . $extrastr . $order_detail->id }}
+            </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -72,9 +80,9 @@
                             <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                             <div class="col-xs-10">
                                 <h2 class="">{{ $order_detail->name }}</h2>
-
-                                {{ $order_detail->area ? $order_detail->area->name : '' }}<br>{{ $order_detail->district ? $order_detail->district->district_name : ''}}<br>
-                                {{$order_detail->country ? $order_detail->country->name : '' }}<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                                {{ $order_detail->area ? $order_detail->area->name : '(Area)' }}<br>{{ $order_detail->district ? $order_detail->district->district_name : '(District)' }}<br>
+                                {{ $order_detail->country ? $order_detail->country->name : '(Country)' }}<p></p>Tel:
+                                {{ $order_detail->phone }}<br>Email:
                                 {{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
@@ -128,28 +136,29 @@
 
                             <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
-                            <p style="font-weight:bold;">Sale Status: {{ $order_detail->order_status == 1 ? 'Pending' : 'Completed'  }}</p>
+                            <p style="font-weight:bold;">Sale Status:
+                                {{ $order_detail->order_status == 1 ? 'Pending' : 'Completed' }}</p>
 
                             <p style="font-weight:bold;">
-                                Payment Status : 
+                                Payment Status :
 
                                 @switch($order_detail->payment_status)
-                                @case(1)
-                                    <span>Pending</span>
+                                    @case(1)
+                                        <span>Pending</span>
                                     @break
-                            
-                                @case(2)
-                                    <span>Due</span>
+
+                                    @case(2)
+                                        <span>Due</span>
                                     @break
 
                                     @case(3)
-                                    <span>Partial</span>
+                                        <span>Partial</span>
                                     @break
 
                                     @case(4)
-                                    <span>Paid</span>
+                                        <span>Paid</span>
                                     @break
-                            @endswitch
+                                @endswitch
 
                             </p>
                             <p style="font-weight:bold;">
@@ -186,7 +195,6 @@
                                     $grand_total = null;
                                 @endphp
                                 @foreach ($order_detail->order_items as $details)
-
                                     <tr>
                                         <td style="text-align:center; width:40px; vertical-align:middle;">
                                             {{ $loop->iteration }}</td>
@@ -263,7 +271,7 @@
                                     <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
                                     </td>
                                     <td style="text-align:right; font-weight:bold;">
-                                       
+
                                         {{ $order_detail->paid }}
                                     </td>
                                 </tr>
@@ -308,7 +316,7 @@
                                 <input type="hidden" name="return" value="">
                                 <input type="hidden" name="cancel_return" value="">
                                 <input type="hidden" name="notify_url" value=">
-                                                    <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
+                                                        <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Paypal</button>
                             </form>
