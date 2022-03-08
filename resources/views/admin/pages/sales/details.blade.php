@@ -126,11 +126,32 @@
                         <div class="col-xs-10">
                             <h2 class="">Reference:{{ $order_detail->reference_no }}</h2>
 
-                            <p style="font-weight:bold;">Date: {{ $order_detail->created_at }}</p>
+                            <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
-                            <p style="font-weight:bold;">Sale Status: {{ $order_detail->sale_status }}</p>
+                            <p style="font-weight:bold;">Sale Status: {{ $order_detail->order_status == 1 ? 'Pending' : 'Completed'  }}</p>
 
-                            <p style="font-weight:bold;">Payment Status : {{ $order_detail->payment_status }}</p>
+                            <p style="font-weight:bold;">
+                                Payment Status : 
+
+                                @switch($order_detail->payment_status)
+                                @case(1)
+                                    <span>Pending</span>
+                                    @break
+                            
+                                @case(2)
+                                    <span>Due</span>
+                                    @break
+
+                                    @case(3)
+                                    <span>Partial</span>
+                                    @break
+
+                                    @case(4)
+                                    <span>Paid</span>
+                                    @break
+                            @endswitch
+
+                            </p>
                             <p style="font-weight:bold;">
                                 <a href="" title="" class="tip" data-original-title="Attachment">
                                     <i class="fa fa-chain"></i>

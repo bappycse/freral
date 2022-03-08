@@ -135,7 +135,6 @@ class SaleController extends Controller
 
             'reference_no' => $request->reference_no,
             'total_amount' => $request->total_price,
-            'taxes_value' => $request->taxes_id,
             'sub_total' => $total,
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,
@@ -173,6 +172,28 @@ class SaleController extends Controller
         $request->session()->forget('order_warehouse_customer');
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
+
+
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list');
+        $data['sale_quantity'] = 0;
+        $data['sale_amount'] = 0;
+        $data['unit_price'] = 0;
+        $data['offer_price'] = 0;
+        $data['discount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['unit_price'] +=  $value['price'];
+            $data['offer_price'] +=  $value['offer_price'];
+            $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price'])*$value['sale_quantity'] : 0;
+            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
 
     public function sales_cart_product_delete(Request $request)
     {
