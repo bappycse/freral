@@ -128,7 +128,7 @@
 
                             <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
-                            <p style="font-weight:bold;">Sale Status: {{ $order_detail->sale_status }}</p>
+                            <p style="font-weight:bold;">Sale Status: {{ $order_detail->order_status == 1 ? 'Pending' : 'Completed'  }}</p>
 
                             <p style="font-weight:bold;">Payment Status : {{ $order_detail->payment_status }}</p>
                             <p style="font-weight:bold;">
