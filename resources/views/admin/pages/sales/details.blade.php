@@ -126,7 +126,7 @@
                         <div class="col-xs-10">
                             <h2 class="">Reference:{{ $order_detail->reference_no }}</h2>
 
-                            <p style="font-weight:bold;">Date: {{ $order_detail->created_at }}</p>
+                            <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
                             <p style="font-weight:bold;">Sale Status: {{ $order_detail->sale_status }}</p>
 

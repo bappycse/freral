@@ -187,7 +187,7 @@ class SaleController extends Controller
 
             $data['unit_price'] +=  $value['price'];
             $data['offer_price'] +=  $value['offer_price'];
-            $data['discount'] +=  $value['price'] - $value['offer_price'];
+            $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price'])*$value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
             $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
         }
