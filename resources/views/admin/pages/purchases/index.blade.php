@@ -99,14 +99,15 @@
                                 class="table table-bordered table-hover table-striped reports-table dataTable">
                                 <thead>
                                     <tr class="active" role="row">
-                                        <th class="sorting"> Date </th>
-                                        <th class="sorting"> Reference No </th>
-                                        <th class="sorting"> Supplier </th>
-                                        <th class="sorting"> Purchase Status </th>
-                                        <th class="sorting"> Grand Total </th>
-                                        <th class="sorting"> Paid </th>
-                                        <th class="sorting"> Due </th>
-                                        <th class="sorting"> Payment Status </th>
+                                        <th> Date </th>
+                                        <th> ID </th>
+                                        <th> Reference No </th>
+                                        <th> Supplier </th>
+                                        <th> Purchase Status </th>
+                                        <th> Grand Total </th>
+                                        <th> Paid </th>
+                                        <th> Due </th>
+                                        <th> Payment Status </th>
                                         <th style="min-width: 30px; width: 12px; text-align: center;"
                                             class="sorting_disabled" role="columnheader" rowspan="1" colspan="1"
                                             aria-label="">
@@ -122,8 +123,16 @@
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @forelse ($purchases as $purchase)
                                         <tr>
-                                            <td class=" sorting_1">{{ $purchase->purchase_date }}</td>
-                                            <td class=" sorting_2">{{ $purchase->reference_no }} </td>
+                                            <td class="text-center">{{ $purchase->purchase_date }}</td>
+                                            <td class="text-center">
+                                                @php
+                                                $extrastr = $purchase->id;
+                                                if (strlen($purchase->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
+                                            } @endphp
+                                            PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
+                                            </td>
+                                            <td class="text-center">{{ $purchase->reference_no }} </td>
                                             <td class="">
                                                 <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
                                                 <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
@@ -141,16 +150,16 @@
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">{{ $purchase->total_amount }}
+                                                <div class="text-right"> <strong>{{ $purchase->total_amount }}</strong>
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right">{{ $purchase->paid }}
+                                                <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
                                                 </div>
                                             </td>
                                             <td class="">
                                                 <div class="text-right">
-                                                    {{ $purchase->total_amount - $purchase->paid }}
+                                                     <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
                                                 </div>
                                             </td>
                                             <td class="">

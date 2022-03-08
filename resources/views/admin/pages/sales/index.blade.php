@@ -226,7 +226,7 @@
                                                             </li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Sale</a></li>
-                                                            <li><a href=""><i class="fa fa-angle-double-left"></i> Return
+                                                            <li><a href="{{ route('admin.returns.create') }}"><i class="fa fa-angle-double-left"></i> Return
                                                                     Sale</a></li>
                                                             <li><a href="#" class="po"
                                                                     title="<b>Delete Sale</b>"
