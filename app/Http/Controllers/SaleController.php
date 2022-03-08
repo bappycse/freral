@@ -135,7 +135,6 @@ class SaleController extends Controller
 
             'reference_no' => $request->reference_no,
             'total_amount' => $request->total_price,
-            'taxes_value' => $request->taxes_id,
             'sub_total' => $total,
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,

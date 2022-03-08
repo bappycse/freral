@@ -364,7 +364,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
-                                        <select name="taxes_id" class="form-control input-tip select">
+                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip select" >
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}">{{ $tax->rate }}</option>
