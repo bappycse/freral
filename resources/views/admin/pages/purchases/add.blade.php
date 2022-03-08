@@ -568,6 +568,7 @@
                         warehouse_id: warehouse_id,
                         sale_quantity: 1,
                         supplier_id: supplier_id,
+                        type: 1
                     },
                     success: function(response) {
                         // alert(response);
@@ -668,7 +669,8 @@
                 data: {
                     product_id: id,
                     sale_quantity: quantity,
-                    purchase_price: purchase_price
+                    purchase_price: purchase_price,
+                    type: 2
                 },
                 success: function(result) {
                     var total_product_price = purchase_price * quantity;

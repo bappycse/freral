@@ -150,6 +150,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('transfer', TransferController::class);
     Route::get('transfer-details', [TransferController::class,'transfer_details'])->name('transfer.details');
     Route::get('transfer-towarehouse', [TransferController::class,'transfer_towarehouse'])->name('transfer.towarehouse');
+    Route::get('/get-total-quantity', [TransferController::class, 'get_total_quantity'])->name('get_total_quantity');
+    Route::get('/transfer-cart-product-delete', [TransferController::class, 'transfer_cart_product_delete'])->name('transfer_cart_product_delete');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
