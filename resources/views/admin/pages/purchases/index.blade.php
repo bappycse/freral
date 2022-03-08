@@ -126,11 +126,12 @@
                                             <td class="text-center">{{ $purchase->purchase_date }}</td>
                                             <td class="text-center">
                                                 @php
-                                                $extrastr = $purchase->id;
-                                                if (strlen($purchase->id) < 6) {
-                                                    $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
-                                            } @endphp
-                                            PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
+                                                    $extrastr = $purchase->id;
+                                                    if (strlen($purchase->id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
+                                                    }
+                                                @endphp
+                                                PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
                                             </td>
                                             <td class="text-center">{{ $purchase->reference_no }} </td>
                                             <td class="">
@@ -150,7 +151,8 @@
                                                 </div>
                                             </td>
                                             <td class="">
-                                                <div class="text-right"> <strong>{{ $purchase->total_amount }}</strong>
+                                                <div class="text-right">
+                                                    <strong>{{ $purchase->total_amount }}</strong>
                                                 </div>
                                             </td>
                                             <td class="">
@@ -159,18 +161,21 @@
                                             </td>
                                             <td class="">
                                                 <div class="text-right">
-                                                     <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
+                                                    <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
                                                 </div>
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
 
                                                     @if ($purchase->payment_status == 1)
-                                                    <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                        <span
+                                                            class="payment_status label label-success">{{ 'Paid' }}</span>
                                                     @elseif($purchase->payment_status == 2)
-                                                    <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                        <span
+                                                            class="payment_status label label-warning">{{ 'Partial' }}</span>
                                                     @else
-                                                    <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                        <span
+                                                            class="payment_status label label-danger">{{ 'Due' }}</span>
                                                     @endif
 
                                                 </div>
@@ -241,11 +246,11 @@
                                                             <li>
                                                                 <a class="" href="#" class="po"
                                                                     title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                    if(result){
-                                                                    event.preventDefault();
-                                                                    document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                    }">
+                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                        if(result){
+                                                                        event.preventDefault();
+                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                        }">
                                                                     <i class="fa fa-trash-o">
                                                                     </i> Delete Purchase
                                                                 </a>

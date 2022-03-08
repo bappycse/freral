@@ -25,6 +25,7 @@ class CreateProductReturnsTable extends Migration
             $table->decimal('total_amount')->nullable();
 
             $table->date('return_date')->nullable();
+            $table->string('reference_no')->nullable();
             $table->longText('return_note')->nullable();
             $table->string('reson_for_cancellation')->nullable();
 

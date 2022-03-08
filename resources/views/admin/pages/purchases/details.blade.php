@@ -19,7 +19,15 @@
             <div class="alerts-con"></div>
             <div class="box">
                 <div class="box-header">
-                    <h2 class="blue"><i class="fa-fw fa fa-file"></i>{{ $purchase_details->id }}</h2>
+                    <h2 class="blue"><i class="fa-fw fa fa-file"></i>
+                        @php
+                            $extrastr = $purchase_details->id;
+                            if (strlen($purchase_details->id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($purchase_details->id)));
+                            }
+                        @endphp
+                        PRS-{{ date('Ymd', strtotime($purchase_details->order_date)) . '-' . $extrastr . $purchase_details->id }}
+                    </h2>
 
                     <div class="box-icon">
                         <ul class="btn-tasks">
@@ -112,7 +120,7 @@
                                             @if ($purchase_details->payment_gateway == 'cash')
                                                 Cash
                                             @elseif($purchase_details->payment_gateway == 'check')
-                                                Check 
+                                                Check
                                                 {{-- {{ $purchase_details->transaction_id }} --}}
                                             @elseif($purchase_details->payment_gateway == 'bkash')
                                                 Bkash
@@ -256,7 +264,8 @@
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}" class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}"
+                                    class="tip btn btn-warning tip" title="" data-original-title="Edit">
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>

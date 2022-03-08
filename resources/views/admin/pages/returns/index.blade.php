@@ -159,9 +159,9 @@
                                                 <td class="">{{ $return->customer->name }}</td>
                                                 <td class="">{{ ucfirst($return->warehouse->name) }}</td>
                                                 <td class="">
-                                                    <div class="text-right">{{ $return->return_note }}</div>
+                                                    <div class="text-right">{!! $return->return_note !!}</div>
                                                 </td>
-                                                <td class="">{{ $return->reson_for_cancellation }}</td>
+                                                <td class="">{!! $return->reson_for_cancellation !!}</td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
