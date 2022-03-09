@@ -161,10 +161,10 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value=""
-                                                    class="form-control ui-autocomplete-input input-lg" id="add_item"
+                                                <input type="text" name="add_item" value="" onclick="set_null();" id="add_item"
+                                                    class="form-control ui-autocomplete-input input-lg" 
                                                     placeholder="Please add products to order list" autocomplete="on"
-                                                    onclick="set_null();">
+                                                    >
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""

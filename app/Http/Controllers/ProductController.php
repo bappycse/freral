@@ -577,7 +577,8 @@ class ProductController extends Controller
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
@@ -603,12 +604,12 @@ class ProductController extends Controller
                     "product_id" => $product_details->product_id,
                     "warehouse_id" => $product_details->warehouse_id,
                     "brand_id" => $product_details->brand_id,
-                    "sku" => $product_details->sku,
-                    "product_type" => $product_details->product_type,
                     "product_size_id" => $product_details->product_size_id,
                     "product_color_id" => $product_details->product_color_id,
-                    "cost_price" => $product_details->cost_price,
                     "name" => $product_details->name,
+                    "sku" => $product_details->sku,
+                    "product_type" => $product_details->product_type,
+                    "cost_price" => $product_details->cost_price,
                     "price" => $product_details->price,
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,

@@ -173,73 +173,6 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 
-
-    public function sales_get_total_amount_quantity(Request $request)
-    {
-        $cart_list = $request->session()->get('cart_product_list');
-        $data['sale_quantity'] = 0;
-        $data['sale_amount'] = 0;
-        $data['unit_price'] = 0;
-        $data['offer_price'] = 0;
-        $data['discount'] = 0;
-        foreach ($cart_list as $key => $value) {
-
-            $data['unit_price'] +=  $value['price'];
-            $data['offer_price'] +=  $value['offer_price'];
-            $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price'])*$value['sale_quantity'] : 0;
-            $data['sale_quantity'] +=  $value['sale_quantity'];
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
-        }
-        return response()->json($data);
-        // return $amount;
-    }
-
-
-    public function sales_cart_product_delete(Request $request)
-    {
-        $product_id = $request->product_id;
-        $customer_id = $request->customer_id;
-        $cart_list = $request->session()->get('cart_product_list');
-        if (!$cart_list) {
-            $request->session()->forget('cart_product_list');
-            return 0;
-        } else {
-            $cart_product_list_pp = Session::get('cart_product_list');
-            foreach ($cart_list as $key => $value) {
-
-                if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
-                } else {
-
-                    $cart_product_list_ar = array(
-                        "product_id" => $cart_product_list_pp[$key]['product_id'],
-                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
-                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
-                        "sku" => $cart_product_list_pp[$key]['sku'],
-                        "product_type" => $cart_product_list_pp[$key]['product_type'],
-                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
-                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
-                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
-                        "name" => $cart_product_list_pp[$key]['name'],
-                        "price" => $cart_product_list_pp[$key]['price'],
-                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
-                        "quantity" => $cart_product_list_pp[$key]['quantity'],
-                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
-                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
-                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
-                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
-
-                        "customer_id" => $customer_id,
-                    );
-                    $cart_product_list[] = $cart_product_list_ar;
-                }
-            }
-            $request->session()->forget('cart_product_list');
-
-            $request->session()->put('cart_product_list', $cart_product_list);
-            return response()->json($cart_product_list);
-        }
-    }
-
     public function show($id)
     {
 
@@ -249,17 +182,14 @@ class SaleController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
-        $customers = Customer::orderBy('name', 'ASC')->get();
-        $product_orders = ProductOrder::where('id', $id)->first();
+        $product_orders = ProductOrder::with('order_items')->where('id', $id)->first();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
-        $order_items = ProductOrderItem::where('product_order_id', $id)->get();
         $district = District::orderBy('id', 'ASC')->get();
         $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
-        if (Session::has('cart_product_list')) {
-            $request->session()->forget('cart_product_list');
+        if (Session::has('update_cart_product_list')) {
+            $request->session()->forget('update_cart_product_list');
         }
         if (Session::has('order_warehouse_customer')) {
             $request->session()->forget('order_warehouse_customer');
@@ -274,32 +204,330 @@ class SaleController extends Controller
         $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
 
 
-        foreach ($order_items as  $data) {
-            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $data->product_id)->where('product_prices.warehouse_id', $data->warehouse_id)->where('product_prices.quantity', '>', 0)->first();
-            $cart_product_list[] = array(
-                "product_id" => $data->product_id,
-                "warehouse_id" => $data->warehouse_id,
-                "brand_id" => $data->brand_id,
-                "sku" => $data->product_sku,
-                "product_type" => $data->product_type,
-                "product_size_id" => $data->product_size_id,
-                "product_color_id" => $data->product_color_id,
-                "cost_price" => $data->cost_price,
-                "name" => $data->product_name,
-                "price" => $data->unit_price,
-                "offer_price" => $data->price,
-                "quantity" => $product_details->quantity,
-                "sale_quantity" => $data->quantity,
-                "tax_rate" => $data->taxes_value,
-                "offer_start_date" => $product_details->offer_start_date,
-                "offer_end_date" => $product_details->offer_end_date,
+        foreach ($product_orders->order_items as  $item) {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+                ->where('products.id', $item->product_id)
+                ->where('product_prices.warehouse_id', $item->warehouse_id)
+                ->where('product_prices.quantity', '>', 0)->first();
+
+
+            $update_cart_product_list[] = array(
+                "product_id" => $item->product_id,
+                "warehouse_id" => $item->warehouse_id,
+                "brand_id" => $item->brand_id,
+                "product_size_id" => $item->product_size_id,
+                "product_color_id" => $item->product_color_id,
+                "name" => $item->product_name,
+                "sku" => $item->product_sku,
+                "product_type" => $item->product_type,
+
+                "cost_price" => $item->cost_price,
+                "price" => $item->unit_price,
+                "sale_price" => $item->price,
+                "unit_discount" =>  $item->unit_discount,
+                "offer_price" => $product_details->offer_price,
+
+                "quantity" => $item->quantity,
+                "sale_quantity" => $item->quantity,
+
+                "tax_rate" => $item->tax_rate,
+                "offer_start_date" => $item->offer_start_date,
+                "offer_end_date" => $item->offer_end_date,
 
                 "customer_id" => $product_orders->customer_id,
             );
-            $request->session()->put('cart_product_list', $cart_product_list);
+            $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
 
-        return view('admin.pages.sales.edit', compact('product_orders', 'warehouses', 'customers', 'taxes', 'district', 'order_district_area'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
+    }
+
+    public function update_search_product_details(Request $request)
+    {
+
+        $product_id = $request->id;
+        $warehouse_id = $request->warehouse_id;
+        $sale_quantity = $request->sale_quantity;
+        $customer_id = $request->customer_id;
+        $sale_price = $request->sale_price;
+        $type = $request->type;
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)->first();
+
+        if ($product_details) {
+            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+            if (!$order_warehouse_customer) {
+                $order_warehouse_customers = array(
+
+                    "warehouse_id" => $warehouse_id,
+                    "customer_id" => $customer_id,
+
+                );
+                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+            }
+
+            $cart_list = $request->session()->get('update_cart_product_list');
+            if (!$cart_list) {
+                // return strtotime($product_details->offer_end_date);
+                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                    $offer_price = $product_details->offer_price;
+                } else {
+                    $offer_price = 0;
+                }
+
+                $sale_price = $sale_price ? $sale_price : $product_details->price - $offer_price;
+
+                $update_cart_product_list[] = array(
+                    "product_id" => $product_details->product_id,
+                    "warehouse_id" => $product_details->warehouse_id,
+                    "brand_id" => $product_details->brand_id,
+                    "product_size_id" => $product_details->product_size_id,
+                    "product_color_id" => $product_details->product_color_id,
+                    "name" => $product_details->name,
+                    "sku" => $product_details->sku,
+                    "product_type" => $product_details->product_type,
+
+                    "cost_price" => $product_details->cost_price,
+                    "price" => $product_details->price,
+                    "offer_price" => $offer_price,
+                    "sale_price" => $sale_price,
+                    "unit_discount" => $product_details->price - $offer_price,
+
+                    "quantity" => $product_details->quantity,
+                    "sale_quantity" => $sale_quantity,
+
+                    "tax_rate" => $product_details->tax_rate,
+                    "offer_start_date" => $product_details->offer_start_date,
+                    "offer_end_date" => $product_details->offer_end_date,
+
+                    "customer_id" => $customer_id,
+                );
+                $request->session()->put('update_cart_product_list', $update_cart_product_list);
+            } else {
+
+                $product_has = 0;
+                // $update_cart_product_list_pp = Session::get('update_cart_product_list');
+                foreach ($cart_list as $key => $value) {
+
+                    if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
+                        if ($type == 1) {
+                            $sale_quantity = $value['sale_quantity'] + $sale_quantity;
+                        } else {
+                            $sale_quantity = $sale_quantity;
+                        }
+                        if ($type != 3) {
+
+                            if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                                $sale_price = $product_details->tier_price_three;
+                            } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                                $sale_price = $product_details->tier_price_two;
+                            } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                                $sale_price = $product_details->tier_price_one;
+                            } elseif ($product_details->offer_price > 0) {
+                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                    $offer_price = $product_details->offer_price;
+                                } else {
+                                    $offer_price = $product_details->price;
+                                }
+                                $sale_price = $offer_price;
+                            } else {
+                                $sale_price = $product_details->price;
+                            }
+                        }
+
+                        $update_cart_product_list_ar = array(
+                            "product_id" => $product_details->product_id,
+                            "warehouse_id" => $product_details->warehouse_id,
+                            "brand_id" => $product_details->brand_id,
+                            "product_size_id" => $product_details->product_size_id,
+                            "product_color_id" => $product_details->product_color_id,
+
+                            "name" => $product_details->name,
+                            "sku" => $product_details->sku,
+                            "product_type" => $product_details->product_type,
+
+                            "cost_price" => $product_details->cost_price,
+                            "price" => $product_details->price,
+                            "offer_price" => $sale_price,
+                            "sale_price" => $sale_price,
+                            "unit_discount" => $product_details->price - $sale_price,
+
+                            "quantity" => $product_details->quantity,
+                            "sale_quantity" => $sale_quantity,
+
+                            "tax_rate" => $product_details->tax_rate,
+                            "offer_start_date" => $product_details->offer_start_date,
+                            "offer_end_date" => $product_details->offer_end_date,
+
+                            "customer_id" => $customer_id,
+                        );
+
+
+                        $product_has = 1;
+                    } else {
+
+                        $update_cart_product_list_ar = array(
+                            "product_id" => $value['product_id'],
+                            "warehouse_id" => $value['warehouse_id'],
+                            "brand_id" => $value['brand_id'],
+                            "product_size_id" => $value['product_size_id'],
+                            "product_color_id" => $value['product_color_id'],
+
+                            "name" => $value['name'],
+                            "sku" => $value['sku'],
+                            "product_type" => $value['product_type'],
+
+                            "cost_price" => $value['cost_price'],
+                            "price" => $value['price'],
+                            "offer_price" => $value['offer_price'],
+                            "sale_price" => $value['sale_price'],
+                            "unit_discount" => $value['unit_discount'],
+
+                            "quantity" => $value['quantity'],
+                            "sale_quantity" => $value['sale_quantity'],
+
+                            "tax_rate" => $value['tax_rate'],
+                            "offer_start_date" => $value['offer_start_date'],
+                            "offer_end_date" => $value['offer_end_date'],
+
+                            "customer_id" => $customer_id,
+                        );
+                    }
+                    $update_cart_product_list[] = $update_cart_product_list_ar;
+                }
+
+                $request->session()->forget('update_cart_product_list');
+
+                $request->session()->put('update_cart_product_list', $update_cart_product_list);
+
+                if ($product_has == 0) {
+
+                    if ($type != 3) {
+
+                        if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                            $sale_price = $product_details->tier_price_three;
+                        } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                            $sale_price = $product_details->tier_price_two;
+                        } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                            $sale_price = $product_details->tier_price_one;
+                        } elseif ($product_details->offer_price > 0) {
+                            if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                $offer_price = $product_details->offer_price;
+                            } else {
+                                $offer_price = $product_details->price;
+                            }
+                            $sale_price = $offer_price;
+                        } else {
+                            $sale_price = $product_details->price;
+                        }
+                    }
+                    
+                    $update_cart_product_list = array(
+                        "product_id" => $product_details->product_id,
+                        "warehouse_id" => $product_details->warehouse_id,
+                        "brand_id" => $product_details->brand_id,
+                        "product_size_id" => $product_details->product_size_id,
+                        "product_color_id" => $product_details->product_color_id,
+
+                        "name" => $product_details->name,
+                        "sku" => $product_details->sku,
+                        "product_type" => $product_details->product_type,
+
+                        "cost_price" => $product_details->cost_price,
+                        "price" => $product_details->price,
+                        "offer_price" => $product_details->offer_price,
+                        "sale_price" => $sale_price,
+                        "unit_discount" => $product_details->price - $sale_price,
+                        "quantity" => $product_details->quantity,
+                        "sale_quantity" => $sale_quantity,
+
+                        "tax_rate" => $product_details->tax_rate,
+                        "offer_start_date" => $product_details->offer_start_date,
+                        "offer_end_date" => $product_details->offer_end_date,
+
+                        "customer_id" => $customer_id,
+                    );
+                    $request->session()->push('update_cart_product_list', $update_cart_product_list);
+                }
+            }
+
+            return response()->json($product_details);
+        } else {
+            $request->session()->forget('order_warehouse_customer');
+            $request->session()->forget('update_cart_product_list');
+            return back()->with('info', 'Sale Product Reset Successfuly');
+        }
+    }
+
+    public function update_sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('update_cart_product_list');
+        $data['sale_quantity'] = 0;
+        $data['sale_amount'] = 0;
+        $data['unit_price'] = 0;
+        $data['total_discount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['unit_price'] +=  $value['price'];
+            $data['total_discount'] += $value['unit_discount'] * $value['sale_quantity'];
+            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+    public function update_sales_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $customer_id = $request->customer_id;
+        $cart_list = $request->session()->get('update_cart_product_list');
+        if (!$cart_list) {
+            $request->session()->forget('update_cart_product_list');
+            return 0;
+        } else {
+            // $update_cart_product_list_pp = Session::get('update_cart_product_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($value['product_id'] == $product_id) {
+                } else {
+
+                    $update_cart_product_list_ar = array(
+                        "product_id" => $value['product_id'],
+                        "warehouse_id" => $value['warehouse_id'],
+                        "brand_id" => $value['brand_id'],
+                        "product_size_id" => $value['product_size_id'],
+                        "product_color_id" => $value['product_color_id'],
+
+                        "name" => $value['name'],
+                        "sku" => $value['sku'],
+                        "product_type" => $value['product_type'],
+
+                        "cost_price" => $value['cost_price'],
+                        "price" => $value['price'],
+                        "offer_price" => $value['offer_price'],
+                        "sale_price" => $value['sale_price'],
+                        "unit_discount" => $value['unit_discount'],
+
+                        "quantity" => $value['quantity'],
+                        "sale_quantity" => $value['sale_quantity'],
+
+                        "tax_rate" => $value['tax_rate'],
+                        "offer_start_date" => $value['offer_start_date'],
+                        "offer_end_date" => $value['offer_end_date'],
+
+                        "customer_id" => $customer_id,
+                    );
+                    $update_cart_product_list[] = $update_cart_product_list_ar;
+                }
+            }
+            $request->session()->forget('update_cart_product_list');
+
+            $request->session()->put('update_cart_product_list', $update_cart_product_list);
+            return response()->json($update_cart_product_list);
+        }
     }
 
     public function update(Request $request, $id)
@@ -442,6 +670,73 @@ class SaleController extends Controller
     {
         //
     }
+
+    public function sales_get_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_product_list');
+        $data['sale_quantity'] = 0;
+        $data['sale_amount'] = 0;
+        $data['unit_price'] = 0;
+        $data['offer_price'] = 0;
+        $data['discount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['unit_price'] +=  $value['price'];
+            $data['offer_price'] +=  $value['offer_price'];
+            $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
+            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
+
+    public function sales_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $customer_id = $request->customer_id;
+        $cart_list = $request->session()->get('cart_product_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_product_list');
+            return 0;
+        } else {
+            $cart_product_list_pp = Session::get('cart_product_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_product_list_ar = array(
+                        "product_id" => $cart_product_list_pp[$key]['product_id'],
+                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
+                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
+                        "sku" => $cart_product_list_pp[$key]['sku'],
+                        "product_type" => $cart_product_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
+                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
+                        "name" => $cart_product_list_pp[$key]['name'],
+                        "price" => $cart_product_list_pp[$key]['price'],
+                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
+                        "quantity" => $cart_product_list_pp[$key]['quantity'],
+                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
+                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
+                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
+                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+
+                        "customer_id" => $customer_id,
+                    );
+                    $cart_product_list[] = $cart_product_list_ar;
+                }
+            }
+            $request->session()->forget('cart_product_list');
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+            return response()->json($cart_product_list);
+        }
+    }
+
 
     public function salesAdd()
     {
