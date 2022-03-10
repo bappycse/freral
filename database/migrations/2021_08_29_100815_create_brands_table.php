@@ -26,6 +26,7 @@ class CreateBrandsTable extends Migration
             $table->string('banner_alt')->nullable();
             $table->string('banner_description')->nullable();
             $table->string('slug')->unique();
+            $table->tinyInteger('special')->default(0);
             
             $table->text('meta_title')->nullable();
             $table->text('meta_keyword')->nullable();
