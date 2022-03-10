@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-Social Events List
+    Social Events List
 @endsection
 @section('content')
     <div class="box">
@@ -61,10 +61,10 @@ Social Events List
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$event->image }}"
+                                                <a href="{{ @App::make('url')->to('/') . $event->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/').'/storage'.$event->image }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $event->image }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $event->name }}</td></a>
@@ -72,17 +72,17 @@ Social Events List
                                         <td class="">{{ $event->status }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editEventModal({{ $event->id }})"
-                                                    data-toggle="modal" data-target="#editEventModal" class="tip"
+                                                <a href="" onclick="editEventModal({{ $event->id }})" data-toggle="modal"
+                                                    data-target="#editEventModal" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
                                                 <a class="" href="#" onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        
-                                                        if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $event->id }}').submit();
-                                                        }">
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            
+                                                            if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $event->id }}').submit();
+                                                            }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $event->id }}"
@@ -173,7 +173,6 @@ Social Events List
             </div>
         </div>
         {{-- End Edit Modal --}}
-
     @endsection
 
     @push('scripts')
@@ -200,11 +199,11 @@ Social Events List
                     })
             }
             $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
 
-            new $.fn.dataTable.FixedHeader(table);
-        });
+                new $.fn.dataTable.FixedHeader(table);
+            });
         </script>
     @endpush

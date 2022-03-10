@@ -24,19 +24,17 @@
             <label for="image">Image</label>
             <input type="file" id="image" name="image" class="form-control">
             <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/').'/storage'.$promoads->image }}" width="100"
+                <img src="{{ @App::make('url')->to('/') . $promoads->image }}" width="100"
                     class="img-fluid img-thumbnail">
 
             </div>
         </div>
         @if ($promoads->title_image)
-
-
             <div class="md-form mb-4">
                 <label for="title_image">Title Image</label>
                 <input type="file" id="title_image" name="title_image" class="form-control">
                 <div class="mt-2">
-                    <img src="{{ @App::make('url')->to('/').'/storage'.$promoads->title_image }}" width="100"
+                    <img src="{{ @App::make('url')->to('/') . $promoads->title_image }}" width="100"
                         class="img-fluid img-thumbnail">
 
                 </div>
