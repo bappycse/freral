@@ -49,6 +49,7 @@ class ProductOrderSeeder extends Seeder
             'coupon_discount' =>10,
             'sub_total' =>1000,
             'shipping_charge' =>50,
+            'tax_rate_id' =>1,
             'grand_total' =>950,
             'order_date' =>'2022-01-23',
             'payment_status' =>1,
@@ -91,6 +92,7 @@ class ProductOrderSeeder extends Seeder
             'coupon_discount' =>10,
             'sub_total' =>1000,
             'shipping_charge' =>50,
+            'tax_rate_id' =>2,
             'grand_total' =>950,
             'order_date' =>'2022-01-25',
 
@@ -134,6 +136,7 @@ class ProductOrderSeeder extends Seeder
             'coupon_discount' =>10,
             'sub_total' =>1000,
             'shipping_charge' =>50,
+            'tax_rate_id' =>3,
             'grand_total' =>950,
             'order_date' =>'2022-01-27',
 

@@ -182,7 +182,7 @@ class SaleController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $product_orders = ProductOrder::with('order_items')->where('id', $id)->first();
+        $product_orders = ProductOrder::with('order_items','warehouse')->where('id', $id)->first();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $district = District::orderBy('id', 'ASC')->get();
         $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
@@ -191,25 +191,13 @@ class SaleController extends Controller
         if (Session::has('update_cart_product_list')) {
             $request->session()->forget('update_cart_product_list');
         }
-        if (Session::has('order_warehouse_customer')) {
-            $request->session()->forget('order_warehouse_customer');
-        }
-
-        $order_warehouse_customers = array(
-
-            "warehouse_id" => $product_orders->warehouse_id,
-            "customer_id" => $product_orders->customer_id,
-
-        );
-        $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-
+       
 
         foreach ($product_orders->order_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.quantity', '>', 0)->first();
-
 
             $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -236,6 +224,7 @@ class SaleController extends Controller
 
                 "customer_id" => $product_orders->customer_id,
             );
+
             $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
 
@@ -258,16 +247,7 @@ class SaleController extends Controller
             ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
-            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
-            if (!$order_warehouse_customer) {
-                $order_warehouse_customers = array(
-
-                    "warehouse_id" => $warehouse_id,
-                    "customer_id" => $customer_id,
-
-                );
-                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-            }
+           
 
             $cart_list = $request->session()->get('update_cart_product_list');
             if (!$cart_list) {
@@ -309,7 +289,6 @@ class SaleController extends Controller
             } else {
 
                 $product_has = 0;
-                // $update_cart_product_list_pp = Session::get('update_cart_product_list');
                 foreach ($cart_list as $key => $value) {
 
                     if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
@@ -456,7 +435,7 @@ class SaleController extends Controller
 
             return response()->json($product_details);
         } else {
-            $request->session()->forget('order_warehouse_customer');
+            
             $request->session()->forget('update_cart_product_list');
             return back()->with('info', 'Sale Product Reset Successfuly');
         }
@@ -548,8 +527,8 @@ class SaleController extends Controller
         // $customer_address = CustomerAddress::where('id', $customer_id)->first();
 
 
-        $products = Session::get('cart_product_list');
-        // return $products;
+        $products = Session::get('update_cart_product_list');
+        return $products;
         $product_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -655,8 +634,8 @@ class SaleController extends Controller
         //         ->decrement('quantity', $item['quantity']);
         // }
 
-        $request->session()->forget('cart_product_list');
-        $request->session()->forget('order_warehouse_customer');
+        $request->session()->forget('update_cart_product_list');
+        $request->session()->forget('update_order_warehouse_customer');
         return redirect()->back()->with('success', 'Product Sale Successfully!!!');
     }
 

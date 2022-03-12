@@ -447,10 +447,6 @@
                                             <option value="4">Paid</option>
                                         </select>
 
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
