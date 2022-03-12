@@ -69,7 +69,7 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <input name="warehouse_id" id="warehouse_id" type="hidden"
-                                                        class="form-control" value="{{ $product_orders->customer_id }}">
+                                                        class="form-control" value="{{ $product_orders->warehouse_id }}">
                                                     <input type="text" class="form-control"
                                                         value="{{ $product_orders->warehouse->name }}" readonly>
 
@@ -80,7 +80,7 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <input name="customer_id" id="customer_id" type="hidden"
-                                                            class="form-control" value="{{ $product_orders->name }}">
+                                                            class="form-control" value="{{ $product_orders->customer_id }}">
                                                         <input type="text" class="form-control"
                                                             value="{{ $product_orders->name }}">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
@@ -154,7 +154,8 @@
                                                         <th class="col-md-1">Unit Price</th>
                                                         <th class="col-md-1">Sale Price</th>
                                                         <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Discount</th>
+                                                        <th class="col-md-1">Total</th>
+                                                        <th class="col-md-1">Discounts</th>
                                                         <th class="col-md-1">Product Tax</th>
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
@@ -173,8 +174,8 @@
                                                     @if (Session::has('update_cart_product_list'))
                                                         @php
                                                             $cart_quantity = 1;
-                                                            $update_cart_product_list = Session::get('update_cart_product_list');
-                                                            print_r($update_cart_product_list);
+                                                            // $update_cart_product_list = Session::get('update_cart_product_list');
+                                                            // print_r($update_cart_product_list);
                                                         @endphp
 
                                                         @foreach (Session::get('update_cart_product_list') as $key => $value)
