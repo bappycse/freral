@@ -69,7 +69,8 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <input name="warehouse_id" id="warehouse_id" type="hidden"
-                                                        class="form-control" value="{{ $product_orders->warehouse_id }}">
+                                                        class="form-control"
+                                                        value="{{ $product_orders->warehouse_id }}">
                                                     <input type="text" class="form-control"
                                                         value="{{ $product_orders->warehouse->name }}" readonly>
 
@@ -80,7 +81,8 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <input name="customer_id" id="customer_id" type="hidden"
-                                                            class="form-control" value="{{ $product_orders->customer_id }}">
+                                                            class="form-control"
+                                                            value="{{ $product_orders->customer_id }}">
                                                         <input type="text" class="form-control"
                                                             value="{{ $product_orders->name }}">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
@@ -154,7 +156,6 @@
                                                         <th class="col-md-1">Unit Price</th>
                                                         <th class="col-md-1">Sale Price</th>
                                                         <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Total</th>
                                                         <th class="col-md-1">Discounts</th>
                                                         <th class="col-md-1">Product Tax</th>
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
@@ -220,6 +221,8 @@
                                                                 <th class="col-md-1">
                                                                     <input type="number" id="net_price_{{ $product_id }}"
                                                                         name="net_price[]" value="{{ $sale_price }}"
+                                                                        onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                        onchange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         class="form-control">
                                                                 </th>
                                                                 <th class="col-md-1">
@@ -310,7 +313,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
-                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip select" >
+                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip select">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}">{{ $tax->rate }}</option>
@@ -326,15 +329,17 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="text" name="shipping_charge" value="{{ $product_orders->shipping_charge }}" class="form-control input-tip"
-                                            id="shipping_charge">
+                                        <input type="text" name="shipping_charge"
+                                            value="{{ $product_orders->shipping_charge }}"
+                                            class="form-control input-tip" id="shipping_charge">
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value="{{ $product_orders->payment_term }}" class="form-control tip"
+                                        <input type="text" name="payment_term"
+                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
                                             data-trigger="focus" data-placement="top" title=""
                                             data-original-title="Please type the number of days (integer) only">
 
@@ -344,14 +349,16 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" value="{{ $product_orders->paid }}" class="form-control input-tip" id="paid" onKeyup="paidAmount()">
+                                        <input type="text" name="paid" value="{{ $product_orders->paid }}"
+                                            class="form-control input-tip" id="paid" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="{{ $product_orders->due }}" class="form-control" readonly>
+                                        <input type="text" name="due" id="due" value="{{ $product_orders->due }}"
+                                            class="form-control" readonly>
 
                                     </div>
                                 </div>
@@ -411,8 +418,7 @@
                                             <div class="form-group">
                                                 <label for="sale_note">Sale Note</label>
                                                 <div>
-                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control"
-                                                        id="sale_note" dir="ltr">{{ $product_orders->sale_note }}
+                                                    <textarea name="sale_note" cols="40" rows="10" class="form-control" id="sale_note" dir="ltr">{{ $product_orders->sale_note }}
                                         </textarea>
                                                 </div>
 
@@ -422,8 +428,7 @@
                                             <div class="form-group">
                                                 <label for="staff_note">Staff Note</label>
                                                 <div>
-                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control"
-                                                        id="staff_note"
+                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control" id="staff_note"
                                                         dir="ltr">{{ $product_orders->staff_note }}</textarea>
                                                 </div>
 
@@ -659,7 +664,7 @@
                         type: 1
                     },
                     success: function(response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response) {
 
                             $('#cart_quantity').val(1);
@@ -699,7 +704,7 @@
                                     <th class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                                     <th class="col-md-1 text-center">${unit_price}</th>
-                                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" ></th>
+                                    <th class="col-md-1 text-right"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" ></th>
                                     <th class="col-md-1 text-right"><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" class="form-control" ></th>
                                     <th class="col-md-1 text-right" id="discount_${response.product_id}">${discount}</th>
                                     <th class="col-md-1 text-right" id="tax_${response.product_id}">${tax_value}(${tax_rate})</th>
@@ -744,13 +749,13 @@
 
                         // console.log(response);
                         $.each(response, function(key, value) {
-                            
+
                             // console.log(value.product_id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
                                 <th class="col-md-4">${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></th>
                                 <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
                                 <th class="col-md-1">${value.price}</th>
-                                <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.sale_price}" class="form-control"  ></th>
+                                <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.sale_price}" onkeyup="salePriceCheck(${ value.product_id },${value.warehouse_id})" onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})" class="form-control"  ></th>
                                 <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.quantity}" min="0" max="" onKeyup="maxMumQuentityCheck(${value.sale_price},${value.product_id},${value.warehouse_id})" onchange="maxMumQuentityCheck(${value.sale_price},${value.product_id},${value.warehouse_id})" class="form-control" ></th>
                                 <th class="col-md-1 text-right" id="discount_${value.product_id}">${value.quantity * value.unit_discount}</th>
                                 <th class="col-md-1" id="tax_${value.product_id}">${value.tax_value}(${value.tax_rate})</th>
@@ -829,7 +834,7 @@
                     //alert(sale_price);
 
                     var unit_price = result.price;
-                    var discount_price = quantity * unit_price - sale_price * quantity;
+                    var discount_price = (unit_price - sale_price) * quantity;
                     var total_product_price = sale_price * quantity;
                     var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                     var sub_total = total_product_price + tax_value;
@@ -876,6 +881,7 @@
         }
 
         function salePriceCheck(id, warehouse_id) {
+
             var quantity = $("#quantity_" + id + "").val();
             var sale_price = $("#net_price_" + id + "").val();
             $.ajax({
@@ -889,10 +895,11 @@
                     type: 3
                 },
                 success: function(result) {
+                    console.log(result.price);
+                    console.log(sale_price);
                     var tax_rate = result.tax_rate;
-
                     var unit_price = result.price;
-                    var discount_price =result.unit_discount;
+                    var discount_price = (unit_price - sale_price) * quantity;
                     var total_product_price = sale_price * quantity;
                     var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                     var sub_total = total_product_price + tax_value;
@@ -901,7 +908,7 @@
                     $("#discount_" + id + "").html(discount_price);
                     $("#subTotal_" + id + "").html(sub_total);
                     $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
-                    sales_get_total_amount_quantity();
+                    update_sales_get_total_amount_quantity();
                 },
                 dataType: 'json',
                 maxResults: 10,

@@ -297,6 +297,12 @@ class SaleController extends Controller
                         } else {
                             $sale_quantity = $sale_quantity;
                         }
+
+                        if ($type == 3) {
+                            $sale_quantity = $request->sale_quantity;
+                            $sale_price = $request->sale_price;
+                        }
+                        
                         if ($type != 3) {
 
                             if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
@@ -316,6 +322,8 @@ class SaleController extends Controller
                                 $sale_price = $product_details->price;
                             }
                         }
+
+                        
 
                         $update_cart_product_list_ar = array(
                             "product_id" => $product_details->product_id,
