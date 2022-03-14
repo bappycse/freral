@@ -778,26 +778,26 @@
                                 var sub_total = sale_price + tax_value;
                             }
                             // console.log(response.id);
-                            var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
                             if (ckdup) {
-                                var oldQty = $('#quantity_' + response.id + '').val();
+                                var oldQty = $('#quantity_' + response.product_id + '').val();
                                 oldQty++;
                                 var total_amount = sale_price * oldQty;
                                 // alert(total_amount);
-                                $('#subTotal_' + response.id + '').html(total_amount);
-                                $('#quantity_' + response.id + '').val(oldQty);
+                                $('#subTotal_' + response.product_id + '').html(total_amount);
+                                $('#quantity_' + response.product_id + '').val(oldQty);
                                 sales_get_total_amount_quantity();
                             } else {
-                                $('.ui-sortable').prepend(`<tr id="rowId_${response.id}">
-                                    <td class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.id}" value="${response.id}"></td>
-                                    <td class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></td>
-                                    <td class="col-md-1 text-right">${unit_price}</td>
-                                    <td class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.id },${response.warehouse_id})" onChange="salePriceCheck(${ response.id },${response.warehouse_id})"></td>
-                                    <td class="col-md-1"><input type="number" name="quantity" id="quantity_${response.id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" class="form-control" ></td>
-                                    <td class="col-md-1 text-right" id="discount_${response.id}">${discount}</td>
-                                    <td class="col-md-1 text-right" id="tax_${response.id}">${tax_value}(${tax_rate})</td>
-                                    <td class="text-right" id="subTotal_${response.id}">${sub_total}</td>
-                                    <td style="width: 30px !important; text-align: center;">
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <th class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
+                                    <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
+                                    <th class="col-md-1">${unit_price}</th>
+                                    <th class="col-md-1"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})"></th>
+                                    <th class="col-md-1"><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" class="form-control" ></th>
+                                    <th class="col-md-1" id="discount_${response.product_id}">${discount}</th>
+                                    <th class="col-md-1" id="tax_${response.product_id}">${tax_value}(${tax_rate})</th>
+                                    <th id="subTotal_${response.product_id}">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);" 
                                     onClick="removeRow(${response.product_id})"><i>
@@ -942,7 +942,7 @@
                     //alert(sale_price);
 
                     var unit_price = result.price;
-                    var discount_price = quantity * unit_price - sale_price * quantity;
+                    var discount_price = (quantity * unit_price) - (sale_price * quantity);
                     var total_product_price = sale_price * quantity;
                     var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                     var sub_total = total_product_price + tax_value;
