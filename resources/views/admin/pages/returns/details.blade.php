@@ -24,7 +24,18 @@
             </div>
             <div class="well well-sm">
                 <div class="row bold">
-                    <div class="col-xs-4">Date: {{ $return_details->return_date }} <br>Reference:</div>
+                    <div class="col-xs-4">
+                        Date: {{ $return_details->return_date }}
+                        <br>Reference: {{ $return_details->reference_no }}
+                        @php
+                            $extrastr = $return_details->order_id;
+                            if (strlen($return_details->order_id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
+                            }
+                        @endphp
+                       <br>Order ID: ORD-{{ date('Ymd', strtotime($return_details->order->order_date)) . '-' . $extrastr . $return_details->order_id }}
+
+                    </div>
                     <div class="col-xs-6 pull-right text-right order_barcodes">
                         <img src="http://localhost/azanwholesale/admin/misc/barcode/VFIxNzM4/code128/74/0/1" alt="TR1738"
                             class="bcimg">

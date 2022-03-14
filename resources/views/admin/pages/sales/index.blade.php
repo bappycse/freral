@@ -94,7 +94,7 @@
                                                 </option>
                                             </select>
                                         </th>
-                                        
+
                                         <th style="width: 15%">
                                             <select name="column_name" id="column_name" class="form-control">
                                                 <option value="id" {{ $column_name == 'id' ? 'selected' : '' }}>Order Id
@@ -159,7 +159,8 @@
                                             <td>{{ Auth::user()->name }}</td>
                                             <td>
                                                 <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
-                                                <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }} <br>
+                                                <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }}
+                                                <br>
                                                 <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
@@ -207,6 +208,9 @@
                                                         <ul class="dropdown-menu pull-right" role="menu">
                                                             <li><a href="{{ route('admin.sales.view', $item->id) }}"><i
                                                                         class="fa fa-file-text-o"></i> Sale Details</a></li>
+                                                            <li><a href="{{ route('admin.sales.edit', $item->id) }}"
+                                                                    class="sledit"><i class="fa fa-edit"></i>
+                                                                    Edit Sale</a></li>
                                                             <li><a href=""><i class="fa fa-plus-circle"></i> Duplicate
                                                                     Sale</a></li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
@@ -217,16 +221,15 @@
                                                                         class="fa fa-archive"></i> Packing List</a></li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-truck"></i> Add Delivery</a></li>
-                                                            <li><a href="{{ route('admin.sales.edit', $item->id) }}"
-                                                                    class="sledit"><i class="fa fa-edit"></i>
-                                                                    Edit Sale</a></li>
+
                                                             <li><a
                                                                     href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                         class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                             </li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Sale</a></li>
-                                                            <li><a href=""><i class="fa fa-angle-double-left"></i> Return
+                                                            <li><a href="{{ route('admin.returns.create') }}"><i
+                                                                        class="fa fa-angle-double-left"></i> Return
                                                                     Sale</a></li>
                                                             <li><a href="#" class="po"
                                                                     title="<b>Delete Sale</b>"

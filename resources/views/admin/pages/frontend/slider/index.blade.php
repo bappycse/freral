@@ -64,10 +64,10 @@
                                         <td class="">{{ $slider->title }}</td></a>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}"
+                                                <a href="{{ @App::make('url')->to('/') . $slider->photo }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $slider->photo }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $slider->url }}</td>
@@ -77,8 +77,9 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editSliderModal({{ $slider->id }})"
-                                                    data-toggle="modal" data-target="#modalSliderEditForm" class="tip"
-                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i>
+                                                    data-toggle="modal" data-target="#modalSliderEditForm"
+                                                    class="tip" data-original-title="Edit Category"><i
+                                                        class="fa fa-edit"></i>
                                                 </a>
                                             </div>
                                         </td>
@@ -135,9 +136,9 @@
 
                         </div>
 
-                            <div class="modal-footer d-flex justify-content-center">
-                                <button class="btn btn-primary">Add Slider</button>
-                            </div>
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button class="btn btn-primary">Add Slider</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -166,7 +167,6 @@
             </div>
         </div>
         {{-- End Edit Modal --}}
-
     @endsection
 
     @push('scripts')
@@ -193,11 +193,11 @@
                     })
             }
             $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
 
-            new $.fn.dataTable.FixedHeader(table);
-        });
+                new $.fn.dataTable.FixedHeader(table);
+            });
         </script>
     @endpush

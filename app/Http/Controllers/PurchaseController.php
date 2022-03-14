@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CustomerAddress;
 use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
@@ -258,24 +257,23 @@ class PurchaseController extends Controller
 
         $purchases = Purchase::with('purchase_items')->find($id);
 
-        foreach($purchases->purchase_items as $item){
+        foreach ($purchases->purchase_items as $item) {
 
             ProductPrice::where('product_id', $item->product_id)
-            ->where('warehouse_id', $item->warehouse_id)
-            ->decrement('quantity', $item->quantity);
+                ->where('warehouse_id', $item->warehouse_id)
+                ->decrement('quantity', $item->quantity);
 
-        $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-            ->where('product_id', $item->product_id)
-            ->first();
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item->product_id)
+                ->first();
 
-        $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-            ->where('product_id', $item->product_id)
-            ->first();
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $item->product_id)
+                ->first();
 
-        $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
 
-        Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
-
+            Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
         }
         $purchase_item_id = $purchases->purchase_items()->pluck('id')->toArray();
         PurchaseItem::destroy($purchase_item_id);
@@ -297,26 +295,25 @@ class PurchaseController extends Controller
                 'status' => 1,
             ];
             PurchaseItem::create($purchase_item);
-            
         }
         $purchase = [
-                'reference_no' => $request->reference_no,
+            'reference_no' => $request->reference_no,
 
-                'note' => $request->note,
-                'attachment' => 1,
-                'payment_term' => $request->payment_term,
-                'payment_gateway' => $request->payment_gateway,
-                'transaction_id' => $request->transaction_id,
-                'payment_status' => $request->payment_status,
-                'total_qty' => $request->purchase_total_qty,
-                'total_amount' => $request->purchase_total_amount,
-                'paid' => $request->paid,
-                'due' => $request->due,
-                'due_date' => $request->due_date,
-                'process_by' => Auth::user()->id,
-                'status' => 1,
-            ];
-            Purchase::where('id',$id)->update($purchase);
+            'note' => $request->note,
+            'attachment' => 1,
+            'payment_term' => $request->payment_term,
+            'payment_gateway' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
+            'payment_status' => $request->payment_status,
+            'total_qty' => $request->purchase_total_qty,
+            'total_amount' => $request->purchase_total_amount,
+            'paid' => $request->paid,
+            'due' => $request->due,
+            'due_date' => $request->due_date,
+            'process_by' => Auth::user()->id,
+            'status' => 1,
+        ];
+        Purchase::where('id', $id)->update($purchase);
 
         // if ($request->hasfile('attachment')) {
         //     $attachment = $request->file('attachment');
@@ -324,7 +321,7 @@ class PurchaseController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-        
+
         foreach ($data as $item) {
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $request->warehouse_id)
@@ -395,6 +392,8 @@ class PurchaseController extends Controller
         $warehouse_id = $request->warehouse_id;
         $purchase_quantity = $request->sale_quantity;
         $supplier_id = $request->supplier_id;
+        $type = $request->type;
+
         $product_details = Product::where('id', $product_id)->first();
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
@@ -432,6 +431,9 @@ class PurchaseController extends Controller
 
                     if ($value['product_id'] == $product_id) {
 
+                        if ($type == 1) {
+                            $purchase_quantity = $value['quantity'] + $purchase_quantity;
+                        }
 
                         $purchase_price = $request->purchase_price;
                         $cart_purchase_list_ar = array(
@@ -489,14 +491,13 @@ class PurchaseController extends Controller
                 }
             }
             //$request->session()->forget('cart_purchase_list');
-
             //return $cart_purchase_list;
 
             return response()->json($product_details);
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
-            return back()->with('info','Purchases Reset Successfuly');
+            return back()->with('info', 'Purchases Reset Successfuly');
         }
     }
 

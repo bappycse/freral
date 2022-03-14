@@ -20,7 +20,7 @@ trait File
             $public_path     = public_path($this->storage_path . $file_name);
             $img             = Image::make($public_path)->resize($width, $height);
             $url             = preg_replace("/public/", "", $url);
-            return $img->save($public_path) ? $url : '';
+            return $img->save($public_path) ? '/storage'.$url : '';
         }
     }
 }

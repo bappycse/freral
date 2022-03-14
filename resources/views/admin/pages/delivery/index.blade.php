@@ -90,8 +90,8 @@
                                     {{-- {{ $item }} --}}
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td class=" sorting_1">{{ $item->product_order->order_date }}</td>
-                                        <td class="">
+                                        <td class="text-center">{{ $item->product_order->order_date }}</td>
+                                        <td class="text-center">
                                             @php
                                                 $extrastr = $item->product_order_id;
                                                 if (strlen($item->product_order_id) < 6) {
