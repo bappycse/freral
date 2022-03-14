@@ -120,7 +120,7 @@
 
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
+                                                    <a href=""
                                                         title="" class="tip"
                                                         data-original-title="Print Barcodes"><i
                                                             class="fa fa-print"></i></a>
@@ -190,8 +190,10 @@
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Category Name <span
-                                        style="color: red">*</span></label>
+                                    <label data-error="wrong" data-success="right" for="name">
+                                        Category Name 
+                                        <span style="color: red">*</span>
+                                    </label>
                                     <input type="text" id="name" name="name" class="form-control" required>
                                     @error('name')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -205,6 +207,7 @@
                                     @error('slug')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
+                                    <div class="error-msg" id="slug_error"></div>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title <span
@@ -318,7 +321,7 @@
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Brand</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Update Category</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -374,5 +377,71 @@
 
             new $.fn.dataTable.FixedHeader(table);
         });
+
+
+        $("#name").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'categories',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+
+                    } else {
+
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
+                }
+            });
+
+        });
+        $("#slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'categories',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+
     </script>
+
+    
 @endpush

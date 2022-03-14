@@ -18,39 +18,6 @@
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Categories
             </h2>
-
-            <div class="box-icon">
-                <ul class="btn-tasks">
-                    <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
-                        </a>
-                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#modalSubscriptionForm">
-                                    <i class="fa fa-plus"></i> Add Category </a>
-                            </li>
-                            <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Category
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Category </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
         </div>
         <div class="box-content">
             <div class="row">
@@ -63,31 +30,18 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
-                                    </th>
-                                    <th style="min-width:40px; width: 40px; text-align: center;">
-                                        Image </th>
+                                    <th>SL</th>
+                                    <th>Image </th>
                                     <th>Name</th>
-
-                                    <th style="width:100px;">Actions</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($specials as $special)
                                     <tr>
                                         <div class="odd">
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <div class="icheckbox_square-blue" style="position: relative;"
-                                                        aria-checked="false" aria-disabled="false"><input
-                                                            class="checkbox multi-select input-xs" type="checkbox"
-                                                            name="val[]" value="110"
-                                                            style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                            class="iCheck-helper"
-                                                            style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                    </div>
-                                                </div>
+                                            <td class="text-center">
+                                               {{$loop->iteration}}
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
@@ -99,9 +53,7 @@
                                             </td>
                                             <td class="">
                                                 {{ $special->name }}
-
                                             </td>
-
 
                                             <td class="">
                                                 <div class="text-center">
