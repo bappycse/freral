@@ -831,7 +831,7 @@
                     var total_qty = 0;
                     var total_sales_price = 0;
                     if (response == 0) {
-                        alert('ok');
+                        // alert('ok');
                     } else {
 
                         // console.log(response);
