@@ -272,7 +272,7 @@
                                                                         value="{{ $product_price }}">
                                                                 </th>
                                                                 <th class="col-md-1">
-                                                                    <input type="number" id="net_price_{{ $product_id }}" onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})" onchange="salePriceCheck({{$product_id }},{{ $warehouse_id }})"
+                                                                    <input type="number" id="net_price_{{ $product_id }}" onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})" onChange="salePriceCheck({{$product_id }},{{ $warehouse_id }})"
                                                                         name="net_price[]" value="{{ $sale_price }}"
                                                                         class="form-control">
                                                                 </th>
@@ -281,7 +281,7 @@
                                                                         value="{{ $sale_quantity }}" min="0"
                                                                         max="{{ $quantity }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
-                                                                        onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                        onChange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
@@ -305,7 +305,7 @@
                                                                 <th style="width: 30px !important; text-align: center;">
                                                                     <i class="fa fa-trash-o"
                                                                         style="opacity:0.5; filter:alpha(opacity=50);"
-                                                                        onclick="removeRow({{ $product_id }})"></i>
+                                                                        onClick="removeRow({{ $product_id }})"></i>
                                                                 </th>
                                                             </tr>
                                                         @endforeach
@@ -792,15 +792,15 @@
                                     <th class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.id}" value="${response.id}"></th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                     <th class="col-md-1">${unit_price}</th>
-                                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.id },${response.warehouse_id})" ></th>
-                                    <th class="col-md-1"><input type="number" name="quantity" id="quantity_${response.id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" class="form-control" ></th>
+                                    <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.id },${response.warehouse_id})" onChange="salePriceCheck(${ response.id },${response.warehouse_id})"></th>
+                                    <th class="col-md-1"><input type="number" name="quantity" id="quantity_${response.id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" class="form-control" ></th>
                                     <th class="col-md-1" id="discount_${response.id}">${discount}</th>
                                     <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
                                     <th id="subTotal_${response.id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);" 
-                                    onclick="removeRow(${response.product_id})"><i>
+                                    onClick="removeRow(${response.product_id})"><i>
                                     </th>
                                 </tr>`);
                             }
@@ -864,14 +864,14 @@
                                 <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
                                 <th class="col-md-1">${unit_price}</th>
                                 <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                                <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="1" min="0" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${value.product_id},${value.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${value.id},${value.warehouse_id})" class="form-control" ></th>
+                                <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="1" min="0" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${value.id},${value.warehouse_id})" class="form-control" ></th>
                                 <th class="col-md-1" id="discount_${value.product_id}">${discount}</th>
                                 <th class="col-md-1" id="tax_${value.product_id}">${tax_value}(${tax_rate})</th>
                                 <th id="subTotal_${value.product_id}">${sub_total}</th>
                                 <th style="width: 30px !important; text-align: center;">
                                 <i class="fa fa-trash-o"
                                 style="opacity:0.5; filter:alpha(opacity=50);" 
-                                onclick="removeRow(${value.product_id})"><i>
+                                onClick="removeRow(${value.product_id})"><i>
                                 </th>
                             </tr>`);
                             total_qty = total_qty + value.sale_quantity;

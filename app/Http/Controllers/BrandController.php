@@ -53,7 +53,7 @@ class BrandController extends Controller
         }
 
 		$brandData = [
-            // 'code' => $request->code,
+            'code' => $request->code,
             'brand_name' => $request->brand_name,
             'slug' => $request->slug, 
             'logo_description' => $request->logo_description,  
@@ -117,7 +117,7 @@ class BrandController extends Controller
         
         
 		$brandData = [
-            // 'code' => $request->code,
+            'code' => $request->code,
             'brand_name' => $request->brand_name,
             'slug' => $request->slug, 
             'logo_description' => $request->logo_description,  

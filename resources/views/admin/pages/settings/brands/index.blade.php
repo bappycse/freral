@@ -64,14 +64,14 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                       SL
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Logo
                                     </th>
-                                    <th>Code</th>
                                     <th>Name</th>
                                     <th>Slug</th>
+                                    <th>Code</th>
                                     <th>Description</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
@@ -80,16 +80,7 @@
                                 @foreach ($brands as $brand)
                                     <tr>
                                         <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false"><input
-                                                        class="checkbox multi-select input-xs" type="checkbox" name="val[]"
-                                                        value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                </div>
-                                            </div>
+                                            {{$loop->iteration}}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -99,9 +90,9 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">78</td>
                                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
                                         <td class="">{{ $brand->slug }}</td>
+                                        <td class="">{{$brand->code}}</td>
                                         <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                                         <td class="">
                                             <div class="text-center">

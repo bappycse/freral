@@ -16,7 +16,7 @@
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="name">Category Name<span
                             style="color: red">*</span></label>
-                    <input type="text" name="name" value="{{ $cat->name }}" id="name" class="form-control validate">
+                    <input type="text" name="name" value="{{ $cat->name }}" id="update_name" class="form-control validate">
                     @error('name')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
@@ -25,10 +25,11 @@
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="slug">Slug<span
                             style="color: red">*</span></label>
-                    <input type="text" name="slug" value="{{ $cat->slug }}" id="slug" class="form-control validate">
+                    <input type="text" name="slug" value="{{ $cat->slug }}" id="update_slug" class="form-control validate">
                     @error('slug')
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
+                    <div class="error-msg" id="update_slug_error"></div>
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title<span
@@ -129,7 +130,74 @@
 
     </div>
     <div class="modal-footer d-flex justify-content-center">
-        <button class="btn btn-primary">Update</button>
+        <button class="btn btn-primary">Update Category</button>
     </div>
 
 </form>
+
+<script>
+    
+    $("#update_name").keyup(function() {
+            // alert('OK');
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'categories',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#update_slug").val(Text);
+
+                    } else {
+
+                        $("#update_slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
+                }
+            });
+
+        });
+
+        $("#update_slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'categories',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#update_slug").val(Text);
+                        $("#update_slug_error").html(' ');
+                    } else {
+
+                        $("#update_slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+</script>

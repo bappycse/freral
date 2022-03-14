@@ -4,7 +4,7 @@
     <div class="modal-body mx-3">
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="code">Code</label>
-            <input type="text" id="code" name="code" class="form-control validate" value="">
+            <input type="text" id="code" name="code" class="form-control validate" value="{{ $brand->code }}">
         </div>
 
         <div class="md-form mb-4">
