@@ -599,7 +599,7 @@
                             @method('put')
 
                             <div class="modal-body mx-3 col-md-6">
-                               {{$customers}}
+                               {{-- {{$customers}} --}}
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Customer Type</label>
                                     <select name="" id="type" class="form-control">
