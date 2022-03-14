@@ -18,22 +18,19 @@ class CreatePurchaseReturnItemsTable extends Migration
             $table->foreignId('purchase_return_id')->constrained('purchase_returns')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');  
-            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');    
-            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
-            $table->foreignId('product_size_id')->nullable()->constrained('product_sizes')->onDelete('cascade');
-            $table->foreignId('product_color_id')->nullable()->constrained('product_colors')->onDelete('cascade');
-  
-            $table->string('product_name')->nullable();
-            $table->string('product_sku')->nullable();
-            $table->string('product_type')->nullable();
-            $table->decimal('cost_price')->nullable();
-            $table->decimal('unit_price')->nullable();
-            $table->decimal('unit_discount')->nullable();
-            $table->decimal('price')->nullable();
+            $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
+            
+            $table->decimal('previous_average_cost')->nullable();
+            $table->decimal('purchase_cost')->nullable();
             $table->decimal('quantity')->nullable();
-            $table->decimal('total_discount')->nullable();
-            $table->decimal('subtotal')->nullable(); 
-            $table->decimal('total_amount')->nullable();
+            $table->decimal('quantity_received')->nullable();
+            $table->decimal('return_quantity')->nullable();
+
+            $table->date('expire_date')->nullable();
+            $table->date('purchase_date')->nullable();
+
+            $table->decimal('total_cost')->nullable();
+            $table->string('supplier_part_no')->nullable();
 
             $table->boolean('status')->default(1);
             $table->timestamps();

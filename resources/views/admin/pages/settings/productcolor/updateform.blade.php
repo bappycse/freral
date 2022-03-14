@@ -1,4 +1,5 @@
-<form action="{{ route('admin.productcolor.update', $product_color->id) }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('admin.productcolor.update', $product_color->id) }}" method="POST"
+    enctype="multipart/form-data">
     @csrf
     @method('PATCH')
     <div class="modal-body mx-3 col-md-12">
@@ -12,7 +13,7 @@
             <label for="color_image">Image</label>
             <input type="file" id="color_image" name="color_image" class="form-control">
             <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/').'/storage'.$product_color->color_image }}" width="100"
+                <img src="{{ @App::make('url')->to('/') . $product_color->color_image }}" width="100"
                     class="img-fluid img-thumbnail">
 
             </div>
@@ -20,7 +21,7 @@
 
     </div>
 
-        <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Update Product Color</button>
-        </div>
+    <div class="modal-footer d-flex justify-content-center">
+        <button class="btn btn-primary">Update Product Color</button>
+    </div>
 </form>

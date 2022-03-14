@@ -37,9 +37,6 @@ class CreatePurchasesTable extends Migration
             $table->date('due_date')->nullable();
             
             $table->integer('process_by')->nullable();
-            $table->string('return_purchase_ref')->nullable();
-            $table->decimal('return_purchase_total')->nullable();
-        
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

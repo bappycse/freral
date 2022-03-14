@@ -17,67 +17,43 @@ class PurchaseRuturnItemSeeder extends Seeder
         DB::table('purchase_return_items')->insert([
             'purchase_return_id' =>1,
             'product_id' =>1,
-            'customer_id' =>1,
+            'supplier_id' =>1,
             'warehouse_id' =>1,
-            'brand_id' =>1,
-            'product_size_id'=>3,
-            'product_color_id'=>3,
 
-            'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
-            'product_type'=>1,
-            'product_sku'=>'sdijfoijo5468',
-
-            'cost_price' =>100,
-            'unit_price' =>150,
-            'unit_discount' =>5,
-            'price' =>145,
-            'quantity' =>3,
-            'total_discount' =>25,
-            'total_amount' =>725,
+            'previous_average_cost' =>100,
+            'purchase_cost' =>150,
+            'return_quantity' =>5,
+            'expire_date' =>'2023-03-03',
+            'purchase_date' =>'2022-03-03',
+            'total_cost' =>750,
         ]);
 
         DB::table('purchase_return_items')->insert([
             'purchase_return_id' =>2,
             'product_id' =>9,
-            'customer_id' =>2,
+            'supplier_id' =>2,
             'warehouse_id' =>1,
-            'brand_id' =>1,
-            'product_size_id'=>1,
-            'product_color_id'=>1,
-            
-            'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
-            'product_type'=>1,
-            'product_sku'=>'sdijfoijo5468',
 
-            'cost_price' =>100,
-            'unit_price' =>150,
-            'unit_discount' =>5,
-            'price' =>145,
-            'quantity' =>2,
-            'total_discount' =>25,
-            'total_amount' =>725,
+            'previous_average_cost' =>200,
+            'purchase_cost' =>250,
+            'return_quantity' =>5,
+            'expire_date' =>'2023-03-03',
+            'purchase_date' =>'2022-03-09',
+            'total_cost' =>1250,
         ]);
 
         DB::table('purchase_return_items')->insert([
             'purchase_return_id' =>2,
             'product_id' =>13,
-            'customer_id' =>1,
+            'supplier_id' =>1,
             'warehouse_id' =>1,
-            'brand_id' =>1,
-            'product_size_id'=>2,
-            'product_color_id'=>2,
-            
-            'product_name' =>'Wet n Wild MegaLast Lip Color Sugar Plum Fairy',
-            'product_type'=>1,
-            'product_sku'=>'sdijfoijo5468',
-            
-            'cost_price' =>100,
-            'unit_price' =>150,
-            'unit_discount' =>5,
-            'price' =>145,
-            'quantity' =>5,
-            'total_discount' =>25,
-            'total_amount' =>725,
+
+            'previous_average_cost' =>200,
+            'purchase_cost' =>250,
+            'return_quantity' =>5,
+            'expire_date' =>'2023-03-03',
+            'purchase_date' =>'2022-03-06',
+            'total_cost' =>1250,
         ]);
     }
 }

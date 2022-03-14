@@ -3,14 +3,17 @@
     Promo Ads List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Promo Adds</a></li><li class="active">Promo Adds List</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Promo Adds</a></li>
+                <li class="active">Promo Adds List</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Promo Ads
@@ -62,10 +65,10 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$promoad->image }}"
+                                                <a href="{{ @App::make('url')->to('/') . $promoad->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/').'/storage'.$promoad->image }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $promoad->image }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class=" sorting_1">{{ $promoad->name }}</td>
@@ -73,36 +76,33 @@
                                         <td class="">{{ $promoad->url }}</td>
                                         <td class="">
                                             @if ($promoad->title_image)
-                                                
-                                          
-                                            <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$promoad->title_image }}"
-                                                    data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/').'/storage'.$promoad->title_image }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
-                                            </div>
+                                                <div class="text-center">
+                                                    <a href="{{ @App::make('url')->to('/') . $promoad->title_image }}"
+                                                        data-toggle="lightbox"><img
+                                                            src="{{ @App::make('url')->to('/') . $promoad->title_image }}"
+                                                            alt="" style="width:30px; height:30px;"></a>
+                                                </div>
                                             @endif
                                         </td>
-                                        <td>{{$promoad->position_in_column}}</td>
+                                        <td>{{ $promoad->position_in_column }}</td>
                                         <td class="">
-                                                <a href="" onclick="editPromoAdsModal({{ $promoad->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
-                                                    data-original-title="Edit Promo Ads"><i class="fa fa-edit"></i>
-                                                </a>
-                                                <a class="" href="#" onclick="
-                                     var result = confirm('Are you sure you want to delete this record?');
-                                     if(result){
-                                     event.preventDefault();
-                                     document.getElementById('delete-form-{{ $promoad->id }}').submit();
-                                     }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $promoad->id }}"
-                                                    action="{{ route('admin.brands.destroy', [$promoad->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
-                                            </div>
+                                            <a href="" onclick="editPromoAdsModal({{ $promoad->id }})" data-toggle="modal"
+                                                data-target="#modalEditForm" class="tip"
+                                                data-original-title="Edit Promo Ads"><i class="fa fa-edit"></i>
+                                            </a>
+                                            <a class="" href="#" onclick="
+                                                 var result = confirm('Are you sure you want to delete this record?');
+                                                 if(result){
+                                                 event.preventDefault();
+                                                 document.getElementById('delete-form-{{ $promoad->id }}').submit();
+                                                 }">
+                                                <i class="fa fa-trash-o"></i>
+                                            </a>
+                                            <form method="POST" id="delete-form-{{ $promoad->id }}"
+                                                action="{{ route('admin.brands.destroy', [$promoad->id]) }}">
+                                                {{ csrf_field() }}
+                                                <input type="hidden" name="_method" value="DELETE">
+                                            </form>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -138,7 +138,6 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
-
 @endsection
 @push('scripts')
     <script>
@@ -156,7 +155,7 @@
                 .done(function(data) {
 
                     $("#UpdatePromoAddMoadalForm").html(data.html);
-                       console.log(data);
+                    console.log(data);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {

@@ -102,7 +102,7 @@
                     <label for="cover_photo">Cover Photo</label>
                     <input type="file" id="cover_photo" name="cover_photo" class="form-control">
                     <div class="mt-2">
-                        <img src="{{ @App::make('url')->to('/') . '/storage' . $cat->cover_photo }}" width="100"
+                        <img src="{{ @App::make('url')->to('/') . $cat->cover_photo }}" width="100"
                             class="img-fluid img-thumbnail">
 
                     </div>
@@ -116,7 +116,7 @@
                     <label for="banner_photo">Banner Photo</label>
                     <input type="file" id="banner_photo" name="banner_photo" class="form-control">
                     <div class="mt-2">
-                        <img src="{{ @App::make('url')->to('/') . '/storage' . $cat->banner_photo }}" width="100"
+                        <img src="{{ @App::make('url')->to('/') . $cat->banner_photo }}" width="100"
                             class="img-fluid img-thumbnail">
 
                     </div>

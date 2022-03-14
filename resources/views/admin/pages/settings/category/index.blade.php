@@ -95,17 +95,17 @@
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $category->cover_photo }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $category->cover_photo }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/') . '/storage' . $category->cover_photo }}"
+                                                            src="{{ @App::make('url')->to('/') . $category->cover_photo }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/') . '/storage' . $category->banner_photo }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $category->banner_photo }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/') . '/storage' . $category->banner_photo }}"
+                                                            src="{{ @App::make('url')->to('/') . $category->banner_photo }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>

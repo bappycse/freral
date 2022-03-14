@@ -3,14 +3,17 @@
     Blogs List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Products</a></li><li class="active">Print Barcodes</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li class="active">Print Barcodes</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-sliders"></i>Blog</h2>
@@ -69,29 +72,29 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/').'/storage'.$blog->image }}"
+                                                <a href="{{ @App::make('url')->to('/') . $blog->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/').'/storage'.$blog->image }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $blog->image }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">{{$blog->title}}</td></a>
-                                        <td class="">{{$blog->url}}</td>
-                                        <td class="">{{$blog->status}}</td>
+                                        <td class="">{{ $blog->title }}</td></a>
+                                        <td class="">{{ $blog->url }}</td>
+                                        <td class="">{{ $blog->status }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editBlogModal({{ $blog->id }})"
-                                                    data-toggle="modal" data-target="#modalBlogEditForm" class="tip"
+                                                <a href="" onclick="editBlogModal({{ $blog->id }})" data-toggle="modal"
+                                                    data-target="#modalBlogEditForm" class="tip"
                                                     data-original-title="Edit Blog"><i class="fa fa-edit"></i>
                                                 </a>
 
                                                 <a class="" href="#" onclick="
-                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                    if(result){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $blog->id }}').submit();
-                                                    }">
+                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                        if(result){
+                                                        event.preventDefault();
+                                                        document.getElementById('delete-form-{{ $blog->id }}').submit();
+                                                        }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $blog->id }}"
@@ -110,79 +113,79 @@
             </div>
         </div>
 
-{{-- Start Insert Modal --}}
-<div class="modal fade" id="modalBlogADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Add Blog</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body mx-6">
-            <p>Please update the information below. The field labels marked with * are required input fields.
-            </p>
-        </div>
-        <form action="#" method="POST" enctype="multipart/form-data">
-            @csrf
+        {{-- Start Insert Modal --}}
+        <div class="modal fade" id="modalBlogADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add Blog</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        @csrf
 
-            <div class="modal-body mx-3 col-md-12">
+                        <div class="modal-body mx-3 col-md-12">
 
-                <div class="md-form mb-4">
-                    <label for="title">Title </label>
-                    <input type="text" name="title" id="title" class="form-control validate" required>
-                </div>
-                <div class="md-form mb-4">
-                    <label for="image">Image</label>
-                    <input type="file" id="image" name="image" class="form-control">
-                </div>
-                <div class="md-form mb-4">
-                    <label for="url">Url</label>
-                    <input type="text" name="url" id="url" class="form-control validate" required>
-                </div>
-                <div class="md-form mb-4">
-                    <label for="status">Status</label>
-                    <input type="text" name="status" id="status" class="form-control validate" required>
-                </div>
+                            <div class="md-form mb-4">
+                                <label for="title">Title </label>
+                                <input type="text" name="title" id="title" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="image">Image</label>
+                                <input type="file" id="image" name="image" class="form-control">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="url">Url</label>
+                                <input type="text" name="url" id="url" class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="status">Status</label>
+                                <input type="text" name="status" id="status" class="form-control validate" required>
+                            </div>
 
+                        </div>
+
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button class="btn btn-primary">Add Blog</button>
+                        </div>
+                    </form>
+                </div>
             </div>
+        </div>
+        {{-- End Insert Modal --}}
 
-                <div class="modal-footer d-flex justify-content-center">
-                    <button class="btn btn-primary">Add Blog</button>
+        {{-- Start Edit Modal --}}
+        <div class="modal fade" id="modalBlogEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Edit Blog</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+
+                    {{-- Start Update Modal --}}
+                    <div id="BlogUpdateFormModal">
+                    </div>
+
+                    {{-- End Update Modal --}}
                 </div>
-        </form>
-    </div>
-</div>
-</div>
-{{-- End Insert Modal --}}
-
-{{-- Start Edit Modal --}}
-<div class="modal fade" id="modalBlogEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Edit Blog</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
+            </div>
         </div>
-        <div class="modal-body mx-6">
-            <p>Please update the information below. The field labels marked with * are required input fields.</p>
-        </div>
-
-        {{-- Start Update Modal --}}
-        <div id="BlogUpdateFormModal">
-        </div>
-
-        {{-- End Update Modal --}}
-    </div>
-</div>
-</div>
-{{-- End Edit Modal --}}
-
+        {{-- End Edit Modal --}}
     @endsection
 
     @push('scripts')
@@ -208,13 +211,13 @@ aria-hidden="true">
                         alert("server not responding....");
                     })
             }
-            
-            $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
 
-            new $.fn.dataTable.FixedHeader(table);
-        });
+            $(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
+
+                new $.fn.dataTable.FixedHeader(table);
+            });
         </script>
     @endpush

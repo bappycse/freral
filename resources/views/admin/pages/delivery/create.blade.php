@@ -99,7 +99,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="2">Total</th>
+                                                        <th colspan="2" class="text-right">Total</th>
                                                         <th></th>
                                                         <th></th>
                                                         <th></th>
@@ -200,13 +200,13 @@
                         var check_order_id = $('#checkOrderId').val()
                         if (check_order_id != response.id && response.id != 0) {
                             $('.ui-sortable').prepend(` <tr>
-                            <th class="col-md-4">
+                            <th class="text-center">
                                 ORD-${response.order_date.split('-').join('')}-${ans}
                             <input type="hidden" name="product_order_id[]" id="checkOrderId"  value="${response.id}" class="form-control">
                             </th>
-                            <th class="col-md-2">${date}</th>
-                            <th class="col-md-2">${parseInt(response.totalQuantity)}</th>
-                            <th class="col-md-1">${response.grand_total}</th>
+                            <th class="text-center">${date}</th>
+                            <th class="text-right">${parseInt(response.totalQuantity)}</th>
+                            <th class="text-right">${response.grand_total}</th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
                             style="opacity:0.5; filter:alpha(opacity=50);"></i>

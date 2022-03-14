@@ -5,15 +5,13 @@
 
         <div class="md-form mb-4">
             <label for="name">Name </label>
-            <input type="text" name="name" id="name" value="{{ $event->name }}" class="form-control validate"
-                required>
+            <input type="text" name="name" id="name" value="{{ $event->name }}" class="form-control validate" required>
         </div>
         <div class="md-form mb-4">
             <label for="image">Image</label>
             <input type="file" id="image" name="image" class="form-control">
             <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/').'/storage'.$event->image }}" width="100"
-                    class="img-fluid img-thumbnail">
+                <img src="{{ @App::make('url')->to('/') . $event->image }}" width="100" class="img-fluid img-thumbnail">
 
             </div>
         </div>
@@ -21,7 +19,7 @@
             <label for="url">Link</label>
             <input type="text" name="url" id="url" value="{{ $event->url }}" class="form-control validate" required>
         </div>
-        
+
 
     </div>
 

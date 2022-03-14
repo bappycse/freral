@@ -91,9 +91,9 @@
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="{{ asset('storage/images/offer') }}/{{ $special->special_category_image }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $special->special_category_image }}"
                                                         data-toggle="lightbox"><img
-                                                            src="{{ asset('storage/images/offer') }}/{{ $special->special_category_image }}"
+                                                            src="{{ @App::make('url')->to('/') . $special->special_category_image }}"
                                                             alt="" style="width:30px; height:30px;"></a>
                                                 </div>
                                             </td>

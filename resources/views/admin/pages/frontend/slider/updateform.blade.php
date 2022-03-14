@@ -12,8 +12,7 @@
             <label for="photo">Image</label>
             <input type="file" id="photo" name="photo" class="form-control">
             <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/').'/storage'.$slider->photo }}" width="100"
-                    class="img-fluid img-thumbnail">
+                <img src="{{ @App::make('url')->to('/') . $slider->photo }}" width="100" class="img-fluid img-thumbnail">
 
             </div>
         </div>
@@ -28,13 +27,13 @@
         </div>
         <div class="md-form mb-4">
             <label for="photo_description">Description</label>
-            <input type="text" name="photo_description" value="{{ $slider->photo_description }}" id="photo_description1"
-                class="form-control validate" required>
+            <input type="text" name="photo_description" value="{{ $slider->photo_description }}"
+                id="photo_description1" class="form-control validate" required>
         </div>
 
     </div>
 
-        <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Add Slider</button>
-        </div>
+    <div class="modal-footer d-flex justify-content-center">
+        <button class="btn btn-primary">Add Slider</button>
+    </div>
 </form>

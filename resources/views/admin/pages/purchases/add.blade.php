@@ -224,7 +224,7 @@
                                                                 <th class="col-md-4">{{ $product_name }} <br>
                                                                     <strong>SKU: </strong>
                                                                     <small>{{ $product_sku }}</small>
-                                                                    <input type="hidden" value="{{ $product_id }}"
+                                                                    <input type="hidden" value="{{ $product_id }}" id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
                                                                 <th class="col-md-2">
@@ -452,14 +452,7 @@
                                 <label data-error="wrong" data-success="right" for="name">Name</label>
                                 <input type="text" name="name" id="name" class="form-control validate" required>
                             </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">Vat Number</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="">GST Number</label>
-                                <input type="text" name="" class="form-control validate">
-                            </div>
+                          
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
                                 <input type="email" name="email" id="email" class="form-control validate">
@@ -575,6 +568,7 @@
                         warehouse_id: warehouse_id,
                         sale_quantity: 1,
                         supplier_id: supplier_id,
+                        type: 1
                     },
                     success: function(response) {
                         // alert(response);
@@ -587,6 +581,7 @@
                             var sub_total = price * quantity;
 
                             var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            // alert(ckdup);
                             if (ckdup) {
                                 var oldQty = $('#quantity_' + response.id + '').val();
                                 oldQty++;
@@ -674,7 +669,8 @@
                 data: {
                     product_id: id,
                     sale_quantity: quantity,
-                    purchase_price: purchase_price
+                    purchase_price: purchase_price,
+                    type: 2
                 },
                 success: function(result) {
                     var total_product_price = purchase_price * quantity;

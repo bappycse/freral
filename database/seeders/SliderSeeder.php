@@ -16,7 +16,7 @@ class SliderSeeder extends Seeder
     {
         DB::table('sliders')->insert([
             'title'=>'Slider One',
-            'photo'=>'/images//slider/01.png',
+            'photo'=>'/storage/images//slider/01.png',
             'photo_alt'=>'Slider One',
             'photo_description'=>'Slider One Photo',
             'url'=>'https://www.shutterstock.com/featured-collections/make-impact-301032395',
@@ -26,7 +26,7 @@ class SliderSeeder extends Seeder
         ]);
         DB::table('sliders')->insert([
             'title'=>'Slider Two',
-            'photo'=>'/images//slider/02.png',
+            'photo'=>'/storage/images//slider/02.png',
             'photo_alt'=>'Slider Two',
             'photo_description'=>'Slider Two Photo',
             'url'=>'https://www.shutterstock.com/featured-collections/make-impact-301032395',
@@ -36,7 +36,7 @@ class SliderSeeder extends Seeder
         ]);
         DB::table('sliders')->insert([
             'title'=>'Slider Three',
-            'photo'=>'/images//slider/03.png',
+            'photo'=>'/storage/images//slider/03.png',
             'photo_alt'=>'Slider Three',
             'photo_description'=>'Slider Three Photo',
             'url'=>'https://www.shutterstock.com/featured-collections/make-impact-301032395',
@@ -46,7 +46,7 @@ class SliderSeeder extends Seeder
         ]);
         DB::table('sliders')->insert([
             'title'=>'Slider Four',
-            'photo'=>'/images//slider/04.png',
+            'photo'=>'/storage/images//slider/04.png',
             'photo_alt'=>'Slider Four',
             'photo_description'=>'Slider Four Photo',
             'url'=>'https://www.shutterstock.com/featured-collections/make-impact-301032395',

@@ -122,11 +122,11 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
 
-                                                        <img src="{{ @App::make('url')->to('/') . '/storage' . $product->productImages[0]->image }}"
+                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     @endif
@@ -171,7 +171,7 @@
                                                             class="fa fa-file"></i>
                                                     </a>
                                                     <a href="{{ route('admin.products.edit', $product->id) }}"
-                                                        class="tip" data-original-title="LOCK"><i
+                                                        class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
 

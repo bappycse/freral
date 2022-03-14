@@ -10,7 +10,7 @@
             <label for="special_category_image">Photo</label>
             <input type="file" id="special_category_image" name="special_category_image" class="form-control">
             <div class="mt-2">
-                <img src="{{ asset('storage/images/offer') }}/{{ $special->special_category_image }}" width="100"
+                <img src="{{ @App::make('url')->to('/') $special->special_category_image }}" width="100"
                     class="img-fluid img-thumbnail">
             </div>
             

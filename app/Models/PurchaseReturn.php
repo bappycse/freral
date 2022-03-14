@@ -21,9 +21,9 @@ class PurchaseReturn extends Model
     {
         return $this->belongsTo(ProductOrder::class,'order_id');
     }
-    public function customer(): BelongsTo
+    public function supplier(): BelongsTo
     {
-        return $this->belongsTo(Customer::class,'customer_id');
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
     public function warehouse(): BelongsTo
     {
