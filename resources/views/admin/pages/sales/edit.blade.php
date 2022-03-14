@@ -103,9 +103,9 @@
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
-                                                    @error('customer_id')
-                                                        <div class="alert alert-danger">{{ $message }}</div>
-                                                    @enderror
+                                                        @error('customer_id')
+                                                            <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
                                                         data-bv-for="customer" data-bv-result="NOT_VALIDATED"
                                                         style="display: none;">Please enter/select a value</small>
@@ -230,7 +230,7 @@
                                                                         value="{{ $sale_quantity }}" min="0"
                                                                         max="{{ $quantity }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
-                                                                        onchange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
+                                                                        onChange="maxMumQuentityCheck({{ $sale_price }},{{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
@@ -492,7 +492,7 @@
                             @method('put')
 
                             <div class="modal-body mx-3 col-md-6">
-
+                                
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Customer Type</label>
                                     <select name="" id="type" class="form-control">
@@ -705,7 +705,7 @@
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                                     <th class="col-md-1 text-center">${unit_price}</th>
                                     <th class="col-md-1 text-right"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" ></th>
-                                    <th class="col-md-1 text-right"><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onchange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" class="form-control" ></th>
+                                    <th class="col-md-1 text-right"><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" class="form-control" ></th>
                                     <th class="col-md-1 text-right" id="discount_${response.product_id}">${discount}</th>
                                     <th class="col-md-1 text-right" id="tax_${response.product_id}">${tax_value}(${tax_rate})</th>
                                     <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>

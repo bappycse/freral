@@ -64,14 +64,14 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                       SL
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Logo
                                     </th>
-                                    <th>Code</th>
                                     <th>Name</th>
                                     <th>Slug</th>
+                                    <th>Code</th>
                                     <th>Description</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
@@ -80,16 +80,7 @@
                                 @foreach ($brands as $brand)
                                     <tr>
                                         <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false"><input
-                                                        class="checkbox multi-select input-xs" type="checkbox" name="val[]"
-                                                        value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                </div>
-                                            </div>
+                                            {{$loop->iteration}}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -99,9 +90,9 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">78</td>
                                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
                                         <td class="">{{ $brand->slug }}</td>
+                                        <td class="">{{$brand->code}}</td>
                                         <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                                         <td class="">
                                             <div class="text-center">
@@ -167,10 +158,11 @@
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="slug">Slug</label>
                             <input type="text" name="slug" id="slug" class="form-control validate" required>
+                            <div class="error-msg" id="slug_error"></div>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="description">Description</label>
-                            <textarea name="description" id="description" cols="30" rows="10"
+                            <label data-error="wrong" data-success="right" for="logo_description">Description</label>
+                            <textarea name="logo_description" id="logo_description" cols="30" rows="10"
                                 style="width: 565px; height:148px;"></textarea>
                         </div>
                         <div class="md-form mb-4">
@@ -267,6 +259,68 @@
             });
 
             new $.fn.dataTable.FixedHeader(table);
+        });
+
+        $("#brand_name").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+
+                    } else {
+
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
+                }
+            });
+
+        });
+        $("#slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
         });
     </script>
 @endpush

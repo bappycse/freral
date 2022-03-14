@@ -157,7 +157,6 @@
                                         </td>
                                         <td class="text-center"><b>{{ $total_qty }}</b></td>
 
-
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td class="">
                                             <div class="text-center">
