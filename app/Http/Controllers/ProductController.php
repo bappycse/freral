@@ -42,7 +42,7 @@ class ProductController extends Controller
             $query->with('warehouse');
         }])
             ->where('product_type', 1)
-            ->orderBy('id','DESC')
+            ->orderBy('id', 'DESC')
             ->withFilters($request->keyword)
             ->paginate($per_page)
             ->withPath('products?keyword=' . $request->keyword);
@@ -127,7 +127,7 @@ class ProductController extends Controller
                         array_push($cc, $category);
                     }
                     $data['categories'] = $cc;
-                }else {
+                } else {
                     $data['categories'] = [];
                 }
                 // Log::info($data);
@@ -302,9 +302,37 @@ class ProductController extends Controller
 
         ]);
 
+        $prices_data = [];
+
+        $i = 1;
+        foreach ($data['prices'] as $key => $value) {
+            if ($i == 1) {
+                $price = $value['price'];
+                $offer_price = $value['offer_price'];
+                $offer_start_date = $value['offer_start_date'];
+                $offer_end_date = $value['offer_end_date'];
+            }
+            $price_data = [
+                'warehouse_id' => $value['warehouse_id'],
+                'price' => $price,
+                'offer_price' => $offer_price,
+                'quantity' => $value['quantity'],
+                'offer_start_date' => $offer_start_date,
+                'offer_end_date' => $offer_end_date,
+                'tier_price_one' => $value['tier_price_one'],
+                'tier_quantity_one' => $value['tier_quantity_one'],
+                'tier_price_two' => $value['tier_price_two'],
+                'tier_quantity_two' => $value['tier_quantity_two'],
+                'tier_price_three' => $value['tier_price_three'],
+                'tier_quantity_three' => $value['tier_quantity_three'],
+            ];
+            array_push($prices_data, $price_data);
+            $i++;
+        }
+        // Log::info($prices_data);
         $saved_product = Product::create($product);
         $saved_product->categories()->attach($data['categories']);
-        $saved_product->productPrices()->createMany($data['prices']);
+        $saved_product->productPrices()->createMany($prices_data);
         $saved_product->productImages()->createMany($data['images']);
 
         // Log::info($data);
@@ -449,7 +477,7 @@ class ProductController extends Controller
                 array_push($product_img, $img);
             }
             $data['images'] = $product_img;
-        }else{
+        } else {
             $data['images'] = [];
         }
 
@@ -495,7 +523,7 @@ class ProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
-            
+
             'meta_title',
             'meta_keyword',
             'meta_description',
@@ -595,9 +623,9 @@ class ProductController extends Controller
             $cart_list = $request->session()->get('cart_product_list');
             if (!$cart_list) {
                 // return strtotime($product_details->offer_end_date);
-                if( strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))){
+                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                     $offer_price = $product_details->offer_price;
-                }else{
+                } else {
                     $offer_price = 0;
                 }
                 $cart_product_list[] = array(
@@ -626,15 +654,15 @@ class ProductController extends Controller
                 $product_has = 0;
                 $cart_product_list_pp = Session::get('cart_product_list');
                 foreach ($cart_list as $key => $value) {
-                   
+
                     if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
-                        if($type == 1){
+                        if ($type == 1) {
                             $sale_quantity = $value['sale_quantity'] + $sale_quantity;
-                        }else{
+                        } else {
                             $sale_quantity = $sale_quantity;
                         }
-                        if($type != 3){
-                            
+                        if ($type != 3) {
+
                             if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
                                 $sale_price = $product_details->tier_price_three;
                             } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
@@ -642,9 +670,9 @@ class ProductController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
-                                if( strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))){
+                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                                     $offer_price = $product_details->offer_price;
-                                }else{
+                                } else {
                                     $offer_price = $product_details->price;
                                 }
                                 $sale_price = $offer_price;
@@ -652,7 +680,7 @@ class ProductController extends Controller
                                 $sale_price = $product_details->price;
                             }
                         }
-                        
+
                         $cart_product_list_ar = array(
                             "product_id" => $product_details->product_id,
                             "warehouse_id" => $product_details->warehouse_id,
@@ -737,7 +765,7 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            return back()->with('info','Sale Product Reset Successfuly');
+            return back()->with('info', 'Sale Product Reset Successfuly');
         }
     }
 
@@ -765,9 +793,9 @@ class ProductController extends Controller
             }
             $cart_list = $request->session()->get('cart_product_list');
             if (!$cart_list) {
-                if( strtotime($product_details->offer_start_date)  <= now() && strtotime($product_details->offer_end_date) >= now()){
+                if (strtotime($product_details->offer_start_date)  <= now() && strtotime($product_details->offer_end_date) >= now()) {
                     $offer_price = $product_details->offer_price;
-                }else{
+                } else {
                     $offer_price = 0;
                 }
                 $cart_product_list[] = array(

@@ -134,7 +134,7 @@
                                             </div>
                                         </td>
                                         <td class="">{{ $product->sku }}</td>
-                                        <td class="">{{ $product->name }} ({{ $product->id }})</td>
+                                        <td class="">{{ $product->name }}</td>
                                         <td class="">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">{{ $product->categories[0]->name }}</td>
@@ -146,7 +146,7 @@
                                             @endphp
                                             @forelse ($product->productPrices as $item)
                                                 <span>{{ $item->warehouse->name }}
-                                                </span>: <b>{{ $item->quantity }} ({{$item->product_id}})
+                                                </span>: <b>{{ $item->quantity }}
                                                 </b><br>
                                                 @php
                                                     $total_qty += $item->quantity;
