@@ -213,9 +213,9 @@ class SaleController extends Controller
                 "price" => $item->unit_price,
                 "sale_price" => $item->price,
                 "unit_discount" =>  $item->unit_discount,
-                "offer_price" => $product_details->offer_price,
+                "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
 
-                "quantity" => $item->quantity,
+                "quantity" => $product_details->quantity,
                 "sale_quantity" => $item->quantity,
 
                 "tax_rate" => $item->tax_rate,
@@ -580,27 +580,27 @@ class SaleController extends Controller
             'biller_id' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
 
-            'division_id' => $customer_details->division_id ? $customer_details->division_id : NULL,
-            'district_id' => $customer_details->district_id ? $customer_details->district_id : NULL,
-            'area_id' => $customer_details->area_id ? $customer_details->area_id : NULL,
+            'division_id' => NULL,
+            'district_id' => $customer_details ? $customer_details->district_id : NULL,
+            'area_id' => $customer_details ? $customer_details->area_id : NULL,
 
-            'billing_division_id' => $customer_details->division_id ? $customer_details->division_id : NULL,
-            'billing_district_id' => $customer_details->district_id ? $customer_details->district_id : NULL,
-            'billing_area_id' => $customer_details->area_id ? $customer_details->area_id : NULL,
+            'billing_division_id' => $customer_details ? $customer_details->division_id : NULL,
+            'billing_district_id' => $customer_details ? $customer_details->district_id : NULL,
+            'billing_area_id' => $customer_details ? $customer_details->area_id : NULL,
 
             'customer_type' => 'register',
 
-            'name' => $customer_details->name,
-            'phone' => $customer_details->phone,
-            'email' => $customer_details->email,
-            'address' => $customer_details->address,
+            'name' => $request->name,
+            'phone' => $customer_details ? $customer_details->phone : NULL,
+            'email' => $customer_details ? $customer_details->email : NULL,
+            'address' => $customer_details ? $customer_details->address : NULL,
 
             'company' => 'ABCD',
 
-            'billing_name' => $customer_details->name,
-            'billing_phone' => $customer_details->phone,
-            'billing_email' => $customer_details->email,
-            'billing_address' => $customer_details->address,
+            'billing_name' => $customer_details ? $customer_details->name : NULL,
+            'billing_phone' => $customer_details ? $customer_details->phone : NULL,
+            'billing_email' => $customer_details ? $customer_details->email : NULL,
+            'billing_address' => $customer_details ? $customer_details->address : NULL,
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,

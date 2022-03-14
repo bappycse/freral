@@ -234,7 +234,7 @@ class CategoryController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
 		    $special = Category::find($id);
-            $view = view('admin.pages.settings.category.updatesepial', compact('special'))->render();
+            $view = view('admin.pages.settings.category.updatespecial', compact('special'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -258,15 +258,14 @@ class CategoryController extends Controller
         }
 
 		$catData = [
-            'name' => $request->neme,
             'name' => $request->name,
             'special_category_image' => $fileName,
-            'special' => $request->special, 
+            'special' => 1, 
             'status' =>1, 
         ];
         // return $catData;
         Category::where('id', $id)->update($catData);
 
-        return redirect(route('admin.special'))->with('info', 'Update Successfully');
+        return redirect(route('admin.special'))->with('info', 'Special Category Update Successfully');
     }
 }

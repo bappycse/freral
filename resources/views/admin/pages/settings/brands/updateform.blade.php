@@ -4,22 +4,22 @@
     <div class="modal-body mx-3">
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="code">Code</label>
-            <input type="text" id="code" name="code" class="form-control validate" value="">
+            <input type="text" id="code" name="code" class="form-control validate" value="{{ $brand->code }}">
         </div>
 
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="brand_name">Name</label>
-            <input type="text" name="brand_name" value="{{ $brand->brand_name }}" id="brand_name"
+            <input type="text" name="brand_name" value="{{ $brand->brand_name }}" id="update_brand_name"
                 class="form-control validate" required>
         </div>
 
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="slug">Slug</label>
-            <input type="text" name="slug" value="{{ $brand->slug }}" id="slug" class="form-control validate" required>
+            <input type="text" name="slug" value="{{ $brand->slug }}" id="update_slug" class="form-control validate" required>
+            <div class="error-msg" id="slug_error"></div>
         </div>
 
         <div class="md-form mb-4">
-            <label data-error="wrong" data-success="right" for="description">Description</label>
             <label data-error="wrong" data-success="right" for="logo_description">Description</label>
             <textarea name="logo_description" id="logo_description" style="min-width: 100%"
                 class="form-control">{{ $brand->logo_description }}</textarea>
@@ -30,7 +30,7 @@
             <label for="logo">Logo</label>
             <input type="file" id="logo" name="logo" class="form-control">
             <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/') . '/storage' . $brand->logo }}" width="100"
+                <img src="{{ @App::make('url')->to('/') . $brand->logo }}" width="100"
                     class="img-fluid img-thumbnail">
 
             </div>
@@ -67,3 +67,70 @@
     </div>
 
 </form>
+
+<script>
+    
+    $("#update_brand_name").keyup(function() {
+            // alert('OK');
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#update_slug").val(Text);
+
+                    } else {
+
+                        $("#update_slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
+                }
+            });
+
+        });
+
+        $("#update_slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#update_slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
+        });
+</script>

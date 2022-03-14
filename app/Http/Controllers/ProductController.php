@@ -674,7 +674,6 @@ class ProductController extends Controller
                             "customer_id" => $customer_id,
                         );
 
-
                         $product_has = 1;
                     } else {
 
