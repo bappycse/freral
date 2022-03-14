@@ -120,18 +120,18 @@
                                                                 @endforeach
                                                             @endif
                                                         </select>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 8px; border-left: 0;">
-                                                            <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
+                                                            <a href="" id="add-customer" class="external"
+                                                                data-toggle="modal" data-target="#modalCustomerEdit"
+                                                                tabindex="-1">
+                                                                <i class="fa fa-pencil" id="addIcon"
+                                                                    style="font-size: 1.2em;">
+                                                                </i>
+                                                            </a>
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
+                                                            <a href="#" onClick="" class="external" data-toggle="modal" data-target="#customerModalView" tabindex="-1"> <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
@@ -573,6 +573,115 @@
 
                                 <div class="modal-footer d-flex justify-content-center">
                                     <button class="btn btn-primary">Add Customer</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {{-- End Insert Modal --}}
+
+            {{-- Start Edit Modal --}}
+            <div class="modal fade" id="modalCustomerEdit">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title w-100 font-weight-bold">Edit Customer Information</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body mx-6">
+                            <p>Please update the information below. The field labels marked with * are required input
+                                fields.</p>
+                        </div>
+                        <form action="" method="POST"
+                            enctype="multipart/form-data">
+                            @csrf
+                            @method('put')
+
+                            <div class="modal-body mx-3 col-md-6">
+                               {{$customers}}
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="">Customer Type</label>
+                                    <select name="" id="type" class="form-control">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                {{-- <div class="md-form mb-4">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" value="{{ $product_orders->company }}" name="company"
+                                        class="form-control validate">
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="name">Name</label>
+                                    <input type="text" name="name" id="name" value="{{ $product_orders->name }}"
+                                        class="form-control validate" required>
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" name="email" id="email" value="{{ $product_orders->email }}"
+                                        class="form-control validate">
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="phone">Phone</label>
+                                    <input type="text" name="phone" id="phone" value="{{ $product_orders->phone }}"
+                                        class="form-control validate" required>
+                                </div> --}}
+                                <div class="md-form mb-4">
+                                    <label for="password">Password</label>
+                                    <input type="password" name="password" id="password" value="12345"
+                                        class="form-control validate" value="12345">
+                                </div>
+
+                            </div>
+
+                            <div class="modal-body mx-3 col-md-6">
+                                {{-- <div class="md-form mb-4">
+                                    <label for="address">Address</label>
+                                    <input type="text" name="address" id="address" value="{{ $product_orders->address }}"
+                                        Class="form-control validate" required>
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="district_id">District</label>
+                                    <select name="district_id" id="district_id" class="form-control tip"
+                                        onChange="getCustomerArea()">
+                                        @foreach ($district as $item)
+                                            @if ($item->id == $product_orders->district_id)
+                                                <option selected value="{{ $item->id }}">{{ $item->district_name }}
+                                                </option>
+                                            @else
+                                                <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                                            @endif
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label for="area_id">Area</label>
+                                    <span id="ar">
+                                        <select class="form-control">
+                                            @foreach ($order_district_area as $areas)
+                                                @if ($areas->id == $product_orders->area_id)
+                                                    <option selected value="{{ $areas->id }}">{{ $areas->name }}
+                                                    </option>
+                                                @else
+                                                    <option value="{{ $areas->id }}">{{ $areas->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                    </span>
+                                    <span id="area"></span>
+                                </div> --}}
+                                <div class="md-form mb-4">
+                                    <label for="country">Country</label>
+                                    <input type="text" name="country" class="form-control validate" value="Bangladesh"
+                                        readonly>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+
+                                <div class="modal-footer d-flex justify-content-center">
+                                    <button class="btn btn-primary">Update Customer</button>
                                 </div>
                             </div>
                         </form>

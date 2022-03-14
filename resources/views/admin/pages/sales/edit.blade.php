@@ -101,9 +101,9 @@
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
-                                                    @error('customer_id')
-                                                        <div class="alert alert-danger">{{ $message }}</div>
-                                                    @enderror
+                                                        @error('customer_id')
+                                                            <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
                                                         data-bv-for="customer" data-bv-result="NOT_VALIDATED"
                                                         style="display: none;">Please enter/select a value</small>
@@ -484,7 +484,7 @@
                             @method('put')
 
                             <div class="modal-body mx-3 col-md-6">
-
+                                
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Customer Type</label>
                                     <select name="" id="type" class="form-control">
