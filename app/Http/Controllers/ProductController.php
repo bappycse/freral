@@ -302,33 +302,7 @@ class ProductController extends Controller
 
         ]);
 
-        $prices_data = [];
-
-        $i = 1;
-        foreach ($data['prices'] as $key => $value) {
-            if ($i == 1) {
-                $price = $value['price'];
-                $offer_price = $value['offer_price'];
-                $offer_start_date = $value['offer_start_date'];
-                $offer_end_date = $value['offer_end_date'];
-            }
-            $price_data = [
-                'warehouse_id' => $value['warehouse_id'],
-                'price' => $price,
-                'offer_price' => $offer_price,
-                'quantity' => $value['quantity'],
-                'offer_start_date' => $offer_start_date,
-                'offer_end_date' => $offer_end_date,
-                'tier_price_one' => $value['tier_price_one'],
-                'tier_quantity_one' => $value['tier_quantity_one'],
-                'tier_price_two' => $value['tier_price_two'],
-                'tier_quantity_two' => $value['tier_quantity_two'],
-                'tier_price_three' => $value['tier_price_three'],
-                'tier_quantity_three' => $value['tier_quantity_three'],
-            ];
-            array_push($prices_data, $price_data);
-            $i++;
-        }
+       
         // Log::info($prices_data);
         $saved_product = Product::create($product);
         $saved_product->categories()->attach($data['categories']);
