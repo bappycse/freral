@@ -976,7 +976,7 @@
                     var tax_rate = result.tax_rate;
 
                     var unit_price = result.price;
-                    var discount_price = quantity * unit_price - sale_price * quacustomerUpdatentity;
+                    var discount_price = (quantity * unit_price) - (sale_price * quantity);
                     var total_product_price = sale_price * quantity;
                     var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                     var sub_total = total_product_price + tax_value;
