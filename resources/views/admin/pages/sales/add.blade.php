@@ -791,12 +791,12 @@
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.id}">
                                     <th class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.id}" value="${response.id}"></th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                                    <th class="col-md-1">${unit_price}</th>
+                                    <th class="col-md-1 text-right">${unit_price}</th>
                                     <th class="col-md-1"><input type="number" id="net_price_${response.id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.id },${response.warehouse_id})" onChange="salePriceCheck(${ response.id },${response.warehouse_id})"></th>
                                     <th class="col-md-1"><input type="number" name="quantity" id="quantity_${response.id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.id},${response.warehouse_id})" class="form-control" ></th>
-                                    <th class="col-md-1" id="discount_${response.id}">${discount}</th>
-                                    <th class="col-md-1" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
-                                    <th id="subTotal_${response.id}">${sub_total}</th>
+                                    <th class="col-md-1 text-right" id="discount_${response.id}">${discount}</th>
+                                    <th class="col-md-1 text-right" id="tax_${response.id}">${tax_value}(${tax_rate})</th>
+                                    <th class="text-right" id="subTotal_${response.id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);" 
@@ -862,12 +862,12 @@
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
                                 <th class="col-md-4">${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></th>
                                 <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
-                                <th class="col-md-1">${unit_price}</th>
+                                <th class="col-md-1 text-right">${unit_price}</th>
                                 <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></th>
-                                <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="1" min="0" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${value.id},${value.warehouse_id})" class="form-control" ></th>
-                                <th class="col-md-1" id="discount_${value.product_id}">${discount}</th>
-                                <th class="col-md-1" id="tax_${value.product_id}">${tax_value}(${tax_rate})</th>
-                                <th id="subTotal_${value.product_id}">${sub_total}</th>
+                                <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${value.id},${value.warehouse_id})" class="form-control" ></th>
+                                <th class="col-md-1 text-right" id="discount_${value.product_id}">${discount}</th>
+                                <th class="col-md-1 text-right" id="tax_${value.product_id}">${tax_value}(${tax_rate})</th>
+                                <th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
                                 <th style="width: 30px !important; text-align: center;">
                                 <i class="fa fa-trash-o"
                                 style="opacity:0.5; filter:alpha(opacity=50);" 
