@@ -441,8 +441,6 @@
 
         });
 
-        // UPDATE SCRIPT
-
     </script>
 
     

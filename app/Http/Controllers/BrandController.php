@@ -38,15 +38,15 @@ class BrandController extends Controller
     public function store(Request $request)
     {
 
-        $this->validate($request, [
-            // 'code' => 'required',
-            'brand_name' => 'required',
-            'meta_title' => 'required',
-            'meta_keyword' => 'required',
-            'slug' => 'required',
-            'logo_description' => 'required',
-            'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        // $this->validate($request, [
+        //     // 'code' => 'required',
+        //     'brand_name' => 'required',
+        //     'meta_title' => 'required',
+        //     'meta_keyword' => 'required',
+        //     'slug' => 'required',
+        //     'logo_description' => 'required',
+        //     'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        // ]);
         if ($file = $request->file('logo')) {
             $path = 'brand/b';
             $fileName = $this->file($file, $path, 200, 95);

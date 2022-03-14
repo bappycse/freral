@@ -158,10 +158,11 @@
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="slug">Slug</label>
                             <input type="text" name="slug" id="slug" class="form-control validate" required>
+                            <div class="error-msg" id="slug_error"></div>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="description">Description</label>
-                            <textarea name="description" id="description" cols="30" rows="10"
+                            <label data-error="wrong" data-success="right" for="logo_description">Description</label>
+                            <textarea name="logo_description" id="logo_description" cols="30" rows="10"
                                 style="width: 565px; height:148px;"></textarea>
                         </div>
                         <div class="md-form mb-4">
@@ -258,6 +259,68 @@
             });
 
             new $.fn.dataTable.FixedHeader(table);
+        });
+
+        $("#brand_name").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+
+                    } else {
+
+                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                    }
+
+                }
+            });
+
+        });
+        $("#slug").keyup(function() {
+            var Text = $(this).val();
+            Text = Text.toLowerCase();
+            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'brands',
+                    colum_name: 'slug',
+                    colum_value: Text
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    console.log(res);
+                    if (res == 0) {
+                        $("#slug").val(Text);
+                        $("#slug_error").html(' ');
+                    } else {
+
+                        $("#slug_error").html('<b style="color:red;">' + Text +
+                            '</b> has already been used<br/>');
+                    }
+
+                }
+            });
+
         });
     </script>
 @endpush
