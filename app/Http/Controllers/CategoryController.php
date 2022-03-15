@@ -60,13 +60,19 @@ class CategoryController extends Controller
         if ($file = $request->file('cover_photo')) {
             $path = 'category/c';
             $coverName = $this->file($file, $path, 360, 400);
+        }else{
+            $coverName ='';
         }
         
        // Banner Photo
         if ($file = $request->file('banner_photo')) {
             $path = 'category/b';
             $bannerName = $this->file($file, $path, 1550, 400);
+        }else{
+            $bannerName='';
         }
+
+
         if($request->meta_title!=''){
             $meta_title=$request->meta_title;
         }else{

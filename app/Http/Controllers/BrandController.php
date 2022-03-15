@@ -50,6 +50,8 @@ class BrandController extends Controller
         if ($file = $request->file('logo')) {
             $path = 'brand/b';
             $fileName = $this->file($file, $path, 200, 95);
+        }else{
+            $fileName = '';
         }
         if($request->meta_title!=''){
             $meta_title=$request->meta_title;
