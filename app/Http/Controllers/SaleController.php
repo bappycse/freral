@@ -177,7 +177,7 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-        return $order_detail;
+       // return $order_detail;
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
