@@ -153,11 +153,7 @@ class CategoryController extends Controller
            // 'code' => 'required',
            'name' => 'required',
            'slug' => 'required',
-           'meta_title' => 'required',
-           'meta_keyword' => 'required',
-           'cover_photo_description' => 'required',
            'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-           'banner_photo_description' => 'required',
            'banner_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
