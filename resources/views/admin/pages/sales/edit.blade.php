@@ -813,13 +813,13 @@
                     var offer_start_date = Date.parse(result.offer_start_date);
                     var offer_end_date = Date.parse(result.offer_end_date);
 
-                    if (quantity >= tier_quantity_three) {
+                    if (quantity >= tier_quantity_three && tier_quantity_three>0) {
                         var sale_price = result.tier_price_three;
 
-                    } else if (quantity >= tier_quantity_two) {
+                    } else if (quantity >= tier_quantity_two && tier_quantity_two>0) {
                         var sale_price = result.tier_price_two;
 
-                    } else if (quantity >= tier_quantity_one) {
+                    } else if (quantity >= tier_quantity_one && tier_quantity_one>0) {
                         var sale_price = result.tier_price_one;
 
                     } else {
