@@ -200,7 +200,6 @@ class SaleController extends Controller
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.quantity', '>', 0)->first();
             if ($product_details) {
-            
                 $update_cart_product_list[] = array(
                     "product_id" => $item->product_id,
                     "warehouse_id" => $item->warehouse_id,
@@ -230,7 +229,7 @@ class SaleController extends Controller
                 $request->session()->put('update_cart_product_list', $update_cart_product_list);
             }
         }
-        //return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
 
     public function update_search_product_details(Request $request)
