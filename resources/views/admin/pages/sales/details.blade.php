@@ -18,13 +18,16 @@
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-file"></i>
-                @php
-                    $extrastr = $order_detail->id;
-                    if (strlen($order_detail->id) < 6) {
-                        $extrastr = substr('000000', 0, floor(6 - strlen($order_detail->id)));
-                    }
-                @endphp
-                ORD-{{ date('Ymd', strtotime($order_detail->order_date)) . '-' . $extrastr . $order_detail->id }}
+                @if ($order_detail)
+                    @php
+                        $extrastr = $order_detail->id;
+                        if (strlen($order_detail->id) < 6) {
+                            $extrastr = substr('000000', 0, floor(6 - strlen($order_detail->id)));
+                        }
+                    @endphp
+                    ORD-{{ date('Ymd', strtotime($order_detail->order_date)) . '-' . $extrastr . $order_detail->id }}
+                @endif
+
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -79,7 +82,7 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                             <div class="col-xs-10">
-                                <h2 class="">{{ $order_detail->name }}</h2>
+                                <h2 class="">{{ $order_detail->name ? $order_detail->name : '' }}</h2>
                                 {{ $order_detail->area ? $order_detail->area->name : '(Area)' }}<br>{{ $order_detail->district ? $order_detail->district->district_name : '(District)' }}<br>
                                 {{ $order_detail->country ? $order_detail->country->name : '(Country)' }}<p></p>Tel:
                                 {{ $order_detail->phone }}<br>Email:
@@ -194,7 +197,7 @@
                                 @php
                                     $grand_total = null;
                                 @endphp
-                                @foreach ($order_detail->order_items as $details)
+                                @forelse ($order_detail->order_items as $details)
                                     <tr>
                                         <td style="text-align:center; width:40px; vertical-align:middle;">
                                             {{ $loop->iteration }}</td>
@@ -216,7 +219,16 @@
                                             {{ $sub_total }}
                                         </td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                @endforelse
 
                             </tbody>
                             <tfoot>
@@ -230,21 +242,18 @@
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                                     <td style="text-align:right; padding-right:10px;">
-                                        <small>({{ $order_detail->order_items[0]->discount }})
+                                        <small>({{ $order_detail->discounts }})
                                         </small>
-                                        @php
-                                            $discount = $order_detail->order_items[0]->discount;
-                                        @endphp
-                                        {{ $discount }}
+
                                     </td>
                                 </tr>
                                 <tr>
                                     <td colspan="5" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
                                     <td style="text-align:right; padding-right:10px;">
                                         @php
-                                            $tax = $order_detail->order_items[0]->item_tax;
+                                            
                                         @endphp
-                                        {{ $tax }}
+                                        {{ $tax = $order_detail->taxes_value }}
                                     </td>
                                 </tr>
                                 <tr>
@@ -261,7 +270,7 @@
                                     </td>
                                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                         @php
-                                            $total = $grand_total + $shipping + $tax - $discount;
+                                            $total = $grand_total + $shipping + $tax - $order_detail->discounts;
                                         @endphp
                                         {{ $total }}
 
@@ -316,7 +325,8 @@
                                 <input type="hidden" name="return" value="">
                                 <input type="hidden" name="cancel_return" value="">
                                 <input type="hidden" name="notify_url" value=">
-                                                        <input type=" hidden" name="custom" value="SALE6010__2389.4__0">
+                                                                    <input type=" hidden" name="custom"
+                                    value="SALE6010__2389.4__0">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Paypal</button>
                             </form>

@@ -177,7 +177,14 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-        return view('admin.pages.sales.details', compact('order_detail'));
+        if ( $order_detail->order_items->isEmpty()) {
+            return back()->with('info', 'Order Item Not Found !!!');
+        } else {
+            return view('admin.pages.sales.details', compact('order_detail'));
+           
+        }
+        
+        
     }
 
     public function edit(Request $request, $id)

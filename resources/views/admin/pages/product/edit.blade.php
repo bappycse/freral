@@ -4,12 +4,10 @@
     Update Products
 @endsection
 @push('styles')
-
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
-
 @endpush
 @section('content')
     <div class="box-header">
@@ -115,7 +113,6 @@
                                     {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
                                     @forelse($category->subcategories as $subcategory)
-
                                         <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
                                         </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
@@ -146,7 +143,8 @@
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
-                                        {{ $product->brand_id ? $brand->id : 'selected' }}>{{ $brand->brand_name }}
+                                        {{ $product->brand_id = $brand->id ? $brand->id : 'selected' }}>
+                                        {{ $brand->brand_name }}
                                     </option>
                                 @empty
                                 @endforelse
@@ -429,11 +427,14 @@
                             <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                             <label for="meta_title">Meta Title</label>
-                            <input class="form-control" type="text" name="meta_title" id="meta_title" value="{{ $product->meta_title }}">
+                            <input class="form-control" type="text" name="meta_title" id="meta_title"
+                                value="{{ $product->meta_title }}">
                             <label for="meta_keyword">Meta Keyword</label>
-                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword" value="{{ $product->meta_keyword }}">
+                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword"
+                                value="{{ $product->meta_keyword }}">
                             <label for="meta_description">Meta Description</label>
-                            <input class="form-control" type="text" name="meta_description" id="meta_description" value="{{ $product->meta_description }}">
+                            <input class="form-control" type="text" name="meta_description" id="meta_description"
+                                value="{{ $product->meta_description }}">
 
                             <div class="checkbox">
                                 <label><input type="checkbox" name="hide_pos" id="hide_pos"
@@ -464,8 +465,7 @@
                             </div>
                             <div>
                                 @forelse ($product->productImages as $item)
-                                    <a href="{{ @App::make('url')->to('/') . $item->image }}"
-                                        data-toggle="lightbox">
+                                    <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
                                         <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
                                             style="width:50px; height:50px;">
                                     </a>
@@ -479,14 +479,11 @@
                         </div>
                         <div class="col-md-6">
                             <label for="method">Description</label>
-                            <textarea name="description" id="description" cols="30"
-                                rows="10">{!! $product->description !!}</textarea>
+                            <textarea name="description" id="description" cols="30" rows="10">{!! $product->description !!}</textarea>
                             <label for="short_description">Short Description</label>
-                            <textarea name="short_description" id="short_description" cols="30"
-                                rows="10">{!! $product->short_description !!}</textarea>
+                            <textarea name="short_description" id="short_description" cols="30" rows="10">{!! $product->short_description !!}</textarea>
                             <label for="specifications">Specifications</label>
-                            <textarea name="specifications" id="specifications" cols="30"
-                                rows="10">{!! $product->specifications !!}</textarea>
+                            <textarea name="specifications" id="specifications" cols="30" rows="10">{!! $product->specifications !!}</textarea>
                             <label for="warning">Warning</label>
                             <textarea name="warning" id="warning" cols="30" rows="10">{!! $product->warning !!}</textarea>
                         </div>
@@ -503,7 +500,6 @@
 
 
 @push('scripts')
-
     <!-- Include SmartWizard JavaScript source -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
@@ -910,6 +906,4 @@
             });
         });
     </script>
-
-
 @endpush
