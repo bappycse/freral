@@ -177,6 +177,7 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        return $order_detail;
         return view('admin.pages.sales.details', compact('order_detail'));
     }
 
@@ -198,37 +199,38 @@ class SaleController extends Controller
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.quantity', '>', 0)->first();
+            {{$product_details}}
+            
+            // $update_cart_product_list[] = array(
+            //     "product_id" => $item->product_id,
+            //     "warehouse_id" => $item->warehouse_id,
+            //     "brand_id" => $item->brand_id,
+            //     "product_size_id" => $item->product_size_id,
+            //     "product_color_id" => $item->product_color_id,
+            //     "name" => $item->product_name,
+            //     "sku" => $item->product_sku,
+            //     "product_type" => $item->product_type,
 
-            $update_cart_product_list[] = array(
-                "product_id" => $item->product_id,
-                "warehouse_id" => $item->warehouse_id,
-                "brand_id" => $item->brand_id,
-                "product_size_id" => $item->product_size_id,
-                "product_color_id" => $item->product_color_id,
-                "name" => $item->product_name,
-                "sku" => $item->product_sku,
-                "product_type" => $item->product_type,
+            //     "cost_price" => $item->cost_price,
+            //     "price" => $item->unit_price,
+            //     "sale_price" => $item->price,
+            //     "unit_discount" =>  $item->unit_discount,
+            //     "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
 
-                "cost_price" => $item->cost_price,
-                "price" => $item->unit_price,
-                "sale_price" => $item->price,
-                "unit_discount" =>  $item->unit_discount,
-                "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
+            //     "quantity" => $product_details->quantity,
+            //     "sale_quantity" => $item->quantity,
 
-                "quantity" => $product_details->quantity,
-                "sale_quantity" => $item->quantity,
+            //     "tax_rate" => $item->tax_rate,
+            //     "offer_start_date" => $item->offer_start_date,
+            //     "offer_end_date" => $item->offer_end_date,
 
-                "tax_rate" => $item->tax_rate,
-                "offer_start_date" => $item->offer_start_date,
-                "offer_end_date" => $item->offer_end_date,
+            //     "customer_id" => $product_orders->customer_id,
+            // );
 
-                "customer_id" => $product_orders->customer_id,
-            );
-
-            $request->session()->put('update_cart_product_list', $update_cart_product_list);
+            // $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
-
-        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
+        exit;
+        //return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
 
     public function update_search_product_details(Request $request)
