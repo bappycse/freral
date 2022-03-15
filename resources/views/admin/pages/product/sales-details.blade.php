@@ -80,7 +80,11 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                @php
+                                    $i=1;
+                                @endphp
                                 @forelse ($data as $item)
+                                @if ($i==1)
                                     <tr>
                                         <td>{{ $item->product_name }}</td>
                                         <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
@@ -89,6 +93,11 @@
                                         <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}
                                         </td>
                                     </tr>
+                                    @php 
+                                        $i=2;
+                                    @endphp
+                                @endif
+                                    
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="4">Product Not Found!</th>
