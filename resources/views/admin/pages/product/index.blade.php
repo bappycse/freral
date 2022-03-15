@@ -145,7 +145,7 @@
                                                 $total_qty = 0;
                                             @endphp
                                             @forelse ($product->productPrices as $item)
-                                                <span>{{ $item->warehouse->name }}
+                                                <span>{{ ucfirst($item->warehouse->name) }}
                                                 </span>: <b>{{ $item->quantity }}
                                                 </b><br>
                                                 @php
