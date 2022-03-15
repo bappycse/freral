@@ -51,9 +51,6 @@ class CategoryController extends Controller
             // 'code' => 'required',
             'name' => 'required',
             'slug' => 'required',
-            'meta_title' => 'required',
-            'meta_keyword' => 'required',
-            'cover_photo_description' => 'required',
             'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'banner_photo_description' => 'required',
             'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -70,7 +67,17 @@ class CategoryController extends Controller
             $path = 'category/b';
             $bannerName = $this->file($file, $path, 1550, 400);
         }
+        if($request->meta_title!=''){
+            $meta_title=$request->meta_title;
+        }else{
+            $meta_title=$request->name;
+        }
 
+        if($request->meta_keyword!=''){
+            $meta_keyword=$request->meta_keyword;
+        }else{
+            $meta_keyword=$request->slug;
+        }
 		$catData = [
             'code' => $request->code,
             'name' => $request->name,
@@ -83,8 +90,8 @@ class CategoryController extends Controller
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id, 
 
-            'meta_title' => $request->meta_title, 
-            'meta_keyword' => $request->meta_keyword, 
+            'meta_title' => $meta_title, 
+            'meta_keyword' => $meta_keyword, 
             'meta_description' => $request->meta_description, 
             'status' =>1, 
         ];
