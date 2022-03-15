@@ -212,7 +212,7 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title <span
                                         style="color: red">*</span></label>
-                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" required>
+                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" >
                                     @error('meta_title')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -220,14 +220,14 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword <span
                                         style="color: red">*</span></label>
-                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" >
                                     @error('meta_keyword')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
-                                    <input type="text" name="meta_description" id="meta_description" class="form-control validate" required>
+                                    <input type="text" name="meta_description" id="meta_description" class="form-control validate" >
                                     @error('meta_description')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
