@@ -13,19 +13,19 @@ class CategoryController extends Controller
 
     function __construct()
     {
-         $this->middleware('permission:categories-list|categories-create|categories-edit|categories-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:categories-create', ['only' => ['create','store']]);
-         $this->middleware('permission:categories-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:categories-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:categories-list|categories-create|categories-edit|categories-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:categories-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:categories-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:categories-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
         $per_page = \Request::get('per_page') ?: 20;
 
-         $categories = Category::orderBy('name','ASC')->paginate($per_page);
-         $parent_categories = Category::whereNull('parent_id')->get();
+        $categories = Category::orderBy('name', 'ASC')->paginate($per_page);
+        $parent_categories = Category::whereNull('parent_id')->get();
 
-         return view('admin.pages.settings.category.index',compact('categories','parent_categories'));
+        return view('admin.pages.settings.category.index', compact('categories', 'parent_categories'));
     }
 
     /**
@@ -35,8 +35,6 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        
-        
     }
 
     /**
@@ -47,53 +45,53 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
-            // 'code' => 'required',
-            'name' => 'required',
-            'slug' => 'required',
-            'meta_title' => 'required',
-            'meta_keyword' => 'required',
-            'cover_photo_description' => 'required',
-            'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'banner_photo_description' => 'required',
-            'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        // $this->validate($request, [
+        //     // 'code' => 'required',
+        //     'name' => 'required',
+        //     'slug' => 'required',
+        //     'meta_title' => 'required',
+        //     'meta_keyword' => 'required',
+        //     'cover_photo_description' => 'required',
+        //     'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        //     'banner_photo_description' => 'required',
+        //     'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        // ]);
 
         // Cover Photo
         if ($file = $request->file('cover_photo')) {
             $path = 'category/c';
             $coverName = $this->file($file, $path, 360, 400);
         }
-        
-       // Banner Photo
+
+        // Banner Photo
         if ($file = $request->file('banner_photo')) {
             $path = 'category/b';
             $bannerName = $this->file($file, $path, 1550, 400);
         }
 
-		$catData = [
+        $catData = [
             'code' => $request->code,
             'name' => $request->name,
-            'slug' => $request->slug, 
+            'slug' => $request->slug,
 
-            'cover_photo_description' => $request->cover_photo_description,  
+            'cover_photo_description' => $request->cover_photo_description,
             'cover_photo' => $coverName,
-            'banner_photo_description' => $request->banner_photo_description,  
+            'banner_photo_description' => $request->banner_photo_description,
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
-            'parent_id' => $request->parent_id, 
+            'parent_id' => $request->parent_id,
 
-            'meta_title' => $request->meta_title, 
-            'meta_keyword' => $request->meta_keyword, 
-            'meta_description' => $request->meta_description, 
-            'status' =>1, 
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
+            'status' => 1,
         ];
-        
-		Category::create($catData);
+
+        Category::create($catData);
 
         return redirect(route('admin.categories.index'))->with('success', 'Category Insert Successfully');
 
-    //    return $catData;
+        //    return $catData;
         // return $request->all(); 
     }
 
@@ -105,9 +103,6 @@ class CategoryController extends Controller
      */
     public function show($id)
     {
-        
-       
-
     }
 
     /**
@@ -116,16 +111,17 @@ class CategoryController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Request $request) {
+    public function edit(Request $request)
+    {
 
         if ($request->ajax()) {
             $id = $request->id;
-		    $cat = Category::find($id);
+            $cat = Category::find($id);
             $parent_categories = Category::whereNull('parent_id')->get();
-            $view = view('admin.pages.settings.category.updateform', compact('cat','parent_categories'))->render();
+            $view = view('admin.pages.settings.category.updateform', compact('cat', 'parent_categories'))->render();
             return response()->json(['html' => $view]);
         }
-	}
+    }
 
     /**
      * Update the specified resource in storage.
@@ -137,20 +133,20 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-           // 'code' => 'required',
-           'name' => 'required',
-           'slug' => 'required',
-           'meta_title' => 'required',
-           'meta_keyword' => 'required',
-           'cover_photo_description' => 'required',
-           'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-           'banner_photo_description' => 'required',
-           'banner_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            // 'code' => 'required',
+            'name' => 'required',
+            'slug' => 'required',
+            'meta_title' => 'required',
+            'meta_keyword' => 'required',
+            'cover_photo_description' => 'required',
+            'cover_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'banner_photo_description' => 'required',
+            'banner_photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $coverName = '';
         $bannerName = '';
-	
+
         $oldData = Category::find($id);
 
         // Cover Photo
@@ -180,30 +176,29 @@ class CategoryController extends Controller
         }
 
 
-		$catData = [
+        $catData = [
             'code' => $request->code,
             'name' => $request->name,
-            'slug' => $request->slug, 
+            'slug' => $request->slug,
 
-            'cover_photo_description' => $request->cover_photo_description,  
+            'cover_photo_description' => $request->cover_photo_description,
             'cover_photo' => $coverName,
-            'banner_photo_description' => $request->banner_photo_description,  
+            'banner_photo_description' => $request->banner_photo_description,
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
-            'parent_id' => $request->parent_id, 
-            
-            'meta_title' => $request->meta_title, 
-            'meta_keyword' => $request->meta_keyword, 
-            'meta_description' => $request->meta_description, 
+            'parent_id' => $request->parent_id,
 
-            'status' =>1, 
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
+
+            'status' => 1,
         ];
 
         //return $catData;
         Category::where('id', $id)->update($catData);
 
         return redirect(route('admin.categories.index'))->with('info', 'Update Successfully');
-
     }
 
     /**
@@ -214,31 +209,30 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-		// $cat = Category::find($id);
-		// if ($cat->cover_photo) {
-		// 	Storage::delete('public' . $cat->cover_photo);
-		// }
+        // $cat = Category::find($id);
+        // if ($cat->cover_photo) {
+        // 	Storage::delete('public' . $cat->cover_photo);
+        // }
         Category::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
-
     }
 
     public function special()
     {
-        $specials = Category::where('special',1)->get();
-        return view('admin.pages.settings.category.special',compact('specials'));
+        $specials = Category::where('special', 1)->get();
+        return view('admin.pages.settings.category.special', compact('specials'));
     }
 
     public function special_edit(Request $request)
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $special = Category::find($id);
+            $special = Category::find($id);
             $view = view('admin.pages.settings.category.updatespecial', compact('special'))->render();
             return response()->json(['html' => $view]);
         }
     }
-    
+
     public function special_update(Request $request, $id)
     {
         $fileName = '';
@@ -252,16 +246,15 @@ class CategoryController extends Controller
 
             $path = 'category/sc';
             $fileName = $this->file($file, $path, 152, 150);
-            
         } else {
             $fileName = $oldData->special_category_image;
         }
 
-		$catData = [
+        $catData = [
             'name' => $request->name,
             'special_category_image' => $fileName,
-            'special' => 1, 
-            'status' =>1, 
+            'special' => 1,
+            'status' => 1,
         ];
         // return $catData;
         Category::where('id', $id)->update($catData);
