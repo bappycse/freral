@@ -152,11 +152,13 @@
                             <input type="text" id="code" name="code" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="brand_name">Name</label>
+                            <label data-error="wrong" data-success="right" for="brand_name">Name <span
+                                        style="color: red">*</span></label>
                             <input type="text" name="brand_name" id="brand_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="slug">Slug</label>
+                            <label data-error="wrong" data-success="right" for="slug">Slug <span
+                                        style="color: red">*</span></label>
                             <input type="text" name="slug" id="slug" class="form-control validate" required>
                             <div class="error-msg" id="slug_error"></div>
                         </div>
@@ -171,14 +173,14 @@
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_title">Meta Title</label>
-                            <input type="text" name="meta_title" id="meta_title" class="form-control validate" required>
+                            <input type="text" name="meta_title" id="meta_title" class="form-control validate">
                             @error('meta_title')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword</label>
-                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" >
                             @error('meta_keyword')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -186,7 +188,7 @@
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
                             <input type="text" name="meta_description" id="meta_description" class="form-control validate"
-                                required>
+                                >
                             @error('meta_description')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
