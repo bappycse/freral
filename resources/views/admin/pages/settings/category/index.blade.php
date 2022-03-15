@@ -277,7 +277,7 @@
                                     <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
                                         Description</label>
                                     <input type="text" id="cover_photo_description" name="cover_photo_description"
-                                        class="form-control validate" required>
+                                        class="form-control validate">
                                 </div>
 
                                 <div class="md-form mb-4">
@@ -296,7 +296,7 @@
                                     <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo <span
                                         style="color: red">*</span></label>
                                     <input type="file" value="" id="banner_photo" name="banner_photo"
-                                        class="form-control validate" required>
+                                        class="form-control validate">
                                 </div>
 
                             </div>
