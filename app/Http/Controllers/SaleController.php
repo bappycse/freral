@@ -230,7 +230,7 @@ class SaleController extends Controller
                 $request->session()->put('update_cart_product_list', $update_cart_product_list);
             }
         }
-        //return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
+        return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
 
     public function update_search_product_details(Request $request)
