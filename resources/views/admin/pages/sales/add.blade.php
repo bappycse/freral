@@ -790,6 +790,7 @@
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     <th class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
                                     <th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></th>
                                     <th class="col-md-1">${unit_price}</th>
@@ -800,6 +801,8 @@
                                     <th id="subTotal_${response.product_id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
 =======
+=======
+>>>>>>> a80c8b7e9b61c7be7fecae7d43aa87d08348ebba
                                     <td class="col-md-4">${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></td>
                                     <td class="col-md-2"><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></td>
                                     <td class="col-md-1 text-right">${unit_price}</td>
@@ -809,7 +812,10 @@
                                     <td class="col-md-1 text-right" id="tax_${response.product_id}">${tax_value}(${tax_rate})</td>
                                     <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
                                     <td style="width: 30px !important; text-align: center;">
+<<<<<<< HEAD
 >>>>>>> 320768317c9d4d120e310506d4934ee2121f82ef
+=======
+>>>>>>> a80c8b7e9b61c7be7fecae7d43aa87d08348ebba
                                     <i class="fa fa-trash-o"
                                     style="opacity:0.5; filter:alpha(opacity=50);" 
                                     onClick="removeRow(${response.product_id})"><i>
