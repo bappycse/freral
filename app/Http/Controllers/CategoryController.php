@@ -47,14 +47,14 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $this->validate($request, [
-            // 'code' => 'required',
-            'name' => 'required',
-            'slug' => 'required',
-            'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'banner_photo_description' => 'required',
-            'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+        // $this->validate($request, [
+        //     // 'code' => 'required',
+        //     'name' => 'required',
+        //     'slug' => 'required',
+        //     'cover_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        //     'banner_photo_description' => 'required',
+        //     'banner_photo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        // ]);
 
         // Cover Photo
         if ($file = $request->file('cover_photo')) {
