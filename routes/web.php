@@ -39,23 +39,13 @@ use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
 
 Route::get('/', function () {
-    return view('welcome');
+    // return view('welcome');
+    return redirect()->route('login');
 });
-Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
-
+// Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
 Route::get('/pos-sales', function () {
     return view('admin.pages.pos.pos_sales');
