@@ -152,11 +152,13 @@
                             <input type="text" id="code" name="code" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="brand_name">Name</label>
+                            <label data-error="wrong" data-success="right" for="brand_name">Name <span
+                                        style="color: red">*</span></label>
                             <input type="text" name="brand_name" id="brand_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="slug">Slug</label>
+                            <label data-error="wrong" data-success="right" for="slug">Slug <span
+                                        style="color: red">*</span></label>
                             <input type="text" name="slug" id="slug" class="form-control validate" required>
                             <div class="error-msg" id="slug_error"></div>
                         </div>
