@@ -200,7 +200,6 @@ class SaleController extends Controller
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.quantity', '>', 0)->first();
             if ($product_details) {
-            
                 $update_cart_product_list[] = array(
                     "product_id" => $item->product_id,
                     "warehouse_id" => $item->warehouse_id,
