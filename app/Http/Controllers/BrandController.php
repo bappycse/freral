@@ -51,6 +51,17 @@ class BrandController extends Controller
             $path = 'brand/b';
             $fileName = $this->file($file, $path, 200, 95);
         }
+        if($request->meta_title!=''){
+            $meta_title=$request->meta_title;
+        }else{
+            $meta_title=$request->brand_name;
+        }
+
+        if($request->meta_keyword!=''){
+            $meta_keyword=$request->meta_keyword;
+        }else{
+            $meta_keyword=$request->brand_name;
+        }
 
 		$brandData = [
             'code' => $request->code,
@@ -58,8 +69,8 @@ class BrandController extends Controller
             'slug' => $request->slug, 
             'logo_description' => $request->logo_description,  
             'logo' => $fileName,
-            'meta_title' => $request->meta_title,
-            'meta_keyword' => $request->meta_keyword,
+            'meta_title' => $meta_title,
+            'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
         ];
 		Brand::create($brandData);
