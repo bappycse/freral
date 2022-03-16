@@ -69,7 +69,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div id="DOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                        <table id="DOData" class="table table-bordered table-hover table-striped table-condensed dataTable"
+                        <table id="example" class="table table-bordered table-hover table-striped table-condensed dataTable"
                             aria-describedby="DOData_info">
                             <thead>
                                 <tr role="row">
@@ -239,5 +239,15 @@ aria-hidden="true">
                     alert("server not responding....");
                 })
         }
+        
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+            new $.fn.dataTable.FixedHeader(table);
+        });
+
     </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush
