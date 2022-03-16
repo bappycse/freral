@@ -212,7 +212,7 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title <span
                                         style="color: red">*</span></label>
-                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" required>
+                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" >
                                     @error('meta_title')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -220,14 +220,14 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword <span
                                         style="color: red">*</span></label>
-                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" >
                                     @error('meta_keyword')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
-                                    <input type="text" name="meta_description" id="meta_description" class="form-control validate" required>
+                                    <input type="text" name="meta_description" id="meta_description" class="form-control validate" >
                                     @error('meta_description')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -277,14 +277,13 @@
                                     <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
                                         Description</label>
                                     <input type="text" id="cover_photo_description" name="cover_photo_description"
-                                        class="form-control validate" required>
+                                        class="form-control validate">
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo <span
-                                        style="color: red">*</span></label>
+                                    <label data-error="wrong" data-success="right" for="cover_photo">Cover Photo </label>
                                     <input type="file" value="" id="cover_photo" name="cover_photo"
-                                        class="form-control validate" required>
+                                        class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="banner_photo_description">Banner
@@ -293,10 +292,9 @@
                                         class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo <span
-                                        style="color: red">*</span></label>
+                                    <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo </label>
                                     <input type="file" value="" id="banner_photo" name="banner_photo"
-                                        class="form-control validate" required>
+                                        class="form-control validate">
                                 </div>
 
                             </div>

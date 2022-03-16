@@ -635,14 +635,16 @@ class SaleController extends Controller
        
         $productOrder = ProductOrder::find($id);
         $productOrder->update($product_order);
-        $productOrder->order_items()->delete();
 
         $order_details = ProductOrder::with('order_items')->find($id);
+
+        $productOrder->order_items()->forcedelete();
+
         foreach ($order_details->order_items as $item) {
-            // return  $item['product_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['quantity']);
+            // return  $item->product_id;
+            ProductPrice::where('product_id', $item->product_id)
+                ->where('warehouse_id', $item->warehouse_id)
+                ->increment('quantity', $item->quantity);
         }
 
         $productOrder->order_items()->createMany($product_items);
@@ -651,7 +653,7 @@ class SaleController extends Controller
             // return  $item['product_id'];
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
+                ->decrement('quantity', $item['quantity']);
         }
 
         $request->session()->forget('update_cart_product_list');
@@ -777,7 +779,7 @@ class SaleController extends Controller
 
         $product_id = $request->product_id;
 
-        $data = ProductOrderItem::with(['product' => function ($query) {
+    $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
         }])->where('product_id', $product_id)
             ->withFilters(

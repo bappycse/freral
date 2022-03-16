@@ -539,12 +539,12 @@ class ProductController extends Controller
             $product_model->categories()->attach($data['categories']);
         }
 
-        $product_model->productPrices()->delete();
+        $product_model->productPrices()->forcedelete();
         $product_model->productPrices()->createMany($data['prices']);
 
         if ($data['images'] != []) {
 
-            $product_model->productImages()->delete();
+            $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
         }
 
@@ -607,7 +607,9 @@ class ProductController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->first();
+            ->where('product_prices.quantity', '>', 0)
+            ->where('product_prices.deleted_at', NULL)
+            ->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');

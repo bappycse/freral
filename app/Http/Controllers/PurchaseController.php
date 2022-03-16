@@ -397,7 +397,6 @@ class PurchaseController extends Controller
         $product_details = Product::where('id', $product_id)->first();
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
-
             if (!$purchase_warehouse_supplier) {
                 $purchase_warehouse_suppliers = array(
 
@@ -409,7 +408,7 @@ class PurchaseController extends Controller
             }
             $cart_list = $request->session()->get('cart_purchase_list');
             if (!$cart_list) {
-
+				
                 $cart_purchase_list[] = array(
                     "product_id" => $product_details->id,
                     "brand_id" => $product_details->brand_id,
@@ -423,7 +422,6 @@ class PurchaseController extends Controller
                     "price" => $product_details->cost_price,
                     "quantity" => 1
                 );
-
                 $request->session()->put('cart_purchase_list', $cart_purchase_list);
             } else {
 
