@@ -71,7 +71,7 @@ Order List
             </p>
             @include('admin.alert_message')
             <div id="DOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-               <table class="table table-bordered table-hover table-striped table-condensed">
+               <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                   <thead>
                      <tr role="row">
                         <th> SL </th>
@@ -215,5 +215,14 @@ Order List
                alert("server not responding....");
            })
    }
-</script>
+   $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+            new $.fn.dataTable.FixedHeader(table);
+        });
+
+    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

@@ -44,6 +44,7 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
+                                    <th>SL</th>
                                     <th>Image</th>
                                     <th>Title</th>
                                     <th>Url</th>
@@ -54,6 +55,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($blogs as $blog)
                                     <tr>
+                                        <td>{{ $loop->iteration }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $blog->image }}"

@@ -48,6 +48,7 @@ Pos Sales
                 <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                     <thead>
                         <tr role="row">
+                            <th>SL</th>
                             <th class="sorting_asc" aria-label="Name: activate to sort column ascending">
                                 Group Name
                             </th>
@@ -60,6 +61,7 @@ Pos Sales
                     <tbody role="alert" aria-live="polite" aria-relevant="all">
                         @forelse ($customer_groups as $customer_group)
                             <tr class="odd">
+                                <td>{{ $loop->iteration }}</td>
                                 <td class=" sorting_1">{{ $customer_group->name }}</td>
                                 <td class="">{{ $customer_group->percent }}</td>
                                 <td class="">
@@ -197,7 +199,7 @@ Pos Sales
             responsive: true
         });
 
-        new $.fn.dataTable.FixedHeader(table);
     });
 </script>
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

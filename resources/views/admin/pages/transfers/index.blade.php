@@ -61,6 +61,7 @@
                                 aria-describedby="TOData_info">
                                 <thead>
                                     <tr class="active" role="row">
+                                        <th>SL</th>
                                         <th style="width: 145px;">Transfer ID</th>
                                         <th style="width: 145px;">Date</th>
                                         <th style="width: 153px;">Reference No</th>
@@ -76,6 +77,7 @@
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
                                         <tr class="transfer_link" id="1741">
+                                            <td> {{ $loop->iteration }}</td>
                                             <td class="text-center">
                                                 @php
                                                     $extrastr = $transfer->id;
@@ -309,3 +311,15 @@
         </div>
     </div>
 @endsection
+@push('scripts')
+
+    <script>
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
+    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+@endpush
