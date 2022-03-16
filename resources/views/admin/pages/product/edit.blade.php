@@ -385,7 +385,7 @@
                                 <div class="col-md-6">
                                     <label for="product_created_date">Product Created Date</label>
                                     <input class="form-control" type="date" name="product_created_date"
-                                        value="{{ $product->product_created_date }}" id="product_created_date" required>
+                                        value="{{ $product->product_created_date }}" id="product_created_date">
                                     <div class="error-msg" id="product_created_date_error"></div>
 
                                     <label for="visibility">Visibility</label>
@@ -402,7 +402,7 @@
                                 <div class="col-md-6">
                                     <label for="product_exp_date">Product Expired Date</label>
                                     <input class="form-control" type="date" name="product_exp_date"
-                                        value="{{ $product->product_exp_date }}" id="product_exp_date" required>
+                                        value="{{ $product->product_exp_date }}" id="product_exp_date">
                                     <div class="error-msg" id="product_exp_date_error"></div>
 
                                     <label for="group_display_type">Group Display Type</label>
@@ -514,18 +514,8 @@
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
 
-                    if ($('#product_created_date').val() == "") {
-                        $("#product_created_date_error").html(
-                            '<b style="color:red;">Manufacture date is required</b><br/>');
-                        return false;
-                    } else if ($('#product_exp_date').val() == "") {
-                        $("#product_exp_date_error").html(
-                            '<b style="color:red;">Expired date is required</b><br/>');
-                        return false;
-                    } else {
-                        $('#step-4 form').submit();
-                    }
-
+                    $('#step-4 form').submit();
+                    
 
                 });
             var btnCancel = $('<button></button>').text('Cancel')

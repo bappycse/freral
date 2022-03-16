@@ -22,7 +22,7 @@
             <input type="hidden" name="purchase_cost[]" value="{{ $item['purchase_cost'] }}">
         </th>
         <th class="col-md-1 text-center">
-            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" onClick="count_return_total({{ $item['product_id'] }})"  value="{{ $item['quantity'] }}" min="1" max="" 
+            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" onClick="count_return_total({{ $item['product_id'] }})"  value="{{ $item['quantity'] }}" min="1" max="{{ $item['old_qty'] }}" 
                 class="form-control">
         </th>
         <th class="text-right"  id="subTotal_{{ $item['product_id'] }}">
