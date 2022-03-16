@@ -28,6 +28,7 @@ class PurchaseReturnController extends Controller
         $column_name = $request->column_name;
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
+            ->orderBy('id', 'DESC')
             ->WithFilters($request->keyword, $request->column_name)
             ->paginate($per_page)
             ->withPath('purchase-return?keyword=' . $request->keyword . '&column_name=' . $request->column_name);

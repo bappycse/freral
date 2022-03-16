@@ -40,6 +40,7 @@ class GroupProductController extends Controller
         $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
+        ->orderBy('id', 'DESC')
         ->where('product_type', 2)
         ->withFilters($request->keyword)
         ->paginate($per_page)

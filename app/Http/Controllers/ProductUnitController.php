@@ -17,7 +17,7 @@ class ProductUnitController extends Controller
     }
     public function index()
     {
-        $units = ProductUnit::all();
+        $units = ProductUnit::orderBy('id', 'DESC')->get();
         return view('admin.pages.settings.units.index', compact('units'));
     }
 

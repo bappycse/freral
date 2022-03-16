@@ -23,7 +23,7 @@ class BrandController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 20;
 
-        $brands = Brand::orderBy('brand_name', 'ASC')->paginate($per_page);
+        $brands = Brand::orderBy('id', 'DESC')->paginate($per_page);
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 

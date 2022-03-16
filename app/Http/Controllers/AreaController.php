@@ -22,7 +22,7 @@ class AreaController extends Controller
         $keyword = $request->keyword;
         $district_id = $request->district_id;
 
-        $areas = Area::orderby('id', 'DESC')
+        $areas = Area::orderBy('id', 'DESC')
             ->withFilters($request->keyword,$request->district_id)
             ->paginate($per_page)
             ->withPath('areas?keyword=' . $request->keyword);

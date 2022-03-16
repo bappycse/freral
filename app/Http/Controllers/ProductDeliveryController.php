@@ -28,7 +28,7 @@ class ProductDeliveryController extends Controller
 
     public function index()
     {
-        $delivery = ProductDelivery::with('product_order', 'user')->get();
+        $delivery = ProductDelivery::orderBy('id', 'DESC')->with('product_order', 'user')->get();
         return view('admin.pages.delivery.index', compact('delivery'));
     }
 

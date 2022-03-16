@@ -17,7 +17,7 @@ class ExpenseCategoryController extends Controller
     }
     public function index()
     {
-        $expensecat = ExpenseCategory::all();
+        $expensecat = ExpenseCategory::orderBy('id', 'DESC')->get();
         return view('admin.pages.settings.expensecategory.index', compact('expensecat'));
     }
 

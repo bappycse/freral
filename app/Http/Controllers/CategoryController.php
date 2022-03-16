@@ -22,7 +22,7 @@ class CategoryController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 20;
 
-        $categories = Category::orderBy('name', 'ASC')->paginate($per_page);
+        $categories = Category::orderBy('id', 'DESC')->paginate($per_page);
         $parent_categories = Category::whereNull('parent_id')->get();
 
         return view('admin.pages.settings.category.index', compact('categories', 'parent_categories'));

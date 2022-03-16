@@ -19,7 +19,7 @@ class IncomeController extends Controller
     }
     public function index()
     {
-        $incomeItems = ChartItem::where('item_for', 'Revenue')->get();
+        $incomeItems = ChartItem::orderBy('id', 'DESC')->where('item_for', 'Revenue')->get();
         $warehouses = Warehouse::all();
         return view('admin.pages.accounts.income', compact('incomeItems','warehouses'));
     }
