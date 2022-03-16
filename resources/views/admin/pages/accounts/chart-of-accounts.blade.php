@@ -120,7 +120,7 @@
                         <div class="col-md-6">
                             <div class="table-responsive">
                                 <h3><strong>List of Expense Accounts</strong></h3>
-                                <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                                <table id="" class="table table-bordered table-hover table-striped reports-table">
                                     <thead>
                                         <tr>
                                             <th style="width:50px;">Sl</th>
