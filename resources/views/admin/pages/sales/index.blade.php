@@ -138,6 +138,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tbody">
+                                   
                                     @forelse ($orders as $item)
                                         <tr class="invoice_link renull" id="6456" data-return-id="null">
                                             <td>{{ $loop->iteration }}</td>
@@ -164,7 +165,7 @@
                                                 <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
-                                            <td>{{ $item->warehouse->name }}</td>
+                                            <td>{{ ucfirst($item->warehouse->name) }}</td>
                                             <td>
                                                 <div class="text-center">
                                                     <span class="row_status label label-success">
@@ -176,7 +177,8 @@
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td>{{ $item->order_items[0]->quantity }}</td>
+                                           
+                                            <td></td>
                                             <td>
                                                 <div class="text-right">{{ $item->grand_total }}</div>
                                             </td>
