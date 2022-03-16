@@ -786,7 +786,7 @@ class SaleController extends Controller
 
         $product_id = $request->product_id;
 
-        $data = ProductOrderItem::with(['product' => function ($query) {
+    $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
         }])->where('product_id', $product_id)
             ->withFilters(

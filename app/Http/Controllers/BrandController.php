@@ -11,19 +11,19 @@ use App\Helper\File;
 class BrandController extends Controller
 {
     use File;
-    
+
     function __construct()
     {
-         $this->middleware('permission:brands-list|brands-create|brands-edit|brands-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:brands-create', ['only' => ['create','store']]);
-         $this->middleware('permission:brands-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:brands-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:brands-list|brands-create|brands-edit|brands-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:brands-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:brands-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:brands-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
         $per_page = \Request::get('per_page') ?: 20;
 
-        $brands = Brand::orderBy('brand_name','ASC')->paginate($per_page);
+        $brands = Brand::orderBy('brand_name', 'ASC')->paginate($per_page);
         return view('admin.pages.settings.brands.index', compact('brands'));
     }
 
@@ -65,19 +65,19 @@ class BrandController extends Controller
             $meta_keyword=$request->brand_name;
         }
 
-		$brandData = [
+        $brandData = [
             'code' => $request->code,
             'brand_name' => $request->brand_name,
-            'slug' => $request->slug, 
-            'logo_description' => $request->logo_description,  
+            'slug' => $request->slug,
+            'logo_description' => $request->logo_description,
             'logo' => $fileName,
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
         ];
-		Brand::create($brandData);
+        Brand::create($brandData);
 
-        return redirect()->route('admin.brands.index')->with('success','Brand Created successfully!');
+        return redirect()->route('admin.brands.index')->with('success', 'Brand Created successfully!');
 
         // return $brandData;
         // return $request->all();
@@ -89,17 +89,18 @@ class BrandController extends Controller
         //
     }
 
-    
-    public function edit(Request $request) {
+
+    public function edit(Request $request)
+    {
 
         if ($request->ajax()) {
             $id = $request->id;
-		    $brand = Brand::find($id);
+            $brand = Brand::find($id);
             $view = view('admin.pages.settings.brands.updateform', compact('brand'))->render();
             return response()->json(['html' => $view]);
         }
-	}
-    
+    }
+
 
     public function update(Request $request, $id)
     {
@@ -126,14 +127,14 @@ class BrandController extends Controller
         } else {
             $fileName = $oldData->logo;
         }
-        
-        
-        
-		$brandData = [
+
+
+
+        $brandData = [
             'code' => $request->code,
             'brand_name' => $request->brand_name,
-            'slug' => $request->slug, 
-            'logo_description' => $request->logo_description,  
+            'slug' => $request->slug,
+            'logo_description' => $request->logo_description,
             'logo' => $fileName,
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
@@ -143,14 +144,13 @@ class BrandController extends Controller
         // return $brandData;
         Brand::where('id', $id)->update($brandData);
 
-        return redirect()->route('admin.brands.index')->with('info','Brand Updated successfully!');
+        return redirect()->route('admin.brands.index')->with('info', 'Brand Updated successfully!');
     }
 
-    
+
     public function destroy($id)
     {
         Brand::destroy($id);
-        return redirect()->back()->with('error','Brand Deleted successfully!');
-
+        return redirect()->back()->with('error', 'Brand Deleted successfully!');
     }
 }

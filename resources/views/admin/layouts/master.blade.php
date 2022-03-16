@@ -89,7 +89,7 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
 	@stack('select2_scripts')
-    {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script> --}}
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
