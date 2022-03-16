@@ -215,7 +215,7 @@
                                         </td>
                                         <td style="width: 100px; text-align:center; vertical-align:middle;">
                                             {{ $details->quantity }}</td>
-                                        <td>{{ $details->unit_price }}</td>
+                                        <td style="text-align:center">{{ $details->unit_price }}</td>
                                         <td style="text-align:right; width:120px; padding-right:10px;">
                                             {{ $details->price }} </td>
                                         <td style="text-align:right; width:120px; padding-right:10px;">
