@@ -177,6 +177,7 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        
         if ( $order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
         } else {
@@ -203,9 +204,8 @@ class SaleController extends Controller
         foreach ($product_orders->order_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)
-                ->where('product_prices.quantity', '>', 0)->first();
-
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
+            
             $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
                 "warehouse_id" => $item->warehouse_id,
