@@ -197,7 +197,6 @@ aria-hidden="true">
                 responsive: true
             });
 
-            new $.fn.dataTable.FixedHeader(table);
         });
     </script>
 

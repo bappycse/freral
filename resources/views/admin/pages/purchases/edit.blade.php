@@ -46,7 +46,7 @@
                                         <label for="reference_no">Reference No</label>
                                         <input type="text" name="reference_no"
                                             value="{{ $product_details->reference_no }}" class="form-control input-tip"
-                                            id="reference_no" required>
+                                            id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror

@@ -60,11 +60,11 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                       SL
                                     </th>
                                     <th>Name</th>
                                     <th>Email Address</th>
@@ -76,17 +76,7 @@
                                 @foreach ($users as $user)
                                     <tr>
                                         <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false">
-                                                    <input class="checkbox multi-select input-xs" type="checkbox"
-                                                        name="val[]" value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    </ins>
-                                                </div>
-                                            </div>
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class="">{{ $user->name }}</td>
                                         <td class="">{{ $user->email }}</td>
@@ -239,5 +229,14 @@
                     alert("server not responding....");
                 })
         }
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
     </script>
+    
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

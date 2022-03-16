@@ -167,7 +167,7 @@
                 responsive: true
             });
 
-            // new $.fn.dataTable.FixedHeader(table);
+            
         });
     </script>
     <script>
