@@ -16,7 +16,7 @@ class CurrencyController extends Controller
     }
     public function index()
     {
-        $currency = Currency::all();
+        $currency = Currency::orderBy('id', 'DESC')->get();
         return view('admin.pages.settings.currency.index', compact('currency'));
     }
 
