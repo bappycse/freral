@@ -177,15 +177,12 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-        
-        if ( $order_detail->order_items->isEmpty()) {
+
+        if ($order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
         } else {
             return view('admin.pages.sales.details', compact('order_detail'));
-           
         }
-        
-        
     }
 
     public function edit(Request $request, $id)
@@ -205,7 +202,7 @@ class SaleController extends Controller
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
-            
+
             $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
                 "warehouse_id" => $item->warehouse_id,
@@ -309,7 +306,7 @@ class SaleController extends Controller
                             $sale_quantity = $request->sale_quantity;
                             $sale_price = $request->sale_price;
                         }
-                        
+
                         if ($type != 3) {
 
                             if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
@@ -330,7 +327,7 @@ class SaleController extends Controller
                             }
                         }
 
-                        
+
 
                         $update_cart_product_list_ar = array(
                             "product_id" => $product_details->product_id,
@@ -573,7 +570,6 @@ class SaleController extends Controller
             $unit_price += $product['price'];
             $item_Qty += $product['sale_quantity'];
             $without_discount_total_amount = $unit_price * $item_Qty;
-
         }
 
         // if ($request->hasfile('attachment')) {
@@ -615,6 +611,7 @@ class SaleController extends Controller
 
             'reference_no' => $request->reference_no,
             'total_amount' => $without_discount_total_amount,
+            'discounts' => $without_discount_total_amount - $sub_total,
             'sub_total' => $sub_total,
             'grand_total' => $grand_total,
             'shipping_charge' => $request->shipping_charge,
@@ -639,7 +636,7 @@ class SaleController extends Controller
         ];
 
 
-       
+
         $productOrder = ProductOrder::find($id);
         $productOrder->update($product_order);
 
@@ -786,7 +783,7 @@ class SaleController extends Controller
 
         $product_id = $request->product_id;
 
-    $data = ProductOrderItem::with(['product' => function ($query) {
+        $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
         }])->where('product_id', $product_id)
             ->withFilters(
