@@ -33,11 +33,11 @@ class SocialEventController extends Controller
     
     public function store(Request $request)
     {
-        $this->validate($request, [
-            'name' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'url' => 'required',
-        ]);
+        // $this->validate($request, [
+        //     'name' => 'required',
+        //     'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        //     'url' => 'required',
+        // ]);
 
         if( $file = $request->file('image') ) {
             $path = 'social_event/s';
@@ -71,11 +71,11 @@ class SocialEventController extends Controller
 
     public function update(Request $request, $id)
     {
-        $this->validate($request, [
-            'name' => 'required',
-            'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'url' => 'required',
-        ]);
+        // $this->validate($request, [
+        //     'name' => 'required',
+        //     'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        //     'url' => 'required',
+        // ]);
 
         $fileName = '';
 		$old_img = SocialEvent::find($id);

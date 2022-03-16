@@ -117,7 +117,7 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label for="image_1">Image</label>
-                                <input type="file" id="image_1" name="image" class="form-control">
+                                <input type="file" id="image_1" name="image" class="form-control" accept="image/png, image/gif, image/jpeg">
                             </div>
                             <div class="md-form mb-4">
                                 <label for="url1">Link</label>
