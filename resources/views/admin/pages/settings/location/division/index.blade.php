@@ -58,7 +58,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
 
@@ -193,6 +193,12 @@
                     alert("server not responding....");
                 })
         }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
     </script>
 @endpush
 

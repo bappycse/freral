@@ -260,7 +260,7 @@
                 responsive: true
             });
 
-            new $.fn.dataTable.FixedHeader(table);
+           
         });
 
         $("#brand_name").keyup(function() {

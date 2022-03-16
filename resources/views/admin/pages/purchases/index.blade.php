@@ -102,6 +102,7 @@
                                         <th> Date </th>
                                         <th> ID </th>
                                         <th> Reference No </th>
+                                        <th> Warehouse </th>
                                         <th> Supplier </th>
                                         <th> Purchase Status </th>
                                         <th> Grand Total </th>
@@ -134,6 +135,7 @@
                                                 PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
                                             </td>
                                             <td class="text-center">{{ $purchase->reference_no }} </td>
+                                            <td class="text-center">{{ ucfirst($purchase->warehouse->name )}} </td>
                                             <td class="">
                                                 <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
                                                 <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
