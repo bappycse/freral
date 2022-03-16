@@ -231,7 +231,6 @@
                                                 @if ($ii == 1)
                                                     <input type="checkbox" name="product_id[]" id="product"
                                                         value="{{ $item->id }}" checked>
-
                                                 @else
                                                     <input type="checkbox" name="product_id[]" id="product"
                                                         value="{{ $item->id }}">
@@ -347,7 +346,7 @@
                             <div class="col-md-6">
                                 <label for="product_created_date">Product Created Date</label>
                                 <input class="form-control" type="date" name="product_created_date"
-                                    id="product_created_date" value="{{ $product->product_created_date }}" required>
+                                    id="product_created_date" value="{{ $product->product_created_date }}">
                                 <span id="product_created_date_error"></span>
 
                                 <label for="visibility">Visibility</label>
@@ -363,7 +362,7 @@
                             <div class="col-md-6">
                                 <label for="product_exp_date">Product Expired Date</label>
                                 <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
-                                    value="{{ $product->product_exp_date }}" required>
+                                    value="{{ $product->product_exp_date }}">
                                 <span id="product_exp_date_error"></span>
 
                                 <label for="group_display_type">Group Display Type</label>
@@ -422,8 +421,7 @@
                         </div>
                         <div>
                             @forelse ($product->productImages as $item)
-                                <a href="{{ @App::make('url')->to('/') . $item->image }}"
-                                    data-toggle="lightbox">
+                                <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
                                     <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
                                         style="width:50px; height:50px;">
                                 </a>
@@ -438,11 +436,9 @@
                         <label for="method">Description</label>
                         <textarea name="description" id="description" cols="30" rows="10">{!! $product->description !!}</textarea>
                         <label for="short_description">Short Description</label>
-                        <textarea name="short_description" id="short_description" cols="30"
-                            rows="10">{!! $product->short_description !!}</textarea>
+                        <textarea name="short_description" id="short_description" cols="30" rows="10">{!! $product->short_description !!}</textarea>
                         <label for="specifications">Specifications</label>
-                        <textarea name="specifications" id="specifications" cols="30"
-                            rows="10">{!! $product->specifications !!}</textarea>
+                        <textarea name="specifications" id="specifications" cols="30" rows="10">{!! $product->specifications !!}</textarea>
                         <label for="warning">Warning</label>
                         <textarea name="warning" id="warning" cols="30" rows="10">{!! $product->warning !!}</textarea>
                     </div>
@@ -473,17 +469,7 @@
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
 
-                    if ($('#product_created_date').val() == "") {
-                        $("#product_created_date_error").html(
-                            '<b style="color:red;">Manufacture date is required</b><br/>');
-                        return false;
-                    } else if ($('#product_exp_date').val() == "") {
-                        $("#product_exp_date_error").html(
-                            '<b style="color:red;">Expired date is required</b><br/>');
-                        return false;
-                    } else {
-                        $('#step-4 form').submit();
-                    }
+                    $('#step-4 form').submit();
 
                 });
 

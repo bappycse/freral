@@ -18,7 +18,7 @@ class DeliveryManController extends Controller
     }
     public function index()
     {
-        $orders = ProductDelivery::where('user_id', Auth::user()->id)->get();
+        $orders = ProductDelivery::orderBy('id', 'DESC')->where('user_id', Auth::user()->id)->get();
         return view('admin.pages.deliveryman.index',compact('orders'));
     }
 

@@ -4,12 +4,18 @@
     Add Products
 @endsection
 @push('styles')
-
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
 
+    <style>
+        #descripDiv {
+            max-height: 650px;
+            overflow-y: scroll;
+        }
+
+    </style>
 @endpush
 @section('content')
     <div class="box-header">
@@ -107,7 +113,6 @@
                                     {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
                                     @forelse($category->subcategories as $subcategory)
-
                                         <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
                                         </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
@@ -287,7 +292,6 @@
 
             {{-- <hr style="border: solid 1px black;"> --}}
         @empty
-
             @endforelse
             </form>
         </div>
@@ -342,7 +346,7 @@
                             <div class="col-md-6">
                                 <label for="product_created_date">Product Created Date</label>
                                 <input class="form-control" type="date" name="product_created_date"
-                                    id="product_created_date" required>
+                                    id="product_created_date">
                                 <span class="error-msg" id="product_created_date_error"></span>
 
                                 <label for="visibility">Visibility</label>
@@ -354,8 +358,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="product_exp_date">Product Expired Date</label>
-                                <input class="form-control" type="date" name="product_exp_date" id="product_exp_date"
-                                    required>
+                                <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
                                 <span class="error-msg" id="product_exp_date_error"></span>
 
                                 <label for="group_display_type">Group Display Type</label>
@@ -376,11 +379,11 @@
                         <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
                         <label for="meta_title">Meta Title</label>
-                        <input class="form-control" type="text"  name="meta_title" id="meta_title">
+                        <input class="form-control" type="text" name="meta_title" id="meta_title">
                         <label for="meta_keyword">Meta Keyword</label>
-                        <input class="form-control" type="text"  name="meta_keyword" id="meta_keyword">
+                        <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
                         <label for="meta_description">Meta Description</label>
-                        <input class="form-control" type="text"  name="meta_description" id="meta_description">
+                        <input class="form-control" type="text" name="meta_description" id="meta_description">
 
                         <div class="checkbox">
                             <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
@@ -409,7 +412,7 @@
                         </div>
 
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6" id="descripDiv">
                         <label for="method">Description</label>
                         <textarea name="description" id="description" cols="30" rows="10"></textarea>
                         <label for="short_description">Short Description</label>
@@ -432,7 +435,6 @@
 
 
 @push('scripts')
-
     <!-- Include SmartWizard JavaScript source -->
     <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
     </script>
@@ -447,15 +449,7 @@
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
 
-                    if ($('#product_created_date').val() == "") {
-                        $("#product_created_date_error").html(
-                            '<b style="color:red;">Manufacture date is required</b><br/>');
-                        return false;
-                    } else if ($('#product_exp_date').val() == "") {
-                        $("#product_exp_date_error").html(
-                            '<b style="color:red;">Expired date is required</b><br/>');
-                        return false;
-                    } else if ($('#image').val() == "") {
+                    if ($('#image').val() == "") {
                         $("#image_error").html(
                             '<b style="color:red;">Image is required</b><br/>');
                         return false;
@@ -844,6 +838,4 @@
             });
         });
     </script>
-
-
 @endpush

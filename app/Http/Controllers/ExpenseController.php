@@ -19,7 +19,7 @@ class ExpenseController extends Controller
     }
     public function index()
     {
-        $expenseItems = ChartItem::where('item_for', 'Expense')->get();
+        $expenseItems = ChartItem::orderBy('id', 'DESC')->where('item_for', 'Expense')->get();
         $warehouses = Warehouse::all();
         return view('admin.pages.accounts.expense', compact('expenseItems','warehouses'));
     }

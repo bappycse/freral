@@ -177,8 +177,15 @@ class SaleController extends Controller
     {
 
         $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
-       // return $order_detail;
-        return view('admin.pages.sales.details', compact('order_detail'));
+        
+        if ( $order_detail->order_items->isEmpty()) {
+            return back()->with('info', 'Order Item Not Found !!!');
+        } else {
+            return view('admin.pages.sales.details', compact('order_detail'));
+           
+        }
+        
+        
     }
 
     public function edit(Request $request, $id)
@@ -779,7 +786,7 @@ class SaleController extends Controller
 
         $product_id = $request->product_id;
 
-        $data = ProductOrderItem::with(['product' => function ($query) {
+    $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
         }])->where('product_id', $product_id)
             ->withFilters(

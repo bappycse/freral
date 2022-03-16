@@ -20,7 +20,7 @@ class QuotationController extends Controller
     }
     public function index()
     {
-        $quotes = Quotation::all();
+        $quotes = Quotation::orderBy('id', 'DESC')->get();
         return view('admin.pages.quotation.index', compact('quotes'));
     }
 

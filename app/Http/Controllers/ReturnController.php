@@ -31,6 +31,7 @@ class ReturnController extends Controller
         $column_name = $request->column_name;
 
         $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
+            ->orderBy('id', 'DESC')
             ->WithFilters($request->keyword, $request->column_name)
             ->paginate($per_page)
             ->withPath('returns?keyword=' . $request->keyword . '&column_name=' . $request->column_name);

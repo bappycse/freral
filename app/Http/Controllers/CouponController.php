@@ -18,7 +18,7 @@ class CouponController extends Controller
     }
     public function index()
     {
-        $customers  = Customer::orderBy('name', 'ASC')->get();
+        $customers  = Customer::orderBy('id', 'DESC')->get();
         $coupons = Coupon::orderBy('start_date', 'ASC')->get();
         return view('admin.pages.settings.coupon.index', compact('coupons', 'customers'));
     }

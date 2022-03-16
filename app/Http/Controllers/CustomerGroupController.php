@@ -16,7 +16,7 @@ class CustomerGroupController extends Controller
     }
     public function index()
     {
-        $customer_groups = CustomerGroup::all();
+        $customer_groups = CustomerGroup::orderBy('id','DESC')->get();
         return view('admin.pages.settings.customer_group.index', compact('customer_groups'));
     }
 

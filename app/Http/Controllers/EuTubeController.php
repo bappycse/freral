@@ -16,7 +16,7 @@ class EuTubeController extends Controller
     }
     public function index()
     {
-        $eutubes = EurTube::all();
+        $eutubes = EurTube::orderBy('id', 'DESC')->get();
         return view('admin.pages.frontend.eutube.index', compact('eutubes'));
     }
 

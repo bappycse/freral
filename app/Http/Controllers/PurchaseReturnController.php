@@ -28,6 +28,7 @@ class PurchaseReturnController extends Controller
         $column_name = $request->column_name;
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
+            ->orderBy('id', 'DESC')
             ->WithFilters($request->keyword, $request->column_name)
             ->paginate($per_page)
             ->withPath('purchase-return?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
@@ -98,14 +99,10 @@ class PurchaseReturnController extends Controller
 
 
         foreach ($return_purchase_data as $item) {
-            // return $item['old_qty'];
+        
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['old_qty']);
-
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
+                ->decrement('quantity', $item['quantity']);
 
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
@@ -151,7 +148,7 @@ class PurchaseReturnController extends Controller
         foreach ($purchaseReturnItems->purchase_return_item as $item) {
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
-                ->decrement('quantity', $item->quantity);
+                ->increment('quantity', $item->quantity);
         }
 
         $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
