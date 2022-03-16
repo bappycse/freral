@@ -183,12 +183,12 @@
                             <thead>
 
                                 <tr>
-                                    <th>No.</th>
-                                    <th>Name</th>
-                                    <th>Quantity</th>
-                                    <th style="text-align:center; vertical-align:middle;">Unit Price</th>
-                                    <th style="padding-right:20px;">Sale Price</th>
-                                    <th style="padding-right:20px;">Subtotal</th>
+                                    <th style="text-align:center">No.</th>
+                                    <th style="text-align:center">Name</th>
+                                    <th style="text-align:center">Quantity</th>
+                                    <th style="text-align:center">Unit Price</th>
+                                    <th style="text-align:center">Sale Price</th>
+                                    <th style="text-align:center">Subtotal</th>
                                 </tr>
 
                             </thead>
@@ -200,9 +200,9 @@
                                 @endphp
                                 @forelse ($order_detail->order_items as $details)
                                     <tr>
-                                        <td style="text-align:center; width:40px; vertical-align:middle;">
+                                        <td style="text-align:center">
                                             {{ $loop->iteration }}</td>
-                                        <td style="vertical-align:middle;">
+                                        <td style="text-align:center">
                                             {{ $details->product->name }}
                                             <br>
                                             <small> SKU: {{ $details->product->sku }} </small>
@@ -213,12 +213,12 @@
                                             @endif
 
                                         </td>
-                                        <td style="width: 100px; text-align:center; vertical-align:middle;">
+                                        <td style="text-align:center">
                                             {{ $details->quantity }}</td>
                                         <td>{{ $details->unit_price }}</td>
-                                        <td style="text-align:right; width:120px; padding-right:10px;">
+                                        <td style="text-align:center">
                                             {{ $details->price }} </td>
-                                        <td style="text-align:right; width:120px; padding-right:10px;">
+                                        <td style="text-align:center">
                                             @php
                                                 $sub_total = $details->quantity * $details->unit_price;
                                                 $grand_total += $sub_total;
@@ -226,7 +226,7 @@
                                                 $sub_sale_total = $details->quantity * $details->price;
                                                 $sale_grand_total += $sub_sale_total;
                                             @endphp
-                                            {{ $details->total_amount }}
+                                            {{ $sub_total }}
                                         </td>
                                     </tr>
                                 @empty
