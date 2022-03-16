@@ -152,7 +152,7 @@ class PurchaseReturnController extends Controller
         foreach ($purchaseReturnItems->purchase_return_item as $item) {
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
-                ->decrement('quantity', $item->quantity);
+                ->increment('quantity', $item->quantity);
         }
 
         $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
