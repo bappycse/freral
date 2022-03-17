@@ -165,7 +165,7 @@
                                                 <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
-                                            <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                            <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                             <td>
                                                 <div class="text-center">
                                                     <span class="row_status label label-success">
