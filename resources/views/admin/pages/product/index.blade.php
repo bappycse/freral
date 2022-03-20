@@ -89,9 +89,6 @@
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
-                                    </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Image
                                     </th>
@@ -110,18 +107,6 @@
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false"><input
-                                                        class="checkbox multi-select input-xs" type="checkbox" name="val[]"
-                                                        value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
@@ -133,9 +118,13 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td class="">{{ $product->sku }}</td>
-                                        <td class="">{{ $product->name }}</td>
-                                        <td class="">
+                                        <td class="" onClick="productDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails"
+                                            class="tip" data-original-title="Details Product"> {{ $product->sku }} </td>
+                                        <td class="" onClick="productDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails"
+                                            class="tip" data-original-title="Details Product">{{ $product->name }}</td>
+                                        <td class="" >
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">{{ $product->categories[0]->name }}</td>
                                         <td class="">{{ $product->cost_price }}</td>
@@ -160,9 +149,8 @@
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td class="">
                                             <div class="text-center">
-                                                    <a href="#" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product"><i
+                                                    <a href="{{ route('admin.product.all_details', $product->id) }}"  
+                                                        class="tip" data-original-title="Product All Details"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
                                                     <a href="{{ route('admin.sales.sales_search', $product->id) }}"
