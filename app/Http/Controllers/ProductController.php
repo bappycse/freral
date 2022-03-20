@@ -21,6 +21,10 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\ProductOrderItem;
+use App\Models\ProductReturnItem;
+use App\Models\PurchaseItem;
+use App\Models\TransferItem;
 
 class ProductController extends Controller
 {
@@ -926,5 +930,30 @@ class ProductController extends Controller
             $request->session()->forget('cart_product_list');
             return 0;
         }
+    }
+
+    public function all_details($id)
+    {
+        $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
+            $query->with('parent');
+        }, 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->find($id);
+
+        $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
+            ->with(['order' => function ($query) {
+                $query->with(['warehouse']);
+            }])
+            ->where('product_id', $id)->get();
+
+            $data['purchase'] = PurchaseItem::with('purchase','product','warehouse')->where('product_id',$id)->get(); 
+
+            $data['return'] = ProductReturnItem::with('product_return','customer','product','biller')->where('product_id',$id)->get(); 
+
+        $data['transfer'] = TransferItem::with(['product','transfer' => function($q) {
+                $q->with(['warehouse','toWarehouse']);
+            }])->where('product_id',$id)->get(); 
+
+        return view('admin.pages.product.all-details', compact('data'));
     }
 }

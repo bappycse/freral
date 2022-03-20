@@ -18,6 +18,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/filtered-products', [ProductController::class, 'byFilter'])->name('product.filter');
     Route::get('/get-single-products', [GroupProductController::class, 'getSingleProducts'])->name('single.products');
 
+    Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])->name('product.all_details');
+
 
     Route::group(['prefix' => 'product'], function () {
         Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
