@@ -950,7 +950,7 @@ class ProductController extends Controller
 
             $data['return'] = ProductReturnItem::with('product_return','customer','product','biller')->where('product_id',$id)->get(); 
 
-        $data['transfer'] = TransferItem::with(['product','transfer' => function($q) {
+        $data['transfer'] = TransferItem::with(['transfer' => function($q) {
                 $q->with(['warehouse','toWarehouse']);
             }])->where('product_id',$id)->get(); 
 
