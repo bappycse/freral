@@ -58,7 +58,7 @@
                                                     <li class="divider"></li>
                                                     <li>
                                                         <a href="#" class="bpo" title="<b>Delete Product</b>"
-                                                            data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+                                                            data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                                                             data-html="true" data-placement="left">
                                                             <i class="fa fa-trash-o"></i> Delete
                                                         </a>
@@ -2528,92 +2528,7 @@
 
                     <script type="text/javascript" src="">
                     </script>
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $("#pdf").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getSalesReport/pdf/?v=1&product=370";
-                                return false;
-                            });
-                            $("#xls").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getSalesReport/0/xls/?v=1&product=370";
-                                return false;
-                            });
-                            $("#pdf1").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getQuotesReport/pdf/?v=1&product=370";
-                                return false;
-                            });
-                            $("#xls1").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getQuotesReport/0/xls/?v=1&product=370";
-                                return false;
-                            });
-                            $("#pdf2").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getPurchasesReport/pdf/?v=1&product=370";
-                                return false;
-                            });
-                            $("#xls2").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getPurchasesReport/0/xls/?v=1&product=370";
-                                return false;
-                            });
-                            $("#pdf3").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getTransfersReport/pdf/?v=1&product=370";
-                                return false;
-                            });
-                            $("#xls3").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getTransfersReport/0/xls/?v=1&product=370";
-                                return false;
-                            });
-                            $("#pdf4").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/products/getadjustments/pdf/?v=1&product=370";
-                                return false;
-                            });
-                            $("#xls4").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/products/getadjustments/0/xls/?v=1&product=370";
-                                return false;
-                            });
-                            $("#pdf5").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getAdjustmentReport/pdf/?v=1view";
-                                return false;
-                            });
-                            $("#xls5").click(function(event) {
-                                event.preventDefault();
-                                window.location.href =
-                                    "http://localhost/azanholesale/admin/reports/getAdjustmentReport/0/xls/?v=1view";
-                                return false;
-                            });
-                            $(".image").click(function(event) {
-                                var box = $(this).closest(".box");
-                                event.preventDefault();
-                                html2canvas(box, {
-                                    onrendered: function(canvas) {
-                                        openImg(canvas.toDataURL());
-                                    },
-                                });
-                                return false;
-                            });
-                        });
-                    </script>
+                   
                     <div class="clearfix"></div>
                 </div>
             </div>
