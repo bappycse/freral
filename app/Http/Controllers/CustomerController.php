@@ -99,9 +99,11 @@ class CustomerController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        $result = Customer::find($request->id);
+        $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     /**
