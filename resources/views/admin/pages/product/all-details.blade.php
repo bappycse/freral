@@ -21,10 +21,10 @@
                 <li class=""><a href="#details" class="tab-grey">Product Details</a></li>
                 <li class=""><a href="#chart" class="tab-grey">Chart</a></li>
                 <li class="active"><a href="#sales" class="tab-grey">Sales</a></li>
+                <li class=""><a href="#return" class="tab-grey">Return</a></li>
                 <li class=""><a href="#quotes" class="tab-grey">Quotations</a></li>
                 <li class=""><a href="#purchases" class="tab-grey">Purchases</a></li>
                 <li class=""><a href="#transfers" class="tab-grey">Transfers</a></li>
-                <li class=""><a href="#return" class="tab-grey">Return</a></li>
                 <li class=""><a href="#damages" class="tab-grey">Quantity Adjustments</a></li>
             </ul>
 
@@ -78,10 +78,10 @@
 
                                             <div id="multiimages" class="padding10">
                                                 @forelse ($data['product']->productImages as $item)
-                                                    <a href="{{ @App::make('url')->to('/'). $item->image }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $item->image }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/'). $item->image }}"
-                                                            alt="" style="width:50px; height:50px;">
+                                                        <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
+                                                            style="width:50px; height:50px;">
                                                     </a>
                                                 @empty
                                                 @endforelse
@@ -235,11 +235,11 @@
                                             <div class="btn-group">
                                                 <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
                                                     onclick="
-                                                var cnfrm = confirm('Are you sure you want to delete this record?');
-                                                if(cnfrm){
-                                                event.preventDefault();
-                                                document.getElementById('delete-form-{{ $data['product']->id }}').submit();
-                                                }">
+                                                    var cnfrm = confirm('Are you sure you want to delete this record?');
+                                                    if(cnfrm){
+                                                    event.preventDefault();
+                                                    document.getElementById('delete-form-{{ $data['product']->id }}').submit();
+                                                    }">
                                                     <i class="fa fa-trash-o"></i>
                                                     <span class="hidden-sm hidden-xs">Delete</span>
                                                 </a>
@@ -466,16 +466,16 @@
                                                             <div id="soldchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="0">
                                                                 <div class="highcharts-container" id="highcharts-0" style="
-                                                                                                position: relative;
-                                                                                                overflow: hidden;
-                                                                                                width: 100px;
-                                                                                                height: 450px;
-                                                                                                text-align: left;
-                                                                                                line-height: normal;
-                                                                                                z-index: 0;
-                                                                                                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                touch-action: none;
-                                                                                            ">
+                                                                                                    position: relative;
+                                                                                                    overflow: hidden;
+                                                                                                    width: 100px;
+                                                                                                    height: 450px;
+                                                                                                    text-align: left;
+                                                                                                    line-height: normal;
+                                                                                                    z-index: 0;
+                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                    touch-action: none;
+                                                                                                ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -695,16 +695,17 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                        position: absolute;
-                                                                                                        font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                        font-size: 14px;
-                                                                                                        white-space: nowrap;
-                                                                                                        color: rgb(0, 0, 0);
-                                                                                                        margin-left: 0px;
-                                                                                                        margin-top: 0px;
-                                                                                                        left: 0px;
-                                                                                                        top: 0px;
-                                                                                                    " zindex="1"></span>
+                                                                                                            position: absolute;
+                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                            font-size: 14px;
+                                                                                                            white-space: nowrap;
+                                                                                                            color: rgb(0, 0, 0);
+                                                                                                            margin-left: 0px;
+                                                                                                            margin-top: 0px;
+                                                                                                            left: 0px;
+                                                                                                            top: 0px;
+                                                                                                        "
+                                                                            zindex="1"></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -725,16 +726,16 @@
                                                             <div id="purchasedchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="1">
                                                                 <div class="highcharts-container" id="highcharts-6" style="
-                                                                                                position: relative;
-                                                                                                overflow: hidden;
-                                                                                                width: 100px;
-                                                                                                height: 450px;
-                                                                                                text-align: left;
-                                                                                                line-height: normal;
-                                                                                                z-index: 0;
-                                                                                                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                touch-action: none;
-                                                                                            ">
+                                                                                                    position: relative;
+                                                                                                    overflow: hidden;
+                                                                                                    width: 100px;
+                                                                                                    height: 450px;
+                                                                                                    text-align: left;
+                                                                                                    line-height: normal;
+                                                                                                    z-index: 0;
+                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                    touch-action: none;
+                                                                                                ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -990,16 +991,17 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                        position: absolute;
-                                                                                                        font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                        font-size: 14px;
-                                                                                                        white-space: nowrap;
-                                                                                                        color: rgb(0, 0, 0);
-                                                                                                        margin-left: 0px;
-                                                                                                        margin-top: 0px;
-                                                                                                        left: 0px;
-                                                                                                        top: 0px;
-                                                                                                    " zindex="1"></span>
+                                                                                                            position: absolute;
+                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                            font-size: 14px;
+                                                                                                            white-space: nowrap;
+                                                                                                            color: rgb(0, 0, 0);
+                                                                                                            margin-left: 0px;
+                                                                                                            margin-top: 0px;
+                                                                                                            left: 0px;
+                                                                                                            top: 0px;
+                                                                                                        "
+                                                                            zindex="1"></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -1017,8 +1019,8 @@
                 <div id="sales" class="tab-pane active">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>The Body Shop Tea Tree
-                                Skin Clearing Clay Mask 100ml Sales</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>
+                                {{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1050,95 +1052,37 @@
                                                 aria-describedby="SlRData_info">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Date: activate to sort column ascending"
-                                                            style="width: 13px;">SL</th>
-                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Date: activate to sort column ascending"
-                                                            style="width: 13px;">
-                                                            Date
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Reference No: activate to sort column ascending"
-                                                            style="width: 13px;">
-                                                            Reference No
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Biller: activate to sort column ascending"
-                                                            style="width: 13px;">
-                                                            Biller
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Customer: activate to sort column ascending"
-                                                            style="width: 13px;">
-                                                            Customer
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Product (Qty): activate to sort column ascending"
-                                                            style="width: 13px;">
-                                                            Product (Qty)
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Grand Total: activate to sort column ascending"
-                                                            style="width: 9px;">
-                                                            Grand Total
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Paid: activate to sort column ascending"
-                                                            style="width: 9px;">
-                                                            Paid
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Balance: activate to sort column ascending"
-                                                            style="width: 9px;">
-                                                            Balance
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="SlRData" rowspan="1" colspan="1"
-                                                            aria-label="Payment Status: activate to sort column ascending"
-                                                            style="width: 9px;">
-                                                            Payment Status
-                                                        </th>
+                                                        <th>SL</th>
+                                                        <th> Date </th>
+                                                        <th> Order Id </th>
+                                                        <th> Quantity </th>
+                                                        <th> Price </th>
+                                                        <th> Grand Total </th>
                                                     </tr>
                                                 </thead>
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['sales'] as $item)
                                                         <tr class="" id="">
-                                                            <td>{{ $loop->iteration }}</td>
-                                                            <td class="sorting_1">
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">
                                                                 {{ $item->order->order_date }}</td>
-                                                            <td class="">
-                                                                {{ $item->order->reference_no }}</td>
-                                                            <td class="">
-                                                                {{ $item->order->warehouse->name }}</td>
-                                                            <td class="">{{ $item->order->name }}</td>
-                                                            <td class="">{{ $item->product_name }} (
-                                                                {{ (float) $item->quantity, 5, '.', '' }})<br /></td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $extrastr = $item->order->id;
+                                                                    if (strlen($item->order->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                } @endphp
+                                                                <a
+                                                                    href="{{ route('admin.sales.view', $item->order->id) }}">
+                                                                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+                                                                </a>
+                                                            <td class="text-center">
+                                                                {{ (float) $item->quantity, 5, '.', '' }}</td>
+                                                            <td class="text-center">{{ $item->price }}</td>
                                                             <td class="">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-right">{{ $item->order->paid }}
-                                                                </div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-right">????</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-center"><span
-                                                                        class="row_status label label-danger">{{ $item->order->payment_status }}</span>
-                                                                </div>
                                                             </td>
                                                         </tr>
 
@@ -1261,8 +1205,8 @@
                 <div id="purchases" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>The Body Shop Tea Tree
-                                Skin Clearing Clay Mask 100ml Purchases</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1300,39 +1244,37 @@
                                                 aria-describedby="PoRData_info">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th style="width: 13px;">Date</th>
-                                                        <th style="width: 13px;">Reference No</th>
-                                                        <th style="width: 13px;">Warehouse</th>
-                                                        <th style="width: 13px;">Supplier</th>
-                                                        <th cstyle="width: 13px;">Product (Qty)</th>
-                                                        <th style="width: 9px;">Grand Total</th>
-                                                        <th style="width: 9px;">Paid</th>
-                                                        <th style="width: 9px;">Balance</th>
-                                                        <th style="width: 9px;">Status</th>
+                                                        <th>SL</th>
+                                                        <th>Date</th>
+                                                        <th>Purchase Id</th>
+                                                        <th>Quantity</th>
+                                                        <th>Price</th>
+                                                        <th>Grand Total</th>
                                                     </tr>
                                                 </thead>
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
+
                                                     @forelse ($data['purchase'] as $item)
                                                         <tr class="purchase_link2" id="2442">
-                                                            <td class="sorting_1">17/07/2021 23:00:00</td>
-                                                            <td class="">PO2339</td>
-                                                            <td class="">Eurasia Supplies</td>
-                                                            <td class="">Bellal (London)</td>
-                                                            <td class="">The Body Shop Tea Tree Skin
-                                                                Clearing Clay Mask 100ml (3)<br /></td>
-                                                            <td class="">
-                                                                <div class="text-right">827,900.00</div>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">{{ $item->purchase_date }}</td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $extrastr = $item->purchase->id;
+                                                                    if (strlen($item->purchase->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                    }
+                                                                @endphp
+                                                                <a
+                                                                    href="{{ route('admin.purchase.show', $item->purchase->id) }}">
+                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                                                </a>
                                                             </td>
-                                                            <td class="">
-                                                                <div class="text-right">0.00</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-right">827,900.00</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-center"><span
-                                                                        class="row_status label label-success">Received</span>
+                                                            <td class="text-center">{{ $item->quantity }}</td>
+                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
+                                                            <td>
+                                                                <div class="text-right">{{ $item->total_cost }}
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -1353,8 +1295,8 @@
                 <div id="return" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>The Body Shop Tea Tree
-                                Skin Clearing Clay Mask 100ml Purchases</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>{{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1392,40 +1334,54 @@
                                                 aria-describedby="PoRData_info">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th style="width: 13px;">Date</th>
-                                                        <th style="width: 13px;">Reference No</th>
-                                                        <th style="width: 13px;">Warehouse</th>
-                                                        <th style="width: 13px;">Supplier</th>
-                                                        <th style="width: 13px;">Product (Qty)</th>
-                                                        <th style="width: 9px;">Grand Total</th>
-                                                        <th style="width: 9px;">Paid</th>
-                                                        <th style="width: 9px;">Balance</th>
-                                                        <th style="width: 9px;">Status</th>
+                                                        <th>SL</th>
+                                                        <th>Date</th>
+                                                        <th>Order Id</th>
+                                                        <th>Warehouse</th>
+                                                        <th>Customer</th>
+                                                        <th>Quntity</th>
+                                                        <th>Price</th>
+                                                        <th>Grand Total</th>
                                                     </tr>
                                                 </thead>
 
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['return'] as $item)
-                                                        <tr class="purchase_link2" id="2442">
-                                                            <td class="sorting_1">feferrer17/07/2021 23:00:00</td>
-                                                            <td class="">ererePO2339</td>
-                                                            <td class="">ererEurasia Supplies</td>
-                                                            <td class="">ererBellal (London)</td>
-                                                            <td class="">eerrThe Body Shop Tea Tree Skin
-                                                                Clearing Clay Mask 100ml (3)<br /></td>
-                                                            <td class="">
-                                                                <div class="text-right">sfsfs827,900.00</div>
+                                                        <tr class="">
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">
+                                                                {{ $item->product_return->return_date }}</td>
+                                                            <td class="text-center">
+
+                                                                @php
+                                                                    $extrastr = $item->product_return;
+                                                                    if (strlen($item->product_return->order_id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->product_return->order_id)));
+                                                                } @endphp
+
+
+                                                                <a
+                                                                    href="{{ route('admin.returns.show', $item->product_return->id) }}">
+                                                                    ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) .'-' .$extrastr .$item->product_return->order_id }}
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center">{{ $item->warehouse->name }}</td>
+                                                            <td class="text-center">
+                                                                <a href="#"
+                                                                    onClick="customerView({{ $item->customer_id }})"
+                                                                    class="external" data-toggle="modal"
+                                                                    data-target="#customerModalView" tabindex="-1">
+                                                                    {{ $item->customer->name }}
+
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center">{{ $item->quantity }}</td>
+                                                            <td class="text-center">
+                                                                <div class="text-right">{{ $item->price }}</div>
                                                             </td>
                                                             <td class="">
-                                                                <div class="text-right">sfsfsd0.00</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-right">rwerwerwer827,900.00</div>
-                                                            </td>
-                                                            <td class="">
-                                                                <div class="text-center"><span
-                                                                        class="row_status label label-success">Received</span>
+                                                                <div class="text-right">{{ $item->total_amount }}
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -1446,8 +1402,8 @@
                 <div id="transfers" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star-o nb"></i>The Body Shop Tea Tree
-                                Skin Clearing Clay Mask 100ml Transfers</h2>
+                            <h2 class="blue"><i
+                                    class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1479,32 +1435,44 @@
                                             aria-describedby="TrRData_info">
                                             <thead>
                                                 <tr role="row">
-                                                    <th style="width: 0px;">Date</th>
-                                                    <th style="width: 0px;">Reference No</th>
-                                                    <th style="width: 0px;">Product (Qty)</th>
-                                                    <th style="width: 0px;">Warehouse (From)</th>
-                                                    <th style="width: 0px;">Warehouse (To)</th>
-                                                    <th style="width: 0px;">Grand Total</th>
-                                                    <th style="width: 0px;">Status</th>
+                                                    <th>SL</th>
+                                                    <th>Date</th>
+                                                    <th>Transfer Id</th>
+                                                    <th>Warehouse (From)</th>
+                                                    <th>Warehouse (To)</th>
+                                                    <th>Quantity</th>
+                                                    <th>Price</th>
+                                                    <th>Grand Total</th>
                                                 </tr>
                                             </thead>
 
 
                                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                 @forelse ($data['transfer'] as $item)
-                                                    <tr class="transfer_link2" id="1738">
-                                                        <td class="sorting_1">25/09/2021 15:12:00</td>
-                                                        <td class="">TR1735</td>
-                                                        <td class="">The Body Shop Tea Tree Skin
-                                                            Clearing Clay Mask 100ml (18)<br /></td>
-                                                        <td class="">Eurasia Supplies (2)</td>
-                                                        <td class="">Eurasia SKS Shop (4)</td>
-                                                        <td class="">
-                                                            <div class="text-right">1,202,285.00</div>
+                                                    <tr class="" id="">
+                                                        <td> {{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->transfer->date }}</td>
+                                                        <td class="text-center">
+                                                            @php
+                                                                $extrastr = $item->transfer->id;
+                                                                if (strlen($item->transfer->id) < 6) {
+                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
+                                                                }
+                                                            @endphp
+                                                            <a
+                                                                href="{{ route('admin.transfer.show', $item->transfer->id) }}">
+                                                                TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="">
-                                                            <div class="text-center"><span
-                                                                    class="row_status label label-success">Completed</span>
+                                                        <td class="text-center">{{ $item->transfer->warehouse->name }}
+                                                        </td>
+                                                        <td class="text-center">
+                                                            {{ $item->transfer->toWarehouse->name }}</td>
+                                                        <td class="text-center">{{ $item->unit_quantity }}</td>
+                                                        <td class="text-center">{{ $data['product']->cost_price }}
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="text-right">
+                                                                {{ $item->unit_quantity * $data['product']->cost_price }}
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -1613,8 +1581,62 @@
         </script>
         <div class="clearfix"></div>
     </div>
+    {{-- Start Insert Modal --}}
+    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
 @endsection
 
 {{-- @push('select2_scripts')
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush --}}
+<script>
+    function customerView(customerId) {
+            // console.log(orderId);
+            $.ajax({
+                
+                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+</script>

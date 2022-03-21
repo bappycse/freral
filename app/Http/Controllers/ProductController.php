@@ -947,11 +947,11 @@ class ProductController extends Controller
             }])
             ->where('product_id', $id)->get();
 
-            $data['purchase'] = PurchaseItem::with('purchase','product','warehouse')->where('product_id',$id)->get(); 
+            $data['purchase'] = PurchaseItem::with('purchase','warehouse')->where('product_id',$id)->get(); 
 
-            $data['return'] = ProductReturnItem::with('product_return','customer','product','biller')->where('product_id',$id)->get(); 
+            $data['return'] = ProductReturnItem::with('product_return','customer','biller')->where('product_id',$id)->get(); 
 
-        $data['transfer'] = TransferItem::with(['product','transfer' => function($q) {
+        $data['transfer'] = TransferItem::with(['transfer' => function($q) {
                 $q->with(['warehouse','toWarehouse']);
             }])->where('product_id',$id)->get(); 
 
