@@ -21,6 +21,28 @@ class Product extends Model
     'hide_pos' => 'boolean',
   ];
 
+  protected static function boot()
+  {
+      parent::boot();
+
+      static::deleted(function ($product) {
+          $product->productImages()->delete();
+      });
+      static::deleted(function ($product) {
+        $product->brand()->delete();
+    });
+      static::deleted(function ($product) {
+        $product->productPrices()->delete();
+    });
+      static::deleted(function ($product) {
+        $product->wishlistProduct()->delete();
+    });
+      static::deleted(function ($product) {
+        $product->wishlistProduct()->delete();
+    });
+  }
+
+
   public function categories(): belongsToMany
   {
     return $this->belongsToMany(Category::class);
@@ -41,10 +63,6 @@ class Product extends Model
     return $this->hasMany(ProductPrice::class);
   }
 
-  public function productQuantity(): HasOne
-  {
-    return $this->hasOne(ProductQuantity::class);
-  }
 
   public function productColor(): BelongsTo
   {

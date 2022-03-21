@@ -15,6 +15,16 @@ class ProductOrder extends Model
 
     protected $guarded = [];
 
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleted(function ($order) {
+            $order->order_items()->delete();
+        });
+    }
+
     public function order_items(): HasMany
     {
         return $this->hasMany(ProductOrderItem::class);

@@ -15,6 +15,15 @@ class Category extends Model
     use SoftDeletes, HasFactory;
     protected $guarded = [];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleted(function ($category) {
+            $category->subcategories()->delete();
+        });
+    }
+
     public function subcategories(): HasMany
     {
         return $this->hasMany('App\Models\Category', 'parent_id');

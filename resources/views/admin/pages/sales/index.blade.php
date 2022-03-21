@@ -14,6 +14,7 @@
             </ul>
         </div>
     </div>
+    @include('admin.alert_message')
     <div class="box">
         <div class="box-header">
             <h2 class="blue">
@@ -233,11 +234,20 @@
                                                             <li><a href="{{ route('admin.sales.return',$item->id) }}"><i
                                                                         class="fa fa-angle-double-left"></i> Return
                                                                     Sale</a></li>
-                                                            <li><a href="#" class="po"
-                                                                    title="<b>Delete Sale</b>"
-                                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='/delete/6456'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                                    rel="popover"><i class="fa fa-trash-o"></i> Delete
-                                                                    Sale</a></li>
+                                                            <li>
+                                                                <a class="" href="#" onclick="
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                            }">
+                                                    <i class="fa fa-trash-o"></i> Delete Product
+                                                </a>
+                                                <form method="POST" id="delete-form-{{ $item->id }}"
+                                                    action="{{ route('admin.sales.destroy',[$item->id]) }}">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form></li>
                                                         </ul>
                                                     </div>
                                                 </div>
