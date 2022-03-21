@@ -9,7 +9,7 @@
         </div>
         <div class="md-form mb-4">
             <label for="image">Image</label>
-            <input type="file" id="image" name="image" class="form-control">
+            <input type="file" id="image" name="image" class="form-control" accept="image/png, image/gif, image/jpeg">
             <div class="mt-2">
                 <img src="{{ @App::make('url')->to('/') . $event->image }}" width="100" class="img-fluid img-thumbnail">
 

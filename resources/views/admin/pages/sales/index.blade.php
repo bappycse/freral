@@ -165,7 +165,7 @@
                                                 <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
-                                            <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                            <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                             <td>
                                                 <div class="text-center">
                                                     <span class="row_status label label-success">
@@ -230,7 +230,7 @@
                                                             </li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Sale</a></li>
-                                                            <li><a href="{{ route('admin.returns.create') }}"><i
+                                                            <li><a href="{{ route('admin.sales.return',$item->id) }}"><i
                                                                         class="fa fa-angle-double-left"></i> Return
                                                                     Sale</a></li>
                                                             <li><a href="#" class="po"

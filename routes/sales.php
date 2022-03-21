@@ -12,6 +12,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
     Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
     Route::post('store', [SaleController::class, 'store'])->name('sales.store');
+    Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])->name('sales.return');
     Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
 
     Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
