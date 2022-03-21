@@ -99,12 +99,13 @@
                                             <td class="">{{ $category->code }}</td>
                                             <td class=" sorting_1">{{ $category->name }}</td>
                                             <td class="">{{ $category->slug }}</td>
-                                            @if ($category->parent_id != null)
-                                                @if ($category->parent->name!= null)
+                                            @if ($category->parent_id != '')
+                                                @if ($category->parent->name!= '')
                                                     <td>{{ $category->parent->name }}</td>
                                                 @else
-                                                @endif
                                                     <td>Parent Category Deleted</td>
+                                                @endif
+                                                    
                                             @else
                                                 <td> </td>
                                             @endif
