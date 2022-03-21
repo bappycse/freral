@@ -21,10 +21,10 @@
                 <li class=""><a href="#details" class="tab-grey">Product Details</a></li>
                 <li class=""><a href="#chart" class="tab-grey">Chart</a></li>
                 <li class="active"><a href="#sales" class="tab-grey">Sales</a></li>
+                <li class=""><a href="#return" class="tab-grey">Return</a></li>
                 <li class=""><a href="#quotes" class="tab-grey">Quotations</a></li>
                 <li class=""><a href="#purchases" class="tab-grey">Purchases</a></li>
                 <li class=""><a href="#transfers" class="tab-grey">Transfers</a></li>
-                <li class=""><a href="#return" class="tab-grey">Return</a></li>
                 <li class=""><a href="#damages" class="tab-grey">Quantity Adjustments</a></li>
             </ul>
 
@@ -78,10 +78,10 @@
 
                                             <div id="multiimages" class="padding10">
                                                 @forelse ($data['product']->productImages as $item)
-                                                    <a href="{{ @App::make('url')->to('/'). $item->image }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $item->image }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/'). $item->image }}"
-                                                            alt="" style="width:50px; height:50px;">
+                                                        <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
+                                                            style="width:50px; height:50px;">
                                                     </a>
                                                 @empty
                                                 @endforelse
@@ -235,11 +235,11 @@
                                             <div class="btn-group">
                                                 <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
                                                     onclick="
-                                                var cnfrm = confirm('Are you sure you want to delete this record?');
-                                                if(cnfrm){
-                                                event.preventDefault();
-                                                document.getElementById('delete-form-{{ $data['product']->id }}').submit();
-                                                }">
+                                                    var cnfrm = confirm('Are you sure you want to delete this record?');
+                                                    if(cnfrm){
+                                                    event.preventDefault();
+                                                    document.getElementById('delete-form-{{ $data['product']->id }}').submit();
+                                                    }">
                                                     <i class="fa fa-trash-o"></i>
                                                     <span class="hidden-sm hidden-xs">Delete</span>
                                                 </a>
@@ -466,16 +466,16 @@
                                                             <div id="soldchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="0">
                                                                 <div class="highcharts-container" id="highcharts-0" style="
-                                                                                                position: relative;
-                                                                                                overflow: hidden;
-                                                                                                width: 100px;
-                                                                                                height: 450px;
-                                                                                                text-align: left;
-                                                                                                line-height: normal;
-                                                                                                z-index: 0;
-                                                                                                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                touch-action: none;
-                                                                                            ">
+                                                                                                    position: relative;
+                                                                                                    overflow: hidden;
+                                                                                                    width: 100px;
+                                                                                                    height: 450px;
+                                                                                                    text-align: left;
+                                                                                                    line-height: normal;
+                                                                                                    z-index: 0;
+                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                    touch-action: none;
+                                                                                                ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -695,16 +695,17 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                        position: absolute;
-                                                                                                        font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                        font-size: 14px;
-                                                                                                        white-space: nowrap;
-                                                                                                        color: rgb(0, 0, 0);
-                                                                                                        margin-left: 0px;
-                                                                                                        margin-top: 0px;
-                                                                                                        left: 0px;
-                                                                                                        top: 0px;
-                                                                                                    " zindex="1"></span>
+                                                                                                            position: absolute;
+                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                            font-size: 14px;
+                                                                                                            white-space: nowrap;
+                                                                                                            color: rgb(0, 0, 0);
+                                                                                                            margin-left: 0px;
+                                                                                                            margin-top: 0px;
+                                                                                                            left: 0px;
+                                                                                                            top: 0px;
+                                                                                                        "
+                                                                            zindex="1"></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -725,16 +726,16 @@
                                                             <div id="purchasedchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="1">
                                                                 <div class="highcharts-container" id="highcharts-6" style="
-                                                                                                position: relative;
-                                                                                                overflow: hidden;
-                                                                                                width: 100px;
-                                                                                                height: 450px;
-                                                                                                text-align: left;
-                                                                                                line-height: normal;
-                                                                                                z-index: 0;
-                                                                                                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                touch-action: none;
-                                                                                            ">
+                                                                                                    position: relative;
+                                                                                                    overflow: hidden;
+                                                                                                    width: 100px;
+                                                                                                    height: 450px;
+                                                                                                    text-align: left;
+                                                                                                    line-height: normal;
+                                                                                                    z-index: 0;
+                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                    touch-action: none;
+                                                                                                ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -990,16 +991,17 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                        position: absolute;
-                                                                                                        font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                        font-size: 14px;
-                                                                                                        white-space: nowrap;
-                                                                                                        color: rgb(0, 0, 0);
-                                                                                                        margin-left: 0px;
-                                                                                                        margin-top: 0px;
-                                                                                                        left: 0px;
-                                                                                                        top: 0px;
-                                                                                                    " zindex="1"></span>
+                                                                                                            position: absolute;
+                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                            font-size: 14px;
+                                                                                                            white-space: nowrap;
+                                                                                                            color: rgb(0, 0, 0);
+                                                                                                            margin-left: 0px;
+                                                                                                            margin-top: 0px;
+                                                                                                            left: 0px;
+                                                                                                            top: 0px;
+                                                                                                        "
+                                                                            zindex="1"></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -1017,7 +1019,8 @@
                 <div id="sales" class="tab-pane active">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i> {{ $data['product']->name }}</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>
+                                {{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1066,11 +1069,14 @@
                                                                 {{ $item->order->order_date }}</td>
                                                             <td class="text-center">
                                                                 @php
-                                                                $extrastr = $item->order->id;
-                                                                if (strlen($item->order->id) < 6) {
-                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
-                                                            } @endphp
-                                                            ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+                                                                    $extrastr = $item->order->id;
+                                                                    if (strlen($item->order->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                } @endphp
+                                                                <a
+                                                                    href="{{ route('admin.sales.view', $item->order->id) }}">
+                                                                    ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+                                                                </a>
                                                             <td class="text-center">
                                                                 {{ (float) $item->quantity, 5, '.', '' }}</td>
                                                             <td class="text-center">{{ $item->price }}</td>
@@ -1199,7 +1205,8 @@
                 <div id="purchases" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1247,25 +1254,28 @@
                                                 </thead>
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    
+
                                                     @forelse ($data['purchase'] as $item)
                                                         <tr class="purchase_link2" id="2442">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center">{{ $item->purchase_date }}</td>
                                                             <td class="text-center">
                                                                 @php
-                                                    $extrastr = $item->purchase->id ;
-                                                    if (strlen($item->purchase->id ) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id )));
-                                                    }
-                                                @endphp
-                                                PRS-{{ date('Ymd', strtotime($item->purchase_date )) . '-' . $extrastr . $item->purchase->id  }}
-                                                                {{ $item->purchase->id }}
+                                                                    $extrastr = $item->purchase->id;
+                                                                    if (strlen($item->purchase->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                    }
+                                                                @endphp
+                                                                <a
+                                                                    href="{{ route('admin.purchase.show', $item->purchase->id) }}">
+                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                                                </a>
                                                             </td>
                                                             <td class="text-center">{{ $item->quantity }}</td>
                                                             <td class="text-center">{{ $item->purchase_cost }}</td>
                                                             <td>
-                                                                <div class="text-right">{{ $item->total_cost }}</div>
+                                                                <div class="text-right">{{ $item->total_cost }}
+                                                                </div>
                                                             </td>
                                                         </tr>
                                                     @empty
@@ -1285,7 +1295,8 @@
                 <div id="return" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>T {{ $data['product']->name }}</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>{{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1337,26 +1348,41 @@
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     @forelse ($data['return'] as $item)
-                                                        <tr class="" >
+                                                        <tr class="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">{{ $item->product_return->return_date }}</td>
                                                             <td class="text-center">
-                                                                
-                                                    @php
-                                                    $extrastr = $item->product_return;
-                                                    if (strlen($item->product_return->order_id) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->product_return->order_id)));
-                                                } @endphp
-                                                ORD-{{ date('Ymd', strtotime( $item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
+                                                                {{ $item->product_return->return_date }}</td>
+                                                            <td class="text-center">
+
+                                                                @php
+                                                                    $extrastr = $item->product_return;
+                                                                    if (strlen($item->product_return->order_id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->product_return->order_id)));
+                                                                } @endphp
+
+
+                                                                <a
+                                                                    href="{{ route('admin.returns.show', $item->product_return->id) }}">
+                                                                    ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) .'-' .$extrastr .$item->product_return->order_id }}
+                                                                </a>
                                                             </td>
                                                             <td class="text-center">{{ $item->warehouse->name }}</td>
-                                                            <td class="text-center">{{ $item->customer->name }}</td>
+                                                            <td class="text-center">
+                                                                <a href="#"
+                                                                    onClick="customerView({{ $item->customer_id }})"
+                                                                    class="external" data-toggle="modal"
+                                                                    data-target="#customerModalView" tabindex="-1">
+                                                                    {{ $item->customer->name }}
+
+                                                                </a>
+                                                            </td>
                                                             <td class="text-center">{{ $item->quantity }}</td>
                                                             <td class="text-center">
                                                                 <div class="text-right">{{ $item->price }}</div>
                                                             </td>
                                                             <td class="">
-                                                                <div class="text-right">{{ $item->total_amount }}</div>
+                                                                <div class="text-right">{{ $item->total_amount }}
+                                                                </div>
                                                             </td>
                                                         </tr>
                                                     @empty
@@ -1376,7 +1402,8 @@
                 <div id="transfers" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
+                            <h2 class="blue"><i
+                                    class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1427,19 +1454,26 @@
                                                         <td class="text-center">{{ $item->transfer->date }}</td>
                                                         <td class="text-center">
                                                             @php
-                                                            $extrastr = $item->transfer->id;
-                                                            if (strlen($item->transfer->id) < 6) {
-                                                                $extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
-                                                            }
-                                                        @endphp
-                                                        TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}
+                                                                $extrastr = $item->transfer->id;
+                                                                if (strlen($item->transfer->id) < 6) {
+                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->transfer->id)));
+                                                                }
+                                                            @endphp
+                                                            <a
+                                                                href="{{ route('admin.transfer.show', $item->transfer->id) }}">
+                                                                TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="text-center">{{$item->transfer->warehouse->name }}</td>
-                                                        <td class="text-center">{{ $item->transfer->toWarehouse->name }}</td>
-                                                        <td class="text-center">{{$item->unit_quantity}}</td>
-                                                        <td class="text-center">{{ $data['product']->cost_price }} </td>
+                                                        <td class="text-center">{{ $item->transfer->warehouse->name }}
+                                                        </td>
                                                         <td class="text-center">
-                                                            <div class="text-right">{{ $item->unit_quantity * $data['product']->cost_price }} </div>
+                                                            {{ $item->transfer->toWarehouse->name }}</td>
+                                                        <td class="text-center">{{ $item->unit_quantity }}</td>
+                                                        <td class="text-center">{{ $data['product']->cost_price }}
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <div class="text-right">
+                                                                {{ $item->unit_quantity * $data['product']->cost_price }}
+                                                            </div>
                                                         </td>
                                                     </tr>
                                                 @empty
@@ -1547,8 +1581,62 @@
         </script>
         <div class="clearfix"></div>
     </div>
+    {{-- Start Insert Modal --}}
+    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
 @endsection
 
 {{-- @push('select2_scripts')
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush --}}
+<script>
+    function customerView(customerId) {
+            // console.log(orderId);
+            $.ajax({
+                
+                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+</script>

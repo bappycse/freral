@@ -672,7 +672,15 @@ class SaleController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $order = ProductOrder::with('order_items')->find($id);
+        ProductOrder::destroy($id);
+
+        foreach($order->order_items  as $item){
+            ProductPrice::where('product_id', $item->product_id)
+            ->where('warehouse_id', $item->warehouse_id)
+            ->increment('quantity', $item->quantity);
+        }
+        return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
 
     public function sales_get_total_amount_quantity(Request $request)
