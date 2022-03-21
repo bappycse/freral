@@ -203,7 +203,7 @@ class SaleController extends Controller
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
 
-            $update_cart_product_list[] = array(
+                $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
                 "warehouse_id" => $item->warehouse_id,
                 "brand_id" => $item->brand_id,
