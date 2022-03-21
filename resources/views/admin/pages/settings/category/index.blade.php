@@ -101,9 +101,9 @@
                                             <td class="">{{ $category->slug }}</td>
                                             @if ($category->parent_id != '')
                                                 @if ($category->parent)
-                                                    <td>{{ $category->parent }}</td>
+                                                    <td>{{ $category->parent->name }}</td>
                                                 @else
-                                                    <td>Parent Category Deleted ({{$category->parent_id}})</td>
+                                                    <td>Parent Category Deleted</td>
                                                 @endif
                                                     
                                             @else
