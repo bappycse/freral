@@ -100,10 +100,10 @@
                                             <td class=" sorting_1">{{ $category->name }}</td>
                                             <td class="">{{ $category->slug }}</td>
                                             @if ($category->parent_id != '')
-                                                @if ($category->parent->name!= '')
-                                                    <td>{{ $category->parent->name }}</td>
+                                                @if ($category->parent)
+                                                    <td>{{ $category->parent }}</td>
                                                 @else
-                                                    <td>Parent Category Deleted</td>
+                                                    <td>Parent Category Deleted ({{$category->parent_id}})</td>
                                                 @endif
                                                     
                                             @else
