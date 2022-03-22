@@ -62,18 +62,22 @@
             <div class="col-md-6">
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
-                    <select name="parent_id" class="form-control">
+                    <select name="parent_id" id="update_parent_cateory" class="form-control">
                         <option value="">Select Category</option>
 
                         @forelse($parent_categories as $category)
-                            <option value="{{ $category->id }}"> {{ Str::upper($category->name) }}</option>
-
-
+                            @if($category->parent_id == $category->id)
+                                <option selected value="{{ $category->id }}"> {{ Str::upper($category->name) }}</option>
+                            @else
+                            <option  value="{{ $category->id }}"> {{ Str::upper($category->name) }}</option>
+                            @endif
                             @forelse($category->subcategories as $subcategory)
-
-                                <option value="{{ $subcategory->id }}">--{{ $subcategory->name }}
-                                </option>
-                            @empty
+                                @if($subcategory->id == $category->id)
+                                <option selected value="{{ $subcategory->id }}">--{{ $subcategory->name }}</option>
+                                @else
+                                <option  value="{{ $subcategory->id }}">--{{ $subcategory->name }}</option>
+                                @endif
+                                @empty
                             @endforelse
 
                         @empty
@@ -136,7 +140,9 @@
 </form>
 
 <script>
-    
+    $(document).ready(function() {
+        $('#update_parent_cateory').select2();
+    });
     $("#update_name").keyup(function() {
             // alert('OK');
             var Text = $(this).val();
