@@ -195,6 +195,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('users', UserController::class); /// for  user
         Route::resource('customers', CustomerController::class);
         Route::resource('suppliers', SupplierController::class);
+        Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
         Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
         Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
     });
