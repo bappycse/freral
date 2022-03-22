@@ -8,6 +8,7 @@ use App\Models\CustomerAddress;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
+use App\Models\ProductReturn;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -161,6 +162,7 @@ class CustomerController extends Controller
     public function getAllDetails($id)
     {
         $data['sales'] = ProductOrder::where('customer_id',$id)->with('order_items','user','customer')->get();
+        $data['return'] = ProductReturn::where('customer_id',$id)->with('product_return_item')->get();
         return view('admin.pages.people.customer.all-details', compact('data'));
     }
 
