@@ -8,7 +8,8 @@
             <ul class="breadcrumb">
                 <li><a href="">Home</a></li>
                 <li><a href="">Reports</a></li>
-                <li class="active">Customers Report</li>
+                <li><a href="">Customers Report</a></li>
+                <li class="active">{{ $data['customer']->name }}</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li>
             </ul>
@@ -165,13 +166,6 @@
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="serial">Serial Number</label> <input type="text"
-                                                            name="serial" value="" class="form-control tip input-xs"
-                                                            id="serial" data-original-title="" title="">
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-3">
-                                                    <div class="form-group">
                                                         <label for="start_date">Start Date</label> <input type="text"
                                                             name="start_date" value=""
                                                             class="form-control datetime input-xs" id="start_date">
@@ -184,10 +178,12 @@
                                                             id="end_date">
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="form-group">
-                                                <div class="controls"> <input type="submit" name="submit_sale_report"
-                                                        value="Submit" class="btn btn-primary input-xs">
+                                                <div class="col-sm-3">
+                                                    <label for=""> &nbsp;</label>
+                                                    <div class="controls"> 
+                                                        <input type="submit" name="submit_sale_report"
+                                                        value="Submit" class="btn btn-primary btn-block input-xs">
+                                                </div>
                                                 </div>
                                             </div>
                                         </form>
@@ -241,7 +237,7 @@
                                                         <td>{{ $item->reference_no }}</td>
                                                         <td>{{ $item->user ? $item->user->name : '' }}</td>
                                                         <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                                        <td>Sample</td>
+                                                        <td>{{ $item->total_qty }}</td>
                                                         <td>{{ $item->total_amount }}</td>
                                                         <td>{{ $item->paid }}</td>
                                                         <td>{{ $item->due }}</td>
@@ -265,26 +261,47 @@
 
                 </div>
                 <div id="return-con" class="tab-pane">
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('#return').hide();
+                            $('.toggle_down').click(function() {
+                                $("#return").slideDown();
+                                return false;
+                            });
+                            $('.toggle_up').click(function() {
+                                $("#return").slideUp();
+                                return false;
+                            });
+                        });
+                    </script>
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>Return </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Report Report </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
-                                            data-original-title="Download as PDF">
-                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                                            <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
+                                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                                            <i class="icon fa fa-toggle-down"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="xls" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip image" title=""
+                                        <a href="#" id="image" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -295,20 +312,63 @@
                         <div class="box-content">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <p class="introtext">Please use the table below to navigate or filter the
-                                        results. You can download the table as excel and pdf.</p>
+                                        <p class="introtext">Please customize the report below</p>
 
+                                        <div id="return" style="display: none;">
+    
+                                            <form action="" method="post">
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="warehouse">Warehouse</label>
+                                                                <select name="warehouse" class="form-control select input-xs"
+                                                                id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
+                                                                title="Warehouse">
+                                                                <option value="" selected="selected">Select Warehouse
+                                                                </option>
+                                                                <option value="6">Azan Wholesale</option>
+                                                                <option value="7">Eurasia Supplies</option>
+                                                                <option value="8">Shop Eurasia Supplies</option>
+                                                                <option value="9">Eurasia SKS Shop</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label for="start_date">Start Date</label> <input type="text"
+                                                                name="start_date" value=""
+                                                                class="form-control datetime input-xs" id="start_date">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label for="end_date">End Date</label> <input type="text"
+                                                                name="end_date" value="" class="form-control datetime input-xs"
+                                                                id="end_date">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <label for=""> &nbsp;</label>
+                                                        <div class="controls"> 
+                                                            <input type="submit" name="submit_sale_report"
+                                                            value="Submit" class="btn btn-primary btn-block input-xs">
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="clearfix"></div>
                                     <div class="table-responsive">
-                                        <table id=""
-                                            class="table table-bordered table-condensed table-hover table-striped">
+                                        <table id="" class="table table-bordered table-condensed table-hover table-striped">
                                             <thead>
                                                 <tr class="primary">
                                                     <th>SL</th>
-                                                    <th>Date</th>
+                                                    <th>Warehouse</th>
+                                                    <th>Return Date</th>
+                                                    <th>Quantity</th>
+                                                    <th>Resone for cancelation</th>
+                                                    <th>Note</th>
                                                     <th>Amount</th>
-                                                    <th>Paid by</th>
-                                                    <th>Created by</th>
-                                                    {{-- <th>Note</th> --}}
                                                 </tr>
                                             </thead>
 
@@ -321,10 +381,11 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $item->return_date }}</td>
+                                                    <td>{{ $item->warehouse->name }}</td>
+                                                    <td>{{ $item->total_qty }}</td>
+                                                    <td>{{ $item->reson_for_cancellation }}</td>
+                                                    <td>{{ $item->return_note }}</td>
                                                     <td>{{ $item->total_amount }}</td>
-                                                    <td>???</td>
-                                                    <td>{{ $item->user->name }}</td>
-                                                    {{-- <td>{{ $item->created_by }}</td> --}}
                                                 </tr>
                                                 @empty
                                                 <tr>

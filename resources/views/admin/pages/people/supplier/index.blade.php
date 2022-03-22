@@ -86,45 +86,45 @@
                                         <td class="">{{ $supplier->country }}</td>
                                         <td class="">{{ $supplier->vat }}</td>
                                         <td class="">{{ $supplier->gst }}</td>
-                                        <td class="">
-                                            <div class="text-center">
-
-
-                                                <a class="tip" title=""
-                                                    href="#"
-                                                    data-original-title="List Products">
-
-                                                    <i class="fa fa-list"> </i>
-                                                </a>
-
-                                                <a href="" onclick="listUsers()" data-toggle="modal"
-                                                    data-target="#modalEditForm" class="tip"
-                                                    data-original-title="List Users"><i class="fa fa-users"></i></a>
-
-                                                <a href="" onclick="addUsers()" data-toggle="modal"
-                                                    data-target="#modalAddUser" class="tip"
-                                                    data-original-title="Add User"> <i class="fa fa-plus-circle"> </i></a>
-
-                                                <a href="" onclick="editSupplier({{ $supplier->id }})" data-toggle="modal"
-                                                    data-target="#modalEditSupplier" class="tip"
-                                                    data-original-title="Edit Supplier"> <i class="fa fa-edit"></i></a>
-
-                                                <a class="" href="#" onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        
-                                                        if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $supplier->id }}').submit();
-                                                        }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $supplier->id }}"
-                                                    action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
-                                            </div>
-                                        </td>
+                                            <td class="">
+                                                <div class="btn-group text-left">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span
+                                                            class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            <a href="{{ route('admin.supplier.details',$supplier->id) }}">
+                                                                <i class="fa fa-file"></i>Supplier Details
+                                                            </a>
+                                                        </li>
+    
+                                                        <li>
+                                                            <a href="" onclick="editSupplier({{ $supplier->id }})" data-toggle="modal"
+                                                                data-target="#modalEditSupplier" class="tip"
+                                                                data-original-title="Edit Supplier"> <i class="fa fa-edit"> Edit Supplier</i></a>
+                                                        </li>
+    
+                                                        <li>
+                                                            <a class="" href="#" onclick="
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            
+                                                            if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $supplier->id }}').submit();
+                                                            }">
+                                                        <i class="fa fa-trash-o"> Supplier Delete</i>
+                                                    </a>
+                                                    <form method="POST" id="delete-form-{{ $supplier->id }}"
+                                                        action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                        </li>
+    
+                                                    </ul>
+                                                </div>
+                                            </td>
                                     </tr>
                                 @endforeach
                             </tbody>
