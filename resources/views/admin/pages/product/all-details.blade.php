@@ -51,7 +51,7 @@
                                                 <a href=""> <i class="fa fa-print"></i> Print Barcode/Label </a>
                                             </li>
                                             <li>
-                                                <a href=""> <i class="fa fa-download"></i> PDF </a>
+                                                <a href="{{ route('admin.product.sales_pdf',$data['product']->id) }}"> <i class="fa fa-download"></i> PDF </a>
                                             </li>
                                             <li class="divider"></li>
                                             <li>
@@ -219,7 +219,7 @@
                                                 </a>
                                             </div>
                                             <div class="btn-group">
-                                                <a href="#" class="tip btn btn-primary" title="" data-original-title="PDF">
+                                                <a href="{{ route('admin.product.sales_pdf',$data['product']->id) }}" class="tip btn btn-primary" title="" data-original-title="PDF">
                                                     <i class="fa fa-download"></i>
                                                     <span class="hidden-sm hidden-xs">PDF</span>
                                                 </a>
@@ -1024,6 +1024,12 @@
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf2" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="#" id="xls" class="tip" title=""
                                             data-original-title="Download as XLS">

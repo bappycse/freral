@@ -25,6 +25,7 @@ use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
 use App\Models\TransferItem;
+use PDF;
 
 class ProductController extends Controller
 {
@@ -955,5 +956,18 @@ class ProductController extends Controller
             }])->where('product_id',$id)->get(); 
 
         return view('admin.pages.product.all-details', compact('data'));
+    }
+
+    public function sales_pdf_by_product($id)
+    {
+        $data =  $product = Product::with(['brand', 'unit', 'categories' => function ($query) {
+            $query->with('parent');
+        }, 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])->find($id);
+        view()->share('product', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-sales-pdf', $data);
+
+        return $pdf->download('sales_detail.pdf');
     }
 }
