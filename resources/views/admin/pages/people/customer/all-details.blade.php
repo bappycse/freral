@@ -151,37 +151,9 @@
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
-                                                        <div class="select2-container form-control select input-xs"
-                                                            id="s2id_warehouse"><a href="javascript:void(0)"
-                                                                class="select2-choice" tabindex="-1"> <span
-                                                                    class="select2-chosen" id="select2-chosen-3">Select
-                                                                    Warehouse</span><abbr
-                                                                    class="select2-search-choice-close"></abbr> <span
-                                                                    class="select2-arrow" role="presentation"><b
-                                                                        role="presentation"></b></span></a><label
-                                                                for="s2id_autogen3"
-                                                                class="select2-offscreen">Warehouse</label><input
-                                                                class="select2-focusser select2-offscreen input-xs"
-                                                                type="text" aria-haspopup="true" role="button"
-                                                                aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                                            <div
-                                                                class="select2-drop select2-display-none select2-with-searchbox">
-                                                                <div class="select2-search"> <label
-                                                                        for="s2id_autogen3_search"
-                                                                        class="select2-offscreen">Warehouse</label>
-                                                                    <input type="text" autocomplete="off" autocorrect="off"
-                                                                        autocapitalize="off" spellcheck="false"
-                                                                        class="select2-input input-xs" role="combobox"
-                                                                        aria-expanded="true" aria-autocomplete="list"
-                                                                        aria-owns="select2-results-3"
-                                                                        id="s2id_autogen3_search" placeholder="">
-                                                                </div>
-                                                                <ul class="select2-results" role="listbox"
-                                                                    id="select2-results-3"> </ul>
-                                                            </div>
-                                                        </div><select name="warehouse" class="form-control select input-xs"
+                                                            <select name="warehouse" class="form-control select input-xs"
                                                             id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse" style="display: none;">
+                                                            title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
                                                             <option value="6">Azan Wholesale</option>
