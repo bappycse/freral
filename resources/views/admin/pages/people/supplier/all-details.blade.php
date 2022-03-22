@@ -205,7 +205,6 @@
                                                         <th>Date</th>
                                                         <th>Reference No</th>
                                                         <th>Biller</th>
-                                                        <th>Customer</th>
                                                         <th>Quantity</th>
                                                         <th>Grand Total</th>
                                                         <th>Paid</th>
@@ -243,9 +242,7 @@
                                                             <td onClick="productDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">{{ $item->reference_no }}</td>
                                                             <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                            data-toggle="modal" data-target="#modalDetails">{{  $item->created_by  }}</td>
                                                             <td onClick="productDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">{{ $item->total_qty }}</td>
                                                             <td onClick="productDetails({{ $item->id }})"
