@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\District;
 use App\Models\Division;
+use App\Models\ProductOrder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -159,7 +160,8 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        return view('admin.pages.people.customer.all-details');
+        $data['sales'] = ProductOrder::where('customer_id',$id)->with('order_items','user','customer')->get();
+        return view('admin.pages.people.customer.all-details', compact('data'));
     }
 
     public function getDistrict(Request $request)
