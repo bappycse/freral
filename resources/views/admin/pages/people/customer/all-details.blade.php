@@ -23,17 +23,17 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>108,320.00</h3>
+                                <h3>{{ $data['total_amount'] }}</h3>
 
                                 <p>Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>50,000.00</h3>
+                                <h3>{{ $data['paid'] }}</h3>
 
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>58,320.00</h3>
+                                <h3>{{ $data['total_amount'] - $data['paid']}}</h3>
 
                                 <p>Due Amount</p>
                             </div>
@@ -44,7 +44,7 @@
                                     <div class="small-box padding1010 bblue">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>2</h3>
+                                                <h3>{{  $data['total_sales'] }}</h3>
 
                                                 <p>Total Sales</p>
                                             </a>
@@ -66,7 +66,7 @@
                                     <div class="small-box padding1010 borange">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>0</h3>
+                                                <h3>{{  $data['total_return'] }}</h3>
 
                                                 <p>Total Returns</p>
                                             </a>
