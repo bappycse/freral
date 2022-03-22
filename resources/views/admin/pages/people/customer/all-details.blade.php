@@ -303,11 +303,12 @@
                                             class="table table-bordered table-condensed table-hover table-striped">
                                             <thead>
                                                 <tr class="primary">
+                                                    <th>SL</th>
                                                     <th>Date</th>
                                                     <th>Amount</th>
                                                     <th>Paid by</th>
                                                     <th>Created by</th>
-                                                    <th>Note</th>
+                                                    {{-- <th>Note</th> --}}
                                                 </tr>
                                             </thead>
 
@@ -316,9 +317,21 @@
                                                 </tr>
                                             </tfoot>
                                             <tbody>
-                                                <tr class="odd">
-                                                    <td>No data available in table</td>
+                                                @forelse ($data['return'] as $item)
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $item->return_date }}</td>
+                                                    <td>{{ $item->total_amount }}</td>
+                                                    <td>???</td>
+                                                    <td>{{ $item->user->name }}</td>
+                                                    {{-- <td>{{ $item->created_by }}</td> --}}
                                                 </tr>
+                                                @empty
+                                                <tr>
+                                                    <td>No data available in table</td>
+                                                </tr>  
+                                                @endforelse
+                                               
                                             </tbody>
                                         </table>
                                     </div>
