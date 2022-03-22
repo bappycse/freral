@@ -116,12 +116,15 @@ class SupplierController extends Controller
     public function getAllDetails($id)
     {
         $data['supplier'] = Supplier::find($id);
+        
         $data['total_amount'] = Purchase::sum('total_amount');
         $data['paid'] = Purchase::sum('paid');
         $data['total_purchase'] = Purchase::count('supplier_id');
         $data['total_return'] = PurchaseReturn::count('supplier_id');
+
         $data['purchase'] = Purchase::where('supplier_id',$id)->with('purchase_items')->get();
         $data['purchase_return'] = PurchaseReturn::where('supplier_id',$id)->with('purchase_return_item')->get();
+
         return view('admin.pages.people.supplier.all-details', compact('data'));
     }
 

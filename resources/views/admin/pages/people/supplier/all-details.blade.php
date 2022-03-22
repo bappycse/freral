@@ -25,7 +25,7 @@
                             <div class="small-box padding1010 col-sm-4 bblue">
                                 <h3>{{ $data['total_amount'] }}</h3>
 
-                                <p>Sales Amount</p>
+                                <p>Purchase Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
                                 <h3>{{ $data['paid'] }}</h3>
@@ -33,7 +33,7 @@
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{  $data['paid'] - $data['total_amount'] }}</h3>
+                                <h3>{{ $data['total_amount'] - $data['paid'] }}</h3>
 
                                 <p>Due Amount</p>
                             </div>
@@ -156,7 +156,7 @@
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
-                                                            <select name="warehouse" class="form-control select input-xs"
+                                                        <select name="warehouse" class="form-control select input-xs"
                                                             id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
                                                             title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
@@ -184,10 +184,10 @@
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <label for=""> &nbsp;</label>
-                                                    <div class="controls"> 
-                                                        <input type="submit" name="submit_sale_report"
-                                                        value="Submit" class="btn btn-primary btn-block input-xs">
-                                                </div>
+                                                    <div class="controls">
+                                                        <input type="submit" name="submit_sale_report" value="Submit"
+                                                            class="btn btn-primary btn-block input-xs">
+                                                    </div>
                                                 </div>
                                             </div>
                                         </form>
@@ -234,19 +234,29 @@
                                                     </tr>
                                                 </tfoot> --}}
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    @forelse ( $data['purchase'] as $item)
-                                                    <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td>{{ $item->order_date }}</td>
-                                                        <td>{{ $item->reference_no }}</td>
-                                                        <td>{{ $item->user ? $item->user->name : '' }}</td>
-                                                        <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                                        <td>{{ $item->total_qty }}</td>
-                                                        <td>{{ $item->total_amount }}</td>
-                                                        <td>{{ $item->paid }}</td>
-                                                        <td>{{ $item->due }}</td>
-                                                        <td>{{ $item->payment_status }}</td>
-                                                    </tr> 
+                                                    @forelse ($data['purchase'] as $item)
+                                                        <tr>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->order_date }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->reference_no }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->total_qty }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->total_amount }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->paid }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->due }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->payment_status }}</td>
+                                                        </tr>
                                                     @empty
                                                         <tr>
                                                             <td>No Data Found</td>
@@ -322,54 +332,55 @@
                         <div class="box-content">
                             <div class="row">
                                 <div class="col-lg-12">
-                                        <p class="introtext">Please customize the report below</p>
+                                    <p class="introtext">Please customize the report below</p>
 
-                                        <div id="return" style="display: none;">
-    
-                                            <form action="" method="post">
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <div class="form-group">
-                                                            <label class="control-label" for="warehouse">Warehouse</label>
-                                                                <select name="warehouse" class="form-control select input-xs"
-                                                                id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                                title="Warehouse">
-                                                                <option value="" selected="selected">Select Warehouse
-                                                                </option>
-                                                                <option value="6">Azan Wholesale</option>
-                                                                <option value="7">Eurasia Supplies</option>
-                                                                <option value="8">Shop Eurasia Supplies</option>
-                                                                <option value="9">Eurasia SKS Shop</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-3">
-                                                        <div class="form-group">
-                                                            <label for="start_date">Start Date</label> <input type="text"
-                                                                name="start_date" value=""
-                                                                class="form-control datetime input-xs" id="start_date">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-3">
-                                                        <div class="form-group">
-                                                            <label for="end_date">End Date</label> <input type="text"
-                                                                name="end_date" value="" class="form-control datetime input-xs"
-                                                                id="end_date">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-3">
-                                                        <label for=""> &nbsp;</label>
-                                                        <div class="controls"> 
-                                                            <input type="submit" name="submit_sale_report"
-                                                            value="Submit" class="btn btn-primary btn-block input-xs">
-                                                    </div>
+                                    <div id="return" style="display: none;">
+
+                                        <form action="" method="post">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <div class="form-group">
+                                                        <label class="control-label" for="warehouse">Warehouse</label>
+                                                        <select name="warehouse" class="form-control select input-xs"
+                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
+                                                            title="Warehouse">
+                                                            <option value="" selected="selected">Select Warehouse
+                                                            </option>
+                                                            <option value="6">Azan Wholesale</option>
+                                                            <option value="7">Eurasia Supplies</option>
+                                                            <option value="8">Shop Eurasia Supplies</option>
+                                                            <option value="9">Eurasia SKS Shop</option>
+                                                        </select>
                                                     </div>
                                                 </div>
-                                            </form>
-                                        </div>
-                                        <div class="clearfix"></div>
+                                                <div class="col-sm-3">
+                                                    <div class="form-group">
+                                                        <label for="start_date">Start Date</label> <input type="text"
+                                                            name="start_date" value=""
+                                                            class="form-control datetime input-xs" id="start_date">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <div class="form-group">
+                                                        <label for="end_date">End Date</label> <input type="text"
+                                                            name="end_date" value="" class="form-control datetime input-xs"
+                                                            id="end_date">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <label for=""> &nbsp;</label>
+                                                    <div class="controls">
+                                                        <input type="submit" name="submit_sale_report" value="Submit"
+                                                            class="btn btn-primary btn-block input-xs">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="clearfix"></div>
                                     <div class="table-responsive">
-                                        <table id="" class="table table-bordered table-condensed table-hover table-striped">
+                                        <table id=""
+                                            class="table table-bordered table-condensed table-hover table-striped">
                                             <thead>
                                                 <tr class="primary">
                                                     <th>SL</th>
@@ -388,19 +399,25 @@
                                             </tfoot>
                                             <tbody>
                                                 @forelse ($data['purchase_return'] as $item)
-                                                <tr>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $item->return_date }}</td>
-                                                    <td>{{ $item->warehouse->name }}</td>
-                                                    <td>{{ $item->total_qty }}</td>
-                                                    <td>{{ $item->reson_for_cancellation }}</td>
-                                                    <td>{{ $item->return_note }}</td>
-                                                    <td>{{ $item->total_amount }}</td>
-                                                </tr>
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>
+                                                            {{ $item->return_date }}</td>
+                                                        <td>
+                                                            {{ $item->warehouse->name }}</td>
+                                                        <td>
+                                                            {{ $item->total_qty }}</td>
+                                                        <td>
+                                                            {{ $item->reson_for_cancellation }}</td>
+                                                        <td>
+                                                            {{ $item->return_note }}</td>
+                                                        <td>
+                                                            {{ $item->total_amount }}</td>
+                                                    </tr>
                                                 @empty
-                                                <tr>
-                                                    <td>No data available in table</td>
-                                                </tr>  
+                                                    <tr>
+                                                        <td>No data available in table</td>
+                                                    </tr>
                                                 @endforelse
                                             </tbody>
                                         </table>
@@ -410,13 +427,14 @@
                         </div>
                     </div>
                 </div>
+
                 <div id="balance-con" class="tab-pane">
                     <div class="box payments-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-money nb"></i>Balance Report
                             </h2>
 
-                            
+
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
@@ -448,41 +466,49 @@
                                     <div class="clearfix"></div>
 
                                     <div class="table-responsive">
-                                            <table id="PayRData"
-                                                class="table table-bordered table-hover table-striped table-condensed reports-table reports-table dataTable"
-                                                style="width: 100%;">
+                                        <table id="PayRData"
+                                            class="table table-bordered table-hover table-striped table-condensed reports-table reports-table dataTable"
+                                            style="width: 100%;">
 
-                                                <thead>
-                                                    <tr role="row">
-                                                        <th>Date</th>
-                                                        <th>Payment Reference</th>
-                                                        <th>Sale Reference</th>
-                                                        <th>Paid by</th>
-                                                        <th>Amount</th>
-                                                        <th>Type</th>
-                                                    </tr>
-                                                </thead>
+                                            <thead>
+                                                <tr role="row">
+                                                    <th>SL</th>
+                                                    <th>Date</th>
+                                                    <th>Payment Reference</th>
+                                                    <th>Sale Reference</th>
+                                                    <th>Paid by</th>
+                                                    <th>Amount</th>
+                                                    <th>Type</th>
+                                                </tr>
+                                            </thead>
 
-                                                <tfoot class="dtFilter">
-                                                    <tr></tr>
-                                                </tfoot>
-                                                <tbody>
+                                            <tfoot class="dtFilter">
+                                                <tr></tr>
+                                            </tfoot>
+                                            <tbody>
+                                                @forelse ($data['purchase'] as $item)
                                                     <tr>
-                                                        <td class="">17/02/2021 15:33:00</td>
-                                                        <td class="">IPAY2021/02/0776</td>
-                                                        <td class="">SALE2021/02/0845</td>
-                                                        <td class="">Cash</td>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td class="">{{ $item->paid }}</td>
+                                                        <td class="">{{ $item->due }}</td>
+                                                        <td class=""></td>
+                                                        <td class=""></td>
                                                         <td class="">
-                                                            <div class="text-right">50,000.00</div>
+                                                            <div class="text-right"></div>
                                                         </td>
                                                         <td class="">
                                                             <div class="text-center"><span
-                                                                    class="row_status label label-success">Received</span>
+                                                                    class="row_status label label-success"></span>
                                                             </div>
                                                         </td>
                                                     </tr>
-                                                </tbody>
-                                            </table>
+                                                @empty
+                                                    <tr>
+                                                        <td>No Data Found</td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
@@ -490,8 +516,61 @@
                     </div>
 
                 </div>
-                
+
             </div>
+            {{-- Start Modal --}}
+            <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Purchase Details</h4>
+                        </div>
+                        <div class="modal-body">
+
+                            <span id="details_content"></span>
+
+
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Modal --}}
+
+            <script>
+                function productDetails(purchaseId) {
+                    // console.log(productId);
+                    $.ajax({
+                            url: '{{ URL::route('admin.purchase.details', 'purchaseId') }}',
+                            type: 'GET',
+                            data: {
+                                id: purchaseId
+                            },
+
+                        })
+
+                        .done(function(data) {
+
+                            $("#details_content").html(data.html);
+                            // console.log(data);
+
+                        })
+                        .fail(function(jqXHR, ajaxOptions, thrownError) {
+                            alert("server not responding....");
+                        })
+                }
+            </script>
 
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}">
             </script>
@@ -545,34 +624,6 @@
         </div>
     </div>
     </div>
-    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
-                </div>
-                <div class="modal-body">
-
-                    <span id="details_content"></span>
-
-
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
-            </div>
-        </div>
-    </div>
-    {{-- End Insert Modal --}}
 @endsection
 
 {{-- @push('select2_scripts')
