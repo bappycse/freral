@@ -65,6 +65,7 @@ class DatabaseSeeder extends Seeder
             ProductReturnItemSeeder::class,
             QuotationSeeder::class,
             SystemSettingSeeder::class,
+            SupplierPaymnetSeeder::class,
         
         ]);
     }
