@@ -7,6 +7,8 @@ use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\District;
 use App\Models\Division;
+use App\Models\ProductOrder;
+use App\Models\ProductReturn;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -36,22 +38,13 @@ class CustomerController extends Controller
     //     return Response::json($districts);
     // }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+ 
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+   
     public function store(Request $request, Customer $customer)
     {
         $this->validate($request, [
@@ -93,12 +86,7 @@ class CustomerController extends Controller
         return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+   
     public function show(Request $request, $id)
     {
         $result = Customer::find($request->id);
@@ -106,12 +94,7 @@ class CustomerController extends Controller
         return response()->json(['html' => $view]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+   
     public function edit(request $request)
     {
         if ($request->ajax()) {
@@ -124,13 +107,7 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+   
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -172,12 +149,6 @@ class CustomerController extends Controller
         return redirect()->route('admin.customers.index')->with('info', 'Customer Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $customer = Customer::find($id);
@@ -186,6 +157,17 @@ class CustomerController extends Controller
         // }
         Customer::destroy($id);
         return redirect()->back()->with('error', 'Customer Deleted successfully!');
+    }
+
+    public function getAllDetails($id)
+    {   $data['customer'] = Customer::find($id);
+        $data['total_amount'] = ProductOrder::sum('total_amount');
+        $data['paid'] = ProductOrder::sum('paid');
+        $data['total_sales'] = ProductOrder::count('customer_id');
+        $data['total_return'] = ProductReturn::count('customer_id');
+        $data['sales'] = ProductOrder::where('customer_id',$id)->with('order_items','user','customer')->get();
+        $data['return'] = ProductReturn::where('customer_id',$id)->with('product_return_item','warehouse','customer','user')->get();
+        return view('admin.pages.people.customer.all-details', compact('data'));
     }
 
     public function getDistrict(Request $request)

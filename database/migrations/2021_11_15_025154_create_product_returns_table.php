@@ -22,6 +22,8 @@ class CreateProductReturnsTable extends Migration
             $table->boolean('pos')->default(0);
 
             $table->boolean('product_return_publish')->default(1);
+
+            $table->integer('total_qty')->nullable();
             $table->decimal('total_amount')->nullable();
 
             $table->date('return_date')->nullable();
