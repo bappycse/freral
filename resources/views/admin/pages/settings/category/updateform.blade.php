@@ -141,7 +141,9 @@
 
 <script>
     $(document).ready(function() {
-        $('#update_parent_cateory').select2();
+        $('#update_parent_cateory').select2({
+            dropdownParent: $('#modalEditForm')
+        });
     });
     $("#update_name").keyup(function() {
             // alert('OK');

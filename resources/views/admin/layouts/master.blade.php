@@ -10,6 +10,7 @@
 	<link href="{{ asset('admin') }}/styles/theme.css" rel="stylesheet" />
 	<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
 	<link href="{{ asset('admin') }}/assets/custom/custom.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 	@stack('styles')
 
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
@@ -89,7 +90,6 @@
 	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
 	@stack('select2_scripts')
-    {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script> --}}
 	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
