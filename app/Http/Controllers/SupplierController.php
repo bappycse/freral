@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Purchase;
+use App\Models\PurchaseReturn;
+use App\Models\PurchaseReturnItem;
 use Illuminate\Http\Request;
 use App\Models\Supplier;
 
@@ -20,22 +23,11 @@ class SupplierController extends Controller
         return view('admin.pages.people.supplier.index',compact('suppliers'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         // return $request->all();
@@ -72,23 +64,11 @@ class SupplierController extends Controller
 
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -99,13 +79,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -134,16 +107,25 @@ class SupplierController extends Controller
         return redirect(route('admin.suppliers.index'))->with('info', 'Update Successfully');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         Supplier::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
+    }
+
+    public function getAllDetails($id)
+    {
+        $data['supplier'] = Supplier::find($id);
+
+        $data['total_amount'] = Purchase::sum('total_amount');
+        $data['paid'] = Purchase::sum('paid');
+        $data['total_purchase'] = Purchase::count('supplier_id');
+        $data['total_return'] = PurchaseReturn::count('supplier_id');
+
+        $data['purchase'] = Purchase::where('supplier_id',$id)->with('purchase_items','warehouse')->get();
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id',$id)->with('purchase_return_item')->get();
+
+        return view('admin.pages.people.supplier.all-details', compact('data'));
     }
 
     

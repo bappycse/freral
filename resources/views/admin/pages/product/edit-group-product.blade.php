@@ -241,7 +241,7 @@
 
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->sku }}</td>
-                                            <td>{{ $item->brand->brand_name }}</td>
+                                            <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
                                         </tr>
 
                                     @empty

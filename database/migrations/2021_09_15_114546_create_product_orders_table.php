@@ -39,16 +39,17 @@ class CreateProductOrdersTable extends Migration
             $table->longText('address')->nullable();
             $table->string('company')->nullable();
             $table->string('reference_no')->nullable();
-
+            
             $table->string('billing_name')->nullable();
             $table->string('billing_email')->nullable();
             $table->string('billing_phone')->nullable();
             $table->longText('billing_address')->nullable();
             $table->string('billing_company')->nullable();
-
+            
             $table->string('comments')->nullable();
             $table->string('payment_getway')->nullable();
-
+            
+            $table->integer('total_qty')->nullable();
             $table->decimal('total_amount')->nullable();
             $table->decimal('discounts')->default(0);
 

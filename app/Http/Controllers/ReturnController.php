@@ -61,6 +61,7 @@ class ReturnController extends Controller
         if ($request->product_id) {
 
             $product_order_data = $request->session()->get('product_order_data');
+            $$total_qty = 0;
             $grand_total_amount = 0;
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
@@ -84,6 +85,7 @@ class ReturnController extends Controller
                 ];
                 array_push($return_items, $return_item);
                 $grand_total_amount += $request->total_amount[$key];
+                $total_qty += $request->quantity[$key];
             }
 
             $product_return = [
@@ -92,6 +94,7 @@ class ReturnController extends Controller
                 'warehouse_id' => $product_order_data[0]['warehouse_id'],
                 'customer_id' => $product_order_data[0]['customer_id'],
                 'product_return_publish' => 1,
+                'total_qty' => $total_qty,
                 'total_amount' => $grand_total_amount,
                 'return_date' => $request->return_date,
                 'return_note' => $request->return_note,

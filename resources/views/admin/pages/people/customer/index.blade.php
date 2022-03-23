@@ -94,25 +94,42 @@
                                         <td class="">1 Cr</td>
                                         <td class="">500 points</td>
                                         <td class="">
-                                            <div class="text-center">
-                                                <a href="" onclick="editCustomerModal({{ $customer->id }})"
-                                                    data-toggle="modal" data-target="#modalCustomerEditForm" class="tip"
-                                                    data-original-title="Edit Customer"><i class="fa fa-edit"></i>
-                                                </a>
+                                            <div class="btn-group text-left">
+                                                <button type="button"
+                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                    data-toggle="dropdown">Actions <span
+                                                        class="caret"></span></button>
+                                                <ul class="dropdown-menu pull-right" role="menu">
+                                                    <li>
+                                                        <a href="{{ route('admin.customer.details',$customer->id) }}">
+                                                            <i class="fa fa-file"></i> Customer Details
+                                                        </a>
+                                                    </li>
 
-                                                <a class="" href="#" onclick="
-                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $customer->id }}').submit();
-                                                                }">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $customer->id }}"
-                                                    action="{{ route('admin.customers.destroy', [$customer->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                    <li>
+                                                        <a href="" nclick="editCustomerModal({{ $customer->id }})"
+                                                            data-toggle="modal" data-target="#modalCustomerEditForm">
+                                                            <i class="fa fa-edit"></i>Edit Customer
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a class="" href="#" onclick="
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $customer->id }}').submit();
+                                                            }">
+                                                            <i class="fa fa-trash-o"></i> Delete Customer
+                                                        </a>
+                                                        <form method="POST" id="delete-form-{{ $customer->id }}"
+                                                            action="{{ route('admin.customers.destroy', [$customer->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
+                                                    </li>
+
+                                                </ul>
                                             </div>
                                         </td>
                                     </tr>
@@ -159,7 +176,8 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="name">Name</label> <span style="color:red">*</span>
-                                    <input type="text" name="name" id="name" class="form-control validate" placeholder="Name" required>
+                                    <input type="text" name="name" id="name" class="form-control validate"
+                                        placeholder="Name" required>
                                 </div>
                                 {{-- <div class="md-form mb-4">
                                     <label for="">Vat Number</label>
@@ -171,11 +189,13 @@
                                 </div> --}}
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label> <span style="color:red">*</span>
-                                    <input type="email" name="email" id="email" class="form-control validate" placeholder="Email" required>
+                                    <input type="email" name="email" id="email" class="form-control validate"
+                                        placeholder="Email" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="phone">Phone</label> <span style="color:red">*</span>
-                                    <input type="text" name="phone" id="phone" class="form-control validate" placeholder="Phone" required>
+                                    <input type="text" name="phone" id="phone" class="form-control validate"
+                                        placeholder="Phone" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="password">Password</label>
@@ -201,7 +221,8 @@
 
                                 <div class="md-form mb-4">
                                     <label for="address">Address</label> <span style="color:red">*</span>
-                                    <input type="text" name="address" id="address" Class="form-control validate" placeholder="Address" required>
+                                    <input type="text" name="address" id="address" Class="form-control validate"
+                                        placeholder="Address" required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="divison">Divison</label> <span style="color:red">*</span>
@@ -225,14 +246,14 @@
                                     <label for="state">Area</label> <span style="color:red">*</span>
                                     <span id="ar">
                                         <select class="form-control">
-                                            <option value="">Select Area</option> 
+                                            <option value="">Select Area</option>
                                         </select>
                                     </span>
                                     <span id="area"></span>
                                 </div>
 
                                 <div class="md-form mb-4">
-                                    <label  for="zip">Postal Code</label>
+                                    <label for="zip">Postal Code</label>
                                     <input type="text" name="zip" class="form-control validate" placeholder="Zip Code">
                                 </div>
 
@@ -275,7 +296,6 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
-
 @endsection
 @push('scripts')
     <script>
@@ -332,7 +352,7 @@
                 }
             });
         }
-        
+
         function getArea() {
             var district_id = $('#district_id').val();
             console.log(district_id);
@@ -384,7 +404,7 @@
             });
         }
 
-       
+
         function getAreaModal() {
             var district_id = $('#district_id_modal').val();
             console.log(district_id_modal);
@@ -410,8 +430,6 @@
                 }
             });
         }
-
-        
     </script>
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

@@ -20,6 +20,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])->name('product.all_details');
 
+    Route::get('/product-sales-pdf/{id}', [ProductController::class, 'sales_pdf_by_product'])->name('product.sales_pdf');
+
 
     Route::group(['prefix' => 'product'], function () {
         Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
