@@ -26,7 +26,7 @@ class PurchaseController extends Controller
     }
     public function index()
     {
-        $purchases = Purchase::orderBy('id', 'DESC')->with('supplier','warehouse')->get();
+        $purchases = Purchase::orderBy('id', 'DESC')->with('supplier', 'warehouse')->get();
         return view('admin.pages.purchases.index', compact('purchases'));
     }
 
@@ -144,6 +144,18 @@ class PurchaseController extends Controller
         }])->find($id);
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
+    }
+
+    public function details(Request $request, $id)
+    {
+        $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->find($request->id);
+        $view = view('admin.pages.purchases.details_for_modal', compact('purchase_details'))->render();
+        return response()->json(['html' => $view]);
+
     }
 
     public function edit(Request $request, $id)
@@ -408,7 +420,7 @@ class PurchaseController extends Controller
             }
             $cart_list = $request->session()->get('cart_purchase_list');
             if (!$cart_list) {
-				
+
                 $cart_purchase_list[] = array(
                     "product_id" => $product_details->id,
                     "brand_id" => $product_details->brand_id,
@@ -554,11 +566,11 @@ class PurchaseController extends Controller
     }
     public function generatePDF($id)
     {
-        $data =  $purchase_details = Purchase::with('purchase_items')->find($id);;
+        $data =  $purchase_details = Purchase::with('purchase_items')->find($id);
         view()->share('purchase_details', $data);
         $pdf = PDF::loadView('admin.pages.purchases.myPDF', $data);
 
-        return $pdf->download('order_ddetail.pdf');
+        return $pdf->download('order_detail.pdf');
     }
 
     public function checkPurchaseDetails()

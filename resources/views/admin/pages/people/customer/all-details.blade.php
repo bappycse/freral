@@ -8,7 +8,8 @@
             <ul class="breadcrumb">
                 <li><a href="">Home</a></li>
                 <li><a href="">Reports</a></li>
-                <li class="active">Customers Report</li>
+                <li><a href="">Customers Report</a></li>
+                <li class="active">{{ $data['customer']->name }}</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li>
             </ul>
@@ -22,17 +23,17 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>108,320.00</h3>
+                                <h3>{{ $data['total_amount'] }}</h3>
 
                                 <p>Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>50,000.00</h3>
+                                <h3>{{ $data['paid'] }}</h3>
 
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>58,320.00</h3>
+                                <h3>{{ $data['total_amount'] - $data['paid']}}</h3>
 
                                 <p>Due Amount</p>
                             </div>
@@ -43,7 +44,7 @@
                                     <div class="small-box padding1010 bblue">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>2</h3>
+                                                <h3>{{  $data['total_sales'] }}</h3>
 
                                                 <p>Total Sales</p>
                                             </a>
@@ -65,7 +66,7 @@
                                     <div class="small-box padding1010 borange">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>0</h3>
+                                                <h3>{{  $data['total_return'] }}</h3>
 
                                                 <p>Total Returns</p>
                                             </a>
@@ -89,7 +90,6 @@
 
             <div class="tab-content">
                 <div id="sales-con" class="tab-pane active">
-
 
                     <script type="text/javascript">
                         $(document).ready(function() {
@@ -149,46 +149,12 @@
 
                                         <form action="" method="post">
                                             <div class="row">
-
-                                                <div class="col-sm-4">
-                                                    
-                                                </div>
-                                                <div class="col-sm-4">
-                                                </div>
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
-                                                        <div class="select2-container form-control select input-xs"
-                                                            id="s2id_warehouse"><a href="javascript:void(0)"
-                                                                class="select2-choice" tabindex="-1"> <span
-                                                                    class="select2-chosen" id="select2-chosen-3">Select
-                                                                    Warehouse</span><abbr
-                                                                    class="select2-search-choice-close"></abbr> <span
-                                                                    class="select2-arrow" role="presentation"><b
-                                                                        role="presentation"></b></span></a><label
-                                                                for="s2id_autogen3"
-                                                                class="select2-offscreen">Warehouse</label><input
-                                                                class="select2-focusser select2-offscreen input-xs"
-                                                                type="text" aria-haspopup="true" role="button"
-                                                                aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                                            <div
-                                                                class="select2-drop select2-display-none select2-with-searchbox">
-                                                                <div class="select2-search"> <label
-                                                                        for="s2id_autogen3_search"
-                                                                        class="select2-offscreen">Warehouse</label>
-                                                                    <input type="text" autocomplete="off" autocorrect="off"
-                                                                        autocapitalize="off" spellcheck="false"
-                                                                        class="select2-input input-xs" role="combobox"
-                                                                        aria-expanded="true" aria-autocomplete="list"
-                                                                        aria-owns="select2-results-3"
-                                                                        id="s2id_autogen3_search" placeholder="">
-                                                                </div>
-                                                                <ul class="select2-results" role="listbox"
-                                                                    id="select2-results-3"> </ul>
-                                                            </div>
-                                                        </div><select name="warehouse" class="form-control select input-xs"
+                                                            <select name="warehouse" class="form-control select input-xs"
                                                             id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse" style="display: none;">
+                                                            title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
                                                             <option value="6">Azan Wholesale</option>
@@ -198,31 +164,26 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-4">
-                                                    <div class="form-group">
-                                                        <label for="serial">Serial Number</label> <input type="text"
-                                                            name="serial" value="" class="form-control tip input-xs"
-                                                            id="serial" data-original-title="" title="">
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label for="start_date">Start Date</label> <input type="text"
                                                             name="start_date" value=""
                                                             class="form-control datetime input-xs" id="start_date">
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-4">
+                                                <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label for="end_date">End Date</label> <input type="text"
                                                             name="end_date" value="" class="form-control datetime input-xs"
                                                             id="end_date">
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="form-group">
-                                                <div class="controls"> <input type="submit" name="submit_sale_report"
-                                                        value="Submit" class="btn btn-primary input-xs">
+                                                <div class="col-sm-3">
+                                                    <label for=""> &nbsp;</label>
+                                                    <div class="controls"> 
+                                                        <input type="submit" name="submit_sale_report"
+                                                        value="Submit" class="btn btn-primary btn-block input-xs">
+                                                </div>
                                                 </div>
                                             </div>
                                         </form>
@@ -236,24 +197,25 @@
                                                 class="table table-bordered table-hover table-striped table-condensed reports-table reports-table ">
                                                 <thead>
                                                     <tr role="row">
+                                                        <th>SL</th>
                                                         <th>Date</th>
                                                         <th>Reference No</th>
                                                         <th>Biller</th>
                                                         <th>Customer</th>
-                                                        <th>Product (Qty)</th>
+                                                        <th>Quantity</th>
                                                         <th>Grand Total</th>
                                                         <th>Paid</th>
-                                                        <th>Balance</th>
+                                                        <th>Due</th>
                                                         <th>Payment Status</th>
                                                     </tr>
                                                 </thead>
 
-                                                <tfoot class="">
+                                                {{-- <tfoot class="">
                                                     <tr class="active">
                                                         <th></th>
                                                         <th> </th>
                                                         <th></th>
-                                                        <th></th>
+                                                        <th>SL</th>
                                                         <th>Product (Qty)</th>
                                                         <th>
                                                             <div class="text-right">108,320.00</div>
@@ -266,19 +228,26 @@
                                                         </th>
                                                         <th></th>
                                                     </tr>
-                                                </tfoot>
+                                                </tfoot> --}}
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                    @forelse ($data['sales'] as $item)
                                                     <tr>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                    </tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $item->order_date }}</td>
+                                                        <td>{{ $item->reference_no }}</td>
+                                                        <td>{{ $item->user ? $item->user->name : '' }}</td>
+                                                        <td>{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                        <td>{{ $item->total_qty }}</td>
+                                                        <td>{{ $item->total_amount }}</td>
+                                                        <td>{{ $item->paid }}</td>
+                                                        <td>{{ $item->due }}</td>
+                                                        <td>{{ $item->payment_status }}</td>
+                                                    </tr> 
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Data Found</td>
+                                                        </tr>
+                                                    @endforelse
                                                 </tbody>
                                             </table>
 
@@ -292,25 +261,22 @@
 
                 </div>
                 <div id="return-con" class="tab-pane">
-
-
                     <script type="text/javascript">
                         $(document).ready(function() {
-                            $('#form').hide();
+                            $('#return').hide();
                             $('.toggle_down').click(function() {
-                                $("#form").slideDown();
+                                $("#return").slideDown();
                                 return false;
                             });
                             $('.toggle_up').click(function() {
-                                $("#form").slideUp();
+                                $("#return").slideUp();
                                 return false;
                             });
                         });
                     </script>
-
-                    <div class="box sales-table">
+                    <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Return Report </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Report Report </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -346,153 +312,94 @@
                         <div class="box-content">
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <p class="introtext">Please customize the report below</p>
+                                        <p class="introtext">Please customize the report below</p>
 
-                                    <div id="form" style="display: none;">
-
-                                        <form action="" method="post">
-                                            <div class="row">
-
-                                                <div class="col-sm-4">
-                                                    
-                                                </div>
-                                                <div class="col-sm-4">
-                                                </div>
-                                                <div class="col-sm-4">
-                                                    <div class="form-group">
-                                                        <label class="control-label" for="warehouse">Warehouse</label>
-                                                        <div class="select2-container form-control select input-xs"
-                                                            id="s2id_warehouse"><a href="javascript:void(0)"
-                                                                class="select2-choice" tabindex="-1"> <span
-                                                                    class="select2-chosen" id="select2-chosen-3">Select
-                                                                    Warehouse</span><abbr
-                                                                    class="select2-search-choice-close"></abbr> <span
-                                                                    class="select2-arrow" role="presentation"><b
-                                                                        role="presentation"></b></span></a><label
-                                                                for="s2id_autogen3"
-                                                                class="select2-offscreen">Warehouse</label><input
-                                                                class="select2-focusser select2-offscreen input-xs"
-                                                                type="text" aria-haspopup="true" role="button"
-                                                                aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                                            <div
-                                                                class="select2-drop select2-display-none select2-with-searchbox">
-                                                                <div class="select2-search"> <label
-                                                                        for="s2id_autogen3_search"
-                                                                        class="select2-offscreen">Warehouse</label>
-                                                                    <input type="text" autocomplete="off" autocorrect="off"
-                                                                        autocapitalize="off" spellcheck="false"
-                                                                        class="select2-input input-xs" role="combobox"
-                                                                        aria-expanded="true" aria-autocomplete="list"
-                                                                        aria-owns="select2-results-3"
-                                                                        id="s2id_autogen3_search" placeholder="">
-                                                                </div>
-                                                                <ul class="select2-results" role="listbox"
-                                                                    id="select2-results-3"> </ul>
-                                                            </div>
-                                                        </div><select name="warehouse" class="form-control select input-xs"
-                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse" style="display: none;">
-                                                            <option value="" selected="selected">Select Warehouse
-                                                            </option>
-                                                            <option value="6">Azan Wholesale</option>
-                                                            <option value="7">Eurasia Supplies</option>
-                                                            <option value="8">Shop Eurasia Supplies</option>
-                                                            <option value="9">Eurasia SKS Shop</option>
-                                                        </select>
+                                        <div id="return" style="display: none;">
+    
+                                            <form action="" method="post">
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="warehouse">Warehouse</label>
+                                                                <select name="warehouse" class="form-control select input-xs"
+                                                                id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
+                                                                title="Warehouse">
+                                                                <option value="" selected="selected">Select Warehouse
+                                                                </option>
+                                                                <option value="6">Azan Wholesale</option>
+                                                                <option value="7">Eurasia Supplies</option>
+                                                                <option value="8">Shop Eurasia Supplies</option>
+                                                                <option value="9">Eurasia SKS Shop</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label for="start_date">Start Date</label> <input type="text"
+                                                                name="start_date" value=""
+                                                                class="form-control datetime input-xs" id="start_date">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label for="end_date">End Date</label> <input type="text"
+                                                                name="end_date" value="" class="form-control datetime input-xs"
+                                                                id="end_date">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <label for=""> &nbsp;</label>
+                                                        <div class="controls"> 
+                                                            <input type="submit" name="submit_sale_report"
+                                                            value="Submit" class="btn btn-primary btn-block input-xs">
+                                                    </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-4">
-                                                    <div class="form-group">
-                                                        <label for="serial">Serial Number</label> <input type="text"
-                                                            name="serial" value="" class="form-control tip input-xs"
-                                                            id="serial" data-original-title="" title="">
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-4">
-                                                    <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="start_date" value=""
-                                                            class="form-control datetime input-xs" id="start_date">
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-4">
-                                                    <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value="" class="form-control datetime input-xs"
-                                                            id="end_date">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group">
-                                                <div class="controls"> <input type="submit" name="submit_sale_report"
-                                                        value="Submit" class="btn btn-primary input-xs">
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <div class="clearfix"></div>
-
-                                    <div class="table-responsive">
-                                        <div>
-
-                                            <table
-                                                class="table table-bordered table-hover table-striped table-condensed reports-table reports-table ">
-                                                <thead>
-                                                    <tr role="row">
-                                                        <th>Date</th>
-                                                        <th>Reference No</th>
-                                                        <th>Biller</th>
-                                                        <th>Customer</th>
-                                                        <th>Product (Qty)</th>
-                                                        <th>Grand Total</th>
-                                                        <th>Paid</th>
-                                                        <th>Balance</th>
-                                                        <th>Payment Status</th>
-                                                    </tr>
-                                                </thead>
-
-                                                <tfoot class="dtFilter">
-                                                    <tr class="active">
-                                                        <th></th>
-                                                        <th> </th>
-                                                        <th></th>
-                                                        <th></th>
-                                                        <th>Product (Qty)</th>
-                                                        <th>
-                                                            <div class="text-right">108,320.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">50,000.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">58,320.00</div>
-                                                        </th>
-                                                        <th></th>
-                                                    </tr>
-                                                </tfoot>
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    <tr>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                        <td></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-
+                                            </form>
                                         </div>
-                                    </div>
+                                        <div class="clearfix"></div>
+                                    <div class="table-responsive">
+                                        <table id="" class="table table-bordered table-condensed table-hover table-striped">
+                                            <thead>
+                                                <tr class="primary">
+                                                    <th>SL</th>
+                                                    <th>Warehouse</th>
+                                                    <th>Return Date</th>
+                                                    <th>Quantity</th>
+                                                    <th>Resone for cancelation</th>
+                                                    <th>Note</th>
+                                                    <th>Amount</th>
+                                                </tr>
+                                            </thead>
 
+                                            <tfoot>
+                                                <tr class="primary">
+                                                </tr>
+                                            </tfoot>
+                                            <tbody>
+                                                @forelse ($data['return'] as $item)
+                                                <tr>
+                                                    <td>{{ $loop->iteration }}</td>
+                                                    <td>{{ $item->return_date }}</td>
+                                                    <td>{{ $item->warehouse->name }}</td>
+                                                    <td>{{ $item->total_qty }}</td>
+                                                    <td>{{ $item->reson_for_cancellation }}</td>
+                                                    <td>{{ $item->return_note }}</td>
+                                                    <td>{{ $item->total_amount }}</td>
+                                                </tr>
+                                                @empty
+                                                <tr>
+                                                    <td>No data available in table</td>
+                                                </tr>  
+                                                @endforelse
+                                               
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div id="payments-con" class="tab-pane">
 
@@ -695,10 +602,9 @@
                     </div>
                 </div>
                 <div id="deposits-con" class="tab-pane">
-                    
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>Quotations </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>Deposit </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -758,6 +664,7 @@
                         </div>
                     </div>
                 </div>
+                
             </div>
 
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}">

@@ -215,13 +215,8 @@
                                         </td>
                                         <td style="text-align:center">
                                             {{ $details->quantity }}</td>
-<<<<<<< HEAD
-                                        <td>{{ $details->unit_price }}</td>
-                                        <td style="text-align:center">
-=======
                                         <td style="text-align:center">{{ $details->unit_price }}</td>
                                         <td style="text-align:right; width:120px; padding-right:10px;">
->>>>>>> df8eca88a970b4280395bb81b7b006e565de1237
                                             {{ $details->price }} </td>
                                         <td style="text-align:center">
                                             @php
