@@ -248,7 +248,7 @@
                                                     </tr>
                                                 </thead>
 
-                                                <tfoot class="dtFilter">
+                                                <tfoot class="">
                                                     <tr class="active">
                                                         <th></th>
                                                         <th> </th>
@@ -291,7 +291,7 @@
                     </div>
 
                 </div>
-                <div id="return-con" class="tab-pane active">
+                <div id="return-con" class="tab-pane">
 
 
                     <script type="text/javascript">
@@ -496,108 +496,6 @@
                 </div>
                 <div id="payments-con" class="tab-pane">
 
-                    {{-- <script>
-                        $(document).ready(function() {
-                            var pb = {
-                                "cash": "Cash",
-                                "CC": "Credit Card",
-                                "Cheque": "Cheque",
-                                "paypal_pro": "Paypal Pro",
-                                "stripe": "Stripe",
-                                "gift_card": "Gift Card",
-                                "deposit": "Deposit",
-                                "authorize": "Authorize.net"
-                            };
-
-                            function paid_by(x) {
-                                return (x != null) ? (pb[x] ? pb[x] : x) : x;
-                            }
-
-                            oTable = $('#PayRData').dataTable({
-                                "aaSorting": [
-                                    [0, "desc"]
-                                ],
-                                "aLengthMenu": [
-                                    [10, 25, 50, 100, -1],
-                                    [10, 25, 50, 100, "All"]
-                                ],
-                                "iDisplayLength": 25,
-                                'bProcessing': true,
-                                'bServerSide': true,
-                                'sAjaxSource': 'http://localhost/azanwholesale/admin/reports/getPaymentsReport/?v=1&customer=256',
-                                'fnServerData': function(sSource, aoData, fnCallback) {
-                                    aoData.push({
-                                        "name": "token",
-                                        "value": "b5debc447a2dc7e1b2e71ea5b849e36e"
-                                    });
-                                    $.ajax({
-                                        'dataType': 'json',
-                                        'type': 'POST',
-                                        'url': sSource,
-                                        'data': aoData,
-                                        'success': fnCallback
-                                    });
-                                },
-                                "aoColumns": [{
-                                    "mRender": fld
-                                }, null, null, {
-                                    "bVisible": false
-                                }, {
-                                    "mRender": paid_by
-                                }, {
-                                    "mRender": currencyFormat
-                                }, {
-                                    "mRender": row_status
-                                }],
-                                'fnRowCallback': function(nRow, aData, iDisplayIndex) {
-                                    nRow.id = aData[7];
-                                    nRow.className = "payment_link";
-                                    if (aData[6] == 'returned') {
-                                        nRow.className = "payment_link danger";
-                                    }
-                                    return nRow;
-                                },
-                                "fnFooterCallback": function(nRow, aaData, iStart, iEnd, aiDisplay) {
-                                    var total = 0;
-                                    for (var i = 0; i < aaData.length; i++) {
-                                        total += parseFloat(aaData[aiDisplay[i]][5]);
-                                    }
-                                    var nCells = nRow.getElementsByTagName('th');
-                                    nCells[4].innerHTML = currencyFormat(parseFloat(total));
-                                }
-                            }).fnSetFilteringDelay().dtFilter([{
-                                    column_number: 0,
-                                    filter_default_label: "[Date (yyyy-mm-dd)]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 1,
-                                    filter_default_label: "[Payment Reference]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 2,
-                                    filter_default_label: "[Sale Reference]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 4,
-                                    filter_default_label: "[Paid by]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 6,
-                                    filter_default_label: "[Type]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                            ], "footer");
-                        });
-                    </script> --}}
                     <script type="text/javascript">
                         $(document).ready(function() {
                             $('#payform').hide();
@@ -732,82 +630,7 @@
 
                 </div>
                 <div id="quotes-con" class="tab-pane">
-                    {{-- <script type="text/javascript">
-                        $(document).ready(function() {
-                            oTable = $('#QuRData').dataTable({
-                                "aaSorting": [
-                                    [0, "desc"]
-                                ],
-                                "aLengthMenu": [
-                                    [10, 25, 50, 100, -1],
-                                    [10, 25, 50, 100, "All"]
-                                ],
-                                "iDisplayLength": 25,
-                                'bProcessing': true,
-                                'bServerSide': true,
-                                'sAjaxSource': 'http://localhost/azanwholesale/admin/reports/getQuotesReport/?v=1&customer=256',
-                                'fnServerData': function(sSource, aoData, fnCallback) {
-                                    aoData.push({
-                                        "name": "token",
-                                        "value": "b5debc447a2dc7e1b2e71ea5b849e36e"
-                                    });
-                                    $.ajax({
-                                        'dataType': 'json',
-                                        'type': 'POST',
-                                        'url': sSource,
-                                        'data': aoData,
-                                        'success': fnCallback
-                                    });
-                                },
-                                "aoColumns": [{
-                                    "mRender": fld
-                                }, null, null, null, {
-                                    "bSearchable": false,
-                                    "mRender": pqFormat
-                                }, {
-                                    "mRender": currencyFormat
-                                }, {
-                                    "mRender": row_status
-                                }],
-                            }).fnSetFilteringDelay().dtFilter([{
-                                    column_number: 0,
-                                    filter_default_label: "[Date (yyyy-mm-dd)]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 1,
-                                    filter_default_label: "[Reference No]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 2,
-                                    filter_default_label: "[Biller]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 3,
-                                    filter_default_label: "[Customer]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 5,
-                                    filter_default_label: "[Grand Total]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 6,
-                                    filter_default_label: "[Status]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                            ], "footer");
-                        });
-                    </script> --}}
+                   
                     <div class="box">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>Quotations </h2>
@@ -872,73 +695,7 @@
                     </div>
                 </div>
                 <div id="deposits-con" class="tab-pane">
-                    {{-- <script type="text/javascript">
-                        $(document).ready(function() {
-                            oTable = $('#DepData').dataTable({
-                                "aaSorting": [
-                                    [0, "desc"]
-                                ],
-                                "aLengthMenu": [
-                                    [10, 25, 50, 100, -1],
-                                    [10, 25, 50, 100, "All"]
-                                ],
-                                "iDisplayLength": 25,
-                                'bProcessing': true,
-                                'bServerSide': true,
-                                'sAjaxSource': 'http://localhost/azanwholesale/admin/reports/get_deposits/256',
-                                'fnServerData': function(sSource, aoData, fnCallback) {
-                                    aoData.push({
-                                        "name": "token",
-                                        "value": "b5debc447a2dc7e1b2e71ea5b849e36e"
-                                    });
-                                    $.ajax({
-                                        'dataType': 'json',
-                                        'type': 'POST',
-                                        'url': sSource,
-                                        'data': aoData,
-                                        'success': fnCallback
-                                    });
-                                },
-                                "aoColumns": [{
-                                    "mRender": fld
-                                }, {
-                                    "mRender": currencyFormat
-                                }, null, null, {
-                                    "mRender": decode_html
-                                }]
-                            }).fnSetFilteringDelay().dtFilter([{
-                                    column_number: 0,
-                                    filter_default_label: "[Date (yyyy-mm-dd)]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 1,
-                                    filter_default_label: "[Amount]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 2,
-                                    filter_default_label: "[Paid by]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 3,
-                                    filter_default_label: "[Created by]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                                {
-                                    column_number: 4,
-                                    filter_default_label: "[Note]",
-                                    filter_type: "text",
-                                    data: []
-                                },
-                            ], "footer");
-                        });
-                    </script> --}}
+                    
                     <div class="box">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>Quotations </h2>
