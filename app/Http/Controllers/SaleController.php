@@ -54,6 +54,7 @@ class SaleController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
+        $total_qty = $request->quantity1;
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_charge;
@@ -136,6 +137,7 @@ class SaleController extends Controller
             'reference_no' => $request->reference_no,
             'total_amount' => $request->total_price,
             'sub_total' => $total,
+            'total_qty' => $total_qty,
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,

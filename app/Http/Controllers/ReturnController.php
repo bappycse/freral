@@ -61,7 +61,7 @@ class ReturnController extends Controller
         if ($request->product_id) {
 
             $product_order_data = $request->session()->get('product_order_data');
-            $$total_qty = 0;
+            $total_qty = 0;
             $grand_total_amount = 0;
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
