@@ -194,12 +194,6 @@ class ProductController extends Controller
 
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
@@ -335,8 +329,14 @@ class ProductController extends Controller
             $i++;
         }
         // Log::info($prices_data);
+
+        $brand = Brand::find($product['brand_id']);
+
         $saved_product = Product::create($product);
+        
         $saved_product->categories()->attach($data['categories']);
+        $brand->categories()->attach($data['categories']);
+
         $saved_product->productPrices()->createMany($prices_data);
         $saved_product->productImages()->createMany($data['images']);
 
@@ -347,12 +347,7 @@ class ProductController extends Controller
         // dd($data);
 
     }
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function show(Request $request, $id)
     {
 
@@ -365,12 +360,7 @@ class ProductController extends Controller
         return response()->json(['html' => $view]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function edit(Request $request, $id)
     {
         if ($request->session()->has('product')) {
@@ -406,13 +396,7 @@ class ProductController extends Controller
         ));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
@@ -558,13 +542,6 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('info', 'Product Updated successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    
     public function destroy($id)
     {
         $product_model = Product::find($id);
@@ -948,13 +925,13 @@ class ProductController extends Controller
             }])
             ->where('product_id', $id)->get();
 
-            $data['purchase'] = PurchaseItem::with('purchase','warehouse')->where('product_id',$id)->get(); 
+        $data['purchase'] = PurchaseItem::with('purchase', 'warehouse')->where('product_id', $id)->get();
 
-            $data['return'] = ProductReturnItem::with('product_return','customer','biller')->where('product_id',$id)->get(); 
+        $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
 
-        $data['transfer'] = TransferItem::with(['transfer' => function($q) {
-                $q->with(['warehouse','toWarehouse']);
-            }])->where('product_id',$id)->get(); 
+        $data['transfer'] = TransferItem::with(['transfer' => function ($q) {
+            $q->with(['warehouse', 'toWarehouse']);
+        }])->where('product_id', $id)->get();
 
         return view('admin.pages.product.all-details', compact('data'));
     }
