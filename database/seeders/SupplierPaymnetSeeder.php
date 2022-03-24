@@ -16,24 +16,20 @@ class SupplierPaymnetSeeder extends Seeder
     {
         DB::table('supplier_payments')->insert([
             'supplier_id' =>1,
-            'amount' =>1000,
-            'date' =>'2022-02-15',
-            'type' =>'Cash',
-            'comments'=>1,
-            'created_by' => 1,
-            'updated_by' => 1,
+            'payment_amount' =>1000,
+            'payment_date' =>'2022-02-15',
+            'payment_type' =>'Cash',
+            'comments'=>'sfsfsfsfsf',
             'status' => 0,
             
         ]);
 
         DB::table('supplier_payments')->insert([
             'supplier_id' =>2,
-            'amount' =>1000,
-            'date' =>'2022-02-15',
-            'type' =>'Cash',
-            'comments'=>1,
-            'created_by' => 1,
-            'updated_by' => 1,
+            'payment_amount' =>1000,
+            'payment_date' =>'2022-02-15',
+            'payment_type' =>'Cash',
+            'comments'=>'sfsfsfsfsf',
             'status' => 0,
             
         ]);

@@ -483,12 +483,10 @@
                                                 <tr></tr>
                                             </tfoot>
                                             <tbody>
-                                                @forelse ($data['purchase'] as $item)
+                                                @forelse ($data['balance'] as $item)
                                                     <tr>
                                                         <td>{{ $loop->iteration }}</td>
-                                                        <td class="">{{ $item->paid }}</td>
-                                                        <td class="">{{ $item->due }}</td>
-                                                        <td class=""></td>
+                                                        <td class="">{{ $item }}</td>
                                                         <td class=""></td>
                                                         <td class="">
                                                             <div class="text-right"></div>

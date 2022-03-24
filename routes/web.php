@@ -37,6 +37,8 @@ use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
+use App\Http\Controllers\SupplierPaymentController;
+use App\Models\SupplierPayment;
 use Illuminate\Support\Facades\Route;
 
 
@@ -195,6 +197,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('users', UserController::class); /// for  user
 
         Route::resource('suppliers', SupplierController::class);
+        Route::resource('supplier-payment', SupplierPaymentController::class);
         Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])->name('supplier.details');
 
         Route::resource('customers', CustomerController::class);

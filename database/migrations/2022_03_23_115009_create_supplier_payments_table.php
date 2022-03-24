@@ -16,12 +16,10 @@ class CreateSupplierPaymentsTable extends Migration
         Schema::create('supplier_payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
-            $table->decimal('amount')->nullable();
-            $table->date('date')->nullable();
-            $table->string('type')->nullable()->enum('Cash','Bank','Bkash','Nagad','Rocket');
+            $table->decimal('payment_amount')->nullable();
+            $table->date('payment_date')->nullable();
+            $table->string('payment_type')->nullable()->enum('Cash','Bank','Bkash','Nagad','Rocket');
             $table->string('comments')->nullable();
-            $table->integer('created_by')->nullable();
-            $table->integer('updated_by')->nullable();
             $table->boolean('status')->default(1);
             $table->timestamps();
             $table->softDeletes();
