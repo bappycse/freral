@@ -9,7 +9,7 @@
                     <label data-error="wrong" data-success="right" for="supplier">Supplier Name</label>
                     <select name="supplier" id="supplier" class="form-control">
                         @foreach ($data['supplier'] as $item)
-                            <option value="{{ $item->id }} {{ (  $item->id == $data['supplier_payment']->supplier_id) ? 'selected' : '' }}">{{ $item->name }}</option>
+                            <option value="{{ $item->id }}" {{ (  $item->id == $data['supplier_payment']->supplier_id) ? 'selected' : '' }}>{{ $item->name }}</option>
                         @endforeach
                     </select>
                 </div>
