@@ -33,6 +33,10 @@ class PurchaseReturn extends Model
     {
         return $this->belongsTo(User::class,'biller_id');
     }
+    public function purchase(): BelongsTo
+    {
+        return $this->belongsTo(Purchase::class,'purchase_id');
+    }
     public function scopeWithFilters($query, $keyword, $column_name)
     {
         // if ($column_name == 'id') {
@@ -52,4 +56,5 @@ class PurchaseReturn extends Model
             $query->orWhere("$column_name", 'LIKE', "%$keyword%");
         });
     }
+
 }

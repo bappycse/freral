@@ -19,6 +19,7 @@ class CreateSupplierPaymentsTable extends Migration
             $table->decimal('payment_amount')->nullable();
             $table->date('payment_date')->nullable();
             $table->string('payment_type')->nullable()->enum('Cash','Bank','Bkash','Nagad','Rocket');
+            $table->string('transaction_id')->nullable();
             $table->string('comments')->nullable();
             $table->boolean('status')->default(1);
             $table->timestamps();

@@ -7,6 +7,7 @@ use App\Models\ProductPrice;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\Supplier;
+use App\Models\SupplierPayment;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
@@ -104,9 +105,19 @@ class PurchaseController extends Controller
             //'product_items' =>$purchase_items 
 
         ];
-
         $created_purchase = Purchase::create($product_purchase);
         $created_purchase->purchase_items()->createMany($purchase_items);
+
+        $supplier_payment = [
+            'supplier_id' => $request->supplier_id,
+            'payment_amount' => $request->purchase_total_amount,
+            'payment_type' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
+            'comments' => "This payment for Purchase $created_purchase->id",
+            'payment_date' => now(),
+            'status' => 1,
+        ];
+        SupplierPayment::create($supplier_payment);
 
         foreach ($purchase_items as $item) {
             // return  $item['product_id'];
@@ -155,7 +166,6 @@ class PurchaseController extends Controller
         }])->find($request->id);
         $view = view('admin.pages.purchases.details_for_modal', compact('purchase_details'))->render();
         return response()->json(['html' => $view]);
-
     }
 
     public function edit(Request $request, $id)
