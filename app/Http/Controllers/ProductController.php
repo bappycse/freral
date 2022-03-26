@@ -519,11 +519,18 @@ class ProductController extends Controller
 
         ]);
 
+        
         $product_model = Product::find($id);
         $product_model->update($product);
 
+        $brand = Brand::find($product['brand_id']);
+        
+
         if ($data['categories'] != []) {
 
+            $brand->categories()->attach($data['categories']);
+            $brand->categories()->detach();
+            
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
         }
