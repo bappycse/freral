@@ -18,9 +18,13 @@ trait File
             $file_name       = $path . '-' . Str::random(30) . '.' . $extension;
             $url             = $file->storeAs($this->public_path, $file_name);
             $public_path     = public_path($this->storage_path . $file_name);
-            $img             = Image::make($public_path)->resize($width, $height);
+            if (!is_null($width) || !is_null($height)) {
+                $img             = Image::make($public_path)->resize($width, $height);
+            } else {
+                $img             = Image::make($public_path);
+            }
             $url             = preg_replace("/public/", "", $url);
-            return $img->save($public_path) ? '/storage'.$url : '';
+            return $img->save($public_path) ? '/storage' . $url : '';
         }
     }
 }
