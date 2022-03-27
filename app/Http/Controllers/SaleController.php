@@ -526,6 +526,7 @@ class SaleController extends Controller
     public function update(Request $request, $id)
     {
         //  $request->all();
+        $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge;
         $tax_id = $request->taxes_id;
@@ -615,6 +616,7 @@ class SaleController extends Controller
             'total_amount' => $without_discount_total_amount,
             'discounts' => $without_discount_total_amount - $sub_total,
             'sub_total' => $sub_total,
+            'total_qty' => $total_qty,
             'grand_total' => $grand_total,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
