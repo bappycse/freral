@@ -10,6 +10,7 @@ use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
+use App\Http\Controllers\CustomerPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
@@ -201,6 +202,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])->name('supplier.details');
 
         Route::resource('customers', CustomerController::class);
+        Route::resource('customers-payment', CustomerPaymentController::class);
         Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
         Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
         Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
