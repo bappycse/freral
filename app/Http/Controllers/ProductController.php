@@ -528,8 +528,8 @@ class ProductController extends Controller
 
         if ($data['categories'] != []) {
 
-            $brand->categories()->attach($data['categories']);
             $brand->categories()->detach();
+            $brand->categories()->attach($data['categories']);
             
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
