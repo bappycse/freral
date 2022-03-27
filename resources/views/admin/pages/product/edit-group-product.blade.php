@@ -150,6 +150,9 @@
                                 @empty
                                 @endforelse
                             </select>
+                            <div class="text-right">
+                                <span class="row_status label label-info">{{ $product->brand->brand_name }}</span>
+                            </div>
                             <span id="brand_error"></span>
 
                             <label for="shipping_type">Shipping Type</label>

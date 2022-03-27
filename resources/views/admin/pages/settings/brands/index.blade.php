@@ -64,10 +64,13 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                       SL
+                                        SL
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Logo
+                                    </th>
+                                    <th style="min-width:40px; width: 40px; text-align: center;">
+                                        Banner
                                     </th>
                                     <th>Name</th>
                                     <th>Slug</th>
@@ -80,7 +83,7 @@
                                 @foreach ($brands as $brand)
                                     <tr>
                                         <td class="">
-                                            {{$loop->iteration}}
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -90,9 +93,17 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="{{ @App::make('url')->to('/') . $brand->banner }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ @App::make('url')->to('/') . $brand->banner }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
+                                            </div>
+                                        </td>
                                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
                                         <td class="">{{ $brand->slug }}</td>
-                                        <td class="">{{$brand->code}}</td>
+                                        <td class="">{{ $brand->code }}</td>
                                         <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                                         <td class="">
                                             <div class="text-center">
@@ -101,14 +112,14 @@
                                                 </a>
                                                 <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
                                                     data-target="#modalEditBrandForm" class="tip"
-                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i>
+                                                    data-original-title="Edit Brand"><i class="fa fa-edit"></i>
                                                 </a>
                                                 <a class="" href="#" onclick="
-                                     var result = confirm('Are you sure you want to delete this record?');
-                                     if(result){
-                                     event.preventDefault();
-                                     document.getElementById('delete-form-{{ $brand->id }}').submit();
-                                     }">
+                                             var result = confirm('Are you sure you want to delete this record?');
+                                             if(result){
+                                             event.preventDefault();
+                                             document.getElementById('delete-form-{{ $brand->id }}').submit();
+                                             }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $brand->id }}"
@@ -152,43 +163,50 @@
                             <input type="text" id="code" name="code" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="brand_name">Name <span
-                                        style="color: red">*</span></label>
+                            <label data-error="wrong" data-success="right" for="brand_name">Name</label>
                             <input type="text" name="brand_name" id="brand_name" class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="slug">Slug <span
-                                        style="color: red">*</span></label>
+                            <label data-error="wrong" data-success="right" for="slug">Slug </label>
                             <input type="text" name="slug" id="slug" class="form-control validate" required>
                             <div class="error-msg" id="slug_error"></div>
+                        </div>
+                        <div class="md-form mb-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="logo">Logo</label>
+                                    <input type="file" id="logo" name="logo" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="logo">Banner Photo</label>
+                                    <input type="file" id="banner" name="banner" class="form-control">
+                                </div>
+                            </div>
+
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="logo_description">Description</label>
                             <textarea name="logo_description" id="logo_description" cols="30" rows="10"
                                 style="width: 565px; height:148px;"></textarea>
                         </div>
-                        <div class="md-form mb-4">
-                            <label for="logo">Logo</label>
-                            <input type="file" id="logo" name="logo" class="form-control">
-                        </div>
+
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_title">Meta Title</label>
-                            <input type="text" name="meta_title" id="meta_title" class="form-control validate">
+                            <input type="text" name="meta_title" id="meta_title" class="form-control validate" required>
                             @error('meta_title')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword</label>
-                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" >
+                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
                             @error('meta_keyword')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
-                            <input type="text" name="meta_description" id="meta_description" class="form-control validate"
-                                >
+                            <input type="text" name="meta_description" id="meta_description" class="form-control validate">
                             @error('meta_description')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -209,7 +227,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Brand</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Edit Brand</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -260,7 +278,7 @@
                 responsive: true
             });
 
-           
+
         });
 
         $("#brand_name").keyup(function() {

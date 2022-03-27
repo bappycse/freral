@@ -140,7 +140,7 @@
 
                             <label for="brand">Brand</label>
                             <select class="form-control" name="brand_id" id="brand" required>
-                                <option value="" disabled> -----Select Brand----- </option>
+                                <option value=""> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
                                         {{ $product->brand_id = $brand->id ? $brand->id : 'selected' }}>
@@ -149,6 +149,9 @@
                                 @empty
                                 @endforelse
                             </select>
+                            <div class="text-right">
+                                <span class="row_status label label-info">{{ $product->brand->brand_name }}</span>
+                            </div>
                             <div class="error-msg" id="brand_error"></div>
 
                             <label for="shipping_type">Shipping Type</label>

@@ -94,7 +94,7 @@ class PurchaseController extends Controller
             'payment_gateway' => $request->payment_gateway,
             'transaction_id' => $request->transaction_id,
             'payment_status' => $request->payment_status,
-            'total_qty' => $request->total_purchase_qty,
+            'total_qty' => $request->purchase_total_qty,
             'total_amount' => $request->purchase_total_amount,
             'paid' => $request->paid,
             'due' => $request->due,

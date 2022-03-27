@@ -36,15 +36,15 @@ class GroupProductController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        
+
         $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
-        ->orderBy('id', 'DESC')
-        ->where('product_type', 2)
-        ->withFilters($request->keyword)
-        ->paginate($per_page)
-        ->withPath('group-products?keyword=' . $request->keyword);
+            ->orderBy('id', 'DESC')
+            ->where('product_type', 2)
+            ->withFilters($request->keyword)
+            ->paginate($per_page)
+            ->withPath('group-products?keyword=' . $request->keyword);
 
         return view('admin.pages.product.group-products', compact('products', 'per_page', 'keyword'));
     }
@@ -197,7 +197,7 @@ class GroupProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
-        
+
         $data['meta_title'] = $request->meta_title;
         $data['meta_keyword'] = $request->meta_keyword;
         $data['meta_description'] = $request->meta_description;
@@ -270,7 +270,7 @@ class GroupProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
-            
+
             'meta_title',
             'meta_keyword',
             'meta_description',
@@ -278,9 +278,13 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
+        $brand = Brand::find($product['brand_id']);
 
         $saved_product = Product::create($product);
+
+        $brand->categories()->attach($data['categories']);
         $saved_product->categories()->attach($data['categories']);
+
         $saved_product->groupProducts()->createMany($data['product_id']);
         $saved_product->productPrices()->createMany($data['prices']);
         $saved_product->productImages()->createMany($data['images']);
@@ -351,7 +355,7 @@ class GroupProductController extends Controller
         $data['short_description'] = $request->short_description;
         $data['specifications'] = $request->specifications;
         $data['warning'] = $request->warning;
-        
+
         $data['meta_title'] = $request->meta_title;
         $data['meta_keyword'] = $request->meta_keyword;
         $data['meta_description'] = $request->meta_description;
@@ -435,7 +439,7 @@ class GroupProductController extends Controller
             'hide_pos',
             'hide_shop',
             'created_by',
-            
+
             'meta_title',
             'meta_keyword',
             'meta_description',
@@ -443,11 +447,15 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
+        $brand = Brand::find($product['brand_id']);
         $product_model = Product::find($id);
         $product_model->update($product);
 
         if ($data['categories'] != []) {
 
+            $brand->categories()->detach();
+            $brand->categories()->attach($data['categories']);
+            
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
         }

@@ -121,7 +121,7 @@
                             <div class="md-form mb-4">
                                 <label for="photo_description">Description</label>
                                 <input type="text" name="photo_description" id="photo_description"
-                                    class="form-control validate" required>
+                                    class="form-control validate">
                             </div>
 
                         </div>
