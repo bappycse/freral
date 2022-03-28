@@ -6,6 +6,7 @@ use App\Exports\SalesDetailsExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\CustomerPayment;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\Product;
@@ -162,6 +163,18 @@ class SaleController extends Controller
 
         $created_order = ProductOrder::create($product_order);
         $created_order->order_items()->createMany($product_items);
+
+        $customer_payment = [
+            'customer_id' => $request->customer_id,
+            'payment_amount' => $request->purchase_total_amount,
+            'payment_type' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
+            'comments' => "This payment for Purchase $created_order->id",
+            'payment_date' => now(),
+            'status' => 1,
+        ];
+        CustomerPayment::create($customer_payment);
+
 
         foreach ($product_items as $item) {
             // return  $item['product_id'];
