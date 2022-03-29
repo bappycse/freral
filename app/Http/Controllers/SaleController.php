@@ -6,6 +6,7 @@ use App\Exports\SalesDetailsExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\CustomerPayment;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\Product;
@@ -54,6 +55,7 @@ class SaleController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
+        $total_qty = $request->quantity1;
         $total = $request->sub_total_amount;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_charge;
@@ -136,6 +138,7 @@ class SaleController extends Controller
             'reference_no' => $request->reference_no,
             'total_amount' => $request->total_price,
             'sub_total' => $total,
+            'total_qty' => $total_qty,
             'grand_total' => $grand_total_2,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,
@@ -160,6 +163,18 @@ class SaleController extends Controller
 
         $created_order = ProductOrder::create($product_order);
         $created_order->order_items()->createMany($product_items);
+
+        $customer_payment = [
+            'customer_id' => $request->customer_id,
+            'payment_amount' => $request->purchase_total_amount,
+            'payment_type' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
+            'comments' => "This payment for Purchase $created_order->id",
+            'payment_date' => now(),
+            'status' => 1,
+        ];
+        CustomerPayment::create($customer_payment);
+
 
         foreach ($product_items as $item) {
             // return  $item['product_id'];
@@ -524,6 +539,7 @@ class SaleController extends Controller
     public function update(Request $request, $id)
     {
         //  $request->all();
+        $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge;
         $tax_id = $request->taxes_id;
@@ -613,6 +629,7 @@ class SaleController extends Controller
             'total_amount' => $without_discount_total_amount,
             'discounts' => $without_discount_total_amount - $sub_total,
             'sub_total' => $sub_total,
+            'total_qty' => $total_qty,
             'grand_total' => $grand_total,
             'shipping_charge' => $request->shipping_charge,
             'shipping_charge' => $request->shipping_charge,

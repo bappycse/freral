@@ -7,6 +7,7 @@ use App\Models\PurchaseReturn;
 use App\Models\PurchaseReturnItem;
 use Illuminate\Http\Request;
 use App\Models\Supplier;
+use App\Models\SupplierPayment;
 
 class SupplierController extends Controller
 {
@@ -122,8 +123,9 @@ class SupplierController extends Controller
         $data['total_purchase'] = Purchase::count('supplier_id');
         $data['total_return'] = PurchaseReturn::count('supplier_id');
 
-        $data['purchase'] = Purchase::where('supplier_id',$id)->with('purchase_items','warehouse')->get();
+        $data['purchase'] = Purchase::where('supplier_id',$id)->with('purchase_items','purchase_return','warehouse')->get();
         $data['purchase_return'] = PurchaseReturn::where('supplier_id',$id)->with('purchase_return_item')->get();
+        $data['balance'] = SupplierPayment::where('supplier_id',$id)->get();
 
         return view('admin.pages.people.supplier.all-details', compact('data'));
     }

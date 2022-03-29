@@ -136,8 +136,14 @@
                                         </td>
                                         <td class="">{{ $product->sku }}</td>
                                         <td class="">{{ $product->name }}</td>
-                                        <td class="">{{ $product->brand->brand_name }}</td>
-                                        <td class="">{{ $product->categories[0]->name }}</td>
+                                        <td class="">{{ $product->brand ? $product->brand->brand_name : '' }}</td>
+                                        <td class="">
+                                            @forelse ($product->categories as $item)
+                                            <span class="label label-info">{{ $item->name }}</span>
+                                            @empty
+                                                
+                                            @endforelse
+                                        </td>
                                         <td class="">{{ $product->cost_price }}</td>
 
                                         <td class="">

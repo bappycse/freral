@@ -9,12 +9,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Supplier extends Model
 {
-    use SoftDeletes;
-    use HasFactory;
+    use SoftDeletes, HasFactory;
     protected $guarded = [];
 
     public function productReceiveds(): HasMany
     {
         return $this->hasMany(ProductReceived::class);
+    }
+
+    public function supplier_payment(): HasMany
+    {
+        return $this->hasMany(SupplierPayment::class);
     }
 }
