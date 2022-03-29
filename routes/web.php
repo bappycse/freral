@@ -10,6 +10,7 @@ use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
+use App\Http\Controllers\CustomerPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
@@ -37,6 +38,9 @@ use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
+use App\Http\Controllers\SupplierPaymentController;
+use App\Http\Controllers\TestController;
+use App\Models\SupplierPayment;
 use Illuminate\Support\Facades\Route;
 
 
@@ -122,8 +126,11 @@ require __DIR__ . '/reports.php';
 //Sales
 require __DIR__ . '/sales.php';
 
-// Frontend
 
+// TestRoute
+Route::resource('test', TestController::class);
+Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
+    
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
@@ -195,9 +202,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('users', UserController::class); /// for  user
 
         Route::resource('suppliers', SupplierController::class);
+        Route::resource('supplier-payment', SupplierPaymentController::class);
         Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])->name('supplier.details');
 
         Route::resource('customers', CustomerController::class);
+        Route::resource('customers-payment', CustomerPaymentController::class);
         Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
         Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
         Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');

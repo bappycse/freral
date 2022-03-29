@@ -227,12 +227,12 @@
                                                         <th></th>
                                                     </tr>
                                                 </tfoot> --}}
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                <tbody >
                                                     @forelse ($data['sales'] as $item)
                                                         <tr>
-                                                            <td>{{ $loop->iteration }}</td>
-                                                            <td>{{ $item->order_date }}</td>
-                                                            <td>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">{{ $item->order_date }}</td>
+                                                            <td class="text-center">
                                                                 @php
                                                                     $extrastr = $item->id;
                                                                     if (strlen($item->id) < 6) {
@@ -240,13 +240,13 @@
                                                                 } @endphp
                                                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                             </td>
-                                                            <td>{{ $item->user ? $item->user->name : '' }}</td>
-                                                            <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                                            <td>{{ $item->total_qty }}</td>
-                                                            <td>{{ $item->total_amount }}</td>
-                                                            <td>{{ $item->paid }}</td>
-                                                            <td>{{ $item->due }}</td>
-                                                            <td>{{ $item->payment_status }}</td>
+                                                            <td class="text-center">{{ $item->user ? $item->user->name : '' }}</td>
+                                                            <td class="text-center">{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                            <td class="text-right"><strong>{{ $item->total_qty }}</strong></td>
+                                                            <td class="text-right"><strong>{{ $item->total_amount }}</strong></td>
+                                                            <td class="text-right"><strong>{{ $item->paid }}</strong></td>
+                                                            <td class="text-right"><strong>{{ $item->due }}</strong></td>
+                                                            <td class="text-center">{{ $item->payment_status }}</td>
                                                         </tr>
                                                     @empty
                                                         <tr>
@@ -371,9 +371,9 @@
                                                     <th>SL</th>
                                                     <th>Warehouse</th>
                                                     <th>Return Date</th>
-                                                    <th>Quantity</th>
-                                                    <th>Resone for cancelation</th>
                                                     <th>Note</th>
+                                                    <th>Resone for cancelation</th>
+                                                    <th>Quantity</th>
                                                     <th>Amount</th>
                                                 </tr>
                                             </thead>
@@ -385,13 +385,13 @@
                                             <tbody>
                                                 @forelse ($data['return'] as $item)
                                                     <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td>{{ $item->return_date }}</td>
-                                                        <td>{{ $item->warehouse->name }}</td>
-                                                        <td>{{ $item->total_qty }}</td>
-                                                        <td>{{ $item->reson_for_cancellation }}</td>
-                                                        <td>{{ $item->return_note }}</td>
-                                                        <td>{{ $item->total_amount }}</td>
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->return_date }}</td>
+                                                        <td class="text-center">{{ $item->warehouse->name }}</td>
+                                                        <td>{!! $item->return_note !!}</td>
+                                                        <td>{!! $item->reson_for_cancellation !!}</td>
+                                                        <td class="text-right"><strong>{{ $item->total_qty }}</strong></td>
+                                                        <td class="text-right"><strong>{{ $item->total_amount }}</strong></td>
                                                     </tr>
                                                 @empty
                                                     <tr>

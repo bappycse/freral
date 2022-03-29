@@ -28,12 +28,12 @@
         <div class="md-form mb-4">
             <label for="photo_description">Description</label>
             <input type="text" name="photo_description" value="{{ $slider->photo_description }}"
-                id="photo_description1" class="form-control validate" required>
+                id="photo_description1" class="form-control validate">
         </div>
 
     </div>
 
     <div class="modal-footer d-flex justify-content-center">
-        <button class="btn btn-primary">Add Slider</button>
+        <button class="btn btn-primary">Update Slider</button>
     </div>
 </form>

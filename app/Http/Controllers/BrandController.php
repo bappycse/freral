@@ -45,12 +45,21 @@ class BrandController extends Controller
         //     'logo_description' => 'required',
         //     'logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         // ]);
+
         if ($file = $request->file('logo')) {
             $path = 'brand/b';
             $fileName = $this->file($file, $path, 200, 95);
         }else{
             $fileName = '';
         }
+
+        if ($file = $request->file('banner')) {
+            $path = 'brand/b';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        }else{
+            $bannerName = '';
+        }
+
         if($request->meta_title!=''){
             $meta_title=$request->meta_title;
         }else{
@@ -69,6 +78,7 @@ class BrandController extends Controller
             'slug' => $request->slug,
             'logo_description' => $request->logo_description,
             'logo' => $fileName,
+            'banner' => $bannerName,
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
@@ -126,6 +136,18 @@ class BrandController extends Controller
             $fileName = $oldData->logo;
         }
 
+        if ($file = $request->file('banner')) {
+
+            if ($oldData->banner) {
+                Storage::delete('public' . $oldData->banner);
+            }
+
+            $path = 'brand/b';
+            $bannerName = $this->file($file, $path, 1550, 400);
+        } else {
+            $bannerName = $oldData->banner;
+        }
+ 
 
 
         $brandData = [
@@ -134,6 +156,7 @@ class BrandController extends Controller
             'slug' => $request->slug,
             'logo_description' => $request->logo_description,
             'logo' => $fileName,
+            'banner' => $bannerName,
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
             'meta_description' => $request->meta_description,

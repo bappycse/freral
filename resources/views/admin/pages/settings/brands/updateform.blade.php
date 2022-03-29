@@ -15,25 +15,38 @@
 
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="slug">Slug</label>
-            <input type="text" name="slug" value="{{ $brand->slug }}" id="update_slug" class="form-control validate" required>
+            <input type="text" name="slug" value="{{ $brand->slug }}" id="update_slug" class="form-control validate"
+                required>
             <div class="error-msg" id="slug_error"></div>
+        </div>
+
+        <div class="md-form mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="logo">Logo</label>
+                    <input type="file" id="logo" name="logo" class="form-control">
+                    <div class="mt-2">
+                        <img src="{{ @App::make('url')->to('/') . $brand->logo }}" width="100"
+                            class="img-fluid img-thumbnail">
+
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="logo">Banner Photo</label>
+                    <input type="file" id="banner" name="banner" class="form-control">
+                    <div class="mt-2">
+                        <img src="{{ @App::make('url')->to('/') . $brand->banner }}" width="100"
+                            class="img-fluid img-thumbnail">
+
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="logo_description">Description</label>
             <textarea name="logo_description" id="logo_description" style="min-width: 100%"
                 class="form-control">{{ $brand->logo_description }}</textarea>
-        </div>
-
-        <div class="md-form mb-4">
-
-            <label for="logo">Logo</label>
-            <input type="file" id="logo" name="logo" class="form-control">
-            <div class="mt-2">
-                <img src="{{ @App::make('url')->to('/') . $brand->logo }}" width="100"
-                    class="img-fluid img-thumbnail">
-
-            </div>
         </div>
 
         <div class="md-form mb-4">
@@ -55,7 +68,7 @@
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
             <input type="text" name="meta_description" value="{{ $brand->meta_description }}" id="meta_description"
-                class="form-control validate" required>
+                class="form-control validate">
             @error('meta_description')
                 <div class="alert alert-danger">{{ $message }}</div>
             @enderror
@@ -69,68 +82,67 @@
 </form>
 
 <script>
-    
     $("#update_brand_name").keyup(function() {
-            // alert('OK');
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+        // alert('OK');
+        var Text = $(this).val();
+        Text = Text.toLowerCase();
+        Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#update_slug").val(Text);
+        $.ajax({
+            type: "POST",
+            url: "{{ route('admin.check.data') }}",
+            data: {
+                table_name: 'brands',
+                colum_name: 'slug',
+                colum_value: Text
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+            },
+            success: function(res) {
+                console.log(res);
+                if (res == 0) {
+                    $("#update_slug").val(Text);
 
-                    } else {
+                } else {
 
-                        $("#update_slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
-                    }
-
+                    $("#update_slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
                 }
-            });
 
+            }
         });
 
-        $("#update_slug").keyup(function() {
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+    });
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#update_slug").val(Text);
-                        $("#slug_error").html(' ');
-                    } else {
+    $("#update_slug").keyup(function() {
+        var Text = $(this).val();
+        Text = Text.toLowerCase();
+        Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-                        $("#slug_error").html('<b style="color:red;">' + Text +
-                            '</b> has already been used<br/>');
-                    }
+        $.ajax({
+            type: "POST",
+            url: "{{ route('admin.check.data') }}",
+            data: {
+                table_name: 'brands',
+                colum_name: 'slug',
+                colum_value: Text
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+            },
+            success: function(res) {
+                console.log(res);
+                if (res == 0) {
+                    $("#update_slug").val(Text);
+                    $("#slug_error").html(' ');
+                } else {
 
+                    $("#slug_error").html('<b style="color:red;">' + Text +
+                        '</b> has already been used<br/>');
                 }
-            });
 
+            }
         });
+
+    });
 </script>

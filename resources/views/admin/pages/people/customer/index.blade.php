@@ -107,7 +107,7 @@
                                                     </li>
 
                                                     <li>
-                                                        <a href="" nclick="editCustomerModal({{ $customer->id }})"
+                                                        <a href="" onClick="editCustomerModal({{ $customer->id }})"
                                                             data-toggle="modal" data-target="#modalCustomerEditForm">
                                                             <i class="fa fa-edit"></i>Edit Customer
                                                         </a>
@@ -300,7 +300,7 @@
 @push('scripts')
     <script>
         function editCustomerModal(customerId) {
-            // console.log(brandId);
+            console.log(customerId);
             $.ajax({
                     url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
                     type: 'GET',
