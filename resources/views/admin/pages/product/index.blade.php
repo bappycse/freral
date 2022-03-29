@@ -105,10 +105,10 @@
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                <a href="{{ @App::make('url')->to('/') .$product->productImages ? $product->productImages[0]->image : '' }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
-                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages ? $product->productImages[0]->image : '' }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     @endif
@@ -127,7 +127,12 @@
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">{{ $product->categories[0]->name }}
+                                            data-original-title="Details Product">
+                                            @forelse ($product->categories as $item)
+                                                <span class="label label-info">{{ $item->name }}</span>
+                                            @empty
+                                                
+                                            @endforelse
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
@@ -182,11 +187,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                        }">
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"
