@@ -37,9 +37,6 @@ class Product extends Model
       static::deleted(function ($product) {
         $product->wishlistProduct()->delete();
     });
-      static::deleted(function ($product) {
-        $product->wishlistProduct()->delete();
-    });
   }
 
 
