@@ -61,31 +61,29 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                            <form action="{{ route('admin.products.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
 
-                                <table class="table table-bordered">
-                                    <tr>
-                                        <th style="width: 20%">
-                                            <select class="form-control" name="per_page" id="per_page">
-                                                <option value="">Per Page</option>
-                                                <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                                <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
-                                                <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                                <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
-                                            </select>
-                                        </th>
-                                        <th style="width: 20%">
-                                            <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
-                                                placeholder="Search by Name or SKU">
-                                        </th>
-                                        <th style="width: 10%">
-                                            <input type="submit" class="btn btn-info btn-block" value="Search">
-                                        </th>
-                                        <th></th>
-                                    </tr>
-                                </table>
-                                
-                            </form>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width: 20%">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()" id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="5" {{ $per_page == '5' ? 'selected' : '' }}>5</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </th>
+                                    <th>
+                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
+                                            class="form-control ui-autocomplete-input input-lg"
+                                            placeholder="Please write products name or sku" autocomplete="on">
+                                    </th>
+                                </tr>
+                            </table>
+
+                        </form>
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -110,7 +108,6 @@
                                                 <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
-
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
@@ -119,25 +116,26 @@
                                             </div>
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product"> {{ $product->sku }} </td>
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product"> {{ $product->sku }} </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product">{{ $product->name }}</td>
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product">{{ $product->name }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product" >
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product">{{ $product->categories[0]->name }}</td>
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product">{{ $product->categories[0]->name }}
+                                        </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product">{{ $product->cost_price }}</td>
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product">{{ $product->cost_price }}</td>
 
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product">
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product">
                                             @php
                                                 $total_qty = 0;
                                             @endphp
@@ -153,8 +151,8 @@
                                             @endforelse
                                         </td>
                                         <td class="text-center" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
+                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                            data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td>
@@ -166,35 +164,37 @@
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="{{ route('admin.product.all_details', $product->id) }}">
+                                                            <a
+                                                                href="{{ route('admin.product.all_details', $product->id) }}">
                                                                 <i class="fa fa-file-text"></i> Product All Details
                                                             </a>
-                                                                </li>
+                                                        </li>
                                                         <li>
-                                                            <a href="{{ route('admin.sales.sales_search', $product->id) }}">
+                                                            <a
+                                                                href="{{ route('admin.sales.sales_search', $product->id) }}">
                                                                 <i class="fa fa-file"></i> Sale Details
                                                             </a>
-                                                            </li>
+                                                        </li>
                                                         <li>
                                                             <a href="{{ route('admin.products.edit', $product->id) }}">
                                                                 <i class="fa fa-edit"></i> Edit Product
                                                             </a>
-                                                            </li>
+                                                        </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                            }">
-                                                    <i class="fa fa-trash-o"></i> Delete Product
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $product->id }}"
-                                                    action="{{ route('admin.products.destroy', [$product->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
-                                                            </li>
+                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                        if(result){
+                                                                        event.preventDefault();
+                                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                        }">
+                                                                <i class="fa fa-trash-o"></i> Delete Product
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $product->id }}"
+                                                                action="{{ route('admin.products.destroy', [$product->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
                                                     </ul>
                                                 </div>
                                             </div>
@@ -237,7 +237,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 @push('scripts')
     <script>
@@ -261,6 +260,67 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+        $("#keyword").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //
+            },
+            select: function(event, ui) {
+                var keyword = ui.item.value;
+                $('#keyword').val(keyword);
+                $('#filter-form').submit();
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.products.index') }}',
+                //     data: {
+                //         keyword: keyword
+                //     },
+                //     success: function(response) {
+                //         $('#tbody').html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
+        });
+
+        function getProductsByFilter() {
+            $('#filter-form').submit();
+        }
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
         }
     </script>
 @endpush

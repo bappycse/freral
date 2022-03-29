@@ -39,6 +39,7 @@ use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\SupplierPaymentController;
+use App\Http\Controllers\TestController;
 use App\Models\SupplierPayment;
 use Illuminate\Support\Facades\Route;
 
@@ -125,8 +126,11 @@ require __DIR__ . '/reports.php';
 //Sales
 require __DIR__ . '/sales.php';
 
-// Frontend
 
+// TestRoute
+Route::resource('test', TestController::class);
+Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
+    
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 

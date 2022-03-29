@@ -41,16 +41,24 @@ class ProductController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 5;
+
+        $per_page = $request->per_page ?: 10;
         $keyword = $request->keyword;
-        $products = Product::with(['brand', 'categories', 'unit', 'productImages', 'productPrices' => function ($query) {
-            $query->with('warehouse');
-        }])
+        $products = Product::with([
+            'brand',
+            'categories',
+            'unit',
+            'productImages',
+            'productPrices' => function ($query) {
+                $query->with('warehouse');
+            }
+        ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
-            ->withFilters($request->keyword)
+            ->withFilters($keyword)
             ->paginate($per_page)
-            ->withPath('products?keyword=' . $request->keyword);
+            ->withQueryString();
+        // ->withPath('products?keyword=' . $request->keyword);
 
         return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
     }
@@ -333,7 +341,7 @@ class ProductController extends Controller
         $brand = Brand::find($product['brand_id']);
 
         $saved_product = Product::create($product);
-        
+
         $saved_product->categories()->attach($data['categories']);
         $brand->categories()->attach($data['categories']);
 
@@ -519,18 +527,18 @@ class ProductController extends Controller
 
         ]);
 
-        
+
         $product_model = Product::find($id);
         $product_model->update($product);
 
         $brand = Brand::find($product['brand_id']);
-        
+
 
         if ($data['categories'] != []) {
 
             $brand->categories()->detach();
             $brand->categories()->attach($data['categories']);
-            
+
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
         }
