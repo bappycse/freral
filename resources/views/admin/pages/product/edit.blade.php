@@ -149,9 +149,9 @@
                                 @empty
                                 @endforelse
                             </select>
-                            <div class="text-right">
+                            {{-- <div class="text-right">
                                 <span class="row_status label label-info">{{$product->brand ? $product->brand->brand_name : ''}}</span>
-                            </div>
+                            </div> --}}
                             <div class="error-msg" id="brand_error"></div>
 
                             <label for="shipping_type">Shipping Type</label>

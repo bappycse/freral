@@ -145,14 +145,14 @@
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
-                                        {{ $product->brand_id ? $brand->id : 'selected' }}>{{ $brand->brand_name }}
+                                        {{ $product->brand_id ? 'selected' : '' }}>{{ $brand->brand_name }}
                                     </option>
                                 @empty
                                 @endforelse
                             </select>
-                            <div class="text-right">
+                            {{-- <div class="text-right">
                                 <span class="row_status label label-info">{{ $product->brand->brand_name }}</span>
-                            </div>
+                            </div> --}}
                             <span id="brand_error"></span>
 
                             <label for="shipping_type">Shipping Type</label>
