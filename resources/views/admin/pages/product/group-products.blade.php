@@ -75,23 +75,23 @@
                                         </select>
                                     </th>
                                     <th style="width: 20%">
-                                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
-                                            placeholder="Search by Name or SKU">
+                                        <input type="text" class="form-control" id="keyword" name="keyword"
+                                            value="{{ @$keyword }}" placeholder="Search by Name or SKU">
                                     </th>
                                     <th style="width: 10%">
                                         <input type="submit" class="btn btn-info btn-block" value="Search">
                                     </th>
-                                    
+
                                     <th></th>
                                 </tr>
                             </table>
-                            
+
                         </form>
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
+                                        SL
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Image
@@ -110,23 +110,13 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false"><input
-                                                        class="checkbox multi-select input-xs" type="checkbox" name="val[]"
-                                                        value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                </div>
-                                            </div>
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
-
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
@@ -134,19 +124,31 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td class="">{{ $product->sku }}</td>
-                                        <td class="">{{ $product->name }}</td>
-                                        <td class="">{{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        <td class="">
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product">{{ $product->sku }}</td>
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product">{{ $product->name }}</td>
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product">
+                                            {{ $product->brand ? $product->brand->brand_name : '' }}</td>
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails"
+                                            class="tip" data-original-title="Details Product">
                                             @forelse ($product->categories as $item)
-                                            <span class="label label-info">{{ $item->name }}</span>
+                                                <span class="label label-info">{{ $item->name }}</span>
                                             @empty
-                                                
                                             @endforelse
                                         </td>
-                                        <td class="">{{ $product->cost_price }}</td>
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product">{{ $product->cost_price }}</td>
 
-                                        <td class="">
+                                        <td class="" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product">
                                             @php
                                                 $total_qty = 0;
                                             @endphp
@@ -161,7 +163,9 @@
                                                 <span>Data Not Found!</span>
                                             @endforelse
                                         </td>
-                                        <td class="text-center"><b>{{ $total_qty }}</b></td>
+                                        <td class="text-center" onclick="productDetails({{ $product->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails"
+                                                        class="tip" data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
 
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
@@ -177,17 +181,12 @@
                                                         class="tip" data-original-title="Edit Product"><i
                                                             class="fa fa-edit"></i>
                                                     </a>
-
-                                                    <a class="" href="#" onclick="#">
-                                                        <i class="fa fa-trash-o"></i>
-                                                    </a>
-
                                                     <a class="" href="#" onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        if(result){
-                                                        event.preventDefault();
-                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                        }">
+                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                            if(result){
+                                                            event.preventDefault();
+                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                            }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -237,7 +236,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 @push('scripts')
     <script>
