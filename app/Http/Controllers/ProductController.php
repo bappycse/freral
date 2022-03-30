@@ -245,7 +245,7 @@ class ProductController extends Controller
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
                 $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, 800, 800);
+                $url_l = $this->file($value, $path2, NULL, NULL);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
 
@@ -377,7 +377,7 @@ class ProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with('categories', 'productPrices')->find($id);
+        $product = Product::with('categories', 'productPrices', 'brand')->find($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
@@ -461,7 +461,7 @@ class ProductController extends Controller
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
                 $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, 800, 800);
+                $url_l = $this->file($value, $path2, NULL, NULL);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
 
