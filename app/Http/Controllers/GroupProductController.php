@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Helper\File;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\GroupProduct;
 use App\Models\ManufactureCountry;
 use App\Models\Product;
 use App\Models\ProductAvailability;
 use App\Models\ProductColor;
+use App\Models\ProductPrice;
 use App\Models\ProductSize;
 use App\Models\ProductUnit;
 use App\Models\Warehouse;
@@ -291,13 +293,36 @@ class GroupProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return redirect()->route('admin.group-products.index')->with('success', 'Product Deleted successfully!');
+        return redirect()->route('admin.group-products.index')->with('success', 'Group Product Insert successfully!');
     }
 
 
     public function show($id)
     {
-        //
+        $data['product_details'] = Product::with([
+            'productImages',
+            'categories' => function ($q) {
+                $q->with('parent');
+            },
+            'brand',
+            'productColor',
+            'productSize',
+            'unit',
+            'groupProducts' => function ($q) {
+                $q->with(['product' =>function($q){
+                    $q->with('brand','productPrices');
+                }]);
+            }
+        ])->find($id);
+
+        $group_product_id = GroupProduct::where('group_product_id',$id)->pluck('product_id')->toArray();
+         $data['min_price'] = ProductPrice::whereIn('product_id',$group_product_id)
+        ->min('price');
+        return $data['max_price'] = ProductPrice::whereIn('product_id',$group_product_id)
+        ->max('price');
+
+        
+        return view('admin.pages.product.group-product-details', compact('data'));
     }
 
 
@@ -455,7 +480,7 @@ class GroupProductController extends Controller
 
             $brand->categories()->detach();
             $brand->categories()->attach($data['categories']);
-            
+
             $product_model->categories()->detach();
             $product_model->categories()->attach($data['categories']);
         }

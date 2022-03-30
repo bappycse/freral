@@ -74,7 +74,7 @@
 
                     <tr>
                         <td>Unit</td>
-                        <td>{{ $result->unit->name }}</td>
+                        <td>{{$result->unit ? $result->unit->name : 'Unit Not Found!'}}</td>
                     </tr>
                     <tr>
                         <td>Cost</td>

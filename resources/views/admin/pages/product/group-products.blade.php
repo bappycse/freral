@@ -172,9 +172,7 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="text-center">
-                                                    <a href="#" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product"><i
+                                                    <a href="{{ route('admin.group-products.show', $product->id) }}"><i
                                                             class="fa fa-file-text"></i>
                                                     </a>
                                                     <a href="{{ route('admin.group-products.edit', $product->id) }}"
