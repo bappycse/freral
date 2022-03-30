@@ -9,14 +9,14 @@ class CustomerGroupController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:customer_groups-list|customer_groups-create|customer_groups-edit|customer_groups-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:customer_groups-create', ['only' => ['create','store']]);
-         $this->middleware('permission:customer_groups-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:customer_groups-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:customer_groups-list|customer_groups-create|customer_groups-edit|customer_groups-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:customer_groups-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:customer_groups-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:customer_groups-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
-        $customer_groups = CustomerGroup::orderBy('id','DESC')->get();
+        $customer_groups = CustomerGroup::orderBy('id', 'DESC')->get();
         return view('admin.pages.settings.customer_group.index', compact('customer_groups'));
     }
 
@@ -38,7 +38,7 @@ class CustomerGroupController extends Controller
      */
     public function store(Request $request)
     {
-        $this -> validate($request,[
+        $this->validate($request, [
             'name' => 'required',
             'percent' => 'required',
         ]);
@@ -50,7 +50,7 @@ class CustomerGroupController extends Controller
         ];
 
         CustomerGroup::create($customer_group);
-        return redirect()->route('admin.customer_groups.index')->with('success','Group Customer Created Successfully!');
+        return redirect()->route('admin.customer_groups.index')->with('success', 'Group Customer Created Successfully!');
     }
 
     /**
@@ -74,7 +74,7 @@ class CustomerGroupController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $customer_group = CustomerGroup::find($id);
+            $customer_group = CustomerGroup::find($id);
             $view = view('admin.pages.settings.customer_group.updateform', compact('customer_group'))->render();
             return response()->json(['html' => $view]);
         }
@@ -96,7 +96,7 @@ class CustomerGroupController extends Controller
         ];
 
         CustomerGroup::where('id', $id)->update($customer_group);
-        return redirect()->route('admin.customer_groups.index')->with('info','Group Customer Updated Successfully!');
+        return redirect()->route('admin.customer_groups.index')->with('info', 'Group Customer Updated Successfully!');
     }
 
     /**
@@ -109,7 +109,6 @@ class CustomerGroupController extends Controller
     {
         $customer_group = CustomerGroup::find($id);
         CustomerGroup::destroy($id);
-        return redirect()->back()->with('error','Group Customer Deleted successfully!');
-
+        return redirect()->back()->with('error', 'Group Customer Deleted successfully!');
     }
 }

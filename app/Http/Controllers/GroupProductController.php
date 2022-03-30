@@ -224,7 +224,7 @@ class GroupProductController extends Controller
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
                 $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, 800, 800);
+                $url_l = $this->file($value, $path2, NULL, NULL);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
 
@@ -392,7 +392,7 @@ class GroupProductController extends Controller
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
                 $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, 800, 800);
+                $url_l = $this->file($value, $path2, NULL, NULL);
                 $url_th = $this->file($value, $path3, 150, 150);
                 $url_th2 = $this->file($value, $path4, 150, 150);
 
