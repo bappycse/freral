@@ -47,7 +47,6 @@ class GroupProductController extends Controller
             ->withFilters($request->keyword)
             ->paginate($per_page)
             ->withPath('group-products?keyword=' . $request->keyword);
-
         return view('admin.pages.product.group-products', compact('products', 'per_page', 'keyword'));
     }
 

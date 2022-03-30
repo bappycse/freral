@@ -100,13 +100,11 @@
                                     <th>Name</th>
                                     <th>Brand</th>
                                     <th>Category</th>
-                                    <th>Cost</th>
-                                    <th>Quantity</th>
-                                    <th>Total Quantity</th>
+                                    <th>Price</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
@@ -124,49 +122,34 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product">{{ $product->sku }}</td>
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product">{{ $product->name }}</td>
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product">
-                                            {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails"
-                                            class="tip" data-original-title="Details Product">
+                                        <td class=""><a
+                                                href="{{ route('admin.group-products.show', $product->id) }}">
+                                                {{ $product->sku }} </a></td>
+                                        <td class=""><a
+                                                href="{{ route('admin.group-products.show', $product->id) }}">
+                                                {{ $product->name }}</a></td>
+                                        <td class=""><a
+                                                href="{{ route('admin.group-products.show', $product->id) }}">
+                                                {{ $product->brand ? $product->brand->brand_name : '' }}</a></td>
+                                        <td class="">
                                             @forelse ($product->categories as $item)
-                                                <span class="label label-info">{{ $item->name }}</span>
+                                                <a href="{{ route('admin.group-products.show', $product->id) }}"> <span
+                                                        class="label label-info">{{ $item->name }}</span> </a>
                                             @empty
                                             @endforelse
                                         </td>
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product">{{ $product->cost_price }}</td>
-
-                                        <td class="" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product">
+                                        <td class="">
                                             @php
-                                                $total_qty = 0;
+                                                $group_product_id = \App\Models\GroupProduct::where('group_product_id', $product->id)
+                                                    ->pluck('product_id')
+                                                    ->toArray();
+                                                $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
+                                                $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
+                                                
                                             @endphp
-                                            @forelse ($product->productPrices as $item)
-                                                <span>{{ $item->warehouse->name }}
-                                                </span>: <b>{{ $item->quantity }}
-                                                </b><br>
-                                                @php
-                                                    $total_qty += $item->quantity;
-                                                @endphp
-                                            @empty
-                                                <span>Data Not Found!</span>
-                                            @endforelse
+                                            Min <strong> {{ $data['min_price'] }} </strong> <br>
+                                            Max <strong>{{  $data['max_price'] }}</strong>
                                         </td>
-                                        <td class="text-center" onclick="productDetails({{ $product->id }})"
-                                                        data-toggle="modal" data-target="#modalDetails"
-                                                        class="tip" data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
-
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td class="">
@@ -180,11 +163,11 @@
                                                             class="fa fa-edit"></i>
                                                     </a>
                                                     <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                            }">
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -206,57 +189,4 @@
             </div>
         </div>
     </div>
-
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Product Details</h4>
-                </div>
-                <div class="modal-body">
-
-                    <span id="details_content"></span>
-
-
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
-@push('scripts')
-    <script>
-        function productDetails(productId) {
-            console.log(productId);
-            $.ajax({
-                    url: '{{ URL::route('admin.products.show', 'productId') }}',
-                    type: 'GET',
-                    data: {
-                        id: productId
-                    },
-
-                })
-
-                .done(function(data) {
-
-                    $("#details_content").html(data.html);
-                    console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-    </script>
-@endpush
