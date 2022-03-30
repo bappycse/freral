@@ -309,19 +309,19 @@ class GroupProductController extends Controller
             'productSize',
             'unit',
             'groupProducts' => function ($q) {
-                $q->with(['product' =>function($q){
-                    $q->with('brand','productPrices');
+                $q->with(['product' => function ($q) {
+                    $q->with('brand', 'productPrices');
                 }]);
             }
         ])->find($id);
 
-        $group_product_id = GroupProduct::where('group_product_id',$id)->pluck('product_id')->toArray();
-         $data['min_price'] = ProductPrice::whereIn('product_id',$group_product_id)
-        ->min('price');
-        return $data['max_price'] = ProductPrice::whereIn('product_id',$group_product_id)
-        ->max('price');
+        $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->min('price');
+        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->max('price');
 
-        
+
         return view('admin.pages.product.group-product-details', compact('data'));
     }
 

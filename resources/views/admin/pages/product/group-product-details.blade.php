@@ -129,7 +129,7 @@
 
                     <tr>
                         <td>Price</td>
-                        <td>{{$data['product_details']->unit ? $data['product_details']->unit->name : ''}}</td>
+                        <td><strong> {{$data['min_price']}}</strong> - <strong>{{ $data['max_price'] }} </strong></td>
                     </tr>
                     {{-- <tr>
                             <td>Tax Method</td>
