@@ -147,8 +147,8 @@
                                                 $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
                                                 
                                             @endphp
-                                            Min <strong> {{ $data['min_price'] }} </strong> <br>
-                                            Max <strong>{{  $data['max_price'] }}</strong>
+                                            <strong> {{ $data['min_price'] }} </strong> -
+                                            <strong>{{  $data['max_price'] }}</strong>
                                         </td>
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
