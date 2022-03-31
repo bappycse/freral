@@ -32,7 +32,7 @@ System Settings
           <div class="row">
              <div class="col-lg-12">
                 <p class="introtext">Please update the information below. The field labels marked with * are required input fields.</p>
-                <form action="{{route('admin.system_settings.update',$system_settings[0]->id)}}" role="form" autocomplete="off" enctype="multipart/form-data" method="POST">
+                <form action="{{route('admin.system_settings.update',$system_settings->id)}}" role="form" autocomplete="off" enctype="multipart/form-data" method="POST">
                   @csrf
                   @method('PATCH')
                    <button type="submit" class="bv-hidden-submit" style="display: none; width: 0px; height: 0px;"></button>
@@ -314,7 +314,8 @@ System Settings
                             </div>
                             <!--<div class="col-md-4">
                                <div class="form-group">
-                                   <label for="reg_ver">Registration Verification</label>                            <div class="controls">  <select name="reg_ver" class="tip form-control" required="required" id="reg_ver" style="width:100%;">
+                                   <label for="reg_ver">Registration Verification</label>
+                                   <div class="controls">  <select name="reg_ver" class="tip form-control" required="required" id="reg_ver" style="width:100%;">
                                <option value="0" selected="selected">No</option>
                                <option value="1">Yes</option>
                                </select>
@@ -323,7 +324,8 @@ System Settings
                                </div>
                                <div class="col-md-4">
                                <div class="form-group">
-                                   <label for="allow_reg">Allow Registration</label>                            <div class="controls">  <select name="allow_reg" class="tip form-control" required="required" id="allow_reg" style="width:100%;">
+                                   <label for="allow_reg">Allow Registration</label>
+                                   <div class="controls">  <select name="allow_reg" class="tip form-control" required="required" id="allow_reg" style="width:100%;">
                                <option value="0" selected="selected">No</option>
                                <option value="1">Yes</option>
                                </select>
@@ -332,7 +334,8 @@ System Settings
                                </div>
                                <div class="col-md-4">
                                <div class="form-group">
-                                   <label for="reg_notification">Registration Notification</label>                            <div class="controls">  <select name="reg_notification" class="tip form-control" required="required" id="reg_notification" style="width:100%;">
+                                   <label for="reg_notification">Registration Notification</label>
+                                   <div class="controls">  <select name="reg_notification" class="tip form-control" required="required" id="reg_notification" style="width:100%;">
                                <option value="0" selected="selected">No</option>
                                <option value="1">Yes</option>
                                </select>
@@ -456,6 +459,24 @@ System Settings
                                      <option value="1">Enable</option>
                                   </select>
                                   <small class="help-block" data-bv-validator="notEmpty" data-bv-for="use_code_for_slug" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
+                               </div>
+                            </div>
+                            <div class="col-md-4">
+                               <div class="form-group">
+                                  <label for="code_slig">Meta Title *</label>                            
+                                  <input type="text" class="form-control" name="meta_title" value="{{ $system_settings->meta_title }}" required>
+                               </div>
+                            </div>
+                            <div class="col-md-4">
+                               <div class="form-group">
+                                  <label for="code_slig">Meta Keyword *</label>                            
+                                  <input type="text" class="form-control" name="meta_keyword" value="{{ $system_settings->meta_keyword }}" required>
+                               </div>
+                            </div>
+                            <div class="col-md-4">
+                               <div class="form-group">
+                                  <label for="code_slig">Meta Description *</label>                            
+                                  <input type="text" class="form-control" name="meta_description" value="{{ $system_settings->meta_description }}" required>
                                </div>
                             </div>
                          </fieldset>
@@ -1327,7 +1348,7 @@ System Settings
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_inside">Shipping Inside Dhaka Amount </label>
                                           <div class="controls"> 
-                                             <input type="text" name="shipping_inside" value="{{$system_settings[0]->shipping_inside}}" class="form-control" id="shipping_inside">
+                                             <input type="text" name="shipping_inside" value="{{$system_settings->shipping_inside}}" class="form-control" id="shipping_inside">
                                           </div>
                                        </div>
                                     </div>
@@ -1336,7 +1357,7 @@ System Settings
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_outside">Shipping Outside Dhaka Amount </label>
                                           <div class="controls"> 
-                                             <input type="text" name="shipping_outside" value="{{$system_settings[0]->shipping_outside}}" class="form-control" id="shipping_outside">
+                                             <input type="text" name="shipping_outside" value="{{$system_settings->shipping_outside}}" class="form-control" id="shipping_outside">
                                           </div>
                                        </div>
                                     </div>
@@ -1345,7 +1366,7 @@ System Settings
                                        <div class="form-group">
                                           <label class="control-label" for="free_shipping">Free Shipping Amount </label>
                                           <div class="controls"> 
-                                             <input type="text" name="free_shipping" value="{{$system_settings[0]->free_shipping}}" class="form-control tip" id="free_shipping">
+                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>
                                     </div>
