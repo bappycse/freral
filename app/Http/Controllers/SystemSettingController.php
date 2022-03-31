@@ -9,7 +9,7 @@ class SystemSettingController extends Controller
 {
     public function index()
     {
-        $system_settings = SystemSetting::orderBy('id', 'ASC')->get();
+        $system_settings = SystemSetting::first();
         return view('admin.pages.settings.system_settings.index', compact('system_settings'));
     }
 
@@ -17,14 +17,17 @@ class SystemSettingController extends Controller
     {
         // return $request->all();
 
-        $couponData = [
+        $system_settings = [
 
             'shipping_inside' => $request->shipping_inside,
             'shipping_outside' => $request->shipping_outside,
             'free_shipping' => $request->free_shipping,  
+            'meta_title' => $request->meta_title,  
+            'meta_keyword' => $request->meta_keyword,  
+            'meta_description' => $request->meta_description,  
             
         ];
-        SystemSetting::where('id', $id)->update($couponData);
+        SystemSetting::where('id', $id)->update($system_settings);
 
         return redirect()->route('admin.system_settings')->with('info','System Settings Updated successfully!');
         

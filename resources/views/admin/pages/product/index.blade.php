@@ -105,7 +105,7 @@
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
                                                         <img src="{{ @App::make('url')->to('/') .  $product->productImages[0]->image }}"
