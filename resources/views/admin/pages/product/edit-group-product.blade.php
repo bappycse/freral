@@ -72,7 +72,7 @@
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}"
-                                        {{ $product->product_size_id ? $size->id : 'selected' }}>{{ $size->name }}
+                                        {{ $product->product_size_id == $size->id ? 'selected' : '' }}>{{ $size->name }}
                                     </option>
                                 @empty
                                 @endforelse
@@ -83,7 +83,7 @@
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}"
-                                        {{ $product->product_size_id ? $color->id : 'selected' }}>{{ $color->name }}
+                                        {{ $product->product_size_id == $color->id ? 'selected' : '' }}>{{ $color->name }}
                                     </option>
 
                                 @empty
@@ -145,7 +145,7 @@
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
-                                        {{ $product->brand_id ? 'selected' : '' }}>{{ $brand->brand_name }}
+                                        {{ $product->brand_id == $brand->id ? 'selected' : '' }}>{{ $brand->brand_name }}
                                     </option>
                                 @empty
                                 @endforelse
@@ -176,7 +176,7 @@
                                 required>
                                 @forelse ($product_availability as $iten)
                                     <option value="{{ $iten->id }}"
-                                        {{ $product->product_availability_id ? $iten->id : 'selected' }}>
+                                        {{ $product->product_availability_id == $iten->id ? 'selected' : '' }}>
                                         {{ $iten->title }}</option>
                                 @empty
                                 @endforelse
@@ -192,7 +192,7 @@
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}"
-                                        {{ $product->manufacture_country_id ? $m_country->id : 'selected' }}>
+                                        {{ $product->manufacture_country_id == $m_country->id  ?  'selected' : '' }}>
                                         {{ $m_country->name }}</option>
                                 @empty
                                 @endforelse
