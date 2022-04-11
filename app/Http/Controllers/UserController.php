@@ -33,7 +33,8 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles = Role::pluck('name', 'name')->all();
+        // $roles = Role::pluck('name', 'name')->all();
+        $roles = Role::all();
         return view('admin.pages.people.users.create', compact('roles'));
     }
 
@@ -80,20 +81,20 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Request $request)
+    public function edit($id)
     {
-        // $user = User::find($id);
-        // $roles = Role::pluck('name', 'name')->all();
-        // $userRole = $user->roles->pluck('name', 'name')->all();
-        // return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole'));
+        $user = User::find($id);
+        $roles = Role::all();
+        $userRole = $user->roles->all();
+        return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole'));
 
-        if ($request->ajax()) {
-            $id = $request->id;
-            $user = User::find($id);
-            $roles = Role::all();
-            $view = view('admin.pages.people.users.updateform', compact('user','roles'))->render();
-            return response()->json(['html' => $view]);
-        }
+        // if ($request->ajax()) {
+        //     $id = $request->id;
+        //     $user = User::find($id);
+        //     $roles = Role::all();
+        //     $view = view('admin.pages.people.users.updateform', compact('user','roles'))->render();
+        //     return response()->json(['html' => $view]);
+        // }
     }
 
     /**
