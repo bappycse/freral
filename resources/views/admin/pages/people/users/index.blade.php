@@ -2,7 +2,8 @@
 @section('title')
     Users
 @endsection
-
+@push('styles')
+@endpush
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -89,8 +90,7 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editUser({{ $user->id }})" data-toggle="modal"
-                                                    data-target="#modalUserEditForm" class="tip"
+                                                <a href="{{ route('admin.users.edit',$user->id) }}"  class="tip"
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -161,7 +161,7 @@
                             <label data-error="wrong" data-success="right" for="">User Roles</label>
 
                             <span id="selectRole">
-                                <select name="role" id="" class="form-control">
+                                <select name="role[]" id="" class="form-control" multiple="">
                                     <option value="" aria-readonly="">Select One</option>
                                     @forelse ($roles as $role)
 
@@ -207,7 +207,9 @@
     {{-- end edit Modal --}}
 @endsection
 @push('scripts')
-    <script>
+
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    {{-- <script>
         function editUser(userId) {
             // console.log(brandId);
             $.ajax({
@@ -236,7 +238,5 @@
             });
 
         });
-    </script>
-    
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    </script> --}}
 @endpush
