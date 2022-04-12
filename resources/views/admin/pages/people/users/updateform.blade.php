@@ -25,7 +25,7 @@
             <label data-error="wrong" data-success="right" for="role">User Roles</label>
 
             <span id="selectRole">
-                <select name="role" id="role" class="form-control">
+                <select name="role[]" id="role" class="form-control" multiple="">
                     @forelse ($user->getRoleNames() as $v)
                                                     
                     <option value="{{ $v }}" >{{ $v }}</option>
@@ -48,7 +48,7 @@
     <div class="modal-footer">
 
         <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Add Users</button>
+            <button class="btn btn-primary">Update User</button>
         </div>
     </div>
 </form>
