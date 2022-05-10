@@ -62,13 +62,13 @@
                                 <thead>
                                     <tr class="active" role="row">
                                         <th>SL</th>
-                                        <th style="width: 145px;">Transfer ID</th>
-                                        <th style="width: 145px;">Date</th>
-                                        <th style="width: 153px;">Reference No</th>
-                                        <th style="width: 154px;">Warehouse (From)</th>
-                                        <th style="width: 155px;">Warehouse (To)</th>
-                                        <th style="width: 145px;">Quantity</th>
-                                        <th style="width: 50px;">Actions</th>
+                                        <th>Date</th>
+                                        <th>Transfer ID</th>
+                                        <th>Reference No</th>
+                                        <th>Warehouse (From)</th>
+                                        <th>Warehouse (To)</th>
+                                        <th>Quantity</th>
+                                        <th>Actions</th>
                                     </tr>
 
                                 </thead>
@@ -78,6 +78,7 @@
                                     @foreach ($transfers as $transfer)
                                         <tr class="transfer_link" id="1741">
                                             <td> {{ $loop->iteration }}</td>
+                                            <td class="text-center">{{ $transfer->date }}</td>
                                             <td class="text-center">
                                                 @php
                                                     $extrastr = $transfer->id;
@@ -87,7 +88,6 @@
                                                 @endphp
                                                 TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
                                             </td>
-                                            <td class="text-center">{{ $transfer->date }}</td>
                                             <td class="text-center">{{ $transfer->reference_no }}</td>
                                             <td class="text-center">{{ ucfirst($transfer->warehouse->name) }}</td>
                                             <td class="text-center">{{ ucfirst($transfer->toWarehouse->name) }}</td>

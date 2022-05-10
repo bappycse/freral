@@ -203,7 +203,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.purchase-return.create') }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"

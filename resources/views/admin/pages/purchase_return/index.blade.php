@@ -27,7 +27,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.returns.create') }}"><i class="fa fa-plus-circle"></i>
+                                <a href="{{ route('admin.purchase-return.create') }}"><i class="fa fa-plus-circle"></i>
                                     Add Return
                                 </a>
                             </li>
@@ -103,6 +103,7 @@
                                 <table class="table table-bordered table-hover table-striped dataTable">
                                     <thead>
                                         <tr role="row">
+                                            <th>Sl</th>
                                             <th>Date</th>
                                             <th>Purchase No</th>
                                             <th>Biller</th>
@@ -123,6 +124,7 @@
                                             <th></th>
                                             <th></th>
                                             <th></th>
+                                            <th></th>
                                             <th style="width:80px; text-align:center;">Actions</th>
                                         </tr>
                                     </tfoot>
@@ -130,6 +132,7 @@
 
                                         @forelse ($returns_purchases as $return)
                                             <tr>
+                                                <td> {{ $loop->iteration }}</td>
                                                 <td>{{ $return->purchase_return_date }}</td>
                                                 <td>
                                                     @php
@@ -147,7 +150,7 @@
                                                 <td class="">{{ $return->supplier->name }}</td>
                                                 <td class="">{{ ucfirst($return->warehouse->name) }}</td>
                                                 <td class="">
-                                                    <div class="text-right">{{ $return->purchase_return_note }}</div>
+                                                    <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
