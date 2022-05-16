@@ -16,6 +16,6 @@
     </div>
 
         <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Add Blog</button>
+            <button class="btn btn-primary">Update Eutube</button>
         </div>
 </form>
