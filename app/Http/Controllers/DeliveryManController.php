@@ -11,15 +11,15 @@ class DeliveryManController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index','show','deliverymanStatus']]);
-         $this->middleware('permission:delivery_man-create', ['only' => ['create','store']]);
-         $this->middleware('permission:delivery_man-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:delivery_man-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:delivery_man-list|delivery_man-create|delivery_man-edit|delivery_man-delete', ['only' => ['index', 'show', 'deliverymanStatus']]);
+        $this->middleware('permission:delivery_man-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:delivery_man-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:delivery_man-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
         $orders = ProductDelivery::orderBy('id', 'DESC')->where('user_id', Auth::user()->id)->get();
-        return view('admin.pages.deliveryman.index',compact('orders'));
+        return view('admin.pages.deliveryman.index', compact('orders'));
     }
 
     /**
@@ -51,10 +51,11 @@ class DeliveryManController extends Controller
      */
     public function show(Request $request, $id)
     {
-        $result = ProductOrder::with(['customer','order_items','product_delivery'
-        =>function($query){
-            $query->with('user');
-        }
+        $result = ProductOrder::with([
+            'customer', 'order_items', 'product_delivery'
+            => function ($query) {
+                $query->with('user');
+            }
         ])->find($request->id);
         $view = view('admin.pages.deliveryman.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
@@ -83,7 +84,7 @@ class DeliveryManController extends Controller
     public function deliverymanStatus(Request $request, $id)
     {
 
-        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status ));
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status));
         return redirect()->route('admin.delivery_man.index')->with('success', 'Delivery Status change successfully!');
     }
 }
