@@ -200,8 +200,8 @@
 
                             <label for="cost_price">Cost Price </label>
                             <input class="form-control" name="cost_price" value="{{ $product->cost_price }}"
-                                id="cost_price" required />
-                            <div class="error-msg" id="cost_price_error"></div>
+                                id="cost_price" />
+                            {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 
                         </div>
                     </div>
@@ -581,10 +581,6 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
-                            return false;
-                        } else if ($('#cost_price').val() == "") {
-                            $("#cost_price_error").html(
-                                '<b style="color:red;">Product Price field is required</b><br/>');
                             return false;
                         } else {
                             return true;

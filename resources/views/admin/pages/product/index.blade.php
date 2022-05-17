@@ -98,6 +98,7 @@
                                     <th>Cost</th>
                                     <th style="min-width:150px;">Quantity</th>
                                     <th>Total Qty</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -165,6 +166,14 @@
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td>
+                                            @if ($product->status==1)
+                                                
+                                            <span class="label label-info">Published</span>
+                                            @else
+                                            <span class="label label-warning">Unpublish</span>
+                                            @endif
+                                        </td>
+                                        <td>
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
                                                     <button type="button"
@@ -172,6 +181,19 @@
                                                         data-toggle="dropdown">Actions <span
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            @if ($product->status==0)
+                                                            <a href="{{ route('admin.product.publish', $product->id) }}">
+                                                                <i class="fa fa-toggle-on"></i> Publish
+                                                            </a>
+                                                            @else
+                                                            <a href="{{ route('admin.product.unpublish', $product->id) }}">
+                                                                <i class="fa fa-toggle-off"></i> Un-Publish
+                                                            </a>
+                                                            @endif
+                                                           
+                                                            
+                                                        </li>
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.product.all_details', $product->id) }}">

@@ -129,6 +129,7 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
                 $data['cost_price'] = $request->cost_price;
+                $data['status'] = $request->cost_price==NULL ? 1 : 0;
 
                 if ($request->category_id) {
 
@@ -307,6 +308,7 @@ class ProductController extends Controller
             'meta_title',
             'meta_keyword',
             'meta_description',
+            'status',
 
         ]);
 
@@ -568,6 +570,16 @@ class ProductController extends Controller
         $product_model->productImages()->delete();
 
         return redirect()->back()->with('error', 'Product Deleted successfully!');
+    }
+    public function productPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function productUnPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 0));
+        return back();
     }
 
     public function import_csv()
