@@ -56,14 +56,15 @@ class SaleController extends Controller
     {
         // return $request->all();
         $total_qty = $request->quantity1;
-        $total = $request->sub_total_amount;
+        $taxes_value = ($request->sub_total_amount * $request->taxes) / 100; 
+        $total = $request->sub_total_amount + $taxes_value + $request->shipping_charge;
         $order_discount = $request->discounts;
         $shipping = $request->shipping_charge;
-        $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
-        $grand_total = $total - $order_discount;
-        $taxes_value = ceil(($total * $tax) / 100);
-        $grand_total_2 = ceil(($grand_total * $tax) / 100 + $grand_total) + $shipping;
+        // $tax_id = $request->taxes_id;
+        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $grand_total = $total - $request->order_discount;
+        // $taxes_value = ceil(($total * $tax) / 100);
+        // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
         $customer = Customer::where('id', $customer_id)->first();
@@ -87,9 +88,9 @@ class SaleController extends Controller
                 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
                 'quantity' => $product['sale_quantity'],
-                'total_discount' => $request->discounts,
-                'tax_rate_id' => $request->tax_rate_id,
-                'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                // 'total_discount' => $request->discounts,
+                // 'tax_rate_id' => $request->tax_rate_id,
+                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
                 'product_type' => $product['product_type'],
 
@@ -132,18 +133,19 @@ class SaleController extends Controller
             'billing_address' => $customer_details ? $customer_details->address : NUll,
             'billing_company' => 'ABCD',
 
-            'tax_rate_id' => $request->taxes_id,
             'taxes_value' => $taxes_value,
-
+            // 'taxes_value' => $request->taxes_id,
+            
             'reference_no' => $request->reference_no,
-            'total_amount' => $request->total_price,
-            'sub_total' => $total,
             'total_qty' => $total_qty,
-            'grand_total' => $grand_total_2,
-            'shipping_charge' => $request->shipping_charge,
-            'shipping_charge' => $request->shipping_charge,
+            
+            'total_amount' => $request->sub_total_amount,
+            'shipping_charge' => $shipping,
+            'sub_total' => $total,
+            'order_discount' => $order_discount,
+            'grand_total' => $grand_total,
 
-            'paid' => $request->paid,
+            'paid' => $request->paid ? $request->paid : 0,
             'due' => $request->due,
 
             'order_status' => $request->sale_status,
@@ -185,13 +187,15 @@ class SaleController extends Controller
 
         $request->session()->forget('cart_product_list');
         $request->session()->forget('order_warehouse_customer');
-        return redirect()->back()->with('success', 'Product Sale Successfully!!!');
+        return redirect('admin/sales/list')->with('success', 'Product Sale Successfully!!!');
     }
 
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        $order_detail = ProductOrder::with(['order_items'=>function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'area', 'district', 'warehouse'])->find($id);
 
         if ($order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
@@ -199,6 +203,13 @@ class SaleController extends Controller
             return view('admin.pages.sales.details', compact('order_detail'));
         }
     }
+    public function sales_modal(Request $request, $id){
+        $result = ProductOrder::with(['order_items'=>function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'area', 'district', 'warehouse','customer'])->find($request->id);
+        $view = view('admin.pages.sales.show-modal', compact('result'))->render();
+        return response()->json(['html' => $view]);
+        }
 
     public function edit(Request $request, $id)
     {
@@ -678,7 +689,7 @@ class SaleController extends Controller
         }
 
         $request->session()->forget('update_cart_product_list');
-        return redirect()->back()->with('success', 'Product Sale Updated Successfully!!!');
+        return redirect('admin/sales/list')->with('success', 'Product Sale Updated Successfully!!!');
     }
 
     /**

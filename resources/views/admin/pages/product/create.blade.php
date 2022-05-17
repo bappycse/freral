@@ -766,7 +766,9 @@
         });
 
         $("#sku").keyup(function() {
-            var sku = $(this).val();
+            setTimeout(() =>
+            {
+                var sku = $(this).val();
             sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
 
             $.ajax({
@@ -792,7 +794,9 @@
                     }
 
                 }
-            });
+            });  
+            }, 2000);
+            
 
         });
     </script>

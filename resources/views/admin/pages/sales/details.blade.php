@@ -220,7 +220,7 @@
                                             {{ $details->price }} </td>
                                         <td style="text-align:center">
                                             @php
-                                                $sub_total = $details->quantity * $details->unit_price;
+                                                $sub_total = $details->quantity * $details->price;
                                                 $grand_total += $sub_total;
                                                 
                                                 $sub_sale_total = $details->quantity * $details->price;

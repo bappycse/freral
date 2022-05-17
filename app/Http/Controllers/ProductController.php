@@ -936,7 +936,7 @@ class ProductController extends Controller
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
-                $query->with(['warehouse']);
+                $query->with(['warehouse','customer','user']);
             }])
             ->where('product_id', $id)->get();
 
