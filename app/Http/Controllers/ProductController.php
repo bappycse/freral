@@ -154,6 +154,7 @@ class ProductController extends Controller
                 $pp = [];
                 $warehouses = Warehouse::all();
                 foreach ($warehouses as $key => $value) {
+                   
                     $price = [
                         'warehouse_id' => $value->id,
                         'price' => $request->price[$key],

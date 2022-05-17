@@ -37,14 +37,13 @@ class SaleController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $column_name = $request->column_name;
         $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
         }])
-            ->WithSaleFilters($request->keyword, $request->column_name)
+            ->WithSaleFilters($request->keyword)
             ->paginate($per_page)
-            ->withPath('list?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
-        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword', 'column_name'));
+            ->withQueryString();
+        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword'));
     }
 
 

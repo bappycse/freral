@@ -83,9 +83,9 @@
                     <div class="table-responsive">
                         <div>
                             <div>
-                                <form action="{{ route('admin.sales.index') }}" method="GET">
-                                    <table class="table table-bordered">
-                                        <th style="width: 10%">
+                                <form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
+                                    <table class="table">
+                                        <th style="width: 15%">
                                             <select name="per_page" id="per_page" class="form-control">
                                                 <option value="">Select One</option>
                                                 <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
@@ -96,26 +96,11 @@
                                             </select>
                                         </th>
 
-                                        <th style="width: 15%">
-                                            <select name="column_name" id="column_name" class="form-control">
-                                                <option value="id" {{ $column_name == 'id' ? 'selected' : '' }}>Order Id
-                                                </option>
-                                                <option value="phone" {{ $column_name == 'phone' ? 'selected' : '' }}>
-                                                    Phone
-                                                </option>
-                                                <option value="reference_no"
-                                                    {{ $column_name == 'reference_no' ? 'selected' : '' }}>Reference No
-                                                </option>
-                                            </select>
-                                        </th>
-                                        <th style="width: 20.5%">
-                                            <input type="text" id="keyword" name="keyword" class="form-control"
-                                                placeholder="Order ID | Phone | Reference No" value="{{ @$keyword }}">
-                                        </th>
-                                        <th style="width: 10%">
-                                            <input type="submit" class="btn btn-info btn-block" value="Search">
-                                        </th>
                                         <th> </th>
+                                        <th style="width: 25%">
+                                            <input type="text" id="keyword" name="keyword" class="form-control"
+                                                placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
+                                        </th>
                                     </table>
                                 </form>
                             </div>
@@ -139,7 +124,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tbody">
-                                   
+
                                     @forelse ($orders as $item)
                                         <tr class="invoice_link renull" id="6456" data-return-id="null">
                                             <td>{{ $loop->iteration }}</td>
@@ -178,7 +163,7 @@
                                                     </span>
                                                 </div>
                                             </td>
-                                           
+
                                             <td></td>
                                             <td>
                                                 <div class="text-right">{{ $item->grand_total }}</div>
@@ -231,23 +216,24 @@
                                                             </li>
                                                             <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Sale</a></li>
-                                                            <li><a href="{{ route('admin.sales.return',$item->id) }}"><i
+                                                            <li><a href="{{ route('admin.sales.return', $item->id) }}"><i
                                                                         class="fa fa-angle-double-left"></i> Return
                                                                     Sale</a></li>
                                                             <li>
                                                                 <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                            }">
-                                                    <i class="fa fa-trash-o"></i> Delete Product
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $item->id }}"
-                                                    action="{{ route('admin.sales.destroy',[$item->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form></li>
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                                }">
+                                                                    <i class="fa fa-trash-o"></i> Delete Product
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                    action="{{ route('admin.sales.destroy', [$item->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+                                                            </li>
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -270,31 +256,37 @@
 
 @push('scripts')
     <script>
-        function getDataWithFilter() {
-            per_page = $("#per_page").val();
-            column_name = $("#column_name").val();
-            keyword = $("#keyword").val();
-
-            $.ajax({
-                    url: '{{ URL::route('admin.sale.filter') }}',
-                    type: 'GET',
-                    data: {
-                        per_page: per_page,
-                        keyword: keyword,
-                        column_name: column_name,
-                    },
-
-                })
-
-                .done(function(data) {
-
-                    $("#tbody").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+        function getProductsByFilter() {
+            $('#filter-form').submit();
         }
+
+        // function getDataWithFilter() {
+        //     $('#filter-form').submit();
+
+        //     per_page = $("#per_page").val();
+        //     keyword = $("#keyword").val();
+        //     // column_name = $("#column_name").val();
+
+        //     $.ajax({
+        //             url: '{{ URL::route('admin.sale.filter') }}',
+        //             type: 'GET',
+        //             data: {
+        //                 per_page: per_page,
+        //                 keyword: keyword,
+        //                 // column_name: column_name,
+        //             },
+
+        //         })
+
+        //         .done(function(data) {
+
+        //             $("#tbody").html(data.html);
+        //             // console.log(data);
+
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
     </script>
 @endpush
