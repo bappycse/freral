@@ -63,22 +63,23 @@
                     <div class="table-responsive">
                         <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
 
-                            <table class="table table-bordered">
+                            <table class="table">
                                 <tr>
-                                    <th style="width: 20%">
-                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()" id="per_page">
+                                    <th style="width: 255px">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
                                             <option value="">Per Page</option>
-                                            <option value="5" {{ $per_page == '5' ? 'selected' : '' }}>5</option>
                                             <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
                                             <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
                                             <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
                                             <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
                                         </select>
                                     </th>
-                                    <th>
+                                    <th></th>
+                                    <th style="width: 300px">
                                         <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
-                                            class="form-control ui-autocomplete-input input-lg"
-                                            placeholder="Please write products name or sku" autocomplete="on">
+                                            class="form-control ui-autocomplete-input"
+                                            placeholder="Search" autocomplete="on">
                                     </th>
                                 </tr>
                             </table>
@@ -91,12 +92,13 @@
                                         Image
                                     </th>
                                     <th>Sku</th>
-                                    <th>Name</th>
+                                    <th style="width:500px;">Name</th>
                                     <th>Brand</th>
                                     <th>Category</th>
                                     <th>Cost</th>
-                                    <th>Quantity</th>
-                                    <th>Total Quantity</th>
+                                    <th style="min-width:150px;">Quantity</th>
+                                    <th>Total Qty</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -108,7 +110,7 @@
                                                 <a href="{{ @App::make('url')->to('/') .$product->productImages[0] ? $product->productImages[0]->large_image : ''}}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
-                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0] ? $product->productImages[0]->image : '' }}"
+                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     @endif
@@ -128,11 +130,14 @@
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
                                             data-original-title="Details Product">
-                                            @forelse ($product->categories as $item)
-                                                <span class="label label-info">{{ $item->name }}</span>
-                                            @empty
-                                                
-                                            @endforelse
+
+                                            @if ($product->categories[0]->parent)
+                                                <span
+                                                    class="label label-info">{{ $product->categories[0]->parent->name }}</span>
+                                            @else
+                                                <span class="label label-info">{{ $product->categories[0]->name }}</span>
+                                            @endif
+
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
@@ -161,6 +166,14 @@
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td>
+                                            @if ($product->status==1)
+                                                
+                                            <span class="label label-info">Published</span>
+                                            @else
+                                            <span class="label label-warning">Unpublish</span>
+                                            @endif
+                                        </td>
+                                        <td>
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
                                                     <button type="button"
@@ -168,6 +181,19 @@
                                                         data-toggle="dropdown">Actions <span
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            @if ($product->status==0)
+                                                            <a href="{{ route('admin.product.publish', $product->id) }}">
+                                                                <i class="fa fa-toggle-on"></i> Publish
+                                                            </a>
+                                                            @else
+                                                            <a href="{{ route('admin.product.unpublish', $product->id) }}">
+                                                                <i class="fa fa-toggle-off"></i> Un-Publish
+                                                            </a>
+                                                            @endif
+                                                           
+                                                            
+                                                        </li>
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.product.all_details', $product->id) }}">
@@ -187,11 +213,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                }">
+                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                        if(result){
+                                                                        event.preventDefault();
+                                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                        }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"

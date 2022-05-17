@@ -21,6 +21,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])->name('product.all_details');
 
     Route::get('/product-sales-pdf/{id}', [ProductController::class, 'sales_pdf_by_product'])->name('product.sales_pdf');
+    Route::get('/product/publish/{id}', [ProductController::class, 'productPublish'])->name('product.publish');
+    Route::get('/product/unpublish/{id}', [ProductController::class, 'productUnPublish'])->name('product.unpublish');
 
 
     Route::group(['prefix' => 'product'], function () {

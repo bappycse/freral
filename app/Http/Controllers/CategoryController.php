@@ -110,8 +110,8 @@ class CategoryController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $cat = Category::find($id);
-            $parent_categories = Category::whereNull('parent_id')->get();
-            $view = view('admin.pages.settings.category.updateform', compact('cat', 'parent_categories'))->render();
+            $categories = Category::all();
+            $view = view('admin.pages.settings.category.updateform', compact('cat', 'categories'))->render();
             return response()->json(['html' => $view]);
         }
     }

@@ -542,7 +542,7 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
                             <div class="modal-body mx-3 ">

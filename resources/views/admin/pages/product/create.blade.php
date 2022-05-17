@@ -8,14 +8,47 @@
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
-
     <style>
-        #descripDiv {
+        /* product details scroll style */
+        .descripDiv {
             max-height: 650px;
-            overflow-y: scroll;
+            overflow-y: auto;
+        }
+
+        /* image preview style */
+        input[type="file"] {
+            display: block;
+        }
+
+        .imageThumb {
+            max-height: 75px;
+            max-width: 75px;
+            border: 2px solid;
+            padding: 1px;
+            cursor: pointer;
+        }
+
+        .pip {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+        }
+
+        .remove {
+            display: block;
+            background: #444;
+            border: 1px solid black;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .remove:hover {
+            background: white;
+            color: black;
         }
 
     </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 @endpush
 @section('content')
     <div class="box-header">
@@ -102,9 +135,10 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
+                            <select class="form-control" name="category_id[]" multiple="" id="category_id"
+                                required="required">
 
-                                <option value="" disabled> -----Select Category----- </option>
+                                <!-- <option value="" disabled> -----Select Category----- </option> -->
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -175,8 +209,8 @@
                             </select>
 
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control" name="cost_price" id="cost_price" required />
-                            <div class="error-msg" id="cost_price_error"></div>
+                            <input class="form-control" type="number" value="0" name="cost_price" id="cost_price" />
+                            {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 
                         </div>
                     </div>
@@ -212,8 +246,9 @@
                                 <div class="col-md-6">
                                     <label for="quantity_{{ $item->id }}">Quantity</label>
                                     <input class="form-control" type="number" min="1" name="quantity[]"
-                                        id="quantity_{{ $item->id }}" value="0" required>
-                                    <span class="error-msg" id="quantity_{{ $item->id }}_error"></span>
+                                        id="quantity_{{ $item->id }}" onclick="quantity_null({{ $item->id }});"
+                                        value="0" required>
+                                    <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -224,9 +259,10 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="price_{{ $item->id }}">Price</label>
-                                    <input class="form-control" type="number" min="1" name="price[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="price[]"
+                                        onclick="price_null({{ $item->id }});" value="0"
                                         id="price_{{ $item->id }}" required>
-                                    <span class="error-msg" id="price_{{ $item->id }}_error"></span>
+                                    <div class="error-msg" id="price_{{ $item->id }}_error"></div>
 
                                 </div>
                             </div>
@@ -240,7 +276,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                    <input class="form-control" type="number" min="1" name="offer_price[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="offer_price[]"
+                                        onclick="offer_price_null({{ $item->id }});" value="0"
                                         id="offer_price_{{ $item->id }}">
 
                                 </div>
@@ -252,37 +289,43 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_one[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                        onclick="tier_price_one_null({{ $item->id }});" value="0"
                                         id="tier_price_one_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_one[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                        onclick="tier_quantity_one_null({{ $item->id }});" value="0"
                                         id="tier_quantity_one_{{ $item->id }}">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_two[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                        onclick="tier_price_two_null({{ $item->id }});" value="0"
                                         id="tier_price_two_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                        onclick="tier_quantity_two_null({{ $item->id }});" value="0"
                                         id="tier_quantity_two_{{ $item->id }}">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_three[]" value="0"
+                                    <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                        onclick="tier_price_three_null({{ $item->id }});" value="0"
                                         id="tier_price_three_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                     <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                        value="0" id="tier_quantity_three_{{ $item->id }}">
+                                        value="0" onclick="tier_quantity_three_null({{ $item->id }});"
+                                        id="tier_quantity_three_{{ $item->id }}">
                                 </div>
                             </div>
 
@@ -341,7 +384,7 @@
                 @csrf
                 <input type="hidden" name="step" value="step_4">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 descripDiv">
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="product_created_date">Product Created Date</label>
@@ -369,11 +412,16 @@
 
                             </div>
                         </div>
-
-                        <label for="mfr_part_number">MFR Part Number</label>
-                        <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
-                        <label for="packaging">Packaging</label>
-                        <input class="form-control" type="text" name="packaging" id="packaging">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="mfr_part_number">MFR Part Number</label>
+                                <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="packaging">Packaging</label>
+                                <input class="form-control" type="text" name="packaging" id="packaging">
+                            </div>
+                        </div>
 
                         <label for="manual">Manual</label>
                         <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
@@ -384,24 +432,25 @@
                         <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
                         <label for="meta_description">Meta Description</label>
                         <input class="form-control" type="text" name="meta_description" id="meta_description">
+                        <div class="row">
+                            <div class="col-md-6">
 
-                        <div class="checkbox">
-                            <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
-                                    Module</strong></label>
-
-                        </div>
-                        <div class="checkbox">
-                            <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
-                                    Module</strong></label>
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
+                                        Module</strong></label>
+                            </div>
+                            <div class="col-md-6">
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
+                                        Module</strong></label>
+                            </div>
                         </div>
 
                         <div class="">
                             <label for="image">
-                                <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
-                                    Image</a>
-
+                                <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i class="fa-fw fa fa-plus"></i> Add
+                                    Images</a>
                             </label>
-                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
+
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif" id="image"
                                 style="visibility: hidden; position: absolute;" multiple required />
                             <span class="error-msg" id="image_error"></span>
                         </div>
@@ -410,9 +459,8 @@
                                 <span id="files-names"></span>
                             </span>
                         </div>
-
                     </div>
-                    <div class="col-md-6" id="descripDiv">
+                    <div class="col-md-6 descripDiv">
                         <label for="method">Description</label>
                         <textarea name="description" id="description" cols="30" rows="10"></textarea>
                         <label for="short_description">Short Description</label>
@@ -520,10 +568,6 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
-                            return false;
-                        } else if ($('#cost_price').val() == "") {
-                            $("#cost_price_error").html(
-                                '<b style="color:red;">Product Price field is required</b><br/>');
                             return false;
                         } else {
                             return true;
@@ -802,44 +846,102 @@
     </script>
 
     <script>
+        function quantity_null(Inc) {
+            document.getElementById("quantity_" + Inc).value = "";
+        }
+
+        function price_null(Inc) {
+            document.getElementById("price_" + Inc).value = "";
+        }
+
+        function offer_price_null(Inc) {
+            document.getElementById("offer_price_" + Inc).value = "";
+        }
+
+        function tier_price_one_null(Inc) {
+            document.getElementById("tier_price_one_" + Inc).value = "";
+        }
+
+        function tier_quantity_one_null(Inc) {
+            document.getElementById("tier_quantity_one_" + Inc).value = "";
+        }
+
+        function tier_price_two_null(Inc) {
+            document.getElementById("tier_price_two_" + Inc).value = "";
+        }
+
+        function tier_quantity_two_null(Inc) {
+            document.getElementById("tier_quantity_two_" + Inc).value = "";
+        }
+
+        function tier_price_three_null(Inc) {
+            document.getElementById("tier_price_three_" + Inc).value = "";
+        }
+
+        function tier_quantity_three_null(Inc) {
+            document.getElementById("tier_quantity_three_" + Inc).value = "";
+        }
+    </script>
+    
+    <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+        $(document).ready(function() {
+            if (window.File && window.FileList && window.FileReader) {
+                $("#image").on('change', function(e) {
+                    var files = e.target.files,
+                        filesLength = files.length,
+                        image_url = e.target.result;
+                    for (var i = 0; i < this.files.length; i++) {
+                        var f = files[i]
+                        let fileBloc = $('<span/>', {
+                                class: 'file-block'
+                            }),
+                            fileName = $('<span/>', {
+                                class: 'name',
+                            });
+                        var fileReader = new FileReader();
+                        fileReader.onload = (function(e) {
+                            fileBloc.append(
+                                    `<span class="pip">
+                                        <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                        <span class="remove file-delete">Remove</span>
+                                    </span>`
+                                )
+                                .append(fileName);
+                            $("#filesList > #files-names").append(fileBloc);
+                        });
+                        fileReader.readAsDataURL(f);
 
-        $("#image").on('change', function(e) {
-            for (var i = 0; i < this.files.length; i++) {
-                let fileBloc = $('<span/>', {
-                        class: 'file-block'
-                    }),
-                    fileName = $('<span/>', {
-                        class: 'name',
-                        text: this.files.item(i).name
-                    });
-                fileBloc.append('<span class="file-delete"><span>+</span></span>')
-                    .append(fileName);
-                $("#filesList > #files-names").append(fileBloc);
-            };
-            // Ajout des fichiers dans l'objet DataTransfer
-            for (let file of this.files) {
-                dt.items.add(file);
-            }
-            // Mise à jour des fichiers de l'input file après ajout
-            this.files = dt.files;
 
-            // EventListener pour le bouton de suppression créé
-            $('span.file-delete').click(function() {
-                let name = $(this).next('span.name').text();
-                // Supprimer l'affichage du nom de fichier
-                $(this).parent().remove();
-                for (let i = 0; i < dt.items.length; i++) {
-                    // Correspondance du fichier et du nom
-                    if (name === dt.items[i].getAsFile().name) {
-                        // Suppression du fichier dans l'objet DataTransfer
-                        dt.items.remove(i);
-                        continue;
+                    };
+                    // Ajout des fichiers dans l'objet DataTransfer
+                    for (let file of this.files) {
+                        dt.items.add(file);
                     }
-                }
-                // Mise à jour des fichiers de l'input file après suppression
-                document.getElementById('image').files = dt.files;
-            });
+                    // Mise à jour des fichiers de l'input file après ajout
+                    this.files = dt.files;
+
+                    // EventListener pour le bouton de suppression créé
+                    $('span.file-delete').click(function() {
+                        let name = $(this).next('span.name').text();
+                        // Supprimer l'affichage du nom de fichier
+                        $(this).parent().remove();
+                        for (let i = 0; i < dt.items.length; i++) {
+                            // Correspondance du fichier et du nom
+                            if (name === dt.items[i].getAsFile().name) {
+                                // Suppression du fichier dans l'objet DataTransfer
+                                dt.items.remove(i);
+                                continue;
+                            }
+                        }
+                        // Mise à jour des fichiers de l'input file après suppression
+                        document.getElementById('image').files = dt.files;
+                    });
+                });
+            } else {
+                alert("Your browser doesn't support to File API")
+            }
         });
     </script>
+   
 @endpush
