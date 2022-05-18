@@ -308,11 +308,11 @@
 
         //         })
 
-        //         })
-        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-        //             alert("server not responding....");
-        //         })
-        // }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
         
         function saleDetails(saletId) {
