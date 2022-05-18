@@ -17,6 +17,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');
     Route::get('/filtered-products', [ProductController::class, 'byFilter'])->name('product.filter');
     Route::get('/get-single-products', [GroupProductController::class, 'getSingleProducts'])->name('single.products');
+    Route::post('/remove-product-image', [ProductController::class, 'remove_product_image'])->name('remove.product.image');
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])->name('product.all_details');
 

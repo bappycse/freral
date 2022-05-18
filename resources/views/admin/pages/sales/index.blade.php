@@ -99,7 +99,8 @@
                                         <th> </th>
                                         <th style="width: 25%">
                                             <input type="text" id="keyword" name="keyword" class="form-control"
-                                                placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
+                                                placeholder="Search" onkeyup="getProductsByFilter()"
+                                                value="{{ @$keyword }}">
                                         </th>
                                     </table>
                                 </form>
@@ -127,13 +128,15 @@
                                     @forelse ($orders as $item)
                                         <tr class="invoice_link renull" id="6456" data-return-id="null">
                                             <td>{{ $loop->iteration }}</td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 @php
                                                     $date = \Carbon\Carbon::parse($item->order_date);
                                                 @endphp
                                                 {{ $date->format('Y-m-d') }}
                                             </td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 @php
                                                     $extrastr = $item->id;
                                                     if (strlen($item->id) < 6) {
@@ -141,16 +144,21 @@
                                                 } @endphp
                                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                             </td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ $item->reference_no }}</td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ Auth::user()->name }}</td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ $item->reference_no }}</td>
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ Auth::user()->name }}</td>
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
                                                 <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }}
                                                 <br>
                                                 <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                             </td>
-                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
+                                            <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
+                                                {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                             <td>
                                                 <div class="text-center">
                                                     <span class="row_status label label-success">
@@ -220,11 +228,11 @@
                                                                     Sale</a></li>
                                                             <li>
                                                                 <a class="" href="#" onclick="
-                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                                }">
+                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                    if(result){
+                                                                    event.preventDefault();
+                                                                    document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                                    }">
                                                                     <i class="fa fa-trash-o"></i> Delete Product
                                                                 </a>
                                                                 <form method="POST" id="delete-form-{{ $item->id }}"
@@ -307,15 +315,23 @@
         //             },
 
         //         })
+        //         .done(function(data) {
 
-<<<<<<< HEAD
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
+        //             $("#tbody").html(data.html);
+        //             // console.log(data);
 
-        
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
+
+
         function saleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
@@ -337,17 +353,5 @@
                     alert("server not responding....");
                 })
         }
-=======
-        //         .done(function(data) {
-
-        //             $("#tbody").html(data.html);
-        //             // console.log(data);
-
-        //         })
-        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-        //             alert("server not responding....");
-        //         })
-        // }
->>>>>>> 7bba364b943428b5dd99a9c7dc8efbd49652464a
     </script>
 @endpush
