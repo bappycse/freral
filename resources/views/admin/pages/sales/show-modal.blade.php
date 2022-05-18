@@ -84,13 +84,13 @@
                     </td>
                     <td style="text-align:center">
                         {{ $details->quantity }}</td>
-                    <td style="text-align:center">{{ $details->unit_price }}</td>
+                    <td style="text-align:center">{{ $details->price }}</td>
                     <td style="text-align:center">
                         @php
-                            $sub_total = $details->quantity * $details->unit_price;
+                            $sub_total = $details->quantity * $details->price;
                             $grand_total += $sub_total;
                             
-                            $sub_sale_total = $details->quantity * $details->unit_price;
+                            $sub_sale_total = $details->quantity * $details->price;
                             $sale_grand_total += $sub_sale_total;
                         @endphp
                         {{ $sub_total }}
@@ -122,7 +122,7 @@
                     @php
                         $total_discount = $grand_total - $sale_grand_total;
                     @endphp
-                    {{ $total_discount }}
+                    {{ $result->order_discount }}
                     {{-- <small>({{ $result->discounts }})
                     </small> --}}
 
@@ -141,7 +141,7 @@
                 <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
                 <td style="text-align:right; padding-right:10px;">
                     @php
-                        $shipping = $result->shipping_value;
+                        $shipping = $result->shipping_charge;
                     @endphp
                     {{ $shipping }}
                 </td>
@@ -220,7 +220,7 @@
             </a>
         </div>
         <div class="btn-group">
-            <a href="" class="tip btn btn-warning sledit" title=""
+            <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
                 data-original-title="Edit">
                 <i class="fa fa-edit"></i>
                 <span class="hidden-sm hidden-xs">Edit</span>
@@ -228,11 +228,21 @@
         </div>
         <div class="btn-group">
             <a href="#" class="tip btn btn-danger bpo" title=""
-                data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanholesale/admin/sales/delete/6457'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+            onclick="
+            var result = confirm('Are you sure you want to delete this record?');
+            if(result){
+            event.preventDefault();
+            document.getElementById('delete-form-{{ $result->id }}').submit();
+            }"
                 data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
                 <i class="fa fa-trash-o"></i>
                 <span class="hidden-sm hidden-xs">Delete</span>
             </a>
-        </div>
+            <form method="POST" id="delete-form-{{ $result->id }}"
+                action="{{ route('admin.sales.destroy', [$result->id]) }}">
+                {{ csrf_field() }}
+                <input type="hidden" name="_method" value="DELETE">
+            </form>
+            </div>
     </div>
 </div>

@@ -386,14 +386,14 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge" value="0" class="form-control input-tip"
-                                            id="shipping_charge" onKeyUp="shippingCharge()">
+                                            id="shipping_charge" onKeyUp="shippingCharge()" onClick="shippingNull()">
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
-                                        <input type="text" name="order_discount" id="order_discount" value="0" min="0" class="form-control" onKeyUp="orderDiscount()">
+                                        <input type="text" name="order_discount" id="order_discount" value="0" min="0" class="form-control" onKeyUp="orderDiscount()"  onClick="orderDiscountNull()">
 
                                     </div>
                                 </div>
@@ -1119,6 +1119,12 @@
             $("#tds").html(order_discount);
             grandTotal();
 
+        }
+        function shippingNull(){
+            document.getElementById("shipping_charge").value = "";
+        }
+        function orderDiscountNull(){
+            document.getElementById("order_discount").value = "";
         }
         function set_null() {
             document.getElementById("add_item").value = "";

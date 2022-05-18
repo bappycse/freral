@@ -450,7 +450,7 @@
                                     Images</a>
                             </label>
 
-                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif" id="image"
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
                                 style="visibility: hidden; position: absolute;" multiple required />
                             <span class="error-msg" id="image_error"></span>
                         </div>

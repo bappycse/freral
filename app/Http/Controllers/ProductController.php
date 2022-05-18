@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\ProductImage;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
@@ -129,7 +130,7 @@ class ProductController extends Controller
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
                 $data['cost_price'] = $request->cost_price;
-                $data['status'] = $request->cost_price==NULL ? 1 : 0;
+                $data['status'] = $request->cost_price == NULL ? 1 : 0;
 
                 if ($request->category_id) {
 
@@ -155,7 +156,7 @@ class ProductController extends Controller
                 $pp = [];
                 $warehouses = Warehouse::all();
                 foreach ($warehouses as $key => $value) {
-                   
+
                     $price = [
                         'warehouse_id' => $value->id,
                         'price' => $request->price[$key],
@@ -451,15 +452,15 @@ class ProductController extends Controller
             $path3 = 'product/thumb-';
             $path4 = 'product/thumb2-';
 
-            if ($product_model->productImages) {
-                foreach ($product_model->productImages as $olditem) {
+            // if ($product_model->productImages) {
+            //     foreach ($product_model->productImages as $olditem) {
 
-                    Storage::delete('public' . $olditem->image);
-                    Storage::delete('public' . $olditem->large_image);
-                    Storage::delete('public' . $olditem->image_thumb);
-                    Storage::delete('public' . $olditem->image_thumb2);
-                }
-            }
+            //         Storage::delete('public' . $olditem->image);
+            //         Storage::delete('public' . $olditem->large_image);
+            //         Storage::delete('public' . $olditem->image_thumb);
+            //         Storage::delete('public' . $olditem->image_thumb2);
+            //     }
+            // }
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
@@ -551,7 +552,7 @@ class ProductController extends Controller
 
         if ($data['images'] != []) {
 
-            $product_model->productImages()->forcedelete();
+            // $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
         }
 
@@ -570,6 +571,20 @@ class ProductController extends Controller
         $product_model->productImages()->delete();
 
         return redirect()->back()->with('error', 'Product Deleted successfully!');
+    }
+    public function remove_product_image(Request $request)
+    {
+        if ($request->ajax()) {
+            $productImage = ProductImage::find($request->id);
+
+            Storage::delete('public' . $productImage->image);
+            Storage::delete('public' . $productImage->large_image);
+            Storage::delete('public' . $productImage->image_thumb);
+            Storage::delete('public' . $productImage->image_thumb2);
+
+            $productImage->forcedelete();
+            return response()->json($productImage);
+        }
     }
     public function productPublish($id)
     {
@@ -949,7 +964,7 @@ class ProductController extends Controller
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
-                $query->with(['warehouse','customer','user']);
+                $query->with(['warehouse', 'customer', 'user']);
             }])
             ->where('product_id', $id)->get();
 

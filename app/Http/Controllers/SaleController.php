@@ -57,7 +57,7 @@ class SaleController extends Controller
         $total_qty = $request->quantity1;
         $taxes_value = ($request->sub_total_amount * $request->taxes) / 100; 
         $total = $request->sub_total_amount + $taxes_value + $request->shipping_charge;
-        $order_discount = $request->discounts;
+        $order_discount = $request->order_discount;
         $shipping = $request->shipping_charge;
         // $tax_id = $request->taxes_id;
         // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
@@ -555,7 +555,7 @@ class SaleController extends Controller
         $tax_id = $request->taxes_id;
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
 
-        $taxes_value = ceil(($sub_total * $tax) / 100);
+        $taxes_value = $request->taxes;
         $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
         $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
@@ -580,12 +580,12 @@ class SaleController extends Controller
                 'product_color_id' => $product['product_color_id'],
 
                 'unit_price' => $product['price'],
-                'unit_discount' => $product['unit_discount'],
+                // 'unit_discount' => $product['unit_discount'],
                 'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
-                'total_discount' => $request->discounts,
-                'tax_rate_id' => $request->taxes_id,
-                'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
+                // 'total_discount' => $request->discounts,
+                // 'tax_rate_id' => $request->taxes_id,
+                // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['sale_price']) * $product['quantity'],
 
                 'customer_id' => intval($product['customer_id']),
@@ -632,12 +632,11 @@ class SaleController extends Controller
             'billing_address' => $customer_details ? $customer_details->address : NULL,
             'billing_company' => 'ABCD',
 
-            'tax_rate_id' => $request->taxes_id,
             'taxes_value' => $taxes_value,
 
             'reference_no' => $request->reference_no,
-            'total_amount' => $without_discount_total_amount,
-            'discounts' => $without_discount_total_amount - $sub_total,
+            'total_amount' => $request->sub_total_amount,
+            'discounts' => $request->order_discount,
             'sub_total' => $sub_total,
             'total_qty' => $total_qty,
             'grand_total' => $grand_total,

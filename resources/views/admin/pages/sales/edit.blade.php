@@ -156,8 +156,8 @@
                                                         <th class="col-md-1">Unit Price</th>
                                                         <th class="col-md-1">Sale Price</th>
                                                         <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Discounts</th>
-                                                        <th class="col-md-1">Product Tax</th>
+                                                        {{-- <th class="col-md-1">Discounts</th>
+                                                        <th class="col-md-1">Product Tax</th> --}}
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
@@ -234,7 +234,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
-                                                                <th class="col-md-1 text-right"
+                                                                {{-- <th class="col-md-1 text-right"
                                                                     id="discount_{{ $product_id }}">
                                                                     {{ $discount }}
                                                                     <input type="hidden" name="discount"
@@ -247,14 +247,14 @@
                                                                         value=" {{ $tax_value }}">
                                                                     <input type="hidden" name="product_tax_rate"
                                                                         value=" {{ $product_tax_rate }}">
-                                                                </th>
+                                                                </th> --}}
                                                                 <th class="col-md-1 text-right"
                                                                     id="subTotal_{{ $product_id }}">
                                                                     {{ $sub_total }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $sub_total }}">
                                                                 </th>
-                                                                <th style="width: 30px !important; text-align: center;">
+                                                                <th style="text-align: center;">
                                                                     <i class="fa fa-trash-o"
                                                                         style="opacity:0.5; filter:alpha(opacity=50);"
                                                                         onclick="removeRow({{ $product_id }})"></i>
@@ -284,13 +284,13 @@
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
-                                                        <th class="text-right" id="discounts">{{ $disc }}
+                                                        {{-- <th class="text-right" id="discounts">{{ $disc }}
                                                             <input type="hidden" name="discounts" id="discounts_amount"
                                                                 value="{{ $disc }}">
                                                         </th>
                                                         <th class="text-right">{{ $total_tax }}
                                                             <input type="hidden" name="tax_s" value="{{ $total_tax }}">
-                                                        </th>
+                                                        </th> --}}
                                                         <th class="text-right" id="total_sales_price">
                                                             {{ $s_total }}
                                                             <input type="hidden" name="sub_total_amount"
@@ -313,10 +313,10 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
-                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip select">
+                                        <select name="taxes" id="taxes_id" class="form-control" onChange="taxCalculation()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
-                                                <option value="{{ $tax->id }}">{{ $tax->rate }}</option>
+                                                <option value="{{ $tax->rate }}" {{ $tax->rate == $product_orders->taxes_value ? 'selected' : '' }}>{{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
 
@@ -331,21 +331,17 @@
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
                                             value="{{ $product_orders->shipping_charge }}"
-                                            class="form-control input-tip" id="shipping_charge">
+                                            class="form-control input-tip" id="shipping_charge" onKeyUp="shippingCharge()" onClick="shippingNull()">
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term"
-                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title=""
-                                            data-original-title="Please type the number of days (integer) only">
+                                        <label for="payment_term">Order Discount</label>
+                                        <input type="text" name="order_discount" id="order_discount"  value="{{ $product_orders->order_discount }}" min="0" class="form-control" onKeyUp="orderDiscount()"  onClick="orderDiscountNull()">
 
                                     </div>
                                 </div>
-
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
@@ -374,7 +370,16 @@
                                     </div>
 
                                 </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_term">Payment Term</label>
+                                        <input type="text" name="payment_term"
+                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
+                                            data-trigger="focus" data-placement="top" title=""
+                                            data-original-title="Please type the number of days (integer) only">
 
+                                    </div>
+                                </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sale_status">Sale Status</label>
@@ -459,11 +464,14 @@
                         <tbody>
                             <tr class="warning">
                                 <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
+                                <td>Total <span class="totals_val pull-right" id="total">{{ $s_total }}</span></td>
+                                <td>Order Discount <span class="totals_val pull-right" id="tds">{{ $product_orders->order_discount }}</span></td>
+                                <td>
+                                    Order Tax <span class="totals_val pull-right" id="ttax2">{{ $product_orders->taxes_value }}</span>
+                                    <input type="hidden" id="tax_value" value="">
+                                </td>
+                                <td>Shipping <span class="totals_val pull-right" id="tship">{{ $product_orders->shipping_charge }}</span></td>
+                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">{{ $product_orders->grand_total }}</span></td>
                             </tr>
                         </tbody>
 
@@ -706,8 +714,6 @@
                                     <th class="col-md-1 text-center">${unit_price}</th>
                                     <th class="col-md-1 text-right"><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" ></th>
                                     <th class="col-md-1 text-right"><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${sale_price},${response.product_id},${response.warehouse_id})" class="form-control" ></th>
-                                    <th class="col-md-1 text-right" id="discount_${response.product_id}">${discount}</th>
-                                    <th class="col-md-1 text-right" id="tax_${response.product_id}">${tax_value}(${tax_rate})</th>
                                     <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
@@ -757,8 +763,6 @@
                                 <th class="col-md-1">${value.price}</th>
                                 <th class="col-md-1"><input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.sale_price}" onkeyup="salePriceCheck(${ value.product_id },${value.warehouse_id})" onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})" class="form-control"  ></th>
                                 <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.quantity}" min="0" max="" onKeyup="maxMumQuentityCheck(${value.sale_price},${value.product_id},${value.warehouse_id})" onchange="maxMumQuentityCheck(${value.sale_price},${value.product_id},${value.warehouse_id})" class="form-control" ></th>
-                                <th class="col-md-1 text-right" id="discount_${value.product_id}">${value.quantity * value.unit_discount}</th>
-                                <th class="col-md-1" id="tax_${value.product_id}">${value.tax_value}(${value.tax_rate})</th>
                                 <th class="text-right" id="subTotal_${value.product_id}">${value.sale_quantity * value.sale_price}</th>
                                 <th style="width: 30px !important; text-align: center;">
                                 <i class="fa fa-trash-o"
@@ -872,6 +876,8 @@
 
                     $("#paid").val(result.sale_amount);
 
+                    $("#total").html(result.sale_amount);
+                    $("#gtotal").html(result.sale_amount);
 
                 },
                 dataType: 'json',
@@ -921,7 +927,7 @@
             if ($('#paid').val().length === 0) {
                 paid = 0;
             }
-            var total_amount = parseInt($('#sub_total_amount').val());
+            var total_amount = parseInt($('#gtotal').html());
             var total_due = parseInt(total_amount - paid);
 
             if (paid <= total_amount) {
@@ -946,7 +952,47 @@
                 return false;
             }
         }
+        function grandTotal() {
+            var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
+            var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
+            var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
+            var sub_total_amount = $('#sub_total_amount').val();
+            var grand_total =(parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(order_discount);
+            $("#gtotal").html(grand_total);
+            // console.log('shipping_charge '+ shipping_charge);
+            // console.log('order_discount '+ order_discount);
+            
+        }
+        function taxCalculation() {
+            var tax_rate = $("#taxes_id").val();
+        //    alert(tax_rate);
+            var sale_amount = $("#sub_total_amount").val();
+            // console.log(sale_amount);
+            var total_tax = Math.ceil((sale_amount*tax_rate)/100);
+            $("#ttax2").html(total_tax);
+            $("#tax_value").val(total_tax);
+            grandTotal();
 
+        }
+        function shippingCharge(){
+            var shipping_charge = $("#shipping_charge").val();
+            // console.log(shipping_charge);
+            $("#tship").html(shipping_charge);
+            grandTotal();
+        }
+        function orderDiscount(){
+            var order_discount = $("#order_discount").val();
+            // console.log(order_discount);
+            $("#tds").html(order_discount);
+            grandTotal();
+
+        }
+        function shippingNull(){
+            document.getElementById("shipping_charge").value = "";
+        }
+        function orderDiscountNull(){
+            document.getElementById("order_discount").value = "";
+        }
         function set_null() {
             document.getElementById("add_item").value = "";
         }
