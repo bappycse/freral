@@ -129,8 +129,8 @@ class ProductController extends Controller
                 $data['product_availability_id'] = $request->product_availability_id;
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
-                $data['cost_price'] = $request->cost_price;
-                $data['status'] = $request->cost_price == NULL ? 1 : 0;
+                $data['cost_price'] = $request->cost_price != NULL ? $request->cost_price : 0;
+                $data['status'] = $request->cost_price == 0 ? 0 : 1;
 
                 if ($request->category_id) {
 

@@ -8,6 +8,47 @@
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
+    <style>
+        /* product details scroll style */
+        .descripDiv {
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        /* image preview style */
+        input[type="file"] {
+            display: block;
+        }
+
+        .imageThumb {
+            max-height: 75px;
+            max-width: 75px;
+            border: 2px solid;
+            padding: 1px;
+            cursor: pointer;
+        }
+
+        .pip {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+        }
+
+        .remove {
+            display: block;
+            background: #444;
+            border: 1px solid black;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .remove:hover {
+            background: white;
+            color: black;
+        }
+
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 @endpush
 @section('content')
     <div class="box-header">
@@ -96,7 +137,7 @@
 
                         <div class="col-md-6">
                             <label for="category_id">Category</label>
-                            <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
+                            <select class="form-control" name="category_id[]" multiple="" id="category_id">
 
                                 <option value="" disabled> -----Select Category----- </option>
 
@@ -125,14 +166,13 @@
 
 
                             <label for="brand">Brand</label>
-                            <select class="form-control" name="brand_id" id="brand" required>
+                            <select class="form-control" name="brand_id" id="brand">
                                 <option value=""> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>
                                 @empty
                                 @endforelse
                             </select>
-                            <span id="brand_error"></span>
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
@@ -245,10 +285,12 @@
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
                                     <input class="form-control" type="number" min="1" name="tier_quantity_one[]" value="0"
+                                        onclick="tier_quantity_one_null({{ $item->id }})"
                                         id="tier_quantity_one_{{ $item->id }}">
 
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                     <input class="form-control" type="number" min="1" name="tier_price_one[]" value="0"
+                                        onclick="tier_price_one_null({{ $item->id }})"
                                         id="tier_price_one_{{ $item->id }}">
                                 </div>
 
@@ -261,19 +303,23 @@
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
                                     <input class="form-control" type="number" min="1" name="tier_quantity_two[]" value="0"
+                                        onclick="tier_quantity_two_null({{ $item->id }})"
                                         id="tier_quantity_two_{{ $item->id }}">
 
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
                                     <input class="form-control" type="number" min="1" name="tier_price_two[]" value="0"
+                                        onclick="tier_price_two_null({{ $item->id }})"
                                         id="tier_price_two_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                     <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
-                                        value="0" id="tier_quantity_three_{{ $item->id }}">
+                                        value="0" onclick="tier_quantity_three_null({{ $item->id }})"
+                                        id="tier_quantity_three_{{ $item->id }}">
 
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
                                     <input class="form-control" type="number" min="1" name="tier_price_three[]" value="0"
+                                        onclick="tier_price_three_null({{ $item->id }})"
                                         id="tier_price_three_{{ $item->id }}">
                                 </div>
                             </div>
@@ -293,7 +339,7 @@
                 @csrf
                 <input type="hidden" name="step" value="step_4">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 descripDiv">
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="product_created_date">Product Created Date</label>
@@ -350,7 +396,7 @@
                                 <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
                                     Image</a>
                             </label>
-                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
                                 style="visibility: hidden; position: absolute;" multiple required />
                             <span id="image_error"></span>
                         </div>
@@ -361,7 +407,7 @@
                         </div>
 
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 descripDiv">
                         <label for="method">Description</label>
                         <textarea name="description" id="description" cols="30" rows="10"></textarea>
                         <label for="short_description">Short Description</label>
@@ -460,10 +506,6 @@
                             return false;
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
-                            return false;
-                        } else if ($('#brand').val() == "") {
-                            $("#brand_error").html(
-                                '<b style="color:red;">Brand field is required</b><br/>');
                             return false;
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
@@ -703,49 +745,6 @@
 
         });
     </script>
-
-    <script>
-        const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
-
-        $("#image").on('change', function(e) {
-            for (var i = 0; i < this.files.length; i++) {
-                let fileBloc = $('<span/>', {
-                        class: 'file-block'
-                    }),
-                    fileName = $('<span/>', {
-                        class: 'name',
-                        text: this.files.item(i).name
-                    });
-                fileBloc.append('<span class="file-delete"><span>+</span></span>')
-                    .append(fileName);
-                $("#filesList > #files-names").append(fileBloc);
-            };
-            // Ajout des fichiers dans l'objet DataTransfer
-            for (let file of this.files) {
-                dt.items.add(file);
-            }
-            // Mise à jour des fichiers de l'input file après ajout
-            this.files = dt.files;
-
-            // EventListener pour le bouton de suppression créé
-            $('span.file-delete').click(function() {
-                let name = $(this).next('span.name').text();
-                // Supprimer l'affichage du nom de fichier
-                $(this).parent().remove();
-                for (let i = 0; i < dt.items.length; i++) {
-                    // Correspondance du fichier et du nom
-                    if (name === dt.items[i].getAsFile().name) {
-                        // Suppression du fichier dans l'objet DataTransfer
-                        dt.items.remove(i);
-                        continue;
-                    }
-                }
-                // Mise à jour des fichiers de l'input file après suppression
-                document.getElementById('image').files = dt.files;
-            });
-        });
-    </script>
-
     <script>
         function getProductList() {
             var keyword = $('#keyword').val();
@@ -769,5 +768,91 @@
                     alert("server not responding....");
                 })
         }
+    </script>
+    <script>
+        function tier_price_one_null(Inc) {
+            document.getElementById("tier_price_one_" + Inc).value = "";
+        }
+
+        function tier_quantity_one_null(Inc) {
+            document.getElementById("tier_quantity_one_" + Inc).value = "";
+        }
+
+        function tier_price_two_null(Inc) {
+            document.getElementById("tier_price_two_" + Inc).value = "";
+        }
+
+        function tier_quantity_two_null(Inc) {
+            document.getElementById("tier_quantity_two_" + Inc).value = "";
+        }
+
+        function tier_price_three_null(Inc) {
+            document.getElementById("tier_price_three_" + Inc).value = "";
+        }
+
+        function tier_quantity_three_null(Inc) {
+            document.getElementById("tier_quantity_three_" + Inc).value = "";
+        }
+    </script>
+
+    <script>
+        const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+        $(document).ready(function() {
+            if (window.File && window.FileList && window.FileReader) {
+                $("#image").on('change', function(e) {
+                    var files = e.target.files,
+                        filesLength = files.length,
+                        image_url = e.target.result;
+                    for (var i = 0; i < this.files.length; i++) {
+                        var f = files[i]
+                        let fileBloc = $('<span/>', {
+                                class: 'file-block'
+                            }),
+                            fileName = $('<span/>', {
+                                class: 'name',
+                            });
+                        var fileReader = new FileReader();
+                        fileReader.onload = (function(e) {
+                            fileBloc.append(
+                                    `<span class="pip">
+                                        <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                        <span class="remove file-delete">Remove</span>
+                                    </span>`
+                                )
+                                .append(fileName);
+                            $("#filesList > #files-names").append(fileBloc);
+                        });
+                        fileReader.readAsDataURL(f);
+
+
+                    };
+                    // Ajout des fichiers dans l'objet DataTransfer
+                    for (let file of this.files) {
+                        dt.items.add(file);
+                    }
+                    // Mise à jour des fichiers de l'input file après ajout
+                    this.files = dt.files;
+
+                    // EventListener pour le bouton de suppression créé
+                    $('span.file-delete').click(function() {
+                        let name = $(this).next('span.name').text();
+                        // Supprimer l'affichage du nom de fichier
+                        $(this).parent().remove();
+                        for (let i = 0; i < dt.items.length; i++) {
+                            // Correspondance du fichier et du nom
+                            if (name === dt.items[i].getAsFile().name) {
+                                // Suppression du fichier dans l'objet DataTransfer
+                                dt.items.remove(i);
+                                continue;
+                            }
+                        }
+                        // Mise à jour des fichiers de l'input file après suppression
+                        document.getElementById('image').files = dt.files;
+                    });
+                });
+            } else {
+                alert("Your browser doesn't support to File API")
+            }
+        });
     </script>
 @endpush

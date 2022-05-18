@@ -78,8 +78,8 @@
                                     <th></th>
                                     <th style="width: 300px">
                                         <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
-                                            class="form-control ui-autocomplete-input"
-                                            placeholder="Search" autocomplete="on">
+                                            class="form-control ui-autocomplete-input" placeholder="Search"
+                                            autocomplete="on">
                                     </th>
                                 </tr>
                             </table>
@@ -107,7 +107,7 @@
                                     <tr>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') .$product->productImages[0] ? $product->productImages[0]->large_image : ''}}"
+                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0] ? $product->productImages[0]->large_image : '' }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
@@ -166,11 +166,10 @@
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                         <td>
-                                            @if ($product->status==1)
-                                                
-                                            <span class="label label-info">Published</span>
+                                            @if ($product->status == 1)
+                                                <span class="label label-info">Published</span>
                                             @else
-                                            <span class="label label-warning">Unpublish</span>
+                                                <span class="label label-warning">Unpublish</span>
                                             @endif
                                         </td>
                                         <td>
@@ -182,17 +181,25 @@
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            @if ($product->status==0)
-                                                            <a href="{{ route('admin.product.publish', $product->id) }}">
-                                                                <i class="fa fa-toggle-on"></i> Publish
-                                                            </a>
+                                                            @if ($product->status == 0)
+                                                                @if ($product->cost_price == 0)
+                                                                    <a onclick="aleartCostPrice()">
+                                                                        <i class="fa fa-toggle-on"></i> Publish
+                                                                    </a>
+                                                                @else
+                                                                    <a
+                                                                        href="{{ route('admin.product.publish', $product->id) }}">
+                                                                        <i class="fa fa-toggle-on"></i> Publish
+                                                                    </a>
+                                                                @endif
                                                             @else
-                                                            <a href="{{ route('admin.product.unpublish', $product->id) }}">
-                                                                <i class="fa fa-toggle-off"></i> Un-Publish
-                                                            </a>
+                                                                <a
+                                                                    href="{{ route('admin.product.unpublish', $product->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i> UnPublish
+                                                                </a>
                                                             @endif
-                                                           
-                                                            
+
+
                                                         </li>
                                                         <li>
                                                             <a
@@ -213,11 +220,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                        }">
+                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                if(result){
+                                                                                event.preventDefault();
+                                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                                }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"
@@ -348,6 +355,9 @@
 
         function getProductsByFilter() {
             $('#filter-form').submit();
+        }
+        function aleartCostPrice() {
+            alert("Please Update Cost Price");
         }
 
         function set_null() {

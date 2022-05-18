@@ -209,7 +209,7 @@
                             </select>
 
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control" type="number" value="0" name="cost_price" id="cost_price" />
+                            <input class="form-control" type="number" value="0" name="cost_price" onclick="cost_price_null()" id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 
                         </div>
@@ -846,6 +846,9 @@
     </script>
 
     <script>
+        function cost_price_null() {
+            document.getElementById("cost_price").value = "";
+        }
         function quantity_null(Inc) {
             document.getElementById("quantity_" + Inc).value = "";
         }
