@@ -368,10 +368,11 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
-                                        <select name="taxes" id="taxes_id" class="form-control input-tip select">
+                                        <select name="taxes" id="taxes_id" class="form-control input-tip select" onChange="taxCalculation()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
-                                                <option value="{{ $tax->rate }}">{{ $tax->rate }}</option>
+                                                <option value="{{ $tax->rate }}">
+                                                    {{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
 
@@ -385,14 +386,14 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge" value="0" class="form-control input-tip"
-                                            id="shipping_charge">
+                                            id="shipping_charge" onKeyUp="shippingCharge()">
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
-                                        <input type="text" name="order_discount" value="0" min="0" class="form-control">
+                                        <input type="text" name="order_discount" id="order_discount" value="0" min="0" class="form-control" onKeyUp="orderDiscount()">
 
                                     </div>
                                 </div>
@@ -516,7 +517,10 @@
                                 <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
                                 <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
                                 <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
+                                <td>
+                                    Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span>
+                                    <input type="hidden" id="tax_value" value="">
+                                </td>
                                 <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
                                 <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
                             </tr>
@@ -901,7 +905,7 @@
         }
 
         function maxMumQuentityCheck(salePrice, id, warehouse_id) {
-            
+
             var max = parseInt($("#quantity_" + id + "").attr('max'));
             var min = parseInt($("#quantity_" + id + "").attr('min'));
             // alert('pk');
@@ -912,104 +916,102 @@
                 $("#quantity_" + id + "").val(min);
 
             }
-            setTimeout(() =>
-            {
-            var quantity = $("#quantity_" + id + "").val();
-            var sale_price = $("#net_price_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.search_product_details') }}',
-                data: {
-                    id: id,
-                    warehouse_id: warehouse_id,
-                    sale_price: sale_price,
-                    sale_quantity: quantity,
-                    type: 2
-                },
-                success: function(result) {
-                    //alert('here');
-                    var tier_quantity_three = result.tier_quantity_three;
-                    var tier_quantity_two = result.tier_quantity_two;
-                    var tier_quantity_one = result.tier_quantity_one;
-                    var tax_rate = result.tax_rate;
+            setTimeout(() => {
+                var quantity = $("#quantity_" + id + "").val();
+                var sale_price = $("#net_price_" + id + "").val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: id,
+                        warehouse_id: warehouse_id,
+                        sale_price: sale_price,
+                        sale_quantity: quantity,
+                        type: 2
+                    },
+                    success: function(result) {
+                        //alert('here');
+                        var tier_quantity_three = result.tier_quantity_three;
+                        var tier_quantity_two = result.tier_quantity_two;
+                        var tier_quantity_one = result.tier_quantity_one;
+                        var tax_rate = result.tax_rate;
 
-                    var offer_start_date = Date.parse(result.offer_start_date);
-                    var offer_end_date = Date.parse(result.offer_end_date);
+                        var offer_start_date = Date.parse(result.offer_start_date);
+                        var offer_end_date = Date.parse(result.offer_end_date);
 
-                    if (quantity >= tier_quantity_three && tier_quantity_three > 0) {
-                        var sale_price = result.tier_price_three;
+                        if (quantity >= tier_quantity_three && tier_quantity_three > 0) {
+                            var sale_price = result.tier_price_three;
 
-                    } else if (quantity >= tier_quantity_two && tier_quantity_two > 0) {
-                        var sale_price = result.tier_price_two;
+                        } else if (quantity >= tier_quantity_two && tier_quantity_two > 0) {
+                            var sale_price = result.tier_price_two;
 
-                    } else if (quantity >= tier_quantity_one && tier_quantity_one > 0) {
-                        var sale_price = result.tier_price_one;
+                        } else if (quantity >= tier_quantity_one && tier_quantity_one > 0) {
+                            var sale_price = result.tier_price_one;
 
-                    } else {
-                        if (result.offer_price > 0 && offer_start_date <= Date.now() &&
-                            offer_end_date >= Date.now()) {
-                            var sale_price = result.offer_price;
                         } else {
-                            var sale_price = result.price;
+                            if (result.offer_price > 0 && offer_start_date <= Date.now() &&
+                                offer_end_date >= Date.now()) {
+                                var sale_price = result.offer_price;
+                            } else {
+                                var sale_price = result.price;
+                            }
+
                         }
+                        //alert(sale_price);
 
-                    }
-                    //alert(sale_price);
-
-                    var unit_price = result.price;
-                    var discount_price = (quantity * unit_price) - (sale_price * quantity);
-                    var total_product_price = sale_price * quantity;
-                    // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
-                    var sub_total = total_product_price;
-                    // alert(discount_price);
-                    $("#net_price_" + id + "").val(sale_price);
-                    $("#discount_" + id + "").html(discount_price);
-                    $("#subTotal_" + id + "").html(sub_total);
-                    // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
-                    sales_get_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        },2000);
+                        var unit_price = result.price;
+                        var discount_price = (quantity * unit_price) - (sale_price * quantity);
+                        var total_product_price = sale_price * quantity;
+                        // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
+                        var sub_total = total_product_price;
+                        // alert(discount_price);
+                        $("#net_price_" + id + "").val(sale_price);
+                        $("#discount_" + id + "").html(discount_price);
+                        $("#subTotal_" + id + "").html(sub_total);
+                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+                        sales_get_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 2000);
         }
 
         function salePriceCheck(id, warehouse_id) {
-            setTimeout(() =>
-            {
-            var quantity = $("#quantity_" + id + "").val();
-            var sale_price = $("#net_price_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.search_product_details') }}',
-                data: {
-                    id: id,
-                    warehouse_id: warehouse_id,
-                    sale_price: sale_price,
-                    sale_quantity: quantity,
-                    type: 3
-                },
-                success: function(result) {
-                    var tax_rate = result.tax_rate;
+            setTimeout(() => {
+                var quantity = $("#quantity_" + id + "").val();
+                var sale_price = $("#net_price_" + id + "").val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: id,
+                        warehouse_id: warehouse_id,
+                        sale_price: sale_price,
+                        sale_quantity: quantity,
+                        type: 3
+                    },
+                    success: function(result) {
+                        var tax_rate = result.tax_rate;
 
-                    var unit_price = result.price;
-                    var discount_price = (quantity * unit_price) - (sale_price * quantity);
-                    var total_product_price = sale_price * quantity;
-                    var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
-                    var sub_total = total_product_price;
-                    // alert(discount_price);
-                    $("#net_price_" + id + "").val(sale_price);
-                    $("#discount_" + id + "").html(discount_price);
-                    $("#subTotal_" + id + "").html(sub_total);
-                    // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
-                    sales_get_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 1000
-            });
-        },2000);
+                        var unit_price = result.price;
+                        var discount_price = (quantity * unit_price) - (sale_price * quantity);
+                        var total_product_price = sale_price * quantity;
+                        var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
+                        var sub_total = total_product_price;
+                        // alert(discount_price);
+                        $("#net_price_" + id + "").val(sale_price);
+                        $("#discount_" + id + "").html(discount_price);
+                        $("#subTotal_" + id + "").html(sub_total);
+                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+                        sales_get_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 1000
+                });
+            }, 2000);
         }
 
         function sales_get_total_amount_quantity() {
@@ -1038,6 +1040,10 @@
                     $("#sub_total_amount").val(result.sale_amount);
 
                     // $("#paid").val(result.sale_amount);
+                    $("#total").html(result.sale_amount);
+                    $("#gtotal").html(result.sale_amount);
+                    
+
 
 
                 },
@@ -1052,7 +1058,7 @@
             if ($('#paid').val().length === 0) {
                 paid = 0;
             }
-            var total_amount = parseInt($('#sub_total_amount').val());
+            var total_amount = parseInt($('#gtotal').html());
             var total_due = parseInt(total_amount - paid);
 
             if (paid <= total_amount) {
@@ -1070,15 +1076,7 @@
             }
         }
 
-        function grandTotal() {
-            var sub_total = $("#sub_total_amount").val() ? $("#sub_total_amount").val() : 0;
-            var tax = $("#taxes_id").val() ? $("#taxes_id").val() : 0;
-            var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
-            var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
-            var grand_total = (sub_total + tax + shipping_charge) - order_discount;
-            $("#due").val(grand_total);
-        }
-
+        
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
             if (cart_quantity == 0) {
@@ -1086,7 +1084,42 @@
                 return false;
             }
         }
+        
+        function grandTotal() {
+            var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
+            var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
+            var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
+            var sub_total_amount = $('#sub_total_amount').val();
+            var grand_total =(parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(order_discount);
+            $("#gtotal").html(grand_total);
+            console.log('shipping_charge '+ shipping_charge);
+            console.log('order_discount '+ order_discount);
+            
+        }
+        function taxCalculation() {
+            var tax_rate = $("#taxes_id").val();
+            // console.log(tax_rate);
+            var sale_amount = $("#sub_total_amount").val();
+            // console.log(sale_amount);
+            var total_tax = Math.ceil((sale_amount*tax_rate)/100);
+            $("#ttax2").html(total_tax);
+            $("#tax_value").val(total_tax);
+            grandTotal();
 
+        }
+        function shippingCharge(){
+            var shipping_charge = $("#shipping_charge").val();
+            // console.log(shipping_charge);
+            $("#tship").html(shipping_charge);
+            grandTotal();
+        }
+        function orderDiscount(){
+            var order_discount = $("#order_discount").val();
+            // console.log(order_discount);
+            $("#tds").html(order_discount);
+            grandTotal();
+
+        }
         function set_null() {
             document.getElementById("add_item").value = "";
         }

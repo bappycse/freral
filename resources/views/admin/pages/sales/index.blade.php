@@ -308,12 +308,11 @@
 
         //         })
 
-<<<<<<< HEAD
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
 
         
         function saleDetails(saletId) {
@@ -337,17 +336,5 @@
                     alert("server not responding....");
                 })
         }
-=======
-        //         .done(function(data) {
-
-        //             $("#tbody").html(data.html);
-        //             // console.log(data);
-
-        //         })
-        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-        //             alert("server not responding....");
-        //         })
-        // }
->>>>>>> 7bba364b943428b5dd99a9c7dc8efbd49652464a
     </script>
 @endpush
