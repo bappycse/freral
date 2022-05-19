@@ -661,6 +661,7 @@
         }
 
         function count_purchase_total(id) {
+            setTimeout(() => {
             var purchase_price = $("#net_price_" + id + "").val();
             var quantity = $("#quantity_" + id + "").val();
             $.ajax({
@@ -684,6 +685,7 @@
                 maxResults: 10,
                 delay: 100
             });
+        }, 2000);
         }
 
         function checkValue() {
