@@ -1110,8 +1110,8 @@
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
             $("#gtotal").html(grand_total);
-            console.log('shipping_charge ' + shipping_charge);
-            console.log('order_discount ' + order_discount);
+            // console.log('shipping_charge ' + shipping_charge);
+            // console.log('order_discount ' + order_discount);
 
         }
 

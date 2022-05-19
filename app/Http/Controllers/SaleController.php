@@ -327,10 +327,10 @@ class SaleController extends Controller
                             $sale_quantity = $sale_quantity;
                         }
 
-                        if ($type == 3) {
-                            $sale_quantity = $request->sale_quantity;
-                            $sale_price = $request->sale_price;
-                        }
+                        // if ($type == 3) {
+                        //     $sale_quantity = $request->sale_quantity;
+                        //     $sale_price = $sale_price;
+                        // }
 
                         if ($type != 3) {
 
@@ -341,12 +341,16 @@ class SaleController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
+                                if ($type == 2) {
+                                    $sale_price = $sale_price;
+                                } else {
                                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                                     $offer_price = $product_details->offer_price;
                                 } else {
                                     $offer_price = $product_details->price;
                                 }
                                 $sale_price = $offer_price;
+                            }
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -430,12 +434,16 @@ class SaleController extends Controller
                         } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                             $sale_price = $product_details->tier_price_one;
                         } elseif ($product_details->offer_price > 0) {
+                            if ($type == 2) {
+                                $sale_price = $sale_price;
+                            } else {
                             if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                                 $offer_price = $product_details->offer_price;
                             } else {
                                 $offer_price = $product_details->price;
                             }
                             $sale_price = $offer_price;
+                        }
                         } else {
                             $sale_price = $product_details->price;
                         }
