@@ -136,7 +136,7 @@
                                 <option value="1" {{ $product->top_selling == '1' ? 'selected' : '' }}>Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" value="{{ $product->stock_aleart }}"
+                            <input class="form-control set_null" type="number" min="1" value="{{ $product->stock_aleart }}"
                                 name="stock_aleart" id="stock_aleart" required>
                         </div>
 
@@ -240,7 +240,7 @@
                             </select>
 
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control" name="cost_price" value="{{ $product->cost_price }}"
+                            <input class="form-control set_null" name="cost_price" value="{{ $product->cost_price }}"
                                 id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 
@@ -919,6 +919,12 @@
         });
     </script>
     <script>
+        $(document).ready(function() {
+            $(".set_null").click(function() {
+                $(this).val('');
+            });
+        });
+
         function quantity_null(Inc) {
             document.getElementById("quantity_" + Inc).value = "";
         }
