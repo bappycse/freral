@@ -286,8 +286,8 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control" type="number" min="1" name="price[]"
-                                            id="price_{{ $item->id }}" onclick="price_null({{ $item->id }});"
+                                        <input class="form-control set_null" type="number" min="1" name="price[]"
+                                            id="price_{{ $item->id }}" 
                                             required value="{{ $product->productPrices[$loop->index]['price'] }}">
                                         <div class="error-msg" id="price_{{ $item->id }}_error"></div>
 
@@ -304,9 +304,8 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                        <input class="form-control" type="number" min="1" name="offer_price[]"
+                                        <input class="form-control set_null" type="number" min="1" name="offer_price[]"
                                             id="offer_price_{{ $item->id }}"
-                                            onclick="offer_price_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['offer_price'] }}">
 
                                     </div>
@@ -318,48 +317,42 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_price_one[]"
                                             id="tier_price_one_{{ $item->id }}"
-                                            onclick="tier_price_one_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]"
                                             id="tier_quantity_one_{{ $item->id }}"
-                                            onclick="tier_quantity_one_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_price_two[]"
                                             id="tier_price_two_{{ $item->id }}"
-                                            onclick="tier_price_two_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]"
                                             id="tier_quantity_two_{{ $item->id }}"
-                                            onclick="tier_quantity_two_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_price_three[]"
                                             id="tier_price_three_{{ $item->id }}"
-                                            onclick="tier_price_three_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                        <input class="form-control set_null" type="number" min="1" name="tier_quantity_three[]"
                                             id="tier_quantity_three_{{ $item->id }}"
-                                            onclick="tier_quantity_three_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
                                     </div>
                                 </div>
@@ -499,8 +492,6 @@
                                             Module</strong></label>
 
                                 </div>
-                            </div>
-                            <div class="row">
                                 <div class="col-md-6">
                                     <label><input type="checkbox" name="hide_shop" id="hide_shop"
                                             {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
@@ -917,44 +908,6 @@
 
         });
     </script>
-    {{-- <script>
-        
-        function quantity_null(Inc) {
-            document.getElementById("quantity_" + Inc).value = "";
-        }
-
-        function price_null(Inc) {
-            document.getElementById("price_" + Inc).value = "";
-        }
-
-        function offer_price_null(Inc) {
-            document.getElementById("offer_price_" + Inc).value = "";
-        }
-
-        function tier_price_one_null(Inc) {
-            document.getElementById("tier_price_one_" + Inc).value = "";
-        }
-
-        function tier_quantity_one_null(Inc) {
-            document.getElementById("tier_quantity_one_" + Inc).value = "";
-        }
-
-        function tier_price_two_null(Inc) {
-            document.getElementById("tier_price_two_" + Inc).value = "";
-        }
-
-        function tier_quantity_two_null(Inc) {
-            document.getElementById("tier_quantity_two_" + Inc).value = "";
-        }
-
-        function tier_price_three_null(Inc) {
-            document.getElementById("tier_price_three_" + Inc).value = "";
-        }
-
-        function tier_quantity_three_null(Inc) {
-            document.getElementById("tier_quantity_three_" + Inc).value = "";
-        }
-    </script> --}}
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
         $(document).ready(function() {
