@@ -608,6 +608,7 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $products = Product::select("id", "name")
+            ->where('status',1)
             ->where('name', 'LIKE', "%$search_result%")
             ->orWhere('sku', 'LIKE', "%$search_result%")
             ->get();

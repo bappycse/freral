@@ -98,6 +98,15 @@
 	<!-- unkown js -->
 	{{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
 	
+	<script>
+		//set input field value null method
+		$(document).ready(function() {
+            $(".set_null").click(function() {
+                $(this).val('');
+            });
+        });
+
+	</script>
 
 	@stack('scripts')
 	

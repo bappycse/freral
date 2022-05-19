@@ -109,7 +109,7 @@
 
                             <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
-                                <option value="" disabled> -----Select One----- </option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($sizes as $size)
                                     <option value="{{ $size->id }}"
                                         {{ $product->product_size_id ? $size->id : 'selected' }}>{{ $size->name }}
@@ -120,7 +120,7 @@
 
                             <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
-                                <option value="" disabled> -----Select One----- </option>
+                                <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}"
                                         {{ $product->product_size_id ? $color->id : 'selected' }}>{{ $color->name }}
@@ -271,9 +271,8 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control" type="number" min="1" name="quantity[]"
+                                        <input class="form-control set_null" type="number" min="1" name="quantity[]"
                                             id="quantity_{{ $item->id }}"
-                                            onclick="quantity_null({{ $item->id }});"
                                             value="{{ $product->productPrices[$loop->index]['quantity'] }}" required>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
@@ -918,13 +917,8 @@
 
         });
     </script>
-    <script>
-        $(document).ready(function() {
-            $(".set_null").click(function() {
-                $(this).val('');
-            });
-        });
-
+    {{-- <script>
+        
         function quantity_null(Inc) {
             document.getElementById("quantity_" + Inc).value = "";
         }
@@ -960,7 +954,7 @@
         function tier_quantity_three_null(Inc) {
             document.getElementById("tier_quantity_three_" + Inc).value = "";
         }
-    </script>
+    </script> --}}
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
         $(document).ready(function() {
