@@ -608,7 +608,7 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $products = Product::select("id", "name")
-            ->where('status',1)
+            ->where('status', 1)
             ->where('name', 'LIKE', "%$search_result%")
             ->orWhere('sku', 'LIKE', "%$search_result%")
             ->get();
@@ -668,6 +668,7 @@ class ProductController extends Controller
                     "product_type" => $product_details->product_type,
                     "cost_price" => $product_details->cost_price,
                     "price" => $product_details->price,
+                    "sale_price" => $product_details->price,
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
@@ -699,12 +700,18 @@ class ProductController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
-                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
-                                    $offer_price = $product_details->offer_price;
+                                if ($type == 2) {
+                                    $sale_price = $sale_price;
                                 } else {
-                                    $offer_price = $product_details->price;
+                                    if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                        $offer_price = $product_details->offer_price;
+                                    } else {
+                                        $offer_price = $product_details->price;
+                                    }
+                                    $sale_price = $offer_price;
                                 }
-                                $sale_price = $offer_price;
+                                
+                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -721,6 +728,7 @@ class ProductController extends Controller
                             "cost_price" => $product_details->cost_price,
                             "name" => $product_details->name,
                             "price" => $product_details->price,
+                            "sale_price" => $sale_price,
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
@@ -745,6 +753,7 @@ class ProductController extends Controller
                             "cost_price" => $value['cost_price'],
                             "name" => $value['name'],
                             "price" => $value['price'],
+                            "sale_price" => $sale_price,
                             "offer_price" => $value['offer_price'],
                             "quantity" => $value['quantity'],
                             "sale_quantity" => $value['sale_quantity'],
@@ -774,6 +783,7 @@ class ProductController extends Controller
                         "product_color_id" => $product_details->product_color_id,
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
+                        "sale_price" => $sale_price,
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
