@@ -89,9 +89,11 @@ Order List
                      @forelse ($orders as $item)
                      <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td class=" sorting_1">{{ $item->product_order->order_date }}
+                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                          data-toggle="modal" data-target="#modalDeliveryManDetails">{{ $item->product_order->order_date }}
                         </td>
-                        <td class="">
+                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                          data-toggle="modal" data-target="#modalDeliveryManDetails">
                            @php
                            $extrastr = $item->product_order_id;
                            if (strlen($item->product_order_id) < 6) {
@@ -100,7 +102,8 @@ Order List
                            @endphp
                            ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                         </td>
-                        <td class="">{{ $item->user->name }}
+                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                          data-toggle="modal" data-target="#modalDeliveryManDetails">{{ $item->user->name }}
                         </td>
                         {{-- 
                         <td class="">Rasel 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ProductDelivery;
 use App\Models\ProductOrder;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -78,7 +79,8 @@ class DeliveryManController extends Controller
 
     public function profile()
     {
-        return view('admin.pages.deliveryman.profile');
+        $deliver_man_profile = Auth::user();
+        return view('admin.pages.deliveryman.profile',compact('deliver_man_profile'));
     }
 
     public function deliverymanStatus(Request $request, $id)

@@ -16,8 +16,8 @@
                             {{$result->customer ? $result->customer->name : '' }}
                         </h2>
 
-                        {{ $result->area->name }} <br>
-                        {{ $result->district->district_name }} <br>
+                        {{-- {{ $result->area->name }} <br>
+                        {{ $result->district->district_name }} <br> --}}
 
                         @if ($result->country) 
                         {{ $result->country->name }} 

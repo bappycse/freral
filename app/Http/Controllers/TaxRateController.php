@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\TaxRate;
+use Illuminate\Http\Request;
+
+class TaxRateController extends Controller
+{
+    
+    public function index()
+    {
+        $taxes = TaxRate::orderBy('id','DESC')->get();
+        return view('admin.pages.settings.tax.index',compact('taxes'));
+    }
+
+    public function create()
+    {
+        //
+    }
+
+
+    public function store(Request $request)
+    {
+    //    return $request->all();
+    $taxData = [
+        'name' => $request->name,
+        'code' => $request->code,
+        'rate' => $request->rate,
+        'type' => $request->type,
+        'status' => 1,
+    ];
+    TaxRate::create($taxData);
+
+    return redirect()->route('admin.tax.index')->with('success', 'Tax Rate Created successfully!');
+    }
+
+
+    public function show($id)
+    {
+        //
+    }
+
+    
+    public function edit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+            $tax = TaxRate::find($id);
+            $view = view('admin.pages.settings.tax.updateform', compact('tax'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    
+    public function update(Request $request, $id)
+    {
+        $taxData = [
+            'name' => $request->name,
+            'code' => $request->code,
+            'rate' => $request->rate,
+            'type' => $request->type,
+        ];
+
+        // return $taxData;
+        TaxRate::where('id', $id)->update($taxData);
+
+        return redirect()->route('admin.tax.index')->with('info', 'Brand Updated successfully!');
+    }
+
+    
+    public function destroy($id)
+    {
+        TaxRate::destroy($id);
+        return redirect()->back()->with('error', 'Tax Rate Deleted successfully!');
+    }
+}

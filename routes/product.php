@@ -10,6 +10,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::resource('products', ProductController::class);
     Route::resource('group-products', GroupProductController::class);
+    Route::get('group-products-modal/{id}', [GroupProductController::class, 'group_products_modal'])->name('group.modal');
     Route::post('/product/receive', [ProductController::class, 'receiveData'])->name('product.receive');
     Route::post('/group-product/receive', [GroupProductController::class, 'receiveData'])->name('group-product.receive');
     Route::get('/product/getsubcate', [ProductController::class, 'getSubCategories'])->name('product.getsubcate');

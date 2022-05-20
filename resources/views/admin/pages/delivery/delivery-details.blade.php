@@ -14,7 +14,8 @@
                         <span>Customer Information</span>
                         <h2 class="">{{ $result->customer->name }}</h2>
 
-                        {{ $result->area->name }}<br>{{ $result->district->district_name }}<br>
+                        {{-- {{ $result->area ? $result->area->name : ''}} --}}
+                        {{-- <br>{{ $result->district->district_name }}<br> --}}
                         @if ($result->country)
                             {{ $result->country->name }}
                         @endif

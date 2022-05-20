@@ -32,7 +32,7 @@ use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
-use App\Http\Controllers\TestJoinQueryController;
+use App\Http\Controllers\TaxRateController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
@@ -128,17 +128,17 @@ require __DIR__ . '/sales.php';
 
 
 // TestRoute
-Route::resource('test', TestController::class);
 Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
 
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
-
+    
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-
+    
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
 
+    
     // Calender
     Route::resource('calendar', CalendarController::class);
 
@@ -157,6 +157,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
 
+        
+        Route::resource('tax', TaxRateController::class);
         Route::resource('brands', BrandController::class);
         Route::resource('categories', CategoryController::class);
         Route::get('special', [CategoryController::class, 'special'])->name('special');
