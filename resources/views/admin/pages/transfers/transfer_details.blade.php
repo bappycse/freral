@@ -80,6 +80,9 @@
                                 <td style="text-align:right; width:80px; ">{{ $item->unit_quantity }}</td>
                             </tr>
                         @empty
+                        <tr>
+                            <td>No Data!!!</td>
+                        </tr>
                         @endforelse
                     </tbody>
                     <tfoot>

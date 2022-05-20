@@ -90,8 +90,10 @@
                                     {{-- {{ $item }} --}}
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $item->product_order->order_date }}</td>
-                                        <td class="text-center">
+                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">{{ $item->product_order->order_date }}</td>
+                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">
                                             @php
                                                 $extrastr = $item->product_order_id;
                                                 if (strlen($item->product_order_id) < 6) {
@@ -100,7 +102,8 @@
                                             @endphp
                                             ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                         </td>
-                                        <td class="">{{ $item->user->name }}</td>
+                                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">{{ $item->user->name }}</td>
                                         
                                     <td class="">
                                     <div class="text-center">

@@ -583,7 +583,7 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="password">Password</label>
                                     <input type="password" name="password" id="password" class="form-control validate"
-                                        value="12345">
+                                        value="">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="address">Address</label>

@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Add Product
+   Trasnfer List
 @endsection
 @section('content')
     <div class="row">
@@ -349,7 +349,7 @@
 
     <script>
         function transferDetails(transferId) {
-            console.log(transferId);
+            // console.log(transferId);
             $.ajax({
                     url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
                     type: 'GET',

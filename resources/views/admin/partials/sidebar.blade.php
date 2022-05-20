@@ -395,8 +395,9 @@
                             <a href="admin/system_settings/variants"> <i class="fa fa-tags"></i><span
                                     class="text"> Variants</span> </a>
                         </li>
-                        <li id="system_settings_tax_rates">
-                            <a href="admin/system_settings/tax_rates"> <i class="fa fa-plus-circle"></i><span
+                        <li id="system_settings_tax_rates"
+                        class="{{ request()->is('admin/settings/tax') ? 'active' : '' }}">
+                            <a href="{{ route('admin.tax.index') }}"> <i class="fa fa-usd"></i><span
                                     class="text"> Tax Rates</span> </a>
                         </li>
                         <li id="system_settings_warehouses"
