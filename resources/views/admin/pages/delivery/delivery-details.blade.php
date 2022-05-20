@@ -11,34 +11,40 @@
 
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <span>Customer Information</span>
                         <h2 class="">{{ $result->customer->name }}</h2>
+                        @if ($result->area)
+                            {{ $result->area->name }}<br>
+                        @else
+                            {{ '(No Name)' }}<br>
+                        @endif
+                        @if ($result->district)
+                            <br>{{ $result->district->district_name }}<br>
+                        @else
+                            {{ '(No District)' }}
+                        @endif
 
-                        {{-- {{ $result->area ? $result->area->name : ''}} --}}
-                        {{-- <br>{{ $result->district->district_name }}<br> --}}
                         @if ($result->country)
                             {{ $result->country->name }}
                         @endif
-                        <p></p>Tel: {{ $result->phone }}<br>Email:
-                        {{ $result->email }}
+                        <p>Tel: {{ $result->phone }}<br>
+                            Email:{{ $result->email }}</p>
                     </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-4">
-                    {{-- <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-                            @if ($item->wharehouse)
+                    <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
+                            @if ($result->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class="">{{ $item->wharehouse->name }}</h2>
-                                    {!! $item->wharehouse->address !!}
+                                    <h2 class="">{{ $result->warehouse->name }}</h2>
+                                    {!! $result->warehouse->address !!}
                                     <br>
                                 </div>
-                            @endif --}}
+                            @endif
 
                     <div class="clearfix"></div>
                 </div>
 
                 <div class="col-xs-4 border-right">
-                    <span>Delivery Man Information</span>
                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                     <div class="col-xs-10">
                         <h2 class=""> {{ $result->product_delivery->user->name }}</h2>
@@ -179,7 +185,7 @@
                             <div class="col-md-5">
                                 <select name="delivery_status" id="delivery_status"
                                     onChange="getReasonStatus('delivery_status', 'reason_status')"
-                                    class="form-control" >
+                                    class="form-control">
                                     <option value=""> Select Status </option>
                                     <option value="1"> Pending </option>
                                     <option value="2"> Delivered </option>
@@ -189,7 +195,8 @@
 
                             </div>
                             <div class="col-md-7">
-                                <select name="reason_status" id="reason_status" class="form-control" style="display: none">
+                                <select name="reason_status" id="reason_status" class="form-control"
+                                    style="display: none">
                                     <option value="">Select Reason </option>
                                 </select>
                             </div>
@@ -270,7 +277,8 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
+            ht +=
+                `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
             ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;
@@ -278,12 +286,12 @@
             $('#' + reason_status + '').show();
 
             $('#' + reason_status + '').html(ht);
-        }else if(delivery_status == '2') {
-            
-            
+        } else if (delivery_status == '2') {
+
+
             $('#' + reason_status + '').hide();
-            
-        
+
+
         }
 
     }
