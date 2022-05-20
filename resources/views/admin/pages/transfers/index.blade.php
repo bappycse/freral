@@ -76,10 +76,12 @@
                                 </tfoot>
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
-                                        <tr class="transfer_link" id="1741">
+                                        <tr class="">
                                             <td> {{ $loop->iteration }}</td>
-                                            <td class="text-center">{{ $transfer->date }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ $transfer->date }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 @php
                                                     $extrastr = $transfer->id;
                                                     if (strlen($transfer->id) < 6) {
@@ -88,10 +90,14 @@
                                                 @endphp
                                                 TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
                                             </td>
-                                            <td class="text-center">{{ $transfer->reference_no }}</td>
-                                            <td class="text-center">{{ ucfirst($transfer->warehouse->name) }}</td>
-                                            <td class="text-center">{{ ucfirst($transfer->toWarehouse->name) }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ $transfer->reference_no }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ ucfirst($transfer->warehouse->name) }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">{{ ucfirst($transfer->toWarehouse->name) }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 <div class="text-right">
                                                     {{ $transfer->quantity }}</div>
                                             </td>
@@ -310,10 +316,59 @@
             </div> --}}
         </div>
     </div>
+    
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Transfer Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
 
     <script>
+        function transferDetails(transferId) {
+            console.log(transferId);
+            $.ajax({
+                    url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
+                    type: 'GET',
+                    data: {
+                        id: transferId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

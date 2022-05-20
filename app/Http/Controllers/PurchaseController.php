@@ -143,7 +143,7 @@ class PurchaseController extends Controller
         $request->session()->forget('purchase_warehouse_supplier');
 
 
-        return redirect()->back()->with('success', 'Purchase Successfully!!!');
+        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
     }
 
     public function show($id)

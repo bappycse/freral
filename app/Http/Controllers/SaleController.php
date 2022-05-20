@@ -186,7 +186,7 @@ class SaleController extends Controller
 
         $request->session()->forget('cart_product_list');
         $request->session()->forget('order_warehouse_customer');
-        return redirect('admin/sales/list')->with('success', 'Product Sale Successfully!!!');
+        return redirect()->route('admin.sales.index')->with('success', 'Product Sale Successfully!!!');
     }
 
     public function show($id)
@@ -341,16 +341,13 @@ class SaleController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
-                                if ($type == 2) {
-                                    $sale_price = $sale_price;
-                                } else {
+                                
                                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                                     $offer_price = $product_details->offer_price;
                                 } else {
                                     $offer_price = $product_details->price;
                                 }
                                 $sale_price = $offer_price;
-                            }
                             } else {
                                 $sale_price = $product_details->price;
                             }

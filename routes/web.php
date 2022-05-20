@@ -148,6 +148,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Transfer
     Route::resource('transfer', TransferController::class);
+    Route::get('transfer-modal/{id}', [TransferController::class, 'transfer_modal'])->name('transfer.modal');
     Route::get('transfer-details', [TransferController::class, 'transfer_details'])->name('transfer.details');
     Route::get('transfer-towarehouse', [TransferController::class, 'transfer_towarehouse'])->name('transfer.towarehouse');
     Route::get('/get-total-quantity', [TransferController::class, 'get_total_quantity'])->name('get_total_quantity');
