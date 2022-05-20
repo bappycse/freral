@@ -154,11 +154,14 @@ Order List
                                           data-original-title="Delivery Details"><i
                                           class="fa fa-file-text-o"></i>
                                        </a>
-                             </div>
+                           </div>
                            </div>
                         </td>
                      </tr>
                      @empty
+                     <tr>
+                        <td>No Order Found!!!</td>
+                     </tr>
                      @endforelse
                   </tbody>
                </table>
