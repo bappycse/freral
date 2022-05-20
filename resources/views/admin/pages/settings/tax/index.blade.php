@@ -74,8 +74,8 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @forelse ($taxes as $tax)
+                            <tbody aria-live="polite" aria-relevant="all">
+                                @foreach ($taxes as $tax)
                                     <tr>
                                         <td class="">
                                             {{ $loop->iteration }}
@@ -110,11 +110,8 @@
                                             </div>
                                         </td>
                                     </tr>
-                                    @empty
-                                    <tr>
-                                        <td>No Data!!!!</td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
+                                
                             </tbody>
                         </table>
                         {{-- {{ $brands->links() }} --}}
