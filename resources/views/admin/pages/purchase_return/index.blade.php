@@ -64,37 +64,50 @@
                         the table as excel and pdf.</p>
                         @include('admin.alert_message')
                     <div class="table-responsive">
-                        <form action="{{ route('admin.returns.index') }}" method="GET">
-                            <table class="table table-bordered">
-                                <th style="width: 10%">
+                        <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
+                            <table class="table">
+                                <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
                                         <option value="">Select One</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
                                         <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
                                         <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
                                         <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
                                         </option>
                                     </select>
                                 </th>
-
+                                <th> </th>
                                 <th style="width: 15%">
-                                    <select name="column_name" id="column_name" class="form-control">
-                                        <option value="purchase_return_date" {{ $column_name == 'purchase_return_date' ? 'selected' : '' }}>
-                                            Return Date
-                                        </option>
-                                        <option value="order_id" {{ $column_name == 'purchase_id' ? 'selected' : '' }}>Order
-                                            Id
+                                    <select name="warehouse_id" id="warehouse_id" onchange="getProductsByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Warehouse</option>
+                                        @forelse ($warehouses as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }} > {{ ucfirst($item->name) }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
                                         </option>
                                     </select>
                                 </th>
-                                <th style="width: 20.5%">
+                                <th style="width: 15%">
+                                    <select name="supplier_id" id="supplier_id" onchange="getProductsByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Supplier</option>
+                                        @forelse ($suppliers as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $supplier_id ? 'selected' : '' }} > {{ $item->name }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
+                                    </select>
+                                </th>
+                                <th style="width: 20%">
                                     <input type="text" id="keyword" name="keyword" class="form-control"
-                                        placeholder="Return Date | Order No  " value="{{ @$keyword }}">
+                                        placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
-                                <th style="width: 10%">
-                                    <input type="submit" class="btn btn-info btn-block" value="Search">
-                                </th>
-                                <th> </th>
                             </table>
                         </form>
                         <div id="REData_wrapper" class="dataTables_wrapper form-inline" role="grid">

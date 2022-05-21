@@ -113,7 +113,7 @@
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouses as $item)
                                             <option value="{{ $item->id }}"
-                                                {{ $item->id == $warehouse_id ? 'selected' : '' }} > {{ $item->name }}
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }} > {{ ucfirst($item->name) }}
                                             </option>
                                         @empty
                                             <option value="">Data not Found!</option>

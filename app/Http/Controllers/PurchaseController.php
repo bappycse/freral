@@ -31,8 +31,8 @@ class PurchaseController extends Controller
         $keyword = $request->keyword;
         $warehouse_id = $request->warehouse_id;
         $supplier_id = $request->supplier_id;
-        $warehouses = Warehouse::orderBy('name', 'DESC')->get();
-        $suppliers = Supplier::orderBy('name', 'DESC')->get();
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
         ->with('supplier', 'warehouse')
