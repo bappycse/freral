@@ -25,10 +25,24 @@ class PurchaseController extends Controller
         $this->middleware('permission:purchase-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:purchase-delete', ['only' => ['destroy']]);
     }
-    public function index()
+    public function index(Request $request)
     {
-        $purchases = Purchase::orderBy('id', 'DESC')->with('supplier', 'warehouse')->get();
-        return view('admin.pages.purchases.index', compact('purchases'));
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+        $warehouse_id = $request->warehouse_id;
+        $supplier_id = $request->supplier_id;
+        $warehouses = Warehouse::orderBy('name', 'DESC')->get();
+        $suppliers = Supplier::orderBy('name', 'DESC')->get();
+
+        $purchases = Purchase::orderBy('id', 'DESC')
+        ->with('supplier', 'warehouse')
+        ->WithFilters($keyword,$warehouse_id,$supplier_id)
+        ->paginate($per_page)
+        ->withQueryString();
+
+        return view('admin.pages.purchases.index', compact(
+            'purchases','suppliers','warehouses','per_page','keyword','warehouse_id','supplier_id'
+        ));
     }
 
     public function create(Request $request)

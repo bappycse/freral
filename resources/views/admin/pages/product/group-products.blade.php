@@ -294,9 +294,9 @@
 
             }
         });
-        // function getProductsByFilter() {
-        //     $('#filter-form').submit();
-        // }
+        function getProductsByFilter() {
+            $('#filter-form').submit();
+        }
         function set_null() {
             document.getElementById("add_item").value = "";
         }
