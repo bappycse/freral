@@ -1012,7 +1012,7 @@
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
             grandTotal();
-
+            paidAmount();
         }
 
         function shippingCharge() {
@@ -1020,6 +1020,7 @@
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
             grandTotal();
+            paidAmount();
         }
 
         function orderDiscount() {
@@ -1027,6 +1028,7 @@
             // console.log(order_discount);
             $("#tds").html(order_discount);
             grandTotal();
+            paidAmount();
 
         }
 

@@ -1059,9 +1059,6 @@
                     // $("#discounts_amount").val(result.discount);
                     // $("#discounts").html(result.discount);
 
-                    $("#total_sales_price").html(result.sale_amount);
-                    $("#sub_total_amount").val(result.sale_amount);
-
                     // $("#paid").val(result.sale_amount);
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
@@ -1130,7 +1127,7 @@
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
             grandTotal();
-
+            paidAmount();
         }
 
         function shippingCharge() {
@@ -1138,6 +1135,7 @@
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
             grandTotal();
+            paidAmount();
         }
 
         function orderDiscount() {
@@ -1145,6 +1143,7 @@
             // console.log(order_discount);
             $("#tds").html(order_discount);
             grandTotal();
+            paidAmount();
 
         }
 
