@@ -12,7 +12,7 @@
                 $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
             }
         @endphp
-        PRS-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}
+        PRS-{{ date('Ymd', strtotime($result->purchase_date)) . '-' . $extrastr . $result->id }}
     </h4>
 </div>
 <div class="modal-body">
