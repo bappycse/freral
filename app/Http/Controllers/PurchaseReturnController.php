@@ -380,4 +380,12 @@ class PurchaseReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }
+public function purchase_return_modal(Request $request, $id){
+    $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
+        $query->with('product');
+    }, 'warehouse'])->find($request->id);
+    $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
+    return response()->json(['html' => $view]);
+}
+
 }
