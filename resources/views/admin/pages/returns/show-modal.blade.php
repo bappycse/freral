@@ -1,3 +1,6 @@
+<div class="text-center" style="margin-bottom:20px;">
+    <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+</div>
 <div class="well well-sm">
     <div class="row bold">
         <div class="col-xs-4">

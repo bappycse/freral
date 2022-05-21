@@ -124,7 +124,7 @@ class PurchaseReturnController extends Controller
 
     public function show($id)
     {
-      return  $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
+        $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
             $query->with('product');
         }, 'warehouse'])->find($id);
         return view('admin.pages.purchase_return.details', compact('purchase_return_details'));
