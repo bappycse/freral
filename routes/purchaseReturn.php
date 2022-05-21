@@ -9,7 +9,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('purchase-return', PurchaseReturnController::class);
     Route::get('purchase-return-search', [PurchaseReturnController::class, 'search_purchase_for_return'])->name('purchase_return');
     Route::get('return-purchase-details', [PurchaseReturnController::class, 'return_purchase_details'])->name('return_purchase_details');
-    // Route::resource('purchase-return-item', PurchaseReturnItemController::class);
+    Route::get('purchase-return-modal/{id}', [PurchaseReturnController::class, 'purchase_return_modal'])->name('purchasereturn.modal');
 
     Route::get('purchase-return-total-amount', [PurchaseReturnController::class, 'purchaseReturnTotalAmount'])->name('purchase.total_return');
     Route::get('purchase-return-total-amount-update', [PurchaseReturnController::class, 'return_purchase_details_updated'])->name('purchase.total_return_update');

@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Product Return List
+    Purchase Return List
 @endsection
 @section('content')
     <div class="row">
@@ -133,8 +133,10 @@
                                         @forelse ($returns_purchases as $return)
                                             <tr>
                                                 <td> {{ $loop->iteration }}</td>
-                                                <td>{{ $return->purchase_return_date }}</td>
-                                                <td>
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $return->purchase_return_date }}</td>
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     @php
                                                         $extrastr = $return->purchase_id;
                                                         if (strlen($return->purchase_id) < 6) {
@@ -142,14 +144,18 @@
                                                     } @endphp
                                                     PRS-{{ date('Ymd', strtotime($return->id)) . '-' . $extrastr . $return->id }}
                                                 </td>
-                                                <td class="">
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     @if ($return->user)
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
-                                                <td class="">{{ $return->supplier->name }}</td>
-                                                <td class="">{{ ucfirst($return->warehouse->name) }}</td>
-                                                <td class="">
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $return->supplier->name }}</td>
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ ucfirst($return->warehouse->name) }}</td>
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
@@ -192,3 +198,57 @@
             </div>
         </div>
     @endsection
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
+                </div>
+                <div class="modal-body">
+    
+                    <span id="details_content"></span>
+    
+    
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    @push('scripts')
+
+    <script>
+        function PurchaseReturnDetails(pReturntId) {
+            console.log(pReturntId);
+            $.ajax({
+                    url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
+                    type: 'GET',
+                    data: {
+                        id: pReturntId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
+    
+    </script>
+@endpush

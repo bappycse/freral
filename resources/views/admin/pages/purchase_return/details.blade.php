@@ -99,8 +99,8 @@
                 <div class="col-xs-12">
                 </div>
                 <div class="col-xs-4 pull-left">
-                    <p>Created by: Jasim Uddin </p>
-                    <p>Updated by: Jasim Uddin </p>
+                    <p>Created by: {{ Auth::user()->name }} </p>
+                    <p>Updated by: {{ Auth::user()->name }} </p>
                     <p>&nbsp;</p>
                     <hr>
                     <p>Stamp &amp; Signature</p>
