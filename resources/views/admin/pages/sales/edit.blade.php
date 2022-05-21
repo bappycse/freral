@@ -292,8 +292,8 @@
                                                         <th class="text-right">{{ $total_tax }}
                                                             <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                         </th> --}}
-                                                        <th class="text-right" id="total_sales_price">
-                                                            {{ $s_total }}
+                                                        <th class="text-right">
+                                                           <strong id="total_sales_price"> {{ $s_total }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -323,7 +323,7 @@
                                                     {{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="hidden" name="taxes_value" id="tax_value" value="">
+                                        <input type="hidden" name="taxes_value" id="tax_value" value="{{ $product_orders->taxes_value }}">
 
                                         @error('taxes_id')
                                             <div class="alert alert-danger">{{ $message }}</div>
@@ -335,8 +335,9 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
-                                            value="{{ $product_orders->shipping_charge }}" class="form-control input-tip set_null"
-                                            id="shipping_charge" onKeyUp="shippingCharge()">
+                                            value="{{ $product_orders->shipping_charge }}"
+                                            class="form-control input-tip set_null" id="shipping_charge"
+                                            onKeyUp="shippingCharge()">
 
                                     </div>
                                 </div>
@@ -344,8 +345,8 @@
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount"
-                                            value="{{ $product_orders->order_discount }}" min="0" class="form-control set_null"
-                                            onKeyUp="orderDiscount()">
+                                            value="{{ $product_orders->order_discount }}" min="0"
+                                            class="form-control set_null" onKeyUp="orderDiscount()">
 
                                     </div>
                                 </div>
@@ -872,9 +873,9 @@
                         var sub_total = total_product_price + tax_value;
                         // alert(discount_price);
                         $("#net_price_" + id + "").val(sale_price);
-                        $("#discount_" + id + "").html(discount_price);
+                        // $("#discount_" + id + "").html(discount_price);
                         $("#subTotal_" + id + "").html(sub_total);
-                        $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         update_sales_get_total_amount_quantity();
                     },
                     dataType: 'json',
@@ -893,7 +894,7 @@
                 },
                 success: function(result) {
 
-                    // alert(result.amount);
+                    // alert(result.sale_amount);
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
 
@@ -903,7 +904,9 @@
                     $("#total_sales_price").html(result.sale_amount);
                     $("#sub_total_amount").val(result.sale_amount);
 
-                    $("#paid").val(result.sale_amount);
+                    // $("#paid").val(result.sale_amount);
+                    $paid = $("#paid").val();
+                    $("#due").val(result.sale_amount - $paid);
 
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
