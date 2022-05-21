@@ -1,0 +1,170 @@
+<div class="text-center" style="margin-bottom:20px;">
+    <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+</div>
+<div class="well well-sm">
+    <div class="row bold">
+        <div class="col-xs-5">
+            <p class="bold">
+                Date: {{ $result->purchase_date }}<br>
+                Reference: {{ $result->reference_no }}<br>
+                Status: {{ $result->status }}<br>
+                Payment Status: {{ $result->payment_status }}<br> </p>
+        </div>
+        <div class="col-xs-7 text-right order_barcodes">
+            @php
+                $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+            @endphp
+
+            {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $result->id, $generator::TYPE_CODE_128) !!}
+            {!! QrCode::size(100)->generate(route('admin.purchase.show', $result->id)) !!}
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+<div class="row" style="margin-bottom:15px;">
+    <div class="col-xs-6">
+        To:
+        <h2 class="">{{ $result->supplier->company }}</h2>
+        Attn: {{ $result->supplier->name }}
+        <br> <br>
+        <p></p>Tel: {{ $result->supplier->phone }}
+        <br>Email: {{ $result->supplier->email }}
+        <br>Address: {{ $result->supplier->address }}
+    </div>
+    <div class="col-xs-6">
+        From:<br>
+        <h2 class="">{{ $result->warehouse->name }}</h2>
+        {{ $result->supplier->company }}
+        <p>{{ $result->supplier->address }},
+            {{ $result->supplier->city }},
+            {{ $result->supplier->state }},{{ $result->supplier->postal }}
+        </p><br>
+    </div>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped print-table order-table">
+
+        <thead>
+
+            <tr>
+                <th>No.</th>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Cost</th>
+                <th>Subtotal</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+            @php
+                $grand_total = null;
+            @endphp
+            @foreach ($result->purchase_items as $item)
+                <tr>
+                    <td style="text-align:center; width:40px; vertical-align:middle;">
+                        {{ $loop->iteration }}</td>
+                    <td style="vertical-align:middle;">
+                        {{ $item->product->name }} </td>
+                    <td style="width: 120px; text-align:center; vertical-align:middle;">
+                        {{ $item->quantity }}
+                    </td>
+                    <td style="text-align:right; width:120px; padding-right:10px;">
+                        {{ $item->purchase_cost }} </td>
+                    <td style="text-align:right; width:120px; padding-right:10px;">
+                        @php
+                            $sub_total = $item->quantity * $item->purchase_cost;
+                            $grand_total += $sub_total;
+                        @endphp
+                        {{ $sub_total }}
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
+                    (BDT)
+                </td>
+                <td style="text-align:right; padding-right:10px; font-weight:bold;">
+                    {{ $grand_total }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+                </td>
+                <td style="text-align:right; font-weight:bold;">
+                    @php
+                        $paid = $result->paid;
+                    @endphp
+                    {{ $paid }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="text-align:right; font-weight:bold;">Due (BDT)
+                </td>
+                <td style="text-align:right; font-weight:bold;">
+                    @php
+                        $balance = $grand_total - $paid;
+                    @endphp
+                    {{ $balance }}
+                </td>
+            </tr>
+
+        </tfoot>
+    </table>
+</div>
+<div class="row">
+    <div class="col-xs-12">
+    </div>
+
+    <div class="col-xs-5 pull-right">
+        <div class="well well-sm">
+            <p>
+            <p>Created by : {{ Auth::user()->name }} </p>
+
+            <p>Date: {{ $result->created_at }} </p>
+        </div>
+    </div>
+</div>
+<div class="buttons">
+    <div class="btn-group btn-group-justified">
+        <div class="btn-group">
+            <a href="" data-toggle="modal"
+                data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Add Payment">
+                <i class="fa fa-dollar"></i>
+                <span class="hidden-sm hidden-xs">Add Payment</span>
+            </a>
+        </div>
+        <div class="btn-group">
+            <a href="" data-toggle="modal"
+                data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+                <i class="fa fa-envelope-o"></i>
+                <span class="hidden-sm hidden-xs">Email</span>
+            </a>
+        </div>
+        <div class="btn-group">
+            <a href="" class="tip btn btn-primary" title=""
+                data-original-title="Download as PDF">
+                <i class="fa fa-download"></i>
+                <span class="hidden-sm hidden-xs">PDF</span>
+            </a>
+        </div>
+        <div class="btn-group">
+            <a href="" class="tip btn btn-warning sledit"
+                title="" data-original-title="Edit">
+                <i class="fa fa-edit"></i>
+                <span class="hidden-sm hidden-xs">Edit</span>
+            </a>
+        </div>
+        <div class="btn-group">
+            <a href="#" class="tip btn btn-danger bpo" title=""
+                data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+                data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+                <i class="fa fa-trash-o"></i>
+                <span class="hidden-sm hidden-xs">Delete</span>
+            </a>
+        </div>
+    </div>
+</div>

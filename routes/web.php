@@ -32,7 +32,7 @@ use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
-use App\Http\Controllers\TestJoinQueryController;
+use App\Http\Controllers\TaxRateController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
@@ -128,34 +128,37 @@ require __DIR__ . '/sales.php';
 
 
 // TestRoute
-Route::resource('test', TestController::class);
 Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
-    
+
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
-
+    
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-
+    
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
+
     
     // Calender
     Route::resource('calendar', CalendarController::class);
 
     // Quotation
     Route::resource('quotes', QuotationController::class);
-    
-    
+
+
     // Transfer
     Route::resource('transfer', TransferController::class);
-    Route::get('transfer-details', [TransferController::class,'transfer_details'])->name('transfer.details');
-    Route::get('transfer-towarehouse', [TransferController::class,'transfer_towarehouse'])->name('transfer.towarehouse');
+    Route::get('transfer-modal/{id}', [TransferController::class, 'transfer_modal'])->name('transfer.modal');
+    Route::get('transfer-details', [TransferController::class, 'transfer_details'])->name('transfer.details');
+    Route::get('transfer-towarehouse', [TransferController::class, 'transfer_towarehouse'])->name('transfer.towarehouse');
     Route::get('/get-total-quantity', [TransferController::class, 'get_total_quantity'])->name('get_total_quantity');
     Route::get('/transfer-cart-product-delete', [TransferController::class, 'transfer_cart_product_delete'])->name('transfer_cart_product_delete');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
 
+        
+        Route::resource('tax', TaxRateController::class);
         Route::resource('brands', BrandController::class);
         Route::resource('categories', CategoryController::class);
         Route::get('special', [CategoryController::class, 'special'])->name('special');
@@ -184,17 +187,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('system_settings', [SystemSettingController::class, 'index'])->name('system_settings');
         Route::patch('system_settings/update/{id}', [SystemSettingController::class, 'update'])->name('system_settings.update');
-        
-        Route::resource('productcolor', ProductColorController::class);
-        Route::get('productcolor-status/{id}',[ProductColorController::class, 'status'])->name('productcolor.status');
-        Route::resource('productsize', ProductSizeController::class);
-        Route::get('productsize-status/{id}',[ProductSizeController::class, 'status'])->name('productsize.status');
-        
 
+        Route::resource('productcolor', ProductColorController::class);
+        Route::get('productcolor-status/{id}', [ProductColorController::class, 'status'])->name('productcolor.status');
+        Route::resource('productsize', ProductSizeController::class);
+        Route::get('productsize-status/{id}', [ProductSizeController::class, 'status'])->name('productsize.status');
     });
 
 
-    
+
     // People
     Route::group(['prefix' => 'people'], function () {
 
@@ -213,13 +214,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     });
 
 
-   
 
     Route::resource('delivery', ProductDeliveryController::class);
-    Route::get('delivery-order', [ProductDeliveryController::class,'search_delivery'])->name('delivery.order');
+    Route::get('delivery-order', [ProductDeliveryController::class, 'search_delivery'])->name('delivery.order');
     Route::get('delivery-details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
     Route::post('status/{id}', [ProductDeliveryController::class, 'status'])->name('delivery.status');
-    
+
 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
@@ -227,16 +227,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     //Quotations
     Route::resource('quotations', QuotationController::class);
-        // return view('admin.pages.quotation.quotes');
-   
+    // return view('admin.pages.quotation.quotes');
+
     // Returns
-        Route::resource('returns', ReturnController::class);
-        Route::get('return-order', [ReturnController::class, 'search_order_for_return'])->name('product.return_order');
-        Route::get('return-order-details', [ReturnController::class, 'return_order_details'])->name('product.return_order_details');
-        Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])->name('product.total_return');
-        Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])->name('product.total_return_update');
-        Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])->name('product.total_return_delete');
-        // Frontend
+    Route::resource('returns', ReturnController::class);
+    Route::get('return-order', [ReturnController::class, 'search_order_for_return'])->name('product.return_order');
+    Route::get('return-order-details', [ReturnController::class, 'return_order_details'])->name('product.return_order_details');
+    Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])->name('product.total_return');
+    Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])->name('product.total_return_update');
+    Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])->name('product.total_return_delete');
+    // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 
         Route::resource('sliders', SliderController::class);
@@ -251,8 +251,4 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
-
-   
-
-    
 });

@@ -143,7 +143,7 @@ class PurchaseController extends Controller
         $request->session()->forget('purchase_warehouse_supplier');
 
 
-        return redirect()->back()->with('success', 'Purchase Successfully!!!');
+        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
     }
 
     public function show($id)
@@ -156,7 +156,16 @@ class PurchaseController extends Controller
         return view('admin.pages.purchases.details', compact('purchase_details'));
         // return 'opps';
     }
-
+    public function purchase_modal(Request $request, $id)
+    {
+            $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->find($request->id);
+        $view = view('admin.pages.purchases.show-modal', compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
     public function details(Request $request, $id)
     {
         $purchase_details = Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {

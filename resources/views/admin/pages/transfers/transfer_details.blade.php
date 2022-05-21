@@ -20,7 +20,7 @@
                 onclick="window.print();">
                 <i class="fa fa-print"></i> Print </button>
             <div class="text-center" style="margin-bottom:20px;">
-                <img src="http://localhost/azanwholesale/assets/uploads/logos/logo2.png" alt="Azan Wholesale">
+                <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
             </div>
             <div class="well well-sm">
                 <div class="row bold">
@@ -80,6 +80,9 @@
                                 <td style="text-align:right; width:80px; ">{{ $item->unit_quantity }}</td>
                             </tr>
                         @empty
+                        <tr>
+                            <td>No Data!!!</td>
+                        </tr>
                         @endforelse
                     </tbody>
                     <tfoot>
@@ -95,8 +98,8 @@
                 <div class="col-xs-12">
                 </div>
                 <div class="col-xs-4 pull-left">
-                    <p>Created by: Jasim Uddin </p>
-                    <p>Updated by: Jasim Uddin </p>
+                    <p>Created by: {{ Auth::user()->name }} </p>
+                    <p>Updated by: {{ Auth::user()->name }} </p>
                     <p>&nbsp;</p>
                     <hr>
                     <p>Stamp &amp; Signature</p>

@@ -6,7 +6,7 @@
 <div class="row">
     <div class="col-sm-12 col-md-12">
         <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Products</a></li><li class="active">Print Barcodes</li><li class="right_log hidden-xs">
+            <li><a href="#">Home</a></li><li><a href="#">Follow Us</a></li><li class="right_log hidden-xs">
                 Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
         </ul>
     </div>
@@ -24,12 +24,9 @@
                         <caption style="font-size: 18px"><b>{{$siteSetting->title}}</b></caption>
                         <thead>
                             <tr>
-                                <th style="min-width:30px; width: 30px; text-align: center;">
-                                    <input class="checkbox checkth" type="checkbox" name="check" />
-                                </th>
-
+                                <th>SL</th>
                                 @if ($segment == 3 || $segment == 4 || $segment == 6 || $segment == 10)
-                                    <th style="min-width:40px; width: 40px; text-align: center;">
+                                    <th>
                                         Image </th>
                                 @endif
 
@@ -53,19 +50,8 @@
                         <tbody role="alert" aria-live="polite" aria-relevant="all">
                             @foreach ($siteSettingsDetials as $siteSettingsDetial)
                                 <tr>
-                                    <div class="odd">
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false"><input
-                                                        class="checkbox multi-select input-xs" type="checkbox" name="val[]"
-                                                        value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"><ins
-                                                        class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;"></ins>
-                                                </div>
-                                            </div>
-                                        </td>
+                                    <div>
+                                        <td>{{ $loop->iteration }}</td>
                                         @if ($segment == 3 || $segment == 4 || $segment == 6 || $segment == 10)
                                             <td class="">
                                                 <div class="text-center">

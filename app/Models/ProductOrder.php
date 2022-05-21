@@ -94,9 +94,11 @@ class ProductOrder extends Model
             });
     }
 
-    public function scopeWithSaleFilters($query, $keyword, $column_name)
+    public function scopeWithSaleFilters($query, $keyword)
     {
-        if ($column_name == 'id') {
+        $result = substr($keyword, 0, 4);
+
+        if ($result == 'ORD-') {
             $lenth = strlen($keyword);
             if ($lenth == 19) {
                 $rest = str_replace('ORD-', '', $keyword);
@@ -106,11 +108,16 @@ class ProductOrder extends Model
                 $rest = substr($keyword, $remove_number);
             }
             $keyword = $rest;
-        } else {
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->where("id", $keyword);
+            });
+        }else{
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->orWhere("name", 'LIKE', "%$keyword%");
+                $query->orWhere("phone", 'LIKE', "%$keyword%");
+                $query->orWhere("reference_no", 'LIKE', "%$keyword%");
+            });
         }
-
-        return $query->when($keyword, function ($query) use ($keyword, $column_name) {
-            $query->orWhere("$column_name", 'LIKE', "%$keyword%");
-        });
+        
     }
 }

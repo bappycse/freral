@@ -65,6 +65,8 @@ class CreateProductOrdersTable extends Migration
             $table->string('shipping_time')->nullable();
             $table->decimal('shipping_charge')->nullable();
 
+            $table->decimal('order_discount')->nullable();
+
             $table->decimal('grand_total')->nullable();
             
             $table->decimal('paid')->nullable();

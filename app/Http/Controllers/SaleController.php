@@ -37,14 +37,13 @@ class SaleController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $column_name = $request->column_name;
         $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
             $query->with('customer_address');
         }])
-            ->WithSaleFilters($request->keyword, $request->column_name)
+            ->WithSaleFilters($request->keyword)
             ->paginate($per_page)
-            ->withPath('list?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
-        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword', 'column_name'));
+            ->withQueryString();
+        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword'));
     }
 
 
@@ -56,14 +55,15 @@ class SaleController extends Controller
     {
         // return $request->all();
         $total_qty = $request->quantity1;
-        $total = $request->sub_total_amount;
-        $order_discount = $request->discounts;
+        $taxes_value = ($request->sub_total_amount * $request->taxes) / 100;
+        $total = $request->sub_total_amount + $taxes_value + $request->shipping_charge;
+        $order_discount = $request->order_discount;
         $shipping = $request->shipping_charge;
-        $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
-        $grand_total = $total - $order_discount;
-        $taxes_value = ceil(($total * $tax) / 100);
-        $grand_total_2 = ceil(($grand_total * $tax) / 100 + $grand_total) + $shipping;
+        // $tax_id = $request->taxes_id;
+        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $grand_total = $total - $request->order_discount;
+        // $taxes_value = ceil(($total * $tax) / 100);
+        // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
         $customer = Customer::where('id', $customer_id)->first();
@@ -87,9 +87,9 @@ class SaleController extends Controller
                 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
                 'quantity' => $product['sale_quantity'],
-                'total_discount' => $request->discounts,
-                'tax_rate_id' => $request->tax_rate_id,
-                'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                // 'total_discount' => $request->discounts,
+                // 'tax_rate_id' => $request->tax_rate_id,
+                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
                 'product_type' => $product['product_type'],
 
@@ -133,17 +133,18 @@ class SaleController extends Controller
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $taxes_value,
+            'taxes_value' => $request->taxes_value,
 
             'reference_no' => $request->reference_no,
-            'total_amount' => $request->total_price,
-            'sub_total' => $total,
             'total_qty' => $total_qty,
-            'grand_total' => $grand_total_2,
-            'shipping_charge' => $request->shipping_charge,
-            'shipping_charge' => $request->shipping_charge,
 
-            'paid' => $request->paid,
+            'total_amount' => $request->sub_total_amount,
+            'shipping_charge' => $shipping,
+            'sub_total' => $total,
+            'order_discount' => $order_discount,
+            'grand_total' => $grand_total,
+
+            'paid' => $request->paid ? $request->paid : 0,
             'due' => $request->due,
 
             'order_status' => $request->sale_status,
@@ -185,19 +186,29 @@ class SaleController extends Controller
 
         $request->session()->forget('cart_product_list');
         $request->session()->forget('order_warehouse_customer');
-        return redirect()->back()->with('success', 'Product Sale Successfully!!!');
+        return redirect()->route('admin.sales.index')->with('success', 'Product Sale Successfully!!!');
     }
 
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        $order_detail = ProductOrder::with(['order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'area', 'district', 'warehouse'])->find($id);
 
         if ($order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
         } else {
             return view('admin.pages.sales.details', compact('order_detail'));
         }
+    }
+    public function sales_modal(Request $request, $id)
+    {
+        $result = ProductOrder::with(['order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'area', 'district', 'warehouse', 'customer'])->find($request->id);
+        $view = view('admin.pages.sales.show-modal', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     public function edit(Request $request, $id)
@@ -218,7 +229,7 @@ class SaleController extends Controller
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
 
-                $update_cart_product_list[] = array(
+            $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
                 "warehouse_id" => $item->warehouse_id,
                 "brand_id" => $item->brand_id,
@@ -319,7 +330,7 @@ class SaleController extends Controller
 
                         if ($type == 3) {
                             $sale_quantity = $request->sale_quantity;
-                            $sale_price = $request->sale_price;
+                            $sale_price = $sale_price;
                         }
 
                         if ($type != 3) {
@@ -331,12 +342,17 @@ class SaleController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
-                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
-                                    $offer_price = $product_details->offer_price;
+                                if ($type == 2) {
+                                    $sale_price = $sale_price;
                                 } else {
-                                    $offer_price = $product_details->price;
+                                    if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                        $offer_price = $product_details->offer_price;
+                                    } else {
+                                        $offer_price = $product_details->price;
+                                    }
+                                    $sale_price = $offer_price;
                                 }
-                                $sale_price = $offer_price;
+                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -420,12 +436,16 @@ class SaleController extends Controller
                         } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                             $sale_price = $product_details->tier_price_one;
                         } elseif ($product_details->offer_price > 0) {
-                            if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
-                                $offer_price = $product_details->offer_price;
+                            if ($type == 2) {
+                                $sale_price = $sale_price;
                             } else {
-                                $offer_price = $product_details->price;
+                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                    $offer_price = $product_details->offer_price;
+                                } else {
+                                    $offer_price = $product_details->price;
+                                }
+                                $sale_price = $offer_price;
                             }
-                            $sale_price = $offer_price;
                         } else {
                             $sale_price = $product_details->price;
                         }
@@ -545,7 +565,7 @@ class SaleController extends Controller
         $tax_id = $request->taxes_id;
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
 
-        $taxes_value = ceil(($sub_total * $tax) / 100);
+        $taxes_value = $request->taxes;
         $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
         $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
@@ -570,12 +590,12 @@ class SaleController extends Controller
                 'product_color_id' => $product['product_color_id'],
 
                 'unit_price' => $product['price'],
-                'unit_discount' => $product['unit_discount'],
+                // 'unit_discount' => $product['unit_discount'],
                 'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
-                'total_discount' => $request->discounts,
-                'tax_rate_id' => $request->taxes_id,
-                'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
+                // 'total_discount' => $request->discounts,
+                // 'tax_rate_id' => $request->taxes_id,
+                // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
                 'total_amount' => ($product['sale_price']) * $product['quantity'],
 
                 'customer_id' => intval($product['customer_id']),
@@ -613,7 +633,6 @@ class SaleController extends Controller
             'phone' => $customer_details ? $customer_details->phone : NULL,
             'email' => $customer_details ? $customer_details->email : NULL,
             'address' => $customer_details ? $customer_details->address : NULL,
-
             'company' => 'ABCD',
 
             'billing_name' => $customer_details ? $customer_details->name : NULL,
@@ -621,18 +640,16 @@ class SaleController extends Controller
             'billing_email' => $customer_details ? $customer_details->email : NULL,
             'billing_address' => $customer_details ? $customer_details->address : NULL,
             'billing_company' => 'ABCD',
-
-            'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $taxes_value,
-
             'reference_no' => $request->reference_no,
-            'total_amount' => $without_discount_total_amount,
-            'discounts' => $without_discount_total_amount - $sub_total,
-            'sub_total' => $sub_total,
+
+            'total_amount' => $request->sub_total_amount,
+            'tax_rate_id' => $request->taxes_id,
+            'taxes_value' => $request->taxes_value,
+            'shipping_charge' => $request->shipping_charge,
+            'sub_total' =>  $request->sub_total_amount + $request->taxes_value + $request->shipping_charge,
+            'order_discount' => $request->order_discount,
             'total_qty' => $total_qty,
-            'grand_total' => $grand_total,
-            'shipping_charge' => $request->shipping_charge,
-            'shipping_charge' => $request->shipping_charge,
+            'grand_total' => ($request->sub_total_amount + $request->taxes_value + $request->shipping_charge) - $request->order_discount,
 
             'paid' => $request->paid,
             'due' => $request->due,
@@ -678,7 +695,7 @@ class SaleController extends Controller
         }
 
         $request->session()->forget('update_cart_product_list');
-        return redirect()->back()->with('success', 'Product Sale Updated Successfully!!!');
+        return redirect('admin/sales/list')->with('success', 'Product Sale Updated Successfully!!!');
     }
 
     /**
@@ -692,10 +709,10 @@ class SaleController extends Controller
         $order = ProductOrder::with('order_items')->find($id);
         ProductOrder::destroy($id);
 
-        foreach($order->order_items  as $item){
+        foreach ($order->order_items  as $item) {
             ProductPrice::where('product_id', $item->product_id)
-            ->where('warehouse_id', $item->warehouse_id)
-            ->increment('quantity', $item->quantity);
+                ->where('warehouse_id', $item->warehouse_id)
+                ->increment('quantity', $item->quantity);
         }
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');
     }
@@ -714,7 +731,7 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
         }
         return response()->json($data);
         // return $amount;
@@ -747,6 +764,7 @@ class SaleController extends Controller
                         "cost_price" => $cart_product_list_pp[$key]['cost_price'],
                         "name" => $cart_product_list_pp[$key]['name'],
                         "price" => $cart_product_list_pp[$key]['price'],
+                        "sale_price" => $cart_product_list_pp[$key]['sale_price'],
                         "offer_price" => $cart_product_list_pp[$key]['offer_price'],
                         "quantity" => $cart_product_list_pp[$key]['quantity'],
                         "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
@@ -881,48 +899,48 @@ class SaleController extends Controller
 
         // $request->session()->forget('product_order_data');
 
-            $order_details = ProductOrder::with(['warehouse', 'order_items'])->find($id);
+        $order_details = ProductOrder::with(['warehouse', 'order_items'])->find($id);
 
 
-            foreach ($order_details->order_items as $item) {
+        foreach ($order_details->order_items as $item) {
 
 
-                $return_item_list[] = array(
-                    "product_order_id" => $id,
-                    "warehouse_id" => $item->warehouse_id,
-                    "customer_id" => $order_details->customer_id,
-                    "product_id" => $item->product_id,
+            $return_item_list[] = array(
+                "product_order_id" => $id,
+                "warehouse_id" => $item->warehouse_id,
+                "customer_id" => $order_details->customer_id,
+                "product_id" => $item->product_id,
 
-                    "product_name" => $item->product_name,
-                    "product_sku" => $item->product_sku,
-                    "product_type" => $item->product_type,
+                "product_name" => $item->product_name,
+                "product_sku" => $item->product_sku,
+                "product_type" => $item->product_type,
 
-                    "brand_id" => $item->brand_id,
-                    "product_size_id" => $item->product_size_id,
-                    "product_color_id" => $item->product_color_id,
+                "brand_id" => $item->brand_id,
+                "product_size_id" => $item->product_size_id,
+                "product_color_id" => $item->product_color_id,
 
-                    "cost_price" => $item->cost_price,
-                    "unit_price" => $item->unit_price,
-                    "unit_discount" => $item->unit_discount,
-                    "price" => $item->price,
-                    "quantity" => $item->quantity,
-                    "total_discount" => $item->total_discount,
-                    "total_amount" => $item->total_amount,
-                );
-            }
+                "cost_price" => $item->cost_price,
+                "unit_price" => $item->unit_price,
+                "unit_discount" => $item->unit_discount,
+                "price" => $item->price,
+                "quantity" => $item->quantity,
+                "total_discount" => $item->total_discount,
+                "total_amount" => $item->total_amount,
+            );
+        }
 
-            $data['warehouseId'] = $order_details->warehouse_id;
-            $data['warehouseName'] = $order_details->warehouse->name;
-            $data['customerId'] = $order_details->customer_id;
-            $data['customerName'] = $order_details->name;
+        $data['warehouseId'] = $order_details->warehouse_id;
+        $data['warehouseName'] = $order_details->warehouse->name;
+        $data['customerId'] = $order_details->customer_id;
+        $data['customerName'] = $order_details->name;
 
-            $request->session()->put('product_order_data', $return_item_list);
-            // return $order_details;
+        $request->session()->put('product_order_data', $return_item_list);
+        // return $order_details;
 
-            $order_details =  $request->session()->get('product_order_data');
+        $order_details =  $request->session()->get('product_order_data');
 
-        
+
         $billers = Auth::user();
-        return view('admin.pages.sales.retrun-sale', compact('billers','data'));
+        return view('admin.pages.sales.retrun-sale', compact('billers', 'data'));
     }
 }

@@ -8,6 +8,47 @@
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
+    <style>
+        /* product details scroll style */
+        .descripDiv {
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        /* image preview style */
+        input[type="file"] {
+            display: block;
+        }
+
+        .imageThumb {
+            max-height: 75px;
+            max-width: 75px;
+            border: 2px solid;
+            padding: 1px;
+            cursor: pointer;
+        }
+
+        .pip {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+        }
+
+        .remove {
+            display: block;
+            background: #444;
+            border: 1px solid black;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .remove:hover {
+            background: white;
+            color: black;
+        }
+
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 @endpush
 @section('content')
     <div class="box-header">
@@ -83,7 +124,8 @@
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}"
-                                        {{ $product->product_size_id == $color->id ? 'selected' : '' }}>{{ $color->name }}
+                                        {{ $product->product_size_id == $color->id ? 'selected' : '' }}>
+                                        {{ $color->name }}
                                     </option>
 
                                 @empty
@@ -96,7 +138,7 @@
                                 <option value="1" {{ $product->top_selling == '1' ? 'selected' : '' }}>Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control" type="number" min="1" value="{{ $product->stock_aleart }}"
+                            <input class="form-control set_null" type="number" min="1" value="{{ $product->stock_aleart }}"
                                 name="stock_aleart" id="stock_aleart" required>
                         </div>
 
@@ -145,7 +187,8 @@
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
-                                        {{ $product->brand_id == $brand->id ? 'selected' : '' }}>{{ $brand->brand_name }}
+                                        {{ $product->brand_id == $brand->id ? 'selected' : '' }}>
+                                        {{ $brand->brand_name }}
                                     </option>
                                 @empty
                                 @endforelse
@@ -192,7 +235,7 @@
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}"
-                                        {{ $product->manufacture_country_id == $m_country->id  ?  'selected' : '' }}>
+                                        {{ $product->manufacture_country_id == $m_country->id ? 'selected' : '' }}>
                                         {{ $m_country->name }}</option>
                                 @empty
                                 @endforelse
@@ -287,12 +330,12 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_one[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]"
                                         id="tier_quantity_one_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
 
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_one[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_one[]"
                                         id="tier_price_one_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
                                 </div>
@@ -305,23 +348,23 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_two[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]"
                                         id="tier_quantity_two_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
 
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_two[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_two[]"
                                         id="tier_price_two_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control" type="number" min="1" name="tier_quantity_three[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_three[]"
                                         id="tier_quantity_three_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
 
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control" type="number" min="1" name="tier_price_three[]"
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_three[]"
                                         id="tier_price_three_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
                                 </div>
@@ -344,7 +387,7 @@
                 @csrf
                 <input type="hidden" name="step" value="step_4">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-6 descripDiv">
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="product_created_date">Product Created Date</label>
@@ -396,16 +439,20 @@
                         <input class="form-control" type="text" name="meta_description" id="meta_description"
                             value="{{ $product->meta_description }}">
 
-                        <div class="checkbox">
-                            <label><input type="checkbox" name="hide_pos" id="hide_pos"
-                                    {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
-                                    Module</strong></label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label><input type="checkbox" name="hide_pos" id="hide_pos"
+                                        {{ $product->hide_pos == 'true' ? 'checked' : '' }}> <strong>Hide in POS
+                                        Module</strong></label>
 
+                            </div>
                         </div>
-                        <div class="checkbox">
-                            <label><input type="checkbox" name="hide_shop" id="hide_shop"
-                                    {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
-                                    Module</strong></label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label><input type="checkbox" name="hide_shop" id="hide_shop"
+                                        {{ $product->hide_shop == 'true' ? 'checked' : '' }}> <strong>Hide in Shop
+                                        Module</strong></label>
+                            </div>
                         </div>
 
                         <div class="">
@@ -413,7 +460,7 @@
                                 <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
                                     Image</a>
                             </label>
-                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png" id="image"
+                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
                                 style="visibility: hidden; position: absolute;" multiple required />
                             <span id="image_error"></span>
                         </div>
@@ -424,18 +471,21 @@
                         </div>
                         <div>
                             @forelse ($product->productImages as $item)
-                                <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
-                                    <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
-                                        style="width:50px; height:50px;">
-                                </a>
+                                <span class="pip" id="oldImage_{{ $item->id }}">
+                                    <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
+                                        <img class="imageThumb" src="{{ @App::make('url')->to('/') . $item->image }}"
+                                            alt="">
+                                    </a><br>
+                                    <span class="remove"
+                                        onclick="deleteOldImage({{ $item->id }})">Delete</span>
+                                </span>
                             @empty
 
-                                <img src="{{ asset('admin/assets/images') }}/bg2.png" alt=""
-                                    style="width:50px; height:50px;">
+                                <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png" alt="">
                             @endforelse
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-6 descripDiv">
                         <label for="method">Description</label>
                         <textarea name="description" id="description" cols="30" rows="10">{!! $product->description !!}</textarea>
                         <label for="short_description">Short Description</label>
@@ -770,46 +820,86 @@
 
         });
     </script>
-
+    
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+        $(document).ready(function() {
+            if (window.File && window.FileList && window.FileReader) {
+                $("#image").on('change', function(e) {
+                    var files = e.target.files,
+                        filesLength = files.length,
+                        image_url = e.target.result;
+                    for (var i = 0; i < this.files.length; i++) {
+                        var f = files[i]
+                        let fileBloc = $('<span/>', {
+                                class: 'file-block'
+                            }),
+                            fileName = $('<span/>', {
+                                class: 'name',
+                            });
+                        var fileReader = new FileReader();
+                        fileReader.onload = (function(e) {
+                            fileBloc.append(
+                                    `<span class="pip">
+                                    <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                    <span class="remove file-delete">Remove</span>
+                                </span>`
+                                )
+                                .append(fileName);
+                            $("#filesList > #files-names").append(fileBloc);
+                        });
+                        fileReader.readAsDataURL(f);
 
-        $("#image").on('change', function(e) {
-            for (var i = 0; i < this.files.length; i++) {
-                let fileBloc = $('<span/>', {
-                        class: 'file-block'
-                    }),
-                    fileName = $('<span/>', {
-                        class: 'name',
-                        text: this.files.item(i).name
-                    });
-                fileBloc.append('<span class="file-delete"><span>+</span></span>')
-                    .append(fileName);
-                $("#filesList > #files-names").append(fileBloc);
-            };
-            // Ajout des fichiers dans l'objet DataTransfer
-            for (let file of this.files) {
-                dt.items.add(file);
-            }
-            // Mise à jour des fichiers de l'input file après ajout
-            this.files = dt.files;
 
-            // EventListener pour le bouton de suppression créé
-            $('span.file-delete').click(function() {
-                let name = $(this).next('span.name').text();
-                // Supprimer l'affichage du nom de fichier
-                $(this).parent().remove();
-                for (let i = 0; i < dt.items.length; i++) {
-                    // Correspondance du fichier et du nom
-                    if (name === dt.items[i].getAsFile().name) {
-                        // Suppression du fichier dans l'objet DataTransfer
-                        dt.items.remove(i);
-                        continue;
+                    };
+                    // Ajout des fichiers dans l'objet DataTransfer
+                    for (let file of this.files) {
+                        dt.items.add(file);
                     }
-                }
-                // Mise à jour des fichiers de l'input file après suppression
-                document.getElementById('image').files = dt.files;
-            });
+                    // Mise à jour des fichiers de l'input file après ajout
+                    this.files = dt.files;
+
+                    // EventListener pour le bouton de suppression créé
+                    $('span.file-delete').click(function() {
+                        let name = $(this).next('span.name').text();
+                        // Supprimer l'affichage du nom de fichier
+                        $(this).parent().remove();
+                        for (let i = 0; i < dt.items.length; i++) {
+                            // Correspondance du fichier et du nom
+                            if (name === dt.items[i].getAsFile().name) {
+                                // Suppression du fichier dans l'objet DataTransfer
+                                dt.items.remove(i);
+                                continue;
+                            }
+                        }
+                        // Mise à jour des fichiers de l'input file après suppression
+                        document.getElementById('image').files = dt.files;
+                    });
+                });
+            } else {
+                alert("Your browser doesn't support to File API")
+            }
         });
+    </script>
+    <script>
+        // Delete old Image from database
+        function deleteOldImage(Id) {
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.remove.product.image') }}",
+                data: {
+                    id: Id,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(response) {
+                    alert("Image delete successfull");
+                    // console.log(response);
+                }
+            });
+            $("#oldImage_" + Id).remove();
+        }
     </script>
 @endpush

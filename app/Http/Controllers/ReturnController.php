@@ -116,7 +116,7 @@ class ReturnController extends Controller
 
         $request->session()->forget('product_order_data');
 
-        return redirect()->back()->with('success', 'Product Return Successfully!!!');
+        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
     }
 
     public function show($id)

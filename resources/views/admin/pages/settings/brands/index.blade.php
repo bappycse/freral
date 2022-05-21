@@ -115,11 +115,11 @@
                                                     data-original-title="Edit Brand"><i class="fa fa-edit"></i>
                                                 </a>
                                                 <a class="" href="#" onclick="
-                                             var result = confirm('Are you sure you want to delete this record?');
-                                             if(result){
-                                             event.preventDefault();
-                                             document.getElementById('delete-form-{{ $brand->id }}').submit();
-                                             }">
+                                            var result = confirm('Are you sure you want to delete this record?');
+                                            if(result){
+                                            event.preventDefault();
+                                            document.getElementById('delete-form-{{ $brand->id }}').submit();
+                                            }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $brand->id }}"
