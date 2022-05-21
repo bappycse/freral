@@ -126,8 +126,11 @@
                                     @forelse ($purchases as $purchase)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->purchase_date }}</td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ $purchase->purchase_date }}</td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
                                                 @php
                                                     $extrastr = $purchase->id;
                                                     if (strlen($purchase->id) < 6) {
@@ -136,9 +139,72 @@
                                                 @endphp
                                                 PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
                                             </td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->reference_no }} </td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ ucfirst($purchase->warehouse->name )}} </td>
-                                            <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ $purchase->reference_no }} </td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ ucfirst($purchase->warehouse->name) }} </td>
+                                            <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
+                                                <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
+                                                <strong>Address: </strong> {{ $purchase->supplier->address }}
+                                            </td>
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <span class="row_status label label-success">
+                                                        @if ($purchase->status == 1)
+                                                            {{ 'Pending' }}
+                                                        @else
+                                                            {{ 'Complete' }}
+                                                        @endif
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="text-right">
+                                                    <strong>{{ $purchase->total_amount }}</strong>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="text-right">
+                                                    <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
+                                                </div>
+                                            </td>
+                                            <td class="">
+                                                <div class="text-center">
+
+                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                    @forelse ($purchases as $purchase)
+                                        <tr>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ $purchase->purchase_date }}
+                                            </td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                @php
+                                                    $extrastr = $purchase->id;
+                                                    if (strlen($purchase->id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
+                                                    }
+                                                @endphp
+                                                PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
+                                            </td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ $purchase->reference_no }}
+                                            </td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ ucfirst($purchase->warehouse->name) }} </td>
+                                            <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
                                                 <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
                                                 <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
                                                 <strong>Address: </strong> {{ $purchase->supplier->address }}
@@ -250,11 +316,11 @@
                                                             <li>
                                                                 <a class="" href="#" class="po"
                                                                     title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                        }">
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                                    }">
                                                                     <i class="fa fa-trash-o">
                                                                     </i> Delete Purchase
                                                                 </a>
@@ -283,57 +349,42 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                    onclick="window.print();">
-                    <i class="fa fa-print"></i> Print </button>
-                <h4 class="modal-title" id="myModalLabel">Purchase Details</h4>
-            </div>
-            <div class="modal-body">
+        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <span id="details_content"></span>
 
-                <span id="details_content"></span>
-
-
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('.tip').tooltip();
-                    });
-                </script>
+                </div>
             </div>
         </div>
-    </div>
-</div>
-@endsection
-@push('scripts')
-    <script>
-        function purchaseDetails(purchasetId) {
-            // console.log(saletId);
-            $.ajax({
-                    url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
-                    type: 'GET',
-                    data: {
-                        id: purchasetId
-                    },
+    @endsection
+    @push('scripts')
+        <script>
+            function getProductsByFilter() {
+                $('#filter-form').submit();
+            }
 
-                })
+            function purchaseDetails(purchasetId) {
+                // console.log(saletId);
+                $.ajax({
+                        url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
+                        type: 'GET',
+                        data: {
+                            id: purchasetId
+                        },
 
-                .done(function(data) {
+                    })
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
+                    .done(function(data) {
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-    </script>
-@endpush
+                        $("#details_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
+        </script>
+    @endpush

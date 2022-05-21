@@ -107,10 +107,10 @@
                                 <td style="width: 100px; text-align:center; vertical-align:middle;">
                                     {{ $item->quantity }}</td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
-                                    {{ $item->cost_price }} </td>
+                                    {{ $item->price }} </td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                     @php
-                                        $sub_total = $item->quantity * $item->cost_price;
+                                        $sub_total = $item->quantity * $item->price;
                                         $grand_total += $sub_total;
                                     @endphp
                                     {{ $sub_total }}
@@ -130,10 +130,8 @@
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                             <td style="text-align:right; padding-right:10px;">
-                                <small>({{ $result->discounts }})
-                                </small>
                                 @php
-                                    $unit_discount = $result->discounts;
+                                    $unit_discount = $result->order_discount;
                                 @endphp
                                 {{ $unit_discount }}
                             </td>
@@ -161,7 +159,7 @@
                             </td>
                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                 @php
-                                    $total = $grand_total + $tax - $unit_discount;
+                                    $total = ($grand_total + $tax + $shipping) - $unit_discount;
                                 @endphp
                                 {{ $total }}
 

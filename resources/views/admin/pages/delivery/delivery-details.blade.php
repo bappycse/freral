@@ -73,7 +73,7 @@
                             <th>No.</th>
                             <th>Name</th>
                             <th>Quantity</th>
-                            <th style="padding-right:20px;">Unit Price</th>
+                            <th style="padding-right:20px;">Sale Price</th>
                             <th style="padding-right:20px;">Subtotal</th>
                         </tr>
 
@@ -95,10 +95,10 @@
                                 <td style="width: 100px; text-align:center; vertical-align:middle;">
                                     {{ $item->quantity }}</td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
-                                    {{ $item->cost_price }} </td>
+                                    {{ $item->price }} </td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                     @php
-                                        $sub_total = $item->quantity * $item->cost_price;
+                                        $sub_total = $item->quantity * $item->price;
                                         $grand_total += $sub_total;
                                     @endphp
                                     {{ $sub_total }}
@@ -110,19 +110,14 @@
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;">Total (BDT)
                             </td>
-                            <td style="text-align:right; padding-right:10px;">{{ $grand_total }}</td>
+                            <td style="text-align:right; padding-right:10px;">{{ $result->total_amount }}</td>
                         </tr>
 
 
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                             <td style="text-align:right; padding-right:10px;">
-                                <small>({{ $result->discounts }})
-                                </small>
-                                @php
-                                    $unit_discount = $result->discounts;
-                                @endphp
-                                {{ $unit_discount }}
+                                <strong> - &nbsp;</strong>{{ $result->order_discount }}
                             </td>
                         </tr>
                         <tr>
@@ -137,20 +132,14 @@
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
                             <td style="text-align:right; padding-right:10px;">
-                                @php
-                                    $shipping = $result->shipping_charge;
-                                @endphp
-                                {{ $shipping }}
+                                {{  $result->shipping_charge}}
                             </td>
                         </tr>
                         <tr>
                             <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
                             </td>
                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                                @php
-                                    $total = $grand_total + $tax - $unit_discount;
-                                @endphp
-                                {{ $total }}
+                                {{ $result->grand_total }}
 
                             </td>
                         </tr>
@@ -158,16 +147,13 @@
                             <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
                             </td>
                             <td style="text-align:right; font-weight:bold;">
-                                @php
-                                    $paid = $result->paid;
-                                @endphp
-                                {{ $paid }}
+                                {{ $result->paid }}
                             </td>
                         </tr>
                         <tr>
                             <td colspan="4" style="text-align:right; font-weight:bold;">Balance (BDT)
                             </td>
-                            <td style="text-align:right; font-weight:bold;">{{ $total - $paid }}</td>
+                            <td style="text-align:right; font-weight:bold;">{{ $result->grand_total - $result->paid }}</td>
                         </tr>
 
                     </tfoot>
