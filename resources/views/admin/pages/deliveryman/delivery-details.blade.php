@@ -11,13 +11,12 @@
 
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <span>Customer Information</span>
                         <h2 class="">
                             {{$result->customer ? $result->customer->name : '' }}
                         </h2>
 
-                        {{-- {{ $result->area->name }} <br>
-                        {{ $result->district->district_name }} <br> --}}
+                        {{-- {{ $result->area }} <br> --}}
+                        {{-- {{ $result->district->district_name }} <br> --}}
 
                         @if ($result->country) 
                         {{ $result->country->name }} 
@@ -29,23 +28,26 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div class="col-xs-4">
-                            <div class="col-xs-2"><i class=""></i></div>
-                           
+                <div class="col-xs-4 border-right">
+
+                    <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
+                    <div class="col-xs-10">
+                        @if ($result->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class=""></h2>
-                                   
+                                    <h2 class="">{{ $result->warehouse->name }}</h2>
+                                    {!! $result->warehouse->address !!}
                                     <br>
                                 </div>
-                          
-                            <div class="clearfix"></div>
-                        </div>
+                            @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
 
                 <div class="col-xs-4 border-left">
                     <div class="col-xs-2"><i class="fa fa-3x fas fa-truck padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <span>Order Number: </span>
-                         <h2 class="">  
+                        {{-- <span>Order Number: </span> --}}
+                            <h2 class="">  
                             @php
                             $extrastr = $result->id;
                             
