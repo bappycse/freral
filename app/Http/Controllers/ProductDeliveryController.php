@@ -82,7 +82,7 @@ class ProductDeliveryController extends Controller
     {
 
         $result = ProductOrder::with([
-            'customer', 'order_items', 'product_delivery'
+            'customer', 'order_items' , 'warehouse','product_delivery'
             => function ($query) {
                 $query->with('user');
             }

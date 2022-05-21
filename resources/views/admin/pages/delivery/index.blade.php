@@ -72,7 +72,7 @@
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed dataTable"
                             aria-describedby="DOData_info">
                             <thead>
-                                <tr role="row">
+                                <tr>
                                     <th> SL </th>
                                     <th> Date </th>
                                     <th> Product Order </th>
@@ -83,15 +83,17 @@
                                     <th> Actions </th>
                                 </tr>
                             </thead>
-                            <tfoot class="dtFilter">
+                            <tfoot>
                             </tfoot>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @forelse ($delivery as $item)
                                     {{-- {{ $item }} --}}
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $item->product_order->order_date }}</td>
-                                        <td class="text-center">
+                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">{{ $item->product_order->order_date }}</td>
+                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">
                                             @php
                                                 $extrastr = $item->product_order_id;
                                                 if (strlen($item->product_order_id) < 6) {
@@ -100,7 +102,8 @@
                                             @endphp
                                             ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                         </td>
-                                        <td class="">{{ $item->user->name }}</td>
+                                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                        data-toggle="modal" data-target="#modalDeliveryDetails">{{ $item->user->name }}</td>
                                         
                                     <td class="">
                                     <div class="text-center">
@@ -166,13 +169,20 @@
                                                     </a>
                                                 </li>
                                                 <li>
-                                                <a href="#" class="po"
-                                                    title="<b>Delete Delivery</b>"
-                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanwholesale/admin/sales/delete_delivery/1'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                    rel="popover">
-                                                    <i class="fa fa-trash-o"> </i> 
-                                                    Delete Delivery
-                                                </a>
+                                                    <a class="" href="#" onclick="
+                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                    if(result){
+                                                    event.preventDefault();
+                                                    document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                    }">
+                                                <i class="fa fa-trash-o"></i>
+                                                Delete Delivery
+                                            </a>
+                                            {{-- <form method="POST" id="delete-form-{{ $item->id }}"
+                                                action="{{ route('admin.blogs.destroy', [$item->id]) }}">
+                                                {{ csrf_field() }}
+                                                <input type="hidden" name="_method" value="DELETE">
+                                            </form> --}}
                                                 </li>
                                             </ul>
                                         </div>

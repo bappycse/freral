@@ -10,6 +10,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::resource('products', ProductController::class);
     Route::resource('group-products', GroupProductController::class);
+    Route::get('group-products-modal/{id}', [GroupProductController::class, 'group_products_modal'])->name('group.modal');
     Route::post('/product/receive', [ProductController::class, 'receiveData'])->name('product.receive');
     Route::post('/group-product/receive', [GroupProductController::class, 'receiveData'])->name('group-product.receive');
     Route::get('/product/getsubcate', [ProductController::class, 'getSubCategories'])->name('product.getsubcate');
@@ -17,10 +18,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/print_barcodes', [ProductController::class, 'print_barcodes'])->name('product.print_barcodes');
     Route::get('/filtered-products', [ProductController::class, 'byFilter'])->name('product.filter');
     Route::get('/get-single-products', [GroupProductController::class, 'getSingleProducts'])->name('single.products');
+    Route::post('/remove-product-image', [ProductController::class, 'remove_product_image'])->name('remove.product.image');
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])->name('product.all_details');
 
     Route::get('/product-sales-pdf/{id}', [ProductController::class, 'sales_pdf_by_product'])->name('product.sales_pdf');
+    Route::get('/product/publish/{id}', [ProductController::class, 'productPublish'])->name('product.publish');
+    Route::get('/product/unpublish/{id}', [ProductController::class, 'productUnPublish'])->name('product.unpublish');
 
 
     Route::group(['prefix' => 'product'], function () {

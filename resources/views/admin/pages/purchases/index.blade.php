@@ -124,8 +124,8 @@
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @forelse ($purchases as $purchase)
                                         <tr>
-                                            <td class="text-center">{{ $purchase->purchase_date }}</td>
-                                            <td class="text-center">
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->purchase_date }}</td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
                                                 @php
                                                     $extrastr = $purchase->id;
                                                     if (strlen($purchase->id) < 6) {
@@ -134,9 +134,9 @@
                                                 @endphp
                                                 PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
                                             </td>
-                                            <td class="text-center">{{ $purchase->reference_no }} </td>
-                                            <td class="text-center">{{ ucfirst($purchase->warehouse->name )}} </td>
-                                            <td class="">
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->reference_no }} </td>
+                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ ucfirst($purchase->warehouse->name )}} </td>
+                                            <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
                                                 <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
                                                 <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
                                                 <strong>Address: </strong> {{ $purchase->supplier->address }}
@@ -282,8 +282,56 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                    onclick="window.print();">
+                    <i class="fa fa-print"></i> Print </button>
+                <h4 class="modal-title" id="myModalLabel">Purchase Details</h4>
+            </div>
+            <div class="modal-body">
+
+                <span id="details_content"></span>
+
+
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 @push('scripts')
     <script>
+        function purchaseDetails(purchasetId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
+                    type: 'GET',
+                    data: {
+                        id: purchasetId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
     </script>
 @endpush

@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\ProductImage;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
@@ -128,7 +129,8 @@ class ProductController extends Controller
                 $data['product_availability_id'] = $request->product_availability_id;
                 $data['stock_avilability'] = $request->stock_avilability;
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
-                $data['cost_price'] = $request->cost_price;
+                $data['cost_price'] = $request->cost_price != NULL ? $request->cost_price : 0;
+                $data['status'] = $request->cost_price == 0 ? 0 : 1;
 
                 if ($request->category_id) {
 
@@ -154,6 +156,7 @@ class ProductController extends Controller
                 $pp = [];
                 $warehouses = Warehouse::all();
                 foreach ($warehouses as $key => $value) {
+
                     $price = [
                         'warehouse_id' => $value->id,
                         'price' => $request->price[$key],
@@ -306,6 +309,7 @@ class ProductController extends Controller
             'meta_title',
             'meta_keyword',
             'meta_description',
+            'status',
 
         ]);
 
@@ -448,15 +452,15 @@ class ProductController extends Controller
             $path3 = 'product/thumb-';
             $path4 = 'product/thumb2-';
 
-            if ($product_model->productImages) {
-                foreach ($product_model->productImages as $olditem) {
+            // if ($product_model->productImages) {
+            //     foreach ($product_model->productImages as $olditem) {
 
-                    Storage::delete('public' . $olditem->image);
-                    Storage::delete('public' . $olditem->large_image);
-                    Storage::delete('public' . $olditem->image_thumb);
-                    Storage::delete('public' . $olditem->image_thumb2);
-                }
-            }
+            //         Storage::delete('public' . $olditem->image);
+            //         Storage::delete('public' . $olditem->large_image);
+            //         Storage::delete('public' . $olditem->image_thumb);
+            //         Storage::delete('public' . $olditem->image_thumb2);
+            //     }
+            // }
 
             $product_img = [];
             foreach ($file['img'] as $key => $value) {
@@ -548,7 +552,7 @@ class ProductController extends Controller
 
         if ($data['images'] != []) {
 
-            $product_model->productImages()->forcedelete();
+            // $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
         }
 
@@ -568,6 +572,30 @@ class ProductController extends Controller
 
         return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
+    public function remove_product_image(Request $request)
+    {
+        if ($request->ajax()) {
+            $productImage = ProductImage::find($request->id);
+
+            Storage::delete('public' . $productImage->image);
+            Storage::delete('public' . $productImage->large_image);
+            Storage::delete('public' . $productImage->image_thumb);
+            Storage::delete('public' . $productImage->image_thumb2);
+
+            $productImage->forcedelete();
+            return response()->json($productImage);
+        }
+    }
+    public function productPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function productUnPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
 
     public function import_csv()
     {
@@ -580,6 +608,7 @@ class ProductController extends Controller
         $search_result = $request->term;
 
         $products = Product::select("id", "name")
+            ->where('status', 1)
             ->where('name', 'LIKE', "%$search_result%")
             ->orWhere('sku', 'LIKE', "%$search_result%")
             ->get();
@@ -639,6 +668,7 @@ class ProductController extends Controller
                     "product_type" => $product_details->product_type,
                     "cost_price" => $product_details->cost_price,
                     "price" => $product_details->price,
+                    "sale_price" => $product_details->price,
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
@@ -670,12 +700,18 @@ class ProductController extends Controller
                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
                                 $sale_price = $product_details->tier_price_one;
                             } elseif ($product_details->offer_price > 0) {
-                                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
-                                    $offer_price = $product_details->offer_price;
+                                if ($type == 2) {
+                                    $sale_price = $sale_price;
                                 } else {
-                                    $offer_price = $product_details->price;
+                                    if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                        $offer_price = $product_details->offer_price;
+                                    } else {
+                                        $offer_price = $product_details->price;
+                                    }
+                                    $sale_price = $offer_price;
                                 }
-                                $sale_price = $offer_price;
+                                
+                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -692,6 +728,7 @@ class ProductController extends Controller
                             "cost_price" => $product_details->cost_price,
                             "name" => $product_details->name,
                             "price" => $product_details->price,
+                            "sale_price" => $sale_price,
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
@@ -716,6 +753,7 @@ class ProductController extends Controller
                             "cost_price" => $value['cost_price'],
                             "name" => $value['name'],
                             "price" => $value['price'],
+                            "sale_price" => $value['sale_price'],
                             "offer_price" => $value['offer_price'],
                             "quantity" => $value['quantity'],
                             "sale_quantity" => $value['sale_quantity'],
@@ -745,6 +783,7 @@ class ProductController extends Controller
                         "product_color_id" => $product_details->product_color_id,
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
+                        "sale_price" => $product_details->price,
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
@@ -809,6 +848,7 @@ class ProductController extends Controller
                     "cost_price" => $product_details->cost_price,
                     "name" => $product_details->name,
                     "price" => $product_details->price,
+                    "sale_price" => $request->sale_price,
                     "offer_price" =>  $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
@@ -848,6 +888,7 @@ class ProductController extends Controller
                             "cost_price" => $product_details->cost_price,
                             "name" => $product_details->name,
                             "price" => $product_details->price,
+                            "sale_price" => $request->sale_price,
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
@@ -873,6 +914,7 @@ class ProductController extends Controller
                             "cost_price" => $cart_product_list_pp[$key]['cost_price'],
                             "name" => $cart_product_list_pp[$key]['name'],
                             "price" => $cart_product_list_pp[$key]['price'],
+                            "sale_price" => $request->sale_price,
                             "offer_price" => $cart_product_list_pp[$key]['offer_price'],
                             "quantity" => $cart_product_list_pp[$key]['quantity'],
                             "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
@@ -902,6 +944,7 @@ class ProductController extends Controller
                         "product_color_id" => $product_details->product_color_id,
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
+                        "sale_price" => $request->sale_price,
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
@@ -936,7 +979,7 @@ class ProductController extends Controller
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
-                $query->with(['warehouse']);
+                $query->with(['warehouse', 'customer', 'user']);
             }])
             ->where('product_id', $id)->get();
 

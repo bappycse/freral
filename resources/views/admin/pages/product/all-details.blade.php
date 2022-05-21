@@ -1060,10 +1060,14 @@
                                                     <tr role="row">
                                                         <th>SL</th>
                                                         <th> Date </th>
+                                                        <th> Reference No </th>
+                                                        <th> Biller </th>
+                                                        <th> Customer </th>
                                                         <th> Order Id </th>
                                                         <th> Quantity </th>
                                                         <th> Price </th>
                                                         <th> Grand Total </th>
+                                                        <th>Payment Status</th>
                                                     </tr>
                                                 </thead>
 
@@ -1071,8 +1075,11 @@
                                                     @forelse ($data['sales'] as $item)
                                                         <tr class="" id="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">
+                                                            <td class="text-center" onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->order_date }}</td>
+                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ $item->order->reference_no }}</td>
+                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{$item->order->user ? $item->order->user->name : '' }}</td>
+                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{  $item->order->customer ? $item->order->customer->name : ''}}</td>
                                                             <td class="text-center">
                                                                 @php
                                                                     $extrastr = $item->order->id;
@@ -1083,12 +1090,19 @@
                                                                     href="{{ route('admin.sales.view', $item->order->id) }}">
                                                                     ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                                                 </a>
-                                                            <td class="text-center">
+                                                            <td class="text-center"  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
                                                                 {{ (float) $item->quantity, 5, '.', '' }}</td>
-                                                            <td class="text-center">{{ $item->price }}</td>
-                                                            <td class="">
+                                                            <td class="text-center"  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ $item->price }}</td>
+                                                            <td class=""  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
+                                                            </td>
+                                                            <td>
+                                                                @if($item->order->payment_status == 1) 
+                                                                <div class="text-center"><span class="row_status label label-danger">Due</span></div>
+                                                                @elseif($item->order->payment_status ==2)
+                                                                <div class="text-center"><span class="row_status label label-success">Paid</span></div>
+                                                                @endif
                                                             </td>
                                                         </tr>
 
@@ -1498,7 +1512,33 @@
             </div>
 
         </div>
+        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Product Details</h4>
+                </div>
+                <div class="modal-body">
 
+                    <span id="details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
         <script type="text/javascript">
             $(document).ready(function() {
                 $("#pdf").click(function(event) {
@@ -1631,6 +1671,28 @@
                     data: {
                         id: customerId,
 
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function productDetails(productId) {
+            // console.log(productId);
+            $.ajax({
+                    url: '{{ URL::route('admin.products.show', 'productId') }}',
+                    type: 'GET',
+                    data: {
+                        id: productId
                     },
 
                 })

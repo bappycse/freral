@@ -38,13 +38,13 @@ class CustomerController extends Controller
     //     return Response::json($districts);
     // }
 
- 
+
     public function create()
     {
         //
     }
 
-   
+
     public function store(Request $request, Customer $customer)
     {
         $this->validate($request, [
@@ -86,7 +86,7 @@ class CustomerController extends Controller
         return redirect()->route('admin.customers.index')->with('success', 'Customer Added Successfully');
     }
 
-   
+
     public function show(Request $request, $id)
     {
         $result = Customer::find($request->id);
@@ -94,7 +94,7 @@ class CustomerController extends Controller
         return response()->json(['html' => $view]);
     }
 
-   
+
     public function edit(request $request)
     {
         if ($request->ajax()) {
@@ -107,7 +107,7 @@ class CustomerController extends Controller
         }
     }
 
-   
+
     public function update(Request $request, $id)
     {
         $this->validate($request, [
@@ -160,13 +160,14 @@ class CustomerController extends Controller
     }
 
     public function getAllDetails($id)
-    {   $data['customer'] = Customer::find($id);
+    {
+        $data['customer'] = Customer::find($id);
         $data['total_amount'] = ProductOrder::sum('total_amount');
         $data['paid'] = ProductOrder::sum('paid');
         $data['total_sales'] = ProductOrder::count('customer_id');
         $data['total_return'] = ProductReturn::count('customer_id');
-        $data['sales'] = ProductOrder::where('customer_id',$id)->with('order_items','user','customer')->get();
-        $data['return'] = ProductReturn::where('customer_id',$id)->with('product_return_item','warehouse','customer','user')->get();
+        $data['sales'] = ProductOrder::where('customer_id', $id)->with('order_items', 'user', 'customer')->get();
+        $data['return'] = ProductReturn::where('customer_id', $id)->with('product_return_item', 'warehouse', 'customer', 'user')->get();
         return view('admin.pages.people.customer.all-details', compact('data'));
     }
 

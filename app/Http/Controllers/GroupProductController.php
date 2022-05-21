@@ -240,6 +240,24 @@ class GroupProductController extends Controller
             $data['images'] = $product_img;
         }
 
+        $sProductId =  $data['product_id'][0]['product_id'];
+        if ($data['brand_id'] == '' || $data['brand_id'] == NULL) {
+            $singleProduct = Product::find($sProductId);
+            $data['brand_id'] = $singleProduct->brand_id;
+            // Log::info( $data['brand_id']);
+        }
+        if (empty($data['categories'])) {
+            $cc = [];
+            $singleProduct = Product::with('categories')->find($sProductId);
+            foreach ($singleProduct->categories as $key => $value) {
+                $category = [
+                    'category_id' => $value->id,
+                ];
+                array_push($cc, $category);
+            }
+            $data['categories'] = $cc;
+        }
+
         // Log::info($data);
 
         $product = Arr::only($data, [
@@ -533,6 +551,31 @@ class GroupProductController extends Controller
             ->withFilters($request->keyword)
             ->where('product_type', 1)->get();
         $view = view('admin.pages.product.single-products-for-group', compact('singleProducts'))->render();
+        return response()->json(['html' => $view]);
+    }
+    public function group_products_modal(Request $request, $id){
+        
+        $data['product_details'] = Product::with([
+            'productImages',
+            'categories' => function ($q) {
+                $q->with('parent');
+            },
+            'brand',
+            'productColor',
+            'productSize',
+            'unit',
+            'groupProducts' => function ($q) {
+                $q->with(['product' => function ($q) {
+                    $q->with('brand', 'productPrices');
+                }]);
+            }
+        ])->find($request->id);
+        $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->min('price');
+        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->max('price');
+        $view = view('admin.pages.product.show-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }
 }

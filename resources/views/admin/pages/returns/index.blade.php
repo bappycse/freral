@@ -62,7 +62,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     <div class="table-responsive">
                         <form action="{{ route('admin.returns.index') }}" method="GET">
                             <table class="table table-bordered">
@@ -103,6 +103,7 @@
                                 <table class="table table-bordered table-hover table-striped dataTable">
                                     <thead>
                                         <tr role="row">
+                                            <th>Sl</th>
                                             <th>Date</th>
                                             <th>Order No</th>
                                             <th>Biller</th>
@@ -117,31 +118,23 @@
                                     </thead>
                                     <tfoot>
                                         <tr class="active">
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-
-                                            </th>
-                                            <th rowspan="1" colspan="1">
-                                                <div class="text-right"></div>
-                                            </th>
                                             <th></th>
                                             <th></th>
                                             <th></th>
-                                            <th style="width:80px; text-align:center;" rowspan="1" colspan="1">Actions</th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th style="width:80px; text-align:center;">Actions</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
 
                                         @forelse ($returns as $return)
                                             <tr class="oreturn_link" id="246">
+                                                <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $return->return_date }}</td>
                                                 <td>
                                                     @php
@@ -174,11 +167,11 @@
                                                         </a>
                                                         <a href="#" class="tip" title=""
                                                             data-original-title="Delete Return" onclick="
-                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                            if(result){
-                                                                            event.preventDefault();
-                                                                            document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                            }">
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                    }">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $return->id }}"

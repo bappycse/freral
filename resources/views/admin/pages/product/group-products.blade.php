@@ -122,19 +122,17 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td class=""><a
-                                                href="{{ route('admin.group-products.show', $product->id) }}">
-                                                {{ $product->sku }} </a></td>
-                                        <td class=""><a
-                                                href="{{ route('admin.group-products.show', $product->id) }}">
-                                                {{ $product->name }}</a></td>
-                                        <td class=""><a
-                                                href="{{ route('admin.group-products.show', $product->id) }}">
-                                                {{ $product->brand ? $product->brand->brand_name : '' }}</a></td>
+                                        <td class="" onClick="groupProductDetails({{ $product->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                                {{ $product->sku }} </td>
+                                        <td class="">
+                                                {{ $product->name }}</td>
+                                        <td class="">
+                                                {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">
                                             @forelse ($product->categories as $item)
-                                                <a href="{{ route('admin.group-products.show', $product->id) }}"> <span
-                                                        class="label label-info">{{ $item->name }}</span> </a>
+                                                <span
+                                                        class="label label-info">{{ $item->name }}</span> 
                                             @empty
                                             @endforelse
                                         </td>
@@ -189,4 +187,63 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                    onclick="window.print();">
+                    <i class="fa fa-print"></i> Print </button>
+                <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
+            </div>
+            <div class="modal-body">
+
+                <span id="details_content"></span>
+
+
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
+@push('scripts')
+
+    <script>
+        function groupProductDetails(gProductId) {
+            console.log(gProductId);
+            $.ajax({
+                    url: '{{ URL::route('admin.group.modal', 'gProductId') }}',
+                    type: 'GET',
+                    data: {
+                        id: gProductId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
+    </script>
+@endpush
