@@ -44,9 +44,9 @@ class GroupProductController extends Controller
         }])
             ->orderBy('id', 'DESC')
             ->where('product_type', 2)
-            ->withFilters($request->keyword)
+            ->withFilters($keyword)
             ->paginate($per_page)
-            ->withPath('group-products?keyword=' . $request->keyword);
+            ->withQueryString();
         return view('admin.pages.product.group-products', compact('products', 'per_page', 'keyword'));
     }
 

@@ -356,12 +356,11 @@
         function getProductsByFilter() {
             $('#filter-form').submit();
         }
-        function aleartCostPrice() {
-            alert("Please Update Cost Price");
-        }
-
         function set_null() {
             document.getElementById("add_item").value = "";
+        }
+        function aleartCostPrice() {
+            alert("Please Update Cost Price");
         }
     </script>
 @endpush
