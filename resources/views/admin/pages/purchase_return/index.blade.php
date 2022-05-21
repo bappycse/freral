@@ -210,7 +210,7 @@
                 </div>
             </div>
         </div>
-    @endsection
+    {{-- Start Modal --}}
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -238,6 +238,8 @@
             </div>
         </div>
     </div>
+    {{-- End Modal --}}
+    @endsection
     @push('scripts')
 
     <script>
