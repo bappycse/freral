@@ -61,28 +61,26 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <form action="{{ route('admin.group-products.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
 
-                            <table class="table table-bordered">
+                            <table class="table">
                                 <tr>
-                                    <th style="width: 10%">
-                                        <select class="form-control" name="per_page" id="per_page">
+                                    <th style="width: 255px">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
                                             <option value="">Per Page</option>
                                             <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                            <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
                                             <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
                                             <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
                                         </select>
                                     </th>
-                                    <th style="width: 20%">
-                                        <input type="text" class="form-control" id="keyword" name="keyword"
-                                            value="{{ @$keyword }}" placeholder="Search by Name or SKU">
-                                    </th>
-                                    <th style="width: 10%">
-                                        <input type="submit" class="btn btn-info btn-block" value="Search">
-                                    </th>
-
                                     <th></th>
+                                    <th style="width: 300px">
+                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
+                                            class="form-control ui-autocomplete-input" placeholder="Search"
+                                            autocomplete="on">
+                                    </th>
                                 </tr>
                             </table>
 
@@ -122,17 +120,16 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        <td class="" onClick="groupProductDetails({{ $product->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
-                                                {{ $product->sku }} </td>
+                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $product->sku }} </td>
                                         <td class="">
-                                                {{ $product->name }}</td>
+                                            {{ $product->name }}</td>
                                         <td class="">
-                                                {{ $product->brand ? $product->brand->brand_name : '' }}</td>
+                                            {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="">
                                             @forelse ($product->categories as $item)
-                                                <span
-                                                        class="label label-info">{{ $item->name }}</span> 
+                                                <span class="label label-info">{{ $item->name }}</span>
                                             @empty
                                             @endforelse
                                         </td>
@@ -146,7 +143,7 @@
                                                 
                                             @endphp
                                             <strong> {{ $data['min_price'] }} </strong> -
-                                            <strong>{{  $data['max_price'] }}</strong>
+                                            <strong>{{ $data['max_price'] }}</strong>
                                         </td>
 
                                         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
@@ -161,11 +158,11 @@
                                                             class="fa fa-edit"></i>
                                                     </a>
                                                     <a class="" href="#" onclick="
-                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                }">
+                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                    if(result){
+                                                                    event.preventDefault();
+                                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                    }">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
                                                     <form method="POST" id="delete-form-{{ $product->id }}"
@@ -188,35 +185,34 @@
         </div>
     </div>
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                    onclick="window.print();">
-                    <i class="fa fa-print"></i> Print </button>
-                <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
-            </div>
-            <div class="modal-body">
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
+                </div>
+                <div class="modal-body">
 
-                <span id="details_content"></span>
+                    <span id="details_content"></span>
 
 
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('.tip').tooltip();
-                    });
-                </script>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 @push('scripts')
-
     <script>
         function groupProductDetails(gProductId) {
             console.log(gProductId);
@@ -245,5 +241,64 @@
             });
 
         });
+
+        $("#keyword").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //
+            },
+            select: function(event, ui) {
+                var keyword = ui.item.value;
+                $('#keyword').val(keyword);
+                $('#filter-form').submit();
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.products.index') }}',
+                //     data: {
+                //         keyword: keyword
+                //     },
+                //     success: function(response) {
+                //         $('#tbody').html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
+        });
+        // function getProductsByFilter() {
+        //     $('#filter-form').submit();
+        // }
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
     </script>
 @endpush
