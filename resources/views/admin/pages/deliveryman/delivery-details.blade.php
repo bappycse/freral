@@ -11,13 +11,12 @@
 
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <span>Customer Information</span>
                         <h2 class="">
                             {{$result->customer ? $result->customer->name : '' }}
                         </h2>
 
-                        {{-- {{ $result->area->name }} <br>
-                        {{ $result->district->district_name }} <br> --}}
+                        {{-- {{ $result->area }} <br> --}}
+                        {{-- {{ $result->district->district_name }} <br> --}}
 
                         @if ($result->country) 
                         {{ $result->country->name }} 
@@ -29,23 +28,26 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div class="col-xs-4">
-                            <div class="col-xs-2"><i class=""></i></div>
-                           
+                <div class="col-xs-4 border-right">
+
+                    <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
+                    <div class="col-xs-10">
+                        @if ($result->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class=""></h2>
-                                   
+                                    <h2 class="">{{ $result->warehouse->name }}</h2>
+                                    {!! $result->warehouse->address !!}
                                     <br>
                                 </div>
-                          
-                            <div class="clearfix"></div>
-                        </div>
+                            @endif
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
 
                 <div class="col-xs-4 border-left">
                     <div class="col-xs-2"><i class="fa fa-3x fas fa-truck padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <span>Order Number: </span>
-                         <h2 class="">  
+                        {{-- <span>Order Number: </span> --}}
+                            <h2 class="">  
                             @php
                             $extrastr = $result->id;
                             
@@ -105,10 +107,10 @@
                                 <td style="width: 100px; text-align:center; vertical-align:middle;">
                                     {{ $item->quantity }}</td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
-                                    {{ $item->cost_price }} </td>
+                                    {{ $item->price }} </td>
                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                     @php
-                                        $sub_total = $item->quantity * $item->cost_price;
+                                        $sub_total = $item->quantity * $item->price;
                                         $grand_total += $sub_total;
                                     @endphp
                                     {{ $sub_total }}
@@ -128,10 +130,8 @@
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                             <td style="text-align:right; padding-right:10px;">
-                                <small>({{ $result->discounts }})
-                                </small>
                                 @php
-                                    $unit_discount = $result->discounts;
+                                    $unit_discount = $result->order_discount;
                                 @endphp
                                 {{ $unit_discount }}
                             </td>
@@ -159,7 +159,7 @@
                             </td>
                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                 @php
-                                    $total = $grand_total + $tax - $unit_discount;
+                                    $total = ($grand_total + $tax + $shipping) - $unit_discount;
                                 @endphp
                                 {{ $total }}
 
