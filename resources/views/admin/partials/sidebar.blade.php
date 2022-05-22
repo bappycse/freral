@@ -75,7 +75,8 @@
                 <a class="dropmenu" href="#"> <i class="fa fa-star"></i> <span class="text">
                         Purchases </span> <span class="chevron closed"></span> </a>
                 <ul
-                    style="{{ request()->is('admin/purchase*') || request()->is('admin/people') ? 'display: block' : 'display: none' }}">
+                    style="{{ request()->is('admin/purchase') || request()->is('admin/purchase/create')  || request()->is('admin/people/supplier-payment') ? 'display: block' : 'display: none' }}">
+                    
                     <li id="purchases_index" class="{{ request()->is('admin/purchase') ? 'active' : '' }}">
                         <a class="submenu" href="{{ route('admin.purchase.index') }}"> <i
                                 class="fa fa-list-ul"></i> <span class="text"> List Purchases</span> </a>
