@@ -371,7 +371,7 @@
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" id="taxes_id" class="form-control input-tip select"
-                                            onChange="taxCalculation()">
+                                            onChange="calculateTaxShippingDiscount()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}">
@@ -389,8 +389,9 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="text" name="shipping_charge" value="0" class="form-control input-tip"
-                                            id="shipping_charge" onKeyUp="shippingCharge()" onClick="shippingNull()">
+                                        <input type="text" name="shipping_charge" value="0"
+                                            class="form-control input-tip " id="shipping_charge"
+                                            onKeyUp="calculateTaxShippingDiscount()" onclick="shippingNull()">
 
                                     </div>
                                 </div>
@@ -398,7 +399,7 @@
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount" value="0" min="0"
-                                            class="form-control" onKeyUp="orderDiscount()" onClick="orderDiscountNull()">
+                                            class="form-control" onKeyUp="calculateTaxShippingDiscount()" onclick="orderDiscountNull()">
 
                                     </div>
                                 </div>
@@ -453,7 +454,7 @@
                                             <option value="1">Pending</option>
                                             <option value="5">Delivered</option>
                                         </select>
-                                        
+
                                     </div>
                                 </div>
 
@@ -1065,7 +1066,7 @@
                     $("#gtotal").html(result.sale_amount);
 
 
-
+                    calculateTaxShippingDiscount();
 
                 },
                 dataType: 'json',
@@ -1119,7 +1120,36 @@
 
         }
 
-        function taxCalculation() {
+        // function taxCalculation() {
+        //     var tax_rate = parseInt($("#taxes_id option:selected").text());
+        //     // console.log(tax_rate);
+        //     var sale_amount = $("#sub_total_amount").val();
+        //     // console.log(sale_amount);
+        //     var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+        //     $("#ttax2").html(total_tax);
+        //     $("#tax_value").val(total_tax);
+        //     grandTotal();
+        //     paidAmount();
+        // }
+
+        // function shippingCharge() {
+        //     var shipping_charge = $("#shipping_charge").val();
+        //     // console.log(shipping_charge);
+        //     $("#tship").html(shipping_charge);
+        //     grandTotal();
+        //     paidAmount();
+        // }
+
+        // function orderDiscount() {
+        //     var order_discount = $("#order_discount").val();
+        //     // console.log(order_discount);
+        //     $("#tds").html(order_discount);
+        //     grandTotal();
+        //     paidAmount();
+
+        // }
+
+        function calculateTaxShippingDiscount() {
             var tax_rate = parseInt($("#taxes_id option:selected").text());
             // console.log(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
@@ -1127,22 +1157,15 @@
             var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
-            grandTotal();
-            paidAmount();
-        }
 
-        function shippingCharge() {
             var shipping_charge = $("#shipping_charge").val();
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
-            grandTotal();
-            paidAmount();
-        }
 
-        function orderDiscount() {
             var order_discount = $("#order_discount").val();
             // console.log(order_discount);
             $("#tds").html(order_discount);
+
             grandTotal();
             paidAmount();
 

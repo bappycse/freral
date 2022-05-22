@@ -162,8 +162,12 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($purchases as $purchase)
                                     <tr>
-                                        <td class="">
-                                            {{ $loop->iteration }}
+                                        <td>
+                                            @php
+                                                $i = $purchases->perPage() * ($purchases->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
                                         </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">

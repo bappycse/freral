@@ -106,7 +106,11 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            {{ $loop->iteration }}
+                                            @php
+                                                $i = $products->perPage() * ($products->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -172,11 +176,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                        }">
+                                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                                            if(result){
+                                                                            event.preventDefault();
+                                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                            }">
                                                                 <i class="fa fa-trash-o"></i>Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"

@@ -120,8 +120,14 @@
                                         <tbody>
 
                                              @forelse ($returns as $return)
-                                                <tr class="oreturn_link" id="246">
-                                                    <td>{{ $loop->iteration }}</td>
+                                                <tr>
+                                                    <td>
+                                                        @php
+                                                            $i = $returns->perPage() * ($returns->currentPage() - 1);
+                                                        @endphp
+                                                        {{-- {{ $i }} --}}
+                                                        {{ $loop->iteration + $i }}
+                                                    </td>
                                                     <td onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         {{ $return->return_date }}</td>

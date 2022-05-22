@@ -338,7 +338,7 @@
                                         <input type="text" name="shipping_charge"
                                             value="{{ $product_orders->shipping_charge }}"
                                             class="form-control input-tip set_null" id="shipping_charge"
-                                            onKeyUp="shippingCharge()">
+                                            onKeyUp="calculateTaxShippingDiscount()">
 
                                     </div>
                                 </div>
@@ -347,7 +347,7 @@
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount"
                                             value="{{ $product_orders->order_discount }}" min="0"
-                                            class="form-control set_null" onKeyUp="orderDiscount()">
+                                            class="form-control set_null" onKeyUp="calculateTaxShippingDiscount()">
 
                                     </div>
                                 </div>
@@ -355,7 +355,7 @@
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
                                         <input type="text" name="paid" value="{{ $product_orders->paid }}"
-                                            class="form-control input-tip set_null" id="paid" onKeyup="paidAmount()">
+                                            class="form-control input-tip" id="paid" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
@@ -914,6 +914,7 @@
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
 
+                    calculateTaxShippingDiscount();
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -1005,35 +1006,56 @@
 
         }
 
-        function taxCalculation() {
+        // function taxCalculation() {
+        //     var tax_rate = parseInt($("#taxes_id option:selected").text());
+        //     //    alert(tax_rate);
+        //     var sale_amount = $("#sub_total_amount").val();
+        //     // console.log(sale_amount);
+        //     var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+        //     $("#ttax2").html(total_tax);
+        //     $("#tax_value").val(total_tax);
+        //     grandTotal();
+        //     paidAmount();
+        // }
+
+        // function shippingCharge() {
+        //     var shipping_charge = $("#shipping_charge").val();
+        //     // console.log(shipping_charge);
+        //     $("#tship").html(shipping_charge);
+        //     grandTotal();
+        //     paidAmount();
+        // }
+
+        // function orderDiscount() {
+        //     var order_discount = $("#order_discount").val();
+        //     // console.log(order_discount);
+        //     $("#tds").html(order_discount);
+        //     grandTotal();
+        //     paidAmount();
+
+        // }
+
+        function calculateTaxShippingDiscount() {
             var tax_rate = parseInt($("#taxes_id option:selected").text());
-            //    alert(tax_rate);
+            // console.log(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
             // console.log(sale_amount);
             var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
-            grandTotal();
-            paidAmount();
-        }
 
-        function shippingCharge() {
             var shipping_charge = $("#shipping_charge").val();
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
-            grandTotal();
-            paidAmount();
-        }
 
-        function orderDiscount() {
             var order_discount = $("#order_discount").val();
             // console.log(order_discount);
             $("#tds").html(order_discount);
+
             grandTotal();
             paidAmount();
 
         }
-
         function shippingNull() {
             document.getElementById("shipping_charge").value = "";
         }

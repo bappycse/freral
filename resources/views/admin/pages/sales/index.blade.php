@@ -122,8 +122,14 @@
                             </thead>
                             <tbody id="tbody">
                                 @forelse ($orders as $item)
-                                    <tr class="invoice_link renull" id="6456" data-return-id="null">
-                                        <td>{{ $loop->iteration }}</td>
+                                    <tr>
+                                        <td>
+                                            @php
+                                                $i = $orders->perPage() * ($orders->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
+                                        </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             @php
