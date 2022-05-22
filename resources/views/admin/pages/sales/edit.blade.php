@@ -87,7 +87,7 @@
                                                             value="{{ $product_orders->name }}">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
-                                                                data-toggle="modal" data-target="#modalCustomerADD"
+                                                                data-toggle="modal" data-target="#modalCustomerEditForm"
                                                                 tabindex="-1">
                                                                 <i class="fa fa-pencil" id="addIcon"
                                                                     style="font-size: 1.2em;">
@@ -506,7 +506,7 @@
                 </div>
             </div>
             {{-- Start Edit Modal --}}
-            <div class="modal fade" id="modalCustomerADD">
+            <div class="modal fade" id="modalCustomerEditForm">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -527,12 +527,6 @@
                             <div class="modal-body mx-3 col-md-6">
 
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Type</label>
-                                    <select name="" id="type" class="form-control">
-                                        <option>{{ $product_orders->customer_type }}</option>
-                                    </select>
-                                </div>
-                                <div class="md-form mb-4">
                                     <label for="company">Company</label>
                                     <input type="text" id="company" value="{{ $product_orders->company }}" name="company"
                                         class="form-control validate">
@@ -551,11 +545,6 @@
                                     <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" value="{{ $product_orders->phone }}"
                                         class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="password">Password</label>
-                                    <input type="password" name="password" id="password" value="12345"
-                                        class="form-control validate" value="12345">
                                 </div>
 
                             </div>
@@ -596,11 +585,7 @@
                                     </span>
                                     <span id="area"></span>
                                 </div>
-                                <div class="md-form mb-4">
-                                    <label for="country">Country</label>
-                                    <input type="text" name="country" class="form-control validate" value="Bangladesh"
-                                        readonly>
-                                </div>
+                               
                             </div>
                             <div class="modal-footer">
 
@@ -1005,35 +990,6 @@
             // console.log('order_discount '+ order_discount);
 
         }
-
-        // function taxCalculation() {
-        //     var tax_rate = parseInt($("#taxes_id option:selected").text());
-        //     //    alert(tax_rate);
-        //     var sale_amount = $("#sub_total_amount").val();
-        //     // console.log(sale_amount);
-        //     var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
-        //     $("#ttax2").html(total_tax);
-        //     $("#tax_value").val(total_tax);
-        //     grandTotal();
-        //     paidAmount();
-        // }
-
-        // function shippingCharge() {
-        //     var shipping_charge = $("#shipping_charge").val();
-        //     // console.log(shipping_charge);
-        //     $("#tship").html(shipping_charge);
-        //     grandTotal();
-        //     paidAmount();
-        // }
-
-        // function orderDiscount() {
-        //     var order_discount = $("#order_discount").val();
-        //     // console.log(order_discount);
-        //     $("#tds").html(order_discount);
-        //     grandTotal();
-        //     paidAmount();
-
-        // }
 
         function calculateTaxShippingDiscount() {
             var tax_rate = parseInt($("#taxes_id option:selected").text());

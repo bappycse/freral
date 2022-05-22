@@ -46,7 +46,6 @@ class SaleController extends Controller
         return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword'));
     }
 
-
     public function create()
     {
     }

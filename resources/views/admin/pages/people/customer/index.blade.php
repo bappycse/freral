@@ -101,7 +101,7 @@
                                                         class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.customer.details',$customer->id) }}">
+                                                        <a href="{{ route('admin.customer.details', $customer->id) }}">
                                                             <i class="fa fa-file"></i> Customer Details
                                                         </a>
                                                     </li>
@@ -115,11 +115,11 @@
 
                                                     <li>
                                                         <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $customer->id }}').submit();
-                                                            }">
+                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                if(result){
+                                                                event.preventDefault();
+                                                                document.getElementById('delete-form-{{ $customer->id }}').submit();
+                                                                }">
                                                             <i class="fa fa-trash-o"></i> Delete Customer
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $customer->id }}"
@@ -162,38 +162,24 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="md-form mb-4">
-                                    <label for="">Customer Group</label>
-                                    <select name="" id="type" class="form-control">
-                                        <option value="retailer">Gold</option>
-                                        <option value="wholesaler">Sliver</option>
-                                        <option value="shop">Platinum</option>
-                                    </select>
-                                </div>
+
                                 <div class="md-form mb-4">
                                     <label for="">Company</label>
                                     <input type="text" id="" name="" class="form-control validate" placeholder="Company">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label for="name">Name</label> <span style="color:red">*</span>
+                                    <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         placeholder="Name" required>
                                 </div>
-                                {{-- <div class="md-form mb-4">
-                                    <label for="">Vat Number</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
+
                                 <div class="md-form mb-4">
-                                    <label for="">GST Number</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div> --}}
-                                <div class="md-form mb-4">
-                                    <label for="email">Email Address</label> <span style="color:red">*</span>
+                                    <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         placeholder="Email" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label for="phone">Phone</label> <span style="color:red">*</span>
+                                    <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         placeholder="Phone" required>
                                 </div>
@@ -205,45 +191,25 @@
 
                             </div>
                             <div class="col-md-6">
-                                {{-- <div class="md-form mb-4">
-                                    <label for="type">Price Group</label>
-                                    <select name="type" id="type" class="form-control">
-                                        <option value="retailer">Retailer</option>
-                                        <option value="wholesaler">Wholesaler</option>
-                                        <option value="shop">Shop</option>
-                                    </select>
-                                </div> --}}
-                                <div class="md-form mb-4">
-                                    <label for="country">Country</label>
-                                    <input type="text" name="country" class="form-control validate" value="Bangladesh"
-                                        readonly>
-                                </div>
 
                                 <div class="md-form mb-4">
-                                    <label for="address">Address</label> <span style="color:red">*</span>
+                                    <label for="address">Address</label>
                                     <input type="text" name="address" id="address" Class="form-control validate"
                                         placeholder="Address" required>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label for="divison">Divison</label> <span style="color:red">*</span>
-                                    <select class="form-control" name="divisons" id="divison_id" onChange="getDistrict()">
-                                        <option value="">Select Divison</option>
-                                        @foreach ($divisons as $item)
-                                            <option value="{{ $item->id }}">{{ $item->division_name }}</option>
+                                    <label for="district_id">District</label>
+                                    <select class="form-control" name="district_id" id="district_id" onChange="getArea()"
+                                        required>
+                                        <option value="">Select District</option>
+                                        @foreach ($districts as $item)
+                                            <option value="{{ $item->id }}">{{ $item->district_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
+
                                 <div class="md-form mb-4">
-                                    <label for="district_id">District</label> <span style="color:red">*</span>
-                                    <span id="dist">
-                                        <select class="form-control">
-                                            <option value="">Select District </option>
-                                        </select>
-                                    </span>
-                                    <span id="district"></span>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="state">Area</label> <span style="color:red">*</span>
+                                    <label for="state">Area</label>
                                     <span id="ar">
                                         <select class="form-control">
                                             <option value="">Select Area</option>
@@ -278,7 +244,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -327,35 +293,35 @@
 
         });
 
-        function getDistrict() {
-            var division_id = $('#divison_id').val();
-            // console.log(division_id); 
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.people.getDistrict') }}",
-                data: {
-                    division_id
-                },
-                dataType: "json",
-                success: function(response) {
-                    console.log(response.districts);
-                    var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
-                        <option value="">Selecet District</option>`;
-                    $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.district_name}</option>`;
-                        // console.log(value);
-                    });
-                    ht += `</select>`;
-                    $('#dist').hide();
-                    $('#district').html(ht);
+        // function getDistrict() {
+        //     var division_id = $('#divison_id').val();
+        //     // console.log(division_id); 
+        //     $.ajax({
+        //         type: "get",
+        //         url: "{{ route('admin.people.getDistrict') }}",
+        //         data: {
+        //             division_id
+        //         },
+        //         dataType: "json",
+        //         success: function(response) {
+        //             console.log(response.districts);
+        //             var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
+    //                 <option value="">Selecet District</option>`;
+        //             $.each(response.districts, function(key, value) {
+        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
+        //                 // console.log(value);
+        //             });
+        //             ht += `</select>`;
+        //             $('#dist').hide();
+        //             $('#district').html(ht);
 
-                }
-            });
-        }
+        //         }
+        //     });
+        // }
 
         function getArea() {
             var district_id = $('#district_id').val();
-            console.log(district_id);
+            // console.log(district_id);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getArea') }}",
@@ -364,8 +330,8 @@
                 },
                 dataType: "json",
                 success: function(response) {
-                    console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" >`;
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" required>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         console.log(value);
@@ -378,36 +344,36 @@
             });
         }
 
-        function getDistrictModal() {
-            var division_id = $('#divison_id_modal').val();
-            // console.log(division_id_modal); 
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.people.getDistrict') }}",
-                data: {
-                    division_id
-                },
-                dataType: "json",
-                success: function(response) {
-                    console.log(response.districts);
-                    var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
-                        <option value="">Selecet District</option>`;
-                    $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.district_name}</option>`;
-                        // console.log(value);
-                    });
-                    ht += `</select>`;
-                    $('#dist_modal').hide();
-                    $('#district_modal').html(ht);
+        // function getDistrictModal() {
+        //     var division_id = $('#divison_id_modal').val();
+        //     // console.log(division_id_modal); 
+        //     $.ajax({
+        //         type: "get",
+        //         url: "{{ route('admin.people.getDistrict') }}",
+        //         data: {
+        //             division_id
+        //         },
+        //         dataType: "json",
+        //         success: function(response) {
+        //             console.log(response.districts);
+        //             var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
+    //                 <option value="">Selecet District</option>`;
+        //             $.each(response.districts, function(key, value) {
+        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
+        //                 // console.log(value);
+        //             });
+        //             ht += `</select>`;
+        //             $('#dist_modal').hide();
+        //             $('#district_modal').html(ht);
 
-                }
-            });
-        }
+        //         }
+        //     });
+        // }
 
 
         function getAreaModal() {
-            var district_id = $('#district_id_modal').val();
-            console.log(district_id_modal);
+            var district_id = $('#edit_district_id').val();
+            // console.log(district_id_modal);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getArea') }}",
@@ -416,9 +382,9 @@
                 },
                 dataType: "json",
                 success: function(response) {
-                    console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" >
-                    <option value="">Selecet District</option>`;
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="edit_area_id" required>
+                    <option value="">Selecet Area</option>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         console.log(value);
