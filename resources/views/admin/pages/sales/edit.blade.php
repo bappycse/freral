@@ -382,25 +382,31 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term"
-                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title=""
-                                            data-original-title="Please type the number of days (integer) only">
+                                        <select name="payment_term" required="required"
+                                            class="form-control input-tip select">
+                                            <option value=""> ==== Select One ==== </option>
+                                            <option value="Cash on Delivery">Cash on Delivery</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Online Payment">Online Payment</option>
+                                        </select>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="sale_status">Sale Status</label>
+                                        <label for="order_status">Sale Status</label>
 
-                                        <select name="sale_status" required="required"
+                                        <select name="order_status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="1">Pending</option>
-                                            <option value="2">Completed</option>
+                                            <option value="0" {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel</option>
+                                            <option value="1" {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending</option>
+                                            <option value="2" {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm</option>
+                                            <option value="3" {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold</option>
+                                            <option value="4" {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped</option>
+                                            <option value="5" {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered</option>
+                                            <option value="6" {{ $product_orders->order_status == '6' ? 'selected' : '' }}>Partial-Delivered</option>
                                         </select>
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a value</small>
+                                        
                                     </div>
                                 </div>
 
@@ -414,10 +420,6 @@
                                             <option value="4">Paid</option>
                                         </select>
 
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>

@@ -86,7 +86,7 @@
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
                                         <option value="">Select One</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
+                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
                                         <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
                                         <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
                                         <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
