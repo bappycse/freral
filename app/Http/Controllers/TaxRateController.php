@@ -27,7 +27,6 @@ class TaxRateController extends Controller
         'name' => $request->name,
         'code' => $request->code,
         'rate' => $request->rate,
-        'type' => $request->type,
         'status' => 1,
     ];
     TaxRate::create($taxData);
@@ -59,7 +58,6 @@ class TaxRateController extends Controller
             'name' => $request->name,
             'code' => $request->code,
             'rate' => $request->rate,
-            'type' => $request->type,
         ];
 
         // return $taxData;

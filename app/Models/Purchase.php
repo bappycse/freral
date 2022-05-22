@@ -49,4 +49,34 @@ class Purchase extends Model
     {
         return $this->hasOne(PurchaseReturn::class);
     }
+
+    public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
+    {
+        $result = substr($keyword, 0, 4);
+
+        if ($result == 'PRS-') {
+            $lenth = strlen($keyword);
+            if ($lenth == 19) {
+                $rest = str_replace('PRS-', '', $keyword);
+                $rest = substr($rest, 9);
+            } else {
+                $remove_number = $lenth - 7;
+                $rest = substr($keyword, $remove_number);
+            }
+            $keyword = $rest;
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->where("id", $keyword);
+            });
+        }else{
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->orWhere("purchase_date", 'LIKE', "%$keyword%");
+                $query->orWhere("reference_no", 'LIKE', "%$keyword%");
+            })->when($warehouse_id, function ($query) use ($warehouse_id) {
+                $query->where("warehouse_id", 'LIKE', "%$warehouse_id%");
+            })->when($supplier_id, function ($query) use ($supplier_id) {
+                $query->where("supplier_id", 'LIKE', "%$supplier_id%");
+            });
+        }
+        
+    }
 }

@@ -281,7 +281,8 @@
                                                         <th colspan="2">Total</th>
                                                         <th class="text-center"></th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right" id="total_sales_qty">{{ $qty }}
+                                                        <th class="">&nbsp;&nbsp;&nbsp;
+                                                            <strong id="total_sales_qty">{{ $qty }}</strong>
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
@@ -292,8 +293,8 @@
                                                         <th class="text-right">{{ $total_tax }}
                                                             <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                         </th> --}}
-                                                        <th class="text-right" id="total_sales_price">
-                                                            {{ $s_total }}
+                                                        <th class="text-right">
+                                                           <strong id="total_sales_price"> {{ $s_total }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -323,7 +324,7 @@
                                                     {{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="hidden" name="taxes_value" id="tax_value" value="">
+                                        <input type="hidden" name="taxes_value" id="tax_value" value="{{ $product_orders->taxes_value }}">
 
                                         @error('taxes_id')
                                             <div class="alert alert-danger">{{ $message }}</div>
@@ -335,8 +336,9 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
-                                            value="{{ $product_orders->shipping_charge }}" class="form-control input-tip set_null"
-                                            id="shipping_charge" onKeyUp="shippingCharge()">
+                                            value="{{ $product_orders->shipping_charge }}"
+                                            class="form-control input-tip set_null" id="shipping_charge"
+                                            onKeyUp="shippingCharge()">
 
                                     </div>
                                 </div>
@@ -344,8 +346,8 @@
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount"
-                                            value="{{ $product_orders->order_discount }}" min="0" class="form-control set_null"
-                                            onKeyUp="orderDiscount()">
+                                            value="{{ $product_orders->order_discount }}" min="0"
+                                            class="form-control set_null" onKeyUp="orderDiscount()">
 
                                     </div>
                                 </div>
@@ -380,25 +382,31 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term"
-                                            value="{{ $product_orders->payment_term }}" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title=""
-                                            data-original-title="Please type the number of days (integer) only">
+                                        <select name="payment_term" required="required"
+                                            class="form-control input-tip select">
+                                            <option value=""> ==== Select One ==== </option>
+                                            <option value="Cash on Delivery">Cash on Delivery</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Online Payment">Online Payment</option>
+                                        </select>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="sale_status">Sale Status</label>
+                                        <label for="order_status">Sale Status</label>
 
-                                        <select name="sale_status" required="required"
+                                        <select name="order_status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="1">Pending</option>
-                                            <option value="2">Completed</option>
+                                            <option value="0" {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel</option>
+                                            <option value="1" {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending</option>
+                                            <option value="2" {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm</option>
+                                            <option value="3" {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold</option>
+                                            <option value="4" {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped</option>
+                                            <option value="5" {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered</option>
+                                            <option value="6" {{ $product_orders->order_status == '6' ? 'selected' : '' }}>Partial-Delivered</option>
                                         </select>
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a value</small>
+                                        
                                     </div>
                                 </div>
 
@@ -412,10 +420,6 @@
                                             <option value="4">Paid</option>
                                         </select>
 
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
@@ -872,9 +876,9 @@
                         var sub_total = total_product_price + tax_value;
                         // alert(discount_price);
                         $("#net_price_" + id + "").val(sale_price);
-                        $("#discount_" + id + "").html(discount_price);
+                        // $("#discount_" + id + "").html(discount_price);
                         $("#subTotal_" + id + "").html(sub_total);
-                        $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         update_sales_get_total_amount_quantity();
                     },
                     dataType: 'json',
@@ -893,7 +897,7 @@
                 },
                 success: function(result) {
 
-                    // alert(result.amount);
+                    // alert(result.sale_amount);
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
 
@@ -903,7 +907,9 @@
                     $("#total_sales_price").html(result.sale_amount);
                     $("#sub_total_amount").val(result.sale_amount);
 
-                    $("#paid").val(result.sale_amount);
+                    // $("#paid").val(result.sale_amount);
+                    $paid = $("#paid").val();
+                    $("#due").val(result.sale_amount - $paid);
 
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
@@ -1008,7 +1014,7 @@
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
             grandTotal();
-
+            paidAmount();
         }
 
         function shippingCharge() {
@@ -1016,6 +1022,7 @@
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
             grandTotal();
+            paidAmount();
         }
 
         function orderDiscount() {
@@ -1023,6 +1030,7 @@
             // console.log(order_discount);
             $("#tds").html(order_discount);
             grandTotal();
+            paidAmount();
 
         }
 

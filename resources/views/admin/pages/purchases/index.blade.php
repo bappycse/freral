@@ -94,224 +94,269 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <div id="POData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                            <table id="example"
-                                class="table table-bordered table-hover table-striped reports-table dataTable">
-                                <thead>
-                                    <tr class="active" role="row">
-                                        <th> Date </th>
-                                        <th> ID </th>
-                                        <th> Reference No </th>
-                                        <th> Warehouse </th>
-                                        <th> Supplier </th>
-                                        <th> Purchase Status </th>
-                                        <th> Grand Total </th>
-                                        <th> Paid </th>
-                                        <th> Due </th>
-                                        <th> Payment Status </th>
-                                        <th style="min-width: 30px; width: 12px; text-align: center;"
-                                            class="sorting_disabled" role="columnheader" rowspan="1" colspan="1"
-                                            aria-label="">
-                                            <i class="fa fa-chain">
-                                            </i>
-                                        </th>
-                                        <th style="width: 50px;" class="sorting_disabled" role="columnheader" rowspan="1"
-                                            colspan="1" aria-label="Actions">Actions
-                                        </th>
-                                    </tr>
-                                </thead>
+                        <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
+                            <table class="table">
+                                <th style="width: 15%">
+                                    <select name="per_page" id="per_page" class="form-control">
+                                        <option value="">Select One</option>
+                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>5</option>
+                                        <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
+                                        <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                        <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
+                                        </option>
+                                    </select>
+                                </th>
+                                <th> </th>
+                                <th style="width: 15%">
+                                    <select name="warehouse_id" id="warehouse_id" onchange="getProductsByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Warehouse</option>
+                                        @forelse ($warehouses as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }}>
+                                                {{ ucfirst($item->name) }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
+                                        </option>
+                                    </select>
+                                </th>
+                                <th style="width: 15%">
+                                    <select name="supplier_id" id="supplier_id" onchange="getProductsByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Supplier</option>
+                                        @forelse ($suppliers as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $supplier_id ? 'selected' : '' }}> {{ $item->name }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
+                                    </select>
+                                </th>
+                                <th style="width: 20%">
+                                    <input type="text" id="keyword" name="keyword" class="form-control"
+                                        placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
+                                </th>
+                            </table>
+                        </form>
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
+                            <thead>
+                                <tr class="active">
+                                    <th style="width: 30px; text-align: center;">Sl</th>
+                                    <th> Date </th>
+                                    <th> ID </th>
+                                    <th> Reference No </th>
+                                    <th> Warehouse </th>
+                                    <th> Supplier </th>
+                                    <th> Purchase Status </th>
+                                    <th> Grand Total </th>
+                                    <th> Paid </th>
+                                    <th> Due </th>
+                                    <th> Payment Status </th>
+                                    <th style="width: 50px;">Actions </th>
+                                </tr>
+                            </thead>
 
-                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                    @forelse ($purchases as $purchase)
-                                        <tr>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->purchase_date }}</td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
-                                                @php
-                                                    $extrastr = $purchase->id;
-                                                    if (strlen($purchase->id) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
-                                                    }
-                                                @endphp
-                                                PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
-                                            </td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ $purchase->reference_no }} </td>
-                                            <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">{{ ucfirst($purchase->warehouse->name )}} </td>
-                                            <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal" data-target="#modalDetails">
-                                                <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
-                                                <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
-                                                <strong>Address: </strong> {{ $purchase->supplier->address }}
-                                            </td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <span class="row_status label label-success">
-                                                        @if ($purchase->status == 1)
-                                                            {{ 'Pending' }}
-                                                        @else
-                                                            {{ 'Complete' }}
-                                                        @endif
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                                <div class="text-right">
-                                                    <strong>{{ $purchase->total_amount }}</strong>
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                                <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                                <div class="text-right">
-                                                    <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                                <div class="text-center">
-
-                                                    @if ($purchase->payment_status == 1)
-                                                        <span
-                                                            class="payment_status label label-success">{{ 'Paid' }}</span>
-                                                    @elseif($purchase->payment_status == 2)
-                                                        <span
-                                                            class="payment_status label label-warning">{{ 'Partial' }}</span>
+                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                @forelse ($purchases as $purchase)
+                                    <tr>
+                                        <td class="">
+                                            {{ $loop->iteration }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $purchase->purchase_date }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @php
+                                                $extrastr = $purchase->id;
+                                                if (strlen($purchase->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
+                                                }
+                                            @endphp
+                                            PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $purchase->reference_no }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ ucfirst($purchase->warehouse->name) }} </td>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            <strong>Company: </strong> {{ $purchase->supplier->company }} <br>
+                                            <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
+                                            <strong>Address: </strong> {{ $purchase->supplier->address }}
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <span class="row_status label label-success">
+                                                    @if ($purchase->status == 1)
+                                                        {{ 'Pending' }}
                                                     @else
-                                                        <span
-                                                            class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                        {{ 'Complete' }}
                                                     @endif
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->total_amount }}</strong>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
 
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                            </td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <div class="btn-group text-left">
-                                                        <button type="button"
-                                                            class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                            data-toggle="dropdown">Actions
-                                                            <span class="caret">
-                                                            </span>
-                                                        </button>
-                                                        <ul class="dropdown-menu pull-right" role="menu">
-                                                            <li>
+                                                @if ($purchase->payment_status == 1)
+                                                    <span
+                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                @elseif($purchase->payment_status == 2)
+                                                    <span
+                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                @else
+                                                    <span
+                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                @endif
+
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <div class="btn-group text-left">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions
+                                                        <span class="caret">
+                                                        </span>
+                                                    </button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            <a href="{{ route('admin.purchase.show', $purchase->id) }}">
+                                                                <i class="fa fa-file-text-o">
+                                                                </i> Purchase Details
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
+                                                                <i class="fa fa-edit">
+                                                                </i> Edit Purchase
+                                                            </a>
+                                                        </li>
+                                                        {{-- <li>
+                                                            <a href="" data-toggle="modal" data-target="#myModal">
+                                                                <i class="fa fa-money">
+                                                                </i> View Payments
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="" data-toggle="modal" data-target="#myModal">
+                                                                <i class="fa fa-money">
+                                                                </i> Add Payment
+                                                            </a>
+                                                        </li> --}}
+
+                                                        <li>
+                                                            <a
+                                                                href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
+                                                                <i class="fa fa-file-pdf-o">
+                                                                </i> Download as PDF
+                                                            </a>
+                                                        </li>
+                                                        {{-- <li>
+                                                            <a href="" data-toggle="modal" data-target="#myModal">
+                                                                <i class="fa fa-envelope">
+                                                                </i> Email Purchase
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="">
+                                                                <i class="fa fa-print">
+                                                                </i> Print Barcodes
+                                                            </a>
+                                                        </li> --}}
+                                                        <li>
+                                                            @php
+                                                                $puchase_return_id = \App\Models\PurchaseReturn::find($purchase->id);
+                                                            @endphp
+                                                            @if ($puchase_return_id)
                                                                 <a
-                                                                    href="{{ route('admin.purchase.show', $purchase->id) }}">
-                                                                    <i class="fa fa-file-text-o">
-                                                                    </i> Purchase Details
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="" data-toggle="modal" data-target="#myModal">
-                                                                    <i class="fa fa-money">
-                                                                    </i> View Payments
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="" data-toggle="modal" data-target="#myModal">
-                                                                    <i class="fa fa-money">
-                                                                    </i> Add Payment
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a
-                                                                    href="{{ route('admin.purchase.edit', $purchase->id) }}">
-                                                                    <i class="fa fa-edit">
-                                                                    </i> Edit Purchase
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a
-                                                                    href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
-                                                                    <i class="fa fa-file-pdf-o">
-                                                                    </i> Download as PDF
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="" data-toggle="modal" data-target="#myModal">
-                                                                    <i class="fa fa-envelope">
-                                                                    </i> Email Purchase
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="">
-                                                                    <i class="fa fa-print">
-                                                                    </i> Print Barcodes
-                                                                </a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="">
+                                                                    href="{{ route('admin.purchase-return.show', $purchase->id) }}">
                                                                     <i class="fa fa-angle-double-left">
                                                                     </i> Return Purchase
                                                                 </a>
-                                                            </li>
-                                                            <li>
-                                                                <a class="" href="#" class="po"
-                                                                    title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                        }">
-                                                                    <i class="fa fa-trash-o">
-                                                                    </i> Delete Purchase
+                                                                @else
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.create') }}">
+                                                                    <i class="fa fa-angle-double-left">
+                                                                    </i> Return Purchase
                                                                 </a>
-                                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
-                                                                    action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
-                                                                    {{ csrf_field() }}
-                                                                    <input type="hidden" name="_method" value="DELETE">
-                                                                </form>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
+                                                            @endif
+
+                                                        </li>
+                                                        <li>
+                                                            <a class="" href="#" class="po"
+                                                                title="<b>Delete Purchase</b>" rel="popover" onclick="
+                                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                                        if(result){
+                                                                                        event.preventDefault();
+                                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                                        }">
+                                                                <i class="fa fa-trash-o">
+                                                                </i> Delete Purchase
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $purchase->id }}"
+                                                                action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    </ul>
                                                 </div>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td class="text-center">
-                                                No Data Available
-                                            </td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td class="text-center">
+                                            No Data Available
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                    onclick="window.print();">
-                    <i class="fa fa-print"></i> Print </button>
-                <h4 class="modal-title" id="myModalLabel">Purchase Details</h4>
-            </div>
-            <div class="modal-body">
-
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
                 <span id="details_content"></span>
 
-
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('.tip').tooltip();
-                    });
-                </script>
             </div>
         </div>
     </div>
-</div>
 @endsection
 @push('scripts')
     <script>
+        function getProductsByFilter() {
+            $('#filter-form').submit();
+        }
+
         function purchaseDetails(purchasetId) {
             // console.log(saletId);
             $.ajax({

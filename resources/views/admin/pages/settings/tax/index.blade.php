@@ -69,7 +69,6 @@
                                     <th>Name</th>
                                     <th>Code</th>
                                     <th>Tax Rate</th>
-                                    <th>Type</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
@@ -83,7 +82,6 @@
                                         <td class=" sorting_1">{{ $tax->name }}</td>
                                         <td class="">{{ $tax->code }}</td>
                                         <td class="">{{ $tax->rate }}</td>
-                                        <td class="">{{ $tax->type }}</td>
                                         <td class="">{{ $tax->status }}</td>
                                         <td class="">
                                             <div class="text-center">
@@ -150,13 +148,6 @@
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="rate">Rate </label>
                             <input type="number" min="0" name="rate" id="rate" class="form-control validate" required>
-                        </div>
-                        <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="type">Type </label>
-                            <select name="type" id="" class="form-control">
-                                <option value="paid">Paid</option>
-                                <option value="un_paid">Un Paid</option>
-                            </select>
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">

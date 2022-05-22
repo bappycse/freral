@@ -76,11 +76,11 @@ class CreateProductOrdersTable extends Migration
 
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();
+            $table->string('transaction_id')->nullable();
             $table->tinyInteger('order_status')->default(1)->comment('Cancel=0, Pending=1, Confirm=2, Hold=3, Shipped=4, Delivered=5, Partial-Delivered=6');
 
             $table->string('reson_for_cancellation')->nullable();
             $table->string('terms_and_condition')->nullable();
-            $table->string('transaction_id')->nullable();
             $table->integer('process_by')->nullable();
 
             $table->date('order_date')->nullable();
