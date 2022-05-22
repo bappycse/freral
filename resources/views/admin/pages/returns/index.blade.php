@@ -119,7 +119,7 @@
                                     <tfoot>
                                         <tbody>
 
-                                            { @forelse ($returns as $return)
+                                             @forelse ($returns as $return)
                                                 <tr class="oreturn_link" id="246">
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td onClick="returnProductDetails({{ $return->id }})"
@@ -190,7 +190,7 @@
 
                                                 </tr>
                                             @empty
-                                            @endforelse}
+                                            @endforelse
                                         </tbody>
                                 </table>
                                 {{ $returns->links() }}
