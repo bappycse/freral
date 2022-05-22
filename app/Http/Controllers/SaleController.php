@@ -147,7 +147,7 @@ class SaleController extends Controller
             'paid' => $request->paid ? $request->paid : 0,
             'due' => $request->due,
 
-            'order_status' => $request->sale_status,
+            'order_status' => $request->order_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
             // 'attachment' => $attachment,
@@ -654,7 +654,7 @@ class SaleController extends Controller
             'paid' => $request->paid,
             'due' => $request->due,
 
-            'order_status' => $request->sale_status,
+            'order_status' => $request->order_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
             'payment_status' => $request->payment_status,
