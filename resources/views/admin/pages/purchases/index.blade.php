@@ -113,7 +113,8 @@
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouses as $item)
                                             <option value="{{ $item->id }}"
-                                                {{ $item->id == $warehouse_id ? 'selected' : '' }} > {{ ucfirst($item->name) }}
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }}>
+                                                {{ ucfirst($item->name) }}
                                             </option>
                                         @empty
                                             <option value="">Data not Found!</option>
@@ -127,7 +128,7 @@
                                         <option value="">Select Supplier</option>
                                         @forelse ($suppliers as $item)
                                             <option value="{{ $item->id }}"
-                                                {{ $item->id == $supplier_id ? 'selected' : '' }} > {{ $item->name }}
+                                                {{ $item->id == $supplier_id ? 'selected' : '' }}> {{ $item->name }}
                                             </option>
                                         @empty
                                             <option value="">Data not Found!</option>
@@ -142,7 +143,8 @@
                         </form>
                         <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
-                                <tr class="active" role="row">
+                                <tr class="active">
+                                    <th style="width: 30px; text-align: center;">Sl</th>
                                     <th> Date </th>
                                     <th> ID </th>
                                     <th> Reference No </th>
@@ -153,20 +155,16 @@
                                     <th> Paid </th>
                                     <th> Due </th>
                                     <th> Payment Status </th>
-                                    <th style="min-width: 30px; width: 12px; text-align: center;" class="sorting_disabled"
-                                        role="columnheader" rowspan="1" colspan="1" aria-label="">
-                                        <i class="fa fa-chain">
-                                        </i>
-                                    </th>
-                                    <th style="width: 50px;" class="sorting_disabled" role="columnheader" rowspan="1"
-                                        colspan="1" aria-label="Actions">Actions
-                                    </th>
+                                    <th style="width: 50px;">Actions </th>
                                 </tr>
                             </thead>
 
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($purchases as $purchase)
                                     <tr>
+                                        <td class="">
+                                            {{ $loop->iteration }}
+                                        </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $purchase->purchase_date }}
@@ -235,8 +233,6 @@
                                             </div>
                                         </td>
                                         <td class="">
-                                        </td>
-                                        <td class="">
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
                                                     <button type="button"
@@ -253,6 +249,12 @@
                                                             </a>
                                                         </li>
                                                         <li>
+                                                            <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
+                                                                <i class="fa fa-edit">
+                                                                </i> Edit Purchase
+                                                            </a>
+                                                        </li>
+                                                        {{-- <li>
                                                             <a href="" data-toggle="modal" data-target="#myModal">
                                                                 <i class="fa fa-money">
                                                                 </i> View Payments
@@ -263,13 +265,8 @@
                                                                 <i class="fa fa-money">
                                                                 </i> Add Payment
                                                             </a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
-                                                                <i class="fa fa-edit">
-                                                                </i> Edit Purchase
-                                                            </a>
-                                                        </li>
+                                                        </li> --}}
+
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
@@ -277,7 +274,7 @@
                                                                 </i> Download as PDF
                                                             </a>
                                                         </li>
-                                                        <li>
+                                                        {{-- <li>
                                                             <a href="" data-toggle="modal" data-target="#myModal">
                                                                 <i class="fa fa-envelope">
                                                                 </i> Email Purchase
@@ -288,21 +285,34 @@
                                                                 <i class="fa fa-print">
                                                                 </i> Print Barcodes
                                                             </a>
-                                                        </li>
+                                                        </li> --}}
                                                         <li>
-                                                            <a href="">
-                                                                <i class="fa fa-angle-double-left">
-                                                                </i> Return Purchase
-                                                            </a>
+                                                            @php
+                                                                $puchase_return_id = \App\Models\PurchaseReturn::find($purchase->id);
+                                                            @endphp
+                                                            @if ($puchase_return_id)
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.show', $purchase->id) }}">
+                                                                    <i class="fa fa-angle-double-left">
+                                                                    </i> Return Purchase
+                                                                </a>
+                                                                @else
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.create') }}">
+                                                                    <i class="fa fa-angle-double-left">
+                                                                    </i> Return Purchase
+                                                                </a>
+                                                            @endif
+
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" class="po"
                                                                 title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                if(result){
-                                                                                event.preventDefault();
-                                                                                document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                                }">
+                                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                                        if(result){
+                                                                                        event.preventDefault();
+                                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
+                                                                                        }">
                                                                 <i class="fa fa-trash-o">
                                                                 </i> Delete Purchase
                                                             </a>
@@ -336,7 +346,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <span id="details_content"></span>
-               
+
             </div>
         </div>
     </div>

@@ -88,6 +88,7 @@
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
+                                    <th style="width: 30px; text-align: center;">Sl</th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Image
                                     </th>
@@ -105,6 +106,9 @@
                             <tbody id="tbody">
                                 @foreach ($products as $product)
                                     <tr>
+                                        <td class="">
+                                            {{ $loop->iteration }}
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $product->productImages[0] ? $product->productImages[0]->large_image : '' }}"
