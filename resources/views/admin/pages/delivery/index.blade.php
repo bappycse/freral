@@ -88,6 +88,7 @@
                             <tbody>
                                 @forelse ($delivery as $item)
                                     {{-- {{ $item }} --}}
+                                    @if($item->product_order)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
@@ -195,7 +196,12 @@
                                     </div>
                                     </td>
                                 </tr>
+                                
+                                @endif
                             @empty
+                            <tr>
+                                <td>No Data!!!</td>
+                            </tr>
                             @endforelse
                         </tbody>
                </table>
