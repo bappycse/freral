@@ -10,7 +10,7 @@
                             $extrastr = substr('000000', 0, floor(6 - strlen($purchase_details->id)));
                         }
                     @endphp
-                    PRS-{{ date('Ymd', strtotime($purchase_details->order_date)) . '-' . $extrastr . $purchase_details->id }}
+                    PRS-{{ date('Ymd', strtotime($purchase_details->purchase_date)) . '-' . $extrastr . $purchase_details->id }}
                 </h2>
 
                 <div class="box-icon">

@@ -12,7 +12,7 @@
                 $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
             }
         @endphp
-        PRS-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}
+        PRS-{{ date('Ymd', strtotime($result->purchase_date)) . '-' . $extrastr . $result->id }}
     </h4>
 </div>
 <div class="modal-body">
@@ -165,24 +165,34 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                <a href="{{ route('admin.purchase.generatePDF', $item->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                     <i class="fa fa-download"></i>
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                <a href="{{ route('admin.purchase.edit', $item->id) }}" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                     <i class="fa fa-edit"></i>
                     <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title=""
-                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                    data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+                <a href="#" class="tip btn btn-danger bpo" title="<b>Delete Purchase</b>"
+                    rel="popover"
+                    onclick="
+                var result = confirm('Are you sure you want to delete this record?');
+                if(result){
+                event.preventDefault();
+                document.getElementById('delete-form-{{ $item->id }}').submit();
+                }" >
                     <i class="fa fa-trash-o"></i>
                     <span class="hidden-sm hidden-xs">Delete</span>
                 </a>
+                <form method="POST" id="delete-form-{{ $item->id }}"
+                    action="{{ route('admin.purchase.destroy', [$item->id]) }}">
+                    {{ csrf_field() }}
+                    <input type="hidden" name="_method" value="DELETE">
+                </form>
             </div>
         </div>
     </div>

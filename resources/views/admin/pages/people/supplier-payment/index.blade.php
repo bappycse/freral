@@ -64,9 +64,9 @@
                                     <th>
                                         SL
                                     </th>
+                                    <th>Payment Date</th>
                                     <th>Supplier Name</th>
                                     <th>Amount</th>
-                                    <th>Payment Date</th>
                                     <th>Payment Type</th>
                                     <th>Comment</th>
                                     <th style="width:100px;">Actions</th>
@@ -78,9 +78,9 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">{{ $item->supplier->name }}</td> </a>
-                                        <td class="">{{ $item->payment_amount }}</td>
                                         <td class="">{{ $item->payment_date }}</td>
+                                        <td class="">{{ $item->supplier->name }}</td> </a>
+                                        <td class="text-right">{{ $item->payment_amount }}</td>
                                         <td class="">{{ $item->payment_type }}</td>
                                         <td class="">{{ $item->comments }}</td>
                                         <td class="">
