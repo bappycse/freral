@@ -87,7 +87,6 @@
                             </tfoot>
                             <tbody>
                                 @forelse ($delivery as $item)
-                                    {{-- {{ $item }} --}}
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"

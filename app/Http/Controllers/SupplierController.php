@@ -116,7 +116,7 @@ class SupplierController extends Controller
 
     public function getAllDetails($id)
     {
-        $data['supplier'] = Supplier::find($id);
+        $data['supplier_payment'] = SupplierPayment::with('supplier')->find($id);
 
         $data['total_amount'] = Purchase::sum('total_amount');
         $data['paid'] = Purchase::sum('paid');
