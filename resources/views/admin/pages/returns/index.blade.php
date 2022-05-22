@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Product List
+    Return List
 @endsection
 @section('content')
     <div class="row">
@@ -117,26 +117,15 @@
                                         </tr>
                                     </thead>
                                     <tfoot>
-                                        <tr class="active">
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th style="width:80px; text-align:center;">Actions</th>
-                                        </tr>
-                                    </tfoot>
                                     <tbody>
 
                                         @forelse ($returns as $return)
                                             <tr class="oreturn_link" id="246">
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $return->return_date }}</td>
-                                                <td>
+                                                <td onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $return->return_date }}</td>
+                                                <td onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     @php
                                                         $extrastr = $return->order_id;
                                                         if (strlen($return->order_id) < 6) {
@@ -144,17 +133,22 @@
                                                     } @endphp
                                                     ORD-{{ date('Ymd', strtotime($return->order->order_date)) . '-' . $extrastr . $return->order_id }}
                                                 </td>
-                                                <td class="">
+                                                <td class="" onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     @if ($return->user)
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
-                                                <td class="">{{ $return->customer->name }}</td>
-                                                <td class="">{{ ucfirst($return->warehouse->name) }}</td>
-                                                <td class="">
+                                                <td class="" onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $return->customer->name }}</td>
+                                                <td class="" onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ ucfirst($return->warehouse->name) }}</td>
+                                                <td class="" onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->return_note !!}</div>
                                                 </td>
-                                                <td class="">{!! $return->reson_for_cancellation !!}</td>
+                                                <td class="" onClick="returnProductDetails({{ $return->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{!! $return->reson_for_cancellation !!}</td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
@@ -194,4 +188,58 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
+                </div>
+                <div class="modal-body">
+    
+                    <span id="details_content"></span>
+    
+    
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
     @endsection
+    @push('scripts')
+
+    <script>
+        function returnProductDetails(rProductId) {
+            // console.log(rProductId);
+            $.ajax({
+                    url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
+                    type: 'GET',
+                    data: {
+                        id: rProductId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
+    
+    </script>
+@endpush

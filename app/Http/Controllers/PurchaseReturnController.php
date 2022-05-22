@@ -7,6 +7,8 @@ use App\Models\ProductPrice;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturn;
+use App\Models\Supplier;
+use App\Models\Warehouse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,15 +27,20 @@ class PurchaseReturnController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $column_name = $request->column_name;
+        $warehouse_id = $request->warehouse_id;
+        $supplier_id = $request->supplier_id;
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
             ->orderBy('id', 'DESC')
-            ->WithFilters($request->keyword, $request->column_name)
+            ->WithFilters($keyword,$warehouse_id,$supplier_id)
             ->paginate($per_page)
-            ->withPath('purchase-return?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
+            ->withQueryString();
 
-        return view('admin.pages.purchase_return.index', compact('returns_purchases', 'per_page', 'keyword', 'column_name'));
+        return view('admin.pages.purchase_return.index', compact(
+            'returns_purchases','suppliers','warehouses','per_page','keyword','warehouse_id','supplier_id'
+        ));
     }
 
     public function create(Request $request)
@@ -374,10 +381,18 @@ class PurchaseReturnController extends Controller
 
         if ($purchase_details) {
 
-            $view = view('admin.pages.returns.return-list', compact('purchase_details'))->render();
+            $view = view('admin.pages.purchase_return.return-list', compact('purchase_details'))->render();
             return response()->json(['html' => $view]);
         } else {
             return 'Order Not Found!!!';
         }
     }
+public function purchase_return_modal(Request $request, $id){
+    $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
+        $query->with('product');
+    }, 'warehouse'])->find($request->id);
+    $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
+    return response()->json(['html' => $view]);
+}
+
 }
