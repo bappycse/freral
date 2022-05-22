@@ -606,8 +606,14 @@ class PurchaseController extends Controller
         return $pdf->download('order_detail.pdf');
     }
 
-    public function checkPurchaseDetails()
+    public function paymnent_modal(Request $request, $id)
     {
-        return 'ok';
+        // $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+        //     $q->with(['product' => function ($q) {
+        //         $q->with('brand');
+        //     }]);
+        // }])->find($request->id);
+        // $view = view('admin.pages.purchases.payment', compact('result'))->render();
+        // return response()->json(['html' => $view]);
     }
 }

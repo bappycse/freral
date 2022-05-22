@@ -7,6 +7,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::resource('purchase', PurchaseController::class);
     Route::get('purchase-modal/{id}', [PurchaseController::class, 'purchase_modal'])->name('purchase.modal');
+    Route::get('paymnent-modal/{id}', [PurchaseController::class, 'paymnent_modal'])->name('purchase.paymnent');
     Route::get('generate-pdf/{id}', [PurchaseController::class, 'generatePDF'])->name('purchase.generatePDF');
     Route::get('purchase-details/{id}', [PurchaseController::class, 'details'])->name('purchase.details');
     // Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');

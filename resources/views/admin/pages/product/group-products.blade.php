@@ -123,7 +123,8 @@
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->sku }} </td>
-                                        <td class="">
+                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->name }}</td>
                                         <td class="">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
