@@ -33,8 +33,8 @@
                 <th style="vertical-align:middle;">Description</th>
                 <th style="text-align:center; vertical-align:middle;">Cost Price</th>
                 <th style="text-align:center; vertical-align:middle;">Unit Price</th>
-                <th style="text-align:center; vertical-align:middle;">Unit Discount</th>
-                <th style="text-align:center; vertical-align:middle;">Sale Price</th>
+                {{-- <th style="text-align:center; vertical-align:middle;">Unit Discount</th> --}}
+                {{-- <th style="text-align:center; vertical-align:middle;">Sale Price</th> --}}
                 <th style="text-align:center; vertical-align:middle;">Quantity</th>
                 <th style="text-align:center; vertical-align:middle;">Subtotal</th>
             </tr>
@@ -50,14 +50,13 @@
                         {{ $item->product->name }} - ({{ $item->product_sku }})
                     </td>
                     <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                    <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->cost_price }}
+                    <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->product->cost_price }}
                     </td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_price }}
+                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->purchase_cost }}
                     </td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">
-                        {{ $item->unit_discount }}</td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td>
-                    <td style="width:80px; text-align:center; ">{{ $item->quantity }}</td>
+                    {{-- <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_discount }}</td> --}}
+                    {{-- <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td> --}}
+                    <td style="width:80px; text-align:center; ">{{ $item->return_quantity }}</td>
                     <td style="width:100px; text-align:right; vertical-align:middle;">
                         {{ $item->total_amount }}</td>
                 </tr>

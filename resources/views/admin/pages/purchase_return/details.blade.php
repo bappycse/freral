@@ -66,7 +66,7 @@
                             <tr>
                                 <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    {{ $item->product->name }} - ({{ $item->product_sku }})
+                                    {{ $item->product->name }} - ({{ $item->product_sku }}) {{ $item }}
                                 </td>
                                 <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
                                 <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->cost_price }}
