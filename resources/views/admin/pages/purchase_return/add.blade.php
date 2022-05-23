@@ -213,7 +213,7 @@
                             </div>
                         </div>
                 </div>
-                <div id="bottom-total" class="well well-sm"
+                {{-- <div id="bottom-total" class="well well-sm"
                     style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
                     <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
                         <tbody>
@@ -228,7 +228,7 @@
                         </tbody>
 
                     </table>
-                </div>
+                </div> --}}
 
                 </form>
             </div>

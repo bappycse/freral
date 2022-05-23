@@ -146,7 +146,13 @@
 
                                         @forelse ($returns_purchases as $return)
                                             <tr>
-                                                <td> {{ $loop->iteration }}</td>
+                                                <td>
+                                                    @php
+                                                        $i = $returns_purchases->perPage() * ($returns_purchases->currentPage() - 1);
+                                                    @endphp
+                                                    {{-- {{ $i }} --}}
+                                                    {{ $loop->iteration + $i }}
+                                                </td>
                                                 <td onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     {{ $return->purchase_return_date }}</td>
@@ -191,11 +197,11 @@
                                                         </a>
                                                         <a href="#" class="tip" title=""
                                                             data-original-title="Delete Return" onclick="
-                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                if(result){
-                                                                                event.preventDefault();
-                                                                                document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                }">
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                    }">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $return->id }}"

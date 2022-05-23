@@ -91,7 +91,7 @@
                                                         class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.supplier.details', $item->id) }}">
+                                                        <a href="{{ route('admin.customer.details', $item->id) }}">
                                                             <i class="fa fa-file"></i>Customer Details
                                                         </a>
                                                     </li>

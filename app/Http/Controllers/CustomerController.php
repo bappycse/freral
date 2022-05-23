@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\CustomerPayment;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
@@ -25,8 +26,8 @@ class CustomerController extends Controller
     public function index()
     {
         $customers = Customer::orderBy('id', 'DESC')->get();
-        $divisons = Division::orderBy('division_name', 'ASC')->get();
-        return view('admin.pages.people.customer.index', compact('customers', 'divisons'));
+        $districts = District::orderBy('district_name', 'ASC')->get();
+        return view('admin.pages.people.customer.index', compact('customers', 'districts'));
     }
 
     // public function getDistrictsByDivision(Request $request){
@@ -65,7 +66,6 @@ class CustomerController extends Controller
             'phone' => $request->phone,
             'email' => $request->email,
             'address' => $request->address,
-            'division_id' => $request->divisons,
             'district_id' => $request->district_id,
             'area_id' => $request->area_id,
             'zip' => $request->zip,
@@ -89,20 +89,19 @@ class CustomerController extends Controller
 
     public function show(Request $request, $id)
     {
-        $result = Customer::find($request->id);
+        $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($request->id);
         $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
-
-
+    
     public function edit(request $request)
     {
         if ($request->ajax()) {
             $id = $request->id;
             $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($id);
-            $divisons = Division::orderBy('division_name', 'ASC')->get();
+            $districts = District::orderBy('district_name', 'ASC')->get();
 
-            $view = view('admin.pages.people.customer.updateform', compact('customer', 'divisons'))->render();
+            $view = view('admin.pages.people.customer.updateform', compact('customer', 'districts'))->render();
             return response()->json(['html' => $view]);
         }
     }
@@ -125,14 +124,13 @@ class CustomerController extends Controller
 
 
         $customer_details = [
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
-            'address' => $request->address,
-            'division_id' => $request->divisons,
-            'district_id' => $request->district_id,
-            'area_id' => $request->area_id,
-            'zip' => $request->zip,
+            'name' => $request->edit_name,
+            'phone' => $request->edit_phone,
+            'email' => $request->edit_email,
+            'address' => $request->edit_address,
+            'district_id' => $request->edit_district_id,
+            'area_id' => $request->edit_area_id,
+            'zip' => $request->edit_zip,
         ];
 
         $customerData = [
@@ -161,7 +159,7 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        $data['customer'] = Customer::find($id);
+      $data['customer_payment'] = CustomerPayment::with('customer')->find($id);
         $data['total_amount'] = ProductOrder::sum('total_amount');
         $data['paid'] = ProductOrder::sum('paid');
         $data['total_sales'] = ProductOrder::count('customer_id');

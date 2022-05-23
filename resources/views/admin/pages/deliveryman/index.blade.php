@@ -85,15 +85,26 @@
                             </tfoot>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($orders as $item)
+                                @if($item->product_order)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td class=""
-                                            onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
-                                            data-target="#modalDeliveryManDetails">{{ $item->product_order->order_date }}
+                                        <td>
+                                            @php
+                                                $i = $orders->perPage() * ($orders->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
                                         </td>
                                         <td class=""
                                             onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
                                             data-target="#modalDeliveryManDetails">
+                                            @if($item->product_order)
+                                            {{ $item->product_order->order_date }}
+                                            @endif
+                                        </td>
+                                        <td class=""
+                                            onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
+                                            data-target="#modalDeliveryManDetails">
+                                            @if($item->product_order)
                                             @php
                                                 $extrastr = $item->product_order_id;
                                                 if (strlen($item->product_order_id) < 6) {
@@ -101,18 +112,19 @@
                                                 }
                                             @endphp
                                             ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
+                                            @endif
                                         </td>
                                         <td class=""
                                             onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
                                             data-target="#modalDeliveryManDetails">{{ $item->user->name }}
                                         </td>
-                                        {{-- <td class="">Rasel 
-                        </td>
-                        <td class="">
-                           <p>mohakhali Dohs Dhaka   Bangladesh
-                              <br>Tel: 01855102220 Email:
-                           </p>
-                        </td> --}}
+                                                                {{-- <td class="">Rasel 
+                                                </td>
+                                                <td class="">
+                                                <p>mohakhali Dohs Dhaka   Bangladesh
+                                                    <br>Tel: 01855102220 Email:
+                                                </p>
+                                                </td> --}}
                                         <td class="">
                                             <div class="text-center">
                                                 @if ($item->delivery_status == 1)
@@ -155,6 +167,7 @@
                                             </div>
                                         </td>
                                     </tr>
+                                    @endif
                                 @empty
                                     <tr>
                                         <td>No Order Found!!!</td>

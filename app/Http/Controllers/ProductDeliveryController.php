@@ -26,9 +26,14 @@ class ProductDeliveryController extends Controller
         $this->middleware('permission:delivery-delete', ['only' => ['destroy']]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $delivery = ProductDelivery::orderBy('id', 'DESC')->with('product_order', 'user')->get();
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+        $delivery = ProductDelivery::orderBy('id', 'DESC')
+        ->with('product_order', 'user')
+        ->paginate($per_page)
+        ->withQueryString();
         return view('admin.pages.delivery.index', compact('delivery'));
     }
 
