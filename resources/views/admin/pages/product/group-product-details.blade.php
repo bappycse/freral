@@ -133,10 +133,6 @@
                                         <td><strong> {{ $data['min_price'] }}</strong> -
                                             <strong>{{ $data['max_price'] }} </strong></td>
                                     </tr>
-                                    {{-- <tr>
-                            <td>Tax Method</td>
-                            <td>Exclusive</td>
-                        </tr> --}}
 
                                 </tbody>
                             </table>

@@ -153,14 +153,7 @@
                                                             <td>Cost</td>
                                                             <td>{{ $data['product']->cost_price }}</td>
                                                         </tr>
-                                                        <tr>
-                                                            <td>Tax Rate</td>
-                                                            <td>{{ $data['product']->tax_rate }}</td>
-                                                        </tr>
-                                                        {{-- <tr>
-                                                                    <td>Tax Method</td>
-                                                                    <td>Exclusive</td>
-                                                                </tr> --}}
+                                                       
 
                                                     </tbody>
                                                 </table>
