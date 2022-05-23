@@ -35,13 +35,19 @@ class PurchaseController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
-        ->with('supplier', 'warehouse')
-        ->WithFilters($keyword,$warehouse_id,$supplier_id)
-        ->paginate($per_page)
-        ->withQueryString();
+            ->with('supplier', 'warehouse')
+            ->WithFilters($keyword, $warehouse_id, $supplier_id)
+            ->paginate($per_page)
+            ->withQueryString();
 
         return view('admin.pages.purchases.index', compact(
-            'purchases','suppliers','warehouses','per_page','keyword','warehouse_id','supplier_id'
+            'purchases',
+            'suppliers',
+            'warehouses',
+            'per_page',
+            'keyword',
+            'warehouse_id',
+            'supplier_id'
         ));
     }
 
@@ -172,7 +178,7 @@ class PurchaseController extends Controller
     }
     public function purchase_modal(Request $request, $id)
     {
-            $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+        $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
@@ -617,7 +623,8 @@ class PurchaseController extends Controller
         // return response()->json(['html' => $view]);
     }
 
-    public function purchase_payment(Request $request, $id){
+    public function purchase_payment(Request $request, $id)
+    {
         // return $request->all();
         $purchase_payment = [
             // 'supplier_id' => $request->amount,

@@ -37,9 +37,10 @@ class SaleController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
-            $query->with('customer_address');
-        }])
+        $orders = ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'customer' => function ($query) {
+                $query->with('customer_address');
+            }])
             ->WithSaleFilters($request->keyword)
             ->paginate($per_page)
             ->withQueryString();
@@ -351,7 +352,6 @@ class SaleController extends Controller
                                     }
                                     $sale_price = $offer_price;
                                 }
-                                
                             } else {
                                 $sale_price = $product_details->price;
                             }

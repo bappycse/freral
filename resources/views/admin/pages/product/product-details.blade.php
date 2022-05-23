@@ -77,27 +77,10 @@
                     <tr>
                         <td>Cost</td>
                         <td>
-                            @php
-                                $group_product_id = \App\Models\GroupProduct::where('group_product_id', $result->id)
-                                    ->pluck('product_id')
-                                    ->toArray();
-                                $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
-                                $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
-                                
-                            @endphp
-                            <strong> {{ $data['min_price'] }} </strong> -
-                            <strong>{{ $data['max_price'] }}</strong>
+                            <strong> {{ $result->cost_price }} </strong> 
                         </td>
                     </tr>
-                    <tr>
-                        <td>Tax Rate</td>
-                        <td>{{ $result->tax_rate }}</td>
-                    </tr>
-                    {{-- <tr>
-                            <td>Tax Method</td>
-                            <td>Exclusive</td>
-                        </tr> --}}
-
+                    
                 </tbody>
             </table>
         </div>
