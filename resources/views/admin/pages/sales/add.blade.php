@@ -638,8 +638,37 @@
                 </div>
             </div>
             {{-- End Insert Modal --}}
+
+            {{-- Start Show Modal --}}
+            <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+                        </div>
+                        <div class="modal-body">
+
+                            <span id="details_content"></span>
+
+
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Show Modal --}}
         </div>
-    </div>
     </div>
 @endsection
 
@@ -1094,6 +1123,26 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+                
+                $.ajax({
+                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
         }
 
         function getDistrict() {
@@ -1198,6 +1247,8 @@
                 }
             });
         }
+
+
     </script>
 @endpush
 @push('select2_scripts')

@@ -88,12 +88,11 @@ class CustomerController extends Controller
 
     public function show(Request $request, $id)
     {
-        $result = Customer::find($request->id);
+        $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($request->id);
         $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
-
-
+    
     public function edit(request $request)
     {
         if ($request->ajax()) {

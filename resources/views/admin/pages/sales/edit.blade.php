@@ -96,7 +96,7 @@
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" onClick="customerView({{ $product_orders->id }})"
+                                                            <a href="#" onClick="customerView({{ $product_orders->customer_id }})"
                                                                 class="external" data-toggle="modal"
                                                                 data-target="#customerModalView" tabindex="-1"> <i
                                                                     class="fa fa-eye" id="addIcon"
@@ -599,7 +599,7 @@
             </div>
             {{-- End Insert Modal --}}
 
-            {{-- Start Insert Modal --}}
+            {{-- Start Show Modal --}}
             <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
@@ -627,7 +627,7 @@
                     </div>
                 </div>
             </div>
-            {{-- End Insert Modal --}}
+            {{-- End Show Modal --}}
 
         </div>
     </div>
@@ -1050,13 +1050,13 @@
             });
         }
 
-        function customerView(orderId) {
-            // console.log(orderId);
+        function customerView(customerId) {
+            // alert(customerId);
             $.ajax({
-                    url: '{{ URL::route('admin.customer.view') }}',
+                    url: '{{ URL::route('admin.customers.show','customerId') }}',
                     type: 'GET',
                     data: {
-                        id: orderId,
+                        id: customerId,
 
                     },
 
