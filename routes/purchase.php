@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('purchase', PurchaseController::class);
+    Route::post('purchase-payment/{id}', [PurchaseController::class, 'purchase_payment'])->name('purchase.payment');
     Route::get('purchase-modal/{id}', [PurchaseController::class, 'purchase_modal'])->name('purchase.modal');
     Route::get('paymnent-modal/{id}', [PurchaseController::class, 'paymnent_modal'])->name('purchase.paymnent');
     Route::get('generate-pdf/{id}', [PurchaseController::class, 'generatePDF'])->name('purchase.generatePDF');

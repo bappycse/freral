@@ -131,11 +131,11 @@
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
                                             data-original-title="Details Product">
 
-                                            @if ($product->categories[0]->parent)
-                                                <span
-                                                    class="label label-info">{{ $product->categories[0]->parent->name }}</span>
-                                            @else
+                                            @if ($product->categories[0])
                                                 <span class="label label-info">{{ $product->categories[0]->name }}</span>
+                                            @endif
+                                            @if ($product->categories[1])
+                                                <span class="label label-info">{{ $product->categories[1]->name }}</span>
                                             @endif
 
                                         </td>
@@ -180,7 +180,7 @@
                                                         data-toggle="dropdown">Actions <span
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
-                                                        
+
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.product.all_details', $product->id) }}">
@@ -219,11 +219,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                if(result){
-                                                                                event.preventDefault();
-                                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                                }">
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                                    }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"
@@ -355,9 +355,11 @@
         function getProductsByFilter() {
             $('#filter-form').submit();
         }
+
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+
         function aleartCostPrice() {
             alert("Please Update Cost Price");
         }

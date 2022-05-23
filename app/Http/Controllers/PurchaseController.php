@@ -616,4 +616,14 @@ class PurchaseController extends Controller
         // $view = view('admin.pages.purchases.payment', compact('result'))->render();
         // return response()->json(['html' => $view]);
     }
+
+    public function purchase_payment(Request $request, $id){
+        // return $request->all();
+        $purchase_payment = [
+            // 'supplier_id' => $request->amount,
+
+            //'product_items' =>$purchase_items 
+
+        ];
+    }
 }
