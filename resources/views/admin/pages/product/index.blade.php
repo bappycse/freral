@@ -139,11 +139,11 @@
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
                                             data-original-title="Details Product">
 
-                                            @if ($product->categories[0]->parent)
-                                                <span
-                                                    class="label label-info">{{ $product->categories[0]->parent->name }}</span>
-                                            @else
+                                            @if ($product->categories[0])
                                                 <span class="label label-info">{{ $product->categories[0]->name }}</span>
+                                            @endif
+                                            @if ($product->categories[1])
+                                                <span class="label label-info">{{ $product->categories[1]->name }}</span>
                                             @endif
 
                                         </td>
@@ -188,6 +188,24 @@
                                                         data-toggle="dropdown">Actions <span
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
+
+                                                        <li>
+                                                            <a
+                                                                href="{{ route('admin.product.all_details', $product->id) }}">
+                                                                <i class="fa fa-file-text"></i> Product All Details
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a
+                                                                href="{{ route('admin.sales.sales_search', $product->id) }}">
+                                                                <i class="fa fa-file"></i> Sale Details
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="{{ route('admin.products.edit', $product->id) }}">
+                                                                <i class="fa fa-edit"></i> Edit Product
+                                                            </a>
+                                                        </li>
                                                         <li>
                                                             @if ($product->status == 0)
                                                                 @if ($product->cost_price == 0)
@@ -206,25 +224,6 @@
                                                                     <i class="fa fa-toggle-off"></i> UnPublish
                                                                 </a>
                                                             @endif
-
-
-                                                        </li>
-                                                        <li>
-                                                            <a
-                                                                href="{{ route('admin.product.all_details', $product->id) }}">
-                                                                <i class="fa fa-file-text"></i> Product All Details
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a
-                                                                href="{{ route('admin.sales.sales_search', $product->id) }}">
-                                                                <i class="fa fa-file"></i> Sale Details
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="{{ route('admin.products.edit', $product->id) }}">
-                                                                <i class="fa fa-edit"></i> Edit Product
-                                                            </a>
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="

@@ -75,7 +75,7 @@
                 <a class="dropmenu" href="#"> <i class="fa fa-star"></i> <span class="text">
                         Purchases </span> <span class="chevron closed"></span> </a>
                 <ul
-                    style="{{ request()->is('admin/purchase') || request()->is('admin/purchase/create')  || request()->is('admin/people/supplier-payment') ? 'display: block' : 'display: none' }}">
+            style="{{ request()->is('admin/purchase') || request()->is('admin/purchase/create')  || request()->is('admin/people/supplier-payment') ? 'display: block' : 'display: none' }}">
                     
                     <li id="purchases_index" class="{{ request()->is('admin/purchase') ? 'active' : '' }}">
                         <a class="submenu" href="{{ route('admin.purchase.index') }}"> <i
@@ -85,7 +85,7 @@
                         <a class="submenu" href="{{ route('admin.purchase.create') }}"> <i
                                 class="fa fa-plus-circle"></i> <span class="text"> Add Purchase</span> </a>
                     </li>
-                    <li id="purchases_purchase_by_csv"
+                    <li id=""
                         class="{{ request()->is('admin/people/supplier-payment') ? 'active' : '' }}">
                         <a class="submenu" href="{{ route('admin.supplier-payment.index') }}"> <i
                                 class="fa fa-plus-circle"></i> <span class="text"> Supplier Payment</span>

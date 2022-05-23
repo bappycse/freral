@@ -647,6 +647,7 @@
 
     <script>
         $("#name").keyup(function() {
+            setTimeout(() => {
             var Text = $(this).val();
             Text = Text.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
@@ -674,10 +675,11 @@
 
                 }
             });
-
+        } ,2000);
         });
 
         $("#slug").keyup(function() {
+            setTimeout(() => {
             var Text = $(this).val();
             Text = Text.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
@@ -706,10 +708,12 @@
 
                 }
             });
-
+        }, 2000);
         });
 
         $("#sku").keyup(function() {
+            setTimeout(() =>
+            {
             var sku = $(this).val();
             sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
 
@@ -737,7 +741,7 @@
 
                 }
             });
-
+        } ,2000);
         });
     </script>
     <script>

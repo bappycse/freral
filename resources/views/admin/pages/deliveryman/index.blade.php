@@ -85,6 +85,7 @@
                             </tfoot>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($orders as $item)
+                                @if($item->product_order)
                                     <tr>
                                         <td>
                                             @php
@@ -117,13 +118,13 @@
                                             onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
                                             data-target="#modalDeliveryManDetails">{{ $item->user->name }}
                                         </td>
-                                        {{-- <td class="">Rasel 
-                        </td>
-                        <td class="">
-                           <p>mohakhali Dohs Dhaka   Bangladesh
-                              <br>Tel: 01855102220 Email:
-                           </p>
-                        </td> --}}
+                                                                {{-- <td class="">Rasel 
+                                                </td>
+                                                <td class="">
+                                                <p>mohakhali Dohs Dhaka   Bangladesh
+                                                    <br>Tel: 01855102220 Email:
+                                                </p>
+                                                </td> --}}
                                         <td class="">
                                             <div class="text-center">
                                                 @if ($item->delivery_status == 1)
@@ -166,6 +167,7 @@
                                             </div>
                                         </td>
                                     </tr>
+                                    @endif
                                 @empty
                                     <tr>
                                         <td>No Order Found!!!</td>

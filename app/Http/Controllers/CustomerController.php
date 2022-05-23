@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use App\Models\CustomerPayment;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
@@ -158,7 +159,7 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        $data['customer'] = Customer::find($id);
+      $data['customer_payment'] = CustomerPayment::with('customer')->find($id);
         $data['total_amount'] = ProductOrder::sum('total_amount');
         $data['paid'] = ProductOrder::sum('paid');
         $data['total_sales'] = ProductOrder::count('customer_id');

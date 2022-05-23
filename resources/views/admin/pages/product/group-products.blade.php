@@ -135,10 +135,12 @@
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            @forelse ($product->categories as $item)
-                                                <span class="label label-info">{{ $item->name }}</span>
-                                            @empty
-                                            @endforelse
+                                            @if ($product->categories[0])
+                                                <span class="label label-info">{{ $product->categories[0]->name }}</span>
+                                            @endif
+                                            @if ($product->categories[1])
+                                                <span class="label label-info">{{ $product->categories[1]->name }}</span>
+                                            @endif
                                         </td>
                                         <td class="">
                                             @php
@@ -176,11 +178,11 @@
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                            if(result){
-                                                                            event.preventDefault();
-                                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                            }">
+                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                if(result){
+                                                                                event.preventDefault();
+                                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                                }">
                                                                 <i class="fa fa-trash-o"></i>Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $product->id }}"
