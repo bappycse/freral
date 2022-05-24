@@ -619,11 +619,17 @@ class PurchaseController extends Controller
 
     public function purchase_payment(Request $request, $id){
         // return $request->all();
+        $old_due_amount = $request->old_due_amount; 
+        $amount = $request->amount; 
+        $paid_amount = $request->paid_amount; 
+        
         $purchase_payment = [
-            // 'supplier_id' => $request->amount,
-
-            //'product_items' =>$purchase_items 
-
+            'due' => $old_due_amount - $amount,
+            'paid' => $paid_amount + $amount,
         ];
+        
+        Purchase::where('id', $id)->update($purchase_payment);
+        return redirect()->back()->with('success', 'Payment  successfully!');
+
     }
 }

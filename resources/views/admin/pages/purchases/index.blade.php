@@ -345,6 +345,8 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
+                {{-- Start Add Payment --}}
+                @if ($purchases[0])
                 <form action="{{ route('admin.purchase.payment', $purchases[0]->id) }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body">
@@ -377,9 +379,11 @@
                                             <div class="payment">
                                                 <div class="form-group has-feedback">
                                                     <label for="amount_1">Amount *</label>
-                                                    <input name="amount" type="text" id="amount"
+                                                    <input name="amount" type="number" id="amount"
                                                         value="{{ $purchases[0]->due }}" class="form-control"
-                                                        onClick="amount_null()">
+                                                        onClick="amount_null()" max="{{ $purchases[0]->due }}">
+                                                        <input type="hidden" name="old_due_amount" value="{{ $purchases[0]->due }}">
+                                                        <input type="hidden" name="paid_amount" value="{{ $purchases[0]->paid }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -429,6 +433,8 @@
                         <input type="submit" value="Add Payment" class="btn btn-primary">
                     </div>
                 </form>
+                @endif
+                {{-- End Add Payment --}}
             </div>
         </div>
     </div>
