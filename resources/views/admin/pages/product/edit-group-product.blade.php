@@ -124,7 +124,7 @@
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}"
-                                        {{ $product->product_size_id == $color->id ? 'selected' : '' }}>
+                                        {{ $product->product_color_id == $color->id ? 'selected' : '' }}>
                                         {{ $color->name }}
                                     </option>
 

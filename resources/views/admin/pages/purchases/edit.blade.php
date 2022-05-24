@@ -185,7 +185,7 @@
                                                             @php
                                                                 
                                                                 $cart_purchase_list = Session::get('cart_purchase_list');
-                                                                $purchase_item_id =  $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
+                                                                $purchase_item_id = $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
                                                                 $product_name = $cart_purchase_list[$key]['name'];
                                                                 $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
                                                                 $product_sku = $cart_purchase_list[$key]['sku'];
@@ -256,8 +256,8 @@
                                                         <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
-                                                                value="{{ $qty }}">
+                                                            <input type="hidden" id="purchase_total_qty"
+                                                                name="purchase_total_qty" value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_price"> {{ $pr }}
@@ -295,18 +295,19 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status" class="form-control input-tip select" required>
-                                            @if ($product_details->payment_status==0)
-                                            <option value="0">Due</option>
+                                        <select name="payment_status" id="payment_status"
+                                            class="form-control input-tip select" required>
+                                            @if ($product_details->payment_status == 0)
+                                                <option value="0">Due</option>
                                             @endif
-                                            @if ($product_details->payment_status==1)
-                                            <option value="1">Paid</option>
+                                            @if ($product_details->payment_status == 1)
+                                                <option value="1">Paid</option>
                                             @endif
-                                            @if ($product_details->payment_status==2)
-                                            <option value="2">Partial</option> 
+                                            @if ($product_details->payment_status == 2)
+                                                <option value="2">Partial</option>
                                             @endif
-                                            
-                                           
+
+
 
                                         </select>
 
@@ -330,7 +331,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="{{ $pr }}"
+                                        <input type="text" name="paid" id="paid" value="{{ $product_details->paid }}"
                                             class="form-control" onKeyup="paidAmount()">
 
                                     </div>
@@ -394,11 +395,11 @@
                                     <label for=""> &nbsp; &nbsp; &nbsp;</label>
                                     <span id="transation_id">
                                         @if ($product_details->payment_gateway != 'cash')
-                                        <input type=text name=transaction_id class="form-control"
-                                            value="{{ $product_details->transaction_id }}" required>
+                                            <input type=text name=transaction_id class="form-control"
+                                                value="{{ $product_details->transaction_id }}" required>
                                         @endif
                                     </span>
-                                    
+
                                     {{-- <span id="transation_id">
                                 </span> --}}
                                 </div>
@@ -406,8 +407,7 @@
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
                                         <div>
-                                            <textarea name="note" cols="20" rows="10"
-                                                class="form-control">{{ $product_details->note }}</textarea>
+                                            <textarea name="note" cols="20" rows="10" class="form-control">{{ $product_details->note }}</textarea>
                                         </div>
 
                                     </div>
@@ -417,8 +417,10 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="fprom-group">
-                                    <input type="submit" value="Update" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                    <a href="{{ route('admin.purchase.edit',Request::segment(3) ) }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                    <input type="submit" value="Update" class="btn btn-primary"
+                                        style="padding: 6px 15px; margin:15px 0;">
+                                    <a href="{{ route('admin.purchase.edit', Request::segment(3)) }}"
+                                        class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
                                 </div>
                             </div>
                             <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -654,7 +656,8 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $("#paid").val(result.amount);
+                    $paid = $("#paid").val();
+                    $("#due").val(result.amount - $paid);
 
 
                 },
@@ -682,36 +685,39 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
-            } else {
+            }else if (total_due == 0){
+                $("#payment_status").html(`<option value="1">Paid</option>`);
+            }
+             else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }
         }
 
         function count_purchase_total(id) {
             setTimeout(() => {
-            var purchase_price = $("#net_price_" + id + "").val();
-            var quantity = $("#quantity_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.purchase_product_details') }}',
-                data: {
-                    product_id: id,
-                    sale_quantity: quantity,
-                    purchase_price: purchase_price
-                },
-                success: function(result) {
-                    var total_product_price = purchase_price * quantity;
-                    $("#net_price_" + id + "").val(purchase_price);
-                    $("#subTotal_" + id + "").html(total_product_price);
+                var purchase_price = $("#net_price_" + id + "").val();
+                var quantity = $("#quantity_" + id + "").val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    data: {
+                        product_id: id,
+                        sale_quantity: quantity,
+                        purchase_price: purchase_price
+                    },
+                    success: function(result) {
+                        var total_product_price = purchase_price * quantity;
+                        $("#net_price_" + id + "").val(purchase_price);
+                        $("#subTotal_" + id + "").html(total_product_price);
 
-                    get_cart_total_amount_quantity();
+                        get_cart_total_amount_quantity();
 
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        }, 2000);
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 2000);
         }
 
         function checkValue() {
@@ -722,24 +728,24 @@
             }
         }
 
-        function delete_purech_items(product_id,purchase_item_id) {
+        function delete_purech_items(product_id, purchase_item_id) {
             // console.log(product_id);
             // console.log(purchase_item_id);
-                    $.ajax({
-                        type: "get",
-                        url: '{{ URL::route('admin.purchase_item_delete') }}',
-                        data: {
-                            product_id: product_id,
-                            purchase_item_id: purchase_item_id,
-                        },
-                        success: function(response) {
-                            $('.ui-sortable').html('');
-                            var total_qty = 0;
-                            var total_product_price = 0;
-                            $.each(response, function(key, value) {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.purchase_item_delete') }}',
+                data: {
+                    product_id: product_id,
+                    purchase_item_id: purchase_item_id,
+                },
+                success: function(response) {
+                    $('.ui-sortable').html('');
+                    var total_qty = 0;
+                    var total_product_price = 0;
+                    $.each(response, function(key, value) {
 
-                                var sub_total = value.price * value.quantity;
-                                $('.ui-sortable').prepend(`<tr>
+                        var sub_total = value.price * value.quantity;
+                        $('.ui-sortable').prepend(`<tr>
 							<th class="col-md-4">${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
 							<th class="col-md-2"><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
 							<th class="col-md-1 text-right">${value.ave_cost_price}</th>
@@ -752,20 +758,20 @@
 							</th>
                         </tr>`);
 
-                                total_qty = total_qty + value.quantity;
-                                total_product_price = total_product_price + value.price;
+                        total_qty = total_qty + value.quantity;
+                        total_product_price = total_product_price + value.price;
 
-                            });
-                            $("#total_purchase_qty").html(total_qty);
-                            $("#total_purchase_price").html(total_product_price);
-
-                            get_cart_total_amount_quantity();
-                        },
-                        dataType: 'json',
-                        maxResults: 10,
-                        delay: 100
                     });
-                }
+                    $("#total_purchase_qty").html(total_qty);
+                    $("#total_purchase_price").html(total_product_price);
+
+                    get_cart_total_amount_quantity();
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
 
         function set_null() {
             document.getElementById("add_item").value = "";

@@ -165,13 +165,13 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.purchase.generatePDF', $item->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                <a href="{{ route('admin.purchase.generatePDF', $result->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                     <i class="fa fa-download"></i>
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.purchase.edit', $item->id) }}" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                     <i class="fa fa-edit"></i>
                     <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
@@ -183,13 +183,13 @@
                 var result = confirm('Are you sure you want to delete this record?');
                 if(result){
                 event.preventDefault();
-                document.getElementById('delete-form-{{ $item->id }}').submit();
+                document.getElementById('delete-form-{{ $result->id }}').submit();
                 }" >
                     <i class="fa fa-trash-o"></i>
                     <span class="hidden-sm hidden-xs">Delete</span>
                 </a>
-                <form method="POST" id="delete-form-{{ $item->id }}"
-                    action="{{ route('admin.purchase.destroy', [$item->id]) }}">
+                <form method="POST" id="delete-form-{{ $result->id }}"
+                    action="{{ route('admin.purchase.destroy', [$result->id]) }}">
                     {{ csrf_field() }}
                     <input type="hidden" name="_method" value="DELETE">
                 </form>
