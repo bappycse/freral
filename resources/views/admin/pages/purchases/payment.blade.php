@@ -11,11 +11,13 @@
                 </tr>
             </thead>
             <tbody>
+                @forelse ($result as $item)
+                    
                 <tr class="">
-                    <td>22/05/2022 18:43</td>
-                    <td>POP2078</td>
-                    <td>50.00 </td>
-                    <td>Cash</td>
+                <td>{{ $item->date }}</td>
+                    <td>{{ $item->reference_no }}</td>
+                    <td>{{ $item->amount }}</td>
+                    <td>{{ $item->paid_by }}</td>
                     <td>
                         <div class="text-center">
                             <a href=""
@@ -30,6 +32,11 @@
                         </div>
                     </td>
                 </tr>
+                @empty
+                    <tr>
+                        <td>No Transaction Found!!!!</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

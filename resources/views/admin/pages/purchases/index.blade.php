@@ -378,12 +378,15 @@
                                         <div class="col-sm-6">
                                             <div class="payment">
                                                 <div class="form-group has-feedback">
-                                                    <label for="amount_1">Amount *</label>
+                                                    <label for="amount">Amount *</label>
                                                     <input name="amount" type="number" id="amount"
                                                         value="{{ $purchases[0]->due }}" class="form-control"
                                                         onClick="amount_null()" max="{{ $purchases[0]->due }}">
                                                         <input type="hidden" name="old_due_amount" value="{{ $purchases[0]->due }}">
                                                         <input type="hidden" name="paid_amount" value="{{ $purchases[0]->paid }}">
+                                                        <input type="hidden" name="total_amount" value="{{ $purchases[0]->total_amount }}">
+                                                        <input type="hidden" name="supplier_id" value="{{ $purchases[0]->supplier_id }}">
+                                                        <input type="hidden" name="purchase_id" value="{{ $purchases[0]->id }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -393,6 +396,9 @@
                                                 <select name="paid_by" id="paid_by" class="form-control"
                                                     onchange="payingBy()">
                                                     <option value="cash">Cash</option>
+                                                    <option value="Bkash">Bkash</option>
+                                                    <option value="Nagad">Nagad</option>
+                                                    <option value="Rocket">Rocket</option>
                                                     <option value="gift_card">Gift Card</option>
                                                     <option value="CC">Credit Card</option>
                                                     <option value="Cheque">Cheque</option>
@@ -549,31 +555,10 @@
                                                 <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
                                             </div>
                                         </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                            <select name="pcc_type" id="pcc_type_1" class="form-control pcc_type" placeholder="Card Type">
-                                                    <option value="Visa">Visa</option>
-                                                    <option value="MasterCard">MasterCard</option>
-                                                    <option value="Amex">Amex</option>
-                                                    <option value="Discover">Discover</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <input name="pcc_month" type="number" id="pcc_month_1" class="form-control" placeholder="Month" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-6">
                                             <div class="form-group">
         
-                                                <input name="pcc_year" type="number" id="pcc_year_1" class="form-control" placeholder="Year" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_ccv" type="text" id="pcc_cvv2_1" class="form-control" placeholder="CVV2" required>
+                                                <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
                                             </div>
                                         </div>
                                     </div>`;
@@ -581,6 +566,11 @@
             } else if(paid_by == 'Cheque'){
                 ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
+                            </div>`;
+                            $("#credit_card").html(ht);
+            }else if(paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket'){
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
                             $("#credit_card").html(ht);
             }else{
