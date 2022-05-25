@@ -35,13 +35,19 @@ class PurchaseController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
-        ->with('supplier', 'warehouse')
-        ->WithFilters($keyword,$warehouse_id,$supplier_id)
-        ->paginate($per_page)
-        ->withQueryString();
+            ->with('supplier', 'warehouse')
+            ->WithFilters($keyword, $warehouse_id, $supplier_id)
+            ->paginate($per_page)
+            ->withQueryString();
 
         return view('admin.pages.purchases.index', compact(
-            'purchases','suppliers','warehouses','per_page','keyword','warehouse_id','supplier_id'
+            'purchases',
+            'suppliers',
+            'warehouses',
+            'per_page',
+            'keyword',
+            'warehouse_id',
+            'supplier_id'
         ));
     }
 
@@ -172,7 +178,7 @@ class PurchaseController extends Controller
     }
     public function purchase_modal(Request $request, $id)
     {
-            $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+        $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
@@ -608,37 +614,39 @@ class PurchaseController extends Controller
 
     public function paymnent_histroy(Request $request, $id)
     {
-        $result =  SupplierPayment::where('purchase_id' ,$request->id)->get();
+        $result =  SupplierPayment::where('purchase_id', $request->id)->get();
         $view = view('admin.pages.purchases.payment', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
-    public function purchase_payment(Request $request, $id){
+    public function purchase_payment(Request $request)
+    {
         // return $request->all();
-        $old_due_amount = $request->old_due_amount; 
-        $amount = $request->amount; 
-        $paid_amount = $request->paid_amount; 
+        $old_due_amount = $request->old_due_amount;
+        $amount = $request->amount;
+        $paid_amount = $request->paid_amount;
         // $total_amount = $request->total_amount;
         $present_due = $old_due_amount - $amount;
         $present_paid = $paid_amount + $amount;
-        $payment_status = ''; 
-        
-        if($request->total_amount == $present_paid){
-            $payment_status = 1; 
-        }elseif($request->total_amount == $present_due){
+        $payment_status = '';
+
+        if ($request->total_amount == $present_paid) {
+            $payment_status = 1;
+        } elseif ($request->total_amount == $present_due) {
             $payment_status = 0;
-        }else{
+        } else {
             $payment_status = 2;
         }
-        
+
         $purchase_payment = [
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,
+            // 'id' =>$request->purchase_id,
         ];
-        
-        Purchase::where('id', $id)->update($purchase_payment);
-        
+
+        Purchase::where('id', $request->purchase_id)->update($purchase_payment);
+
         $purchase_payment = [
             'supplier_id' => $request->supplier_id,
             'purchase_id' => $request->purchase_id,
@@ -657,6 +665,10 @@ class PurchaseController extends Controller
         ];
         SupplierPayment::create($purchase_payment);
         return redirect()->back()->with('success', 'Payment  successfully!');
-
+    }
+    public function get_paymnent_histroy(Request $request, $id)
+    {
+        $result = Purchase::find($request->id);
+        return response()->json($result);
     }
 }
