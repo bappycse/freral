@@ -626,11 +626,9 @@ class PurchaseController extends Controller
     public function purchase_payment(Request $request, $id)
     {
         // return $request->all();
-        $purchase_payment = [
-            // 'supplier_id' => $request->amount,
-
-            //'product_items' =>$purchase_items 
-
-        ];
+        // $purchase_payment = [
+        //     'supplier_id' => $request->amount,
+        //     'product_items' =>$purchase_items 
+        // ];
     }
 }

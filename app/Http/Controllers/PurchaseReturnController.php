@@ -53,6 +53,20 @@ class PurchaseReturnController extends Controller
         return view('admin.pages.purchase_return.add', compact('billers'));
     }
 
+    public function add_purchase_return_byId(Request $request, $id)
+    {
+
+        // $request->session()->forget('return_purchase_data');
+
+        $purchase_details = Purchase::with(['purchase_items' => function ($q) {
+            $q->with('product');
+        },'supplier','warehouse'])->find($id);
+
+        $billers = Auth::user();
+
+        return view('admin.pages.purchase_return.add_by_prs_id', compact('purchase_details','billers'));
+    }
+
 
     public function store(Request $request)
     {
