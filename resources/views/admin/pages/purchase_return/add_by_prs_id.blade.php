@@ -22,7 +22,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     @include('admin.alert_message')
                     <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
                         @csrf
@@ -41,8 +41,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="{{ $purchase_details->reference_no }}" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value="{{ $data['referenceNo'] }}"
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -64,23 +64,23 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <input type="text" class="form-control" id="warehouseID" 
-                                                    value="{{ ucfirst($purchase_details->warehouse->name) }}" readonly>
-                                                    
+                                                    <input type="text" class="form-control" id="warehouseID"
+                                                        value="{{ ucfirst($data['warehouseName']) }}" readonly>
+
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Supplier </label>
-                                                    <input type="text" class="form-control" id="supplierID" 
-                                                    value="{{ ucfirst($purchase_details->supplier->name) }}" readonly>
-                                                   
+                                                    <input type="text" class="form-control" id="supplierID"
+                                                        value="{{ ucfirst($data['supplierName']) }}" readonly>
+
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
                                         <label class="table-label">Purchase Items </label>
@@ -89,56 +89,72 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="col-md-4">Product (Name,SKU)</th>
-                                                        <th class="col-md-1">Purchase Date</th>
-                                                        <th class="col-md-1">Expire Date</th>
-                                                        <th class="col-md-1">Average Cost</th>
-                                                        <th class="col-md-1">Purchase Cost</th>
-                                                        <th class="col-md-1">Quantity</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Product (Name,SKU)</th>
+                                                        <th>Purchase Date</th>
+                                                        <th>Expire Date</th>
+                                                        <th>Average Cost</th>
+                                                        <th>Purchase Cost</th>
+                                                        <th>Quantity</th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>)</th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable" id="tbody">
-                                                    @forelse ($purchase_details->purchase_items as $item)
-                                                    <tr id="rowId_{{ $item->product_id }}">
-                                                        <th class="col-md-4">
-                                                            <strong>Name: </strong>{{ $item->product->name }}
-                                                            <br>SKU: {{ $item->product->sku }}
-                                                            <input type="hidden" name="product_id[]" id="productId_" value="{{ $item->product_id }}">
-                                                        </th>
-                                                        <th class="col-md-1 text-center">
-                                                            {{ $item->purchase_date }}
-                                                            <input type="hidden" name="purchase_date[]" id="purchase_date_{{ $item->product_id }}" value="{{ $item->purchase_date }}">
-                                                        </th>
-                                                        <th class="col-md-1 text-center">
-                                                            {{ $item->expire_date }}
-                                                            <input type="hidden" name="expire_date[]" value="{{ $item->expire_date }}">
-                                                        </th>
-                                                        <th class="col-md-1 text-center">
-                                                            {{ $item->previous_average_cost }}
-                                                            <input type="hidden" name="previous_average_cost[]" id="previous_average_cost_{{ $item->product_id }}" value="{{ $item->previous_average_cost }}">
-                                                        </th>
-                                                        <th class="col-md-1 text-center">
-                                                            {{ $item->purchase_cost }}
-                                                            <input type="hidden" name="purchase_cost[]" value="{{ $item->purchase_cost }}">
-                                                        </th>
-                                                        <th class="col-md-1 text-center">
-                                                            <input type="number" name="quantity[]" id="quantity_{{ $item->product_id }}" onKeyup="count_return_total({{ $item->product_id }})" onClick="count_return_total({{ $item->product_id }})"  value="{{ $item->quantity }}" min="1" max="{{ $item->quantity }}" 
-                                                                class="form-control">
-                                                        </th>
-                                                        <th class="text-right"  id="subTotal_{{ $item->product_id }}">
-                                                            {{ $item->total_cost }}
-                                                            <input type="hidden" class="subTotal" name="total_cost[]" id="total_cost_{{ $item->product_id }}" value="{{ $item->total_cost }}">
-                                                        </th>
-                                                        <th style="width: 30px !important; text-align: center;">
-                                                           <i onClick="deleteRow({{ $item->product_id }})" class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                        </th>
-                                                    </tr>
-                                                
-                                                @empty
-                                                @endforelse
-                                                
+                                                    @forelse ($purchase_details as $item)
+                                                        <tr id="rowId_{{ $item['product_id'] }}">
+                                                            <th>
+                                                                <strong>Name: </strong>{{ $item['product_name'] }}
+                                                                <br>SKU: {{ $item['product_sku'] }}
+                                                                <input type="hidden" name="product_id[]" id="productId_"
+                                                                    value="{{ $item['product_id'] }}">
+                                                            </th>
+                                                            <th class="text-center">
+                                                                {{ $item['purchase_date'] }}
+                                                                <input type="hidden" name="purchase_date[]"
+                                                                    id="purchase_date_{{ $item['product_id'] }}"
+                                                                    value="{{ $item['purchase_date'] }}">
+                                                            </th>
+                                                            <th class="text-center">
+                                                                {{ $item['expire_date'] }}
+                                                                <input type="hidden" name="expire_date[]"
+                                                                    value="{{ $item['expire_date'] }}">
+                                                            </th>
+                                                            <th class="text-center">
+                                                                {{ $item['previous_average_cost'] }}
+                                                                <input type="hidden" name="previous_average_cost[]"
+                                                                    id="previous_average_cost_{{ $item['product_id'] }}"
+                                                                    value="{{ $item['previous_average_cost'] }}">
+                                                            </th>
+                                                            <th class="text-center">
+                                                                {{ $item['purchase_cost'] }}
+                                                                <input type="hidden" name="purchase_cost[]"
+                                                                    value="{{ $item['purchase_cost'] }}">
+                                                            </th>
+                                                            <th class="text-center">
+                                                                <input type="number" name="quantity[]"
+                                                                    id="quantity_{{ $item['product_id'] }}"
+                                                                    onKeyup="count_return_total({{ $item['product_id'] }})"
+                                                                    onClick="count_return_total({{ $item['product_id'] }})"
+                                                                    value="{{ $item['quantity'] }}" min="1"
+                                                                    max="{{ $item['old_qty'] }}" class="form-control">
+                                                            </th>
+                                                            <th class="text-right"
+                                                                id="subTotal_{{ $item['product_id'] }}">
+                                                                {{ $item['total_cost'] }}
+                                                                <input type="hidden" class="subTotal"
+                                                                    name="total_cost[]"
+                                                                    id="total_cost_{{ $item['product_id'] }}"
+                                                                    value="{{ $item['total_cost'] }}">
+                                                            </th>
+                                                            <th style="width: 30px !important; text-align: center;">
+                                                                <i onClick="deleteRow({{ $item['product_id'] }})"
+                                                                    class="fa fa-trash-o"
+                                                                    style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                            </th>
+                                                        </tr>
+
+                                                    @empty
+                                                    @endforelse
 
                                                 </tbody>
                                                 <tfoot>
@@ -182,8 +198,8 @@
                                             <div class="form-group">
                                                 <label for="purchase_return_note">Purchase Return Note</label>
                                                 <div>
-                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control"
-                                                        id="purchase_return_note" dir="ltr"></textarea>
+                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note"
+                                                        dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -192,8 +208,7 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10"
-                                                        class="form-control" id="reson_for_cancellation"
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
 
@@ -208,7 +223,8 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.purchase-return.create') }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.purchase-return.create') }}" class="btn btn-danger"
+                                            id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
