@@ -261,12 +261,12 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm" 
-                                                            onClick="addPayment({{ $purchase->id }})">
+                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                                onClick="addPayment({{ $purchase->id }})">
                                                                 <i class="fa fa-money">
                                                                 </i> Add Payment
                                                             </a>
-                                                            
+
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
@@ -294,16 +294,17 @@
                                                             </a>
                                                         </li>
                                                         @php
-                                                            $purchase_return = \ App\Models\PurchaseReturn::where('purchase_id',$purchase->id)->first();
+                                                            $purchase_return = \App\Models\PurchaseReturn::where('purchase_id', $purchase->id)->first();
                                                         @endphp
                                                         @if (!$purchase_return)
-                                                        <li>
-                                                            <a href="{{ route('admin.purchase-return.add.byId',$purchase->id) }}">
-                                                                <i class="fa fa-angle-double-left"> </i> Return Purchase
-                                                            </a>
-                                                        </li>
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
+                                                                    <i class="fa fa-angle-double-left"> </i> Return Purchase
+                                                                </a>
+                                                            </li>
                                                         @endif
-                                                      
+
                                                         <li>
                                                             <a class="" href="#" class="po"
                                                                 title="<b>Delete Purchase</b>" rel="popover"
@@ -354,24 +355,24 @@
                         <p>Please fill in the information below. The field labels marked with * are required input fields.
                         </p>
 
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <div class="form-group has-feedback">
-                                        <label for="date">Date *</label>
-                                        <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
-                                            id="date">
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="form-group">
-                                        <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control"
-                                            id="reference_no">
-                                    </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group has-feedback">
+                                    <label for="date">Date *</label>
+                                    <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
+                                        id="date">
                                 </div>
                             </div>
-                            <div class="clearfix"></div>
-                            <div id="payments">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="reference_no">Reference No</label>
+                                    <input type="text" name="reference_no" value="" class="form-control"
+                                        id="reference_no">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div id="payments">
 
                             <div class="well well-sm well_1">
                                 <div class="col-md-12">
@@ -380,60 +381,58 @@
                                             <div class="payment">
                                                 <div class="form-group has-feedback">
                                                     <label for="amount">Amount *</label>
-                                                    <input name="amount" type="number" id="amount"
-                                                        value="" class="form-control"
-                                                        onClick="amount_null()" onkeyup="maxValue()">
-                                                        <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
-                                                        <input type="hidden" id="paid_amount" name="paid_amount" value="">
-                                                        <input type="hidden" id="total_amount" name="total_amount" value="">
-                                                        <input type="hidden" id="supplierId" name="supplier_id" value="">
-                                                        <input type="hidden" id="pId" name="purchase_id" value="">
+                                                    <input name="amount" type="number" id="amount" value=""
+                                                        class="form-control" onClick="amount_null()"
+                                                        onkeyup="maxValue()">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount" value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount" value="">
+                                                    <input type="hidden" id="supplierId" name="supplier_id" value="">
+                                                    <input type="hidden" id="pId" name="purchase_id" value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-6">
-                                                <div class="form-group has-feedback">
-                                                    <label for="paid_by_1">Paying by *</label>
-                                                    <select name="paid_by" id="paid_by" class="form-control"
-                                                        onchange="payingBy()">
-                                                        <option value="cash">Cash</option>
-                                                        <option value="Bkash">Bkash</option>
-                                                        <option value="Nagad">Nagad</option>
-                                                        <option value="Rocket">Rocket</option>
-                                                        <option value="gift_card">Gift Card</option>
-                                                        <option value="CC">Credit Card</option>
-                                                        <option value="Cheque">Cheque</option>
-                                                        <option value="other">Other</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <span id="credit_card"></span>
-
                                         </div>
-                                        <div class="clearfix"></div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group has-feedback">
+                                                <label for="paid_by">Paying by *</label>
+                                                <select name="paid_by" id="paid_by" class="form-control"
+                                                    onchange="payingBy()">
+                                                    <option value="cash">Cash</option>
+                                                    <option value="Bkash">Bkash</option>
+                                                    <option value="Nagad">Nagad</option>
+                                                    <option value="Rocket">Rocket</option>
+                                                    <option value="gift_card">Gift Card</option>
+                                                    <option value="CC">Credit Card</option>
+                                                    <option value="Cheque">Cheque</option>
+                                                    <option value="other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <span id="credit_card"></span>
+
                                     </div>
                                     <div class="clearfix"></div>
                                 </div>
-
+                                <div class="clearfix"></div>
                             </div>
 
-                            <div class="form-group">
-                                <label for="attachment">Attachment</label>
-                                <span class="file-input file-input-new">
-                                    <div class="input-group ">
-                                        <div class="input-group-btn">
-                                            <input id="attachment" type="file" data-browse-label="Browse ..."
-                                                name="userfile" data-show-upload="false" data-show-preview="false"
-                                                class="form-control file">
-                                        </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="attachment">Attachment</label>
+                            <span class="file-input file-input-new">
+                                <div class="input-group ">
+                                    <div class="input-group-btn">
+                                        <input id="attachment" type="file" data-browse-label="Browse ..." name="userfile"
+                                            data-show-upload="false" data-show-preview="false" class="form-control file">
                                     </div>
-                                </span>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="note">Note</label>
-                                <div class="">
-                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
                                 </div>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">Note</label>
+                            <div class="">
+                                <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
                             </div>
                         </div>
                     </div>
@@ -539,8 +538,8 @@
             document.getElementById("amount").value = "";
         }
 
-       
-        function addPayment(paymentId){
+
+        function addPayment(paymentId) {
             // console.log(paymentId);
             var paid_by = document.getElementById('paid_by').value;
             $.ajax({
@@ -566,6 +565,7 @@
                     alert("server not responding....");
                 })
         }
+
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
             // alert(paid_by);
@@ -606,15 +606,16 @@
                 $("#credit_card").html(ht);
             }
         }
-        function maxValue(){
+
+        function maxValue() {
             var amount = parseInt($('#amount').val());
             var old_due_amount = parseInt($('#old_due_amount').val());
-            if(old_due_amount < amount){
-                alert('Paid amount less than or equal' +' '+old_due_amount);
-            $('#amount').val(old_due_amount);
+            if (old_due_amount < amount) {
+                alert('Paid amount less than or equal' + ' ' + old_due_amount);
+                $('#amount').val(old_due_amount);
             }
-            
-            
+
+
         }
     </script>
 @endpush
