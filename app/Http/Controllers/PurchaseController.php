@@ -619,7 +619,7 @@ class PurchaseController extends Controller
         return response()->json(['html' => $view]);
     }
 
-    public function purchase_payment(Request $request, $id)
+    public function purchase_payment(Request $request)
     {
         // return $request->all();
         $old_due_amount = $request->old_due_amount;
@@ -642,9 +642,10 @@ class PurchaseController extends Controller
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,
+            // 'id' =>$request->purchase_id,
         ];
 
-        Purchase::where('id', $id)->update($purchase_payment);
+        Purchase::where('id', $request->purchase_id)->update($purchase_payment);
 
         $purchase_payment = [
             'supplier_id' => $request->supplier_id,
@@ -664,5 +665,10 @@ class PurchaseController extends Controller
         ];
         SupplierPayment::create($purchase_payment);
         return redirect()->back()->with('success', 'Payment  successfully!');
+    }
+    public function get_paymnent_histroy(Request $request, $id)
+    {
+        $result = Purchase::find($request->id);
+        return response()->json($result);
     }
 }

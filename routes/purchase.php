@@ -6,9 +6,10 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('purchase', PurchaseController::class);
-    Route::post('purchase-payment/{id}', [PurchaseController::class, 'purchase_payment'])->name('purchase.payment');
+    Route::post('purchase-payment', [PurchaseController::class, 'purchase_payment'])->name('purchase.payment');
     Route::get('purchase-modal/{id}', [PurchaseController::class, 'purchase_modal'])->name('purchase.modal');
-    Route::get('paymnent-histroy/{id}', [PurchaseController::class, 'paymnent_histroy'])->name('purchase.paymnent');
+    Route::get('payment-histroy/{id}', [PurchaseController::class, 'paymnent_histroy'])->name('payment.histroy');
+    Route::get('get-payment-histroy/{id}', [PurchaseController::class, 'get_paymnent_histroy'])->name('purchase.get');
     Route::get('generate-pdf/{id}', [PurchaseController::class, 'generatePDF'])->name('purchase.generatePDF');
     Route::get('purchase-details/{id}', [PurchaseController::class, 'details'])->name('purchase.details');
     // Route::get('expenses', [PurchaseController::class, 'expenses'])->name('expenses');

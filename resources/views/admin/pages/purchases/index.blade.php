@@ -261,10 +261,12 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm">
+                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm" 
+                                                            onClick="addPayment({{ $purchase->id }})">
                                                                 <i class="fa fa-money">
                                                                 </i> Add Payment
                                                             </a>
+                                                            
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
@@ -346,14 +348,11 @@
                     </button>
                 </div>
                 {{-- Start Add Payment --}}
-                @if ($purchases[0])
-                    <form action="{{ route('admin.purchase.payment', $purchases[0]->id) }}" method="post"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <div class="modal-body">
-                            <p>Please fill in the information below. The field labels marked with * are required input
-                                fields.
-                            </p>
+                <form action="{{ route('admin.purchase.payment') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <p>Please fill in the information below. The field labels marked with * are required input fields.
+                        </p>
 
                             <div class="row">
                                 <div class="col-sm-6">
@@ -374,27 +373,21 @@
                             <div class="clearfix"></div>
                             <div id="payments">
 
-                                <div class="well well-sm well_1">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="payment">
-                                                    <div class="form-group has-feedback">
-                                                        <label for="amount">Amount *</label>
-                                                        <input name="amount" type="number" id="amount"
-                                                            value="{{ $purchases[0]->due }}" class="form-control"
-                                                            onClick="amount_null()" max="{{ $purchases[0]->due }}">
-                                                        <input type="hidden" name="old_due_amount"
-                                                            value="{{ $purchases[0]->due }}">
-                                                        <input type="hidden" name="paid_amount"
-                                                            value="{{ $purchases[0]->paid }}">
-                                                        <input type="hidden" name="total_amount"
-                                                            value="{{ $purchases[0]->total_amount }}">
-                                                        <input type="hidden" name="supplier_id"
-                                                            value="{{ $purchases[0]->supplier_id }}">
-                                                        <input type="hidden" name="purchase_id"
-                                                            value="{{ $purchases[0]->id }}">
-                                                    </div>
+                            <div class="well well-sm well_1">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="payment">
+                                                <div class="form-group has-feedback">
+                                                    <label for="amount">Amount *</label>
+                                                    <input name="amount" type="number" id="amount"
+                                                        value="" class="form-control"
+                                                        onClick="amount_null()" onkeyup="maxValue()">
+                                                        <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
+                                                        <input type="hidden" id="paid_amount" name="paid_amount" value="">
+                                                        <input type="hidden" id="total_amount" name="total_amount" value="">
+                                                        <input type="hidden" id="supplierId" name="supplier_id" value="">
+                                                        <input type="hidden" id="pId" name="purchase_id" value="">
                                                 </div>
                                             </div>
                                             <div class="col-sm-6">
@@ -443,11 +436,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <input type="submit" value="Add Payment" class="btn btn-primary">
-                        </div>
-                    </form>
-                @endif
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Add Payment" class="btn btn-primary">
+                    </div>
+                </form>
                 {{-- End Add Payment --}}
             </div>
         </div>
@@ -520,13 +513,13 @@
                 })
         }
 
-        function paymentDetails(paymenttId) {
-            console.log(paymenttId);
+        function paymentDetails(paymentId) {
+            console.log(paymentId);
             $.ajax({
-                    url: '{{ URL::route('admin.purchase.paymnent', 'paymenttId') }}',
+                    url: '{{ URL::route('admin.payment.histroy', 'paymentId') }}',
                     type: 'GET',
                     data: {
-                        id: paymenttId
+                        id: paymentId
                     },
 
                 })
@@ -546,6 +539,33 @@
             document.getElementById("amount").value = "";
         }
 
+       
+        function addPayment(paymentId){
+            // console.log(paymentId);
+            var paid_by = document.getElementById('paid_by').value;
+            $.ajax({
+                    url: '{{ URL::route('admin.purchase.get', 'paymentId') }}',
+                    type: 'GET',
+                    data: {
+                        id: paymentId
+                    },
+
+                })
+
+                .done(function(data) {
+                    $("#amount").val(data.due);
+                    $("#old_due_amount").val(data.due);
+                    $("#paid_amount").val(data.paid);
+                    $("#total_amount").val(data.total_amount);
+                    $("#supplierId").val(data.supplier_id);
+                    $("#pId").val(data.id);
+                    // console.log(data.id);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
             // alert(paid_by);
@@ -585,6 +605,16 @@
                 ht = '';
                 $("#credit_card").html(ht);
             }
+        }
+        function maxValue(){
+            var amount = $('#amount').val();
+            var old_due_amount = $('#old_due_amount').val();
+            if(old_due_amount < amount){
+                alert('Paid amount less than or equal' +' '+old_due_amount);
+            $('#amount').val(old_due_amount);
+            }
+            
+            
         }
     </script>
 @endpush
