@@ -615,7 +615,7 @@ class PurchaseController extends Controller
     public function paymnent_histroy(Request $request, $id)
     {
         $result =  SupplierPayment::where('purchase_id', $request->id)->get();
-        $view = view('admin.pages.purchases.payment', compact('result'))->render();
+        $view = view('admin.pages.purchases.payment-histroy', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 

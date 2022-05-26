@@ -607,8 +607,8 @@
             }
         }
         function maxValue(){
-            var amount = $('#amount').val();
-            var old_due_amount = $('#old_due_amount').val();
+            var amount = parseInt($('#amount').val());
+            var old_due_amount = parseInt($('#old_due_amount').val());
             if(old_due_amount < amount){
                 alert('Paid amount less than or equal' +' '+old_due_amount);
             $('#amount').val(old_due_amount);
