@@ -87,149 +87,166 @@
                             </tfoot>
                             <tbody>
                                 @forelse ($delivery as $item)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                        data-toggle="modal" data-target="#modalDeliveryDetails">
-                                                        @if($item->product_order)
-                                                        {{ $item->product_order->order_date }}
-                                                        @endif
-                                                    </td>
-                                        <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                        data-toggle="modal" data-target="#modalDeliveryDetails">
-                                                        @if($item->product_order)
-                                            @php
-                                                $extrastr = $item->product_order_id;
-                                                if (strlen($item->product_order_id) < 6) {
-                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
-                                                }
-                                            @endphp
-                                            ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
-                                            @endif
-                                        </td>
-                                        <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                        data-toggle="modal" data-target="#modalDeliveryDetails">{{ $item->user->name }}</td>
-                                        
-                                    <td class="">
-                                    <div class="text-center">
-                                        @if ($item->delivery_status == 1)
-                                            <span class="label label-info">
-                                            {{ 'Pending' }}
-                                            </span>
-                                            @elseif($item->delivery_status == 2)
-                                            <span class="label label-success">
-                                            {{ 'Delivered' }}
-                                            </span>
-                                            @elseif($item->delivery_status == 3)
-                                            <span class="label label-warning">
-                                            {{ 'Partial' }}
-                                            </span>
-                                            @elseif($item->delivery_status == 0)
-                                            <span class="label label-danger">
-                                            {{ 'Cancel' }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                    </td>
-                                    <td class="text-center">
-                                    @if ($item->delivery_status == 3 || $item->delivery_status == 0)
-                                    {{ $item->reason_status }}
-                                    @elseif ($item->delivery_status == 2)
-                                    <i class="fa fa-check-square fa-2x"></i>
-                                    @else
-                                    <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
-                                    @endif
-                                    </td>
-                                    <td class=""> </td>
-                                    <td class="">
-                                    <div class="text-center">
-                                        <div class="btn-group text-left">
-                                            <button type="button"
-                                                class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                data-toggle="dropdown">Actions
-                                            <span class="caret">
-                                            </span>
-                                            </button>
-                                            <ul class="dropdown-menu pull-right" role="menu">
-                                                <li>
-                                                    <a href="#"
-                                                        onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                        data-toggle="modal" data-target="#modalDeliveryDetails"
-                                                        class="tip"
-                                                        data-original-title="Delivery Details">
-                                                        <i class="fa fa-file-text-o"> </i>
-                                                        Delivery Details
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#" data-toggle="modal" data-target="#myModal">
-                                                        <i class="fa fa-edit"> </i> 
-                                                        Edit Delivery
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">
-                                                        <i class="fa fa-file-pdf-o"> </i> 
-                                                        Download as PDF
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="" href="#" onclick="
-                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                    if(result){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                    }">
-                                                <i class="fa fa-trash-o"></i>
-                                                Delete Delivery
-                                            </a>
-                                            {{-- <form method="POST" id="delete-form-{{ $item->id }}"
+                                    {{-- {{ $item }} --}}
+                                    @if ($item->product_order)
+                                        <tr>
+                                            <td>
+                                                @php
+                                                    $i = $delivery->perPage() * ($delivery->currentPage() - 1);
+                                                @endphp
+                                                {{-- {{ $i }} --}}
+                                                {{ $loop->iteration + $i }}
+                                            </td>
+                                            <td class="text-center"
+                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails">
+                                                @if ($item->product_order)
+                                                    {{ $item->product_order->order_date }}
+                                                @endif
+                                            </td>
+                                            <td class="text-center"
+                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails">
+                                                @if ($item->product_order)
+                                                    @php
+                                                        $extrastr = $item->product_order_id;
+                                                        if (strlen($item->product_order_id) < 6) {
+                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
+                                                        }
+                                                    @endphp
+                                                    ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
+                                                @endif
+                                            </td>
+                                            <td class=""
+                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails">
+                                                {{ $item->user->name }}</td>
+
+                                            <td class="">
+                                                <div class="text-center">
+                                                    @if ($item->delivery_status == 1)
+                                                        <span class="label label-info">
+                                                            {{ 'Pending' }}
+                                                        </span>
+                                                    @elseif($item->delivery_status == 2)
+                                                        <span class="label label-success">
+                                                            {{ 'Delivered' }}
+                                                        </span>
+                                                    @elseif($item->delivery_status == 3)
+                                                        <span class="label label-warning">
+                                                            {{ 'Partial' }}
+                                                        </span>
+                                                    @elseif($item->delivery_status == 0)
+                                                        <span class="label label-danger">
+                                                            {{ 'Cancel' }}
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($item->delivery_status == 3 || $item->delivery_status == 0)
+                                                    {{ $item->reason_status }}
+                                                @elseif ($item->delivery_status == 2)
+                                                    <i class="fa fa-check-square fa-2x"></i>
+                                                @else
+                                                    <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
+                                                @endif
+                                            </td>
+                                            <td class=""> </td>
+                                            <td class="">
+                                                <div class="text-center">
+                                                    <div class="btn-group text-left">
+                                                        <button type="button"
+                                                            class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                            data-toggle="dropdown">Actions
+                                                            <span class="caret">
+                                                            </span>
+                                                        </button>
+                                                        <ul class="dropdown-menu pull-right" role="menu">
+                                                            <li>
+                                                                <a href="#"
+                                                                    onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                                    data-toggle="modal" data-target="#modalDeliveryDetails"
+                                                                    class="tip"
+                                                                    data-original-title="Delivery Details">
+                                                                    <i class="fa fa-file-text-o"> </i>
+                                                                    Delivery Details
+                                                                </a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="#" data-toggle="modal" data-target="#myModal">
+                                                                    <i class="fa fa-edit"> </i>
+                                                                    Edit Delivery
+                                                                </a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="#">
+                                                                    <i class="fa fa-file-pdf-o"> </i>
+                                                                    Download as PDF
+                                                                </a>
+                                                            </li>
+                                                            <li>
+                                                                <a class="" href="#" onclick="
+                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                    if(result){
+                                                                    event.preventDefault();
+                                                                    document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                                    }">
+                                                                    <i class="fa fa-trash-o"></i>
+                                                                    Delete Delivery
+                                                                </a>
+                                                                {{-- <form method="POST" id="delete-form-{{ $item->id }}"
                                                 action="{{ route('admin.blogs.destroy', [$item->id]) }}">
                                                 {{ csrf_field() }}
                                                 <input type="hidden" name="_method" value="DELETE">
                                             </form> --}}
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    </td>
-                                </tr>
-                            @empty
-                            @endforelse
-                        </tbody>
-               </table>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @empty
+                                    <tr>
+                                        <td>No Data!!!</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
+
+            {{-- Modal Start --}}
+            <div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content" style="height: 700px;
+                      overflow: scroll;">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Order Details</h4>
+                        </div>
+                        <div class="modal-body">
+                            <span id="details_content"></span>
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Modal --}}
         </div>
     </div>
-    {{-- Modal End --}}
-
-    {{-- Modal Start --}}
-<div class="modal fade" id="modalDeliveryDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog modal-lg" role="document">
-   <div class="modal-content" style="height: 700px;
-      overflow: scroll;">
-      <div class="modal-header">
-         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-         <span aria-hidden="true">&times;</span>
-         </button>
-         <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-            onclick="window.print();">
-         <i class="fa fa-print"></i> Print </button>
-         <h4 class="modal-title" id="myModalLabel">Order Details</h4>
-      </div>
-      <div class="modal-body">
-         <span id="details_content"></span>
-         <script type="text/javascript">
-            $(document).ready(function() {
-                $('.tip').tooltip();
-            });
-         </script>
-      </div>
-   </div>
-</div>
-</div>
-{{-- End Modal --}}
 @endsection
 @push('scripts')
     <script>
@@ -254,15 +271,14 @@ aria-hidden="true">
                     alert("server not responding....");
                 })
         }
-        
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
-            
-        });
 
+        });
     </script>
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

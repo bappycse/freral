@@ -76,13 +76,19 @@
 
                                 <tr>
                                     <td>Price</td>
-                                    <td><strong> {{ $data['min_price'] }}</strong> -
-                                        <strong>{{ $data['max_price'] }} </strong></td>
+                                    <td>
+                                        @php
+                                            $group_product_id = \App\Models\GroupProduct::where('group_product_id', $data['product_details']->id)
+                                                ->pluck('product_id')
+                                                ->toArray();
+                                            $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
+                                            $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
+                                            
+                                        @endphp
+                                        <strong> {{ $data['min_price'] }} </strong> -
+                                        <strong>{{ $data['max_price'] }}</strong>
+                                    </td>
                                 </tr>
-                                {{-- <tr>
-                        <td>Tax Method</td>
-                        <td>Exclusive</td>
-                    </tr> --}}
 
                             </tbody>
                         </table>
@@ -114,10 +120,12 @@
                                                     {{ $item->product->name }}</td>
                                                 <td onclick="productDetails({{ $item->product->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
-                                                    data-original-title="Details Product">{{ $item->product->sku }}</td>
+                                                    data-original-title="Details Product">{{ $item->product->sku }}
+                                                </td>
                                                 <td onclick="productDetails({{ $item->product->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
-                                                    data-original-title="Details Product">{{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}
+                                                    data-original-title="Details Product">
+                                                    {{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}
                                                 </td>
                                             </tr>
                                         @empty
@@ -151,7 +159,7 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="{{ $data['product_details']->product_type == '1'? route('admin.products.edit', $data['product_details']->id): route('admin.group-products.edit', $data['product_details']->id) }}"
+                        <a href="{{ $data['product_details']->product_type == '1' ? route('admin.products.edit', $data['product_details']->id) : route('admin.group-products.edit', $data['product_details']->id) }}"
                             class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
                             <i class="fa fa-edit"></i>
                             <span class="hidden-sm hidden-xs">Edit</span>
@@ -180,54 +188,54 @@
 </div>
 
 <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-            <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                onclick="window.print();">
-                <i class="fa fa-print"></i> Print </button>
-            <h4 class="modal-title" id="myModalLabel">Product Details</h4>
-        </div>
-        <div class="modal-body">
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                    onclick="window.print();">
+                    <i class="fa fa-print"></i> Print </button>
+                <h4 class="modal-title" id="myModalLabel">Product Details</h4>
+            </div>
+            <div class="modal-body">
 
-            <span id="details_content"></span>
+                <span id="details_content"></span>
 
 
-            <script type="text/javascript">
-                $(document).ready(function() {
-                    $('.tip').tooltip();
-                });
-            </script>
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
         </div>
     </div>
 </div>
-</div>
 @push('scripts')
-<script>
-    function productDetails(productId) {
-        console.log(productId);
-        $.ajax({
-                url: '{{ URL::route('admin.products.show', 'productId') }}',
-                type: 'GET',
-                data: {
-                    id: productId
-                },
+    <script>
+        function productDetails(productId) {
+            console.log(productId);
+            $.ajax({
+                    url: '{{ URL::route('admin.products.show', 'productId') }}',
+                    type: 'GET',
+                    data: {
+                        id: productId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#details_content").html(data.html);
-                console.log(data);
+                    $("#details_content").html(data.html);
+                    console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
-</script>
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+    </script>
 @endpush

@@ -119,13 +119,13 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="col-md-4">Product (Name,SKU)</th>
-                                                        <th class="col-md-1">Purchase Date</th>
-                                                        <th class="col-md-1">Expire Date</th>
-                                                        <th class="col-md-1">Average Cost</th>
-                                                        <th class="col-md-1">Purchase Cost</th>
-                                                        <th class="col-md-1">Quantity</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Product (Name,SKU)</th>
+                                                        <th>Purchase Date</th>
+                                                        <th>Expire Date</th>
+                                                        <th>Average Cost</th>
+                                                        <th>Purchase Cost</th>
+                                                        <th>Quantity</th>
+                                                        <th>Subtotal(<span class="currency">BDT</span>)</th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>

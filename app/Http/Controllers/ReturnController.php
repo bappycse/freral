@@ -28,15 +28,26 @@ class ReturnController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $column_name = $request->column_name;
+        $warehouse_id = $request->warehouse_id;
+        $customer_id = $request->customer_id;
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
 
         $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
             ->orderBy('id', 'DESC')
-            ->WithFilters($request->keyword, $request->column_name)
+            ->WithFilters($request->keyword, $warehouse_id, $customer_id)
             ->paginate($per_page)
-            ->withPath('returns?keyword=' . $request->keyword . '&column_name=' . $request->column_name);
+            ->withQueryString();
 
-        return view('admin.pages.returns.index', compact('returns', 'per_page', 'keyword', 'column_name'));
+        return view('admin.pages.returns.index', compact(
+            'returns',
+            'per_page',
+            'keyword',
+            'customers',
+            'warehouses',
+            'warehouse_id',
+            'customer_id'
+        ));
     }
 
 

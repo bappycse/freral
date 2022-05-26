@@ -106,7 +106,11 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            {{ $loop->iteration }}
+                                            @php
+                                                $i = $products->perPage() * ($products->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -126,182 +130,199 @@
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->name }}</td>
-                                        <td class="">
+                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        <td class="">
-                                            @if ($product->categories[0])
-                                                <span class="label label-info">{{ $product->categories[0]->name }}</span>
+                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @forelse ($product->categories as $item)
+                                                @if ($loop->index == 2)
+                                                @break
                                             @endif
-                                            @if ($product->categories[1])
-                                                <span class="label label-info">{{ $product->categories[1]->name }}</span>
-                                            @endif
-                                        </td>
-                                        <td class="">
-                                            @php
-                                                $group_product_id = \App\Models\GroupProduct::where('group_product_id', $product->id)
-                                                    ->pluck('product_id')
-                                                    ->toArray();
-                                                $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
-                                                $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
-                                                
-                                            @endphp
-                                            <strong> {{ $data['min_price'] }} </strong> -
-                                            <strong>{{ $data['max_price'] }}</strong>
-                                        </td>
+                                            <span class="label label-info">{{ $item->name }}</span>
+                                        @empty
+                                        @endforelse
+                                    </td>
+                                    <td class="">
+                                        @php
+                                            $group_product_id = \App\Models\GroupProduct::where('group_product_id', $product->id)
+                                                ->pluck('product_id')
+                                                ->toArray();
+                                            $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
+                                            $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
+                                            
+                                        @endphp
+                                        <strong> {{ $data['min_price'] }} </strong> -
+                                        <strong>{{ $data['max_price'] }}</strong>
+                                    </td>
 
-                                        {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="text-center">
-                                                    <a href="{{ route('admin.group-products.show', $product->id) }}"><i
-                                                            class="fa fa-file-text"></i>
-                                                    </a>
-                                                    <a href="{{ route('admin.group-products.edit', $product->id) }}"
-                                                        class="tip" data-original-title="Edit Product"><i
-                                                            class="fa fa-edit"></i>
-                                                    </a>
-                                                    <a class="" href="#" onclick="
-                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                    if(result){
-                                                                    event.preventDefault();
-                                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                    }">
-                                                        <i class="fa fa-trash-o"></i>
-                                                    </a>
-                                                    <form method="POST" id="delete-form-{{ $product->id }}"
-                                                        action="{{ route('admin.group-products.destroy', [$product->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-
-                                                </div>
+                                    {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
+                                    <td class="">
+                                        <div class="text-center">
+                                            <div class="btn-group text-left">
+                                                <button type="button"
+                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                    data-toggle="dropdown">Actions <span
+                                                        class="caret"></span></button>
+                                                <ul class="dropdown-menu pull-right" role="menu">
+                                                    <li>
+                                                        <a
+                                                            href="{{ route('admin.group-products.show', $product->id) }}"><i
+                                                                class="fa fa-file-text"></i>Product Details
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{{ route('admin.group-products.edit', $product->id) }}"
+                                                            class="tip" data-original-title="Edit Product"><i
+                                                                class="fa fa-edit"></i>Edit Product
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a class="" href="#" onclick="
+                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                if(result){
+                                                                                event.preventDefault();
+                                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                                }">
+                                                            <i class="fa fa-trash-o"></i>Delete Product
+                                                        </a>
+                                                        <form method="POST" id="delete-form-{{ $product->id }}"
+                                                            action="{{ route('admin.group-products.destroy', [$product->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
+                                                    </li>
+                                                </ul>
                                             </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                        {{ $products->links() }}
-                    </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    {{ $products->links() }}
                 </div>
             </div>
         </div>
     </div>
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
-                </div>
-                <div class="modal-body">
+</div>
+<div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                    onclick="window.print();">
+                    <i class="fa fa-print"></i> Print </button>
+                <h4 class="modal-title" id="myModalLabel">Group Product Details</h4>
+            </div>
+            <div class="modal-body">
 
-                    <span id="details_content"></span>
+                <span id="details_content"></span>
 
 
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
             </div>
         </div>
     </div>
+</div>
 @endsection
 @push('scripts')
-    <script>
-        function groupProductDetails(gProductId) {
-            console.log(gProductId);
+<script>
+    function groupProductDetails(gProductId) {
+        console.log(gProductId);
+        $.ajax({
+                url: '{{ URL::route('admin.group.modal', 'gProductId') }}',
+                type: 'GET',
+                data: {
+                    id: gProductId
+                },
+
+            })
+
+            .done(function(data) {
+
+                $("#details_content").html(data.html);
+                // console.log(data);
+
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    };
+    $(document).ready(function() {
+        var table = $('#example').DataTable({
+            responsive: true
+        });
+
+    });
+
+    $("#keyword").autocomplete({
+
+        minLength: 2,
+        source: function(request, response) {
+
             $.ajax({
-                    url: '{{ URL::route('admin.group.modal', 'gProductId') }}',
-                    type: 'GET',
-                    data: {
-                        id: gProductId
-                    },
-
-                })
-
-                .done(function(data) {
-
-                    $("#details_content").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        };
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
             });
+        },
 
-        });
+        // response: function(event, ui){
+        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        // },
+        //minLength: 2,
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
 
-        $("#keyword").autocomplete({
-
-            minLength: 2,
-            source: function(request, response) {
-
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.product.search_product') }}',
-                    data: {
-                        term: request.term
-                    },
-                    success: response,
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-            },
-
-            // response: function(event, ui){
-            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-            // },
-            //minLength: 2,
-            autoFocus: true,
-            open: function(event) {},
-            close: function() {},
-            focus: function(event, ui) {
-
-            },
-            open: function() {
-                //
-            },
-            select: function(event, ui) {
-                var keyword = ui.item.value;
-                $('#keyword').val(keyword);
-                $('#filter-form').submit();
-                // $.ajax({
-                //     type: "get",
-                //     url: '{{ URL::route('admin.products.index') }}',
-                //     data: {
-                //         keyword: keyword
-                //     },
-                //     success: function(response) {
-                //         $('#tbody').html(response.html);
-
-                //     },
-                //     dataType: 'json',
-                //     maxResults: 10,
-                //     delay: 100
-                // });
-
-            }
-        });
-        function getProductsByFilter() {
+        },
+        open: function() {
+            //
+        },
+        select: function(event, ui) {
+            var keyword = ui.item.value;
+            $('#keyword').val(keyword);
             $('#filter-form').submit();
+            // $.ajax({
+            //     type: "get",
+            //     url: '{{ URL::route('admin.products.index') }}',
+            //     data: {
+            //         keyword: keyword
+            //     },
+            //     success: function(response) {
+            //         $('#tbody').html(response.html);
+
+            //     },
+            //     dataType: 'json',
+            //     maxResults: 10,
+            //     delay: 100
+            // });
+
         }
-        function set_null() {
-            document.getElementById("add_item").value = "";
-        }
-    </script>
+    });
+
+    function getProductsByFilter() {
+        $('#filter-form').submit();
+    }
+
+    function set_null() {
+        document.getElementById("add_item").value = "";
+    }
+</script>
 @endpush

@@ -245,9 +245,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="quantity_{{ $item->id }}">Quantity</label>
-                                    <input class="form-control" type="number" min="1" name="quantity[]"
-                                        id="quantity_{{ $item->id }}" onclick="quantity_null({{ $item->id }});"
-                                        value="0" required>
+                                    <input class="form-control set_null" type="number" min="1" name="quantity[]"
+                                        id="quantity_{{ $item->id }}" value="0" required>
                                     <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
                             </div>
@@ -259,8 +258,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="price_{{ $item->id }}">Price</label>
-                                    <input class="form-control" type="number" min="1" name="price[]"
-                                        onclick="price_null({{ $item->id }});" value="0"
+                                    <input class="form-control set_null" type="number" min="1" name="price[]"  value="0"
                                         id="price_{{ $item->id }}" required>
                                     <div class="error-msg" id="price_{{ $item->id }}_error"></div>
 
@@ -276,8 +274,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                    <input class="form-control" type="number" min="1" name="offer_price[]"
-                                        onclick="offer_price_null({{ $item->id }});" value="0"
+                                    <input class="form-control set_null" type="number" min="1" name="offer_price[]"  value="0"
                                         id="offer_price_{{ $item->id }}">
 
                                 </div>

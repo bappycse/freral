@@ -64,9 +64,9 @@
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <form action="{{ route('admin.returns.index') }}" method="GET">
-                            <table class="table table-bordered">
-                                <th style="width: 10%">
+                        <form id="filter-form" action="{{ route('admin.returns.index') }}" method="GET">
+                            <table class="table">
+                                <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
                                         <option value="">Select One</option>
                                         <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
@@ -77,24 +77,39 @@
                                     </select>
                                 </th>
 
+                                <th> </th>
                                 <th style="width: 15%">
-                                    <select name="column_name" id="column_name" class="form-control">
-                                        <option value="return_date" {{ $column_name == 'return_date' ? 'selected' : '' }}>
-                                            Return Date
-                                        </option>
-                                        <option value="order_id" {{ $column_name == 'order_id' ? 'selected' : '' }}>Order
-                                            Id
+                                    <select name="warehouse_id" id="warehouse_id" onchange="getOrderByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Warehouse</option>
+                                        @forelse ($warehouses as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }}>
+                                                {{ ucfirst($item->name) }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
                                         </option>
                                     </select>
                                 </th>
-                                <th style="width: 20.5%">
+                                <th style="width: 15%">
+                                    <select name="customer_id" id="customer_id" onchange="getOrderByFilter()"
+                                        class="form-control">
+                                        <option value="">Select Customer</option>
+                                        @forelse ($customers as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ $item->id == $customer_id ? 'selected' : '' }}> {{ $item->name }}
+                                            </option>
+                                        @empty
+                                            <option value="">Data not Found!</option>
+                                        @endforelse
+                                    </select>
+                                </th>
+                                <th style="width: 25%">
                                     <input type="text" id="keyword" name="keyword" class="form-control"
-                                        placeholder="Return Date | Order No  " value="{{ @$keyword }}">
+                                        placeholder="Search" onkeyup="getOrderByFilter()" value="{{ @$keyword }}">
                                 </th>
-                                <th style="width: 10%">
-                                    <input type="submit" class="btn btn-info btn-block" value="Search">
-                                </th>
-                                <th> </th>
                             </table>
                         </form>
                         <div id="REData_wrapper" class="dataTables_wrapper form-inline" role="grid">
@@ -119,9 +134,15 @@
                                     <tfoot>
                                         <tbody>
 
-                                             @forelse ($returns as $return)
-                                                <tr class="oreturn_link" id="246">
-                                                    <td>{{ $loop->iteration }}</td>
+                                            @forelse ($returns as $return)
+                                                <tr>
+                                                    <td>
+                                                        @php
+                                                            $i = $returns->perPage() * ($returns->currentPage() - 1);
+                                                        @endphp
+                                                        {{-- {{ $i }} --}}
+                                                        {{ $loop->iteration + $i }}
+                                                    </td>
                                                     <td onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         {{ $return->return_date }}</td>
@@ -173,11 +194,11 @@
                                                             </a>
                                                             <a href="#" class="tip" title=""
                                                                 data-original-title="Delete Return" onclick="
-                                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                                        if(result){
-                                                                                        event.preventDefault();
-                                                                                        document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                        }">
+                                                                                                var result = confirm('Are you sure you want to delete this record?');
+                                                                                                if(result){
+                                                                                                event.preventDefault();
+                                                                                                document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                                }">
                                                                 <i class="fa fa-trash-o"></i>
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $return->id }}"
@@ -230,6 +251,10 @@
     @endsection
     @push('scripts')
         <script>
+            function getOrderByFilter() {
+                $('#filter-form').submit();
+            }
+
             function returnProductDetails(rProductId) {
                 // console.log(rProductId);
                 $.ajax({

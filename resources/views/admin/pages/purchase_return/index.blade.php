@@ -62,7 +62,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     <div class="table-responsive">
                         <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
                             <table class="table">
@@ -83,7 +83,8 @@
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouses as $item)
                                             <option value="{{ $item->id }}"
-                                                {{ $item->id == $warehouse_id ? 'selected' : '' }} > {{ ucfirst($item->name) }}
+                                                {{ $item->id == $warehouse_id ? 'selected' : '' }}>
+                                                {{ ucfirst($item->name) }}
                                             </option>
                                         @empty
                                             <option value="">Data not Found!</option>
@@ -97,7 +98,7 @@
                                         <option value="">Select Supplier</option>
                                         @forelse ($suppliers as $item)
                                             <option value="{{ $item->id }}"
-                                                {{ $item->id == $supplier_id ? 'selected' : '' }} > {{ $item->name }}
+                                                {{ $item->id == $supplier_id ? 'selected' : '' }}> {{ $item->name }}
                                             </option>
                                         @empty
                                             <option value="">Data not Found!</option>
@@ -145,30 +146,43 @@
 
                                         @forelse ($returns_purchases as $return)
                                             <tr>
-                                                <td> {{ $loop->iteration }}</td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $return->purchase_return_date }}</td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                                <td>
+                                                    @php
+                                                        $i = $returns_purchases->perPage() * ($returns_purchases->currentPage() - 1);
+                                                    @endphp
+                                                    {{-- {{ $i }} --}}
+                                                    {{ $loop->iteration + $i }}
+                                                </td>
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ $return->purchase_return_date }}</td>
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     @php
                                                         $extrastr = $return->purchase_id;
                                                         if (strlen($return->purchase_id) < 6) {
                                                             $extrastr = substr('000000', 0, floor(6 - strlen($return->purchase_id)));
                                                     } @endphp
-                                                    PRS-{{ date('Ymd', strtotime($return->id)) . '-' . $extrastr . $return->id }}
+                                                    PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
                                                 </td>
-                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                                <td class=""
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     @if ($return->user)
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
-                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $return->supplier->name }}</td>
-                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ ucfirst($return->warehouse->name) }}</td>
-                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                                <td class=""
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ $return->supplier->name }}</td>
+                                                <td class=""
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    {{ ucfirst($return->warehouse->name) }}</td>
+                                                <td class=""
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
                                                 <td class="text-right"><strong>{{ $return->total_amount }}</strong>
@@ -183,11 +197,11 @@
                                                         </a>
                                                         <a href="#" class="tip" title=""
                                                             data-original-title="Delete Return" onclick="
-                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                            if(result){
-                                                                            event.preventDefault();
-                                                                            document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                            }">
+                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                    if(result){
+                                                                                    event.preventDefault();
+                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                    }">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $return->id }}"
@@ -210,60 +224,58 @@
                 </div>
             </div>
         </div>
-    {{-- Start Modal --}}
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
-                </div>
-                <div class="modal-body">
-    
-                    <span id="details_content"></span>
-    
-    
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
+        {{-- Start Modal --}}
+        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                            onclick="window.print();">
+                            <i class="fa fa-print"></i> Print </button>
+                        <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <span id="details_content"></span>
+
+
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    {{-- End Modal --}}
+        {{-- End Modal --}}
     @endsection
     @push('scripts')
+        <script>
+            function PurchaseReturnDetails(pReturntId) {
+                console.log(pReturntId);
+                $.ajax({
+                        url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
+                        type: 'GET',
+                        data: {
+                            id: pReturntId
+                        },
 
-    <script>
-        function PurchaseReturnDetails(pReturntId) {
-            console.log(pReturntId);
-            $.ajax({
-                    url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
-                    type: 'GET',
-                    data: {
-                        id: pReturntId
-                    },
+                    })
 
-                })
+                    .done(function(data) {
 
-                .done(function(data) {
+                        $("#details_content").html(data.html);
+                        // console.log(data);
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        };
-    
-    </script>
-@endpush
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            };
+        </script>
+    @endpush

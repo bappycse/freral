@@ -56,23 +56,29 @@ class ProductReturn extends Model
         return $this->belongsTo(TaxRate::class, 'tax_rate_id');
     }
 
-    public function scopeWithFilters($query, $keyword, $column_name)
+    public function scopeWithFilters($query, $keyword, $warehouse_id, $customer_id)
     {
-        // if ($column_name == 'id') {
-        //     $lenth = strlen($keyword);
-        //     if ($lenth == 19) {
-        //         $rest = str_replace('ORD-', '', $keyword);
-        //         $rest = substr($rest, 9);
-        //     } else {
-        //         $remove_number = $lenth - 7;
-        //         $rest = substr($keyword, $remove_number);
-        //     }
-        //     $keyword = $rest;
-        // } else {
-        // }
+        $result = substr($keyword, 0, 4);
 
-        return $query->when($keyword, function ($query) use ($keyword, $column_name) {
-            $query->orWhere("$column_name", 'LIKE', "%$keyword%");
-        });
+        if ($result == 'ORD-') {
+            $lenth = strlen($keyword);
+            if ($lenth == 19) {
+                $rest = str_replace('ORD-', '', $keyword);
+                $rest = substr($rest, 9);
+            } else {
+                $remove_number = $lenth - 7;
+                $rest = substr($keyword, $remove_number);
+            }
+            $keyword = $rest;
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->where("id", $keyword);
+            });
+        }else{
+            return $query->when($keyword, function ($query) use ($keyword) {
+                $query->orWhere("name", 'LIKE', "%$keyword%");
+                $query->orWhere("phone", 'LIKE', "%$keyword%");
+                $query->orWhere("reference_no", 'LIKE', "%$keyword%");
+            });
+        }
     }
 }

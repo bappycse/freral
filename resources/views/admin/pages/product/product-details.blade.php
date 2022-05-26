@@ -6,15 +6,13 @@
 
         <div id="multiimages" class="padding10">
             @forelse ($result->productImages as $item)
-            <a href="{{ @App::make('url')->to('/') . $item->image }}"
-                data-toggle="lightbox">
-                <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
-                    style="width:50px; height:50px;">
-            </a>
+                <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
+                    <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
+                        style="width:50px; height:50px;">
+                </a>
             @empty
-                
             @endforelse
-            
+
             <div class="clearfix"></div>
         </div>
     </div>
@@ -74,21 +72,15 @@
 
                     <tr>
                         <td>Unit</td>
-                        <td>{{$result->unit ? $result->unit->name : 'Unit Not Found!'}}</td>
+                        <td>{{ $result->unit ? $result->unit->name : 'Unit Not Found!' }}</td>
                     </tr>
                     <tr>
                         <td>Cost</td>
-                        <td>{{ $result->cost_price }}</td>
+                        <td>
+                            <strong> {{ $result->cost_price }} </strong> 
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Tax Rate</td>
-                        <td>{{ $result->tax_rate }}</td>
-                    </tr>
-                    {{-- <tr>
-                            <td>Tax Method</td>
-                            <td>Exclusive</td>
-                        </tr> --}}
-
+                    
                 </tbody>
             </table>
         </div>
@@ -146,7 +138,7 @@
             </a>
         </div>
         <div class="btn-group">
-            <a href="{{ $result->product_type == '1'? route('admin.products.edit', $result->id): route('admin.group-products.edit', $result->id) }}"
+            <a href="{{ $result->product_type == '1' ? route('admin.products.edit', $result->id) : route('admin.group-products.edit', $result->id) }}"
                 class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
                 <i class="fa fa-edit"></i>
                 <span class="hidden-sm hidden-xs">Edit</span>

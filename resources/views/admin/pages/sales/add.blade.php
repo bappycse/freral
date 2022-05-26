@@ -96,7 +96,7 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <select name="customer_id" id="customer_id"
-                                                            class="form-control select">
+                                                            onchange="getCustomer();" class="form-control select">
                                                             @if (Session::has('order_warehouse_customer'))
                                                                 @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                     @php
@@ -120,6 +120,7 @@
                                                                 @endforeach
                                                             @endif
                                                         </select>
+                                                        <input type="hidden" id="getCustomerId" value="">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEdit"
@@ -371,7 +372,7 @@
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" id="taxes_id" class="form-control input-tip select"
-                                            onChange="taxCalculation()">
+                                            onChange="calculateTaxShippingDiscount()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}">
@@ -389,8 +390,9 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="text" name="shipping_charge" value="0" class="form-control input-tip"
-                                            id="shipping_charge" onKeyUp="shippingCharge()" onClick="shippingNull()">
+                                        <input type="text" name="shipping_charge" value="0" class="form-control input-tip "
+                                            id="shipping_charge" onKeyUp="calculateTaxShippingDiscount()"
+                                            onclick="shippingNull()">
 
                                     </div>
                                 </div>
@@ -398,7 +400,8 @@
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
                                         <input type="text" name="order_discount" id="order_discount" value="0" min="0"
-                                            class="form-control" onKeyUp="orderDiscount()" onClick="orderDiscountNull()">
+                                            class="form-control" onKeyUp="calculateTaxShippingDiscount()"
+                                            onclick="orderDiscountNull()">
 
                                     </div>
                                 </div>
@@ -434,25 +437,26 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value="" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title=""
-                                            data-original-title="Please type the number of days (integer) only">
-
+                                        <select name="payment_term" required="required"
+                                            class="form-control input-tip select">
+                                            <option value=""> ==== Select One ==== </option>
+                                            <option value="Cash on Delivery">Cash on Delivery</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Online Payment">Online Payment</option>
+                                        </select>
                                     </div>
                                 </div>
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="sale_status">Sale Status</label>
+                                        <label for="order_status">Sale Status</label>
 
-                                        <select name="sale_status" required="required"
+                                        <select name="order_status" required="required"
                                             class="form-control input-tip select">
                                             <option value="1">Pending</option>
-                                            <option value="2">Completed</option>
+                                            <option value="5">Delivered</option>
                                         </select>
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="sale_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a value</small>
+
                                     </div>
                                 </div>
 
@@ -615,7 +619,7 @@
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title w-100 font-weight-bold">Edit Customer Information</h4>
+                            <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
@@ -624,101 +628,47 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="" method="POST" enctype="multipart/form-data">
-                            @csrf
-                            @method('put')
 
-                            <div class="modal-body mx-3 col-md-6">
-                                {{-- {{$customers}} --}}
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Customer Type</label>
-                                    <select name="" id="type" class="form-control">
-                                        <option></option>
-                                    </select>
-                                </div>
-                                {{-- <div class="md-form mb-4">
-                                    <label for="company">Company</label>
-                                    <input type="text" id="company" value="{{ $product_orders->company }}" name="company"
-                                        class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="name">Name</label>
-                                    <input type="text" name="name" id="name" value="{{ $product_orders->name }}"
-                                        class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="email">Email Address</label>
-                                    <input type="email" name="email" id="email" value="{{ $product_orders->email }}"
-                                        class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" value="{{ $product_orders->phone }}"
-                                        class="form-control validate" required>
-                                </div> --}}
-                                <div class="md-form mb-4">
-                                    <label for="password">Password</label>
-                                    <input type="password" name="password" id="password" value="12345"
-                                        class="form-control validate" value="12345">
-                                </div>
+                        {{-- Start Update Modal --}}
+                        <div id="UpdateCustomerFormModal"> </div>
 
-                            </div>
+                        {{-- End Update Modal --}}
 
-                            <div class="modal-body mx-3 col-md-6">
-                                {{-- <div class="md-form mb-4">
-                                    <label for="address">Address</label>
-                                    <input type="text" name="address" id="address" value="{{ $product_orders->address }}"
-                                        Class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="district_id">District</label>
-                                    <select name="district_id" id="district_id" class="form-control tip"
-                                        onChange="getCustomerArea()">
-                                        @foreach ($district as $item)
-                                            @if ($item->id == $product_orders->district_id)
-                                                <option selected value="{{ $item->id }}">{{ $item->district_name }}
-                                                </option>
-                                            @else
-                                                <option value="{{ $item->id }}">{{ $item->district_name }}</option>
-                                            @endif
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label for="area_id">Area</label>
-                                    <span id="ar">
-                                        <select class="form-control">
-                                            @foreach ($order_district_area as $areas)
-                                                @if ($areas->id == $product_orders->area_id)
-                                                    <option selected value="{{ $areas->id }}">{{ $areas->name }}
-                                                    </option>
-                                                @else
-                                                    <option value="{{ $areas->id }}">{{ $areas->name }}</option>
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                    </span>
-                                    <span id="area"></span>
-                                </div> --}}
-                                <div class="md-form mb-4">
-                                    <label for="country">Country</label>
-                                    <input type="text" name="country" class="form-control validate" value="Bangladesh"
-                                        readonly>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-
-                                <div class="modal-footer d-flex justify-content-center">
-                                    <button class="btn btn-primary">Update Customer</button>
-                                </div>
-                            </div>
-                        </form>
                     </div>
                 </div>
             </div>
             {{-- End Insert Modal --}}
+
+            {{-- Start Show Modal --}}
+            <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                                style="margin-right:15px;" onclick="window.print();">
+                                <i class="fa fa-print"></i> Print </button>
+                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+                        </div>
+                        <div class="modal-body">
+
+                            <span id="details_content"></span>
+
+
+                            <script type="text/javascript">
+                                $(document).ready(function() {
+                                    $('.tip').tooltip();
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Show Modal --}}
         </div>
-    </div>
     </div>
 @endsection
 
@@ -1064,7 +1014,7 @@
                     $("#gtotal").html(result.sale_amount);
 
 
-
+                    calculateTaxShippingDiscount();
 
                 },
                 dataType: 'json',
@@ -1118,7 +1068,7 @@
 
         }
 
-        function taxCalculation() {
+        function calculateTaxShippingDiscount() {
             var tax_rate = parseInt($("#taxes_id option:selected").text());
             // console.log(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
@@ -1126,22 +1076,15 @@
             var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
-            grandTotal();
-            paidAmount();
-        }
 
-        function shippingCharge() {
             var shipping_charge = $("#shipping_charge").val();
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
-            grandTotal();
-            paidAmount();
-        }
 
-        function orderDiscount() {
             var order_discount = $("#order_discount").val();
             // console.log(order_discount);
             $("#tds").html(order_discount);
+
             grandTotal();
             paidAmount();
 
@@ -1158,6 +1101,154 @@
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+
+        function getCustomer() {
+            var customerId = $("#customer_id").children("option:selected").val();
+            // alert(customerId);
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#UpdateCustomerFormModal").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+                
+                $.ajax({
+                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function getDistrict() {
+            var division_id = $('#divison_id').val();
+            // console.log(division_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getDistrict') }}",
+                data: {
+                    division_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.districts);
+                    var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
+                        <option value="">Selecet District</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#dist').hide();
+                    $('#district').html(ht);
+
+                }
+            });
+        }
+
+        function getArea() {
+            var district_id = $('#district_id').val();
+            console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" >`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar').hide();
+                    $('#area').html(ht);
+
+                }
+            });
+        }
+
+        function getDistrictModal() {
+            var division_id = $('#divison_id_modal').val();
+            // console.log(division_id_modal); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getDistrict') }}",
+                data: {
+                    division_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.districts);
+                    var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
+                        <option value="">Selecet District</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#dist_modal').hide();
+                    $('#district_modal').html(ht);
+
+                }
+            });
+        }
+
+        function getAreaModal() {
+            var district_id = $('#district_id_modal').val();
+            console.log(district_id_modal);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" >
+                    <option value="">Selecet District</option>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar_modal').hide();
+                    $('#area_modal').html(ht);
+
+                }
+            });
+        }
+
+
     </script>
 @endpush
 @push('select2_scripts')

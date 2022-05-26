@@ -87,7 +87,13 @@
                                 @forelse ($orders as $item)
                                 @if($item->product_order)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
+                                        <td>
+                                            @php
+                                                $i = $orders->perPage() * ($orders->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
+                                        </td>
                                         <td class=""
                                             onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
                                             data-target="#modalDeliveryManDetails">

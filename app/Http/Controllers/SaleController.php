@@ -37,15 +37,15 @@ class SaleController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
-        $orders = ProductOrder::orderBy('id', 'DESC')->with(['order_items', 'customer' => function ($query) {
-            $query->with('customer_address');
-        }])
+        $orders = ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'customer' => function ($query) {
+                $query->with('customer_address');
+            }])
             ->WithSaleFilters($request->keyword)
             ->paginate($per_page)
             ->withQueryString();
         return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword'));
     }
-
 
     public function create()
     {
@@ -147,7 +147,7 @@ class SaleController extends Controller
             'paid' => $request->paid ? $request->paid : 0,
             'due' => $request->due,
 
-            'order_status' => $request->sale_status,
+            'order_status' => $request->order_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
             // 'attachment' => $attachment,
@@ -352,7 +352,6 @@ class SaleController extends Controller
                                     }
                                     $sale_price = $offer_price;
                                 }
-                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -654,7 +653,7 @@ class SaleController extends Controller
             'paid' => $request->paid,
             'due' => $request->due,
 
-            'order_status' => $request->sale_status,
+            'order_status' => $request->order_status,
             'payment_term' => $request->payment_term,
             'payment_status' => $request->payment_status,
             'payment_status' => $request->payment_status,

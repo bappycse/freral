@@ -53,6 +53,56 @@ class PurchaseReturnController extends Controller
         return view('admin.pages.purchase_return.add', compact('billers'));
     }
 
+    public function add_purchase_return_byId(Request $request, $id)
+    {
+
+        // $request->session()->forget('return_purchase_data');
+
+        $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
+            $q->with(['product']);
+        }])->find($id);
+
+
+        foreach ($purchase_details->purchase_items as $item) {
+
+
+            $return_item_list[] = array(
+                "purchase_id" => $purchase_details->id,
+                "warehouse_id" => $item->warehouse_id,
+                "supplier_id" => $purchase_details->supplier_id,
+
+                "product_id" => $item->product_id,
+                "product_name" => $item->product->name,
+                "product_sku" => $item->product->sku,
+
+                "previous_average_cost" => $item->previous_average_cost,
+                "purchase_cost" => $item->purchase_cost,
+
+                "expire_date" => $item->expire_date,
+                "purchase_date" => $item->purchase_date,
+
+                "old_qty" => $item->quantity,
+                "quantity" => $item->quantity,
+                "total_cost" => $item->total_cost,
+            );
+        }
+
+        $data['warehouseId'] = $purchase_details->warehouse_id;
+        $data['warehouseName'] = $purchase_details->warehouse->name;
+        $data['supplierId'] = $purchase_details->supplier_id;
+        $data['supplierName'] = $purchase_details->supplier->name;
+        $data['referenceNo'] = $purchase_details->reference_no;
+
+        $request->session()->put('return_purchase_data', $return_item_list);
+        // return $purchase_details;
+
+        $purchase_details =  $request->session()->get('return_purchase_data');
+
+        $billers = Auth::user();
+
+        return view('admin.pages.purchase_return.add_by_prs_id', compact('purchase_details','data','billers'));
+    }
+
 
     public function store(Request $request)
     {

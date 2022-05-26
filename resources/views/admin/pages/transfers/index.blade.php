@@ -77,7 +77,13 @@
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($transfers as $transfer)
                                         <tr class="">
-                                            <td> {{ $loop->iteration }}</td>
+                                            <td>
+                                                @php
+                                                    $i = $transfers->perPage() * ($transfers->currentPage() - 1);
+                                                @endphp
+                                                {{-- {{ $i }} --}}
+                                                {{ $loop->iteration + $i }}
+                                            </td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
                                                 data-target="#modalDetails">{{ $transfer->date }}</td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"

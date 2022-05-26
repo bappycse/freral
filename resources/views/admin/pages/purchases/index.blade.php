@@ -293,22 +293,22 @@
                                                                 </i> Print Barcodes
                                                             </a>
                                                         </li>
+                                                        @php
+                                                            $purchase_return = \ App\Models\PurchaseReturn::where('purchase_id',$purchase->id)->first();
+                                                        @endphp
+                                                        @if (!$purchase_return)
                                                         <li>
-                                                            <a href="">
-                                                                <i class="fa fa-angle-double-left">
-                                                                </i> Return Purchase
+                                                            <a href="{{ route('admin.purchase-return.add.byId',$purchase->id) }}">
+                                                                <i class="fa fa-angle-double-left"> </i> Return Purchase
                                                             </a>
                                                         </li>
+                                                        @endif
+                                                      
                                                         <li>
                                                             <a class="" href="#" class="po"
-                                                                title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                                        if(result){
-                                                                                        event.preventDefault();
-                                                                                        document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                                        }">
-                                                                <i class="fa fa-trash-o">
-                                                                </i> Delete Purchase
+                                                                title="<b>Delete Purchase</b>" rel="popover"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
+                                                                <i class="fa fa-trash-o"></i> Delete Purchase
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $purchase->id }}"
                                                                 action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
@@ -354,24 +354,24 @@
                         <p>Please fill in the information below. The field labels marked with * are required input fields.
                         </p>
 
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <div class="form-group has-feedback">
-                                    <label for="date">Date *</label>
-                                    <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
-                                        id="date">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group has-feedback">
+                                        <label for="date">Date *</label>
+                                        <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
+                                            id="date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="reference_no">Reference No</label>
+                                        <input type="text" name="reference_no" value="" class="form-control"
+                                            id="reference_no">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <label for="reference_no">Reference No</label>
-                                    <input type="text" name="reference_no" value="" class="form-control"
-                                        id="reference_no">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="clearfix"></div>
-                        <div id="payments">
+                            <div class="clearfix"></div>
+                            <div id="payments">
 
                             <div class="well well-sm well_1">
                                 <div class="col-md-12">
@@ -390,49 +390,50 @@
                                                         <input type="hidden" id="pId" name="purchase_id" value="">
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group has-feedback">
-                                                <label for="paid_by_1">Paying by *</label>
-                                                <select name="paid_by" id="paid_by" class="form-control"
-                                                    onchange="payingBy()">
-                                                    <option value="cash">Cash</option>
-                                                    <option value="Bkash">Bkash</option>
-                                                    <option value="Nagad">Nagad</option>
-                                                    <option value="Rocket">Rocket</option>
-                                                    <option value="gift_card">Gift Card</option>
-                                                    <option value="CC">Credit Card</option>
-                                                    <option value="Cheque">Cheque</option>
-                                                    <option value="other">Other</option>
-                                                </select>
+                                            <div class="col-sm-6">
+                                                <div class="form-group has-feedback">
+                                                    <label for="paid_by_1">Paying by *</label>
+                                                    <select name="paid_by" id="paid_by" class="form-control"
+                                                        onchange="payingBy()">
+                                                        <option value="cash">Cash</option>
+                                                        <option value="Bkash">Bkash</option>
+                                                        <option value="Nagad">Nagad</option>
+                                                        <option value="Rocket">Rocket</option>
+                                                        <option value="gift_card">Gift Card</option>
+                                                        <option value="CC">Credit Card</option>
+                                                        <option value="Cheque">Cheque</option>
+                                                        <option value="other">Other</option>
+                                                    </select>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <span id="credit_card"></span>
+                                            <span id="credit_card"></span>
 
+                                        </div>
+                                        <div class="clearfix"></div>
                                     </div>
                                     <div class="clearfix"></div>
                                 </div>
-                                <div class="clearfix"></div>
+
                             </div>
 
-                        </div>
-
-                        <div class="form-group">
-                            <label for="attachment">Attachment</label>
-                            <span class="file-input file-input-new">
-                                <div class="input-group ">
-                                    <div class="input-group-btn">
-                                        <input id="attachment" type="file" data-browse-label="Browse ..." name="userfile"
-                                            data-show-upload="false" data-show-preview="false" class="form-control file">
+                            <div class="form-group">
+                                <label for="attachment">Attachment</label>
+                                <span class="file-input file-input-new">
+                                    <div class="input-group ">
+                                        <div class="input-group-btn">
+                                            <input id="attachment" type="file" data-browse-label="Browse ..."
+                                                name="userfile" data-show-upload="false" data-show-preview="false"
+                                                class="form-control file">
+                                        </div>
                                     </div>
-                                </div>
-                            </span>
-                        </div>
+                                </span>
+                            </div>
 
-                        <div class="form-group">
-                            <label for="note">Note</label>
-                            <div class="">
-                                <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                            <div class="form-group">
+                                <label for="note">Note</label>
+                                <div class="">
+                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -571,36 +572,36 @@
             var ht = '';
             if (paid_by == 'CC') {
                 ht = `<div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-        
-                                                <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
-                                            </div>
-                                        </div>
-                                    </div>`;
-                                    $("#credit_card").html(ht);
-            } else if(paid_by == 'Cheque'){
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                            </div>
+                        </div>`;
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Cheque') {
                 ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
-                            $("#credit_card").html(ht);
-            }else if(paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket'){
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
                 ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
                 <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
                             </div>`;
-                            $("#credit_card").html(ht);
-            }else{
+                $("#credit_card").html(ht);
+            } else {
                 ht = '';
                 $("#credit_card").html(ht);
             }

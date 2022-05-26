@@ -20,8 +20,7 @@
                     <td>{{ $item->paid_by }}</td>
                     <td>
                         <div class="text-center">
-                            <a href=""
-                                data-toggle="modal" data-target="#myModal2"><i class="fa fa-file-text-o"></i></a>
+                            <a href="" ><i class="fa fa-file-text-o"></i></a>
                             <a href=""
                                 class="email_payment"><i class="fa fa-envelope"></i></a>
                             <a href=""
