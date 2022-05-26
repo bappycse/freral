@@ -154,11 +154,6 @@
                                     <th> Paid </th>
                                     <th> Due </th>
                                     <th> Payment Status </th>
-                                    <th style="min-width: 30px; width: 12px; text-align: center;" class="sorting_disabled"
-                                        role="columnheader" rowspan="1" colspan="1" aria-label="">
-                                        <i class="fa fa-chain">
-                                        </i>
-                                    </th>
                                     <th style="width: 50px;" class="sorting_disabled" role="columnheader" rowspan="1"
                                         colspan="1" aria-label="Actions">Actions
                                     </th>
@@ -236,8 +231,6 @@
                                             </div>
                                         </td>
                                         <td class="">
-                                        </td>
-                                        <td class="">
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
                                                     <button type="button"
@@ -293,17 +286,17 @@
                                                                 </i> Print Barcodes
                                                             </a>
                                                         </li>
-                                                        @php
+                                                        {{-- @php
                                                             $purchase_return = \App\Models\PurchaseReturn::where('purchase_id', $purchase->id)->first();
                                                         @endphp
-                                                        @if (!$purchase_return)
+                                                        @if (!$purchase_return) --}}
                                                             <li>
                                                                 <a
                                                                     href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
                                                                     <i class="fa fa-angle-double-left"> </i> Return Purchase
                                                                 </a>
                                                             </li>
-                                                        @endif
+                                                        {{-- @endif --}}
 
                                                         <li>
                                                             <a class="" href="#" class="po"

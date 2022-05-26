@@ -74,7 +74,7 @@
                                                         @foreach ($warehouses as $wlitem)
                                                             <option value="{{ $wlitem->id }}"
                                                                 {{ $product_details->warehouse_id == $wlitem->id ? 'selected' : '' }}>
-                                                                {{ $wlitem->name }}
+                                                                {{ ucfirst($wlitem->name) }}
                                                             </option>
                                                         @endforeach
                                                     </select>

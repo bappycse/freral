@@ -34,12 +34,18 @@ class PurchaseReturnController extends Controller
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
             ->orderBy('id', 'DESC')
-            ->WithFilters($keyword,$warehouse_id,$supplier_id)
+            ->WithFilters($keyword, $warehouse_id, $supplier_id)
             ->paginate($per_page)
             ->withQueryString();
 
         return view('admin.pages.purchase_return.index', compact(
-            'returns_purchases','suppliers','warehouses','per_page','keyword','warehouse_id','supplier_id'
+            'returns_purchases',
+            'suppliers',
+            'warehouses',
+            'per_page',
+            'keyword',
+            'warehouse_id',
+            'supplier_id'
         ));
     }
 
@@ -100,7 +106,7 @@ class PurchaseReturnController extends Controller
 
         $billers = Auth::user();
 
-        return view('admin.pages.purchase_return.add_by_prs_id', compact('purchase_details','data','billers'));
+        return view('admin.pages.purchase_return.add_by_prs_id', compact('purchase_details', 'data', 'billers'));
     }
 
 
@@ -156,15 +162,35 @@ class PurchaseReturnController extends Controller
 
 
         foreach ($return_purchase_data as $item) {
-        
+
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->decrement('quantity', $item['quantity']);
 
+            PurchaseItem::where('purchase_id', $item['purchase_id'])
+                ->where('product_id', $item['product_id'])
+                ->decrement('quantity', $item['quantity'])
+                ->decrement('total_cost', $item['total_cost']);
+
+            PurchaseItem::where('purchase_id', $item['purchase_id'])
+                ->where('product_id', $item['product_id'])
+                ->update('return_quantity', $item['quantity']);
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 ->where('product_id', $item['product_id'])
                 ->first();
+
+            if ($quantity == 0) {
+                // status 0 mean full return
+                PurchaseItem::where('purchase_id', $item['purchase_id'])
+                    ->update('status', 0);
+            } else {
+                // status 2 mean partial return
+                PurchaseItem::where('purchase_id', $item['purchase_id'])
+                    ->update('status', 2);
+            }
+
+
 
             $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 ->where('product_id', $item['product_id'])
@@ -174,6 +200,15 @@ class PurchaseReturnController extends Controller
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
+
+        Purchase::where('id', $purchase_return['purchase_id'])
+            ->decrement('total_qty', $purchase_return['total_qty'])
+            ->decrement('total_amount', $purchase_return['total_amount']);
+
+        Purchase::where('id', $purchase_return['purchase_id'])
+            ->update('status', 0);
+
+
         $request->session()->forget('return_purchase_data');
 
         return redirect()->route('admin.purchase-return.index')->with('success', 'Purchase Return Successfully!!!');
@@ -200,25 +235,49 @@ class PurchaseReturnController extends Controller
 
     public function destroy($id)
     {
-        $purchaseReturnItems = PurchaseReturn::with('purchase_return_item')->find($id);
+        $purchaseReturn = PurchaseReturn::with('purchase_return_item')->find($id);
 
-        foreach ($purchaseReturnItems->purchase_return_item as $item) {
+        foreach ($purchaseReturn->purchase_return_item as $item) {
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
                 ->increment('quantity', $item->quantity);
+
+            PurchaseItem::where('purchase_id', $item->purchase_id)
+                ->where('product_id', $item->product_id)
+                ->increment('quantity', $item->quantity)
+                ->increment('total_cost', $item->total_cost);
+
+            PurchaseItem::where('purchase_id', $item->purchase_id)
+                ->where('product_id', $item->product_id)
+                ->decrement('return_quantity', $item->quantity);
+
+            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                ->where('product_id', $item->product_id)
+                ->first();
+
+            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                ->where('product_id', $item->product_id)
+                ->first();
+
+            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+
+            Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
         }
 
-        $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-            ->where('product_id', $item->product_id)
-            ->first();
+        Purchase::where('id', $purchaseReturn->purchase_id)
+            ->increment('total_qty', $purchaseReturn->total_qty)
+            ->increment('total_amount', $purchaseReturn->total_amount);
 
-        $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-            ->where('product_id', $item->product_id)
-            ->first();
+        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->first();
+        if ($prsRtrn) {
+            Purchase::where('id', $purchaseReturn->purchase_id)
+                ->update('status', 2);
+        } else {
+            Purchase::where('id', $purchaseReturn->purchase_id)
+                ->update('status', 1);
+        }
 
-        $averages = ceil($amount->total_amount / $quantity->total_quantity);
 
-        Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
 
         PurchaseReturn::destroy($id);
         return redirect()->back()->with('error', 'Purchase Return Deleted successfully!');
@@ -437,12 +496,12 @@ class PurchaseReturnController extends Controller
             return 'Order Not Found!!!';
         }
     }
-public function purchase_return_modal(Request $request, $id){
-    $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
-        $query->with('product');
-    }, 'warehouse'])->find($request->id);
-    $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
-    return response()->json(['html' => $view]);
-}
-
+    public function purchase_return_modal(Request $request, $id)
+    {
+        $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
+            $query->with('product');
+        }, 'warehouse'])->find($request->id);
+        $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
+        return response()->json(['html' => $view]);
+    }
 }
