@@ -57,7 +57,7 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
+                    <div id="" class="form-inline" role="grid">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -300,6 +300,12 @@
 @endsection
 @push('scripts')
     <script>
+         $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
         //Edit Supplier
         function editSupplier(suppId) {
             //console.log(supId);
@@ -326,12 +332,6 @@
                     alert("server not responding....");
                 })
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-        });
 
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
@@ -421,8 +421,9 @@
             }
         }
     </script>
-    <script>
+    {{-- <script>
         
-    </script>
+    </script> --}}
+    {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script> --}}
 
 @endpush

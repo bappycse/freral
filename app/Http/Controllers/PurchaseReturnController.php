@@ -199,8 +199,12 @@ class PurchaseReturnController extends Controller
             $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 ->where('product_id', $item['product_id'])
                 ->first();
-
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            if($quantity->total_quantity!=0){
+                $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            }else{
+                $averages = ceil($amount->total_amount);
+            }
+           
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }

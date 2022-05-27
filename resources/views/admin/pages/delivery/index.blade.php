@@ -86,7 +86,7 @@
                             <tfoot>
                             </tfoot>
                             <tbody>
-                                @forelse ($delivery as $item)
+                                @foreach ($delivery as $item)
                                     {{-- {{ $item }} --}}
                                     @if ($item->product_order)
                                         <tr>
@@ -207,11 +207,7 @@
                                             </td>
                                         </tr>
                                     @endif
-                                @empty
-                                    <tr>
-                                        <td>No Data!!!</td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
