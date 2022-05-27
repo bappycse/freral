@@ -134,7 +134,6 @@
                                                                 <input type="number" name="quantity[]"
                                                                     id="quantity_{{ $item['product_id'] }}"
                                                                     onKeyup="count_return_total({{ $item['product_id'] }})"
-                                                                    onClick="count_return_total({{ $item['product_id'] }})"
                                                                     value="{{ $item['quantity'] }}" min="1"
                                                                     max="{{ $item['old_qty'] }}" class="form-control">
                                                             </th>
@@ -354,6 +353,7 @@
         }
 
         function count_return_total(id) {
+            setTimeout(() => {
             var quantity = $("#quantity_" + id + "").val();
             console.log(quantity);
             $.ajax({
@@ -372,6 +372,7 @@
                 maxResults: 10,
                 delay: 100
             });
+        }, 2000);
         }
 
 

@@ -160,7 +160,7 @@ class PurchaseReturnController extends Controller
         $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
         $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
 
-
+// return $return_purchase_data;
         foreach ($return_purchase_data as $item) {
 
             ProductPrice::where('product_id', $item['product_id'])
@@ -169,25 +169,29 @@ class PurchaseReturnController extends Controller
 
             PurchaseItem::where('purchase_id', $item['purchase_id'])
                 ->where('product_id', $item['product_id'])
-                ->decrement('quantity', $item['quantity'])
+                ->decrement('quantity', $item['quantity']);
+
+                PurchaseItem::where('purchase_id', $item['purchase_id'])
+                ->where('product_id', $item['product_id'])
                 ->decrement('total_cost', $item['total_cost']);
 
             PurchaseItem::where('purchase_id', $item['purchase_id'])
                 ->where('product_id', $item['product_id'])
-                ->update('return_quantity', $item['quantity']);
+                ->update( array('return_quantity' => $item['quantity']));
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 ->where('product_id', $item['product_id'])
                 ->first();
+                // return $quantity['total_quantity'];
 
-            if ($quantity == 0) {
+            if ($quantity['total_quantity'] == 0) {
                 // status 0 mean full return
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
-                    ->update('status', 0);
+                    ->update(array('status' => 0));
             } else {
                 // status 2 mean partial return
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
-                    ->update('status', 2);
+                    ->update(array('status' => 2));
             }
 
 
@@ -202,11 +206,13 @@ class PurchaseReturnController extends Controller
         }
 
         Purchase::where('id', $purchase_return['purchase_id'])
-            ->decrement('total_qty', $purchase_return['total_qty'])
+            ->decrement('total_qty', $purchase_return['total_qty']);
+
+            Purchase::where('id', $purchase_return['purchase_id'])
             ->decrement('total_amount', $purchase_return['total_amount']);
 
         Purchase::where('id', $purchase_return['purchase_id'])
-            ->update('status', 0);
+            ->update(array('status' => 0));
 
 
         $request->session()->forget('return_purchase_data');
