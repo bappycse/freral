@@ -24,10 +24,15 @@ class SupplierPaymentController extends Controller
     {
         $supplierPaymentData = [
             'supplier_id' => $request->supplier,
-            'payment_amount' => $request->amount,
-            'payment_date' => $request->date, 
-            'payment_type' => $request->payment_type, 
-            'comments' => $request->comment, 
+            'amount' => $request->amount,
+            'date' => $request->date, 
+            'paid_by' => $request->paid_by, 
+            'pcc_no' => $request->pcc_no, 
+            'pcc_holder' => $request->pcc_holder, 
+            'phone' => $request->phone, 
+            'cheque_no' => $request->cheque_no, 
+            'mobile_banking' => $request->mobile_banking, 
+            'note' => $request->comment, 
             'status' =>1, 
         ];
         // return $supplierPaymentData;
@@ -56,10 +61,15 @@ class SupplierPaymentController extends Controller
     {
         $supplierPaymentData = [
             'supplier_id' => $request->supplier,
-            'payment_amount' => $request->amount,
-            'payment_date' => $request->date, 
-            'payment_type' => $request->payment_type, 
-            'comments' => $request->comment, 
+            'amount' => $request->amount,
+            'date' => $request->date, 
+            'paid_by' => $request->paid_by, 
+            'pcc_no' => $request->pcc_no, 
+            'pcc_holder' => $request->pcc_holder, 
+            'phone' => $request->phone, 
+            'cheque_no' => $request->cheque_no, 
+            'mobile_banking' => $request->mobile_banking, 
+            'note' => $request->comment, 
             'status' =>1, 
         ];
         SupplierPayment::where('id', $id)->update($supplierPaymentData);

@@ -75,14 +75,14 @@
 
                                                             @foreach ($warehouses as $witem)
                                                                 @if ($witem->id == $warehouse_id)
-                                                                    <option value="{{ $witem->id }}">{{ $witem->name }}
+                                                                    <option value="{{ $witem->id }}">{{ ucfirst($witem->name) }}
                                                                     </option>
                                                                 @endif
                                                             @endforeach
                                                         @else
                                                             <option value="">Select Warehouse</option>
                                                             @foreach ($warehouses as $wlitem)
-                                                                <option value="{{ $wlitem->id }}">{{ $wlitem->name }}
+                                                                <option value="{{ $wlitem->id }}">{{ ucfirst($wlitem->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -306,16 +306,14 @@
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="sale_status">Purchase Status</label>
+                                        <label for="payment_status">Purchase Status</label>
 
-                                        <select name="sale_status" required="required"
+                                        <select name="payment_status" required="required"
                                             class="form-control input-tip select">
                                             <option value="2">Completed</option>
                                             <option value="1">Pending</option>
                                         </select>
-                                        <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
-                                            data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                            value</small>
+                                       
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -342,7 +340,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="{{ $pr }}"
+                                        <input type="text" name="paid" id="paid" value="0" onclick="paid_null();"
                                             class="form-control" onKeyup="paidAmount()">
 
                                     </div>
@@ -350,7 +348,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="0" class="form-control" readonly>
+                                        <input type="text" name="due" id="due" value="{{ $pr }}" class="form-control" readonly>
 
                                     </div>
                                 </div>
@@ -626,7 +624,7 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $("#paid").val(result.amount);
+                    $("#due").val(result.amount);
 
 
                 },
@@ -654,6 +652,8 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
+            }else if (total_due == 0){
+                $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }
@@ -739,6 +739,9 @@
 
         function set_null() {
             document.getElementById("add_item").value = "";
+        }
+        function paid_null() {
+            document.getElementById("paid").value = "";
         }
 
         function paymentGateway(payment_gateway, transation_id) {

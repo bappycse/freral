@@ -130,11 +130,11 @@ class PurchaseController extends Controller
 
         $supplier_payment = [
             'supplier_id' => $request->supplier_id,
-            'payment_amount' => $request->purchase_total_amount,
-            'payment_type' => $request->payment_gateway,
-            'transaction_id' => $request->transaction_id,
-            'comments' => "This payment for Purchase $created_purchase->id",
-            'payment_date' => now(),
+            'amount' => $request->purchase_total_amount,
+            'paid_by' => $request->payment_gateway,
+            'mobile_banking' => $request->transaction_id,
+            'note' => "This payment for Purchase $created_purchase->id",
+            'date' => now(),
             'status' => 1,
         ];
         SupplierPayment::create($supplier_payment);
@@ -152,8 +152,12 @@ class PurchaseController extends Controller
             $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 ->where('product_id', $item['product_id'])
                 ->first();
-
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            if($quantity->total_quantity!=0){
+                $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            }else{
+                $averages = ceil($amount->total_amount);
+            }
+            
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
@@ -612,25 +616,63 @@ class PurchaseController extends Controller
         return $pdf->download('order_detail.pdf');
     }
 
-    public function paymnent_modal(Request $request, $id)
+    public function paymnent_histroy(Request $request, $id)
     {
-        // $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
-        //     $q->with(['product' => function ($q) {
-        //         $q->with('brand');
-        //     }]);
-        // }])->find($request->id);
-        // $view = view('admin.pages.purchases.payment', compact('result'))->render();
-        // return response()->json(['html' => $view]);
+        $result =  SupplierPayment::where('purchase_id', $request->id)->get();
+        $view = view('admin.pages.purchases.payment-histroy', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
-    public function purchase_payment(Request $request, $id)
+    public function purchase_payment(Request $request)
     {
         // return $request->all();
+        $old_due_amount = $request->old_due_amount;
+        $amount = $request->amount;
+        $paid_amount = $request->paid_amount;
+        // $total_amount = $request->total_amount;
+        $present_due = $old_due_amount - $amount;
+        $present_paid = $paid_amount + $amount;
+        $payment_status = '';
+
+        if ($request->total_amount == $present_paid) {
+            $payment_status = 1;
+        } elseif ($request->total_amount == $present_due) {
+            $payment_status = 0;
+        } else {
+            $payment_status = 2;
+        }
+
         $purchase_payment = [
-            // 'supplier_id' => $request->amount,
-
-            //'product_items' =>$purchase_items 
-
+            'due' => $present_due,
+            'paid' => $present_paid,
+            'payment_status' => $payment_status,
+            // 'id' =>$request->purchase_id,
         ];
+
+        Purchase::where('id', $request->purchase_id)->update($purchase_payment);
+
+        $purchase_payment = [
+            'supplier_id' => $request->supplier_id,
+            'purchase_id' => $request->purchase_id,
+            'amount' => $request->amount,
+            'date' => $request->date,
+            'reference_no' => $request->reference_no,
+            'paid_by' => $request->paid_by,
+            'pcc_no' => $request->pcc_no,
+            'pcc_holder' => $request->pcc_holder,
+            'phone' => $request->phone,
+            'cheque_no' => $request->cheque_no,
+            'mobile_banking' => $request->mobile_banking,
+            'attachment' => $request->attachment,
+            'note' => $request->note,
+            'status' => 1,
+        ];
+        SupplierPayment::create($purchase_payment);
+        return redirect()->back()->with('success', 'Payment  successfully!');
+    }
+    public function get_paymnent_histroy(Request $request, $id)
+    {
+        $result = Purchase::find($request->id);
+        return response()->json($result);
     }
 }

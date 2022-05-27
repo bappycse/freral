@@ -28,7 +28,7 @@ class CreatePurchasesTable extends Migration
             $table->string('payment_term')->nullable();
             $table->string('payment_gateway')->nullable()->enum('Cash','Bank','Bkash','Nagad','Rocket');
             $table->string('transaction_id')->nullable();
-            $table->tinyInteger('payment_status')->default(1)->comment('due=0, paid=1, partial=2');
+            $table->tinyInteger('payment_status')->default(1)->comment('Due=0, Paid=1, Partial=2');
 
             $table->integer('total_qty')->nullable();
             $table->integer('total_amount')->nullable();
@@ -37,7 +37,7 @@ class CreatePurchasesTable extends Migration
             $table->date('due_date')->nullable();
             
             $table->integer('process_by')->nullable();
-            $table->boolean('status')->default(1);
+            $table->tinyInteger('status')->default(1)->comment('Return=0, Pending=1, Partial=2, Recived=3');
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->timestamps();
