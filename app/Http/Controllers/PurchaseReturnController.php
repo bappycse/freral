@@ -98,6 +98,7 @@ class PurchaseReturnController extends Controller
         $data['supplierId'] = $purchase_details->supplier_id;
         $data['supplierName'] = $purchase_details->supplier->name;
         $data['referenceNo'] = $purchase_details->reference_no;
+        $data['total_amount'] = $purchase_details->total_amount;
 
         $request->session()->put('return_purchase_data', $return_item_list);
         // return $purchase_details;
