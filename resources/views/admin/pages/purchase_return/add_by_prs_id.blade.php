@@ -165,9 +165,9 @@
                                                                 id="total_return_quantity" value="">
                                                         </th>
                                                         <th class="text-right">
-                                                            <strong id="grandTotalAmount"></strong>
+                                                            <strong id="grandTotalAmount">{{ $data['total_amount'] }}</strong>
                                                             <input type="hidden" name="grand_total_amount"
-                                                                id="grand_total_amount" value="">
+                                                                id="grand_total_amount" value="{{ $data['total_amount'] }}">
                                                         </th>
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"

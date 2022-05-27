@@ -321,7 +321,7 @@
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" id="payment_status"
                                             class="form-control input-tip select" required>
-                                            <option value="1">Paid</option>
+                                            <option value="0">Due</option>
                                         </select>
 
                                     </div>
