@@ -7,7 +7,7 @@
                     <th style="width:30%;">Reference No</th>
                     <th style="width:15%;">Amount</th>
                     <th style="width:15%;">Paid by</th>
-                    <th style="width:10%;">Actions</th>
+                    {{-- <th style="width:10%;">Actions</th> --}}
                 </tr>
             </thead>
             <tbody>
@@ -17,8 +17,14 @@
                 <td>{{ $item->date }}</td>
                     <td>{{ $item->reference_no }}</td>
                     <td>{{ $item->amount }}</td>
-                    <td>{{ $item->paid_by }}</td>
                     <td>
+                        @if($item->paid_by == 'CC')
+                        {{ 'Credit Card' }}
+                        @else
+                        {{ $item->paid_by }}
+                        @endif
+                    </td>
+                    {{-- <td>
                         <div class="text-center">
                             <a href="" ><i class="fa fa-file-text-o"></i></a>
                             <a href=""
@@ -29,7 +35,7 @@
                                 data-content="<p>Are you sure?</p><a class='btn btn-danger' id=''>Yes I'm sure</a> <button class='btn po-close'>No</button>"
                                 rel="popover"><i class="fa fa-trash-o"></i></a>
                         </div>
-                    </td>
+                    </td> --}}
                 </tr>
                 @empty
                     <tr>

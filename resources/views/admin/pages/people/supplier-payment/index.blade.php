@@ -57,8 +57,9 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                    <div id="DOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                        <table id="example" class="table table-bordered table-hover table-striped table-condensed dataTable"
+                            aria-describedby="DOData_info">
                             <thead>
                                 <tr>
                                     <th>
@@ -326,12 +327,6 @@
                     alert("server not responding....");
                 })
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-        });
 
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
@@ -422,7 +417,14 @@
         }
     </script>
     <script>
-        
+         $(document).ready(function() {
+            var table = $('#example').DataTable({
+                alert('opsss');
+                responsive: true
+            });
+
+        });
     </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 
 @endpush
