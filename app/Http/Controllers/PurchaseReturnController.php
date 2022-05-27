@@ -160,7 +160,7 @@ class PurchaseReturnController extends Controller
         $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
         $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
 
-// return $return_purchase_data;
+        // return $return_purchase_data;
         foreach ($return_purchase_data as $item) {
 
             ProductPrice::where('product_id', $item['product_id'])
@@ -171,18 +171,18 @@ class PurchaseReturnController extends Controller
                 ->where('product_id', $item['product_id'])
                 ->decrement('quantity', $item['quantity']);
 
-                PurchaseItem::where('purchase_id', $item['purchase_id'])
+            PurchaseItem::where('purchase_id', $item['purchase_id'])
                 ->where('product_id', $item['product_id'])
                 ->decrement('total_cost', $item['total_cost']);
 
             PurchaseItem::where('purchase_id', $item['purchase_id'])
                 ->where('product_id', $item['product_id'])
-                ->update( array('return_quantity' => $item['quantity']));
+                ->update(array('return_quantity' => $item['quantity']));
 
             $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 ->where('product_id', $item['product_id'])
                 ->first();
-                // return $quantity['total_quantity'];
+            // return $quantity['total_quantity'];
 
             if ($quantity['total_quantity'] == 0) {
                 // status 0 mean full return
@@ -199,24 +199,27 @@ class PurchaseReturnController extends Controller
             $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 ->where('product_id', $item['product_id'])
                 ->first();
-            if($quantity->total_quantity!=0){
+            if ($quantity->total_quantity != 0) {
                 $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            }else{
+            } else {
                 $averages = ceil($amount->total_amount);
             }
-           
+
 
             Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
+        if ($purchase_return['total_qty'] != 0) {
+            Purchase::where('id', $purchase_return['purchase_id'])
+                ->decrement('total_qty', $purchase_return['total_qty']);
+        }
 
-        Purchase::where('id', $purchase_return['purchase_id'])
-            ->decrement('total_qty', $purchase_return['total_qty']);
+        if ($purchase_return['total_amount'] != 0) {
+            Purchase::where('id', $purchase_return['purchase_id'])
+                ->decrement('total_amount', $purchase_return['total_amount']);
 
             Purchase::where('id', $purchase_return['purchase_id'])
-            ->decrement('total_amount', $purchase_return['total_amount']);
-
-            Purchase::where('id', $purchase_return['purchase_id'])
-            ->decrement('due', $purchase_return['total_amount']);
+                ->decrement('due', $purchase_return['total_amount']);
+        }
 
         Purchase::where('id', $purchase_return['purchase_id'])
             ->update(array('status' => 0));
