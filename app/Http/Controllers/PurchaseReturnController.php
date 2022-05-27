@@ -211,6 +211,9 @@ class PurchaseReturnController extends Controller
             Purchase::where('id', $purchase_return['purchase_id'])
             ->decrement('total_amount', $purchase_return['total_amount']);
 
+            Purchase::where('id', $purchase_return['purchase_id'])
+            ->decrement('due', $purchase_return['total_amount']);
+
         Purchase::where('id', $purchase_return['purchase_id'])
             ->update(array('status' => 0));
 
