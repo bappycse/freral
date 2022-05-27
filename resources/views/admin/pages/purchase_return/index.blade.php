@@ -163,7 +163,7 @@
                                                         if (strlen($return->purchase_id) < 6) {
                                                             $extrastr = substr('000000', 0, floor(6 - strlen($return->purchase_id)));
                                                     } @endphp
-                                                    PRS-{{ date('Ymd', strtotime($return->id)) . '-' . $extrastr . $return->id }}
+                                                    PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
                                                 </td>
                                                 <td class=""
                                                     onClick="PurchaseReturnDetails({{ $return->id }})"

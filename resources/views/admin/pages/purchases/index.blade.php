@@ -143,8 +143,7 @@
                         </form>
                         <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
-                                <tr class="active">
-                                    <th style="width: 30px; text-align: center;">Sl</th>
+                                <tr class="active" role="row">
                                     <th> Date </th>
                                     <th> ID </th>
                                     <th> Reference No </th>
@@ -155,20 +154,15 @@
                                     <th> Paid </th>
                                     <th> Due </th>
                                     <th> Payment Status </th>
-                                    <th style="width: 50px;">Actions </th>
+                                    <th style="width: 50px;" class="sorting_disabled" role="columnheader" rowspan="1"
+                                        colspan="1" aria-label="Actions">Actions
+                                    </th>
                                 </tr>
                             </thead>
 
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($purchases as $purchase)
                                     <tr>
-                                        <td>
-                                            @php
-                                                $i = $purchases->perPage() * ($purchases->currentPage() - 1);
-                                            @endphp
-                                            {{-- {{ $i }} --}}
-                                            {{ $loop->iteration + $i }}
-                                        </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $purchase->purchase_date }}
@@ -253,26 +247,26 @@
                                                             </a>
                                                         </li>
                                                         <li>
+                                                            <a href="" onClick="paymentDetails({{ $purchase->id }})"
+                                                                data-toggle="modal" data-target="#payment">
+                                                                <i class="fa fa-money">
+                                                                </i> View Payments
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                                onClick="addPayment({{ $purchase->id }})">
+                                                                <i class="fa fa-money">
+                                                                </i> Add Payment
+                                                            </a>
+
+                                                        </li>
+                                                        <li>
                                                             <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
                                                                 <i class="fa fa-edit">
                                                                 </i> Edit Purchase
                                                             </a>
                                                         </li>
-                                                        <li>
-                                                            <a href="" data-toggle="modal" data-target="#myModal">
-                                                                <a href="" onClick="paymentDetails({{ $purchase->id }})"
-                                                                    data-toggle="modal" data-target="#payment">
-                                                                    <i class="fa fa-money">
-                                                                    </i> View Payments
-                                                                </a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm">
-                                                                <i class="fa fa-money">
-                                                                </i> Add Payment
-                                                            </a>
-                                                        </li>
-
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
@@ -280,7 +274,7 @@
                                                                 </i> Download as PDF
                                                             </a>
                                                         </li>
-                                                        {{-- <li>
+                                                        <li>
                                                             <a href="" data-toggle="modal" data-target="#myModal">
                                                                 <i class="fa fa-envelope">
                                                                 </i> Email Purchase
@@ -291,35 +285,24 @@
                                                                 <i class="fa fa-print">
                                                                 </i> Print Barcodes
                                                             </a>
-                                                        </li> --}}
-                                                        <li>
-                                                            @php
-                                                                $puchase_return_id = \App\Models\PurchaseReturn::find($purchase->id);
-                                                            @endphp
-                                                            @if ($puchase_return_id)
-                                                                <a
-                                                                    href="{{ route('admin.purchase-return.show', $purchase->id) }}">
-                                                                    <i class="fa fa-angle-double-left">
-                                                                    </i> Return Purchase
-                                                                </a>
-                                                            @else
-                                                                <a href="{{ route('admin.purchase-return.create') }}">
-                                                                    <i class="fa fa-angle-double-left">
-                                                                    </i> Return Purchase
-                                                                </a>
-                                                            @endif
-
                                                         </li>
+                                                        {{-- @php
+                                                            $purchase_return = \App\Models\PurchaseReturn::where('purchase_id', $purchase->id)->first();
+                                                        @endphp
+                                                        @if (!$purchase_return) --}}
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
+                                                                    <i class="fa fa-angle-double-left"> </i> Return Purchase
+                                                                </a>
+                                                            </li>
+                                                        {{-- @endif --}}
+
                                                         <li>
                                                             <a class="" href="#" class="po"
-                                                                title="<b>Delete Purchase</b>" rel="popover" onclick="
-                                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                                            if(result){
-                                                                                            event.preventDefault();
-                                                                                            document.getElementById('delete-form-{{ $purchase->id }}').submit();
-                                                                                            }">
-                                                                <i class="fa fa-trash-o">
-                                                                </i> Delete Purchase
+                                                                title="<b>Delete Purchase</b>" rel="popover"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
+                                                                <i class="fa fa-trash-o"></i> Delete Purchase
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $purchase->id }}"
                                                                 action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
@@ -358,8 +341,8 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form action="{{ route('admin.purchase.payment', $purchases[0]->id) }}" method="post"
-                    enctype="multipart/form-data">
+                {{-- Start Add Payment --}}
+                <form action="{{ route('admin.purchase.payment') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body">
                         <p>Please fill in the information below. The field labels marked with * are required input fields.
@@ -390,19 +373,27 @@
                                         <div class="col-sm-6">
                                             <div class="payment">
                                                 <div class="form-group has-feedback">
-                                                    <label for="amount_1">Amount *</label>
-                                                    <input name="amount" type="text" id="amount"
-                                                        value="{{ $purchases[0]->due }}" class="form-control"
-                                                        onClick="amount_null()">
+                                                    <label for="amount">Amount *</label>
+                                                    <input name="amount" type="number" id="amount" value=""
+                                                        class="form-control" onClick="amount_null()"
+                                                        onkeyup="maxValue()">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount" value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount" value="">
+                                                    <input type="hidden" id="supplierId" name="supplier_id" value="">
+                                                    <input type="hidden" id="pId" name="purchase_id" value="">
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="form-group has-feedback">
-                                                <label for="paid_by_1">Paying by *</label>
+                                                <label for="paid_by">Paying by *</label>
                                                 <select name="paid_by" id="paid_by" class="form-control"
                                                     onchange="payingBy()">
                                                     <option value="cash">Cash</option>
+                                                    <option value="Bkash">Bkash</option>
+                                                    <option value="Nagad">Nagad</option>
+                                                    <option value="Rocket">Rocket</option>
                                                     <option value="gift_card">Gift Card</option>
                                                     <option value="CC">Credit Card</option>
                                                     <option value="Cheque">Cheque</option>
@@ -419,7 +410,6 @@
                             </div>
 
                         </div>
-
                         <div class="form-group">
                             <label for="attachment">Attachment</label>
                             <span class="file-input file-input-new">
@@ -443,6 +433,7 @@
                         <input type="submit" value="Add Payment" class="btn btn-primary">
                     </div>
                 </form>
+                {{-- End Add Payment --}}
             </div>
         </div>
     </div>
@@ -514,13 +505,13 @@
                 })
         }
 
-        function paymentDetails(paymenttId) {
-            console.log(paymenttId);
+        function paymentDetails(paymentId) {
+            console.log(paymentId);
             $.ajax({
-                    url: '{{ URL::route('admin.purchase.paymnent', 'paymenttId') }}',
+                    url: '{{ URL::route('admin.payment.histroy', 'paymentId') }}',
                     type: 'GET',
                     data: {
-                        id: paymenttId
+                        id: paymentId
                     },
 
                 })
@@ -540,61 +531,84 @@
             document.getElementById("amount").value = "";
         }
 
+
+        function addPayment(paymentId) {
+            // console.log(paymentId);
+            var paid_by = document.getElementById('paid_by').value;
+            $.ajax({
+                    url: '{{ URL::route('admin.purchase.get', 'paymentId') }}',
+                    type: 'GET',
+                    data: {
+                        id: paymentId
+                    },
+
+                })
+
+                .done(function(data) {
+                    $("#amount").val(data.due);
+                    $("#old_due_amount").val(data.due);
+                    $("#paid_amount").val(data.paid);
+                    $("#total_amount").val(data.total_amount);
+                    $("#supplierId").val(data.supplier_id);
+                    $("#pId").val(data.id);
+                    // console.log(data.id);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
             // alert(paid_by);
             var ht = '';
             if (paid_by == 'CC') {
                 ht = `<div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                            <select name="pcc_type" id="pcc_type_1" class="form-control pcc_type" placeholder="Card Type">
-                                                    <option value="Visa">Visa</option>
-                                                    <option value="MasterCard">MasterCard</option>
-                                                    <option value="Amex">Amex</option>
-                                                    <option value="Discover">Discover</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-                                                <input name="pcc_month" type="number" id="pcc_month_1" class="form-control" placeholder="Month" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_year" type="number" id="pcc_year_1" class="form-control" placeholder="Year" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_ccv" type="text" id="pcc_cvv2_1" class="form-control" placeholder="CVV2" required>
-                                            </div>
-                                        </div>
-                                    </div>`;
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                            </div>
+                        </div>`;
                 $("#credit_card").html(ht);
             } else if (paid_by == 'Cheque') {
                 ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
                 <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
                             </div>`;
                 $("#credit_card").html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
+                            </div>`;
+                $("#credit_card").html(ht);
             } else {
                 ht = '';
                 $("#credit_card").html(ht);
             }
+        }
+
+        function maxValue() {
+            var amount = parseInt($('#amount').val());
+            var old_due_amount = parseInt($('#old_due_amount').val());
+            if (old_due_amount < amount) {
+                alert('Paid amount less than or equal' + ' ' + old_due_amount);
+                $('#amount').val(old_due_amount);
+            }
+
+
         }
     </script>
 @endpush

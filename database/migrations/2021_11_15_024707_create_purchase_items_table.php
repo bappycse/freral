@@ -31,7 +31,7 @@ class CreatePurchaseItemsTable extends Migration
 
             $table->decimal('total_cost')->nullable();
             $table->string('supplier_part_no')->nullable();
-            $table->boolean('status')->default(1);
+            $table->tinyInteger('status')->default(1)->comment('Return=0,Partial=2, Recived=3');
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->timestamps();
