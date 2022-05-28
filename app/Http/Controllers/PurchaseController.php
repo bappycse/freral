@@ -145,21 +145,21 @@ class PurchaseController extends Controller
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
 
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item['product_id'])
-                ->first();
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item['product_id'])
-                ->first();
-            if($quantity->total_quantity!=0){
-                $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            }else{
-                $averages = ceil($amount->total_amount);
-            }
-            
+            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // if($quantity->total_quantity!=0){
+            //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // }else{
+            //     $averages = ceil($amount->total_amount);
+            // }
+            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
 
-            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
 
 
@@ -253,17 +253,15 @@ class PurchaseController extends Controller
             ProductPrice::where('product_id', $request->product_id)
                 ->where('warehouse_id', $purchase_item->warehouse_id)
                 ->decrement('quantity', $purchase_item->quantity);
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $product_id)
-                ->first();
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $product_id)
-                ->first();
-
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
-
-            Product::where('id', $product_id)->update(array('cost_price' => $averages));
+            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+            //     ->where('product_id', $product_id)
+            //     ->first();
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $product_id)
+            //     ->first();
+            // $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // Product::where('id', $product_id)->update(array('cost_price' => $averages));
 
             PurchaseItem::destroy($purchase_item_id);
             // return back();
@@ -382,17 +380,17 @@ class PurchaseController extends Controller
                 ->where('warehouse_id', $request->warehouse_id)
                 ->increment('quantity', $item['quantity']);
 
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item['product_id'])
-                ->first();
+            Product::where('id', $item['product_id'])->update(array('cost_price' => $item['price']));
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item['product_id'])
-                ->first();
+            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
 
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
-
-            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
 
 
@@ -416,17 +414,14 @@ class PurchaseController extends Controller
                 ->where('warehouse_id', $item->warehouse_id)
                 ->decrement('quantity', $item->quantity);
 
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item['product_id'])
-                ->first();
-
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item['product_id'])
-                ->first();
-
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
-
-            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
 
         return redirect()->back()->with('error', 'Purchase Deleted successfully!');

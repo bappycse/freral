@@ -196,28 +196,26 @@ class PurchaseReturnController extends Controller
             }
 
 
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $item['product_id'])
+            //     ->first();
+            // if ($quantity->total_quantity > 0) {
+            //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // } else {
+            //     $averages = ceil($amount->total_amount);
+            // }
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item['product_id'])
-                ->first();
-            if ($quantity->total_quantity != 0) {
-                $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            } else {
-                $averages = ceil($amount->total_amount);
-            }
-
-
-            Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
-        if ($purchase_return['total_qty'] != 0) {
+
+        if ($purchase_return['total_qty'] > 0) {
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('total_qty', $purchase_return['total_qty']);
         }
 
-        if ($purchase_return['total_amount'] != 0) {
+        if ($purchase_return['total_amount'] > 0) {
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('total_amount', $purchase_return['total_amount']);
-
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('due', $purchase_return['total_amount']);
         }
@@ -261,7 +259,10 @@ class PurchaseReturnController extends Controller
 
             PurchaseItem::where('purchase_id', $item->purchase_id)
                 ->where('product_id', $item->product_id)
-                ->increment('quantity', $item->quantity)
+                ->increment('quantity', $item->quantity);
+
+            PurchaseItem::where('purchase_id', $item->purchase_id)
+                ->where('product_id', $item->product_id)
                 ->increment('total_cost', $item->total_cost);
 
             PurchaseItem::where('purchase_id', $item->purchase_id)
@@ -272,26 +273,37 @@ class PurchaseReturnController extends Controller
                 ->where('product_id', $item->product_id)
                 ->first();
 
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item->product_id)
-                ->first();
+            if ($quantity['total_quantity'] == 0) {
+                // status 0 mean full return
+                PurchaseItem::where('purchase_id', $item->purchase_id)
+                    ->update(array('status' => 0));
+            } else {
+                // status 2 mean partial return
+                PurchaseItem::where('purchase_id', $item->purchase_id)
+                    ->update(array('status' => 2));
+            }
 
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
+            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+            //     ->where('product_id', $item->product_id)
+            //     ->first();
+            // $averages = ceil($amount->total_amount / $quantity->total_quantity);\
+            // Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
 
-            Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
         }
 
         Purchase::where('id', $purchaseReturn->purchase_id)
-            ->increment('total_qty', $purchaseReturn->total_qty)
+            ->increment('total_qty', $purchaseReturn->total_qty);
+
+        Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('total_amount', $purchaseReturn->total_amount);
 
         $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->first();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
-                ->update('status', 2);
+                ->update(array('status'=> 0));
         } else {
             Purchase::where('id', $purchaseReturn->purchase_id)
-                ->update('status', 1);
+                ->update(array('status'=> 1));
         }
 
 
