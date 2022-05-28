@@ -620,7 +620,7 @@ class ProductController extends Controller
             ->where('name', 'LIKE', "%$search_result%")
             ->get();
 
-        if (!$products) {
+        if ($products->isEmpty()) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
                 ->where('product_type', 1)
