@@ -54,10 +54,7 @@
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
-                                    </th>
-                                    <th>Map</th>
+                                    <th>Image</th>
                                     <th>Code</th>
                                     <th>Name</th>
                                     <th>Price Group</th>
@@ -70,31 +67,20 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($warehouses as $warehouse)
                                     <tr>
+                                        <td class="">{{ $loop->iteration }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false">
-                                                    <input class="checkbox multi-select input-xs" type="checkbox"
-                                                        name="val[]" value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    </ins>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="">
-                                            <div class="text-center">
-                                                <a href="" data-toggle="lightbox"><img src="" alt=""
+                                                <a href="{{ @App::make('url')->to('/') . $warehouse->photo }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ @App::make('url')->to('/') . $warehouse->photo }}" alt=""
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="">99</td>
-                                        <td class=" sorting_1">{{ $warehouse->name }}</td>
+                                        <td class="sorting_1">{{ $warehouse->name }}</td>
                                         <td class="">{{ $warehouse->type }}</td>
-                                        <td class="">01674428800</td>
-                                        <td class="">ibappy0030@gmail.com</td>
-                                        <td class="">15/nio/3</td>
+                                        <td class="">{{ $warehouse->phone }}</td>
+                                        <td class="">{{ $warehouse->email }}</td>
+                                        <td class="">{{ $warehouse->address }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editWarehouseModal({{ $warehouse->id }})" data-toggle="modal"
@@ -172,17 +158,18 @@
                             <input type="email" name="email" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="logo_description">Address</label>
-                            <textarea name="address" id="address" cols="30" rows="10"></textarea>
+                            <label data-error="wrong" data-success="right" for="address">Address</label>
+                            <textarea name="address" id="address" cols="30" rows="10"
+                                style="width: 565px; height:148px;"></textarea>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="map">Warehouse Map</label>
-                            <input type="file" id="map" name="map" class="form-control">
+                            <label for="map">Warehouse logo</label>
+                            <input type="file" id="photo" name="photo" class="form-control">
                         </div>
 
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Brand</button>
+                        <button class="btn btn-primary">Add Warehouse</button>
                     </div>
                 </form>
             </div>
@@ -196,7 +183,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Warehouse</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Edit Warehouse</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>

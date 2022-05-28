@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helper\File;
 
 class WarehouseController extends Controller
 {
+    use File;
     function __construct()
     {
         $this->middleware('permission:warehouses-list|warehouses-create|warehouses-edit|warehouses-delete', ['only' => ['index', 'show']]);
@@ -42,23 +44,26 @@ class WarehouseController extends Controller
         $this->validate($request, [
             // 'map' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             // 'code' => 'required',
-            'name' => 'required',
+            // 'name' => 'required',
             // 'phone' => 'required',
             // 'email' => 'required',
             // 'address' => 'required',
         ]);
-        // $file = $request->file('map');
-        // $fileName = time() . '.' . $file->getClientOriginalExtension();
-        // $file->storeAs('public/images/map/', $fileName);
+        if ($file = $request->file('photo')) {
+            $path = 'warehouse/w';
+            $fileName = $this->file($file, $path, 200, 95);
+        }else{
+            $fileName = '';
+        }
 
         $warehouseData = [
-            // 'map' => $request->map,
-            // 'code' => $request->code,
+            'photo' => $fileName,
+            'code' => $request->code,
             'name' => $request->name,
             'type' => $request->type,
-            // 'phone' => $request->phone, 
-            // 'email' => $request->email, 
-            // 'address' => $request->address,
+            'phone' => $request->phone, 
+            'email' => $request->email, 
+            'address' => $request->address,
         ];
 
         Warehouse::create($warehouseData);
@@ -110,27 +115,29 @@ class WarehouseController extends Controller
             // 'address' => 'required',
         ]);
 
-        // $fileName = '';
-        // $img = Warehouse::find($id);
-        // if ($request->hasFile('map')) {
-        // 	$file = $request->file('map');
-        // 	$fileName = time() . '.' . $file->getClientOriginalExtension();
-        // 	$file->storeAs('public/images/map/', $fileName);
-        // 	if ($img->map) {
-        // 		Storage::delete('public/images/map/' . $img->map);
-        // 	}
-        // } else {
-        // 	$fileName = $request->map;
-        // }
+        $fileName = '';
+        $oldData = Warehouse::find($id);
+
+        if ($file = $request->file('photo')) {
+
+            if ($oldData->photo) {
+                Storage::delete('public' . $oldData->photo);
+            }
+
+            $path = 'warehouse/w';
+            $fileName = $this->file($file, $path, 200, 95);
+        } else {
+            $fileName = $oldData->photo;
+        }
 
         $warehouseData = [
-            // 'map' => $request->map,
-            // 'code' => $request->code,
+            'photo' => $fileName,
+            'code' => $request->code,
             'name' => $request->name,
-            // 'type' => $request->type,
-            // 'phone' => $request->phone, 
-            // 'email' => $request->email, 
-            // 'address' => $request->address,
+            'type' => $request->type,
+            'phone' => $request->phone, 
+            'email' => $request->email, 
+            'address' => $request->address,
         ];
 
         // return $warehouseData;

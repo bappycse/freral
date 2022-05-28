@@ -870,7 +870,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function update_sales_get_total_amount_quantity() {
@@ -942,7 +942,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function paidAmount() {

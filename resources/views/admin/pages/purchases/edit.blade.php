@@ -717,7 +717,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function checkValue() {
