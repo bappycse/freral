@@ -273,7 +273,7 @@
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
                                         <input class="form-control set_null" type="number" min="1" name="quantity[]"
                                             id="quantity_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['quantity'] }}" required>
+                                            value="{{$product->productPrices ? $product->productPrices[$loop->index]['quantity'] : 0 }}" required>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
                                 </div>

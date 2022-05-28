@@ -29,12 +29,12 @@
                 <textarea name="address" id="address" style="min-width: 100%" class="form-control"></textarea>
             </div>
             <div class="md-form mb-4">
-                <label for="map">Warehouse Map</label>
+                <label for="map">Warehouse Logo</label>
                 <input type="file" id="map" name="map" class="form-control">
             </div>
 
         </div>
         <div class="modal-footer d-flex justify-content-center">
-            <button class="btn btn-primary">Add Brand</button>
+            <button class="btn btn-primary">Update Warehouse</button>
         </div>
 </form>

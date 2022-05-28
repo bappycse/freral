@@ -90,7 +90,7 @@
                                             </div>
                                         </td>
                                         <td class="">99</td>
-                                        <td class=" sorting_1">{{ $warehouse->name }}</td>
+                                        <td class="sorting_1">{{ $warehouse->name }}</td>
                                         <td class="">{{ $warehouse->type }}</td>
                                         <td class="">01674428800</td>
                                         <td class="">ibappy0030@gmail.com</td>
@@ -176,13 +176,13 @@
                             <textarea name="address" id="address" cols="30" rows="10"></textarea>
                         </div>
                         <div class="md-form mb-4">
-                            <label for="map">Warehouse Map</label>
+                            <label for="map">Warehouse logo</label>
                             <input type="file" id="map" name="map" class="form-control">
                         </div>
 
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Brand</button>
+                        <button class="btn btn-primary">Add Warehouse</button>
                     </div>
                 </form>
             </div>
