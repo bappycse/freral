@@ -367,7 +367,10 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->find($request->id);
+        }, 'purchase_item'])->find($request->id);
+
+        $result->avg_cost = ceil($result->purchase_item->sum('total_cost') / $result->purchase_item->sum('quantity'));
+
         $view = view('admin.pages.product.product-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -710,8 +713,6 @@ class ProductController extends Controller
                                     }
                                     $sale_price = $offer_price;
                                 }
-                                
-                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -975,7 +976,9 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->find($id);
+        },'purchase_item'])->find($id);
+
+        $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {

@@ -75,9 +75,15 @@
                         <td>{{ $result->unit ? $result->unit->name : 'Unit Not Found!' }}</td>
                     </tr>
                     <tr>
-                        <td>Cost</td>
+                        <td>Last Purchase Cost</td>
                         <td>
                             <strong> {{ $result->cost_price }} </strong> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Avg Cost</td>
+                        <td>
+                            <strong> {{ $result->avg_cost }} </strong> 
                         </td>
                     </tr>
                     
