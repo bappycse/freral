@@ -18,6 +18,9 @@ class CreateWarehousesTable extends Migration
             $table->string('code')->nullable();
             $table->string('name');
             $table->enum('type',['retailer','wholesaler','shop']);
+            $table->string('photo')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('email')->nullable();
             $table->string('address')->nullable();
             $table->boolean('status')->default(1);
             $table->string('created_by')->nullable();

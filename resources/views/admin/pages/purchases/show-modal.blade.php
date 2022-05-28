@@ -19,7 +19,7 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" alt="{{ $result->warehouse->name }}">
     </div>
     <div class="well well-sm">
         <div class="row bold">

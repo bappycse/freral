@@ -604,9 +604,9 @@ class PurchaseController extends Controller
     }
     public function generatePDF($id)
     {
-        $data =  $purchase_details = Purchase::with('purchase_items')->find($id);
-        view()->share('purchase_details', $data);
-        $pdf = PDF::loadView('admin.pages.purchases.myPDF', $data);
+        $purchase_details = Purchase::with('purchase_items')->find($id);
+        view()->share('purchase_details', $purchase_details);
+        $pdf = PDF::loadView('admin.pages.purchases.myPDF', $purchase_details);
 
         return $pdf->download('order_detail.pdf');
     }
