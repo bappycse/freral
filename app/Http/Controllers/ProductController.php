@@ -992,7 +992,7 @@ class ProductController extends Controller
         if ($data['product']->purchase_item->sum('quantity') > 0) {
             $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
         } else {
-            $data['product']->avg_cost = $data['product']->cosr_price;
+            $data['product']->avg_cost = $data['product']->cost_price;
         }
         
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
