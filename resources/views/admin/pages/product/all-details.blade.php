@@ -150,8 +150,12 @@
                                                             <td>{{ $data['product']->unit->name }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td>Cost</td>
+                                                            <td>Last Purchase Cost</td>
                                                             <td>{{ $data['product']->cost_price }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Avg Cost</td>
+                                                            <td>{{ $data['product']->avg_cost }}</td>
                                                         </tr>
                                                        
 

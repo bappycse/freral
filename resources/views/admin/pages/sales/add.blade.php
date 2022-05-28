@@ -75,7 +75,7 @@
                                                                 @foreach ($warehouses as $item)
                                                                     @if ($warehouse_id == $item->id)
                                                                         <option value="{{ $warehouse_id }}">
-                                                                            {{ $item->name }}</option>
+                                                                            {{ ucfirst($item->name) }}</option>
                                                                     @endif
                                                                 @endforeach
                                                             @endforeach
@@ -83,7 +83,7 @@
                                                             <option value="">Select Warehouse
                                                             </option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -945,7 +945,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function salePriceCheck(id, warehouse_id) {
@@ -981,7 +981,7 @@
                     maxResults: 10,
                     delay: 1000
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function sales_get_total_amount_quantity() {
