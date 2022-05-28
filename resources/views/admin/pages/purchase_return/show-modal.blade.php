@@ -1,5 +1,5 @@
 <div class="text-center" style="margin-bottom:20px;">
-    <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+    <img src="{{ @App::make('url')->to('/') . $purchase_return_details->warehouse->photo }}" alt="{{ $purchase_return_details->warehouse->name }}">
 </div>
 <div class="well well-sm">
     <div class="row bold">
@@ -18,7 +18,7 @@
     <div class="col-xs-6">
         <h3 style="margin-top:10px;">
             {{  $purchase_return_details->warehouse->name }}
-         </h3>
+        </h3>
         <p></p>
         <p>Gulshan Shopping Center Gulshan Dhaka&nbsp;</p>
         <p></p>
