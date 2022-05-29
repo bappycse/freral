@@ -250,8 +250,8 @@
 
                                                         <th class="text-right">
                                                             <strong id="total_transfer_qty">{{ $total_qty }}</strong>
-                                                            <input type="hidden" name="total_quantity" id="transfer_total_qty"
-                                                                value="{{ $total_qty }}">
+                                                            <input type="hidden" name="total_quantity"
+                                                                id="transfer_total_qty" value="{{ $total_qty }}">
                                                         </th>
                                                         <th class="text-center"> <i class="fa fa-trash-o"
                                                                 style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -273,8 +273,7 @@
                                             <div class="form-group">
                                                 <label for="note">Note</label>
                                                 <div>
-                                                    <textarea name="note" cols="40" rows="10" class="form-control"
-                                                        id="note" dir="ltr"></textarea>
+                                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -543,6 +542,14 @@
                 delay: 100
             });
         }
+
+
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '10' || event.which == '13') {
+                event.preventDefault();
+            }
+        });
 
         function set_null() {
             document.getElementById("add_item").value = "";

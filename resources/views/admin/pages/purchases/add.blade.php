@@ -75,14 +75,16 @@
 
                                                             @foreach ($warehouses as $witem)
                                                                 @if ($witem->id == $warehouse_id)
-                                                                    <option value="{{ $witem->id }}">{{ ucfirst($witem->name) }}
+                                                                    <option value="{{ $witem->id }}">
+                                                                        {{ ucfirst($witem->name) }}
                                                                     </option>
                                                                 @endif
                                                             @endforeach
                                                         @else
                                                             <option value="">Select Warehouse</option>
                                                             @foreach ($warehouses as $wlitem)
-                                                                <option value="{{ $wlitem->id }}">{{ ucfirst($wlitem->name) }}
+                                                                <option value="{{ $wlitem->id }}">
+                                                                    {{ ucfirst($wlitem->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -224,7 +226,8 @@
                                                                 <th class="col-md-4">{{ $product_name }} <br>
                                                                     <strong>SKU: </strong>
                                                                     <small>{{ $product_sku }}</small>
-                                                                    <input type="hidden" value="{{ $product_id }}" id="checkDuplicate_{{ $product_id }}"
+                                                                    <input type="hidden" value="{{ $product_id }}"
+                                                                        id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
                                                                 <th class="col-md-2">
@@ -313,7 +316,7 @@
                                             <option value="2">Completed</option>
                                             <option value="1">Pending</option>
                                         </select>
-                                       
+
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -348,7 +351,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="{{ $pr }}" class="form-control" readonly>
+                                        <input type="text" name="due" id="due" value="{{ $pr }}"
+                                            class="form-control" readonly>
 
                                     </div>
                                 </div>
@@ -366,9 +370,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value="" class="form-control tip"
-                                            data-trigger="focus" data-placement="top" title=""
-                                            data-original-title="Please type the number of days (integer) only">
+                                        <input type="text" name="payment_term" value="" class="form-control tip">
 
                                     </div>
                                 </div>
@@ -396,8 +398,7 @@
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
                                         <div>
-                                            <textarea name="note" cols="20" rows="10" class="form-control" id="note"
-                                                dir="ltr"></textarea>
+                                            <textarea name="note" cols="20" rows="10" class="form-control" id="note" dir="ltr"></textarea>
                                         </div>
 
                                     </div>
@@ -407,8 +408,10 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="fprom-group">
-                                    <input type="submit" value="Submit" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                    <a href="{{ route('admin.purchase_product_details') }}" class="btn btn-danger">Reset</a>
+                                    <input type="submit" value="Submit" class="btn btn-primary"
+                                        style="padding: 6px 15px; margin:15px 0;">
+                                    <a href="{{ route('admin.purchase_product_details') }}"
+                                        class="btn btn-danger">Reset</a>
                                 </div>
                             </div>
                             <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -421,87 +424,89 @@
 
             </form>
         </div>
-      {{-- Start Insert Modal --}}
-    <div class="modal fade" id="addSupllierModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Add SUpplier</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body mx-6">
-                <p>Please update the information below. The field labels marked with * are required input fields.</p>
-            </div>
-            <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="company">Company</label>
-                                <input type="text" id="company" name="company" class="form-control validate" required>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="name">Name</label>
-                                <input type="text" name="name" id="name" class="form-control validate" required>
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
-                                <input type="text" name="vat" id="vat" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="gst">GST Number</label>
-                                <input type="text" name="gst" id="gst" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="email">Email</label>
-                                <input type="email" name="email" id="email" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                <input type="text" name="phone" id="phone" class="form-control validate">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="address">Addres</label>
-                                <input type="text" name="address" id="address" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="city">City</label>
-                                <input type="text" name="city" id="city" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="state">State</label>
-                                <input type="text" name="state" id="state" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
-                                <input type="text" name="postal" id="postal" class="form-control validate">
-                            </div>
-                            <div class="md-form mb-4">
-                                <label data-error="wrong" data-success="right" for="country">Country</label>
-                                <input type="text" name="country" id="country" class="form-control validate">
-                            </div>
-                            
-                        </div>
+        {{-- Start Insert Modal --}}
+        <div class="modal fade" id="addSupllierModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add SUpplier</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
                     </div>
-                </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+                    <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="company">Company</label>
+                                        <input type="text" id="company" name="company" class="form-control validate"
+                                            required>
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="name">Name</label>
+                                        <input type="text" name="name" id="name" class="form-control validate" required>
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
+                                        <input type="text" name="vat" id="vat" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="gst">GST Number</label>
+                                        <input type="text" name="gst" id="gst" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="email">Email</label>
+                                        <input type="email" name="email" id="email" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                        <input type="text" name="phone" id="phone" class="form-control validate">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="address">Addres</label>
+                                        <input type="text" name="address" id="address" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="city">City</label>
+                                        <input type="text" name="city" id="city" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="state">State</label>
+                                        <input type="text" name="state" id="state" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
+                                        <input type="text" name="postal" id="postal" class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="country">Country</label>
+                                        <input type="text" name="country" id="country" class="form-control validate">
+                                    </div>
 
-                <div class="modal-footer ">
-                    <button class="btn btn-primary">Add Supplier</button>
-                </div>
-                {{-- <div class="modal-footer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer ">
+                            <button class="btn btn-primary">Add Supplier</button>
+                        </div>
+                        {{-- <div class="modal-footer">
                     <input type="submit" name="add_supplier" value="Add Supplier" class="btn btn-primary">
                 </div> --}}
-            </form>
+                    </form>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
-{{-- End Insert Modal --}}
+        {{-- End Insert Modal --}}
 
     </div>
     </div>
@@ -652,7 +657,7 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
-            }else if (total_due == 0){
+            } else if (total_due == 0) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
@@ -661,30 +666,30 @@
 
         function count_purchase_total(id) {
             setTimeout(() => {
-            var purchase_price = $("#net_price_" + id + "").val();
-            var quantity = $("#quantity_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.purchase_product_details') }}',
-                data: {
-                    product_id: id,
-                    sale_quantity: quantity,
-                    purchase_price: purchase_price,
-                    type: 2
-                },
-                success: function(result) {
-                    var total_product_price = purchase_price * quantity;
-                    $("#net_price_" + id + "").val(purchase_price);
-                    $("#subTotal_" + id + "").html(total_product_price);
+                var purchase_price = $("#net_price_" + id + "").val();
+                var quantity = $("#quantity_" + id + "").val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    data: {
+                        product_id: id,
+                        sale_quantity: quantity,
+                        purchase_price: purchase_price,
+                        type: 2
+                    },
+                    success: function(result) {
+                        var total_product_price = purchase_price * quantity;
+                        $("#net_price_" + id + "").val(purchase_price);
+                        $("#subTotal_" + id + "").html(total_product_price);
 
-                    get_cart_total_amount_quantity();
+                        get_cart_total_amount_quantity();
 
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        }, 1000);
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
         }
 
         function checkValue() {
@@ -740,6 +745,7 @@
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+
         function paid_null() {
             document.getElementById("paid").value = "";
         }
@@ -767,6 +773,13 @@
                 $('#' + transation_id + '').html(ht);
             }
         }
+
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '10' || event.which == '13') {
+                event.preventDefault();
+            }
+        });
     </script>
 @endpush
 @push('select2_scripts')
