@@ -27,7 +27,7 @@
                         <option value="Cash" {{ 'Cash' == $data['customer_payment']->paid_by ? 'selected' : '' }}>
                             Cash</option>
                         <option value="Online" {{ 'Online' == $data['customer_payment']->paid_by ? 'selected' : '' }}>
-                            Cash</option>
+                            Online Payment</option>
                         <option value="Cheque"
                             {{ 'Cheque' == $data['customer_payment']->paid_by ? 'selected' : '' }}>Cheque</option>
                         <option value="Bkash"

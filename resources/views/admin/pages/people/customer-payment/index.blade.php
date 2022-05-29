@@ -72,7 +72,7 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($data['customer_payment'] as $item)
                                     <tr>
                                         <td class="">
