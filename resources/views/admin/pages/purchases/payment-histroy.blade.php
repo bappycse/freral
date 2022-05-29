@@ -12,19 +12,38 @@
             </thead>
             <tbody>
                 @forelse ($result as $item)
-                    
-                <tr class="">
-                <td>{{ $item->date }}</td>
-                    <td>{{ $item->reference_no }}</td>
-                    <td>{{ $item->amount }}</td>
-                    <td>
-                        @if($item->paid_by == 'CC')
-                        {{ 'Credit Card' }}
-                        @else
-                        {{ $item->paid_by }}
-                        @endif
-                    </td>
-                    {{-- <td>
+                    <tr class="">
+                        <td>{{ $item->date }}</td>
+                        <td>{{ $item->reference_no }}</td>
+                        <td>{{ $item->amount }}</td>
+                        <td>
+                            @if ($item->paid_by == 'CC')
+                                {{ 'Credit Card' }}
+                            @else
+                                {{ $item->paid_by }} <br>
+                                @switch($item->paid_by)
+                                    @case('Cheque')
+                                        <span>({{ ($item->cheque_no) }})</span>
+                                    @break
+
+                                    @case('bkash')
+                                        <small>{{ $item->mobile_banking }}</small>
+                                    @break
+
+                                    @case('nagad')
+                                        <small>{{ $item->mobile_banking }}</small>
+                                    @break
+
+                                    @case('rocket')
+                                        <small>{{ $item->mobile_banking }}</small>
+                                    @break
+
+                                    @default
+                                @endswitch
+                                {{ $item->mobile_banking }}
+                            @endif
+                        </td>
+                        {{-- <td>
                         <div class="text-center">
                             <a href="" ><i class="fa fa-file-text-o"></i></a>
                             <a href=""
@@ -36,13 +55,13 @@
                                 rel="popover"><i class="fa fa-trash-o"></i></a>
                         </div>
                     </td> --}}
-                </tr>
-                @empty
-                    <tr>
-                        <td>No Transaction Found!!!!</td>
                     </tr>
-                @endforelse
-            </tbody>
-        </table>
+                    @empty
+                        <tr>
+                            <td>No Transaction Found!!!!</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
-</div>
