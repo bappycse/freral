@@ -167,11 +167,10 @@ class SaleController extends Controller
 
         $customer_payment = [
             'customer_id' => $request->customer_id,
-            'payment_amount' => $request->purchase_total_amount,
-            'payment_type' => $request->payment_gateway,
-            'transaction_id' => $request->transaction_id,
-            'comments' => "This payment for Purchase $created_order->id",
-            'payment_date' => now(),
+            'amount' => $request->purchase_total_amount,
+            'paid_by' => $request->payment_gateway,
+            'note' => "This payment for Purchase $created_order->id",
+            'date' => now(),
             'status' => 1,
         ];
         CustomerPayment::create($customer_payment);

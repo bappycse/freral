@@ -75,7 +75,7 @@
                                                                 @foreach ($warehouses as $item)
                                                                     @if ($warehouse_id == $item->id)
                                                                         <option value="{{ $warehouse_id }}">
-                                                                            {{ $item->name }}</option>
+                                                                            {{ ucfirst($item->name) }}</option>
                                                                     @endif
                                                                 @endforeach
                                                             @endforeach
@@ -83,7 +83,7 @@
                                                             <option value="">Select Warehouse
                                                             </option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
