@@ -188,6 +188,7 @@
                                     <label data-error="wrong" data-success="right" for="payment_type">Payment Type</label>
                                     <select name="paid_by" id="paid_by" class="form-control" onchange="payingBy()">
                                         <option value="cash">Cash</option>
+                                        <option value="Online">Online Payment</option>
                                         <option value="Bkash">Bkash</option>
                                         <option value="Nagad">Nagad</option>
                                         <option value="Rocket">Rocket</option>

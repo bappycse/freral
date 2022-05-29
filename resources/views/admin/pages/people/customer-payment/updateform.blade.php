@@ -26,6 +26,8 @@
                     <select name="paid_by" id="edit_paid_by" class="form-control" onchange="editPayingBy()">
                         <option value="Cash" {{ 'Cash' == $data['customer_payment']->paid_by ? 'selected' : '' }}>
                             Cash</option>
+                        <option value="Online" {{ 'Online' == $data['customer_payment']->paid_by ? 'selected' : '' }}>
+                            Cash</option>
                         <option value="Cheque"
                             {{ 'Cheque' == $data['customer_payment']->paid_by ? 'selected' : '' }}>Cheque</option>
                         <option value="Bkash"

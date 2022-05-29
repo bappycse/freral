@@ -112,8 +112,14 @@
                                     placeholder="Enter Transaction Number">
                             </div>
                         @break
-                        
+
                         @case('Cash')
+                        
+                            
+                        @break
+
+                        @case('Online')
+                        
                             
                         @break
 
