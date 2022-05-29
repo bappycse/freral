@@ -800,6 +800,13 @@
                 $('#' + transation_id + '').html(ht);
             }
         }
+
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '13') {
+                event.preventDefault();
+            }
+        });
     </script>
 @endpush
 @push('select2_scripts')

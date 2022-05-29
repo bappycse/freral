@@ -776,7 +776,7 @@
 
         // barcode scanner double enter preventDefault
         $(":input").keypress(function(event) {
-            if (event.which == '10' || event.which == '13') {
+            if (event.which == '13') {
                 event.preventDefault();
             }
         });

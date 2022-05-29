@@ -194,11 +194,11 @@
                                                             </a>
                                                             <a href="#" class="tip" title=""
                                                                 data-original-title="Delete Return" onclick="
-                                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                                if(result){
-                                                                                                event.preventDefault();
-                                                                                                document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                                }">
+                                                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                                                    if(result){
+                                                                                                    event.preventDefault();
+                                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                                    }">
                                                                 <i class="fa fa-trash-o"></i>
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $return->id }}"
@@ -252,7 +252,9 @@
     @push('scripts')
         <script>
             function getOrderByFilter() {
-                $('#filter-form').submit();
+                setTimeout(() => {
+                    $('#filter-form').submit();
+                }, 2000);
             }
 
             function returnProductDetails(rProductId) {
