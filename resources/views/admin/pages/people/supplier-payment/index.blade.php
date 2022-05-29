@@ -381,24 +381,24 @@
             var ht = '';
             if (paid_by == 'CC') {
                 ht = ` <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" value="" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-        
-                                                <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" value="" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-        
-                                                <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" value="" required>
-                                            </div>
-                                        </div>
-                                        </div>`;
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" value="" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" value="" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" value="" required>
+                        </div>
+                    </div>
+                    </div>`;
 
                 $("#edit_payment_method").hide();
                 $("#edit_credit_card").html(ht);

@@ -144,6 +144,7 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
                                 <tr class="active" role="row">
+                                    <th>SL</th>
                                     <th> Date </th>
                                     <th> ID </th>
                                     <th> Reference No </th>
@@ -163,6 +164,13 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @forelse ($purchases as $purchase)
                                     <tr>
+                                        <td>
+                                            @php
+                                                        $i = $purchases->perPage() * ($purchases->currentPage() - 1);
+                                                    @endphp
+                                                    {{-- {{ $i }} --}}
+                                                    {{ $loop->iteration + $i }}
+                                        </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $purchase->purchase_date }}
