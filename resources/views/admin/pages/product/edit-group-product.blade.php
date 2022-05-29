@@ -664,12 +664,19 @@
 
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
-
-                if (window.location.hash.substr(1) === 'step-3') {
+                // good way to remove disabled class in btn-finish
+                if (stepIndex == 3) {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
+
+                // another way to remove disabled class in btn-finish
+                // if (window.location.hash.substr(1) === 'step-3') {
+                //     $(".btn-finish").removeClass('disabled');
+                // } else {
+                //     $(".btn-finish").addClass('disabled');
+                // }
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
 

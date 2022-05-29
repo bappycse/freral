@@ -147,11 +147,11 @@
                                     {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
                                     @forelse($category->subcategories as $subcategory)
-                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
+                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }} ({{ $subcategory->parent->name }})
                                         </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
                                             <option value="{{ $subsubcategory->id }}">&#10145; &#10145;
-                                                {{ $subsubcategory->name }}
+                                                {{ $subsubcategory->name }} ({{ $subsubcategory->parent->name }})
                                             </option>
                                         @empty
                                         @endforelse
@@ -209,7 +209,8 @@
                             </select>
 
                             <label for="cost_price">Cost Price </label>
-                            <input class="form-control set_null" type="number" value="0" name="cost_price" id="cost_price" />
+                            <input class="form-control set_null" type="number" value="0" name="cost_price"
+                                id="cost_price" />
                             {{-- <div class="error-msg" id="cost_price_error"></div> --}}
 
                         </div>
@@ -258,7 +259,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="price_{{ $item->id }}">Price</label>
-                                    <input class="form-control set_null" type="number" min="1" name="price[]"  value="0"
+                                    <input class="form-control set_null" type="number" min="1" name="price[]" value="0"
                                         id="price_{{ $item->id }}" required>
                                     <div class="error-msg" id="price_{{ $item->id }}_error"></div>
 
@@ -274,8 +275,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="offer_price_{{ $item->id }}">Offer Price</label>
-                                    <input class="form-control set_null" type="number" min="1" name="offer_price[]"  value="0"
-                                        id="offer_price_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="offer_price[]"
+                                        value="0" id="offer_price_{{ $item->id }}">
 
                                 </div>
                             </div>
@@ -286,32 +287,32 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_one[]"  value="0"
-                                        id="tier_price_one_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_one[]"
+                                        value="0" id="tier_price_one_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]"  value="0"
-                                        id="tier_quantity_one_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]"
+                                        value="0" id="tier_quantity_one_{{ $item->id }}">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_two[]" value="0"
-                                        id="tier_price_two_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_two[]"
+                                        value="0" id="tier_price_two_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]" value="0"
-                                        id="tier_quantity_two_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]"
+                                        value="0" id="tier_quantity_two_{{ $item->id }}">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_three[]" value="0"
-                                        id="tier_price_three_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" name="tier_price_three[]"
+                                        value="0" id="tier_price_three_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
@@ -437,7 +438,8 @@
 
                         <div class="">
                             <label for="image">
-                                <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i class="fa-fw fa fa-plus"></i> Add
+                                <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i
+                                        class="fa-fw fa fa-plus"></i> Add
                                     Images</a>
                             </label>
 
@@ -515,6 +517,7 @@
                     $("#prev-btn").addClass('disabled');
                 } else if (stepPosition === 'last') {
                     $("#next-btn").addClass('disabled');
+                    $(".btn-finish").removeClass('disabled');
                 } else {
                     $("#prev-btn").removeClass('disabled');
                     $("#next-btn").removeClass('disabled');
@@ -542,7 +545,9 @@
 
             $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
                 // return confirm("Do you want to leave the step " + stepNumber + "?");
-
+                console.log("stepNumber " + stepNumber);
+                console.log("stepDirection " + stepDirection);
+                console.log("anchorObject " + anchorObject);
                 switch (stepNumber) {
                     case (0):
                         if ($('#name').val() == "") {
@@ -676,12 +681,19 @@
             });
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
-
-                if (window.location.hash.substr(1) === 'step-3') {
+                // good way to remove disabled class in btn-finish
+                if (stepIndex == 3) {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
+
+                // another way to remove disabled class in btn-finish
+                // if (window.location.hash.substr(1) === 'step-3') {
+                //     $(".btn-finish").removeClass('disabled');
+                // } else {
+                //     $(".btn-finish").addClass('disabled');
+                // }
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
 
@@ -801,37 +813,36 @@
         });
 
         $("#sku").keyup(function() {
-            setTimeout(() =>
-            {
+            setTimeout(() => {
                 var sku = $(this).val();
-            sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
+                sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'sku',
-                    colum_value: sku
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#sku").val(sku);
-                        $("#sku_error").html(' ');
-                    } else {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'sku',
+                        colum_value: sku
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            // $("#sku").val(sku);
+                            $("#sku_error").html(' ');
+                        } else {
 
-                        $("#sku_error").html('<b style="color:red;">' + sku +
-                            '</b> has already been used<br/>');
+                            $("#sku_error").html('<b style="color:red;">' + sku +
+                                '</b> has already been used<br/>');
+                        }
+
                     }
+                });
+            }, 1000);
 
-                }
-            });  
-            }, 2000);
-            
 
         });
     </script>
@@ -896,5 +907,4 @@
             }
         });
     </script>
-   
 @endpush

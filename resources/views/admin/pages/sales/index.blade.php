@@ -229,11 +229,11 @@
                                                                 Sale</a></li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                                        }">
+                                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                                            if(result){
+                                                                            event.preventDefault();
+                                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                                            }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $item->id }}"
@@ -266,9 +266,9 @@
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
-                
+
                 <span id="details_content"></span>
-                
+
             </div>
         </div>
     </div>
@@ -278,7 +278,9 @@
 @push('scripts')
     <script>
         function getProductsByFilter() {
-            $('#filter-form').submit();
+            setTimeout(() => {
+                $('#filter-form').submit();
+            }, 2000);
         }
 
         function saleDetails(saletId) {

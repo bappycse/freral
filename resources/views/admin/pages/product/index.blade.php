@@ -77,9 +77,9 @@
                                     </th>
                                     <th></th>
                                     <th style="width: 300px">
-                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
-                                            class="form-control ui-autocomplete-input" placeholder="Search"
-                                            autocomplete="on">
+                                        <input type="text" name="keyword" value="" onclick="set_null();"
+                                            onkeyup="getProductsByFilter()" id="keyword" class="form-control"
+                                            placeholder="Search">
                                     </th>
                                 </tr>
                             </table>
@@ -307,61 +307,11 @@
             })
     }
 
-    $("#keyword").autocomplete({
-
-        minLength: 2,
-        source: function(request, response) {
-
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.search_product') }}',
-                data: {
-                    term: request.term
-                },
-                success: response,
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        },
-
-        // response: function(event, ui){
-        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
-        // },
-        //minLength: 2,
-        autoFocus: true,
-        open: function(event) {},
-        close: function() {},
-        focus: function(event, ui) {
-
-        },
-        open: function() {
-            //
-        },
-        select: function(event, ui) {
-            var keyword = ui.item.value;
-            $('#keyword').val(keyword);
-            $('#filter-form').submit();
-            // $.ajax({
-            //     type: "get",
-            //     url: '{{ URL::route('admin.products.index') }}',
-            //     data: {
-            //         keyword: keyword
-            //     },
-            //     success: function(response) {
-            //         $('#tbody').html(response.html);
-
-            //     },
-            //     dataType: 'json',
-            //     maxResults: 10,
-            //     delay: 100
-            // });
-
-        }
-    });
 
     function getProductsByFilter() {
-        $('#filter-form').submit();
+        setTimeout(() => {
+            $('#filter-form').submit();
+        }, 2000);
     }
 
     function set_null() {
