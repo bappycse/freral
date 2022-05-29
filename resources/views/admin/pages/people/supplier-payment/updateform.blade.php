@@ -45,9 +45,6 @@
                             </option>
                             <option value="CC" {{ 'CC' == $data['supplier_payment']->paid_by ? 'selected' : '' }}>
                                 Credit Card</option>
-                            <option value="Cheque"
-                                {{ 'Cheque' == $data['supplier_payment']->paid_by ? 'selected' : '' }}>Cheque
-                            </option>
                             <option value="other"
                                 {{ 'other' == $data['supplier_payment']->paid_by ? 'selected' : '' }}>other
                             </option>
@@ -95,9 +92,9 @@
                         @break
 
                         @case('Bkash' || 'Nagad' || 'Rocket')
-                            <div class="form-group"><label for="mobile_banking">Transaction No</label>
-                                <input name="mobile_banking" type="number" id="edit_mobile_banking" class="form-control"
-                                    value="{{ $data['supplier_payment']->mobile_banking }}" required
+                            <div class="form-group"><label for="edit_mobile_banking">Transaction No</label>
+                                <input name="edit_mobile_banking" type="number" id="edit_mobile_banking" class="form-control"
+                                    value="{{ $data['supplier_payment']->mobile_banking }}" 
                                     placeholder="Enter Transaction Number">
                             </div>
                         @break
@@ -108,7 +105,7 @@
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="comment">Comment</label>
-                    <input type="text" name="comment" id="edit_note" value="{{ $data['supplier_payment']->comment }}"
+                    <input type="text" name="comment" id="edit_note" value="{{ $data['supplier_payment']->note }}"
                         class="form-control validate">
                 </div>
 

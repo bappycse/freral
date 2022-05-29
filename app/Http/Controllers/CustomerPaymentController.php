@@ -24,10 +24,15 @@ class CustomerPaymentController extends Controller
     {
         $customerPaymentData = [
             'customer_id' => $request->customer,
-            'payment_amount' => $request->amount,
-            'payment_date' => $request->date,
-            'payment_type' => $request->payment_type,
-            'comments' => $request->comment,
+            'amount' => $request->amount,
+            'date' => $request->date, 
+            'paid_by' => $request->paid_by, 
+            'pcc_no' => $request->pcc_no, 
+            'pcc_holder' => $request->pcc_holder, 
+            'phone' => $request->phone, 
+            'cheque_no' => $request->cheque_no, 
+            'mobile_banking' => $request->mobile_banking, 
+            'note' => $request->comment,
             'status' => 1,
         ];
         CustomerPayment::create($customerPaymentData);
@@ -55,12 +60,18 @@ class CustomerPaymentController extends Controller
     {
         $customerPaymentData = [
             'customer_id' => $request->customer,
-            'payment_amount' => $request->amount,
-            'payment_date' => $request->date,
-            'payment_type' => $request->payment_type,
-            'comments' => $request->comment,
+            'amount' => $request->amount,
+            'date' => $request->date, 
+            'paid_by' => $request->paid_by, 
+            'pcc_no' => $request->pcc_no, 
+            'pcc_holder' => $request->pcc_holder, 
+            'phone' => $request->phone, 
+            'cheque_no' => $request->cheque_no, 
+            'mobile_banking' => $request->mobile_banking, 
+            'note' => $request->comment, 
             'status' => 1,
         ];
+        // return $customerPaymentData;
         CustomerPayment::where('id', $id)->update($customerPaymentData);
 
         return redirect(route('admin.customers-payment.index'))->with('info', 'Update Successfully');
