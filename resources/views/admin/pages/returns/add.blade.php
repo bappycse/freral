@@ -119,14 +119,12 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="col-md-4">Product (Name,SKU)</th>
-                                                        <th class="col-md-1">Cost Price</th>
-                                                        <th class="col-md-1">Unit Price</th>
-                                                        <th class="col-md-1">Unit Discount</th>
-                                                        <th class="col-md-1">Sale Price</th>
-                                                        <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Discount</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Product (Name,SKU)</th>
+                                                        <th>Cost Price</th>
+                                                        <th>Unit Price</th>
+                                                        <th>Sale Price</th>
+                                                        <th>Quantity</th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -139,13 +137,12 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="5">Total</th>
+                                                        <th colspan="4">Total</th>
                                                         <th class="text-right">
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="">
                                                         </th>
-                                                        <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="grandTotalAmount"></strong>
                                                             <input type="hidden" name="grand_total_amount"

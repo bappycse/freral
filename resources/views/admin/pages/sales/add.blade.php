@@ -83,7 +83,8 @@
                                                             <option value="">Select Warehouse
                                                             </option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -1123,9 +1124,9 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
-                
-                $.ajax({
-                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId,
@@ -1247,7 +1248,13 @@
                 }
             });
         }
-
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '10' || event.which == '13') {
+                event.preventDefault();
+            }
+        });
+    </script>
 
     </script>
 @endpush

@@ -59,14 +59,13 @@
                 <table class="table table-bordered table-hover table-striped order-table">
                     <thead>
                         <tr>
-                            <th style="text-align:center; vertical-align:middle;">No.</th>
-                            <th style="vertical-align:middle;">Description</th>
-                            <th style="text-align:center; vertical-align:middle;">Cost Price</th>
-                            <th style="text-align:center; vertical-align:middle;">Unit Price</th>
-                            <th style="text-align:center; vertical-align:middle;">Unit Discount</th>
-                            <th style="text-align:center; vertical-align:middle;">Sale Price</th>
-                            <th style="text-align:center; vertical-align:middle;">Quantity</th>
-                            <th style="text-align:center; vertical-align:middle;">Subtotal</th>
+                            <th>No.</th>
+                            <th>Description</th>
+                            <th>Cost Price</th>
+                            <th>Unit Price</th>
+                            <th>Sale Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -75,20 +74,18 @@
                         @endphp
                         @forelse ($return_details->product_return_item as $item)
                             <tr>
-                                <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
+                                <td>{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
                                     {{ $item->product->name }} - ({{ $item->product_sku }})
                                 </td>
                                 <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                                <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->cost_price }}
+                                <td>{{ $item->cost_price }}
                                 </td>
-                                <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_price }}
+                                <td>{{ $item->unit_price }}
                                 </td>
-                                <td style="width: 80px; text-align:right; vertical-align:middle;">
-                                    {{ $item->unit_discount }}</td>
-                                <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td>
-                                <td style="width:80px; text-align:center; ">{{ $item->quantity }}</td>
-                                <td style="width:100px; text-align:right; vertical-align:middle;">
+                                <td>{{ $item->price }}</td>
+                                <td>{{ $item->quantity }}</td>
+                                <td>
                                     {{ $item->total_amount }}</td>
                             </tr>
                             @php
@@ -99,7 +96,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="6" style="text-align:right; font-weight:bold;">Total: </td>
+                            <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
                             <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
                             <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
                         </tr>
