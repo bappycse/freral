@@ -72,7 +72,7 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($data['customer_payment'] as $item)
                                     <tr>
                                         <td class="">
@@ -110,14 +110,14 @@
                                                             <i class="fa fa-file"></i>Customer Details
                                                         </a>
                                                     </li>
-
-                                                    <li>
-                                                        <a href="" onclick="editCustomer({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalEditSupplier"
-                                                            class="tip" data-original-title="Edit Supplier"> <i
-                                                                class="fa fa-edit"> Edit Customer Payment</i></a>
-                                                    </li>
-
+                                                    @if(!$item->sales_id)
+                                                        <li>
+                                                            <a href="" onclick="editCustomer({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalEditSupplier"
+                                                                class="tip" data-original-title="Edit Supplier"> <i
+                                                                    class="fa fa-edit"> Edit Customer Payment</i></a>
+                                                        </li>
+                                                    @endif
                                                     <li>
                                                         <a class="" href="#" onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?');
@@ -188,6 +188,7 @@
                                     <label data-error="wrong" data-success="right" for="payment_type">Payment Type</label>
                                     <select name="paid_by" id="paid_by" class="form-control" onchange="payingBy()">
                                         <option value="cash">Cash</option>
+                                        <option value="Online">Online Payment</option>
                                         <option value="Bkash">Bkash</option>
                                         <option value="Nagad">Nagad</option>
                                         <option value="Rocket">Rocket</option>

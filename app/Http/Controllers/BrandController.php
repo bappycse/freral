@@ -83,6 +83,7 @@ class BrandController extends Controller
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
         ];
+        // return $brandData;
         Brand::create($brandData);
 
         return redirect()->route('admin.brands.index')->with('success', 'Brand Created successfully!');

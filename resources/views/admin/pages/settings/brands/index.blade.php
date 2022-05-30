@@ -59,7 +59,7 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
+                    <div class="">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -192,14 +192,14 @@
 
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_title">Meta Title</label>
-                            <input type="text" name="meta_title" id="meta_title" class="form-control validate" required>
+                            <input type="text" name="meta_title" id="meta_title" class="form-control validate">
                             @error('meta_title')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword</label>
-                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" required>
+                            <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate">
                             @error('meta_keyword')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -273,13 +273,6 @@
                     alert("server not responding....");
                 })
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-
-        });
 
         $("#brand_name").keyup(function() {
             var Text = $(this).val();
@@ -340,6 +333,13 @@
 
                 }
             });
+
+        });
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
 
         });
     </script>

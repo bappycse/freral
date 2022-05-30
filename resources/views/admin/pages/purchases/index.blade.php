@@ -93,8 +93,8 @@
                         the table as excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
+                    <div class="">
+                        {{-- <form id="filter-form" action="{{ route('admin.purchase.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
@@ -140,7 +140,7 @@
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form>
+                        </form> --}}
                         <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
                                 <tr class="active" role="row">
@@ -162,14 +162,15 @@
                             </thead>
 
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @forelse ($purchases as $purchase)
+                                @foreach ($purchases as $purchase)
                                     <tr>
                                         <td>
-                                            @php
+                                            {{-- @php
                                                         $i = $purchases->perPage() * ($purchases->currentPage() - 1);
-                                                    @endphp
+                                                    @endphp --}}
                                                     {{-- {{ $i }} --}}
-                                                    {{ $loop->iteration + $i }}
+                                                    {{-- {{ $loop->iteration + $i }} --}}
+                                                    {{ $loop->iteration }}
                                         </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -323,13 +324,7 @@
                                             </div>
                                         </td>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td class="text-center">
-                                            No Data Available
-                                        </td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
@@ -618,5 +613,13 @@
 
 
         }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
     </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

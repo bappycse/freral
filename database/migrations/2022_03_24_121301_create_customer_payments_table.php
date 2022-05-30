@@ -16,11 +16,11 @@ class CreateCustomerPaymentsTable extends Migration
         Schema::create('customer_payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
-            $table->foreignId('sales_id')->nullable()->constrained('sales')->onDelete('cascade');
+            $table->foreignId('sales_id')->nullable()->constrained('product_orders')->onDelete('cascade');
             $table->decimal('amount')->nullable();
             $table->string('reference_no')->nullable();
             $table->date('date')->nullable();
-            $table->string('paid_by')->nullable()->enum('Cash','Cheque','Bkash','Nagad','Rocket','Credit Card','Gift Card','Other');
+            $table->string('paid_by')->nullable()->enum('Cash','Cheque','Bkash','Nagad','Rocket','Credit Card','Gift Card','Online Payment','Other');
             $table->string('pcc_no')->nullable();
             $table->string('pcc_holder')->nullable();
             $table->string('phone')->nullable();

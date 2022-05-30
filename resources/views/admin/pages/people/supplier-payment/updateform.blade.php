@@ -90,13 +90,37 @@
                                     placeholder="Enter Cheque Number">
                             </div>
                         @break
-
-                        @case('Bkash' || 'Nagad' || 'Rocket')
+                      
+                        @case('Bkash')
                             <div class="form-group"><label for="edit_mobile_banking">Transaction No</label>
                                 <input name="edit_mobile_banking" type="number" id="edit_mobile_banking" class="form-control"
                                     value="{{ $data['supplier_payment']->mobile_banking }}" 
                                     placeholder="Enter Transaction Number">
                             </div>
+                        @break
+                        @case('Nagad')
+                            <div class="form-group"><label for="edit_mobile_banking">Transaction No</label>
+                                <input name="edit_mobile_banking" type="number" id="edit_mobile_banking" class="form-control"
+                                    value="{{ $data['supplier_payment']->mobile_banking }}" 
+                                    placeholder="Enter Transaction Number">
+                            </div>
+                        @break
+                        @case('Rocket')
+                            <div class="form-group"><label for="edit_mobile_banking">Transaction No</label>
+                                <input name="edit_mobile_banking" type="number" id="edit_mobile_banking" class="form-control"
+                                    value="{{ $data['supplier_payment']->mobile_banking }}" 
+                                    placeholder="Enter Transaction Number">
+                            </div>
+                        @break
+
+                        @case('Cash')
+                        
+                            
+                        @break
+
+                        @case('Online')
+                        
+                            
                         @break
 
                         @default

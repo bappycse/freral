@@ -83,7 +83,8 @@
                                                             <option value="">Select Warehouse
                                                             </option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -945,7 +946,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function salePriceCheck(id, warehouse_id) {
@@ -981,7 +982,7 @@
                     maxResults: 10,
                     delay: 1000
                 });
-            }, 2000);
+            }, 1000);
         }
 
         function sales_get_total_amount_quantity() {
@@ -1123,9 +1124,9 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
-                
-                $.ajax({
-                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId,
@@ -1247,7 +1248,13 @@
                 }
             });
         }
-
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '13') {
+                event.preventDefault();
+            }
+        });
+    </script>
 
     </script>
 @endpush

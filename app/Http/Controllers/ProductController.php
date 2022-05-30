@@ -43,8 +43,8 @@ class ProductController extends Controller
     public function index(Request $request)
     {
 
-        $per_page = $request->per_page ?: 10;
-        $keyword = $request->keyword;
+        // $per_page = $request->per_page ?: 10;
+        // $keyword = $request->keyword;
         $products = Product::with([
             'brand',
             'categories',
@@ -56,12 +56,11 @@ class ProductController extends Controller
         ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
-            ->withFilters($keyword)
-            ->paginate($per_page)
-            ->withQueryString();
+            ->get();
         // ->withPath('products?keyword=' . $request->keyword);
 
-        return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
+        // return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
+        return view('admin.pages.product.index', compact('products'));
     }
 
     public function create(Request $request)
@@ -367,7 +366,14 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->find($request->id);
+        }, 'purchase_item'])->find($request->id);
+        if ($result->purchase_item->sum('quantity') > 0) {
+            $result->avg_cost = ceil($result->purchase_item->sum('total_cost') / $result->purchase_item->sum('quantity'));
+        } else {
+            $result->avg_cost = $result->cost_price;
+        }
+
+
         $view = view('admin.pages.product.product-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -609,10 +615,17 @@ class ProductController extends Controller
 
         $products = Product::select("id", "name")
             ->where('status', 1)
+            ->where('product_type', 1)
             ->where('name', 'LIKE', "%$search_result%")
-            ->orWhere('sku', 'LIKE', "%$search_result%")
             ->get();
 
+        if ($products->isEmpty()) {
+            $products = Product::select("id", "name")
+                ->where('status', 1)
+                ->where('product_type', 1)
+                ->where('sku', 'LIKE', "%$search_result%")
+                ->get();
+        }
         // return ($products);
 
         foreach ($products as $product) {
@@ -710,8 +723,6 @@ class ProductController extends Controller
                                     }
                                     $sale_price = $offer_price;
                                 }
-                                
-                                
                             } else {
                                 $sale_price = $product_details->price;
                             }
@@ -975,8 +986,14 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->find($id);
+        }, 'purchase_item'])->find($id);
 
+        if ($data['product']->purchase_item->sum('quantity') > 0) {
+            $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+        } else {
+            $data['product']->avg_cost = $data['product']->cost_price;
+        }
+        
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);

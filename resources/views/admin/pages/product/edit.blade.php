@@ -123,7 +123,8 @@
                                 <option value=""> -----Select One----- </option>
                                 @forelse ($colors as $color)
                                     <option value="{{ $color->id }}"
-                                        {{ $product->product_color_id == $color->id ? 'selected' : '' }}>{{ $color->name }}
+                                        {{ $product->product_color_id == $color->id ? 'selected' : '' }}>
+                                        {{ $color->name }}
                                     </option>
 
                                 @empty
@@ -273,7 +274,7 @@
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
                                         <input class="form-control set_null" type="number" min="1" name="quantity[]"
                                             id="quantity_{{ $item->id }}"
-                                            value="{{$product->productPrices ? $product->productPrices[$loop->index]['quantity'] : 0 }}" required>
+                                            value="{{ $product->productPrices[$loop->index]['quantity'] }}" required>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
                                 </div>
@@ -618,6 +619,9 @@
 
             $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
                 // return confirm("Do you want to leave the step " + stepNumber + "?");
+                // console.log("stepNumber " + stepNumber);
+                // console.log("stepDirection " + stepDirection);
+                // console.log("anchorObject " + anchorObject);
 
                 switch (stepNumber) {
                     case (0):
@@ -752,12 +756,22 @@
             });
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
+                console.log("stepIndex " + stepIndex);
+                console.log("stepDirection " + stepDirection);
 
-                if (window.location.hash.substr(1) === 'step-3') {
+                // good way to remove disabled class in btn-finish
+                if (stepIndex == 3) {
                     $(".btn-finish").removeClass('disabled');
                 } else {
                     $(".btn-finish").addClass('disabled');
                 }
+
+                // another way to remove disabled class in btn-finish
+                // if (window.location.hash.substr(1) === 'step-3') {
+                //     $(".btn-finish").removeClass('disabled');
+                // } else {
+                //     $(".btn-finish").addClass('disabled');
+                // }
 
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();

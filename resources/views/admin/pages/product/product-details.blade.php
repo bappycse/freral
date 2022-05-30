@@ -24,10 +24,14 @@
                         <td colspan="2" style="background-color:#FFF;"></td>
                     </tr>
                     <tr>
-                        <td style="width:30%;">Barcode &amp; QRcode</td>
+                        @php
+                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                            @endphp
+                        <td style="width:30%;">
+                            {!! $generator->getBarcode($result->sku, $generator::TYPE_CODE_128) !!}
+                        </td>
                         <td style="width:70%;">
-                            <img src="" alt=" 5028197880484" class="bcimg">
-                            <img src="" class="qrimg">
+                            {!! QrCode::size(100)->generate(route('admin.product.all_details', $result->id)) !!}
                         </td>
                     </tr>
                     <tr>
@@ -75,9 +79,15 @@
                         <td>{{ $result->unit ? $result->unit->name : 'Unit Not Found!' }}</td>
                     </tr>
                     <tr>
-                        <td>Cost</td>
+                        <td>Last Purchase Cost</td>
                         <td>
                             <strong> {{ $result->cost_price }} </strong> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Avg Cost</td>
+                        <td>
+                            <strong> {{ $result->avg_cost }} </strong> 
                         </td>
                     </tr>
                     

@@ -80,8 +80,8 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
-                    <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
+                    <div class="">
+                        {{-- <form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
@@ -100,8 +100,8 @@
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form>
-                        <table class="table table-bordered table-hover table-striped dataTable">
+                        </form> --}}
+                        <table id="example" class="table table-bordered table-hover table-striped dataTable">
                             <thead>
                                 <tr role="row">
                                     <th>SL</th>
@@ -121,7 +121,7 @@
                                 </tr>
                             </thead>
                             <tbody id="tbody">
-                                @forelse ($orders as $item)
+                                @foreach($orders as $item)
                                     <tr>
                                         <td>
                                             @php
@@ -210,9 +210,11 @@
                                                                 Edit Sale</a></li>
                                                         <li><a href=""><i class="fa fa-plus-circle"></i> Duplicate
                                                                 Sale</a></li>
-                                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i
+                                                        <li><a href="" onClick="paymentDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#payment"><i
                                                                     class="fa fa-money"></i> View Payments</a></li>
-                                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i
+                                                        <li><a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                                onClick="addPayment({{ $item->id }})"><i
                                                                     class="fa fa-money"></i> Add Payment</a></li>
                                                         <li><a href="" data-toggle="modal" data-target="#myModal"><i
                                                                     class="fa fa-archive"></i> Packing List</a></li>
@@ -229,11 +231,11 @@
                                                                 Sale</a></li>
                                                         <li>
                                                             <a class="" href="#" onclick="
-                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                        if(result){
-                                                                        event.preventDefault();
-                                                                        document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                                        }">
+                                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                                        if(result){
+                                                                                        event.preventDefault();
+                                                                                        document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                                                        }">
                                                                 <i class="fa fa-trash-o"></i> Delete Product
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $item->id }}"
@@ -247,28 +249,158 @@
                                             </div>
                                         </td>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td>No Data!!!</td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
 
                             </tbody>
                         </table>
-                        {{ $orders->links() }}
+                        {{-- {{ $orders->links() }} --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    {{-- Start Insert Modal --}}
+
+    <div class="modal fade" id="addPaymentForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Payment</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start Add Payment --}}
+                <form action="{{ route('admin.sales.payment') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <p>Please fill in the information below. The field labels marked with * are required input fields.
+                        </p>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group has-feedback">
+                                    <label for="date">Date *</label>
+                                    <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
+                                        id="date">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="reference_no">Reference No</label>
+                                    <input type="text" name="reference_no" value="" class="form-control"
+                                        id="reference_no">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div id="payments">
+
+                            <div class="well well-sm well_1">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="payment">
+                                                <div class="form-group has-feedback">
+                                                    <label for="amount">Amount *</label>
+                                                    <input name="amount" type="number" id="amount" value=""
+                                                        class="form-control" onClick="amount_null()" onkeyup="maxValue()">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount" value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount" value="">
+                                                    <input type="hidden" id="customerId" name="customer_id" value="">
+                                                    <input type="hidden" id="sId" name="sales_id" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group has-feedback">
+                                                <label for="paid_by">Paying by *</label>
+                                                <select name="paid_by" id="paid_by" class="form-control"
+                                                    onchange="payingBy()">
+                                                    <option value="cash">Cash</option>
+                                                    <option value="Bkash">Bkash</option>
+                                                    <option value="Nagad">Nagad</option>
+                                                    <option value="Rocket">Rocket</option>
+                                                    <option value="gift_card">Gift Card</option>
+                                                    <option value="CC">Credit Card</option>
+                                                    <option value="Cheque">Cheque</option>
+                                                    <option value="other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <span id="credit_card"></span>
+
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="attachment">Attachment</label>
+                            <span class="file-input file-input-new">
+                                <div class="input-group ">
+                                    <div class="input-group-btn">
+                                        <input id="attachment" type="file" data-browse-label="Browse ..." name="userfile"
+                                            data-show-upload="false" data-show-preview="false" class="form-control file">
+                                    </div>
+                                </div>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">Note</label>
+                            <div class="">
+                                <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Add Payment" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End Add Payment --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
+
+    {{-- Start Payment Details --}}
+    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Payment Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="payment_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- End Payment Details --}}
 
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
-                
+
                 <span id="details_content"></span>
-                
+
             </div>
         </div>
     </div>
@@ -278,7 +410,9 @@
 @push('scripts')
     <script>
         function getProductsByFilter() {
-            $('#filter-form').submit();
+            setTimeout(() => {
+                $('#filter-form').submit();
+            }, 2000);
         }
 
         function saleDetails(saletId) {
@@ -302,5 +436,107 @@
                     alert("server not responding....");
                 })
         }
+
+        function addPayment(paymentId) {
+            // console.log(paymentId);
+            var paid_by = document.getElementById('paid_by').value;
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.get', 'paymentId') }}',
+                    type: 'GET',
+                    data: {
+                        id: paymentId
+                    },
+
+                })
+
+                .done(function(data) {
+                    $("#amount").val(data.due);
+                    $("#old_due_amount").val(data.due);
+                    $("#paid_amount").val(data.paid);
+                    $("#total_amount").val(data.total_amount);
+                    $("#customerId").val(data.customer_id);
+                    $("#sId").val(data.id);
+                    // console.log(data.id);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function payingBy() {
+            var paid_by = document.getElementById('paid_by').value;
+            // alert(paid_by);
+            var ht = '';
+            if (paid_by == 'CC') {
+                ht = `<div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                            </div>
+                        </div>`;
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Cheque') {
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
+                            </div>`;
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
+                            </div>`;
+                $("#credit_card").html(ht);
+            } else {
+                ht = '';
+                $("#credit_card").html(ht);
+            }
+        }
+
+        function amount_null() {
+            document.getElementById("amount").value = "";
+        }
+
+        function paymentDetails(salesId) {
+            console.log(salesId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
+                    type: 'GET',
+                    data: {
+                        id: salesId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#payment_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
     </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

@@ -17,6 +17,10 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])->name('sales.return');
     Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
 
+    Route::post('sales-payment', [SaleController::class, 'sales_payment'])->name('sales.payment');
+    Route::get('sales-histroy/{id}', [SaleController::class, 'sales_histroy'])->name('sales.histroy');
+    Route::get('get-sales-histroy/{id}', [SaleController::class, 'get_sales_histroy'])->name('sales.get');
+
     Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
     Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
     Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])->name('sales_get_total_amount_quantity');

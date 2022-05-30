@@ -51,7 +51,8 @@
                                                 <a href=""> <i class="fa fa-print"></i> Print Barcode/Label </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.product.sales_pdf',$data['product']->id) }}"> <i class="fa fa-download"></i> PDF </a>
+                                                <a href="{{ route('admin.product.sales_pdf', $data['product']->id) }}"> <i
+                                                        class="fa fa-download"></i> PDF </a>
                                             </li>
                                             <li class="divider"></li>
                                             <li>
@@ -98,10 +99,13 @@
                                                             <td colspan="2" style="background-color:#FFF;"></td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width:30%;">Barcode &amp; QRcode</td>
+                                                            @php
+                                                                $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                                                            @endphp
+                                                            <td style="width:30%;">Barcode &amp; QRcode
+                                                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128) !!} </td>
                                                             <td style="width:70%;">
-                                                                <img src="" alt=" 5028197880484" class="bcimg">
-                                                                <img src="" class="qrimg">
+                                                                {!! QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id)) !!}
                                                             </td>
                                                         </tr>
                                                         <tr>
@@ -150,10 +154,14 @@
                                                             <td>{{ $data['product']->unit->name }}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td>Cost</td>
+                                                            <td>Last Purchase Cost</td>
                                                             <td>{{ $data['product']->cost_price }}</td>
                                                         </tr>
-                                                       
+                                                        <tr>
+                                                            <td>Avg Cost</td>
+                                                            <td>{{ $data['product']->avg_cost }}</td>
+                                                        </tr>
+
 
                                                     </tbody>
                                                 </table>
@@ -212,13 +220,14 @@
                                                 </a>
                                             </div>
                                             <div class="btn-group">
-                                                <a href="{{ route('admin.product.sales_pdf',$data['product']->id) }}" class="tip btn btn-primary" title="" data-original-title="PDF">
+                                                <a href="{{ route('admin.product.sales_pdf', $data['product']->id) }}"
+                                                    class="tip btn btn-primary" title="" data-original-title="PDF">
                                                     <i class="fa fa-download"></i>
                                                     <span class="hidden-sm hidden-xs">PDF</span>
                                                 </a>
                                             </div>
                                             <div class="btn-group">
-                                                <a href="{{ $data['product']->product_type == '1'? route('admin.products.edit', $data['product']->id): route('admin.group-products.edit', $data['product']->id) }}"
+                                                <a href="{{ $data['product']->product_type == '1' ? route('admin.products.edit', $data['product']->id) : route('admin.group-products.edit', $data['product']->id) }}"
                                                     class="tip btn btn-warning tip" title=""
                                                     data-original-title="Edit Product">
                                                     <i class="fa fa-edit"></i>
@@ -228,11 +237,11 @@
                                             <div class="btn-group">
                                                 <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
                                                     onclick="
-                                                    var cnfrm = confirm('Are you sure you want to delete this record?');
-                                                    if(cnfrm){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $data['product']->id }}').submit();
-                                                    }">
+                                                        var cnfrm = confirm('Are you sure you want to delete this record?');
+                                                        if(cnfrm){
+                                                        event.preventDefault();
+                                                        document.getElementById('delete-form-{{ $data['product']->id }}').submit();
+                                                        }">
                                                     <i class="fa fa-trash-o"></i>
                                                     <span class="hidden-sm hidden-xs">Delete</span>
                                                 </a>
@@ -459,16 +468,16 @@
                                                             <div id="soldchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="0">
                                                                 <div class="highcharts-container" id="highcharts-0" style="
-                                                                                                    position: relative;
-                                                                                                    overflow: hidden;
-                                                                                                    width: 100px;
-                                                                                                    height: 450px;
-                                                                                                    text-align: left;
-                                                                                                    line-height: normal;
-                                                                                                    z-index: 0;
-                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                    touch-action: none;
-                                                                                                ">
+                                                                                                        position: relative;
+                                                                                                        overflow: hidden;
+                                                                                                        width: 100px;
+                                                                                                        height: 450px;
+                                                                                                        text-align: left;
+                                                                                                        line-height: normal;
+                                                                                                        z-index: 0;
+                                                                                                        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                        touch-action: none;
+                                                                                                    ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -688,16 +697,16 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                            position: absolute;
-                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                            font-size: 14px;
-                                                                                                            white-space: nowrap;
-                                                                                                            color: rgb(0, 0, 0);
-                                                                                                            margin-left: 0px;
-                                                                                                            margin-top: 0px;
-                                                                                                            left: 0px;
-                                                                                                            top: 0px;
-                                                                                                        "
+                                                                                                                position: absolute;
+                                                                                                                font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                                font-size: 14px;
+                                                                                                                white-space: nowrap;
+                                                                                                                color: rgb(0, 0, 0);
+                                                                                                                margin-left: 0px;
+                                                                                                                margin-top: 0px;
+                                                                                                                left: 0px;
+                                                                                                                top: 0px;
+                                                                                                            "
                                                                             zindex="1"></span>
                                                                     </div>
                                                                 </div>
@@ -719,16 +728,16 @@
                                                             <div id="purchasedchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="1">
                                                                 <div class="highcharts-container" id="highcharts-6" style="
-                                                                                                    position: relative;
-                                                                                                    overflow: hidden;
-                                                                                                    width: 100px;
-                                                                                                    height: 450px;
-                                                                                                    text-align: left;
-                                                                                                    line-height: normal;
-                                                                                                    z-index: 0;
-                                                                                                    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-                                                                                                    touch-action: none;
-                                                                                                ">
+                                                                                                        position: relative;
+                                                                                                        overflow: hidden;
+                                                                                                        width: 100px;
+                                                                                                        height: 450px;
+                                                                                                        text-align: left;
+                                                                                                        line-height: normal;
+                                                                                                        z-index: 0;
+                                                                                                        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+                                                                                                        touch-action: none;
+                                                                                                    ">
                                                                     <svg version="1.1"
                                                                         style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif; font-size: 12px;"
                                                                         xmlns="http://www.w3.org/2000/svg" width="100"
@@ -984,16 +993,16 @@
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
                                                                         <span style="
-                                                                                                            position: absolute;
-                                                                                                            font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
-                                                                                                            font-size: 14px;
-                                                                                                            white-space: nowrap;
-                                                                                                            color: rgb(0, 0, 0);
-                                                                                                            margin-left: 0px;
-                                                                                                            margin-top: 0px;
-                                                                                                            left: 0px;
-                                                                                                            top: 0px;
-                                                                                                        "
+                                                                                                                position: absolute;
+                                                                                                                font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
+                                                                                                                font-size: 14px;
+                                                                                                                white-space: nowrap;
+                                                                                                                color: rgb(0, 0, 0);
+                                                                                                                margin-left: 0px;
+                                                                                                                margin-top: 0px;
+                                                                                                                left: 0px;
+                                                                                                                top: 0px;
+                                                                                                            "
                                                                             zindex="1"></span>
                                                                     </div>
                                                                 </div>
@@ -1068,11 +1077,21 @@
                                                     @forelse ($data['sales'] as $item)
                                                         <tr class="" id="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center" onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->order_date }}</td>
-                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ $item->order->reference_no }}</td>
-                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{$item->order->user ? $item->order->user->name : '' }}</td>
-                                                                <td  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{  $item->order->customer ? $item->order->customer->name : ''}}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->order->reference_no }}</td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->order->user ? $item->order->user->name : '' }}
+                                                            </td>
+                                                            <td onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->order->customer ? $item->order->customer->name : '' }}
+                                                            </td>
                                                             <td class="text-center">
                                                                 @php
                                                                     $extrastr = $item->order->id;
@@ -1083,18 +1102,29 @@
                                                                     href="{{ route('admin.sales.view', $item->order->id) }}">
                                                                     ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                                                 </a>
-                                                            <td class="text-center"  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 {{ (float) $item->quantity, 5, '.', '' }}</td>
-                                                            <td class="text-center"  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">{{ $item->price }}</td>
-                                                            <td class=""  onClick="productDetails({{ $item->id }})" data-toggle="modal" data-target="#modalDetails">
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->price }}</td>
+                                                            <td class=""
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
                                                             </td>
                                                             <td>
-                                                                @if($item->order->payment_status == 1) 
-                                                                <div class="text-center"><span class="row_status label label-danger">Due</span></div>
-                                                                @elseif($item->order->payment_status ==2)
-                                                                <div class="text-center"><span class="row_status label label-success">Paid</span></div>
+                                                                @if ($item->order->payment_status == 1)
+                                                                    <div class="text-center"><span
+                                                                            class="row_status label label-danger">Due</span>
+                                                                    </div>
+                                                                @elseif($item->order->payment_status == 2)
+                                                                    <div class="text-center"><span
+                                                                            class="row_status label label-success">Paid</span>
+                                                                    </div>
                                                                 @endif
                                                             </td>
                                                         </tr>
@@ -1376,7 +1406,7 @@
 
                                                                 <a
                                                                     href="{{ route('admin.returns.show', $item->product_return->id) }}">
-                                                                    ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) .'-' .$extrastr .$item->product_return->order_id }}
+                                                                    ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
                                                                 </a>
                                                             </td>
                                                             <td class="text-center">{{ $item->warehouse->name }}</td>
@@ -1476,7 +1506,8 @@
                                                                 href="{{ route('admin.transfer.show', $item->transfer->id) }}">
                                                                 TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="text-center">{{ $item->transfer->warehouse->name }}
+                                                        <td class="text-center">
+                                                            {{ $item->transfer->warehouse->name }}
                                                         </td>
                                                         <td class="text-center">
                                                             {{ $item->transfer->toWarehouse->name }}</td>
@@ -1506,32 +1537,32 @@
 
         </div>
         <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Product Details</h4>
-                </div>
-                <div class="modal-body">
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                            onclick="window.print();">
+                            <i class="fa fa-print"></i> Print </button>
+                        <h4 class="modal-title" id="myModalLabel">Product Details</h4>
+                    </div>
+                    <div class="modal-body">
 
-                    <span id="details_content"></span>
+                        <span id="details_content"></span>
 
 
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
         <script type="text/javascript">
             $(document).ready(function() {
                 $("#pdf").click(function(event) {
@@ -1656,48 +1687,48 @@
 @endpush --}}
 <script>
     function customerView(customerId) {
-            // console.log(orderId);
-            $.ajax({
-                
-                    url: '{{ URL::route('admin.customers.show','customerId') }}',
-                    type: 'GET',
-                    data: {
-                        id: customerId,
+        // console.log(orderId);
+        $.ajax({
 
-                    },
+                url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                type: 'GET',
+                data: {
+                    id: customerId,
 
-                })
+                },
 
-                .done(function(data) {
+            })
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
+            .done(function(data) {
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
+                $("#details_content").html(data.html);
+                // console.log(data);
 
-        function productDetails(productId) {
-            // console.log(productId);
-            $.ajax({
-                    url: '{{ URL::route('admin.products.show', 'productId') }}',
-                    type: 'GET',
-                    data: {
-                        id: productId
-                    },
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
 
-                })
+    function productDetails(productId) {
+        // console.log(productId);
+        $.ajax({
+                url: '{{ URL::route('admin.products.show', 'productId') }}',
+                type: 'GET',
+                data: {
+                    id: productId
+                },
 
-                .done(function(data) {
+            })
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
+            .done(function(data) {
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
+                $("#details_content").html(data.html);
+                // console.log(data);
+
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
 </script>
