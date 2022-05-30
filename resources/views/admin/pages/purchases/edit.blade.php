@@ -339,7 +339,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="{{ $product_details->due }}"
+                                        <input type="text" readonly name="due" id="due" value="{{ $product_details->due }}"
                                             class="form-control">
 
                                     </div>
@@ -656,7 +656,7 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $paid = $("#paid").val();
+                    $paid =  parseInt($("#paid").val());
                     $("#due").val(result.amount - $paid);
 
 
@@ -679,6 +679,7 @@
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
+                $("#due").val(total_due);
             } else {
                 $("#due").val(total_due);
             }
