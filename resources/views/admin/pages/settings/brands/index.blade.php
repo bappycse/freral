@@ -59,7 +59,7 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
+                    <div class="">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -273,13 +273,6 @@
                     alert("server not responding....");
                 })
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-
-        });
 
         $("#brand_name").keyup(function() {
             var Text = $(this).val();
@@ -340,6 +333,13 @@
 
                 }
             });
+
+        });
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
 
         });
     </script>

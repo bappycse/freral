@@ -60,8 +60,8 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
+                    <div class="">
+                        {{-- <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
 
                             <table class="table">
                                 <tr>
@@ -84,8 +84,8 @@
                                 </tr>
                             </table>
 
-                        </form>
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        </form> --}}
+                        <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
                                     <th style="width: 30px; text-align: center;">Sl</th>
@@ -107,11 +107,12 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            @php
+                                            {{-- @php
                                                 $i = $products->perPage() * ($products->currentPage() - 1);
-                                            @endphp
+                                            @endphp --}}
                                             {{-- {{ $i }} --}}
-                                            {{ $loop->iteration + $i }}
+                                            {{-- {{ $loop->iteration + $i }} --}}
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -248,7 +249,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $products->links() }}
+                    {{-- {{ $products->links() }} --}}
                 </div>
             </div>
         </div>
@@ -321,5 +322,14 @@
     function aleartCostPrice() {
         alert("Please Update Cost Price");
     }
+
+    $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
 </script>
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

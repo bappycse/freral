@@ -598,10 +598,13 @@ class PurchaseController extends Controller
         $payment_status = '';
 
         if ($request->total_amount == $present_paid) {
+            // Paid
             $payment_status = 1;
         } elseif ($request->total_amount == $present_due) {
+            // Due
             $payment_status = 0;
         } else {
+            // Partial
             $payment_status = 2;
         }
 

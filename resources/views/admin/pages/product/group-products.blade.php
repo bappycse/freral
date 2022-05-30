@@ -60,8 +60,8 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
+                    <div class="">
+                        {{-- <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
 
                             <table class="table">
                                 <tr>
@@ -84,14 +84,14 @@
                                 </tr>
                             </table>
 
-                        </form>
-                        <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
+                        </form> --}}
+                        <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
+                                    <th style="">
                                         SL
                                     </th>
-                                    <th style="min-width:40px; width: 40px; text-align: center;">
+                                    <th style="">
                                         Image
                                     </th>
                                     <th>Sku</th>
@@ -106,11 +106,12 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            @php
+                                            {{-- @php
                                                 $i = $products->perPage() * ($products->currentPage() - 1);
-                                            @endphp
+                                            @endphp --}}
                                             {{-- {{ $i }} --}}
-                                            {{ $loop->iteration + $i }}
+                                            {{-- {{ $loop->iteration + $i }} --}}
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
@@ -135,13 +136,12 @@
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            @forelse ($product->categories as $item)
+                                            @foreach ($product->categories as $item)
                                                 @if ($loop->index == 2)
                                                 @break
                                             @endif
                                             <span class="label label-info">{{ $item->name }}</span>
-                                        @empty
-                                        @endforelse
+                                        @endforeach
                                     </td>
                                     <td class="">
                                         @php
@@ -179,11 +179,11 @@
                                                     </li>
                                                     <li>
                                                         <a class="" href="#" onclick="
-                                                                                var result = confirm('Are you sure you want to delete this record?');
-                                                                                if(result){
-                                                                                event.preventDefault();
-                                                                                document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                                                }">
+                                                                    var result = confirm('Are you sure you want to delete this record?');
+                                                                    if(result){
+                                                                    event.preventDefault();
+                                                                    document.getElementById('delete-form-{{ $product->id }}').submit();
+                                                                    }">
                                                             <i class="fa fa-trash-o"></i>Delete Product
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $product->id }}"
@@ -200,7 +200,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{ $products->links() }}
+                    {{-- {{ $products->links() }}` --}}
                 </div>
             </div>
         </div>
@@ -257,12 +257,6 @@
                 alert("server not responding....");
             })
     };
-    $(document).ready(function() {
-        var table = $('#example').DataTable({
-            responsive: true
-        });
-
-    });
 
     $("#keyword").autocomplete({
 
@@ -324,5 +318,14 @@
     function set_null() {
         document.getElementById("add_item").value = "";
     }
-</script>
+
+    $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
+    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

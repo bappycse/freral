@@ -121,6 +121,27 @@
         </li>
     @else
     @endhasanyrole
+    @hasanyrole('SuperAdmin')
+    <li class="mm_purchases">
+        <a class="dropmenu" href="#"> <i class="fa fa-registered"></i> <span class="text">
+               Transfer </span> <span class="chevron closed"></span> </a>
+        <ul style="{{ request()->is('admin/transfer*') ? 'display: block' : 'display: none' }}">
+            <li id="purchases_index" class="{{ request()->is('admin/transfer') ? 'active' : '' }}">
+                <a class="submenu" href="{{ route('admin.transfer.index') }}"> <i
+                        class="fa fa-list-ul"></i> <span class="text"> List Transfer</span>
+                </a>
+            </li>
+            <li id="purchases_add"
+                class="{{ request()->is('admin/transfer/create') ? 'active' : '' }}">
+                <a class="submenu" href="{{ route('admin.transfer.create') }}"> <i
+                        class="fa fa-plus-circle"></i> <span class="text"> Add Transfer
+                        </span> </a>
+            </li>
+
+        </ul>
+    </li>
+@else
+@endhasanyrole
     
             @hasanyrole('SuperAdmin')
                 <li class="">

@@ -43,8 +43,8 @@ class ProductController extends Controller
     public function index(Request $request)
     {
 
-        $per_page = $request->per_page ?: 10;
-        $keyword = $request->keyword;
+        // $per_page = $request->per_page ?: 10;
+        // $keyword = $request->keyword;
         $products = Product::with([
             'brand',
             'categories',
@@ -56,12 +56,11 @@ class ProductController extends Controller
         ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
-            ->withFilters($keyword)
-            ->paginate($per_page)
-            ->withQueryString();
+            ->get();
         // ->withPath('products?keyword=' . $request->keyword);
 
-        return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
+        // return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
+        return view('admin.pages.product.index', compact('products'));
     }
 
     public function create(Request $request)
