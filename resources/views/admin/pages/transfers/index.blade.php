@@ -54,8 +54,8 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
-                    <div class="table-responsive">
-                        <div id="TOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                    <div class="">
+                        <div id="" class="" role="">
                             <table id="example" cellpadding="0" cellspacing="0" border="0"
                                 class="table table-bordered table-condensed table-hover table-striped dataTable"
                                 aria-describedby="TOData_info">
@@ -78,11 +78,12 @@
                                     @foreach ($transfers as $transfer)
                                         <tr class="">
                                             <td>
-                                                @php
+                                                {{-- @php
                                                     $i = $transfers->perPage() * ($transfers->currentPage() - 1);
-                                                @endphp
+                                                @endphp --}}
                                                 {{-- {{ $i }} --}}
-                                                {{ $loop->iteration + $i }}
+                                                {{-- {{ $loop->iteration + $i }} --}}
+                                                {{ $loop->iteration }}
                                             </td>
                                             <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
                                                 data-target="#modalDetails">{{ $transfer->date }}</td>
