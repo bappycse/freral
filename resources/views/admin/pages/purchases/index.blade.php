@@ -299,14 +299,16 @@
                                                                 </i> Print Barcodes
                                                             </a>
                                                         </li>
-                                                        
-                                                        <li>
-                                                            <a
-                                                                href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
-                                                                <i class="fa fa-angle-double-left"> </i> Return Purchase
-                                                            </a>
-                                                        </li>
-                                                        
+
+                                                        @if ($purchase->paid < $purchase->total_amount)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
+                                                                    <i class="fa fa-angle-double-left"> </i> Return Purchase
+                                                                </a>
+                                                            </li>
+                                                        @endif
+
                                                         @if ($purchase->paid < 1)
                                                             <li>
                                                                 <a class="" href="#" class="po"
