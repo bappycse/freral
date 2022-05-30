@@ -147,7 +147,8 @@
                                     {{-- <optgroup label="Sub For {{ Str::upper($category->name) }}"> --}}
 
                                     @forelse($category->subcategories as $subcategory)
-                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }} ({{ $subcategory->parent->name }})
+                                        <option value="{{ $subcategory->id }}">&#10145; {{ $subcategory->name }}
+                                            ({{ $subcategory->parent->name }})
                                         </option>
                                         @forelse($subcategory->subcategories as $subsubcategory)
                                             <option value="{{ $subsubcategory->id }}">&#10145; &#10145;
@@ -751,8 +752,8 @@
 
     <script>
         $("#name").keyup(function() {
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
+            var name = $(this).val();
+            Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
             $.ajax({
@@ -760,8 +761,8 @@
                 url: "{{ route('admin.check.data') }}",
                 data: {
                     table_name: 'products',
-                    colum_name: 'slug',
-                    colum_value: Text
+                    colum_name: 'name',
+                    colum_value: name
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
@@ -772,7 +773,9 @@
                         $("#slug").val(Text);
 
                     } else {
-
+                        $("#slug").val(Text);
+                        $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
                         $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
                     }
 
@@ -781,8 +784,8 @@
 
         });
         $("#slug").keyup(function() {
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
+            var name = $(this).val();
+            Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
             $.ajax({
@@ -802,15 +805,17 @@
                         $("#slug").val(Text);
                         $("#slug_error").html(' ');
                     } else {
+                        $("#slug").val(Text);
+                        $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
 
-                        $("#slug_error").html('<b style="color:red;">' + Text +
-                            '</b> has already been used<br/>');
                     }
 
                 }
             });
 
         });
+
 
         $("#sku").keyup(function() {
             setTimeout(() => {

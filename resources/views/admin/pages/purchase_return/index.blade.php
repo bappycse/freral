@@ -111,10 +111,10 @@
                                 </th>
                             </table>
                         </form>
-                        <div id="REData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                        <div id="" class="" role="">
                             <div class="row">
 
-                                <table class="table table-bordered table-hover table-striped dataTable">
+                                <table id="example" class="table table-bordered table-hover table-striped dataTable">
                                     <thead>
                                         <tr role="row">
                                             <th>Sl</th>
@@ -144,14 +144,15 @@
                                     </tfoot>
                                     <tbody>
 
-                                        @forelse ($returns_purchases as $return)
+                                        @foreach ($returns_purchases as $return)
                                             <tr>
                                                 <td>
-                                                    @php
+                                                    {{-- @php
                                                         $i = $returns_purchases->perPage() * ($returns_purchases->currentPage() - 1);
-                                                    @endphp
+                                                    @endphp --}}
                                                     {{-- {{ $i }} --}}
-                                                    {{ $loop->iteration + $i }}
+                                                    {{-- {{ $loop->iteration + $i }} --}}
+                                                    {{ $loop->iteration }}
                                                 </td>
                                                 <td onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
@@ -197,11 +198,11 @@
                                                         </a>
                                                         <a href="#" class="tip" title=""
                                                             data-original-title="Delete Return" onclick="
-                                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                                    if(result){
-                                                                                    event.preventDefault();
-                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                    }">
+                                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                                        if(result){
+                                                                                        event.preventDefault();
+                                                                                        document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                        }">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $return->id }}"
@@ -213,11 +214,10 @@
                                                 </td>
 
                                             </tr>
-                                        @empty
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
-                                {{ $returns_purchases->links() }}
+                                {{-- {{ $returns_purchases->links() }} --}}
                             </div>
                         </div>
                     </div>
@@ -277,5 +277,13 @@
                         alert("server not responding....");
                     })
             };
+            $(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
+
+
+            });
         </script>
+        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     @endpush

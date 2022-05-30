@@ -63,8 +63,8 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.returns.index') }}" method="GET">
+                    <div class="">
+                        {{-- <form id="filter-form" action="{{ route('admin.returns.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
@@ -111,11 +111,11 @@
                                         placeholder="Search" onkeyup="getOrderByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form>
-                        <div id="REData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                        </form> --}}
+                        <div id="" class="" role="">
                             <div class="row">
 
-                                <table class="table table-bordered table-hover table-striped dataTable">
+                                <table id="example" class="table table-bordered table-hover table-striped dataTable">
                                     <thead>
                                         <tr role="row">
                                             <th>Sl</th>
@@ -134,7 +134,7 @@
                                     <tfoot>
                                         <tbody>
 
-                                            @forelse ($returns as $return)
+                                            @foreach ($returns as $return)
                                                 <tr>
                                                     <td>
                                                         @php
@@ -194,11 +194,11 @@
                                                             </a>
                                                             <a href="#" class="tip" title=""
                                                                 data-original-title="Delete Return" onclick="
-                                                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                                                    if(result){
-                                                                                                    event.preventDefault();
-                                                                                                    document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                                    }">
+                                                                                                        var result = confirm('Are you sure you want to delete this record?');
+                                                                                                        if(result){
+                                                                                                        event.preventDefault();
+                                                                                                        document.getElementById('delete-form-{{ $return->id }}').submit();
+                                                                                                        }">
                                                                 <i class="fa fa-trash-o"></i>
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $return->id }}"
@@ -210,11 +210,10 @@
                                                     </td>
 
                                                 </tr>
-                                            @empty
-                                            @endforelse
+                                            @endforeach
                                         </tbody>
                                 </table>
-                                {{ $returns->links() }}
+                                {{-- {{ $returns->links() }} --}}
                             </div>
                         </div>
                     </div>
@@ -278,5 +277,13 @@
                         alert("server not responding....");
                     })
             };
+            $(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
+
+
+            });
         </script>
+        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     @endpush
