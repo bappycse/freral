@@ -166,10 +166,10 @@
                                     <tr>
                                         <td>
                                             @php
-                                                        $i = $purchases->perPage() * ($purchases->currentPage() - 1);
-                                                    @endphp
-                                                    {{-- {{ $i }} --}}
-                                                    {{ $loop->iteration + $i }}
+                                                $i = $purchases->perPage() * ($purchases->currentPage() - 1);
+                                            @endphp
+                                            {{-- {{ $i }} --}}
+                                            {{ $loop->iteration + $i }}
                                         </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -269,12 +269,15 @@
                                                             </a>
 
                                                         </li>
-                                                        <li>
-                                                            <a href="{{ route('admin.purchase.edit', $purchase->id) }}">
-                                                                <i class="fa fa-edit">
-                                                                </i> Edit Purchase
-                                                            </a>
-                                                        </li>
+                                                        @if ($purchase->paid != $purchase->total_amount)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.purchase.edit', $purchase->id) }}">
+                                                                    <i class="fa fa-edit">
+                                                                    </i> Edit Purchase
+                                                                </a>
+                                                            </li>
+                                                        @endif
                                                         <li>
                                                             <a
                                                                 href="{{ route('admin.purchase.generatePDF', $purchase->id) }}">
@@ -298,26 +301,27 @@
                                                             $purchase_return = \App\Models\PurchaseReturn::where('purchase_id', $purchase->id)->first();
                                                         @endphp
                                                         @if (!$purchase_return) --}}
-                                                            <li>
-                                                                <a
-                                                                    href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
-                                                                    <i class="fa fa-angle-double-left"> </i> Return Purchase
-                                                                </a>
-                                                            </li>
-                                                        {{-- @endif --}}
-
                                                         <li>
-                                                            <a class="" href="#" class="po"
-                                                                title="<b>Delete Purchase</b>" rel="popover"
-                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
-                                                                <i class="fa fa-trash-o"></i> Delete Purchase
+                                                            <a
+                                                                href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
+                                                                <i class="fa fa-angle-double-left"> </i> Return Purchase
                                                             </a>
-                                                            <form method="POST" id="delete-form-{{ $purchase->id }}"
-                                                                action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
-                                                                {{ csrf_field() }}
-                                                                <input type="hidden" name="_method" value="DELETE">
-                                                            </form>
                                                         </li>
+                                                        {{-- @endif --}}
+                                                        @if ($purchase->paid < 1)
+                                                            <li>
+                                                                <a class="" href="#" class="po"
+                                                                    title="<b>Delete Purchase</b>" rel="popover"
+                                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
+                                                                    <i class="fa fa-trash-o"></i> Delete Purchase
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
+                                                                    action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                 </div>
                                             </div>

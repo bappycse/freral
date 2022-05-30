@@ -130,7 +130,8 @@ class PurchaseController extends Controller
 
         $supplier_payment = [
             'supplier_id' => $request->supplier_id,
-            'amount' => $request->purchase_total_amount,
+            'purchase_id' => $created_purchase->id,
+            'amount' => $request->paid,
             'paid_by' => $request->payment_gateway,
             'mobile_banking' => $request->transaction_id,
             'note' => "This payment for Purchase $created_purchase->id",
@@ -240,32 +241,7 @@ class PurchaseController extends Controller
 
     public function purchase_item_delete(Request $request)
     {
-
-
         $product_id = $request->product_id;
-        $purchase_item_id = $request->purchase_item_id;
-
-
-        if ($purchase_item_id > 0) {
-
-            $purchase_item = PurchaseItem::find($purchase_item_id);
-
-            ProductPrice::where('product_id', $request->product_id)
-                ->where('warehouse_id', $purchase_item->warehouse_id)
-                ->decrement('quantity', $purchase_item->quantity);
-
-            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-            //     ->where('product_id', $product_id)
-            //     ->first();
-            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-            //     ->where('product_id', $product_id)
-            //     ->first();
-            // $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            // Product::where('id', $product_id)->update(array('cost_price' => $averages));
-
-            PurchaseItem::destroy($purchase_item_id);
-            // return back();
-        }
 
         $cart_list = $request->session()->get('cart_purchase_list');
         if (!$cart_list) {
@@ -315,19 +291,11 @@ class PurchaseController extends Controller
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
                 ->decrement('quantity', $item->quantity);
-
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item->product_id)
-                ->first();
-
-            $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-                ->where('product_id', $item->product_id)
-                ->first();
-
-            $averages = ceil($amount->total_amount / $quantity->total_quantity);
-
-            Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
         }
+        // Purchase::where('product_id', $item->product_id)
+        //     ->where('warehouse_id', $item->warehouse_id)
+        //     ->decrement('quantity', $item->quantity);
+
         $purchase_item_id = $purchases->purchase_items()->pluck('id')->toArray();
         PurchaseItem::destroy($purchase_item_id);
 

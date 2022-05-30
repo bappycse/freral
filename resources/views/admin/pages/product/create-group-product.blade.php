@@ -655,8 +655,8 @@
     <script>
         $("#name").keyup(function() {
             setTimeout(() => {
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
+            var name = $(this).val();
+            Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
             $.ajax({
@@ -664,8 +664,8 @@
                 url: "{{ route('admin.check.data') }}",
                 data: {
                     table_name: 'products',
-                    colum_name: 'slug',
-                    colum_value: Text
+                    colum_name: 'name',
+                    colum_value: name
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
@@ -676,7 +676,9 @@
                         $("#slug").val(Text);
 
                     } else {
-
+                        $("#slug").val(Text);
+                        $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
                         $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
                     }
 
@@ -687,8 +689,8 @@
 
         $("#slug").keyup(function() {
             setTimeout(() => {
-            var Text = $(this).val();
-            Text = Text.toLowerCase();
+            var name = $(this).val();
+            Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
             $.ajax({
@@ -708,9 +710,9 @@
                         $("#slug").val(Text);
                         $("#slug_error").html(' ');
                     } else {
-
-                        $("#slug_error").html('<b style="color:red;">' + Text +
-                            '</b> has already been used<br/>');
+                        $("#slug").val(Text);
+                        $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
                     }
 
                 }
