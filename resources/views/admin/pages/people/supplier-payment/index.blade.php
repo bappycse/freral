@@ -57,7 +57,7 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div id="" class="form-inline" role="grid">
+                    <div id="" class="" role="">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -424,6 +424,6 @@
     {{-- <script>
         
     </script> --}}
-    {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script> --}}
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 
 @endpush

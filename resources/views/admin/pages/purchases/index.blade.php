@@ -202,7 +202,7 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <span class="row_status label label-success">
-                                                    @if ($purchase->status == 1)
+                                                    @if ($purchase->purchase_status == 1)
                                                         {{ 'Pending' }}
                                                     @else
                                                         {{ 'Complete' }}
