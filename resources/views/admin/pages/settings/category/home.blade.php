@@ -42,7 +42,7 @@
                                     <tr>
                                         <div class="odd">
                                             <td class="text-center">
-                                               {{$loop->iteration}}
+                                            {{$loop->iteration}}
                                             </td>
                                             {{-- <td class="">
                                                 <div class="text-center">
@@ -93,7 +93,7 @@
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Edit Homw Category</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Edit Home Category</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
