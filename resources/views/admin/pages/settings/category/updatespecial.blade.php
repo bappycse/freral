@@ -12,7 +12,6 @@
             <div class="mt-2">
                 <img src="{{ @App::make('url')->to('/') . $special->special_category_image }}" width="100"
                     class="img-fluid img-thumbnail">
-                   
             </div>
             
             <div class="md-form mb-4">
