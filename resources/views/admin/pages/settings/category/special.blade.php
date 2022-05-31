@@ -33,6 +33,7 @@
                                     <th>SL</th>
                                     <th>Image </th>
                                     <th>Name</th>
+                                    {{-- <th>Status</th> --}}
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -54,6 +55,9 @@
                                             <td class="">
                                                 {{ $special->name }}
                                             </td>
+                                            {{-- <td class="">
+                                                {{ $special->status }}
+                                            </td> --}}
 
                                             <td class="">
                                                 <div class="text-center">
