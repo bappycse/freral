@@ -4,15 +4,6 @@
     <div class="modal-body mx-3">
         <div class="row">
             <div class="col-md-6">
-                <div class="md-form mb-5">
-                    <label data-error="wrong" data-success="right" for="code">Code</label>
-                    <input type="text" id="code" value="{{ $cat->code }}" name="code" class="form-control validate"
-                        value="">
-                    @error('name')
-                        <div class="alert alert-danger">{{ $message }}</div>
-                    @enderror
-                </div>
-
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="name">Category Name<span
                             style="color: red">*</span></label>
@@ -59,9 +50,6 @@
                         <div class="alert alert-danger">{{ $message }}</div>
                     @enderror
                 </div>
-
-            </div>
-            <div class="col-md-6">
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="parent_id">Parent Category</label>
                     <select name="parent_id" id="update_parent_cateory" class="form-control">
@@ -78,14 +66,18 @@
                                 <option value="{{ $subcategory->id }}">--{{ $subcategory->name }}</option>
                             @empty
                             @endforelse
-
                         @empty
                         @endforelse
-
                     </select>
-
                 </div>
-
+                <div class="md-form mb-4">
+                    <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
+                        Description</label>
+                    <input type="text" name="cover_photo_description" value="{{ $cat->cover_photo_description }}"
+                        id="cover_photo_description" class="form-control validate">
+                </div>
+            </div>
+            <div class="col-md-6">
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="parent_id">Top Menu<span
                             style="color: red">*</span></label>
@@ -94,21 +86,38 @@
                         <option value="1">Yes</option>
                     </select>
                 </div>
-
                 <div class="md-form mb-4">
-                    <label data-error="wrong" data-success="right" for="cover_photo_description">Cover
-                        Description</label>
-                    <input type="text" name="cover_photo_description" value="{{ $cat->cover_photo_description }}"
-                        id="cover_photo_description" class="form-control validate">
+                    <label data-error="wrong" data-success="right" for="special_category">Special Category</label>
+                    <select id="special_category" name="special_category" class="form-control" required>
+                        <option value="0" {{ $cat->special == 0 ? 'selected' : '' }}>No</option>
+                        <option value="1" {{ $cat->special == 1 ? 'selected' : '' }}>Yes</option>
+                    </select>
                 </div>
-
+                <div class="md-form mb-4">
+                    <label data-error="wrong" data-success="right" for="home_view_category">Home View
+                        Category</label>
+                    <select id="home_view_category" name="home_view_category" class="form-control"
+                        required>
+                        <option value="0" {{ $cat->home_view == 0 ? 'selected' : '' }}>No</option>
+                        <option value="1" {{ $cat->home_view == 1 ? 'selected' : '' }}>Yes</option>
+                    </select>
+                </div>
+                <div class="md-form mb-4">
+                    <label data-error="wrong" data-success="right" for="special_category_image">Special
+                        Category Image </label>
+                    <input type="file" value="" id="special_category_image" name="special_category_image"
+                        class="form-control">
+                        <div class="mt-2">
+                            <img src="{{ @App::make('url')->to('/') . $cat->special_category_image }}" width="100"
+                                class="img-fluid img-thumbnail">
+                        </div>
+                </div>
                 <div class="md-form mb-4">
                     <label for="cover_photo">Cover Photo</label>
                     <input type="file" id="cover_photo" name="cover_photo" class="form-control">
                     <div class="mt-2">
                         <img src="{{ @App::make('url')->to('/') . $cat->cover_photo }}" width="100"
                             class="img-fluid img-thumbnail">
-
                     </div>
                     <div class="md-form mb-4">
                         <label data-error="wrong" data-success="right" for="banner_photo_description">Banner

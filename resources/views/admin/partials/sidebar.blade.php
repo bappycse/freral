@@ -373,6 +373,11 @@
                             <a href="{{ route('admin.special') }}"> <i class="fa fa-folder-open"></i><span
                                     class="text">Special Categories</span> </a>
                         </li>
+                        <li id="system_settings_categories"
+                            class="{{ request()->is('admin/settings/home') ? 'active' : '' }}">
+                            <a href="{{ route('admin.home') }}"> <i class="fa fa-folder-open"></i><span
+                                    class="text">Home View Categories</span> </a>
+                        </li>
                         <li id="system_settings_expense_categories"
                             class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
                             <a href="{{ route('admin.expense_categories.index') }}"> <i
