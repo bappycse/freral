@@ -168,18 +168,22 @@
                                                     {{ $loop->iteration }}</td>
                                                 <td style="vertical-align:middle;">
                                                     {{ $item->product->name }}
-                                                   
-                                                        @if ($item->status == 0)
-                                                        <span class="row_status label label-danger">{{ 'Returned' }}</span>
-                                                        @elseif($item->status == 1)
-                                                        <span class="row_status label label-info">{{ 'Pending' }}</span>
-                                                        @elseif($item->status == 2)
-                                                        <span class="row_status label label-warning"> {{ 'Partial' }}</span>
-                                                        @elseif($item->status == 3)
-                                                        <span class="row_status label label-seccess">{{ 'Recived' }}</span>
-                                                        @else
-                                                        @endif
-                                                    
+
+                                                    @if ($item->status == 0)
+                                                        <span
+                                                            class="row_status label label-danger">{{ 'Returned' }}</span>
+                                                    @elseif($item->status == 1)
+                                                        <span
+                                                            class="row_status label label-info">{{ 'Pending' }}</span>
+                                                    @elseif($item->status == 2)
+                                                        <span class="row_status label label-warning">
+                                                            {{ 'Partial' }}</span>
+                                                    @elseif($item->status == 3)
+                                                        <span
+                                                            class="row_status label label-seccess">{{ 'Received' }}</span>
+                                                    @else
+                                                    @endif
+
                                                 </td>
                                                 <td>{{ $item->product->brand->brand_name }}</td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">

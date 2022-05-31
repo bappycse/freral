@@ -201,13 +201,17 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <span class="row_status label label-success">
-                                                    @if ($purchase->purchase_status == 1)
-                                                        {{ 'Pending' }}
-                                                    @else
-                                                        {{ 'Complete' }}
-                                                    @endif
-                                                </span>
+                                                @if ($purchase->status == 0)
+                                                    <span class="row_status label label-danger">{{ 'Returned' }}</span>
+                                                @elseif($purchase->status == 1)
+                                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                                @elseif($purchase->status == 2)
+                                                    <span class="row_status label label-warning">
+                                                        {{ 'Partial Returned' }}</span>
+                                                @elseif($purchase->status == 3)
+                                                    <span class="row_status label label-seccess">{{ 'Received' }}</span>
+                                                @else
+                                                @endif
                                             </div>
                                         </td>
                                         <td class="">
