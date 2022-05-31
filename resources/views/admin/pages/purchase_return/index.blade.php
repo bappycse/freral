@@ -64,7 +64,7 @@
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
+                        {{-- <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
@@ -110,7 +110,7 @@
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form>
+                        </form> --}}
                         <div id="" class="" role="">
                             <div class="row">
 
@@ -129,19 +129,6 @@
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tfoot>
-                                        <tr class="active">
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th style="width:80px; text-align:center;">Actions</th>
-                                        </tr>
-                                    </tfoot>
                                     <tbody>
 
                                         @foreach ($returns_purchases as $return)

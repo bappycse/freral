@@ -57,13 +57,11 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div id="" class="" role="">
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                    <div class="">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
                                 <tr>
-                                    <th>
-                                        SL
-                                    </th>
+                                    <th>SL</th>
                                     <th>Payment Date</th>
                                     <th>Supplier Name</th>
                                     <th>Amount</th>
@@ -72,7 +70,7 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($data['supplier_paayment'] as $item)
                                     <tr>
                                         <td class="">
@@ -300,12 +298,6 @@
 @endsection
 @push('scripts')
     <script>
-         $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-        });
         //Edit Supplier
         function editSupplier(suppId) {
             //console.log(supId);
@@ -420,6 +412,13 @@
                 $("#edit_credit_card").html(ht);
             }
         }
+        
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+        });
+        
     </script>
     {{-- <script>
         

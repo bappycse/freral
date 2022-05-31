@@ -128,18 +128,21 @@ class PurchaseController extends Controller
         ];
         $created_purchase = Purchase::create($product_purchase);
         $created_purchase->purchase_items()->createMany($purchase_items);
+        
+        if ($request->paid > 0) {
+            $supplier_payment = [
+                'supplier_id' => $request->supplier_id,
+                'purchase_id' => $created_purchase->id,
+                'amount' => $request->paid,
+                'paid_by' => $request->payment_gateway,
+                'mobile_banking' => $request->transaction_id,
+                'note' => "This payment on created Purchase $created_purchase->id",
+                'date' => now(),
+                'status' => 1,
+            ];
+            SupplierPayment::create($supplier_payment);
 
-        $supplier_payment = [
-            'supplier_id' => $request->supplier_id,
-            'purchase_id' => $created_purchase->id,
-            'amount' => $request->paid,
-            'paid_by' => $request->payment_gateway,
-            'mobile_banking' => $request->transaction_id,
-            'note' => "This payment on created Purchase $created_purchase->id",
-            'date' => now(),
-            'status' => 1,
-        ];
-        SupplierPayment::create($supplier_payment);
+        }
 
         foreach ($purchase_items as $item) {
             // return  $item['product_id'];
@@ -340,17 +343,20 @@ class PurchaseController extends Controller
 
         $total_paid_amount = SupplierPayment::where('purchase_id', $id)->sum('amount');
         $update_payment_amount = $request->paid - $total_paid_amount;
-        $supplier_payment = [
-            'supplier_id' => $request->supplier_id,
-            'purchase_id' => $id,
-            'amount' => $update_payment_amount,
-            'paid_by' => $request->payment_gateway,
-            'mobile_banking' => $request->transaction_id,
-            'note' => "This payment on updated Purchase $id",
-            'date' => now(),
-            'status' => 1,
-        ];
-        SupplierPayment::create($supplier_payment);
+
+        if ($update_payment_amount > 0) {
+            $supplier_payment = [
+                'supplier_id' => $request->supplier_id,
+                'purchase_id' => $id,
+                'amount' => $update_payment_amount,
+                'paid_by' => $request->payment_gateway,
+                'mobile_banking' => $request->transaction_id,
+                'note' => "This payment on updated Purchase $id",
+                'date' => now(),
+                'status' => 1,
+            ];
+            SupplierPayment::create($supplier_payment);
+        }
 
         // if ($request->hasfile('attachment')) {
         //     $attachment = $request->file('attachment');

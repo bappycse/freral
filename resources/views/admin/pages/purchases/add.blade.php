@@ -285,7 +285,7 @@
                                                         <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="quantity1"
+                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">

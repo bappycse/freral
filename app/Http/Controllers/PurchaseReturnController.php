@@ -161,9 +161,10 @@ class PurchaseReturnController extends Controller
         $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
         $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
 
+        // return $created_PurchaseReturn;
         // return $return_purchase_data;
         foreach ($return_purchase_data as $item) {
-
+            // return $item['total_cost'];
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->decrement('quantity', $item['quantity']);
@@ -180,20 +181,22 @@ class PurchaseReturnController extends Controller
                 ->where('product_id', $item['product_id'])
                 ->update(array('return_quantity' => $item['quantity']));
 
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item['product_id'])
-                ->first();
-            // return $quantity['total_quantity'];
 
-            if ($quantity['total_quantity'] == 0) {
+            // return $quantity['old_qty'];
+
+            if ($item['old_qty'] == $item['quantity']) {
                 // status 0 mean full return
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
+                    ->where('product_id', $item['product_id'])
                     ->update(array('status' => 0));
-            } else {
+            }
+            if ($item['old_qty'] > $item['quantity']) {
                 // status 2 mean partial return
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
+                    ->where('product_id', $item['product_id'])
                     ->update(array('status' => 2));
             }
+
 
 
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
@@ -209,19 +212,34 @@ class PurchaseReturnController extends Controller
         }
 
         if ($purchase_return['total_qty'] > 0) {
+
+            $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
+
+            if ($prs->total_qty == $purchase_return['total_qty']) {
+                Purchase::where('id', $purchase_return['purchase_id'])
+                    ->update(array('status' => 0));
+            } elseif ($prs->total_qty > $purchase_return['total_qty']) {
+                Purchase::where('id', $purchase_return['purchase_id'])
+                    ->update(array('status' => 2));
+            } else {
+                Purchase::where('id', $purchase_return['purchase_id'])
+                    ->update(array('status' => 1));
+            }
+
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('total_qty', $purchase_return['total_qty']);
         }
 
         if ($purchase_return['total_amount'] > 0) {
+
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('total_amount', $purchase_return['total_amount']);
+
             Purchase::where('id', $purchase_return['purchase_id'])
                 ->decrement('due', $purchase_return['total_amount']);
         }
 
-        Purchase::where('id', $purchase_return['purchase_id'])
-            ->update(array('status' => 0));
+
 
 
         $request->session()->forget('return_purchase_data');
@@ -253,35 +271,27 @@ class PurchaseReturnController extends Controller
         $purchaseReturn = PurchaseReturn::with('purchase_return_item')->find($id);
 
         foreach ($purchaseReturn->purchase_return_item as $item) {
+
             ProductPrice::where('product_id', $item->product_id)
                 ->where('warehouse_id', $item->warehouse_id)
                 ->increment('quantity', $item->quantity);
 
-            PurchaseItem::where('purchase_id', $item->purchase_id)
+            PurchaseItem::where('purchase_id', $purchaseReturn->purchase_id)
                 ->where('product_id', $item->product_id)
                 ->increment('quantity', $item->quantity);
 
-            PurchaseItem::where('purchase_id', $item->purchase_id)
+            PurchaseItem::where('purchase_id', $purchaseReturn->purchase_id)
                 ->where('product_id', $item->product_id)
                 ->increment('total_cost', $item->total_cost);
 
-            PurchaseItem::where('purchase_id', $item->purchase_id)
+            PurchaseItem::where('purchase_id', $purchaseReturn->purchase_id)
                 ->where('product_id', $item->product_id)
                 ->decrement('return_quantity', $item->quantity);
 
-            $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-                ->where('product_id', $item->product_id)
-                ->first();
 
-            if ($quantity['total_quantity'] == 0) {
-                // status 0 mean full return
-                PurchaseItem::where('purchase_id', $item->purchase_id)
-                    ->update(array('status' => 0));
-            } else {
-                // status 2 mean partial return
-                PurchaseItem::where('purchase_id', $item->purchase_id)
-                    ->update(array('status' => 2));
-            }
+            // status 1 mean pending
+            PurchaseItem::where('purchase_id', $purchaseReturn->purchase_id)
+                ->update(array('status' => 1));
 
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
             //     ->where('product_id', $item->product_id)
@@ -290,20 +300,23 @@ class PurchaseReturnController extends Controller
             // Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
 
         }
-
+        // return $purchaseReturn->total_qty;
         Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('total_qty', $purchaseReturn->total_qty);
 
         Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('total_amount', $purchaseReturn->total_amount);
 
+        Purchase::where('id', $purchaseReturn->purchase_id)
+            ->increment('due', $purchaseReturn->total_amount);
+
         $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->first();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
-                ->update(array('status'=> 0));
+                ->update(array('status' => 0));
         } else {
             Purchase::where('id', $purchaseReturn->purchase_id)
-                ->update(array('status'=> 1));
+                ->update(array('status' => 1));
         }
 
 

@@ -57,7 +57,7 @@
                         excel and pdf.
                     </p>
                     @include('admin.alert_message')
-                    <div class="table-responsive">
+                    <div class="">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -322,12 +322,7 @@
                     alert("server not responding....");
                 })
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-        });
-
+        
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
             // alert(paid_by);
@@ -415,6 +410,12 @@
                 $("#edit_credit_card").html(ht);
             }
         }
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+        });
     </script>
 
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
