@@ -98,6 +98,7 @@ class PurchaseReturnController extends Controller
         $data['supplierId'] = $purchase_details->supplier_id;
         $data['supplierName'] = $purchase_details->supplier->name;
         $data['referenceNo'] = $purchase_details->reference_no;
+        $data['total_qty'] = $purchase_details->total_qty;
         $data['total_amount'] = $purchase_details->total_amount;
 
         $request->session()->put('return_purchase_data', $return_item_list);
@@ -116,7 +117,7 @@ class PurchaseReturnController extends Controller
         // return $request->all();
         if ($request->product_id) {
 
-            $return_purchase_data = $request->session()->get('return_purchase_data');
+           return $return_purchase_data = $request->session()->get('return_purchase_data');
             // $grand_total_amount = 0;
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
