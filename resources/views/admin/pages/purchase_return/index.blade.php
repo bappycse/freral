@@ -64,7 +64,7 @@
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
+                        {{-- <form id="filter-form" action="{{ route('admin.purchase-return.index') }}" method="GET">
                             <table class="table">
                                 <th style="width: 15%">
                                     <select name="per_page" id="per_page" class="form-control">
@@ -110,7 +110,7 @@
                                         placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
                                 </th>
                             </table>
-                        </form>
+                        </form> --}}
                         <div id="" class="" role="">
                             <div class="row">
 
@@ -129,19 +129,6 @@
                                             </th>
                                         </tr>
                                     </thead>
-                                    <tfoot>
-                                        <tr class="active">
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th style="width:80px; text-align:center;">Actions</th>
-                                        </tr>
-                                    </tfoot>
                                     <tbody>
 
                                         @foreach ($returns_purchases as $return)
@@ -154,11 +141,11 @@
                                                     {{-- {{ $loop->iteration + $i }} --}}
                                                     {{ $loop->iteration }}
                                                 </td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})"
-                                                    data-toggle="modal" data-target="#modalDetails">
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails">
                                                     {{ $return->purchase_return_date }}</td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})"
-                                                    data-toggle="modal" data-target="#modalDetails">
+                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails">
                                                     @php
                                                         $extrastr = $return->purchase_id;
                                                         if (strlen($return->purchase_id) < 6) {
@@ -167,15 +154,15 @@
                                                     PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
                                                 </td>
                                                 <td class=""
-                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
-                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails">
                                                     @if ($return->user)
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
                                                 <td class=""
-                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
-                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails">
                                                     {{ $return->supplier->name }}</td>
                                                 <td class=""
                                                     onClick="PurchaseReturnDetails({{ $return->id }})"
@@ -197,12 +184,8 @@
                                                             <i class="fa fa-file-text-o"></i>
                                                         </a>
                                                         <a href="#" class="tip" title=""
-                                                            data-original-title="Delete Return" onclick="
-                                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                                        if(result){
-                                                                                        event.preventDefault();
-                                                                                        document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                        }">
+                                                            data-original-title="Delete Return"
+                                                            onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return->id }}').submit();}">
                                                             <i class="fa fa-trash-o"></i>
                                                         </a>
                                                         <form method="POST" id="delete-form-{{ $return->id }}"

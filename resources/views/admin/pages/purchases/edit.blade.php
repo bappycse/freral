@@ -280,12 +280,12 @@
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="sale_status">Purchase Status</label>
+                                        <label for="purchase_status">Purchase Status</label>
 
-                                        <select name="sale_status" required="required"
+                                        <select name="purchase_status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="2">Completed</option>
-                                            <option value="1">Pending</option>
+                                            <option value="2" {{ $product_details->purchase_status == 2 ? 'selected' : '' }}>Completed</option>
+                                            <option value="1" {{ $product_details->purchase_status == 1 ? 'selected' : '' }}>Pending</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
                                             data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
@@ -339,7 +339,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" name="due" id="due" value="{{ $product_details->due }}"
+                                        <input type="text" readonly name="due" id="due" value="{{ $product_details->due }}"
                                             class="form-control">
 
                                     </div>
@@ -656,7 +656,7 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $paid = $("#paid").val();
+                    $paid =  parseInt($("#paid").val());
                     $("#due").val(result.amount - $paid);
 
 
@@ -679,6 +679,7 @@
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
+                $("#due").val(total_due);
             } else {
                 $("#due").val(total_due);
             }

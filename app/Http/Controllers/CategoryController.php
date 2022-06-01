@@ -20,14 +20,14 @@ class CategoryController extends Controller
     }
     public function index()
     {
-       
+
         $categories = Category::orderBy('id', 'DESC')->get();
         $parent_categories = Category::whereNull('parent_id')->get();
 
         return view('admin.pages.settings.category.index', compact('categories', 'parent_categories'));
     }
 
- 
+
     public function create()
     {
     }
@@ -60,6 +60,13 @@ class CategoryController extends Controller
             $bannerName = '';
         }
 
+        // Specail Category Photo
+        if ($file = $request->file('special_category_image')) {
+            $path = 'category/s';
+            $specialPhoto = $this->file($file, $path, 1550, 400);
+        } else {
+            $specialPhoto = '';
+        }
 
         if ($request->meta_title != '') {
             $meta_title = $request->meta_title;
@@ -83,6 +90,10 @@ class CategoryController extends Controller
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id,
+            
+            'special_category_image' => $specialPhoto,
+            'special' => $request->special_category,
+            'home_view' => $request->home_view_category,
 
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
@@ -128,6 +139,7 @@ class CategoryController extends Controller
 
         $coverName = '';
         $bannerName = '';
+        $specialPhoto = '';
 
         $oldData = Category::find($id);
 
@@ -156,6 +168,18 @@ class CategoryController extends Controller
         } else {
             $bannerName = $oldData->banner_photo;
         }
+        // Special Category Photo
+        if ($file = $request->file('special_category_image')) {
+
+            if ($oldData->special_category_image) {
+                Storage::delete('public' . $oldData->special_category_image);
+            }
+
+            $path = 'category/s';
+            $specialPhoto = $this->file($file, $path, 1550, 400);
+        } else {
+            $specialPhoto = $oldData->special_category_image;
+        }
 
 
         $catData = [
@@ -169,6 +193,10 @@ class CategoryController extends Controller
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id,
+
+            'special_category_image' => $specialPhoto,
+            'special' => $request->special_category,
+            'home_view' => $request->home_view_category,
 
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
@@ -230,11 +258,55 @@ class CategoryController extends Controller
             'name' => $request->name,
             'special_category_image' => $fileName,
             'special' => 1,
-            'status' => 1,
+            'status' => $request->special_status,
         ];
         // return $catData;
         Category::where('id', $id)->update($catData);
 
         return redirect(route('admin.special'))->with('info', 'Special Category Update Successfully');
+    }
+
+    public function home(){
+        $home = Category::where('home_view', 1)->get();
+        return view('admin.pages.settings.category.home', compact('home'));
+    }
+
+    public function home_edit(Request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+            $home = Category::find($id);
+            $view = view('admin.pages.settings.category.updatehome', compact('home'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    public function home_update(Request $request, $id)
+    {
+        // $fileName = '';
+        // $oldData = Category::find($id);
+
+        // if ($file = $request->file('special_category_image')) {
+
+        //     if ($oldData->special_category_image) {
+        //         Storage::delete('public' . $oldData->special_category_image);
+        //     }
+
+        //     $path = 'category/sc';
+        //     $fileName = $this->file($file, $path, 152, 150);
+        // } else {
+        //     $fileName = $oldData->special_category_image;
+        // }
+
+        $catData = [
+            'name' => $request->name,
+            // 'special_category_image' => $fileName,
+            // 'special' => 1,
+            'status' => $request->home_status,
+        ];
+        // return $catData;
+        Category::where('id', $id)->update($catData);
+
+        return redirect(route('admin.home'))->with('info', 'Home Category Update Successfully');
     }
 }

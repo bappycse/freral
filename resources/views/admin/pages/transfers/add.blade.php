@@ -73,10 +73,9 @@
                                         <div class="panel-body" style="padding: 5px;">
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label for="warehouse_id">From Warehouse <span
-                                                            style="color: red">*</span></label>
+                                                    <label for="warehouse_id">From Warehouse</label>
                                                     <select name="warehouse_id" id="warehouse_id" class="form-control"
-                                                        onChange="getWarehouse()">
+                                                        onChange="getWarehouse()" required>
                                                         @if (Session::has('from_warehouse_id'))
                                                             @foreach (Session::get('from_warehouse_id') as $key => $value)
                                                                 @php
@@ -86,14 +85,14 @@
                                                                 @foreach ($warehouses as $item)
                                                                     @if ($warehouse_id == $item->id)
                                                                         <option value="{{ $warehouse_id }}">
-                                                                            {{ $item->name }}</option>
+                                                                            {{ ucfirst($item->name) }}</option>
                                                                     @endif
                                                                 @endforeach
                                                             @endforeach
                                                         @else
                                                             <option value="">Select Warehouse</option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ $item->name }}
+                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -103,8 +102,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label for="to_warehouse_id">To Warehouse <span
-                                                            style="color: red">*</span></label>
+                                                    <label for="to_warehouse_id">To Warehouse <span>*</span></label>
                                                     <span id="to_warehouse_1">
                                                         <select class="form-control" name="to_warehouse_id">
                                                             @if (Session::has('to_warehouse_id'))
@@ -116,7 +114,7 @@
                                                                     @foreach ($warehouses as $item)
                                                                         @if ($warehouse_id == $item->id)
                                                                             <option value="{{ $warehouse_id }}">
-                                                                                {{ $item->name }}</option>
+                                                                                {{ ucfirst($item->name) }}</option>
                                                                         @endif
                                                                     @endforeach
                                                                 @endforeach
@@ -171,11 +169,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th style="width: 40%">Product (Code - Name)</th>
-                                                        <th style="width: 25%">SKU</th>
-                                                        <th style="width: 15%">Available Qty</th>
-                                                        <th style="width: 10%">Quantity</th>
-                                                        <th style="width: 10%">Action</th>
+                                                        <th>Product Name</th>
+                                                        <th>SKU</th>
+                                                        <th>Available Qty</th>
+                                                        <th>Quantity</th>
+                                                        <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable">
@@ -207,12 +205,12 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th class="text-left">{{ $product_name }}
+                                                                <th>{{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
-                                                                <th class="text-left">{{ $sku }}
+                                                                <th class="text-center">{{ $sku }}
                                                                     <input type="hidden" value="{{ $sku }}"
                                                                         name="sku[]">
                                                                 </th>
@@ -248,7 +246,7 @@
                                                         <th colspan="3" class="text-right"> <strong>Total
                                                                 Quantity : </strong></th>
 
-                                                        <th class="text-right">
+                                                        <th>
                                                             <strong id="total_transfer_qty">{{ $total_qty }}</strong>
                                                             <input type="hidden" name="total_quantity"
                                                                 id="transfer_total_qty" value="{{ $total_qty }}">
@@ -286,34 +284,11 @@
                                         <a href="{{ route('admin.transfer.details') }}" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</a>
                                     </div>
-                                </div> <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                    value
-                                </small>
+                                </div>
                             </div>
                         </div>
                 </div>
-                <div id="bottom-total" class="well well-sm"
-                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
-                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                        <tbody>
-                            <tr class="warning">
-                                <td>Items <span class="totals_val pull-right" id="titems">0</span>
-                                </td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span>
-                                </td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span>
-                                </td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span>
-                                </td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span>
-                                </td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                
                 </form>
             </div>
 
@@ -399,10 +374,10 @@
                                 // alert(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th class="col-md-4">${response.name} <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
-                                    <th class="col-md-1">${response.sku}</th>
-                                    <th class="col-md-1">${response.quantity}</th>
-                                    <th class="col-md-1"><input type="number" name="quantity" id="quantity_${response.product_id}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" value="1" min="0" max="${response.quantity}"  class="form-control" ></th>
+                                    <th>${response.name} <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
+                                    <th class="text-center">${response.sku}</th>
+                                    <th class="text-center">${response.quantity}</th>
+                                    <th><input type="number" name="quantity" id="quantity_${response.product_id}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" value="1" min="0" max="${response.quantity}"  class="form-control" ></th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
                                     onclick="delete_transfer_items(${response.product_id})"
@@ -497,6 +472,7 @@
                     ht += `</select>`;
                     $('#to_warehouse_1').hide();
                     $('#to_warehouse_2').html(ht);
+                    $('#to_warehouse_2  option').css('text-transform', 'capitalize');
 
                 }
             });
@@ -518,10 +494,10 @@
                     $.each(response, function(key, value) {
 
                         $('.ui-sortable').prepend(`<tr>
-                            <th class="col-md-4">${value.name} <input type="hidden" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></th>
-                            <th class="col-md-1">${value.sku}</th>
-                            <th class="col-md-1">${value.quantity}</th>
-                            <th class="col-md-1"><input type="number" name="quantity" id="quantity_${value.product_id}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" value="1" min="0" max="${value.transfer_quantity}"  class="form-control" ></th>
+                            <th>${value.name} <input type="hidden" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></th>
+                            <th class="text-center">${value.sku}</th>
+                            <th class="text-center">${value.quantity}</th>
+                            <th><input type="number" name="quantity" id="quantity_${value.product_id}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" value="1" min="0" max="${value.transfer_quantity}"  class="form-control" ></th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
                             onclick="delete_transfer_items(${value.product_id})"
