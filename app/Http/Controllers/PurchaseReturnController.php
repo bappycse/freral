@@ -117,7 +117,7 @@ class PurchaseReturnController extends Controller
         // return $request->all();
         if ($request->product_id) {
 
-           return $return_purchase_data = $request->session()->get('return_purchase_data');
+            $return_purchase_data = $request->session()->get('return_purchase_data');
             // $grand_total_amount = 0;
             $return_items = [];
             foreach ($request->product_id as $key => $value) {
@@ -157,91 +157,87 @@ class PurchaseReturnController extends Controller
                 'created_by' => Auth::user()->id,
                 // 'return_items'=>$return_items,
             ];
-        }
-
-        $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
-        $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
-
-        // return $created_PurchaseReturn;
-        // return $return_purchase_data;
-        foreach ($return_purchase_data as $item) {
-            // return $item['total_cost'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['quantity']);
-
-            PurchaseItem::where('purchase_id', $item['purchase_id'])
-                ->where('product_id', $item['product_id'])
-                ->decrement('quantity', $item['quantity']);
-
-            PurchaseItem::where('purchase_id', $item['purchase_id'])
-                ->where('product_id', $item['product_id'])
-                ->decrement('total_cost', $item['total_cost']);
-
-            PurchaseItem::where('purchase_id', $item['purchase_id'])
-                ->where('product_id', $item['product_id'])
-                ->update(array('return_quantity' => $item['quantity']));
 
 
-            // return $quantity['old_qty'];
+            $created_PurchaseReturn = PurchaseReturn::create($purchase_return);
+            $created_PurchaseReturn->purchase_return_item()->createMany($return_items);
 
-            if ($item['old_qty'] == $item['quantity']) {
-                // status 0 mean full return
+            // return $created_PurchaseReturn;
+            // return $return_purchase_data;
+            foreach ($return_purchase_data as $item) {
+                // return $item['total_cost'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
                     ->where('product_id', $item['product_id'])
-                    ->update(array('status' => 0));
-            }
-            if ($item['old_qty'] > $item['quantity']) {
-                // status 2 mean partial return
+                    ->decrement('quantity', $item['quantity']);
+
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
                     ->where('product_id', $item['product_id'])
-                    ->update(array('status' => 2));
+                    ->decrement('total_cost', $item['total_cost']);
+
+                PurchaseItem::where('purchase_id', $item['purchase_id'])
+                    ->where('product_id', $item['product_id'])
+                    ->update(array('return_quantity' => $item['quantity']));
+
+
+                // return $quantity['old_qty'];
+
+                if ($item['old_qty'] == $item['quantity']) {
+                    // status 0 mean full return
+                    PurchaseItem::where('purchase_id', $item['purchase_id'])
+                        ->where('product_id', $item['product_id'])
+                        ->update(array('status' => 0));
+                }
+                if ($item['old_qty'] > $item['quantity']) {
+                    // status 2 mean partial return
+                    PurchaseItem::where('purchase_id', $item['purchase_id'])
+                        ->where('product_id', $item['product_id'])
+                        ->update(array('status' => 2));
+                }
+
+                // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                //     ->where('product_id', $item['product_id'])
+                //     ->first();
+                // if ($quantity->total_quantity > 0) {
+                //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
+                // } else {
+                //     $averages = ceil($amount->total_amount);
+                // }
+
+                // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
             }
 
+            if ($purchase_return['total_qty'] > 0) {
 
+                $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
 
-            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-            //     ->where('product_id', $item['product_id'])
-            //     ->first();
-            // if ($quantity->total_quantity > 0) {
-            //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            // } else {
-            //     $averages = ceil($amount->total_amount);
-            // }
+                if ($prs->total_qty == $purchase_return['total_qty']) {
+                    Purchase::where('id', $purchase_return['purchase_id'])
+                        ->update(array('status' => 0));
+                } elseif ($prs->total_qty > $purchase_return['total_qty']) {
+                    Purchase::where('id', $purchase_return['purchase_id'])
+                        ->update(array('status' => 2));
+                } else {
+                    Purchase::where('id', $purchase_return['purchase_id'])
+                        ->update(array('status' => 1));
+                }
 
-            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
-        }
-
-        if ($purchase_return['total_qty'] > 0) {
-
-            $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
-
-            if ($prs->total_qty == $purchase_return['total_qty']) {
                 Purchase::where('id', $purchase_return['purchase_id'])
-                    ->update(array('status' => 0));
-            } elseif ($prs->total_qty > $purchase_return['total_qty']) {
-                Purchase::where('id', $purchase_return['purchase_id'])
-                    ->update(array('status' => 2));
-            } else {
-                Purchase::where('id', $purchase_return['purchase_id'])
-                    ->update(array('status' => 1));
+                    ->decrement('total_qty', $purchase_return['total_qty']);
             }
 
-            Purchase::where('id', $purchase_return['purchase_id'])
-                ->decrement('total_qty', $purchase_return['total_qty']);
+            if ($purchase_return['total_amount'] > 0) {
+
+                Purchase::where('id', $purchase_return['purchase_id'])
+                    ->decrement('total_amount', $purchase_return['total_amount']);
+
+                Purchase::where('id', $purchase_return['purchase_id'])
+                    ->decrement('due', $purchase_return['total_amount']);
+            }
         }
-
-        if ($purchase_return['total_amount'] > 0) {
-
-            Purchase::where('id', $purchase_return['purchase_id'])
-                ->decrement('total_amount', $purchase_return['total_amount']);
-
-            Purchase::where('id', $purchase_return['purchase_id'])
-                ->decrement('due', $purchase_return['total_amount']);
-        }
-
-
-
 
         $request->session()->forget('return_purchase_data');
 
