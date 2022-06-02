@@ -27,11 +27,10 @@ class TransferController extends Controller
 
     public function create(Request $request)
     {
-        if ($request->session()->has('product')) {
-            $product = $request->session()->get('product');
-        } else {
-            $product = NULL;
-        }
+        $request->session()->forget('session_transfer_list');
+        $request->session()->forget('from_warehouse_id');
+        $request->session()->forget('to_warehouse_id');
+
         $billers = Auth::user();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         return view('admin.pages.transfers.add', compact('warehouses', 'billers'));
@@ -174,8 +173,8 @@ class TransferController extends Controller
             foreach ($session_data as $item) {
                 $product_item = [
                     'product_id' => $item['product_id'],
-                    'warehouse_id' => intval($item['warehouse_id']),
-                    'to_warehouse_id' => intval($item['to_warehouse_id']),
+                    'warehouse_id' => $request->warehouse_id,
+                    'to_warehouse_id' => $request->to_warehouse_id,
                     'unit_quantity' => $item['unit_quantity'],
 
                 ];
@@ -186,7 +185,7 @@ class TransferController extends Controller
             echo "Unfortunately, an error occured.";
         }
 
-        //    return $transfer_items;
+        //  return $request->transfer_status;
 
         $product_transfer = [
 
@@ -201,8 +200,8 @@ class TransferController extends Controller
 
             // 'product_items' =>$transfer_items
 
-
         ];
+
         $transfer = Transfer::with('transfer_items')->find($id);
         if ($transfer->transfer_status == '2') {
             foreach ($transfer->transfer_items as $item) {
@@ -230,7 +229,9 @@ class TransferController extends Controller
             }
         }
 
-        $created_purchase = Transfer::create($product_transfer);
+        $created_purchase = Transfer::find($id);
+        $created_purchase->transfer_items()->forcedelete();
+        $created_purchase->update($product_transfer);
         $created_purchase->transfer_items()->createMany($transfer_items);
 
         $request->session()->forget('update_session_transfer_list');

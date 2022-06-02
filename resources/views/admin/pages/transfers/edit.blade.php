@@ -24,9 +24,10 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.transfer.store') }}" enctype="multipart/form-data" method="post"
+                    <form action="{{ route('admin.transfer.update',$transfer_details->id) }}" enctype="multipart/form-data" method="post"
                         onSubmit="return checkValue()">
                         @csrf
+                        @method('PATCH')
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
@@ -343,12 +344,12 @@
                                         <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </th>
                                     <th class="text-center">${response.sku}</th>
-                                    <th class="text-center">${response.product_quantity}</th>
+                                    <th class="text-center">${response.quantity}</th>
                                     <th>
                                         <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
                                         onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
                                         onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
-                                        value="${response.unit_quantity}" min="0" max="${response.product_quantity}"  class="form-control" >
+                                        value="1" min="0" max="${response.quantity}"  class="form-control" >
                                     </th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o" onclick="delete_transfer_items(${response.product_id})"
