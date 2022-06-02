@@ -156,7 +156,7 @@
                                                 </td>
                                                 <td>{{ $item->product->brand->brand_name }}</td>
                                                 <td style="width: 120px; text-align:center; vertical-align:middle;">
-                                                    {{ $item->quantity }}
+                                                    {{ $item->quantity_received }}
                                                 </td>
                                                 <td style="text-align:right; width:120px; padding-right:10px;">
                                                     {{ $item->purchase_cost }} </td>
@@ -164,7 +164,7 @@
                                                     @php
                                                         $grand_total += $item->total_cost;
                                                     @endphp
-                                                    {{ $item->total_cost }}
+                                                   {{ number_format($item->quantity_received * $item->purchase_cost,2) }}
                                                 </td>
                                             </tr>
                                         @endif
@@ -200,7 +200,7 @@
                                                 <td
                                                     style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
 
-                                                    {{ $item->total_cost }}
+                                                    -{{ $item->total_cost }}
                                                 </td>
                                             </tr>
                                             @php $return_total += $item->total_cost;  @endphp
@@ -213,7 +213,7 @@
                                             (BDT)
                                         </td>
                                         <td style="text-align:right; padding-right:10px;">
-                                            {{ number_format($return_total,0) }}
+                                            -{{ number_format($return_total,0) }}
                                         </td>
                                     </tr>
                                     <tr>
