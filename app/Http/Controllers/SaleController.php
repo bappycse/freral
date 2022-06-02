@@ -167,7 +167,8 @@ class SaleController extends Controller
 
         $customer_payment = [
             'customer_id' => $request->customer_id,
-            'amount' => $request->sub_total_amount,
+            'sales_id' => $created_order->id,
+            'amount' => $request->paid,
             'paid_by' => $request->payment_term,
             'note' => "This payment for Purchase $created_order->id",
             'date' => now(),

@@ -3,6 +3,6 @@
     <i class="fa fa-chevron-circle-up"></i>
 </a>
 
-    <p style="text-align:center;">&copy; 2021 Azan Wholesale (<a href="documentation.pdf" target="_blank">v3.4.38</a>
-        )  - Page rendered in <strong>0.4827</strong> seconds</p>
+    <p style="text-align:center;">&copy; 2022 Azan Wholesale (<a href="documentation.pdf" target="_blank">v1.0</a>
+        )  - Page rendered in <strong>{{ (microtime(true) - LARAVEL_START) }}</strong> seconds</p>
 </footer>

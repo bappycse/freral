@@ -285,7 +285,7 @@
                                                         <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="quantity1"
+                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">
@@ -309,9 +309,9 @@
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="payment_status">Purchase Status</label>
+                                        <label for="purchase_status">Purchase Status</label>
 
-                                        <select name="payment_status" required="required"
+                                        <select name="purchase_status" required="required"
                                             class="form-control input-tip select">
                                             <option value="2">Completed</option>
                                             <option value="1">Pending</option>

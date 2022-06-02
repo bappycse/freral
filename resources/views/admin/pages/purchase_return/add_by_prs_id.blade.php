@@ -134,6 +134,7 @@
                                                                 <input type="number" name="quantity[]"
                                                                     id="quantity_{{ $item['product_id'] }}"
                                                                     onKeyup="count_return_total({{ $item['product_id'] }})"
+                                                                    onChange="count_return_total({{ $item['product_id'] }})"
                                                                     value="{{ $item['quantity'] }}" min="1"
                                                                     max="{{ $item['old_qty'] }}" class="form-control">
                                                             </th>
@@ -160,14 +161,18 @@
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total:</th>
                                                         <th class="text-right">
-                                                            <strong id="totalReturnQuantity"></strong>
+                                                            <strong
+                                                                id="totalReturnQuantity">{{ $data['total_qty'] }}</strong>
                                                             <input type="hidden" name="totalQuantity"
-                                                                id="total_return_quantity" value="">
+                                                                id="total_return_quantity"
+                                                                value="{{ $data['total_qty'] }}">
                                                         </th>
-                                                        <th class="text-right">
-                                                            <strong id="grandTotalAmount">{{ $data['total_amount'] }}</strong>
+                                                        <th>
+                                                            <strong
+                                                                id="grandTotalAmount">{{ $data['total_amount'] }}</strong>
                                                             <input type="hidden" name="grand_total_amount"
-                                                                id="grand_total_amount" value="{{ $data['total_amount'] }}">
+                                                                id="grand_total_amount"
+                                                                value="{{ $data['total_amount'] }}">
                                                         </th>
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"
@@ -341,6 +346,7 @@
                     $("#grandTotalAmount").html(result.amount);
 
                     $("#total_return_quantity").val(result.quantity);
+                    $("#totalReturnQuantity").html(result.quantity);
                     $("#grand_total_amount").val(result.amount);
 
 
@@ -354,25 +360,25 @@
 
         function count_return_total(id) {
             setTimeout(() => {
-            var quantity = $("#quantity_" + id + "").val();
-            console.log(quantity);
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.purchase.total_return_update') }}',
-                data: {
-                    product_id: id,
-                    return_quantity: quantity,
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-                    // console.log(response.html);
-                    get_return_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        }, 2000);
+                var quantity = $("#quantity_" + id + "").val();
+                // alert(quantity);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase.total_return_update') }}',
+                    data: {
+                        product_id: id,
+                        return_quantity: quantity,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
         }
 
 

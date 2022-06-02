@@ -165,6 +165,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
 
+        Route::get('home', [CategoryController::class, 'home'])->name('home');
+        Route::get('home_edit/{id}', [CategoryController::class, 'home_edit'])->name('home_edit');
+        Route::put('home_update/{id}', [CategoryController::class, 'home_update'])->name('home_update');
+
         Route::resource('warehouses', WarehouseController::class);
 
         Route::resource('sitesettings', SiteSettingDetailsController::class);

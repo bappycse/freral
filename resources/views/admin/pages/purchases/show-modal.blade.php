@@ -19,7 +19,8 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" alt="{{ $result->warehouse->name }}">
+        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+            alt="{{ $result->warehouse->name }}">
     </div>
     <div class="well well-sm">
         <div class="row bold">
@@ -86,7 +87,18 @@
                         <td style="text-align:center; width:40px; vertical-align:middle;">
                             {{ $loop->iteration }}</td>
                         <td style="vertical-align:middle;">
-                            {{ $item->product->name }} </td>
+                            {{ $item->product->name }}
+                            @if ($item->status == 0)
+                                <span class="row_status label label-danger">{{ 'Returned' }}</span>
+                            @elseif($item->status == 1)
+                                <span class="row_status label label-info">{{ 'Pending' }}</span>
+                            @elseif($item->status == 2)
+                                <span class="row_status label label-warning"> {{ 'Partial' }}</span>
+                            @elseif($item->status == 3)
+                                <span class="row_status label label-seccess">{{ 'Received' }}</span>
+                            @else
+                            @endif
+                        </td>
                         <td style="width: 120px; text-align:center; vertical-align:middle;">
                             {{ $item->quantity }}
                         </td>
@@ -165,26 +177,26 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.purchase.generatePDF', $result->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                <a href="{{ route('admin.purchase.generatePDF', $result->id) }}" class="tip btn btn-primary" title=""
+                    data-original-title="Download as PDF">
                     <i class="fa fa-download"></i>
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
+                    data-original-title="Edit">
                     <i class="fa fa-edit"></i>
                     <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title="<b>Delete Purchase</b>"
-                    rel="popover"
-                    onclick="
+                <a href="#" class="tip btn btn-danger bpo" title="<b>Delete Purchase</b>" rel="popover" onclick="
                 var result = confirm('Are you sure you want to delete this record?');
                 if(result){
                 event.preventDefault();
                 document.getElementById('delete-form-{{ $result->id }}').submit();
-                }" >
+                }">
                     <i class="fa fa-trash-o"></i>
                     <span class="hidden-sm hidden-xs">Delete</span>
                 </a>
