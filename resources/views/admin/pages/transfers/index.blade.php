@@ -119,7 +119,7 @@
                                                             class="row_status label label-info">{{ 'Pending' }}</span>
                                                     @elseif($transfer->transfer_status == 2)
                                                         <span
-                                                            class="row_status label label-seccess">{{ 'Complite' }}</span>
+                                                            class="row_status label label-success">{{ 'Complite' }}</span>
                                                     @else
                                                     @endif
                                                 </div>
