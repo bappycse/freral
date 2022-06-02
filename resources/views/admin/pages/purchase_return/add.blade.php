@@ -22,7 +22,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     @include('admin.alert_message')
                     <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
                         @csrf
@@ -64,15 +64,17 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <input type="text" class="form-control" id="warehouseID" value="" readonly>
-                                                    
+                                                    <input type="text" class="form-control" id="warehouseID" value=""
+                                                        readonly>
+
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Supplier </label>
-                                                    <input type="text" class="form-control" id="supplierID" value="" readonly>
-                                                    
+                                                    <input type="text" class="form-control" id="supplierID" value=""
+                                                        readonly>
+
                                                     @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -177,8 +179,8 @@
                                             <div class="form-group">
                                                 <label for="purchase_return_note">Purchase Return Note</label>
                                                 <div>
-                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control"
-                                                        id="purchase_return_note" dir="ltr"></textarea>
+                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note"
+                                                        dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -187,8 +189,7 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10"
-                                                        class="form-control" id="reson_for_cancellation"
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
 
@@ -203,7 +204,8 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.purchase-return.create') }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.purchase-return.create') }}" class="btn btn-danger"
+                                            id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -333,24 +335,26 @@
         }
 
         function count_return_total(id) {
-            var quantity = $("#quantity_" + id + "").val();
-            console.log(quantity);
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.purchase.total_return_update') }}',
-                data: {
-                    product_id: id,
-                    return_quantity: quantity,
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-                    // console.log(response.html);
-                    get_return_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
+            setTimeout(() => {
+                var quantity = $("#quantity_" + id + "").val();
+                // console.log(quantity);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase.total_return_update') }}',
+                    data: {
+                        product_id: id,
+                        return_quantity: quantity,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 1000
+                });
+            }, 1000);
         }
 
 

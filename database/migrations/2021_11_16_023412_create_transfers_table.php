@@ -23,8 +23,7 @@ class CreateTransfersTable extends Migration
             $table->decimal('quantity')->nullable();
             $table->string('reference_no')->nullable();
             $table->string('attachment')->nullable();
-
-            $table->tinyInteger('transfer_status')->default(1)->comment('pending=1, complete=2, cancel=0');
+            $table->tinyInteger('transfer_status')->default(1)->comment('Pending=1, Complete=2, Cancel=0');
 
             $table->boolean('status')->default(1);
             $table->integer('updated_by')->nullable();

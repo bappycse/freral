@@ -180,7 +180,7 @@ class PurchaseReturnController extends Controller
 
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
                     ->where('product_id', $item['product_id'])
-                    ->update(array('return_quantity' => $item['quantity']));
+                    ->increment('return_quantity',$item['quantity']);
 
 
                 // return $quantity['old_qty'];
@@ -241,7 +241,7 @@ class PurchaseReturnController extends Controller
 
         $request->session()->forget('return_purchase_data');
 
-        return redirect()->route('admin.purchase-return.index')->with('success', 'Purchase Return Successfully!!!');
+        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Return Successfully!!!');
     }
 
     public function show($id)

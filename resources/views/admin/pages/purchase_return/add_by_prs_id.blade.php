@@ -360,7 +360,7 @@
 
         function count_return_total(id) {
             setTimeout(() => {
-                var quantity = $("#quantity_" + id + "").val();
+            var quantity = $("#quantity_" + id + "").val();
                 // alert(quantity);
                 $.ajax({
                     type: "get",
