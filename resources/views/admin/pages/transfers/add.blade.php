@@ -175,8 +175,8 @@
                                                 </thead>
                                                 <tbody class="ui-sortable">
                                                     @php
-                                                        //  $session_transfer_list = Session::get('session_transfer_list');
-                                                        //  print_r($session_transfer_list);
+                                                         $session_transfer_list = Session::get('session_transfer_list');
+                                                         print_r($session_transfer_list);
                                                         $total_qty = 0;
                                                     @endphp
 
@@ -278,7 +278,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.transfer.details') }}" class="btn btn-danger" id="reset"
+                                        <a href="{{ route('admin.transfer.create') }}" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</a>
                                     </div>
                                 </div>
@@ -354,7 +354,7 @@
                         type: 1
                     },
                     success: function(response) {
-                        // cosole.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('ok');
                         } else {
@@ -376,12 +376,12 @@
                                         value="${response.product_id}">
                                     </th>
                                     <th class="text-center">${response.sku}</th>
-                                    <th class="text-center">${response.product_quantity}</th>
+                                    <th class="text-center">${response.quantity}</th>
                                     <th>
                                         <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
                                         onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
                                         onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
-                                        value="${response.unit_quantity}" min="0" max="${response.product_quantity}"  class="form-control" >
+                                        value="1" min="0" max="${response.quantity}"  class="form-control" >
                                     </th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o" onclick="delete_transfer_items(${response.product_id})"
