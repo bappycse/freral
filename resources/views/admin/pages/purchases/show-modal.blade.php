@@ -97,10 +97,9 @@
                                 {{ $item->purchase_cost }} </td>
                             <td style="text-align:right; width:120px; padding-right:10px;">
                                 @php
-                                    $sub_total = $item->quantity * $item->purchase_cost;
-                                    $grand_total += $sub_total;
+                                    $grand_total += $item->total_cost;
                                 @endphp
-                                {{ $sub_total }}
+                                {{ $item->total_cost }}
                             </td>
                         </tr>
                     @endif
@@ -138,7 +137,6 @@
                         </tr>
 
                         @php $return_total += $item->total_cost;  @endphp
-                        
                     @endforeach
                 @endforeach
             </tbody>
@@ -148,7 +146,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px;">
-                        {{ $return_total }}
+                        {{ number_format($return_total,2) }}
                     </td>
                 </tr>
 
@@ -157,7 +155,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                        {{ $grand_total }}
+                        {{ number_format($grand_total,2) }}
                     </td>
                 </tr>
                 <tr>
@@ -167,7 +165,7 @@
                         @php
                             $paid = $result->paid;
                         @endphp
-                        {{ $paid }}
+                        {{ number_format($paid,2) }}
                     </td>
                 </tr>
                 <tr>
@@ -177,7 +175,7 @@
                         @php
                             $balance = $grand_total - $paid;
                         @endphp
-                        {{ $balance }}
+                        {{ number_format($balance,2) }}
                     </td>
                 </tr>
 

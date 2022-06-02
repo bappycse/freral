@@ -88,6 +88,7 @@ class PurchaseController extends Controller
                 'expire_date' => $product['product_exp_date'],
                 'previous_average_cost' => $product['ave_cost_price'],
                 'quantity' => intval($product['quantity']),
+                'quantity_received' => intval($product['quantity']),
                 'total_cost' => ($product['price']) * $product['quantity'],
                 'status' => 1,
             ];
@@ -336,6 +337,7 @@ class PurchaseController extends Controller
                 'expire_date' => $item['product_exp_date'],
                 'previous_average_cost' => $item['ave_cost_price'],
                 'quantity' => intval($item['quantity']),
+                'quantity_received' => intval($item['quantity']),
                 'total_cost' => ($item['price']) * $item['quantity'],
             ];
             PurchaseItem::create($purchase_item);
