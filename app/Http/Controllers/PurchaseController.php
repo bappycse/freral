@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
+use App\Models\PurchaseReturn;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\TaxRate;
@@ -113,7 +114,7 @@ class PurchaseController extends Controller
             'payment_term' => $request->payment_term,
             'payment_gateway' => $request->payment_gateway,
             'transaction_id' => $request->transaction_id,
-            'purchase_status' => $request->purchase_status,
+            'status' => $request->status,
             'payment_status' => $request->payment_status,
             'total_qty' => $request->purchase_total_qty,
             'total_amount' => $request->purchase_total_amount,
@@ -121,14 +122,13 @@ class PurchaseController extends Controller
             'due' => $request->due,
             'due_date' => $request->due_date,
             'process_by' => Auth::user()->id,
-            'status' => 1,
 
             //'product_items' =>$purchase_items 
 
         ];
         $created_purchase = Purchase::create($product_purchase);
         $created_purchase->purchase_items()->createMany($purchase_items);
-        
+
         if ($request->paid > 0) {
             $supplier_payment = [
                 'supplier_id' => $request->supplier_id,
@@ -141,7 +141,6 @@ class PurchaseController extends Controller
                 'status' => 1,
             ];
             SupplierPayment::create($supplier_payment);
-
         }
 
         foreach ($purchase_items as $item) {
@@ -182,7 +181,14 @@ class PurchaseController extends Controller
                 $q->with('brand');
             }]);
         }])->find($id);
-        return view('admin.pages.purchases.details', compact('purchase_details'));
+
+        $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('purchase_id', $id)->get();
+
+        return view('admin.pages.purchases.details', compact('purchase_details', 'purchase_return'));
         // return 'opps';
     }
     public function purchase_modal(Request $request, $id)
@@ -192,7 +198,14 @@ class PurchaseController extends Controller
                 $q->with('brand');
             }]);
         }])->find($request->id);
-        $view = view('admin.pages.purchases.show-modal', compact('result'))->render();
+
+        $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('purchase_id', $request->id)->get();
+
+        $view = view('admin.pages.purchases.show-modal', compact('result', 'purchase_return'))->render();
         return response()->json(['html' => $view]);
     }
     public function details(Request $request, $id)
@@ -202,7 +215,14 @@ class PurchaseController extends Controller
                 $q->with('brand');
             }]);
         }])->find($request->id);
-        $view = view('admin.pages.purchases.details_for_modal', compact('purchase_details'))->render();
+
+        $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('purchase_id', $request->id)->get();
+
+        $view = view('admin.pages.purchases.details_for_modal', compact('purchase_details', 'purchase_return'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -317,7 +337,6 @@ class PurchaseController extends Controller
                 'previous_average_cost' => $item['ave_cost_price'],
                 'quantity' => intval($item['quantity']),
                 'total_cost' => ($item['price']) * $item['quantity'],
-                'status' => 1,
             ];
             PurchaseItem::create($purchase_item);
         }
@@ -330,14 +349,13 @@ class PurchaseController extends Controller
             'payment_gateway' => $request->payment_gateway,
             'transaction_id' => $request->transaction_id,
             'payment_status' => $request->payment_status,
-            'purchase_status' => $request->purchase_status,
             'total_qty' => $request->purchase_total_qty,
             'total_amount' => $request->purchase_total_amount,
             'paid' => $request->paid,
             'due' => $request->due,
             'due_date' => $request->due_date,
             'process_by' => Auth::user()->id,
-            'status' => 1,
+            'status' => $request->status,
         ];
         Purchase::where('id', $id)->update($purchase);
 

@@ -51,9 +51,9 @@ class TransferController extends Controller
             foreach ($products as $product) {
                 $product_item = [
                     'product_id' => $product['product_id'],
-                    'to_warehouse_id' => intval($request->to_warehouse_id),
                     'warehouse_id' => intval($product['warehouse_id']),
-                    'unit_quantity' => $product['transfer_quantity'],
+                    'to_warehouse_id' => intval($request->to_warehouse_id),
+                    'unit_quantity' => $product['unit_quantity'],
 
                 ];
                 array_push($transfer_items, $product_item);
@@ -71,8 +71,9 @@ class TransferController extends Controller
             'warehouse_id' => $request->warehouse_id,
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no' => $request->reference_no,
-            'quantity' => $request->total_quantity,
-            'date' => $request->date,
+            'quantity' => $request->total_transfer_quantity,
+            'transfer_status' => $request->transfer_status,
+            'date' => $request->order_date,
             'note' => $request->note,
 
             // 'product_items' =>$transfer_items
@@ -80,15 +81,17 @@ class TransferController extends Controller
 
         ];
 
-        foreach ($transfer_items as $item) {
-            // return  $item['to_warehouse_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['unit_quantity']);
+        if ($request->transfer_status == '2') {
+            foreach ($transfer_items as $item) {
+                // return  $item['to_warehouse_id'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['unit_quantity']);
 
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['to_warehouse_id'])
-                ->increment('quantity', $item['unit_quantity']);
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['to_warehouse_id'])
+                    ->increment('quantity', $item['unit_quantity']);
+            }
         }
 
         $created_purchase = Transfer::create($product_transfer);
@@ -112,32 +115,182 @@ class TransferController extends Controller
     }
 
 
-    public function edit(Transfer $transfer)
+    public function edit(Request $request, $id)
     {
-        //
+        $request->session()->forget('update_session_transfer_list');
+        $request->session()->forget('update_transfer_from_warehouse_id');
+        $request->session()->forget('update_transfer_to_warehouse_id');
+
+        $transfer_details = Transfer::with(['transfer_items' => function ($query) {
+            $query->with('product');
+        }, 'warehouse', 'toWarehouse'])->find($id);
+
+        $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');
+
+        if (!$from_warehouse_id) {
+            $from_warehouse_ids = array(
+                "warehouse_id" => $transfer_details->warehouse_id,
+            );
+            $request->session()->put('update_transfer_from_warehouse_id', $from_warehouse_ids);
+        }
+
+        $to_warehouse = $request->session()->get('update_transfer_to_warehouse_id');
+        if (!$to_warehouse) {
+            $to_warehouse_ids = array(
+                "warehouse_id" => $transfer_details->to_warehouse_id,
+            );
+            $request->session()->put('update_transfer_to_warehouse_id', $to_warehouse_ids);
+        }
+
+        foreach ($transfer_details->transfer_items as $item) {
+
+            $product_price = ProductPrice::where('product_id', $item->product_id)
+                ->where('warehouse_id',  $item->warehouse_id)->first();
+
+            // return $product;
+            $transfer_items[] = array(
+                "product_id" => $item->product_id,
+                "name" => $item->product->name,
+                "sku" => $item->product->sku,
+                "warehouse_id" => $item->warehouse_id,
+                "product_quantity" => $product_price->quantity,
+                "unit_quantity" => $item->unit_quantity,
+            );
+            // array_push($cart_transfer_list, $transfer_items);
+            $request->session()->put('update_session_transfer_list', $transfer_items);
+        }
+        return view('admin.pages.transfers.edit', compact('transfer_details'));
     }
 
 
-    public function update(Request $request, Transfer $transfer)
+    public function update(Request $request, $id)
     {
-        //
+        $session_data = Session::get('update_session_transfer_list');
+        //    return $session_data;
+        $transfer_items = [];
+
+        if (is_array($session_data) || is_object($session_data)) {
+
+            foreach ($session_data as $item) {
+                $product_item = [
+                    'product_id' => $item['product_id'],
+                    'warehouse_id' => intval($item['warehouse_id']),
+                    'to_warehouse_id' => intval($item['to_warehouse_id']),
+                    'unit_quantity' => $item['unit_quantity'],
+
+                ];
+                array_push($transfer_items, $product_item);
+            }
+        } else // If $myList was not an array, then this block is executed. 
+        {
+            echo "Unfortunately, an error occured.";
+        }
+
+        //    return $transfer_items;
+
+        $product_transfer = [
+
+            // 'biller_id' => Auth::user()->id,
+            'warehouse_id' => $request->warehouse_id,
+            'to_warehouse_id' => $request->to_warehouse_id,
+            'reference_no' => $request->reference_no,
+            'quantity' => $request->total_transfer_quantity,
+            'transfer_status' => $request->transfer_status,
+            'date' => $request->order_date,
+            'note' => $request->note,
+
+            // 'product_items' =>$transfer_items
+
+
+        ];
+        $transfer = Transfer::with('transfer_items')->find($id);
+        if ($transfer->transfer_status == '2') {
+            foreach ($transfer->transfer_items as $item) {
+                // return  $item['to_warehouse_id'];
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->unit_quantity);
+
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->to_warehouse_id)
+                    ->decrement('quantity', $item->unit_quantity);
+            }
+        }
+
+        if ($request->transfer_status == '2') {
+            foreach ($transfer_items as $item) {
+                // return  $item['to_warehouse_id'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['unit_quantity']);
+
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['to_warehouse_id'])
+                    ->increment('quantity', $item['unit_quantity']);
+            }
+        }
+
+        $created_purchase = Transfer::create($product_transfer);
+        $created_purchase->transfer_items()->createMany($transfer_items);
+
+        $request->session()->forget('update_session_transfer_list');
+        $request->session()->forget('update_transfer_from_warehouse_id');
+        $request->session()->forget('update_transfer_to_warehouse_id');
+
+        return redirect()->route('admin.transfer.index')->with('success', 'Transfer Added Successfully!!!');
     }
 
     public function destroy($id)
     {
         $transfer = Transfer::with('transfer_items')->find($id);
+        if ($transfer->transfer_status == '2') {
+            foreach ($transfer->transfer_items as $item) {
+                // return  $item->to_warehouse_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->unit_quantity);
 
-        foreach ($transfer->transfer_items as $item) {
-            // return  $item['to_warehouse_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['unit_quantity']);
-
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['to_warehouse_id'])
-                ->decrement('quantity', $item['unit_quantity']);
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->to_warehouse_id)
+                    ->decrement('quantity', $item->unit_quantity);
+            }
         }
+
         Transfer::destroy($id);
+        return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
+    }
+    public function changeStatus($id)
+    {
+        $transfer = Transfer::with('transfer_items')->find($id);
+
+        if ($transfer->transfer_status == 2) {
+            foreach ($transfer->transfer_items as $item) {
+                // return  $item->to_warehouse_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->unit_quantity);
+
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->to_warehouse_id)
+                    ->decrement('quantity', $item->unit_quantity);
+            }
+            Transfer::where('id', $id)->update(array('transfer_status' => 1));
+        }
+        if ($transfer->transfer_status == 1) {
+            foreach ($transfer->transfer_items as $item) {
+                // return  $item->to_warehouse_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->decrement('quantity', $item->unit_quantity);
+
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->to_warehouse_id)
+                    ->increment('quantity', $item->unit_quantity);
+            }
+            Transfer::where('id', $id)->update(array('transfer_status' => 2));
+        }
+
+
         return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
     }
 
@@ -146,7 +299,7 @@ class TransferController extends Controller
         $product_id = $request->product_id;
         $warehouse_id = $request->warehouse_id;
         $to_warehouse_id = $request->to_warehouse_id;
-        $transfer_quantity = $request->transfer_quantity;
+        $unit_quantity = $request->unit_quantity;
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
@@ -177,8 +330,8 @@ class TransferController extends Controller
                     "name" => $product_details->name,
                     "sku" => $product_details->sku,
                     "warehouse_id" => $product_details->warehouse_id,
-                    "quantity" => $product_details->quantity,
-                    "transfer_quantity" => $transfer_quantity,
+                    "product_quantity" => $product_details->quantity,
+                    "unit_quantity" => $unit_quantity,
                 );
                 $request->session()->put('session_transfer_list', $session_transfer_list);
             } else {
@@ -190,7 +343,7 @@ class TransferController extends Controller
                     if ($session_transfer_list_pp[$key]['product_id'] == $product_id && $session_transfer_list_pp[$key]['warehouse_id'] == $warehouse_id) {
 
                         if ($type == 1) {
-                            $transfer_quantity = $value['transfer_quantity'] + $transfer_quantity;
+                            $unit_quantity = $value['unit_quantity'] + $unit_quantity;
                         }
 
                         $session_transfer_list_ar = array(
@@ -198,8 +351,8 @@ class TransferController extends Controller
                             "name" => $product_details->name,
                             "sku" => $product_details->sku,
                             "warehouse_id" => $product_details->warehouse_id,
-                            "quantity" => $product_details->quantity,
-                            "transfer_quantity" => $transfer_quantity,
+                            "product_quantity" => $product_details->quantity,
+                            "unit_quantity" => $unit_quantity,
                         );
 
                         $product_has = 1;
@@ -210,8 +363,8 @@ class TransferController extends Controller
                             "name" => $session_transfer_list_pp[$key]['name'],
                             "sku" => $session_transfer_list_pp[$key]['sku'],
                             "warehouse_id" => $session_transfer_list_pp[$key]['warehouse_id'],
-                            "quantity" => $session_transfer_list_pp[$key]['quantity'],
-                            "transfer_quantity" => $session_transfer_list_pp[$key]['transfer_quantity'],
+                            "product_quantity" => $session_transfer_list_pp[$key]['product_quantity'],
+                            "unit_quantity" => $session_transfer_list_pp[$key]['unit_quantity'],
                         );
                     }
                     $session_transfer_list[] = $session_transfer_list_ar;
@@ -227,8 +380,8 @@ class TransferController extends Controller
                         "name" => $product_details->name,
                         "sku" => $product_details->sku,
                         "warehouse_id" => $product_details->warehouse_id,
-                        "quantity" => $product_details->quantity,
-                        "transfer_quantity" => $transfer_quantity,
+                        "product_quantity" => $product_details->product_quantity,
+                        "unit_quantity" => $unit_quantity,
 
                     );
                     $request->session()->push('session_transfer_list', $session_transfer_list);
@@ -245,6 +398,110 @@ class TransferController extends Controller
             return back()->with('info', 'Transfer Reset Successfuly');
         }
     }
+    public function update_transfer_details(Request $request)
+    {
+        $product_id = $request->product_id;
+        $warehouse_id = $request->warehouse_id;
+        $to_warehouse_id = $request->to_warehouse_id;
+        $unit_quantity = $request->unit_quantity;
+        $type = $request->type;
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+
+        if ($product_details) {
+            $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');
+
+            if (!$from_warehouse_id) {
+                $from_warehouse_ids = array(
+                    "warehouse_id" => $warehouse_id,
+                );
+                $request->session()->put('update_transfer_from_warehouse_id', $from_warehouse_ids);
+            }
+
+            $to_warehouse = $request->session()->get('update_transfer_to_warehouse_id');
+            if (!$to_warehouse) {
+                $to_warehouse_ids = array(
+                    "warehouse_id" => $to_warehouse_id,
+                );
+                $request->session()->put('update_transfer_to_warehouse_id', $to_warehouse_ids);
+            }
+
+            $transfer_list = $request->session()->get('update_session_transfer_list');
+            if (!$transfer_list) {
+
+                $update_session_transfer_list[] = array(
+                    "product_id" => $product_details->product_id,
+                    "name" => $product_details->name,
+                    "sku" => $product_details->sku,
+                    "warehouse_id" => $product_details->warehouse_id,
+                    "product_quantity" => $product_details->quantity,
+                    "unit_quantity" => $unit_quantity,
+                );
+                $request->session()->put('update_session_transfer_list', $update_session_transfer_list);
+            } else {
+
+                $product_has = 0;
+                $update_session_transfer_list_pp = Session::get('update_session_transfer_list');
+                foreach ($transfer_list as $key => $value) {
+
+                    if ($update_session_transfer_list_pp[$key]['product_id'] == $product_id && $update_session_transfer_list_pp[$key]['warehouse_id'] == $warehouse_id) {
+
+                        if ($type == 1) {
+                            $unit_quantity = $value['unit_quantity'] + $unit_quantity;
+                        }
+
+                        $update_session_transfer_list_ar = array(
+                            "product_id" => $product_details->product_id,
+                            "name" => $product_details->name,
+                            "sku" => $product_details->sku,
+                            "warehouse_id" => $product_details->warehouse_id,
+                            "product_quantity" => $product_details->quantity,
+                            "unit_quantity" => $unit_quantity,
+                        );
+
+                        $product_has = 1;
+                    } else {
+
+                        $update_session_transfer_list_ar = array(
+                            "product_id" => $update_session_transfer_list_pp[$key]['product_id'],
+                            "name" => $update_session_transfer_list_pp[$key]['name'],
+                            "sku" => $update_session_transfer_list_pp[$key]['sku'],
+                            "warehouse_id" => $update_session_transfer_list_pp[$key]['warehouse_id'],
+                            "product_quantity" => $update_session_transfer_list_pp[$key]['product_quantity'],
+                            "unit_quantity" => $update_session_transfer_list_pp[$key]['unit_quantity'],
+                        );
+                    }
+                    $update_session_transfer_list[] = $update_session_transfer_list_ar;
+                }
+
+                $request->session()->forget('update_session_transfer_list');
+
+                $request->session()->put('update_session_transfer_list', $update_session_transfer_list);
+
+                if ($product_has == 0) {
+                    $update_session_transfer_list = array(
+                        "product_id" => $product_details->product_id,
+                        "name" => $product_details->name,
+                        "sku" => $product_details->sku,
+                        "warehouse_id" => $product_details->warehouse_id,
+                        "product_quantity" => $product_details->product_quantity,
+                        "unit_quantity" => $unit_quantity,
+
+                    );
+                    $request->session()->push('update_session_transfer_list', $update_session_transfer_list);
+                }
+            }
+            //$request->session()->forget('update_session_transfer_list');
+            // return $update_session_transfer_list;
+
+            return response()->json($product_details);
+        } else {
+            $request->session()->forget('update_transfer_from_warehouse_id');
+            $request->session()->forget('update_transfer_to_warehouse_id');
+            $request->session()->forget('update_session_transfer_list');
+            return back()->with('info', 'Transfer Reset Successfuly');
+        }
+    }
 
     public function transfer_towarehouse(Request $request)
     {
@@ -256,10 +513,21 @@ class TransferController extends Controller
     public function get_total_quantity(Request $request)
     {
         $cart_list = $request->session()->get('session_transfer_list');
-        $data['quantity'] = 0;
+        $data['total_quantity'] = 0;
         foreach ($cart_list as $key => $value) {
 
-            $data['quantity'] +=  $value['transfer_quantity'];
+            $data['total_quantity'] +=  $value['unit_quantity'];
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+    public function update_get_total_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('update_session_transfer_list');
+        $data['total_quantity'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['total_quantity'] +=  $value['unit_quantity'];
         }
         return response()->json($data);
         // return $amount;
@@ -284,8 +552,8 @@ class TransferController extends Controller
                         "name" => $session_transfer_list_pp[$key]['name'],
                         "sku" => $session_transfer_list_pp[$key]['sku'],
                         "warehouse_id" => $session_transfer_list_pp[$key]['warehouse_id'],
-                        "quantity" => $session_transfer_list_pp[$key]['quantity'],
-                        "transfer_quantity" => $session_transfer_list_pp[$key]['transfer_quantity'],
+                        "product_quantity" => $session_transfer_list_pp[$key]['product_quantity'],
+                        "unit_quantity" => $session_transfer_list_pp[$key]['unit_quantity'],
                     );
                     $session_transfer_list[] = $session_transfer_list_ar;
                 }
@@ -295,6 +563,40 @@ class TransferController extends Controller
 
             $request->session()->put('session_transfer_list', $session_transfer_list);
             return response()->json($session_transfer_list);
+        }
+    }
+    public function update_transfer_cart_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $cart_list = $request->session()->get('update_session_transfer_list');
+        if (!$cart_list) {
+            $request->session()->forget('update_session_transfer_list');
+            return 0;
+        } else {
+            $update_session_transfer_list_pp = Session::get('update_session_transfer_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($update_session_transfer_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $update_session_transfer_list_ar = array(
+                        "product_id" => $update_session_transfer_list_pp[$key]['product_id'],
+                        "name" => $update_session_transfer_list_pp[$key]['name'],
+                        "sku" => $update_session_transfer_list_pp[$key]['sku'],
+                        "warehouse_id" => $update_session_transfer_list_pp[$key]['warehouse_id'],
+                        "product_quantity" => $update_session_transfer_list_pp[$key]['product_quantity'],
+                        "unit_quantity" => $update_session_transfer_list_pp[$key]['unit_quantity'],
+                    );
+                    $update_session_transfer_list[] = $update_session_transfer_list_ar;
+                }
+            }
+
+            $request->session()->forget('update_session_transfer_list');
+            $request->session()->forget('update_transfer_from_warehouse_id');
+            $request->session()->forget('update_transfer_to_warehouse_id');
+
+            $request->session()->put('update_session_transfer_list', $update_session_transfer_list);
+            return response()->json($update_session_transfer_list);
         }
     }
     public function transfer_modal(Request $request, $id)
