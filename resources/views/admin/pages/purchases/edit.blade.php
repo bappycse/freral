@@ -280,12 +280,13 @@
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="purchase_status">Purchase Status</label>
+                                        <label for="status">Purchase Status</label>
 
-                                        <select name="purchase_status" required="required"
+                                        <select name="status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="2" {{ $product_details->purchase_status == 2 ? 'selected' : '' }}>Completed</option>
-                                            <option value="1" {{ $product_details->purchase_status == 1 ? 'selected' : '' }}>Pending</option>
+                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>Completed</option>
+                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>Pending</option>
+                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>Partial Returned</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
                                             data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a

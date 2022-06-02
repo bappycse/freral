@@ -72,7 +72,7 @@
                     <th>No.</th>
                     <th>Description</th>
                     <th>Quantity</th>
-                    <th>Unit Cost</th>
+                    <th>Purchase Cost</th>
                     <th>Subtotal</th>
                 </tr>
 
@@ -83,44 +83,79 @@
                     $grand_total = null;
                 @endphp
                 @foreach ($result->purchase_items as $item)
-                    <tr>
-                        <td style="text-align:center; width:40px; vertical-align:middle;">
-                            {{ $loop->iteration }}</td>
-                        <td style="vertical-align:middle;">
-                            {{ $item->product->name }}
-                            @if ($item->status == 0)
-                                <span class="row_status label label-danger">{{ 'Returned' }}</span>
-                            @elseif($item->status == 1)
-                                <span class="row_status label label-info">{{ 'Pending' }}</span>
-                            @elseif($item->status == 2)
-                                <span class="row_status label label-warning"> {{ 'Partial' }}</span>
-                            @elseif($item->status == 3)
-                                <span class="row_status label label-seccess">{{ 'Received' }}</span>
-                            @else
-                            @endif
-                        </td>
-                        <td style="width: 120px; text-align:center; vertical-align:middle;">
-                            {{ $item->quantity }}
-                        </td>
-                        <td style="text-align:right; width:120px; padding-right:10px;">
-                            {{ $item->purchase_cost }} </td>
-                        <td style="text-align:right; width:120px; padding-right:10px;">
-                            @php
-                                $sub_total = $item->quantity * $item->purchase_cost;
-                                $grand_total += $sub_total;
-                            @endphp
-                            {{ $sub_total }}
-                        </td>
+                    @if ($item->status != 0)
+                        <tr>
+                            <td style="text-align:center; width:40px; vertical-align:middle;">
+                                {{ $loop->iteration }}</td>
+                            <td style="vertical-align:middle;">
+                                {{ $item->product->name }}
+                            </td>
+                            <td style="width: 120px; text-align:center; vertical-align:middle;">
+                                {{ $item->quantity_received }}
+                            </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;">
+                                {{ $item->purchase_cost }} </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;">
+                                @php
+                                    $grand_total += $item->total_cost;
+                                @endphp
+                                {{ number_format($item->quantity_received * $item->purchase_cost,2) }}
+                            </td>
+                        </tr>
+                    @endif
+                @endforeach
+
+                @if (!empty($purchase_return))
+                    <tr style="background: #f0ad4e30">
+                        <td></td>
+                        <td colspan="5"><strong> Returned Items</strong></td>
                     </tr>
+                @endif
+
+                @php $return_total = 0; @endphp
+
+                @foreach ($purchase_return as $return_item)
+                    @foreach ($return_item->purchase_return_item as $item)
+                        {{-- {{ $return_item->purchase_return_item }} --}}
+
+                        <tr>
+                            <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
+                                {{ $loop->iteration }}</td>
+                            <td style="vertical-align:middle;background: #f0ad4e30">
+                                {{ $item->product->name }}
+
+                            </td>
+                            <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
+                                {{ $item->quantity }}
+                            </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                                {{ $item->purchase_cost }} </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+
+                                -{{ $item->total_cost }}
+                            </td>
+                        </tr>
+
+                        @php $return_total += $item->total_cost;  @endphp
+                    @endforeach
                 @endforeach
             </tbody>
             <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align:right;">Total Return Amount
+                        (BDT)
+                    </td>
+                    <td style="text-align:right; padding-right:10px;">
+                        -{{ number_format($return_total,2) }}
+                    </td>
+                </tr>
+
                 <tr>
                     <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                        {{ $grand_total }}
+                        {{ number_format($grand_total,2) }}
                     </td>
                 </tr>
                 <tr>
@@ -130,7 +165,7 @@
                         @php
                             $paid = $result->paid;
                         @endphp
-                        {{ $paid }}
+                        {{ number_format($paid,2) }}
                     </td>
                 </tr>
                 <tr>
@@ -140,7 +175,7 @@
                         @php
                             $balance = $grand_total - $paid;
                         @endphp
-                        {{ $balance }}
+                        {{ number_format($balance,2) }}
                     </td>
                 </tr>
 

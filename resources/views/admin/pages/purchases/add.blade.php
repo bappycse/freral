@@ -309,12 +309,12 @@
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="purchase_status">Purchase Status</label>
+                                        <label for="status">Purchase Status</label>
 
-                                        <select name="purchase_status" required="required"
+                                        <select name="status" required="required"
                                             class="form-control input-tip select">
-                                            <option value="2">Completed</option>
                                             <option value="1">Pending</option>
+                                            <option value="3">Completed</option>
                                         </select>
 
                                     </div>
