@@ -53,13 +53,10 @@
 
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="tostatus">Status</label>
-                                        <select name="status" id="tostatus" class="form-control input-tip select"
-                                            data-placeholder="Select Status" required="required" style="width: 100%;"
-                                            tabindex="-1" title="" data-original-title="Status" data-bv-field="status">
-                                            <option value="completed">Completed</option>
-                                            <option value="pending">Pending</option>
-                                            <option value="sent">Sent</option>
+                                        <label for="transfer_status">Status</label>
+                                        <select name="transfer_status" id="transfer_status" class="form-control">
+                                            <option value="2">Completed</option>
+                                            <option value="1">Pending</option>
                                         </select> <small class="help-block" data-bv-validator="notEmpty"
                                             data-bv-for="status" data-bv-result="NOT_VALIDATED">Please enter/select a
                                             value</small>
@@ -178,8 +175,8 @@
                                                 </thead>
                                                 <tbody class="ui-sortable">
                                                     @php
-                                                        //  $session_transfer_list = Session::get('session_transfer_list');
-                                                        //  print_r($session_transfer_list);
+                                                         $session_transfer_list = Session::get('session_transfer_list');
+                                                         print_r($session_transfer_list);
                                                         $total_qty = 0;
                                                     @endphp
 
@@ -195,13 +192,13 @@
                                                                 $sku = $session_transfer_list[$key]['sku'];
                                                                 $product_id = $session_transfer_list[$key]['product_id'];
                                                                 $warehouse_id = $session_transfer_list[$key]['warehouse_id'];
-                                                                $quantity = $session_transfer_list[$key]['quantity'];
-                                                                $transfer_quantity = $session_transfer_list[$key]['transfer_quantity'];
+                                                                $product_quantity = $session_transfer_list[$key]['product_quantity'];
+                                                                $unit_quantity = $session_transfer_list[$key]['unit_quantity'];
                                                                 
-                                                                if ($session_transfer_list[$key]['transfer_quantity'] > 0) {
-                                                                    $total_qty += $session_transfer_list[$key]['transfer_quantity'];
+                                                                if ($session_transfer_list[$key]['unit_quantity'] > 0) {
+                                                                    $total_qty += $session_transfer_list[$key]['unit_quantity'];
                                                                 } else {
-                                                                    $total_qty += $session_transfer_list[$key]['transfer_quantity'];
+                                                                    $total_qty += $session_transfer_list[$key]['unit_quantity'];
                                                                 }
                                                             @endphp
                                                             <tr>
@@ -214,14 +211,14 @@
                                                                     <input type="hidden" value="{{ $sku }}"
                                                                         name="sku[]">
                                                                 </th>
-                                                                <th class="text-center">{{ $quantity }}
-                                                                    <input type="hidden" value="{{ $quantity }}"
-                                                                        name="quantity">
+                                                                <th class="text-center">{{ $product_quantity }}
+                                                                    <input type="hidden" value="{{ $product_quantity }}"
+                                                                        name="product_quantity">
                                                                 </th>
                                                                 <th>
-                                                                    <input type="number" name="transfer_quantity"
-                                                                        value="{{ $transfer_quantity }}" min="0"
-                                                                        max="{{ $quantity }}"
+                                                                    <input type="number" name="unit_quantity"
+                                                                        value="{{ $unit_quantity }}" min="0"
+                                                                        max="{{ $product_quantity }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
@@ -248,7 +245,7 @@
 
                                                         <th>
                                                             <strong id="total_transfer_qty">{{ $total_qty }}</strong>
-                                                            <input type="hidden" name="total_quantity"
+                                                            <input type="hidden" name="total_transfer_quantity"
                                                                 id="transfer_total_qty" value="{{ $total_qty }}">
                                                         </th>
                                                         <th class="text-center"> <i class="fa fa-trash-o"
@@ -281,7 +278,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.transfer.details') }}" class="btn btn-danger" id="reset"
+                                        <a href="{{ route('admin.transfer.create') }}" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</a>
                                     </div>
                                 </div>
@@ -353,16 +350,16 @@
                         product_id: product_id,
                         warehouse_id: warehouse_id,
                         to_warehouse_id: to_warehouse_id,
-                        transfer_quantity: 1,
+                        unit_quantity: 1,
                         type: 1
                     },
                     success: function(response) {
-                        // cosole.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('ok');
                         } else {
                             $('#cart_quantity').val(1);
-                            var quantity = response.quantity;
+                            // var quantity = response.quantity;
 
                             var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
                             // alert(ckdup);
@@ -374,13 +371,20 @@
                                 // alert(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.name} <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></th>
+                                    <th>${response.name} 
+                                        <input type="hidden" id="checkDuplicate_${response.product_id}" 
+                                        value="${response.product_id}">
+                                    </th>
                                     <th class="text-center">${response.sku}</th>
                                     <th class="text-center">${response.quantity}</th>
-                                    <th><input type="number" name="quantity" id="quantity_${response.product_id}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" value="1" min="0" max="${response.quantity}"  class="form-control" ></th>
+                                    <th>
+                                        <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                        onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                        value="1" min="0" max="${response.quantity}"  class="form-control" >
+                                    </th>
                                     <th style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o"
-                                    onclick="delete_transfer_items(${response.product_id})"
+                                    <i class="fa fa-trash-o" onclick="delete_transfer_items(${response.product_id})"
                                     style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                     </th>
                                 </tr>`);
@@ -402,9 +406,9 @@
                 url: '{{ URL::route('admin.get_total_quantity') }}',
                 data: {},
                 success: function(result) {
-                    // alert(result.quantity);
-                    $("#total_transfer_qty").html(result.quantity);
-                    $("#transfer_total_qty").val(result.quantity);
+                    // alert(result.total_quantity);
+                    $("#total_transfer_qty").html(result.total_quantity);
+                    $("#transfer_total_qty").val(result.total_quantity);
 
                 },
                 dataType: 'json',
@@ -424,14 +428,14 @@
                 $("#quantity_" + id + "").val(min);
 
             }
-            var quantity = $("#quantity_" + id + "").val();
+            var unit_quantity = $("#quantity_" + id + "").val();
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.transfer.details') }}',
                 data: {
                     product_id: id,
                     warehouse_id: warehouse_id,
-                    transfer_quantity: quantity,
+                    unit_quantity: unit_quantity,
                     type: 2
                 },
                 success: function(result) {
@@ -488,16 +492,24 @@
                     product_id: id,
                 },
                 success: function(response) {
-                    console.log(response)
+                    // console.log(response)
                     $('.ui-sortable').html('');
                     var total_qty = 0;
                     $.each(response, function(key, value) {
 
                         $('.ui-sortable').prepend(`<tr>
-                            <th>${value.name} <input type="hidden" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></th>
+                            <th>${value.name} 
+                                <input type="hidden" id="checkDuplicate_${value.product_id}" 
+                                value="${value.product_id}">
+                            </th>
                             <th class="text-center">${value.sku}</th>
-                            <th class="text-center">${value.quantity}</th>
-                            <th><input type="number" name="quantity" id="quantity_${value.product_id}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" value="1" min="0" max="${value.transfer_quantity}"  class="form-control" ></th>
+                            <th class="text-center">${value.product_quantity}</th>
+                            <th>
+                                <input type="number" name="unit_quantity" id="quantity_${value.product_id}" 
+                                onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
+                                onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
+                                value="${value.unit_quantity}" min="0" max="${value.product_quantity}"  class="form-control" >
+                            </th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
                             onclick="delete_transfer_items(${value.product_id})"
@@ -505,7 +517,7 @@
                             </th>
                         </tr>`);
 
-                        total_qty = total_qty + value.transfer_quantity;
+                        total_qty = total_qty + parseInt(value.unit_quantity);
 
                     });
                     $("#total_transfer_qty").html(total_qty);

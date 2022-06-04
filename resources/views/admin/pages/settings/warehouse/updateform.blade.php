@@ -6,11 +6,11 @@
 
             <div class="md-form mb-4">
                 <label data-error="wrong" data-success="right" for="code">Code</label>
-                <input type="text" id="code" name="code" id="code" class="form-control validate" value="{{$warehouse->code}}" required>
+                <input type="text" id="code" name="code" id="code" class="form-control validate" value="{{$warehouse->code}}">
             </div>
             <div class="md-form mb-4">
                 <label data-error="wrong" data-success="right" for="name">Name</label>
-                <input type="text" name="name" id="name" class="form-control validate" value="{{$warehouse->name}}" required>
+                <input type="text" name="name" id="name" class="form-control validate" value="{{$warehouse->name}}">
             </div>
             <div class="md-form mb-4">
                 <label data-error="wrong" data-success="right" for="type">Price Group</label>

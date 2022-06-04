@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-   Trasnfer List
+    Trasnfer List
 @endsection
 @section('content')
     <div class="row">
@@ -68,6 +68,7 @@
                                         <th>Warehouse (From)</th>
                                         <th>Warehouse (To)</th>
                                         <th>Quantity</th>
+                                        <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
 
@@ -85,10 +86,10 @@
                                                 {{-- {{ $loop->iteration + $i }} --}}
                                                 {{ $loop->iteration }}
                                             </td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">{{ $transfer->date }}</td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">{{ $transfer->date }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
                                                 @php
                                                     $extrastr = $transfer->id;
                                                     if (strlen($transfer->id) < 6) {
@@ -97,16 +98,31 @@
                                                 @endphp
                                                 TRF-{{ date('Ymd', strtotime($transfer->date)) . '-' . $extrastr . $transfer->id }}
                                             </td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">{{ $transfer->reference_no }}</td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">{{ ucfirst($transfer->warehouse->name) }}</td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">{{ ucfirst($transfer->toWarehouse->name) }}</td>
-                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ $transfer->reference_no }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ ucfirst($transfer->warehouse->name) }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
+                                                {{ ucfirst($transfer->toWarehouse->name) }}</td>
+                                            <td class="text-center" onClick="transferDetails({{ $transfer->id }})"
+                                                data-toggle="modal" data-target="#modalDetails">
                                                 <div class="text-right">
                                                     {{ $transfer->quantity }}</div>
+                                            </td>
+                                            <td>
+                                                <div class="text-center">
+                                                    @if ($transfer->transfer_status == 1)
+                                                        <span
+                                                            class="row_status label label-info">{{ 'Pending' }}</span>
+                                                    @elseif($transfer->transfer_status == 2)
+                                                        <span
+                                                            class="row_status label label-success">{{ 'Complite' }}</span>
+                                                    @else
+                                                    @endif
+                                                </div>
                                             </td>
                                             <td class="">
                                                 <div class="text-center">
@@ -120,31 +136,48 @@
                                                                     href="{{ route('admin.transfer.show', $transfer->id) }}"><i
                                                                         class="fa fa-file-text-o"></i> Transfer Details</a>
                                                             </li>
-                                                            <li><a href="{{ route('admin.transfer.show', $transfer->id) }}"><i class="fa fa-edit"></i> Edit Transfer</a>
-                                                            </li>
+
+                                                            @if ($transfer->transfer_status != 0)
+                                                                <li><a
+                                                                        href="{{ route('admin.transfer.edit', $transfer->id) }}"><i
+                                                                            class="fa fa-edit"></i> Edit Transfer</a>
+                                                                </li>
+                                                            @endif
+
+                                                            @if ($transfer->transfer_status == 1)
+                                                                <li><a
+                                                                        href="{{ route('admin.transfer.change.status', $transfer->id) }}"><i
+                                                                            class="fa fa-check"></i>Complite</a></li>
+                                                            @endif
+                                                            @if ($transfer->transfer_status == 2)
+                                                                <li><a
+                                                                        href="{{ route('admin.transfer.change.status', $transfer->id) }}"><i
+                                                                            class="fa fa-circle-o-notch"></i>Pending</a>
+                                                                </li>
+                                                            @endif
+
                                                             <li><a href="#"><i class="fa fa-file-pdf-o"></i> Download as
                                                                     PDF</a></li>
                                                             <li><a href="#" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Transfer</a></li>
                                                             <li><a href="#"><i class="fa fa-print"></i> Print
                                                                     Barcodes</a></li>
-                                                            <li>
-                                                                <a href="#" class="tip" title=""
-                                                                    data-original-title="Delete Transfer" onclick="
-                                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                                    if(result){
-                                                                                    event.preventDefault();
-                                                                                    document.getElementById('delete-form-{{ $transfer->id }}').submit();
-                                                                                    }">
-                                                                    <i class="fa fa-trash-o"></i>Delete Transfer
-                                                                </a>
-                                                                <form method="POST" id="delete-form-{{ $transfer->id }}"
-                                                                    action="{{ route('admin.transfer.destroy', [$transfer->id]) }}">
-                                                                    @csrf
-                                                                    <input type="hidden" name="_method" value="DELETE">
-                                                                </form>
+                                                            @if ($transfer->transfer_status == 1)
+                                                                <li>
+                                                                    <a href="#" class="tip" title=""
+                                                                        data-original-title="Delete Transfer"
+                                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $transfer->id }}').submit(); }">
+                                                                        <i class="fa fa-trash-o"></i>Delete Transfer
+                                                                    </a>
+                                                                    <form method="POST"
+                                                                        id="delete-form-{{ $transfer->id }}"
+                                                                        action="{{ route('admin.transfer.destroy', [$transfer->id]) }}">
+                                                                        @csrf
+                                                                        <input type="hidden" name="_method" value="DELETE">
+                                                                    </form>
 
-                                                            </li>
+                                                                </li>
+                                                            @endif
                                                         </ul>
                                                     </div>
                                                 </div>
@@ -323,7 +356,7 @@
             </div> --}}
         </div>
     </div>
-    
+
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
@@ -353,7 +386,6 @@
     </div>
 @endsection
 @push('scripts')
-
     <script>
         function transferDetails(transferId) {
             // console.log(transferId);
