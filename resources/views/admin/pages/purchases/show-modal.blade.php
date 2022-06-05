@@ -99,7 +99,7 @@
                                 @php
                                     $grand_total += $item->total_cost;
                                 @endphp
-                                {{ number_format($item->quantity_received * $item->purchase_cost,2) }}
+                                {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
                             </td>
                         </tr>
                     @endif
@@ -146,7 +146,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px;">
-                        -{{ number_format($return_total,2) }}
+                        -{{ number_format($return_total, 2) }}
                     </td>
                 </tr>
 
@@ -155,7 +155,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                        {{ number_format($grand_total,2) }}
+                        {{ number_format($grand_total, 2) }}
                     </td>
                 </tr>
                 <tr>
@@ -165,7 +165,7 @@
                         @php
                             $paid = $result->paid;
                         @endphp
-                        {{ number_format($paid,2) }}
+                        {{ number_format($paid, 2) }}
                     </td>
                 </tr>
                 <tr>
@@ -175,7 +175,7 @@
                         @php
                             $balance = $grand_total - $paid;
                         @endphp
-                        {{ number_format($balance,2) }}
+                        {{ number_format($balance, 2) }}
                     </td>
                 </tr>
 
@@ -218,6 +218,7 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
+
             <div class="btn-group">
                 <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
                     data-original-title="Edit">
@@ -225,22 +226,20 @@
                     <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
-            <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title="<b>Delete Purchase</b>" rel="popover" onclick="
-                var result = confirm('Are you sure you want to delete this record?');
-                if(result){
-                event.preventDefault();
-                document.getElementById('delete-form-{{ $result->id }}').submit();
-                }">
-                    <i class="fa fa-trash-o"></i>
-                    <span class="hidden-sm hidden-xs">Delete</span>
-                </a>
-                <form method="POST" id="delete-form-{{ $result->id }}"
-                    action="{{ route('admin.purchase.destroy', [$result->id]) }}">
-                    {{ csrf_field() }}
-                    <input type="hidden" name="_method" value="DELETE">
-                </form>
-            </div>
+            @if ($result->status == 1)
+                <div class="btn-group">
+                    <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
+                        onclick="var result = confirm('Are you sure you want to delete this record?');if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }">
+                        <i class="fa fa-trash-o"></i>
+                        <span class="hidden-sm hidden-xs">Delete</span>
+                    </a>
+                    <form method="POST" id="delete-form-{{ $result->id }}"
+                        action="{{ route('admin.purchase.destroy', [$result->id]) }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
 

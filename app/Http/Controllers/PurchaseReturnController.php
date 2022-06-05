@@ -12,6 +12,7 @@ use App\Models\Warehouse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 
 class PurchaseReturnController extends Controller
@@ -57,6 +58,19 @@ class PurchaseReturnController extends Controller
         $billers = Auth::user();
 
         return view('admin.pages.purchase_return.add', compact('billers'));
+    }
+    public function add_purchase_return_by_single_product(Request $request)
+    {
+
+        $request->session()->forget('cart_purchase_list');
+        $request->session()->forget('purchase_warehouse_supplier');
+
+        $billers = Auth::user();
+
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+
+        return view('admin.pages.purchase_return.add_single_product', compact('warehouses', 'suppliers', 'billers'));
     }
 
     public function add_purchase_return_byId(Request $request, $id)
@@ -180,7 +194,7 @@ class PurchaseReturnController extends Controller
 
                 PurchaseItem::where('purchase_id', $item['purchase_id'])
                     ->where('product_id', $item['product_id'])
-                    ->increment('return_quantity',$item['quantity']);
+                    ->increment('return_quantity', $item['quantity']);
 
 
                 // return $quantity['old_qty'];
@@ -542,5 +556,69 @@ class PurchaseReturnController extends Controller
         }, 'warehouse'])->find($request->id);
         $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
         return response()->json(['html' => $view]);
+    }
+
+    public function returnProductstore(Request $request)
+    {
+
+        $total = $request->sub_total_amount;
+        $supplier_id = $request->supplier_id;
+        $supplier_id = $request->warehouse_id;
+
+        $products = Session::get('cart_purchase_list');
+        // return $products;
+        $purchase_items = [];
+        foreach ($products as $product) {
+            $product_item = [
+                'product_id' => $product['product_id'],
+                'warehouse_id' => $request->warehouse_id,
+                'supplier_id' => $request->supplier_id,
+                'purchase_date' => $request->purchase_date,
+                'purchase_cost' => $product['price'],
+                'expire_date' => $product['product_exp_date'],
+                'previous_average_cost' => $product['ave_cost_price'],
+                'quantity' => intval($product['quantity']),
+                'quantity_received' => intval($product['quantity']),
+                'total_cost' => ($product['price']) * $product['quantity'],
+                'status' => 1,
+            ];
+            array_push($purchase_items, $product_item);
+        }
+
+        // if ($request->hasfile('attachment')) {
+        //     $attachment = $request->file('attachment');
+        //     $folder = 'files';
+        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+        // }
+
+        $product_purchase = [
+            'supplier_id' => $request->supplier_id,
+            'warehouse_id' => $request->warehouse_id,
+            'biller_id' => Auth::user()->id,
+
+            'purchase_return_date' => $request->purchase_date,
+            'reference_no' => $request->reference_no,
+
+            'purchase_return_note' => $request->note,
+            'attachment' => 1,
+            'payment_term' => $request->payment_term,
+            'payment_gateway' => $request->payment_gateway,
+            'transaction_id' => $request->transaction_id,
+            'status' => $request->status ? $request->status : 1,
+            'total_qty' => $request->purchase_total_qty,
+            'total_amount' => $request->purchase_total_amount,
+            'created_by' => Auth::user()->id,
+
+            //'product_items' =>$purchase_items 
+
+        ];
+        $created_purchase = PurchaseReturn::create($product_purchase);
+        $created_purchase->purchase_return_item()->createMany($purchase_items);
+    
+        $request->session()->forget('cart_purchase_list');
+        $request->session()->forget('purchase_warehouse_supplier');
+
+
+        return redirect()->route('admin.purchase-return.index')->with('success', 'Purchase Return Successfully!!!');
     }
 }

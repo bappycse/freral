@@ -115,6 +115,12 @@
                                     class="fa fa-plus-circle"></i> <span class="text"> Add Purchase
                                     Return</span> </a>
                         </li>
+                        <li id="purchases_add"
+                            class="{{ request()->is('admin/purchase-return-single-product') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.add.purchase_return_by_single_product') }}"> <i
+                                    class="fa fa-plus-circle"></i> <span class="text"> Add Purchase
+                                   Product Return</span> </a>
+                        </li>
 
                     </ul>
                 </li>
