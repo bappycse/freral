@@ -238,7 +238,7 @@ class TransferController extends Controller
         $request->session()->forget('update_transfer_from_warehouse_id');
         $request->session()->forget('update_transfer_to_warehouse_id');
 
-        return redirect()->route('admin.transfer.index')->with('success', 'Transfer Added Successfully!!!');
+        return redirect()->route('admin.transfer.index')->with('success', 'Transfer Updates Successfully!!!');
     }
 
     public function destroy($id)
@@ -292,7 +292,7 @@ class TransferController extends Controller
         }
 
 
-        return redirect()->route('admin.transfer.index')->with('error', 'Transfer Deleted successfully!');
+        return redirect()->route('admin.transfer.index')->with('success', 'Transfer Status successfully!');
     }
 
     public function transfer_details(Request $request)
