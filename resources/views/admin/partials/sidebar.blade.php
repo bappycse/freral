@@ -199,6 +199,10 @@
                             <a class="submenu" href="{{ route('admin.returns.create') }}"> <i
                                     class="fa fa-plus-circle"></i><span class="text"> Add Return</span> </a>
                         </li>
+                        <li id="returns_add" class="{{ request()->is('admin/return-product') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.product.return') }}"> <i
+                                    class="fa fa-plus-circle"></i><span class="text"> Add Product Return</span> </a>
+                        </li>
                     </ul>
                 </li>
             @else
