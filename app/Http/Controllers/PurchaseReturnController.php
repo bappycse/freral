@@ -612,6 +612,13 @@ class PurchaseReturnController extends Controller
             //'product_items' =>$purchase_items 
 
         ];
+        
+        foreach ($purchase_items as $item) {
+            ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+        }
+
         $created_purchase = PurchaseReturn::create($product_purchase);
         $created_purchase->purchase_return_item()->createMany($purchase_items);
     

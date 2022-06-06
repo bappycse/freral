@@ -190,7 +190,7 @@
                 <li class="mm_returns">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i> <span class="text">
                             Returns </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/returns*') ? 'display: block' : 'display: none' }}">
+                    <ul style="{{ request()->is('admin/returns') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
                         <li id="returns_index" class="{{ request()->is('admin/returns') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.returns.index') }}"> <i
                                     class="fa fa-random"></i><span class="text"> List Returns</span> </a>
