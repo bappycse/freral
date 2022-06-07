@@ -20,7 +20,7 @@
                 onclick="window.print();">
                 <i class="fa fa-print"></i> Print </button>
             <div class="text-center" style="margin-bottom:20px;">
-                <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+                <img src="{{ @App::make('url')->to('/') . $transfer_details->warehouse->photo }}" alt="{{ $transfer_details->warehouse->name.' Photo' }}">
             </div>
             <div class="well well-sm">
                 <div class="row bold">

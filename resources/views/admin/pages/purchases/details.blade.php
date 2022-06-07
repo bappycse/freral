@@ -180,7 +180,7 @@
                                                     @php
                                                         $grand_total += $item->total_cost;
                                                     @endphp
-                                                    {{ number_format($item->quantity_received * $item->purchase_cost,2) }}
+                                                    {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -316,13 +316,20 @@
                                     <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                                 </a>
                             </div>
-                            <div class="btn-group">
-                                <a href="#" class="tip btn btn-danger bpo" title=""
-                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/purchases/delete/2586'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                                    data-html="true" data-placement="top" data-original-title="<b>Delete Purchase</b>">
-                                    <i class="fa fa-trash-o"></i> <span class="hidden-sm hidden-xs">Delete</span>
-                                </a>
-                            </div>
+                            @if ($purchase_details->status == 1)
+                                <div class="btn-group">
+                                    <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
+                                        onclick="var result = confirm('Are you sure you want to delete this record?');if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }">
+                                        <i class="fa fa-trash-o"></i>
+                                        <span class="hidden-sm hidden-xs">Delete</span>
+                                    </a>
+                                    <form method="POST" id="delete-form-{{ $purchase_details->id }}"
+                                        action="{{ route('admin.purchase.destroy', [$purchase_details->id]) }}">
+                                        {{ csrf_field() }}
+                                        <input type="hidden" name="_method" value="DELETE">
+                                    </form>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>

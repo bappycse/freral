@@ -54,6 +54,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
+                        @include('admin.alert_message')
                     <div class="">
                         <div id="" class="" role="">
                             <table id="example" cellpadding="0" cellspacing="0" border="0"
@@ -119,7 +120,7 @@
                                                             class="row_status label label-info">{{ 'Pending' }}</span>
                                                     @elseif($transfer->transfer_status == 2)
                                                         <span
-                                                            class="row_status label label-success">{{ 'Complite' }}</span>
+                                                            class="row_status label label-success">{{ 'Complete' }}</span>
                                                     @else
                                                     @endif
                                                 </div>
@@ -147,7 +148,7 @@
                                                             @if ($transfer->transfer_status == 1)
                                                                 <li><a
                                                                         href="{{ route('admin.transfer.change.status', $transfer->id) }}"><i
-                                                                            class="fa fa-check"></i>Complite</a></li>
+                                                                            class="fa fa-check"></i>Complete</a></li>
                                                             @endif
                                                             @if ($transfer->transfer_status == 2)
                                                                 <li><a
