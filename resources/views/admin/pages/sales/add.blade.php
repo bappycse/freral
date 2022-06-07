@@ -736,7 +736,8 @@
                         type: 1
                     },
                     success: function(response) {
-                        // alert(response.sale_price);
+                        console.log(response);
+                        //return false;
                         if (response) {
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
@@ -1015,7 +1016,8 @@
                     $("#gtotal").html(result.sale_amount);
 
 
-                    calculateTaxShippingDiscount();
+                    grandTotal();
+                    paidAmount();
 
                 },
                 dataType: 'json',
@@ -1064,6 +1066,7 @@
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
             $("#gtotal").html(grand_total);
+            // $("#gtotal").html(sub_total_amount);
             // console.log('shipping_charge ' + shipping_charge);
             // console.log('order_discount ' + order_discount);
 
@@ -1254,8 +1257,6 @@
                 event.preventDefault();
             }
         });
-    </script>
-
     </script>
 @endpush
 @push('select2_scripts')

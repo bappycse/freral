@@ -31,13 +31,18 @@
                     Status: {{ $result->status }}<br>
                     Payment Status: {{ $result->payment_status }}<br> </p>
             </div>
-            <div class="col-xs-7 text-right order_barcodes">
+            <div class="col-xs-7 pull-right text-right">
                 @php
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                 @endphp
-
-                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $result->id, $generator::TYPE_CODE_128) !!}
-                {!! QrCode::size(100)->generate(route('admin.purchase.show', $result->id)) !!}
+                <div class="row" style="display: flex; align-items: center;">
+                    <div class="col-xs-5">
+                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                    </div>
+                    <div class="col-xs-5">
+                        {!! QrCode::size(100)->generate(route('admin.purchase.show', $result->id)) !!}
+                    </div>
+                </div>
             </div>
             <div class="clearfix"></div>
         </div>
@@ -88,7 +93,7 @@
                             <td style="text-align:center; width:40px; vertical-align:middle;">
                                 {{ $loop->iteration }}</td>
                             <td style="vertical-align:middle;">
-                                {{ $item->product->name }}
+                                {{ $item->product->name }} - ({{ $item->product->sku }})
                             </td>
                             <td style="width: 120px; text-align:center; vertical-align:middle;">
                                 {{ $item->quantity_received }}
@@ -122,7 +127,7 @@
                             <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
                                 {{ $loop->iteration }}</td>
                             <td style="vertical-align:middle;background: #f0ad4e30">
-                                {{ $item->product->name }}
+                                {{ $item->product->name }}- ({{ $item->product->sku }})
 
                             </td>
                             <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">

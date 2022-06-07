@@ -17,20 +17,19 @@
             ORD-{{ date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id }}
 
         </div>
+        <div class="row" style="display: flex; align-items: center;">
+
+       
         <div class="col-xs-4">
             @php
                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
             @endphp
-           
-                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $return_details->id, $generator::TYPE_CODE_128) !!}
-            
-                
-            
+                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-'.$extrastr. $return_details->id, $generator::TYPE_CODE_128,1,50) !!}
         </div>
-        <div class="col-xs-4 pull-right text-right order_barcodes">
+        <div class="col-xs-4">
             {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
         </div>
-
+    </div>
         </div>
         <div class="clearfix"></div>
     </div>
@@ -86,7 +85,7 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                <td colspan="5" style="text-align:right; font-weight:bold;">Total: </td>
                 <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
                 <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
             </tr>

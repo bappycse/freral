@@ -5,13 +5,12 @@
 <div class="well well-sm">
     <div class="row bold">
         <div class="col-xs-4">Date: {{ $purchase_return_details->return_date }} <br>Reference:</div>
-        <div class="col-xs-6 pull-right text-right order_barcodes">
+        <div class="col-xs-6 pull-right text-right">
             @php
                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
             @endphp
-            <div class="row">
-                <div class="col-xs-5">{!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id, $generator::TYPE_CODE_128) !!}</div>
-                <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
+            <div class="row" style="display: flex; align-items: center;">
+                <div class="col-xs-5">{!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_return_details->created_at)) . '-' . $purchase_return_details->id, $generator::TYPE_CODE_128,1,50) !!}</div>
                 <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.purchase-return.show', $purchase_return_details->id)) !!}</div>
             </div>
         </div>
@@ -52,7 +51,7 @@
                 <tr>
                     <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                     <td style="text-align:left;">
-                        {{ $item->product->name }} - ({{ $item->product_sku }})
+                        {{ $item->product->name }} - ({{ $item->product->sku }})
                     </td>
                     <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
                     <td style="width: 100px; text-align:right; vertical-align:middle;">
