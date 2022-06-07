@@ -160,7 +160,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
-                                        <label class="table-label">Order Items</label>
+                                        <label class="table-label">Transfer Items</label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">

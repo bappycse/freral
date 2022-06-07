@@ -115,6 +115,12 @@
                                     class="fa fa-plus-circle"></i> <span class="text"> Add Purchase
                                     Return</span> </a>
                         </li>
+                        <li id="purchases_add"
+                            class="{{ request()->is('admin/purchase-return-single-product') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.add.purchase_return_by_single_product') }}"> <i
+                                    class="fa fa-plus-circle"></i> <span class="text"> Add Purchase
+                                   Product Return</span> </a>
+                        </li>
 
                     </ul>
                 </li>
@@ -184,7 +190,7 @@
                 <li class="mm_returns">
                     <a class="dropmenu" href="#"> <i class="fa fa-random"></i> <span class="text">
                             Returns </span> <span class="chevron closed"></span> </a>
-                    <ul style="{{ request()->is('admin/returns*') ? 'display: block' : 'display: none' }}">
+                    <ul style="{{ request()->is('admin/returns') || request()->is('admin/return-product') ? 'display: block' : 'display: none' }}">
                         <li id="returns_index" class="{{ request()->is('admin/returns') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.returns.index') }}"> <i
                                     class="fa fa-random"></i><span class="text"> List Returns</span> </a>
@@ -192,6 +198,10 @@
                         <li id="returns_add" class="{{ request()->is('admin/returns/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.returns.create') }}"> <i
                                     class="fa fa-plus-circle"></i><span class="text"> Add Return</span> </a>
+                        </li>
+                        <li id="returns_add" class="{{ request()->is('admin/return-product') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.product.return') }}"> <i
+                                    class="fa fa-plus-circle"></i><span class="text"> Add Product Return</span> </a>
                         </li>
                     </ul>
                 </li>

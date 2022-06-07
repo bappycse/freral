@@ -55,7 +55,7 @@ class SaleController extends Controller
     {
         // return $request->all();
         $total_qty = $request->quantity1;
-        $taxes_value =  $request->taxes_value;
+        $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
         $total = $request->sub_total_amount + $taxes_value + $request->shipping_charge;
         $order_discount = $request->order_discount;
         $shipping = $request->shipping_charge;

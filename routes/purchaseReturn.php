@@ -27,4 +27,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('add-purchase-return/{id}', [PurchaseReturnController::class, 'add_purchase_return_byId'])
         ->name('purchase-return.add.byId');
+
+    Route::get('purchase-return-single-product', [PurchaseReturnController::class, 'add_purchase_return_by_single_product'])
+        ->name('add.purchase_return_by_single_product');
+
+    Route::post('return-purchase-product-store', [PurchaseReturnController::class, 'returnProductstore'])
+        ->name('return_purchase_product_store');
 });
