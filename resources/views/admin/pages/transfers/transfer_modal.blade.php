@@ -16,9 +16,9 @@
                 }
                 $tId = 'TRF-' . date('Ymd', strtotime($result->date)) . '-' . $extrastr . $result->id;
             @endphp
-            <div class="row">
+            <div class="row" style="display: flex; align-items: center;">
 
-                <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128) !!}</div>
+                <div class="col-xs-5" >{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128,1,50) !!}</div>
                 <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
                 <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.transfer.show', $result->id)) !!}</div>
             </div>

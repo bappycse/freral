@@ -21,7 +21,8 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" alt="{{ $result->warehouse->name }}">
+        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+            alt="{{ $result->warehouse->name }}">
     </div>
     <div class="well well-sm">
         <div class="row bold">
@@ -34,13 +35,19 @@
                     Due Date: {{ $result->due_date }}
                 </p>
             </div>
-            <div class="col-xs-7 text-right order_barcodes">
+            <div class="col-xs-7">
                 @php
+                    
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                 @endphp
-
-                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $result->id, $generator::TYPE_CODE_128) !!}
-                {!! QrCode::size(100)->generate(route('admin.sales.view', $result->id)) !!}
+                <div class="row" style="display: flex; align-items: center;">
+                    <div class="col-xs-5">
+                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                    </div>
+                    <div class="col-xs-5">
+                        {!! QrCode::size(100)->generate(route('admin.sales.view', $result->id)) !!}
+                    </div>
+                </div>
             </div>
             <div class="clearfix"></div>
         </div>
@@ -173,7 +180,7 @@
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                         @php
-                            $total = ($sale_grand_total + $shipping + $tax) - $result->order_discount;
+                            $total = $sale_grand_total + $shipping + $tax - $result->order_discount;
                         @endphp
                         {{ $total }}
 

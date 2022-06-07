@@ -886,28 +886,28 @@
             });
         }
 
-        function paidAmount() {
-            var paid = parseInt($('#paid').val());
-            if ($('#paid').val().length === 0) {
-                paid = 0;
-            }
-            var total_amount = parseInt($('#gtotal').html());
-            var total_due = parseInt(total_amount - paid);
+        // function paidAmount() {
+        //     var paid = parseInt($('#paid').val());
+        //     if ($('#paid').val().length === 0) {
+        //         paid = 0;
+        //     }
+        //     var total_amount = parseInt($('#gtotal').html());
+        //     var total_due = parseInt(total_amount - paid);
 
-            if (paid <= total_amount) {
-                $("#due").val(total_due);
-            } else if (total_amount < paid) {
-                alert('Paid Amount More Than Total Amount');
-            } else {
-                $("#due").val(total_due);
-            }
+        //     if (paid <= total_amount) {
+        //         $("#due").val(total_due);
+        //     } else if (total_amount < paid) {
+        //         alert('Paid Amount More Than Total Amount');
+        //     } else {
+        //         $("#due").val(total_due);
+        //     }
 
-            if (paid == 0) {
-                $("#payment_status").html(`<option value="0">Due</option>`);
-            } else {
-                $("#payment_status").html(`<option value="2">Partial</option>`);
-            }
-        }
+        //     if (paid == 0) {
+        //         $("#payment_status").html(`<option value="0">Due</option>`);
+        //     } else {
+        //         $("#payment_status").html(`<option value="2">Partial</option>`);
+        //     }
+        // }
 
 
         function checkValue() {
@@ -949,7 +949,7 @@
             $("#tds").html(order_discount);
 
             grandTotal();
-            paidAmount();
+            // paidAmount();
 
         }
 

@@ -98,7 +98,7 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                            <td colspan="5" style="text-align:right; font-weight:bold;">Total: </td>
                             <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
                             <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
                         </tr>
