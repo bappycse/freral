@@ -316,7 +316,7 @@
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" id="taxes_id" class="form-control"
-                                            onChange="taxCalculation()">
+                                            onChange="calculateTaxShippingDiscount()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}"
@@ -355,8 +355,7 @@
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
                                         <input type="text" name="paid" value="{{ $product_orders->paid }}"
-                                            class="form-control input-tip" id="paid" onKeyup="paidAmount()">
-
+                                            class="form-control" id="paid" onKeyup="paidAmount()">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -382,12 +381,10 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <select name="payment_term" required="required"
-                                            class="form-control input-tip select">
-                                            <option value=""> ==== Select One ==== </option>
-                                            <option value="Cash on Delivery">Cash on Delivery</option>
-                                            <option value="Cash">Cash</option>
-                                            <option value="Online Payment">Online Payment</option>
+                                        <select name="payment_term" class="form-control input-tip select">
+                                            <option value="Cash on Delivery" {{ $product_orders == 'Cash on Delivery' ? 'selected' : '' }}>Cash on Delivery</option>
+                                            <option value="Cash" {{ $product_orders == 'Cash' ? 'selected' : '' }}>Cash</option>
+                                            <option value="Online Payment" {{ $product_orders == 'Online Payment' ? 'selected' : '' }}>Online Payment</option>
                                         </select>
 
                                     </div>
@@ -396,7 +393,7 @@
                                     <div class="form-group">
                                         <label for="order_status">Sale Status</label>
 
-                                        <select name="order_status" required="required"
+                                        <select name="order_status"
                                             class="form-control input-tip select">
                                             <option value="0" {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel</option>
                                             <option value="1" {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending</option>
@@ -413,11 +410,9 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="1" selected="selected">Pending</option>
-                                            <option value="2">Due</option>
-                                            <option value="3">Partial</option>
-                                            <option value="4">Paid</option>
+                                        <select name="payment_status" id="payment_status"
+                                            class="form-control input-tip select" required>
+                                            <option value="0">Due</option>
                                         </select>
 
                                     </div>
@@ -900,6 +895,7 @@
                     $("#gtotal").html(result.sale_amount);
 
                     calculateTaxShippingDiscount();
+                    paidAmount();
                 },
                 dataType: 'json',
                 maxResults: 10,
@@ -952,9 +948,9 @@
                 paid = 0;
             }
             var total_amount = parseInt($('#gtotal').html());
+            console.log(total_amount);
             var total_due = parseInt(total_amount - paid);
-            // alert(total_amount);
-            // alert("Total amount " + total_amount);
+
             if (paid <= total_amount) {
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
@@ -965,6 +961,8 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
+            } else if (total_due == 0) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }

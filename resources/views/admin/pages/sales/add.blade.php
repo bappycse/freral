@@ -391,7 +391,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="text" name="shipping_charge" value="0" class="form-control input-tip "
+                                        <input type="number" name="shipping_charge" value="0" class="form-control input-tip "
                                             id="shipping_charge" onKeyUp="calculateTaxShippingDiscount()"
                                             onclick="shippingNull()">
 
@@ -400,7 +400,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Order Discount</label>
-                                        <input type="text" name="order_discount" id="order_discount" value="0" min="0"
+                                        <input type="number" name="order_discount" id="order_discount" value="0" min="0"
                                             class="form-control" onKeyUp="calculateTaxShippingDiscount()"
                                             onclick="orderDiscountNull()">
 
@@ -410,15 +410,15 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="number" name="paid" value="" class="form-control input-tip" id="paid"
-                                            onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid" value="0" onclick="paid_null();"
+                                            class="form-control" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="number" name="due" id="due" value="" class="form-control" readonly>
+                                        <input type="number" name="due" id="due" value="{{ $pr }}" class="form-control" readonly>
 
                                     </div>
                                 </div>
@@ -464,11 +464,9 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="1" selected="selected">Pending</option>
-                                            <option value="2">Due</option>
-                                            <option value="3">Partial</option>
-                                            <option value="4">Paid</option>
+                                        <select name="payment_status" id="payment_status"
+                                            class="form-control input-tip select" required>
+                                            <option value="0">Due</option>
                                         </select>
 
                                     </div>
@@ -1032,6 +1030,7 @@
                 paid = 0;
             }
             var total_amount = parseInt($('#gtotal').html());
+            console.log(total_amount);
             var total_due = parseInt(total_amount - paid);
 
             if (paid <= total_amount) {
@@ -1044,6 +1043,8 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
+            } else if (total_due == 0) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }
@@ -1257,6 +1258,10 @@
                 event.preventDefault();
             }
         });
+
+        function paid_null() {
+            document.getElementById("paid").value = "";
+        }
     </script>
 @endpush
 @push('select2_scripts')

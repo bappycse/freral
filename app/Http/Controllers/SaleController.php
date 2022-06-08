@@ -165,6 +165,7 @@ class SaleController extends Controller
         $created_order = ProductOrder::create($product_order);
         $created_order->order_items()->createMany($product_items);
 
+        if ($request->paid > 0) {
         $customer_payment = [
             'customer_id' => $request->customer_id,
             'sales_id' => $created_order->id,
@@ -175,6 +176,7 @@ class SaleController extends Controller
             'status' => 1,
         ];
         CustomerPayment::create($customer_payment);
+    }
 
 
         foreach ($product_items as $item) {
@@ -955,24 +957,28 @@ class SaleController extends Controller
     }
     public function sales_payment(Request $request)
     {
-        // return $request->all();
-        $old_due_amount = $request->old_due_amount;
-        $amount = $request->amount;
-        $paid_amount = $request->paid_amount;
-        // $total_amount = $request->total_amount;
-        $present_due = $old_due_amount - $amount;
-        $present_paid = $paid_amount + $amount;
-        $payment_status = '';
+         // return $request->all();
+         $old_due_amount = $request->old_due_amount;
+         $amount = $request->amount;
+         $paid_amount = $request->paid_amount;
+         // $total_amount = $request->total_amount;
+         $present_due = $old_due_amount - $amount;
+         $present_paid = $paid_amount + $amount;
+         $payment_status = '';
 
         if ($request->total_amount == $present_paid) {
+            // Paid
             $payment_status = 1;
         } elseif ($request->total_amount == $present_due) {
+            // Due
             $payment_status = 0;
         } else {
+            // Partial
             $payment_status = 2;
         }
 
-        $purchase_payment = [
+
+       $purchase_payment = [
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,
