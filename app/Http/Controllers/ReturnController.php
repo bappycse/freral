@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\Product;
 use App\Models\ProductOrder;
+use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
 use Illuminate\Support\Str;
 use App\Models\ProductReturn;
@@ -64,6 +65,20 @@ class ReturnController extends Controller
 
         return view('admin.pages.returns.add', compact('billers'));
     }
+    public function return_product(Request $request)
+    {
+
+        $request->session()->forget('cart_product_list');
+        $request->session()->forget('order_warehouse_customer');
+
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $products = Product::orderBy('name', 'ASC')->get();
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+
+        return view('admin.pages.returns.add_return_product', compact('billers', 'warehouses', 'customers', 'products'));
+    }
 
 
     public function store(Request $request)
@@ -86,12 +101,12 @@ class ReturnController extends Controller
                     'brand_id' => $request->brand_id[$key],
                     'product_size_id' => $request->product_size_id[$key],
                     'product_color_id' => $request->product_color_id[$key],
-                    'cost_price' => $request->cost_price[$key],
+                    // 'cost_price' => $request->cost_price[$key],
                     'unit_price' => $request->unit_price[$key],
-                    'unit_discount' => $request->unit_discount[$key],
+                    // 'unit_discount' => $request->unit_discount[$key],
                     'price' => $request->price[$key],
                     'quantity' => $request->quantity[$key],
-                    'total_discount' => $request->total_discount[$key],
+                    // 'total_discount' => $request->total_discount[$key],
                     'total_amount' => $request->total_amount[$key],
                 ];
                 array_push($return_items, $return_item);
@@ -123,9 +138,107 @@ class ReturnController extends Controller
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
+
+            ProductOrderItem::where('product_id', $item['product_id'])
+                ->where('product_order_id', $product_return['order_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->decrement('quantity', $item['quantity']);
+
+            ProductOrderItem::where('product_id', $item['product_id'])
+                ->where('product_order_id', $product_return['order_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->decrement('total_amount', $item['total_amount']);
+
+            ProductOrderItem::where('product_id', $item['product_id'])
+                ->where('product_order_id', $product_return['order_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('return_quantity', $item['quantity']);
+
+            
         }
 
+        ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('total_qty', $product_return['total_qty']);
+
+        ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('total_amount', $product_return['total_amount']);
+
+
         $request->session()->forget('product_order_data');
+        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
+    }
+
+    public function store_return_product(Request $request)
+    {
+
+        $products = Session::get('cart_product_list');
+        // return $products;
+        $total_qty = 0;
+        $grand_total_amount = 0;
+
+        $product_return_items = [];
+        foreach ($products as $product) {
+            $product_item = [
+                'product_id' => $product['product_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
+                'customer_id' => $request->customer_id,
+                'brand_id' => $product['brand_id'],
+                'product_size_id' => $product['product_size_id'],
+                'product_color_id' => $product['product_color_id'],
+                'product_name' => $product['name'],
+                'product_sku' => $product['sku'],
+                'product_type' => $product['product_type'],
+                'cost_price' => $product['cost_price'],
+                'unit_price' => $product['price'],
+                // 'unit_discount' => $product['price'] - $product['offer_price'],
+                'price' => $product['offer_price'],
+                'quantity' => $product['sale_quantity'],
+                // 'total_discount' => $request->discounts,
+                // 'tax_rate_id' => $request->tax_rate_id,
+                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity']
+            ];
+            array_push($product_return_items, $product_item);
+
+            $grand_total_amount += ($product['price'] - $product['offer_price']) * $product['quantity'];
+            $total_qty += $product['sale_quantity'];
+        }
+
+        // if ($request->hasfile('attachment')) {
+        //     $attachment = $request->file('attachment');
+        //     $folder = 'files';
+        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+        // }
+
+        $product_return = [
+            'customer_id' => $request->customer_id,
+            'biller_id' => Auth::user()->id,
+            'warehouse_id' => $request->warehouse_id,
+            'total_qty' => $total_qty,
+            'total_amount' => $grand_total_amount,
+
+            'reference_no' => $request->reference_no,
+            'return_date' => $request->return_date,
+            'return_note' => $request->return_note,
+            'reson_for_cancellation' => $request->reson_for_cancellation,
+
+            // 'product_items' => $product_items
+
+
+        ];
+
+        $request->session()->forget('cart_product_list');
+        $request->session()->forget('order_warehouse_customer');
+
+        $created_order = ProductReturn::create($product_return);
+        $created_order->product_return_item()->createMany($product_return_items);
+
+        foreach ($product_return_items as $item) {
+            // return  $item['product_id'];
+            ProductPrice::where('product_id', $item['product_id'])
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->increment('quantity', $item['quantity']);
+        }
 
         return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
     }

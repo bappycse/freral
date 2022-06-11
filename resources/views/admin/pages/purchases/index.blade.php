@@ -199,7 +199,8 @@
                                             <strong>Phone: </strong> {{ $purchase->supplier->phone }} <br>
                                             <strong>Address: </strong> {{ $purchase->supplier->address }}
                                         </td>
-                                        <td class="">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-center">
                                                 @if ($purchase->status == 0)
                                                     <span class="row_status label label-danger">{{ 'Returned' }}</span>

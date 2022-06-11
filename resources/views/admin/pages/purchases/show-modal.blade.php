@@ -31,13 +31,18 @@
                     Status: {{ $result->status }}<br>
                     Payment Status: {{ $result->payment_status }}<br> </p>
             </div>
-            <div class="col-xs-7 text-right order_barcodes">
+            <div class="col-xs-7 pull-right text-right">
                 @php
                     $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                 @endphp
-
-                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $result->id, $generator::TYPE_CODE_128) !!}
-                {!! QrCode::size(100)->generate(route('admin.purchase.show', $result->id)) !!}
+                <div class="row" style="display: flex; align-items: center;">
+                    <div class="col-xs-5">
+                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                    </div>
+                    <div class="col-xs-5">
+                        {!! QrCode::size(100)->generate(route('admin.purchase.show', $result->id)) !!}
+                    </div>
+                </div>
             </div>
             <div class="clearfix"></div>
         </div>
@@ -88,7 +93,7 @@
                             <td style="text-align:center; width:40px; vertical-align:middle;">
                                 {{ $loop->iteration }}</td>
                             <td style="vertical-align:middle;">
-                                {{ $item->product->name }}
+                                {{ $item->product->name }} - ({{ $item->product->sku }})
                             </td>
                             <td style="width: 120px; text-align:center; vertical-align:middle;">
                                 {{ $item->quantity_received }}
@@ -99,7 +104,7 @@
                                 @php
                                     $grand_total += $item->total_cost;
                                 @endphp
-                                {{ number_format($item->quantity_received * $item->purchase_cost,2) }}
+                                {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
                             </td>
                         </tr>
                     @endif
@@ -122,7 +127,7 @@
                             <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
                                 {{ $loop->iteration }}</td>
                             <td style="vertical-align:middle;background: #f0ad4e30">
-                                {{ $item->product->name }}
+                                {{ $item->product->name }}- ({{ $item->product->sku }})
 
                             </td>
                             <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
@@ -146,7 +151,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px;">
-                        -{{ number_format($return_total,2) }}
+                        -{{ number_format($return_total, 2) }}
                     </td>
                 </tr>
 
@@ -155,7 +160,7 @@
                         (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
-                        {{ number_format($grand_total,2) }}
+                        {{ number_format($grand_total, 2) }}
                     </td>
                 </tr>
                 <tr>
@@ -165,7 +170,7 @@
                         @php
                             $paid = $result->paid;
                         @endphp
-                        {{ number_format($paid,2) }}
+                        {{ number_format($paid, 2) }}
                     </td>
                 </tr>
                 <tr>
@@ -175,7 +180,7 @@
                         @php
                             $balance = $grand_total - $paid;
                         @endphp
-                        {{ number_format($balance,2) }}
+                        {{ number_format($balance, 2) }}
                     </td>
                 </tr>
 
@@ -218,6 +223,7 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
+
             <div class="btn-group">
                 <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
                     data-original-title="Edit">
@@ -225,22 +231,20 @@
                     <span class="hidden-sm hidden-xs">Edit</span>
                 </a>
             </div>
-            <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title="<b>Delete Purchase</b>" rel="popover" onclick="
-                var result = confirm('Are you sure you want to delete this record?');
-                if(result){
-                event.preventDefault();
-                document.getElementById('delete-form-{{ $result->id }}').submit();
-                }">
-                    <i class="fa fa-trash-o"></i>
-                    <span class="hidden-sm hidden-xs">Delete</span>
-                </a>
-                <form method="POST" id="delete-form-{{ $result->id }}"
-                    action="{{ route('admin.purchase.destroy', [$result->id]) }}">
-                    {{ csrf_field() }}
-                    <input type="hidden" name="_method" value="DELETE">
-                </form>
-            </div>
+            @if ($result->status == 1)
+                <div class="btn-group">
+                    <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
+                        onclick="var result = confirm('Are you sure you want to delete this record?');if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }">
+                        <i class="fa fa-trash-o"></i>
+                        <span class="hidden-sm hidden-xs">Delete</span>
+                    </a>
+                    <form method="POST" id="delete-form-{{ $result->id }}"
+                        action="{{ route('admin.purchase.destroy', [$result->id]) }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
 

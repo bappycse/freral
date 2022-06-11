@@ -12,10 +12,6 @@
             <input type="hidden" name="product_color_id[]" value="{{ $item['product_color_id'] }}">
         </th>
         <th class="text-center">
-            {{ $item['cost_price'] }}
-            <input type="hidden" name="cost_price[]" value="{{ $item['cost_price'] }}">
-        </th>
-        <th class="text-center">
             {{ $item['unit_price'] }}
             <input type="hidden" name="unit_price[]" value="{{ $item['unit_price'] }}">
         </th>
@@ -24,12 +20,12 @@
             {{ $item['price'] }}
             <input type="hidden" name="price[]" id="price_{{ $item['product_id'] }}" value="{{ $item['price'] }}">
         </th>
-        <th class="text-center">
-            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" onClick="count_return_total({{ $item['product_id'] }})"  value="{{ $item['quantity'] }}" min="1" max="" 
+        <th>
+            <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" onKeyup="count_return_total({{ $item['product_id'] }})" onChange="count_return_total({{ $item['product_id'] }})"  value="{{ $item['quantity'] }}" min="1" max="" 
                 class="form-control">
         </th>
-        <th class="text-center"  id="subTotal_{{ $item['product_id'] }}">
-            {{ $item['total_amount'] }}
+        <th class="text-right"  id="subTotal_{{ $item['product_id'] }}">
+            {{ number_format($item['total_amount'],2) }}
             <input type="hidden" class="subTotal" name="total_amount[]" id="total_amount_{{ $item['product_id'] }}" value="{{ $item['total_amount'] }}">
         </th>
         <th style="width: 30px !important; text-align: center;">
