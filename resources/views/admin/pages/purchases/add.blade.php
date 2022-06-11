@@ -532,7 +532,7 @@
                 } else {
                     $.ajax({
                         type: "get",
-                        url: '{{ URL::route('admin.product.search_product') }}',
+                        url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
                         data: {
                             term: request.term
                         },
@@ -574,8 +574,8 @@
                     },
                     success: function(response) {
                         // alert(response);
-                        if (response == 0) {
-                            alert('Error Corrued');
+                        if (response.data == 0) {
+                                alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             var price = response.cost_price;

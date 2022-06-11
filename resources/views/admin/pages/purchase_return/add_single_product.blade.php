@@ -23,8 +23,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.return_purchase_product_store') }}" enctype="multipart/form-data" method="post"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.return_purchase_product_store') }}" enctype="multipart/form-data"
+                        method="post" onSubmit="return checkValue()">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
@@ -285,8 +285,8 @@
                                                         <th class="text-right"></th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
-                                                                value="{{ $qty }}">
+                                                            <input type="hidden" id="purchase_total_qty"
+                                                                name="purchase_total_qty" value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_price"> {{ $pr }}
@@ -391,7 +391,7 @@
                 var supplier_id = $('#supplier_id').val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    url: '{{ URL::route('admin.purchase_product_return_details') }}',
                     data: {
                         product_id: product_id,
                         warehouse_id: warehouse_id,
@@ -401,8 +401,8 @@
                     },
                     success: function(response) {
                         // alert(response);
-                        if (response == 0) {
-                            alert('Error Corrued');
+                        if (response.data == 0) {
+                            alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             var price = response.cost_price;

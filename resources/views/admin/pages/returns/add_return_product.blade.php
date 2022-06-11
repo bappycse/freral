@@ -569,7 +569,7 @@
                 // console.log(titems);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    url: '{{ URL::route('admin.search_order_item_details') }}',
                     data: {
                         id: product_id,
                         warehouse_id: warehouse_id,
@@ -579,7 +579,9 @@
                     },
                     success: function(response) {
                         // alert(response.sale_price);
-                        if (response) {
+                        if (response.data == 0) {
+                                alert(response.msg);
+                        }else{
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -632,9 +634,7 @@
                                 sales_get_total_amount_quantity();
                             }
 
-                        } else {
-                            alert('product not response!');
-                        }
+                        } 
                         sales_get_total_amount_quantity();
                     },
                     dataType: 'json',
