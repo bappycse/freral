@@ -434,7 +434,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="payment_term">Payment Term</label>
+                                        <label for="payment_term">Payment Term *</label>
                                         <select name="payment_term" required="required"
                                             class="form-control input-tip">
                                             <option value=""> ==== Select One ==== </option>

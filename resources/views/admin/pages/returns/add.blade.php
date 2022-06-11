@@ -136,7 +136,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="4">Total</th>
+                                                        <th colspan="3">Total</th>
                                                         <th class="text-right">
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"

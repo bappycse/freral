@@ -187,9 +187,18 @@ class ReturnController extends Controller
         ProductOrder::where('id', $product_return['order_id'])
             ->decrement('total_amount', $product_return['total_amount']);
 
+        ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('sub_total', $product_return['total_amount']);
+
+        ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('grand_total', $product_return['total_amount']);
+
+        ProductOrder::where('id', $product_return['order_id'])
+            ->decrement('due', $product_return['total_amount']);
+
 
         $request->session()->forget('product_order_data');
-        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
+        return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
     }
 
     public function store_return_product(Request $request)
@@ -368,6 +377,7 @@ class ReturnController extends Controller
                     "unit_discount" => $item->unit_discount,
                     "price" => $item->price,
                     "quantity" => $item->quantity,
+                    "old_quantity" => $item->quantity,
                     "total_discount" => $item->total_discount,
                     "total_amount" => $item->total_amount,
                 );
@@ -388,6 +398,7 @@ class ReturnController extends Controller
             $view = view('admin.pages.returns.return-list', compact('order_details'))->render();
             return response()->json(['html' => $view, 'data' => $data]);
         } else {
+            $request->session()->forget('product_order_data');
             return 'Order Not Found!!!';
         }
     }
@@ -400,6 +411,10 @@ class ReturnController extends Controller
         $order_details =  $request->session()->get('product_order_data');
         $cart_return_lists = [];
         foreach ($order_details as $key => $returnItem) {
+            
+            $oldPrOrdItem = ProductOrderItem::where('product_order_id',$returnItem['product_order_id'])
+            ->where('product_id',$returnItem['product_id'])->first();
+
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['price'];
                 $cart_return_list = array(
@@ -421,6 +436,7 @@ class ReturnController extends Controller
                     "unit_discount" => $returnItem['unit_discount'],
                     "price" => $returnItem['price'],
                     "quantity" => $quantity,
+                    "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['unit_discount'] * $quantity,
                     "total_amount" => $return_total_amount,
                 );
@@ -444,6 +460,7 @@ class ReturnController extends Controller
                     "unit_discount" => $returnItem['unit_discount'],
                     "price" => $returnItem['price'],
                     "quantity" => $returnItem['quantity'],
+                    "old_quantity" => $oldPrOrdItem->quantity,
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
                 );
