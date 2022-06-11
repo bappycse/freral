@@ -65,7 +65,7 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <select name="warehouse_id" id="warehouse_id" required="required"
-                                                        class="form-control input-tip select">
+                                                        class="form-control input-tip">
                                                         @if (Session::has('order_warehouse_customer'))
                                                             @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                 @php
@@ -97,7 +97,7 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <select name="customer_id" id="customer_id"
-                                                            onchange="getCustomer();" class="form-control select">
+                                                            onchange="getCustomer();" class="form-control">
                                                             @if (Session::has('order_warehouse_customer'))
                                                                 @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                     @php
@@ -372,7 +372,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
-                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip select"
+                                        <select name="taxes_id" id="taxes_id" class="form-control input-tip"
                                             onChange="calculateTaxShippingDiscount()">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
@@ -422,24 +422,21 @@
 
                                     </div>
                                 </div>
-
-                                <div class="col-md-4">
+                                <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="attachment">Attach Document</label>
-                                        <span class="file-input file-input-new">
-                                            <input type="file" data-browse-label="Browse ..." name="attachment"
-                                                data-show-upload="false" data-show-preview="false"
-                                                class="form-control file">
-                                        </span>
+                                        <label for="payment_status">Payment Status</label>
+                                        <select name="payment_status" id="payment_status"
+                                            class="form-control input-tip" required>
+                                            <option value="0">Due</option>
+                                        </select>
+
                                     </div>
-
                                 </div>
-
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
                                         <select name="payment_term" required="required"
-                                            class="form-control input-tip select">
+                                            class="form-control input-tip">
                                             <option value=""> ==== Select One ==== </option>
                                             <option value="Cash on Delivery">Cash on Delivery</option>
                                             <option value="Cash">Cash</option>
@@ -453,22 +450,21 @@
                                         <label for="order_status">Sale Status</label>
 
                                         <select name="order_status" required="required"
-                                            class="form-control input-tip select">
+                                            class="form-control input-tip">
                                             <option value="1">Pending</option>
                                             <option value="5">Delivered</option>
                                         </select>
 
                                     </div>
                                 </div>
-
-                                <div class="col-sm-4">
+                                <div class="col-md-4">
                                     <div class="form-group">
-                                        <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control input-tip select" required>
-                                            <option value="0">Due</option>
-                                        </select>
-
+                                        <label for="attachment">Attach Document</label>
+                                        <span class="file-input file-input-new">
+                                            <input type="file" data-browse-label="Browse ..." name="attachment"
+                                                data-show-upload="false" data-show-preview="false"
+                                                class="form-control file">
+                                        </span>
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
@@ -674,7 +670,7 @@
 
 @push('scripts')
     <script>
-        $("#customer_id").select2();
+        //$("#customer_id").select2();
 
         $("#add_item").autocomplete({
 
@@ -1030,7 +1026,7 @@
                 paid = 0;
             }
             var total_amount = parseInt($('#gtotal').html());
-            console.log(total_amount);
+            // console.log(total_amount);
             var total_due = parseInt(total_amount - paid);
 
             if (paid <= total_amount) {
@@ -1043,6 +1039,8 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
+            } else if (paid > total_due) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
             } else if (total_due == 0) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
@@ -1074,7 +1072,12 @@
         }
 
         function calculateTaxShippingDiscount() {
-            var tax_rate = parseInt($("#taxes_id option:selected").text());
+            var tax = $("#taxes_id option:selected").text();
+            if (tax == "No Tax") {
+                tax_rate = parseInt(0);
+            } else {
+                tax_rate = parseInt(tax);
+            }
             // console.log(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
             // console.log(sale_amount);

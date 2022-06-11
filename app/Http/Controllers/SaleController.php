@@ -87,6 +87,7 @@ class SaleController extends Controller
                 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
                 'quantity' => $product['sale_quantity'],
+                'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),

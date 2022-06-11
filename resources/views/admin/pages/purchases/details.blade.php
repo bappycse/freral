@@ -163,26 +163,28 @@
                                             $grand_total = null;
                                         @endphp
                                         @foreach ($purchase_details->purchase_items as $item)
-                                            <tr>
-                                                <td style="text-align:center; width:40px; vertical-align:middle;">
-                                                    {{ $loop->iteration }}</td>
-                                                <td style="vertical-align:middle;">
-                                                    {{ $item->product->name }}
+                                            @if ($item->status != 0)
+                                                <tr>
+                                                    <td style="text-align:center; width:40px; vertical-align:middle;">
+                                                        {{ $loop->iteration }}</td>
+                                                    <td style="vertical-align:middle;">
+                                                        {{ $item->product->name }}
 
-                                                </td>
-                                                <td>{{ $item->product->brand->brand_name }}</td>
-                                                <td style="width: 120px; text-align:center; vertical-align:middle;">
-                                                    {{ $item->quantity_received }}
-                                                </td>
-                                                <td style="text-align:right; width:120px; padding-right:10px;">
-                                                    {{ $item->purchase_cost }} </td>
-                                                <td style="text-align:right; width:120px; padding-right:10px;">
-                                                    @php
-                                                        $grand_total += $item->total_cost;
-                                                    @endphp
-                                                    {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
-                                                </td>
-                                            </tr>
+                                                    </td>
+                                                    <td>{{ $item->product->brand->brand_name }}</td>
+                                                    <td style="width: 120px; text-align:center; vertical-align:middle;">
+                                                        {{ $item->quantity_received }}
+                                                    </td>
+                                                    <td style="text-align:right; width:120px; padding-right:10px;">
+                                                        {{ $item->purchase_cost }} </td>
+                                                    <td style="text-align:right; width:120px; padding-right:10px;">
+                                                        @php
+                                                            $grand_total += $item->total_cost;
+                                                        @endphp
+                                                        {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
+                                                    </td>
+                                                </tr>
+                                            @endif
                                         @endforeach
                                         @if (!empty($purchase_return))
                                             <tr style="background: #f0ad4e30">
