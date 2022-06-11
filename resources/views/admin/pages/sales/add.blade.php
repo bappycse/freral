@@ -391,9 +391,9 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
-                                        <input type="number" name="shipping_charge" value="0" class="form-control input-tip "
-                                            id="shipping_charge" onKeyUp="calculateTaxShippingDiscount()"
-                                            onclick="shippingNull()">
+                                        <input type="number" name="shipping_charge" value="0"
+                                            class="form-control input-tip " id="shipping_charge"
+                                            onKeyUp="calculateTaxShippingDiscount()" onclick="shippingNull()">
 
                                     </div>
                                 </div>
@@ -418,15 +418,16 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="number" name="due" id="due" value="{{ $pr }}" class="form-control" readonly>
+                                        <input type="number" name="due" id="due" value="{{ $pr }}"
+                                            class="form-control" readonly>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control input-tip" required>
+                                        <select name="payment_status" id="payment_status" class="form-control input-tip"
+                                            required>
                                             <option value="0">Due</option>
                                         </select>
 
@@ -434,9 +435,8 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="payment_term">Payment Term</label>
-                                        <select name="payment_term" required="required"
-                                            class="form-control input-tip">
+                                        <label for="payment_term">Payment Term *</label>
+                                        <select name="payment_term" required="required" class="form-control input-tip">
                                             <option value=""> ==== Select One ==== </option>
                                             <option value="Cash on Delivery">Cash on Delivery</option>
                                             <option value="Cash">Cash</option>
@@ -449,8 +449,7 @@
                                     <div class="form-group">
                                         <label for="order_status">Sale Status</label>
 
-                                        <select name="order_status" required="required"
-                                            class="form-control input-tip">
+                                        <select name="order_status" required="required" class="form-control input-tip">
                                             <option value="1">Pending</option>
                                             <option value="5">Delivered</option>
                                         </select>
@@ -730,9 +729,10 @@
                         type: 1
                     },
                     success: function(response) {
-                        console.log(response);
-                        //return false;
-                        if (response) {
+                        // console.log(response);
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -785,8 +785,6 @@
                                 sales_get_total_amount_quantity();
                             }
 
-                        } else {
-                            alert('product not response!');
                         }
                         sales_get_total_amount_quantity();
                     },

@@ -324,8 +324,8 @@
                     },
                     success: function(response) {
                         // cosole.log(response);
-                        if (response == 0) {
-                            alert('ok');
+                        if (response.data == 0) {
+                                alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             // var quantity = response.quantity;

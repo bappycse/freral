@@ -328,7 +328,7 @@
                                                         </th>
                                                         
                                                         <th class="text-right">
-                                                            <strong id="total_sales_price">{{ $s_total }}</strong>
+                                                            <strong id="total_sales_price">{{ number_format($s_total) }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -569,7 +569,7 @@
                 // console.log(titems);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    url: '{{ URL::route('admin.search_order_item_details') }}',
                     data: {
                         id: product_id,
                         warehouse_id: warehouse_id,
@@ -579,7 +579,9 @@
                     },
                     success: function(response) {
                         // alert(response.sale_price);
-                        if (response) {
+                        if (response.data == 0) {
+                                alert(response.msg);
+                        }else{
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -632,9 +634,7 @@
                                 sales_get_total_amount_quantity();
                             }
 
-                        } else {
-                            alert('product not response!');
-                        }
+                        } 
                         sales_get_total_amount_quantity();
                     },
                     dataType: 'json',
@@ -704,7 +704,7 @@
                             total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
                         });
                         $("#total_sales_qty").html(total_qty);
-                        $("#total_sales_price").html(total_sales_price);
+                        $("#total_sales_price").html(parseFloat(total_sales_price).toFixed(2));
                         sales_get_total_amount_quantity();
                     }
                 },
@@ -840,7 +840,7 @@
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
                     // alert(result.sale_amount);
-                    $("#total_sales_price").html(result.sale_amount);
+                    $("#total_sales_price").html(parseFloat(result.sale_amount).toFixed(2));
                     $("#sub_total_amount").val(result.sale_amount);
 
                     // $("#total_price").val(result.unit_price);

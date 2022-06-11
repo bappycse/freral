@@ -266,6 +266,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])
     ->name('product.total_return_delete');
 
+    Route::get('get-return-order-item', [ReturnController::class, 'search_order_item_details'])
+    ->name('search_order_item_details');
+
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 
