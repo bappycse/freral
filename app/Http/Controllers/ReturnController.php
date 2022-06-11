@@ -154,7 +154,6 @@ class ReturnController extends Controller
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('return_quantity', $item['quantity']);
 
-            
         }
 
         ProductOrder::where('id', $product_return['order_id'])
