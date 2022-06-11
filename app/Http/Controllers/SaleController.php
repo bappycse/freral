@@ -84,14 +84,14 @@ class SaleController extends Controller
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
-                'unit_discount' => $product['price'] - $product['offer_price'],
+                // 'unit_discount' => $product['price'] - $product['offer_price'],
                 'price' => $product['offer_price'],
                 'quantity' => $product['sale_quantity'],
                 'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
+                'total_amount' =>$product['sale_price'] * $product['sale_quantity'],
                 'product_type' => $product['product_type'],
 
                 'customer_id' => intval($product['customer_id']),
@@ -598,7 +598,7 @@ class SaleController extends Controller
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->taxes_id,
                 // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['sale_price']) * $product['quantity'],
+                'total_amount' => $product['sale_price'] * $product['sale_quantity'],
 
                 'customer_id' => intval($product['customer_id']),
             ];

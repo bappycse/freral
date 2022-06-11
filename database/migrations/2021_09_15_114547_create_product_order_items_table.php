@@ -42,7 +42,7 @@ class CreateProductOrderItemsTable extends Migration
             $table->decimal('taxes_value')->default(0);
             $table->decimal('total_amount')->default(0);
             
-            $table->tinyInteger('status')->default(1)->comment('Cancel=0, Pending=1, Confirm=2, Hold=3, Shipped=4, Delivered=5');
+            $table->tinyInteger('status')->default(1)->comment('Cancel=0, Pending=1, Partial=2');
             $table->timestamps();
             $table->softDeletes();
         });
