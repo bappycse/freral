@@ -135,6 +135,10 @@ class ReturnController extends Controller
 
         foreach ($return_items as $item) {
             // return  $item['product_id'];
+            $ord_item = ProductOrderItem::where('product_id', $item['product_id'])
+                ->where('product_order_id', $product_return['order_id'])
+                ->where('warehouse_id', $item['warehouse_id'])->first();
+
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('quantity', $item['quantity']);
@@ -154,6 +158,27 @@ class ReturnController extends Controller
                 ->where('warehouse_id', $item['warehouse_id'])
                 ->increment('return_quantity', $item['quantity']);
 
+            if ($ord_item->sale_quantity == $item['quantity']) {
+                ProductOrderItem::where('product_order_id', $product_return['order_id'])
+                    ->where('product_id', $item['product_id'])
+                    ->update(array('status' => 0));
+            }
+            if($ord_item->sale_quantity > $item['quantity']) {
+                ProductOrderItem::where('product_order_id', $product_return['order_id'])
+                ->where('product_id', $item['product_id'])
+                ->update(array('status' => 2));
+            }
+
+        }
+
+        $ord = ProductOrder::find($product_return['order_id']);
+        if ($ord->total_qty == $product_return['total_qty']) {
+            ProductOrder::where('id', $product_return['order_id'])
+                ->update(array('order_status' => 0));
+        }
+        if ($ord->total_qty > $product_return['total_qty']) {
+            ProductOrder::where('id', $product_return['order_id'])
+                ->update(array('order_status' => 6));
         }
 
         ProductOrder::where('id', $product_return['order_id'])
