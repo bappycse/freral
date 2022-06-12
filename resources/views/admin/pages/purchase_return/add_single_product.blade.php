@@ -1,13 +1,13 @@
 @extends('admin.layouts.master')
 @section('title')
-    Add Purchase
+    Add Purchase Product Return
 @endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li class="active">Add Purchase</li>
+                <li class="active">Add Purchase Product Return</li>
                 <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                         15:11 )</span> </li>
             </ul>
@@ -15,7 +15,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Purchase</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Purchase Product Return</h2>
         </div>
         <div class="box-content">
             <div class="row">
@@ -283,7 +283,7 @@
                                                         <th class="text-center"><input type="hidden" name="total_price"
                                                                 value="{{ $pr }}"></th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right">
+                                                        <th>
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" id="purchase_total_qty"
                                                                 name="purchase_total_qty" value="{{ $qty }}">
