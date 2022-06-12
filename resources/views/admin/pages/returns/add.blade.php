@@ -120,7 +120,6 @@
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Name,SKU)</th>
-                                                        <th>Cost Price</th>
                                                         <th>Unit Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
@@ -161,11 +160,7 @@
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -193,10 +188,7 @@
 
                                             </div>
                                         </div>
-
-
                                     </div>
-
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">

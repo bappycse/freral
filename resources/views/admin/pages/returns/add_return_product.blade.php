@@ -195,8 +195,6 @@
                                                         <th>Unit Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
-                                                        {{-- <th>Discount</th>
-                                                        <th>Product Tax</th> --}}
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
@@ -290,18 +288,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </td>
-                                                                {{-- <td class=" text-right"
-                                                                    id="discount_{{ $product_id }}">{{ $discount }}
-                                                                    <input type="hidden" name="discount"
-                                                                        value="{{ $discount }}">
-                                                                </td>
-                                                                <td class=" text-right" id="tax_{{ $product_id }}">
-                                                                    {{ $tax_value }}({{ $product_tax_rate }})
-                                                                    <input type="hidden" name="tax_value"
-                                                                        value=" {{ $tax_value }}">
-                                                                    <input type="hidden" name="product_tax_rate"
-                                                                        value=" {{ $product_tax_rate }}">
-                                                                </td> --}}
+                                                                
                                                                 <td class="text-right"
                                                                     id="subTotal_{{ $product_id }}">
                                                                     {{ $sub_total }}
@@ -339,14 +326,7 @@
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
-                                                        {{-- <th class="text-right">
-                                                            <strong id="discounts">{{ $disc }}</strong>
-                                                            <input type="hidden" name="discounts" id="discounts_amount"
-                                                                value="{{ $disc }}">
-                                                        </th> --}}
-                                                        {{-- <th class="text-right">
-                                                            <input type="hidden" name="tax_s" value="{{ $total_tax }}">
-                                                        </th> --}}
+                                                        
                                                         <th class="text-right">
                                                             <strong id="total_sales_price">{{ $s_total }}</strong>
                                                             <input type="hidden" name="sub_total_amount"

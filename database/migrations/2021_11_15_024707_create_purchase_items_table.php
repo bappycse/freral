@@ -22,14 +22,14 @@ class CreatePurchaseItemsTable extends Migration
 
             $table->decimal('previous_average_cost')->nullable();
             $table->decimal('purchase_cost')->nullable();
-            $table->decimal('quantity')->nullable();
-            $table->decimal('quantity_received')->nullable();
-            $table->decimal('return_quantity')->nullable();
+            $table->decimal('quantity')->default(0);
+            $table->decimal('quantity_received')->default(0);
+            $table->decimal('return_quantity')->default(0);
 
             $table->date('expire_date')->nullable();
             $table->date('purchase_date')->nullable();
 
-            $table->decimal('total_cost')->nullable();
+            $table->decimal('total_cost')->default(0);
             $table->string('supplier_part_no')->nullable();
             $table->tinyInteger('status')->default(1)->comment('Return=0, Pending=1, Partial=2, Recived=3');
             $table->integer('created_by')->nullable();

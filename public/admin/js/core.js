@@ -319,7 +319,7 @@ jQuery(document).ready(function (e) {
 
 $(document).ready(function () {
     cssStyle();
-    $('select, .select').not('.skip').select2({ minimumResultsForSearch: 7 });
+    $('.select').not('.skip').select2({ minimumResultsForSearch: 7 });
     $('#customer, #rcustomer, .ssr-customer').select2({
         minimumInputLength: 1,
         ajax: {
