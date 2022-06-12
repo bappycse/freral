@@ -61,9 +61,8 @@ class PurchaseReturnController extends Controller
     }
     public function add_purchase_return_by_single_product(Request $request)
     {
-
-        $request->session()->forget('purchase_product_return_list');
-        $request->session()->forget('purchase_warehouse_supplier');
+        // $request->session()->forget('purchase_product_return_list');
+        // $request->session()->forget('purchase_warehouse_supplier');
 
         $billers = Auth::user();
 
@@ -740,7 +739,7 @@ class PurchaseReturnController extends Controller
         $supplier_id = $request->warehouse_id;
 
         $products = Session::get('purchase_product_return_list');
-        return $products;
+         $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [

@@ -852,8 +852,8 @@ class ProductController extends Controller
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
           
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
-            return response()->json($msg);
+            return redirect()->back()
+            ->with('info','Purchase Reset Successfully!');
         }
     }
 

@@ -558,8 +558,8 @@ class PurchaseController extends Controller
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
             
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
-            return response()->json($msg);
+            return redirect()->route('admin.purchase.create')
+            ->with('info','Purchase Reset Successfully!');
         }
     }
    
