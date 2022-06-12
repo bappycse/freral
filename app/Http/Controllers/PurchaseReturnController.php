@@ -61,9 +61,8 @@ class PurchaseReturnController extends Controller
     }
     public function add_purchase_return_by_single_product(Request $request)
     {
-
-        $request->session()->forget('cart_purchase_list');
-        $request->session()->forget('purchase_warehouse_supplier');
+        // $request->session()->forget('purchase_product_return_list');
+        // $request->session()->forget('purchase_warehouse_supplier');
 
         $billers = Auth::user();
 
@@ -558,6 +557,180 @@ class PurchaseReturnController extends Controller
         return response()->json(['html' => $view]);
     }
 
+    public function purchase_product_return_details(Request $request)
+    {
+
+        $product_id = $request->product_id;
+        $warehouse_id = $request->warehouse_id;
+        $purchase_quantity = $request->sale_quantity;
+        $supplier_id = $request->supplier_id;
+        $type = $request->type;
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)
+        ->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)->first();
+
+        if ($product_details) {
+            $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
+            if (!$purchase_warehouse_supplier) {
+                $purchase_warehouse_suppliers = array(
+
+                    "warehouse_id" => $warehouse_id,
+                    "supplier_id" => $supplier_id,
+
+                );
+                $request->session()->put('purchase_warehouse_supplier', $purchase_warehouse_suppliers);
+            }
+            $cart_list = $request->session()->get('purchase_product_return_list');
+            if (!$cart_list) {
+
+                $cart_purchase_list[] = array(
+                    "product_id" => $product_details->product_id,
+                    "brand_id" => $product_details->brand_id,
+                    "sku" => $product_details->sku,
+                    "product_type" => $product_details->product_type,
+                    "product_size_id" => $product_details->product_size_id,
+                    "product_color_id" => $product_details->product_color_id,
+                    "name" => $product_details->name,
+                    "product_exp_date" => $product_details->product_exp_date,
+                    "ave_cost_price" => $product_details->cost_price,
+                    "price" => $product_details->cost_price,
+                    "quantity" => 1
+                );
+                $request->session()->put('purchase_product_return_list', $cart_purchase_list);
+            } else {
+
+                $product_has = 0;
+                $cart_purchase_list_pp = Session::get('purchase_product_return_list');
+                foreach ($cart_list as $key => $value) {
+
+                    if ($value['product_id'] == $product_id) {
+
+                        if ($type == 1) {
+                            $purchase_quantity = $value['quantity'] + $purchase_quantity;
+                        }
+
+                        $purchase_price = $request->purchase_price;
+                        $cart_purchase_list_ar = array(
+                            "product_id" => $product_details->product_id,
+                            "brand_id" => $product_details->brand_id,
+                            "sku" => $product_details->sku,
+                            "product_type" => $product_details->product_type,
+                            "product_size_id" => $product_details->product_size_id,
+                            "product_color_id" => $product_details->product_color_id,
+                            "name" => $product_details->name,
+                            "product_exp_date" => $product_details->product_exp_date,
+                            "ave_cost_price" => $product_details->cost_price,
+                            "price" => $purchase_price,
+                            "quantity" => $purchase_quantity
+                        );
+                        $product_has = 1;
+                    } else {
+
+                        $cart_purchase_list_ar = array(
+                            "product_id" => $value['product_id'],
+                            "brand_id" => $value['brand_id'],
+                            "sku" => $value['sku'],
+                            "product_type" => $value['product_type'],
+                            "product_size_id" => $value['product_size_id'],
+                            "product_color_id" => $value['product_color_id'],
+                            "name" => $value['name'],
+                            "product_exp_date" => $value['product_exp_date'],
+                            "price" => $value['price'],
+                            "ave_cost_price" => $value['ave_cost_price'],
+                            "quantity" => $value['quantity']
+                        );
+                    }
+                    $cart_purchase_list[] = $cart_purchase_list_ar;
+                }
+
+                $request->session()->forget('purchase_product_return_list');
+
+                $request->session()->put('purchase_product_return_list', $cart_purchase_list);
+
+                if ($product_has == 0) {
+                    $cart_purchase_list = array(
+                        "product_id" => $product_details->product_id,
+                        "name" => $product_details->name,
+                        "product_exp_date" => $product_details->product_exp_date,
+                        "brand_id" => $product_details->brand_id,
+                        "sku" => $product_details->sku,
+                        "product_type" => $product_details->product_type,
+                        "product_size_id" => $product_details->product_size_id,
+                        "product_color_id" => $product_details->product_color_id,
+                        "ave_cost_price" => $product_details->cost_price,
+                        "price" => $product_details->cost_price,
+                        "quantity" => 1
+                    );
+                    $request->session()->push('purchase_product_return_list', $cart_purchase_list);
+                }
+            }
+            //$request->session()->forget('purchase_product_return_list');
+            // return $cart_list = $request->session()->get('purchase_product_return_list');
+
+            return response()->json($product_details);
+        } else {
+            $request->session()->forget('purchase_warehouse_supplier');
+            $request->session()->forget('purchase_product_return_list');
+            
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
+        }
+    }
+
+    public function purchase_return_total_amount_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('purchase_product_return_list');
+        $data['quantity'] = 0;
+        $data['amount'] = 0;
+        foreach ($cart_list as $key => $value) {
+
+            $data['quantity'] +=  $value['quantity'];
+            $data['amount'] +=  intval($value['quantity']) * intval($value['price']);
+        }
+        return response()->json($data);
+        // return $amount;
+    }
+
+    public function purchase_product_return_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $cart_list = $request->session()->get('purchase_product_return_list');
+        if (!$cart_list) {
+            $request->session()->forget('purchase_product_return_list');
+            return 0;
+        } else {
+            $cart_purchase_list_pp = Session::get('purchase_product_return_list');
+            foreach ($cart_list as $key => $value) {
+
+                if ($cart_purchase_list_pp[$key]['product_id'] == $product_id) {
+                } else {
+
+                    $cart_purchase_list_ar = array(
+                        "product_id" => $cart_purchase_list_pp[$key]['product_id'],
+                        "brand_id" => $cart_purchase_list_pp[$key]['brand_id'],
+                        "sku" => $cart_purchase_list_pp[$key]['sku'],
+                        "product_exp_date" => $cart_purchase_list_pp[$key]['product_exp_date'],
+                        "product_type" => $cart_purchase_list_pp[$key]['product_type'],
+                        "product_size_id" => $cart_purchase_list_pp[$key]['product_size_id'],
+                        "product_color_id" => $cart_purchase_list_pp[$key]['product_color_id'],
+                        "name" => $cart_purchase_list_pp[$key]['name'],
+                        "price" => $cart_purchase_list_pp[$key]['price'],
+                        "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
+                        "quantity" => $cart_purchase_list_pp[$key]['quantity']
+                    );
+                    $cart_purchase_list[] = $cart_purchase_list_ar;
+                }
+            }
+
+            $request->session()->forget('purchase_product_return_list');
+
+            $request->session()->put('purchase_product_return_list', $cart_purchase_list);
+            return response()->json($cart_purchase_list);
+        }
+    }
+
     public function returnProductstore(Request $request)
     {
 
@@ -565,13 +738,13 @@ class PurchaseReturnController extends Controller
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;
 
-        $products = Session::get('cart_purchase_list');
-        // return $products;
+        $products = Session::get('purchase_product_return_list');
+         $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
-                'warehouse_id' => $request->warehouse_id,
+                'warehouse_id' => intval($request->warehouse_id),
                 'supplier_id' => $request->supplier_id,
                 'purchase_date' => $request->purchase_date,
                 'purchase_cost' => $product['price'],
@@ -580,7 +753,6 @@ class PurchaseReturnController extends Controller
                 'quantity' => intval($product['quantity']),
                 'quantity_received' => intval($product['quantity']),
                 'total_cost' => ($product['price']) * $product['quantity'],
-                'status' => 1,
             ];
             array_push($purchase_items, $product_item);
         }
@@ -592,8 +764,8 @@ class PurchaseReturnController extends Controller
         // }
 
         $product_purchase = [
-            'supplier_id' => $request->supplier_id,
-            'warehouse_id' => $request->warehouse_id,
+            'supplier_id' => intval($request->supplier_id),
+            'warehouse_id' => intval($request->warehouse_id),
             'biller_id' => Auth::user()->id,
 
             'purchase_return_date' => $request->purchase_date,
@@ -609,7 +781,7 @@ class PurchaseReturnController extends Controller
             'total_amount' => $request->purchase_total_amount,
             'created_by' => Auth::user()->id,
 
-            //'product_items' =>$purchase_items 
+            // 'product_items' =>$purchase_items 
 
         ];
         
@@ -622,10 +794,10 @@ class PurchaseReturnController extends Controller
         $created_purchase = PurchaseReturn::create($product_purchase);
         $created_purchase->purchase_return_item()->createMany($purchase_items);
     
-        $request->session()->forget('cart_purchase_list');
+        $request->session()->forget('purchase_product_return_list');
         $request->session()->forget('purchase_warehouse_supplier');
 
-
-        return redirect()->route('admin.purchase-return.index')->with('success', 'Purchase Return Successfully!!!');
+        return redirect()->route('admin.purchase-return.index')
+        ->with('success', 'Purchase Return Successfully!!!');
     }
 }

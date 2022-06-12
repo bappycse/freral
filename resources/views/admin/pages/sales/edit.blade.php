@@ -371,8 +371,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control input-tip" required>
+                                        <select name="payment_status" id="payment_status" class="form-control input-tip"
+                                            required>
                                             <option value="0">Due</option>
                                         </select>
 
@@ -434,7 +434,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                
+
                                 <div class="clearfix"></div>
 
 
@@ -696,8 +696,9 @@
                     },
                     success: function(response) {
                         // console.log(response);
-                        if (response) {
-
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -748,9 +749,6 @@
                                 $('#titems').html(ntitems);
                                 $('#titem').val(ntitems);
                             }
-
-                        } else {
-                            alert('product not response!');
                         }
                         update_sales_get_total_amount_quantity();
                         calculateTaxShippingDiscount();
@@ -1105,7 +1103,6 @@
                 event.preventDefault();
             }
         });
-
     </script>
 @endpush
 @push('select2_scripts')

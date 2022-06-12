@@ -176,12 +176,12 @@
                                                                         id="quantity_{{ $item['product_id'] }}"
                                                                         onKeyup="count_return_total({{ $item['product_id'] }})"
                                                                         onChange="count_return_total({{ $item['product_id'] }})"
-                                                                        value="{{ $item['quantity'] }}" min="1" max=""
+                                                                        value="{{ $item['quantity'] }}" min="1" max="{{ $item['quantity'] }}"
                                                                         class="form-control">
                                                                 </th>
                                                                 <th class="text-right"
                                                                     id="subTotal_{{ $item['product_id'] }}">
-                                                                    {{ number_format($item['total_amount'],2) }}
+                                                                    {{ number_format($item['total_amount'], 2) }}
                                                                     <input type="hidden" class="subTotal"
                                                                         name="total_amount[]"
                                                                         id="total_amount_{{ $item['product_id'] }}"
@@ -212,7 +212,8 @@
                                                                 id="total_return_quantity" value="{{ $quantity }}">
                                                         </th>
                                                         <th class="text-right">
-                                                            <strong id="grandTotalAmount">{{ number_format($subtotal,2) }}</strong>
+                                                            <strong
+                                                                id="grandTotalAmount">{{ number_format($subtotal, 2) }}</strong>
                                                             <input type="hidden" name="grand_total_amount"
                                                                 id="grand_total_amount" value="{{ $subtotal }}">
                                                         </th>
@@ -268,7 +269,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.product.return') }}" class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -367,7 +368,7 @@
 
                     // alert(result.amount);
                     $("#totalReturnQuantity").html(result.quantity);
-                    $("#grandTotalAmount").html(result.amount);
+                    $("#grandTotalAmount").html(parseFloat(result.amount).toFixed(2));
 
                     $("#total_return_quantity").val(result.quantity);
                     $("#grand_total_amount").val(result.amount);
@@ -382,23 +383,25 @@
         }
 
         function count_return_total(id) {
+            setTimeout(() => {
             var quantity = $("#quantity_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.total_return_update') }}',
-                data: {
-                    product_id: id,
-                    return_quantity: quantity,
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-                    // console.log(response.html);
-                    get_return_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.total_return_update') }}',
+                    data: {
+                        product_id: id,
+                        return_quantity: quantity,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
         }
 
 

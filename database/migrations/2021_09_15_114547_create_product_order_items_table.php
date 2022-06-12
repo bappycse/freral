@@ -16,6 +16,7 @@ class CreateProductOrderItemsTable extends Migration
         Schema::create('product_order_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_order_id')->constrained('product_orders')->onDelete('cascade');
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');

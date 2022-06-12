@@ -627,11 +627,47 @@ class ProductController extends Controller
                 ->get();
         }
         // return ($products);
-
-        foreach ($products as $product) {
-            $results[] = array('value' => $product->name, 'data' => $product->id);
+       
+        if (!$products->isEmpty()) {
+            foreach ($products as $product) {
+                $results[] = array('value' => $product->name, 'data' => $product->id);
+            }
+            return  response()->json($results);
+        } else {
+            $msg = "Product Not Found!";
+            $results[] = array('value' =>  $msg, 'data' => 0);
+            return response()->json($results);
         }
-        return  response()->json($results);
+    }
+    public function search_product_for_purchase(Request $request)
+    {
+        $products = [];
+        $search_result = $request->term;
+
+        $products = Product::select("id", "name")
+            ->where('status', 1)
+            ->where('product_type', 1)
+            ->where('name', 'LIKE', "%$search_result%")
+            ->get();
+
+        if ($products->isEmpty()) {
+            $products = Product::select("id", "name")
+                ->where('status', 1)
+                ->where('product_type', 1)
+                ->where('sku', 'LIKE', "%$search_result%")
+                ->get();
+        }
+        // return ($products);
+        if (!$products->isEmpty()) {
+            foreach ($products as $product) {
+                $results[] = array('value' => $product->name, 'data' => $product->id);
+            }
+            return  response()->json($results);
+        } else {
+            $msg = "Product Not Found!";
+            $results[] = array('value' =>  $msg, 'data' => 0);
+            return response()->json($results);
+        }
     }
 
     public function search_product_details(Request $request)
@@ -815,7 +851,9 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            return back()->with('info', 'Sale Product Reset Successfuly');
+          
+            return redirect()->back()
+            ->with('info','Purchase Reset Successfully!');
         }
     }
 
@@ -976,7 +1014,9 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            return 0;
+            
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
         }
     }
 
@@ -993,7 +1033,7 @@ class ProductController extends Controller
         } else {
             $data['product']->avg_cost = $data['product']->cost_price;
         }
-        
+
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);

@@ -31,6 +31,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('purchase-return-single-product', [PurchaseReturnController::class, 'add_purchase_return_by_single_product'])
         ->name('add.purchase_return_by_single_product');
 
+    Route::get('/purchase-product-return-details', [PurchaseReturnController::class, 'purchase_product_return_details'])
+    ->name('purchase_product_return_details');
+
+    Route::get('/purchase-return-total-amount-quantity', [PurchaseReturnController::class, 'purchase_return_total_amount_quantity'])
+    ->name('purchase_return_total_amount_quantity');
+
+    Route::get('/purchase-product-return-delete', [PurchaseReturnController::class, 'purchase_product_return_delete'])
+    ->name('purchase_product_return_delete');
+
+
     Route::post('return-purchase-product-store', [PurchaseReturnController::class, 'returnProductstore'])
         ->name('return_purchase_product_store');
 });

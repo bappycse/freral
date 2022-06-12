@@ -89,7 +89,8 @@
                                                         @else
                                                             <option value="">Select Warehouse</option>
                                                             @foreach ($warehouses as $item)
-                                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}
                                                                 </option>
                                                             @endforeach
                                                         @endif
@@ -175,8 +176,8 @@
                                                 </thead>
                                                 <tbody class="ui-sortable">
                                                     @php
-                                                         $session_transfer_list = Session::get('session_transfer_list');
-                                                         print_r($session_transfer_list);
+                                                        $session_transfer_list = Session::get('session_transfer_list');
+                                                        print_r($session_transfer_list);
                                                         $total_qty = 0;
                                                     @endphp
 
@@ -285,7 +286,7 @@
                             </div>
                         </div>
                 </div>
-                
+
                 </form>
             </div>
 
@@ -315,7 +316,7 @@
                         type: "get",
                         url: '{{ URL::route('admin.product.search_product') }}',
                         data: {
-                            term: request.term
+                            term: request.term,
                         },
                         success: response,
                         dataType: 'json',
@@ -343,34 +344,36 @@
                 var product_id = ui.item.data;
                 var warehouse_id = $('#warehouse_id').val();
                 var to_warehouse_id = $('#to_warehouse_id').val();
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.transfer.details') }}',
-                    data: {
-                        product_id: product_id,
-                        warehouse_id: warehouse_id,
-                        to_warehouse_id: to_warehouse_id,
-                        unit_quantity: 1,
-                        type: 1
-                    },
-                    success: function(response) {
-                        // console.log(response);
-                        if (response == 0) {
-                            alert('ok');
-                        } else {
-                            $('#cart_quantity').val(1);
-                            // var quantity = response.quantity;
 
-                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
-                            // alert(ckdup);
-                            if (ckdup) {
-                                var oldQty = $('#quantity_' + response.product_id + '').val();
-                                oldQty++;
-                                $('#quantity_' + response.product_id + '').val(oldQty);
-                                // count_purchase_total(response.id);
-                                // alert(response.id);
+                if (product_id) {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.transfer.details') }}',
+                        data: {
+                            product_id: product_id,
+                            warehouse_id: warehouse_id,
+                            to_warehouse_id: to_warehouse_id,
+                            unit_quantity: 1,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            if (response.data == 0) {
+                                alert(response.msg);
                             } else {
-                                $('.ui-sortable').prepend(`<tr>
+                                $('#cart_quantity').val(1);
+                                // var quantity = response.quantity;
+
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                // alert(ckdup);
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    // count_purchase_total(response.id);
+                                    // alert(response.id);
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr>
                                     <th>${response.name} 
                                         <input type="hidden" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
@@ -388,15 +391,16 @@
                                     style="opacity:0.5; filter:alpha(opacity=50);"></i>
                                     </th>
                                 </tr>`);
+                                }
+                                get_cart_total_quantity();
                             }
-                        }
-                        get_cart_total_quantity();
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
-
+                            
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             }
         });
 

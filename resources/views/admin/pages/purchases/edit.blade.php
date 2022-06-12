@@ -559,7 +559,7 @@
             source: function(request, response) {
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product') }}',
+                    url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
                     data: {
                         term: request.term
                     },

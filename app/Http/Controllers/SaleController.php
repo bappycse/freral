@@ -76,16 +76,17 @@ class SaleController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
+                'customer_id' => $request->customer_id,
+                'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
                 'cost_price' => $product['cost_price'],
-                'warehouse_id' => intval($product['warehouse_id']),
-                'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
                 // 'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['offer_price'],
+                'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
                 'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
@@ -93,8 +94,6 @@ class SaleController extends Controller
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' =>$product['sale_price'] * $product['sale_quantity'],
                 'product_type' => $product['product_type'],
-
-                'customer_id' => intval($product['customer_id']),
             ];
             array_push($product_items, $product_item);
         }
@@ -484,9 +483,10 @@ class SaleController extends Controller
 
             return response()->json($product_details);
         } else {
-
             $request->session()->forget('update_cart_product_list');
-            return back()->with('info', 'Sale Product Reset Successfuly');
+
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
         }
     }
 
@@ -581,13 +581,14 @@ class SaleController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
+                'customer_id' => intval($product['customer_id']),
+                'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
                 'product_type' => $product['product_type'],
                 'cost_price' => $product['cost_price'],
 
-                'warehouse_id' => intval($product['warehouse_id']),
-                'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
 
@@ -600,7 +601,6 @@ class SaleController extends Controller
                 // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
                 'total_amount' => $product['sale_price'] * $product['sale_quantity'],
 
-                'customer_id' => intval($product['customer_id']),
             ];
 
             array_push($product_items, $product_item);
@@ -733,11 +733,11 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            if($value['offer_price']>0){
-                $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
-            }else{
+            // if($value['offer_price']>0){
+            //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+            // }else{
                 $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
-            }
+            // }
             
         }
         return response()->json($data);

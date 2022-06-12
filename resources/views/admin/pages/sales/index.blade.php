@@ -173,7 +173,7 @@
                                             </div>
                                         </td>
 
-                                        <td></td>
+                                        <td class="text-center">{{ $item->total_qty }}</td>
                                         <td>
                                             <div class="text-right">{{ $item->grand_total }}</div>
                                         </td>
