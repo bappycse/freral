@@ -72,7 +72,7 @@
                                                         class="form-control"
                                                         value="{{ $product_orders->warehouse_id }}">
                                                     <input type="text" class="form-control"
-                                                        value="{{ $product_orders->warehouse->name }}" readonly>
+                                                        value="{{ ucfirst($product_orders->warehouse->name) }}" readonly>
 
                                                 </div>
                                             </div>
@@ -84,7 +84,7 @@
                                                             class="form-control"
                                                             value="{{ $product_orders->customer_id }}">
                                                         <input type="text" class="form-control"
-                                                            value="{{ $product_orders->name }}">
+                                                            value="{{ $product_orders->name }}" readonly>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEditForm"
@@ -96,7 +96,8 @@
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" onClick="customerView({{ $product_orders->customer_id }})"
+                                                            <a href="#"
+                                                                onClick="customerView({{ $product_orders->customer_id }})"
                                                                 class="external" data-toggle="modal"
                                                                 data-target="#customerModalView" tabindex="-1"> <i
                                                                     class="fa fa-eye" id="addIcon"
@@ -294,7 +295,7 @@
                                                             <input type="hidden" name="tax_s" value="{{ $total_tax }}">
                                                         </th> --}}
                                                         <th class="text-right">
-                                                           <strong id="total_sales_price"> {{ $s_total }}</strong>
+                                                            <strong id="total_sales_price"> {{ $s_total }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -316,15 +317,16 @@
                                     <div class="form-group">
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" id="taxes_id" class="form-control"
-                                            onChange="taxCalculation()">
-                                            <option value="">No Tax</option>
+                                            onChange="calculateTaxShippingDiscount()">
+                                            <option value="0">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}"
                                                     {{ $tax->id == $product_orders->tax_rate_id ? 'selected' : '' }}>
                                                     {{ $tax->rate }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="hidden" name="taxes_value" id="tax_value" value="{{ $product_orders->taxes_value }}">
+                                        <input type="hidden" name="taxes_value" id="tax_value"
+                                            value="{{ $product_orders->taxes_value }}">
 
                                         @error('taxes_id')
                                             <div class="alert alert-danger">{{ $message }}</div>
@@ -355,8 +357,7 @@
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
                                         <input type="text" name="paid" value="{{ $product_orders->paid }}"
-                                            class="form-control input-tip" id="paid" onKeyup="paidAmount()">
-
+                                            class="form-control" id="paid" onKeyup="paidAmount()">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -367,7 +368,62 @@
 
                                     </div>
                                 </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_status">Payment Status</label>
+                                        <select name="payment_status" id="payment_status" class="form-control input-tip"
+                                            required>
+                                            <option value="0">Due</option>
+                                        </select>
 
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_term">Payment Term</label>
+                                        <select name="payment_term" class="form-control input-tip select">
+                                            <option value="Cash on Delivery"
+                                                {{ $product_orders == 'Cash on Delivery' ? 'selected' : '' }}>Cash on
+                                                Delivery</option>
+                                            <option value="Cash" {{ $product_orders == 'Cash' ? 'selected' : '' }}>Cash
+                                            </option>
+                                            <option value="Online Payment"
+                                                {{ $product_orders == 'Online Payment' ? 'selected' : '' }}>Online
+                                                Payment</option>
+                                        </select>
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="order_status">Sale Status</label>
+
+                                        <select name="order_status" class="form-control input-tip select">
+                                            <option value="0"
+                                                {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel
+                                            </option>
+                                            <option value="1"
+                                                {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending
+                                            </option>
+                                            <option value="2"
+                                                {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm
+                                            </option>
+                                            <option value="3"
+                                                {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold
+                                            </option>
+                                            <option value="4"
+                                                {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped
+                                            </option>
+                                            <option value="5"
+                                                {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered
+                                            </option>
+                                            <option value="6"
+                                                {{ $product_orders->order_status == '6' ? 'selected' : '' }}>
+                                                Partial-Delivered</option>
+                                        </select>
+
+                                    </div>
+                                </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="attachment">Attach Document</label>
@@ -377,51 +433,8 @@
                                                 class="form-control file">
                                         </span>
                                     </div>
-
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="payment_term">Payment Term</label>
-                                        <select name="payment_term" required="required"
-                                            class="form-control input-tip select">
-                                            <option value=""> ==== Select One ==== </option>
-                                            <option value="Cash on Delivery">Cash on Delivery</option>
-                                            <option value="Cash">Cash</option>
-                                            <option value="Online Payment">Online Payment</option>
-                                        </select>
-
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="order_status">Sale Status</label>
-
-                                        <select name="order_status" required="required"
-                                            class="form-control input-tip select">
-                                            <option value="0" {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel</option>
-                                            <option value="1" {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending</option>
-                                            <option value="2" {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm</option>
-                                            <option value="3" {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold</option>
-                                            <option value="4" {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped</option>
-                                            <option value="5" {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered</option>
-                                            <option value="6" {{ $product_orders->order_status == '6' ? 'selected' : '' }}>Partial-Delivered</option>
-                                        </select>
-                                        
-                                    </div>
                                 </div>
 
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" required class="form-control input-tip select">
-                                            <option value="1" selected="selected">Pending</option>
-                                            <option value="2">Due</option>
-                                            <option value="3">Partial</option>
-                                            <option value="4">Paid</option>
-                                        </select>
-
-                                    </div>
-                                </div>
                                 <div class="clearfix"></div>
 
 
@@ -444,8 +457,7 @@
                                             <div class="form-group">
                                                 <label for="staff_note">Staff Note</label>
                                                 <div>
-                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control" id="staff_note"
-                                                        dir="ltr">{{ $product_orders->staff_note }}</textarea>
+                                                    <textarea name="staff_note" cols="40" rows="10" class="form-control" id="staff_note" dir="ltr">{{ $product_orders->staff_note }}</textarea>
                                                 </div>
 
                                             </div>
@@ -585,7 +597,7 @@
                                     </span>
                                     <span id="area"></span>
                                 </div>
-                               
+
                             </div>
                             <div class="modal-footer">
 
@@ -684,8 +696,9 @@
                     },
                     success: function(response) {
                         // console.log(response);
-                        if (response) {
-
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -736,11 +749,9 @@
                                 $('#titems').html(ntitems);
                                 $('#titem').val(ntitems);
                             }
-
-                        } else {
-                            alert('product not response!');
                         }
                         update_sales_get_total_amount_quantity();
+                        calculateTaxShippingDiscount();
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -790,6 +801,7 @@
                         // $("#total_sales_qty").html(total_qty);
                         // $("#total_sales_price").html(total_sales_price);
                         update_sales_get_total_amount_quantity();
+                        calculateTaxShippingDiscount();
                     }
                 },
                 dataType: 'json',
@@ -865,6 +877,7 @@
                         $("#subTotal_" + id + "").html(sub_total);
                         // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         update_sales_get_total_amount_quantity();
+                        calculateTaxShippingDiscount();
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -923,8 +936,8 @@
                         type: 3
                     },
                     success: function(result) {
-                        console.log(result.price);
-                        console.log(sale_price);
+                        // console.log(result.price);
+                        // console.log(sale_price);
                         var tax_rate = result.tax_rate;
                         var unit_price = result.price;
                         var discount_price = (unit_price - sale_price) * quantity;
@@ -937,6 +950,7 @@
                         $("#subTotal_" + id + "").html(sub_total);
                         $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
                         update_sales_get_total_amount_quantity();
+                        calculateTaxShippingDiscount();
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -946,16 +960,15 @@
         }
 
         function paidAmount() {
-            grandTotal();
             var paid = parseInt($('#paid').val());
             if ($('#paid').val().length === 0) {
                 paid = 0;
             }
             var total_amount = parseInt($('#gtotal').html());
+            // console.log(total_amount);
             var total_due = parseInt(total_amount - paid);
-            // alert(total_amount);
-            // alert("Total amount " + total_amount);
-            if (paid <= total_amount) {
+
+            if (paid < total_amount) {
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
@@ -964,10 +977,15 @@
             }
 
             if (paid == 0) {
-                $("#payment_status").html(`<option value="0">Due</option>`);
+                $("#payment_status").html('<option value="0">Due</option>');
+            } else if (paid > total_due) {
+                $("#payment_status").html('<option value="1">Paid</option>');
+            } else if (total_due == 0) {
+                $("#payment_status").html('<option value="1">Paid</option>');
             } else {
-                $("#payment_status").html(`<option value="2">Partial</option>`);
+                $("#payment_status").html('<option value="2">Partial</option>');
             }
+            // grandTotal();
         }
 
         function checkValue() {
@@ -992,7 +1010,12 @@
         }
 
         function calculateTaxShippingDiscount() {
-            var tax_rate = parseInt($("#taxes_id option:selected").text());
+            var tax = $("#taxes_id option:selected").text();
+            if (tax == "No Tax") {
+                tax_rate = parseInt(0);
+            } else {
+                tax_rate = parseInt(tax);
+            }
             // console.log(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
             // console.log(sale_amount);
@@ -1012,6 +1035,7 @@
             paidAmount();
 
         }
+
         function shippingNull() {
             document.getElementById("shipping_charge").value = "";
         }
@@ -1053,7 +1077,7 @@
         function customerView(customerId) {
             // alert(customerId);
             $.ajax({
-                    url: '{{ URL::route('admin.customers.show','customerId') }}',
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId,

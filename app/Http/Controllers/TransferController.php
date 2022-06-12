@@ -303,7 +303,9 @@ class TransferController extends Controller
         $unit_quantity = $request->unit_quantity;
         $type = $request->type;
 
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('from_warehouse_id');
@@ -396,7 +398,10 @@ class TransferController extends Controller
             $request->session()->forget('from_warehouse_id');
             $request->session()->forget('to_warehouse_id');
             $request->session()->forget('session_transfer_list');
-            return back()->with('info', 'Transfer Reset Successfuly');
+
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
+            
         }
     }
     public function update_transfer_details(Request $request)
@@ -500,7 +505,9 @@ class TransferController extends Controller
             $request->session()->forget('update_transfer_from_warehouse_id');
             $request->session()->forget('update_transfer_to_warehouse_id');
             $request->session()->forget('update_session_transfer_list');
-            return back()->with('info', 'Transfer Reset Successfuly');
+            
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
         }
     }
 

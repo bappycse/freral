@@ -1,13 +1,13 @@
 @extends('admin.layouts.master')
 @section('title')
-    Add Purchase
+    Add Purchase Product Return
 @endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li class="active">Add Purchase</li>
+                <li class="active">Add Purchase Product Return</li>
                 <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                         15:11 )</span> </li>
             </ul>
@@ -15,7 +15,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Purchase</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Purchase Product Return</h2>
         </div>
         <div class="box-content">
             <div class="row">
@@ -23,8 +23,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.return_purchase_product_store') }}" enctype="multipart/form-data" method="post"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.return_purchase_product_store') }}" enctype="multipart/form-data"
+                        method="post" onSubmit="return checkValue()">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
@@ -201,15 +201,15 @@
                                                         $pr = 0;
                                                         $qty = 0;
                                                     @endphp
-                                                    @if (Session::has('cart_purchase_list'))
+                                                    @if (Session::has('purchase_product_return_list'))
                                                         @php
                                                             $cart_quantity = 1;
                                                         @endphp
 
-                                                        @foreach (Session::get('cart_purchase_list') as $key => $value)
+                                                        @foreach (Session::get('purchase_product_return_list') as $key => $value)
                                                             @php
                                                                 
-                                                                $cart_purchase_list = Session::get('cart_purchase_list');
+                                                                $cart_purchase_list = Session::get('purchase_product_return_list');
                                                                 $product_name = $cart_purchase_list[$key]['name'];
                                                                 $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
                                                                 $product_sku = $cart_purchase_list[$key]['sku'];
@@ -283,10 +283,10 @@
                                                         <th class="text-center"><input type="hidden" name="total_price"
                                                                 value="{{ $pr }}"></th>
                                                         <th class="text-right"></th>
-                                                        <th class="text-right">
+                                                        <th>
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
-                                                                value="{{ $qty }}">
+                                                            <input type="hidden" id="purchase_total_qty"
+                                                                name="purchase_total_qty" value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_price"> {{ $pr }}
@@ -391,7 +391,7 @@
                 var supplier_id = $('#supplier_id').val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    url: '{{ URL::route('admin.purchase_product_return_details') }}',
                     data: {
                         product_id: product_id,
                         warehouse_id: warehouse_id,
@@ -400,32 +400,32 @@
                         type: 1
                     },
                     success: function(response) {
-                        // alert(response);
-                        if (response == 0) {
-                            alert('Error Corrued');
+                        // console.log(response);
+                        if (response.data == 0) {
+                            alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             var price = response.cost_price;
                             var quantity = 1;
                             var sub_total = price * quantity;
 
-                            var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
                             // alert(ckdup);
                             if (ckdup) {
-                                var oldQty = $('#quantity_' + response.id + '').val();
+                                var oldQty = $('#quantity_' + response.product_id + '').val();
                                 oldQty++;
-                                $('#quantity_' + response.id + '').val(oldQty);
+                                $('#quantity_' + response.product_id + '').val(oldQty);
                                 count_purchase_total(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.name}<input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
+                                    <th>${response.name}<input type="hidden" name="product_id" id="checkDuplicate_${response.product_id}" value="${response.product_id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
                                     <th><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
                                     <th class="text-right">${price}</th>
-                                    <th><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"  ></th>
-                                    <th><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control" ></th>
-                                    <th class="text-right" id="subTotal_${response.id}">${sub_total}</th>
+                                    <th><input type="number" id="net_price_${response.product_id}" name="net_price" onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})"  value="${price}" class="form-control"  ></th>
+                                    <th><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})" id="quantity_${response.product_id}" class="form-control" ></th>
+                                    <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.id})"></i>
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.product_id})"></i>
                                     </th>
                                 </tr>`);
                             }
@@ -443,20 +443,19 @@
         function get_cart_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.get_total_amount_quantity') }}',
+                url: '{{ URL::route('admin.purchase_return_total_amount_quantity') }}',
                 data: {
 
                 },
                 success: function(result) {
 
-                    // alert(result.amount);
+                    // console.log(result);
                     $("#total_purchase_qty").html(result.quantity);
                     $("#total_purchase_price").html(result.amount);
 
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $("#due").val(result.amount);
 
 
                 },
@@ -471,16 +470,22 @@
             setTimeout(() => {
                 var purchase_price = $("#net_price_" + id + "").val();
                 var quantity = $("#quantity_" + id + "").val();
+                var warehouse_id = $('#warehouse_id').val();
+                var supplier_id = $('#supplier_id').val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    url: '{{ URL::route('admin.purchase_product_return_details') }}',
                     data: {
                         product_id: id,
                         sale_quantity: quantity,
                         purchase_price: purchase_price,
+                        warehouse_id: warehouse_id,
+                        supplier_id: supplier_id,
                         type: 2
                     },
                     success: function(result) {
+                        // console.log(result);
+                        
                         var total_product_price = purchase_price * quantity;
                         $("#net_price_" + id + "").val(purchase_price);
                         $("#subTotal_" + id + "").html(total_product_price);
@@ -506,7 +511,7 @@
         function delete_purech_items(id) {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.purchase_cart_product_delete') }}',
+                url: '{{ URL::route('admin.purchase_product_return_delete') }}',
                 data: {
                     product_id: id,
                 },
@@ -524,7 +529,7 @@
 							<th><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
 							<th><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
 		
-							<th id="subTotal_${value.product_id}">${sub_total}</th>
+							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
 								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
 							</th>

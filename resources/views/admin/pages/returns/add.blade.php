@@ -120,7 +120,6 @@
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Name,SKU)</th>
-                                                        <th>Cost Price</th>
                                                         <th>Unit Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
@@ -137,7 +136,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="4">Total</th>
+                                                        <th colspan="3">Total</th>
                                                         <th class="text-right">
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
@@ -161,11 +160,7 @@
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -193,10 +188,7 @@
 
                                             </div>
                                         </div>
-
-
                                     </div>
-
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
@@ -212,23 +204,7 @@
                             </div>
                         </div>
                 </div>
-                <div id="bottom-total" class="well well-sm"
-                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
-                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                        <tbody>
-                            <tr class="warning">
-                                <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-                </div>
-
+                
                 </form>
             </div>
 

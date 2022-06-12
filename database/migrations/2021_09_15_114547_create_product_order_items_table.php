@@ -16,6 +16,7 @@ class CreateProductOrderItemsTable extends Migration
         Schema::create('product_order_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_order_id')->constrained('product_orders')->onDelete('cascade');
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
@@ -32,15 +33,17 @@ class CreateProductOrderItemsTable extends Migration
             $table->decimal('cost_price');
             $table->decimal('unit_price');
             $table->decimal('unit_discount')->nullable();
-            $table->decimal('price');
-            $table->decimal('quantity');
+            $table->decimal('price')->default(0);
+            $table->decimal('quantity')->default(0);
+            $table->decimal('sale_quantity')->default(0);
+            $table->decimal('return_quantity')->default(0);
 
             $table->decimal('total_discount')->nullable();
             $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->default(0);
-            $table->decimal('total_amount')->nullable();
+            $table->decimal('total_amount')->default(0);
             
-            $table->boolean('status')->default(1);
+            $table->tinyInteger('status')->default(1)->comment('Cancel=0, Pending=1, Partial=2');
             $table->timestamps();
             $table->softDeletes();
         });

@@ -173,7 +173,7 @@
                                             </div>
                                         </td>
 
-                                        <td></td>
+                                        <td class="text-center">{{ $item->total_qty }}</td>
                                         <td>
                                             <div class="text-right">{{ $item->grand_total }}</div>
                                         </td>
@@ -182,13 +182,11 @@
                                         <td>
                                             <div class="text-center">
                                                 <span class="payment_status label label-success">
-                                                    @if ($item->payment_status == 1)
-                                                        {{ 'Pending' }}
-                                                    @elseif($item->payment_status == 2)
-                                                        {{ 'Due' }}
-                                                    @elseif($item->payment_status == 3)
+                                                    @if ($item->payment_status == 2)
                                                         {{ 'Partial' }}
-                                                    @else
+                                                    @elseif($item->payment_status == 0)
+                                                        {{ 'Due' }}
+                                                        @elseif($item->payment_status == 1)
                                                         {{ 'Paid' }}
                                                     @endif
                                                 </span>

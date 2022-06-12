@@ -557,10 +557,12 @@ class PurchaseController extends Controller
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
-            return back()->with('info', 'Purchases Reset Successfuly');
+            
+            return redirect()->route('admin.purchase.create')
+            ->with('info','Purchase Reset Successfully!');
         }
     }
-
+   
     public function get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('cart_purchase_list');

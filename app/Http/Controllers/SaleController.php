@@ -76,24 +76,24 @@ class SaleController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
+                'customer_id' => $request->customer_id,
+                'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
                 'cost_price' => $product['cost_price'],
-                'warehouse_id' => intval($product['warehouse_id']),
-                'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
-                'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['offer_price'],
+                // 'unit_discount' => $product['price'] - $product['offer_price'],
+                'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
+                'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity'],
+                'total_amount' =>$product['sale_price'] * $product['sale_quantity'],
                 'product_type' => $product['product_type'],
-
-                'customer_id' => intval($product['customer_id']),
             ];
             array_push($product_items, $product_item);
         }
@@ -165,6 +165,7 @@ class SaleController extends Controller
         $created_order = ProductOrder::create($product_order);
         $created_order->order_items()->createMany($product_items);
 
+        if ($request->paid > 0) {
         $customer_payment = [
             'customer_id' => $request->customer_id,
             'sales_id' => $created_order->id,
@@ -175,6 +176,7 @@ class SaleController extends Controller
             'status' => 1,
         ];
         CustomerPayment::create($customer_payment);
+    }
 
 
         foreach ($product_items as $item) {
@@ -481,9 +483,10 @@ class SaleController extends Controller
 
             return response()->json($product_details);
         } else {
-
             $request->session()->forget('update_cart_product_list');
-            return back()->with('info', 'Sale Product Reset Successfuly');
+
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
         }
     }
 
@@ -578,13 +581,14 @@ class SaleController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
+                'warehouse_id' => intval($product['warehouse_id']),
+                'customer_id' => intval($product['customer_id']),
+                'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
                 'product_type' => $product['product_type'],
                 'cost_price' => $product['cost_price'],
 
-                'warehouse_id' => intval($product['warehouse_id']),
-                'brand_id' => $product['brand_id'],
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
 
@@ -595,9 +599,8 @@ class SaleController extends Controller
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->taxes_id,
                 // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['sale_price']) * $product['quantity'],
+                'total_amount' => $product['sale_price'] * $product['sale_quantity'],
 
-                'customer_id' => intval($product['customer_id']),
             ];
 
             array_push($product_items, $product_item);
@@ -730,11 +733,11 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            if($value['offer_price']>0){
-                $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
-            }else{
+            // if($value['offer_price']>0){
+            //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+            // }else{
                 $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
-            }
+            // }
             
         }
         return response()->json($data);
@@ -955,24 +958,28 @@ class SaleController extends Controller
     }
     public function sales_payment(Request $request)
     {
-        // return $request->all();
-        $old_due_amount = $request->old_due_amount;
-        $amount = $request->amount;
-        $paid_amount = $request->paid_amount;
-        // $total_amount = $request->total_amount;
-        $present_due = $old_due_amount - $amount;
-        $present_paid = $paid_amount + $amount;
-        $payment_status = '';
+         // return $request->all();
+         $old_due_amount = $request->old_due_amount;
+         $amount = $request->amount;
+         $paid_amount = $request->paid_amount;
+         // $total_amount = $request->total_amount;
+         $present_due = $old_due_amount - $amount;
+         $present_paid = $paid_amount + $amount;
+         $payment_status = '';
 
         if ($request->total_amount == $present_paid) {
+            // Paid
             $payment_status = 1;
         } elseif ($request->total_amount == $present_due) {
+            // Due
             $payment_status = 0;
         } else {
+            // Partial
             $payment_status = 2;
         }
 
-        $purchase_payment = [
+
+       $purchase_payment = [
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,

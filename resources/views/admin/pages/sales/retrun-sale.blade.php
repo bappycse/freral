@@ -65,7 +65,7 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <input type="text" class="form-control" id="warehouseID"
-                                                        value="{{ $data['warehouseName'] }}" readonly>
+                                                        value="{{ ucfirst($data['warehouseName']) }}" readonly>
 
                                                 </div>
                                             </div>
@@ -121,13 +121,10 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th class="col-md-4">Product (Name,SKU)</th>
-                                                        <th class="col-md-1">Cost Price</th>
-                                                        <th class="col-md-1">Unit Price</th>
-                                                        <th class="col-md-1">Unit Discount</th>
-                                                        <th class="col-md-1">Sale Price</th>
-                                                        <th class="col-md-1">Quantity</th>
-                                                        <th class="col-md-1">Discount</th>
+                                                        <th>Product (Name,SKU)</th>
+                                                        <th>Unit Price</th>
+                                                        <th>Sale Price</th>
+                                                        <th>Quantity</th>
                                                         <th> Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
@@ -145,7 +142,7 @@
                                                         @endphp
                                                         @forelse (Session::get('product_order_data') as $item)
                                                             <tr id="rowId_{{ $item['product_id'] }}">
-                                                                <th class="col-md-4">
+                                                                <th>
                                                                     <strong>Name: </strong>{{ $item['product_name'] }}
                                                                     <br>SKU: {{ $item['product_sku'] }}
                                                                     <input type="hidden" name="product_id[]" id="productId_"
@@ -163,46 +160,28 @@
                                                                     <input type="hidden" name="product_color_id[]"
                                                                         value="{{ $item['product_color_id'] }}">
                                                                 </th>
-                                                                <th class="col-md-1 text-center">
-                                                                    {{ $item['cost_price'] }}
-                                                                    <input type="hidden" name="cost_price[]"
-                                                                        value="{{ $item['cost_price'] }}">
-                                                                </th>
-                                                                <th class="col-md-1 text-center">
+                                                                <th class="text-center">
                                                                     {{ $item['unit_price'] }}
                                                                     <input type="hidden" name="unit_price[]"
                                                                         value="{{ $item['unit_price'] }}">
                                                                 </th>
-                                                                <th class="col-md-1 text-center">
-                                                                    {{ $item['unit_discount'] }}
-                                                                    <input type="hidden" name="unit_discount[]"
-                                                                        id="unit_discount_{{ $item['product_id'] }}"
-                                                                        value="{{ $item['unit_discount'] }}">
-                                                                </th>
-                                                                <th class="col-md-1 text-center">
+                                                                <th class="text-center">
                                                                     {{ $item['price'] }}
                                                                     <input type="hidden" name="price[]"
                                                                         id="price_{{ $item['product_id'] }}"
                                                                         value="{{ $item['price'] }}">
                                                                 </th>
-                                                                <th class="col-md-1 text-center">
+                                                                <th class="text-center">
                                                                     <input type="number" name="quantity[]"
                                                                         id="quantity_{{ $item['product_id'] }}"
                                                                         onKeyup="count_return_total({{ $item['product_id'] }})"
-                                                                        onClick="count_return_total({{ $item['product_id'] }})"
-                                                                        value="{{ $item['quantity'] }}" min="1" max=""
+                                                                        onChange="count_return_total({{ $item['product_id'] }})"
+                                                                        value="{{ $item['quantity'] }}" min="1" max="{{ $item['quantity'] }}"
                                                                         class="form-control">
                                                                 </th>
-                                                                <th class="col-md-1 text-center"
-                                                                    id="totalDiscount_{{ $item['product_id'] }}">
-                                                                    {{ $item['quantity'] * $item['unit_discount'] }}
-                                                                    <input type="hidden" name="total_discount[]"
-                                                                        id="total_discount_{{ $item['product_id'] }}"
-                                                                        value="{{ $item['quantity'] * $item['unit_discount'] }}">
-                                                                </th>
-                                                                <th class="text-center"
+                                                                <th class="text-right"
                                                                     id="subTotal_{{ $item['product_id'] }}">
-                                                                    {{ $item['total_amount'] }}
+                                                                    {{ number_format($item['total_amount'], 2) }}
                                                                     <input type="hidden" class="subTotal"
                                                                         name="total_amount[]"
                                                                         id="total_amount_{{ $item['product_id'] }}"
@@ -216,7 +195,6 @@
                                                             </tr>
                                                             @php
                                                                 $quantity += $item['quantity'];
-                                                                $discount += $item['quantity'] * $item['unit_discount'];
                                                                 $subtotal += $item['total_amount'];
                                                             @endphp
                                                         @empty
@@ -226,17 +204,18 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="5">Total</th>
-                                                        <th class="text-right">
-                                                            <strong id="totalReturnQuantity">{{ $quantity }}</strong>
+                                                        <th colspan="3">Total</th>
+                                                        <th>
+                                                            <strong id="totalReturnQuantity">&nbsp;&nbsp;&nbsp;
+                                                                {{ $quantity }}</strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="{{ $quantity }}">
                                                         </th>
-                                                        <th class="text-right"></th>
                                                         <th class="text-right">
-                                                            <strong id="grandTotalAmount">{{ $subtotal  }}</strong>
+                                                            <strong
+                                                                id="grandTotalAmount">{{ number_format($subtotal, 2) }}</strong>
                                                             <input type="hidden" name="grand_total_amount"
-                                                                id="grand_total_amount" value="{{ $subtotal  }}">
+                                                                id="grand_total_amount" value="{{ $subtotal }}">
                                                         </th>
                                                         <th class="text-center">
                                                             <i class="fa fa-trash-o"
@@ -290,7 +269,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.product.return') }}" class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -299,25 +278,9 @@
                                 </small>
                             </div>
                         </div>
-                </div>
-                <div id="bottom-total" class="well well-sm"
-                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
-                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                        <tbody>
-                            <tr class="warning">
-                                <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
-                            </tr>
-                        </tbody>
-
-                    </table>
+                    </form>
                 </div>
 
-                </form>
             </div>
 
         </div>
@@ -405,7 +368,7 @@
 
                     // alert(result.amount);
                     $("#totalReturnQuantity").html(result.quantity);
-                    $("#grandTotalAmount").html(result.amount);
+                    $("#grandTotalAmount").html(parseFloat(result.amount).toFixed(2));
 
                     $("#total_return_quantity").val(result.quantity);
                     $("#grand_total_amount").val(result.amount);
@@ -420,23 +383,25 @@
         }
 
         function count_return_total(id) {
+            setTimeout(() => {
             var quantity = $("#quantity_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.total_return_update') }}',
-                data: {
-                    product_id: id,
-                    return_quantity: quantity,
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-                    // console.log(response.html);
-                    get_return_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.total_return_update') }}',
+                    data: {
+                        product_id: id,
+                        return_quantity: quantity,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
         }
 
 
