@@ -163,12 +163,11 @@ class ReturnController extends Controller
                     ->where('product_id', $item['product_id'])
                     ->update(array('status' => 0));
             }
-            if($ord_item->sale_quantity > $item['quantity']) {
+            if ($ord_item->sale_quantity > $item['quantity']) {
                 ProductOrderItem::where('product_order_id', $product_return['order_id'])
-                ->where('product_id', $item['product_id'])
-                ->update(array('status' => 2));
+                    ->where('product_id', $item['product_id'])
+                    ->update(array('status' => 2));
             }
-
         }
 
         $ord = ProductOrder::find($product_return['order_id']);
@@ -224,16 +223,16 @@ class ReturnController extends Controller
                 'cost_price' => $product['cost_price'],
                 'unit_price' => $product['price'],
                 // 'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['offer_price'],
+                'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => ($product['price'] - $product['offer_price']) * $product['quantity']
+                'total_amount' => $product['sale_price'] * $product['sale_quantity']
             ];
             array_push($product_return_items, $product_item);
 
-            $grand_total_amount += ($product['price'] - $product['offer_price']) * $product['quantity'];
+            $grand_total_amount += $product['sale_price'] * $product['sale_quantity'];
             $total_qty += $product['sale_quantity'];
         }
 
@@ -411,9 +410,9 @@ class ReturnController extends Controller
         $order_details =  $request->session()->get('product_order_data');
         $cart_return_lists = [];
         foreach ($order_details as $key => $returnItem) {
-            
-            $oldPrOrdItem = ProductOrderItem::where('product_order_id',$returnItem['product_order_id'])
-            ->where('product_id',$returnItem['product_id'])->first();
+
+            $oldPrOrdItem = ProductOrderItem::where('product_order_id', $returnItem['product_order_id'])
+                ->where('product_id', $returnItem['product_id'])->first();
 
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['price'];
@@ -557,9 +556,9 @@ class ReturnController extends Controller
         $sale_quantity = $request->sale_quantity;
         $customer_id = $request->customer_id;
 
-        $isOrdItem = ProductOrderItem::where('warehouse_id',$warehouse_id)
-        ->where('product_id',$product_id)
-        ->where('customer_id',$customer_id)->frist();
+        $isOrdItem = ProductOrderItem::where('warehouse_id', $warehouse_id)
+            ->where('product_id', $product_id)
+            ->where('customer_id', $customer_id)->first();
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $isOrdItem->product_id)->where('product_prices.warehouse_id', $isOrdItem->warehouse_id)
@@ -578,7 +577,7 @@ class ReturnController extends Controller
             }
             $cart_list = $request->session()->get('cart_product_list');
             if (!$cart_list) {
-                if (strtotime($product_details->offer_start_date)  <= now() && strtotime($product_details->offer_end_date) >= now()) {
+                if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                     $offer_price = $product_details->offer_price;
                 } else {
                     $offer_price = 0;
@@ -594,14 +593,13 @@ class ReturnController extends Controller
                     "cost_price" => $product_details->cost_price,
                     "name" => $product_details->name,
                     "price" => $product_details->price,
-                    "sale_price" => $request->sale_price,
+                    "sale_price" => $request->net_price ? $request->net_price : $product_details->price,
                     "offer_price" =>  $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
                     "tax_rate" => $product_details->tax_rate,
                     "offer_start_date" => $product_details->offer_start_date,
                     "offer_end_date" => $product_details->offer_end_date,
-
                     "customer_id" => $customer_id,
                 );
                 $request->session()->put('cart_product_list', $cart_product_list);
@@ -634,14 +632,13 @@ class ReturnController extends Controller
                             "cost_price" => $product_details->cost_price,
                             "name" => $product_details->name,
                             "price" => $product_details->price,
-                            "sale_price" => $request->sale_price,
+                            "sale_price" => $request->net_price ? $request->net_price : $product_details->price,
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
                             "tax_rate" => $product_details->tax_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
-
                             "customer_id" => $customer_id,
                         );
 
@@ -660,14 +657,13 @@ class ReturnController extends Controller
                             "cost_price" => $cart_product_list_pp[$key]['cost_price'],
                             "name" => $cart_product_list_pp[$key]['name'],
                             "price" => $cart_product_list_pp[$key]['price'],
-                            "sale_price" => $request->sale_price,
+                            "sale_price" => $request->net_price ? $request->net_price : $cart_product_list_pp[$key]['price'],
                             "offer_price" => $cart_product_list_pp[$key]['offer_price'],
                             "quantity" => $cart_product_list_pp[$key]['quantity'],
                             "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
                             "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
                             "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
                             "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
-
                             "customer_id" => $customer_id,
                         );
                     }
@@ -690,14 +686,13 @@ class ReturnController extends Controller
                         "product_color_id" => $product_details->product_color_id,
                         "cost_price" => $product_details->cost_price,
                         "price" => $product_details->price,
-                        "sale_price" => $request->sale_price,
+                        "sale_price" => $request->net_price  ? $request->net_price : $product_details->price,
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
                         "tax_rate" => $product_details->tax_rate,
                         "offer_start_date" => $product_details->offer_start_date,
                         "offer_end_date" => $product_details->offer_end_date,
-
                         "customer_id" => $customer_id,
                     );
                     $request->session()->push('cart_product_list', $cart_product_list);
@@ -705,16 +700,16 @@ class ReturnController extends Controller
             }
             //$request->session()->forget('cart_product_list');
 
-            //return $cart_product_list;
+            // return $cart_product_list;
 
             return response()->json($product_details);
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
 
-            $msg = ['msg'=>"Order Item not found!",'data'=>0];
+            $msg = ['msg' => "Order Item not found!", 'data' => 0];
             return response()->json($msg);
         }
     }
-
+    
 }

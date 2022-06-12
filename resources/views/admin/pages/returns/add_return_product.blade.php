@@ -200,6 +200,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable">
+                                                    
                                                     @php
                                                         
                                                         $pr = 0;
@@ -210,12 +211,13 @@
                                                         $s_total = 0;
                                                     @endphp
                                                     @if (Session::has('cart_product_list'))
+                                                    
                                                         @php
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
+                                                            
                                                         @endphp
-
                                                         @foreach (Session::get('cart_product_list') as $key => $value)
                                                             @php
                                                                 $totalItem += 1;
@@ -228,33 +230,18 @@
                                                                 $quantity = $cart_product_list[$key]['quantity'];
                                                                 $sale_quantity = $cart_product_list[$key]['sale_quantity'];
                                                                 
-                                                                if ($cart_product_list[$key]['offer_price'] > 0) {
-                                                                    // $discount = ($cart_product_list[$key]['price'] - $cart_product_list[$key]['offer_price']) * $cart_product_list[$key]['sale_quantity'];
-                                                                    // $tax_value = ceil(($cart_product_list[$key]['offer_price'] / 100) * $cart_product_list[$key]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                    $total_sale = $cart_product_list[$key]['offer_price'] * $cart_product_list[$key]['sale_quantity'];
-                                                                    $sub_total = $total_sale;
-                                                                    $sale_price = $cart_product_list[$key]['offer_price'];
+                                                                // $discount = 0;
+                                                                // $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
+                                                                $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                $sub_total = $total_sale;
+                                                                $sale_price = $cart_product_list[$key]['price'];
                                                                 
-                                                                    $pr += $cart_product_list[$key]['price'];
-                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
-                                                                    // $disc += $discount;
-                                                                    $s_total += $sub_total;
-                                                                    // $total_tax += $tax_value;
-                                                                } else {
-                                                                    // $discount = 0;
-                                                                    // $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                    $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
-                                                                    $sub_total = $total_sale;
-                                                                    $sale_price = $cart_product_list[$key]['price'];
-                                                                
-                                                                    $pr += $cart_product_list[$key]['price'];
-                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
-                                                                    // $disc += $discount;
-                                                                    $s_total += $sub_total;
-                                                                    // $total_tax += $tax_value;
-                                                                }
+                                                                $pr += $cart_product_list[$key]['price'];
+                                                                $offer_pr += $cart_product_list[$key]['offer_price'];
+                                                                $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                // $disc += $discount;
+                                                                $s_total += $sub_total;
+                                                                // $total_tax += $tax_value;
                                                             @endphp
                                                             <tr>
                                                                 <td>{{ $product_name }}
@@ -288,7 +275,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </td>
-                                                                
+
                                                                 <td class="text-right"
                                                                     id="subTotal_{{ $product_id }}">
                                                                     {{ $sub_total }}
@@ -326,9 +313,10 @@
                                                             <input type="hidden" name="quantity1" id="sales_total_qty"
                                                                 value="{{ $qty }}">
                                                         </th>
-                                                        
+
                                                         <th class="text-right">
-                                                            <strong id="total_sales_price">{{ number_format($s_total) }}</strong>
+                                                            <strong
+                                                                id="total_sales_price">{{ number_format($s_total) }}</strong>
                                                             <input type="hidden" name="sub_total_amount"
                                                                 id="sub_total_amount" value="{{ $s_total }}">
                                                         </th>
@@ -578,10 +566,10 @@
                         type: 1
                     },
                     success: function(response) {
-                        // alert(response.sale_price);
+                        // console.log(response);
                         if (response.data == 0) {
-                                alert(response.msg);
-                        }else{
+                            alert(response.msg);
+                        } else {
                             $('#cart_quantity').val(1);
                             var unit_price = response.price;
                             var offer_price = response.offer_price;
@@ -634,7 +622,7 @@
                                 sales_get_total_amount_quantity();
                             }
 
-                        } 
+                        }
                         sales_get_total_amount_quantity();
                     },
                     dataType: 'json',
@@ -797,7 +785,7 @@
                 var sale_price = $("#net_price_" + id + "").val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    url: '{{ URL::route('admin.search_order_item_details') }}',
                     data: {
                         id: id,
                         warehouse_id: warehouse_id,
@@ -836,7 +824,7 @@
                 },
                 success: function(result) {
 
-                    // alert(result.sale_quantity);
+                    // console.log(result);
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
                     // alert(result.sale_amount);
