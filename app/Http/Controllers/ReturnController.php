@@ -506,6 +506,7 @@ class ReturnController extends Controller
                     "unit_discount" => $returnItem['unit_discount'],
                     "price" => $returnItem['price'],
                     "quantity" => $returnItem['quantity'],
+                    "old_quantity" => $returnItem['old_quantity'],
                     "total_discount" => $returnItem['total_discount'],
                     "total_amount" => $returnItem['total_amount'],
                 );
@@ -537,6 +538,12 @@ class ReturnController extends Controller
             $data['amount'] +=  $value['total_amount'];
         }
         return response()->json($data);
+    }
+
+    public function product_return_session_destroy(Request $request)
+    {
+        $request->session()->forget('product_order_data');
+        return back()->with('info','Reset successfully!');
     }
 
     public function return_products_modal(Request $request, $id)
