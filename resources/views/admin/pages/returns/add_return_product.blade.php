@@ -763,7 +763,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 1000);
+            }, 2000);
         }
 
         function removeRow(id) {
@@ -863,7 +863,7 @@
                     maxResults: 10,
                     delay: 1000
                 });
-            }, 1000);
+            }, 2000);
         }
 
 
