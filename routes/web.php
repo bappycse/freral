@@ -120,6 +120,9 @@ require __DIR__ . '/purchase.php';
 // Purchase Return
 require __DIR__ . '/purchaseReturn.php';
 
+// Sale Return
+require __DIR__ . '/return.php';
+
 // Reports 
 require __DIR__ . '/reports.php';
 
@@ -240,35 +243,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('quotations', QuotationController::class);
     // return view('admin.pages.quotation.quotes');
 
-    // Returns
-    Route::resource('returns', ReturnController::class);
-    Route::get('return-order', [ReturnController::class, 'search_order_for_return'])
-    ->name('product.return_order');
-
-    Route::get('return-product', [ReturnController::class, 'return_product'])
-    ->name('product.return');
-    
-    Route::post('store-return-product', [ReturnController::class, 'store_return_product'])
-    ->name('product.return.store');
-
-    Route::get('return-products-modal/{id}', [ReturnController::class, 'return_products_modal'])
-    ->name('return.modal');
-
-    Route::get('return-order-details', [ReturnController::class, 'return_order_details'])
-    ->name('product.return_order_details');
-
-    Route::get('return-total-amount', [ReturnController::class, 'returnTotalAmount'])
-    ->name('product.total_return');
-
-    Route::get('return-total-amount-update', [ReturnController::class, 'return_order_details_updated'])
-    ->name('product.total_return_update');
-
-    Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])
-    ->name('product.total_return_delete');
-
-    Route::get('get-return-order-item', [ReturnController::class, 'search_order_item_details'])
-    ->name('search_order_item_details');
-
+   
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 

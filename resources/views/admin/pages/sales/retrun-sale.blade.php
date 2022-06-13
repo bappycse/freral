@@ -334,12 +334,11 @@
                         id: order_id,
                     },
                     success: function(response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('Server Not Responding!');
                         } else {
                             $('#tbody').html(response.html);
-
 
                             $('#warehouseID').val(response.data.warehouseName);
                             $('#customerID').val(response.data.customerName);
