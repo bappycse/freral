@@ -385,12 +385,12 @@
                                         <label for="payment_term">Payment Term</label>
                                         <select name="payment_term" class="form-control input-tip select">
                                             <option value="Cash on Delivery"
-                                                {{ $product_orders == 'Cash on Delivery' ? 'selected' : '' }}>Cash on
+                                                {{ $product_orders->payment_term == 'Cash on Delivery' ? 'selected' : '' }}>Cash on
                                                 Delivery</option>
-                                            <option value="Cash" {{ $product_orders == 'Cash' ? 'selected' : '' }}>Cash
+                                            <option value="Cash" {{ $product_orders->payment_term == 'Cash' ? 'selected' : '' }}>Cash
                                             </option>
                                             <option value="Online Payment"
-                                                {{ $product_orders == 'Online Payment' ? 'selected' : '' }}>Online
+                                                {{ $product_orders->payment_term == 'Online Payment' ? 'selected' : '' }}>Online
                                                 Payment</option>
                                         </select>
 
