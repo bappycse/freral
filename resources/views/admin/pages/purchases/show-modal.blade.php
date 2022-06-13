@@ -110,7 +110,7 @@
                     @endif
                 @endforeach
 
-                @if (!empty($purchase_return))
+                @if ($purchase_return->isNotEmpty())
                     <tr style="background: #f0ad4e30">
                         <td></td>
                         <td colspan="5"><strong> Returned Items</strong></td>
@@ -137,7 +137,7 @@
                                 {{ $item->purchase_cost }} </td>
                             <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
 
-                                -{{ $item->total_cost }}
+                                -{{ number_format($item->total_cost, 2) }}
                             </td>
                         </tr>
 
@@ -146,15 +146,16 @@
                 @endforeach
             </tbody>
             <tfoot>
-                <tr>
-                    <td colspan="4" style="text-align:right;">Total Return Amount
-                        (BDT)
-                    </td>
-                    <td style="text-align:right; padding-right:10px;">
-                        -{{ number_format($return_total, 2) }}
-                    </td>
-                </tr>
-
+                @if ($purchase_return->isNotEmpty())
+                    <tr>
+                        <td colspan="4" style="text-align:right;">Total Return Amount
+                            (BDT)
+                        </td>
+                        <td style="text-align:right; padding-right:10px;">
+                            -{{ number_format($return_total, 2) }}
+                        </td>
+                    </tr>
+                @endif
                 <tr>
                     <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount
                         (BDT)

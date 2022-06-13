@@ -100,7 +100,7 @@
                     <tr>
                         <td style="text-align:center">
                             {{ $loop->iteration }}</td>
-                        <td style="text-align:center">
+                        <td>
                             {{ $details->product->name }}
                             <br>
                             <small> SKU: {{ $details->product->sku }} </small>
@@ -114,7 +114,7 @@
                         <td style="text-align:center">
                             {{ $details->quantity }}</td>
                         <td style="text-align:center">{{ $details->price }}</td>
-                        <td style="text-align:center">
+                        <td style="text-align:right">
                             @php
                                 $sub_total = $details->quantity * $details->price;
                                 $grand_total += $sub_total;
@@ -135,80 +135,92 @@
                         <td></td>
                     </tr>
                 @endforelse
-                @if (!empty($sales_return))
-                <tr style="background: #f0ad4e30">
-                    <td></td>
-                    <td colspan="5"><strong> Returned Items</strong></td>
-                </tr>
-            @endif
-
-            @php $return_total = 0; @endphp
-
-            @foreach ($sales_return as $return_item)
-                @foreach ($return_item->product_return_item as $item)
-                    {{-- {{ $return_item->purchase_return_item }} --}}
-
-                    <tr>
-                        <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
-                            {{ $loop->iteration }}</td>
-                        <td style="vertical-align:middle;background: #f0ad4e30">
-                            {{ $item->product->name }}- ({{ $item->product->sku }})
-
-                        </td>
-                        <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
-                            {{ $item->quantity }}
-                        </td>
-                        <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
-                            {{ $item->price }} </td>
-                        <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
-
-                            -{{ $item->total_amount }}
-                        </td>
+                @if ($sales_return->isNotEmpty())
+                    <tr style="background: #f0ad4e30">
+                        <td></td>
+                        <td colspan="5"><strong> Returned Items</strong></td>
                     </tr>
+                @endif
 
-                    @php $return_total += $item->total_amount;  @endphp
+                @php $return_total = 0; @endphp
+
+                @foreach ($sales_return as $return_item)
+                    @foreach ($return_item->product_return_item as $item)
+                        {{-- {{ $return_item->purchase_return_item }} --}}
+
+                        <tr>
+                            <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
+                                {{ $loop->iteration }}</td>
+                            <td style="vertical-align:middle;background: #f0ad4e30">
+                                {{ $item->product->name }}- ({{ $item->product->sku }})
+
+                            </td>
+                            <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
+                                {{ $item->quantity }}
+                            </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                                {{ $item->price }} </td>
+                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+
+                                -{{ $item->total_amount }}
+                            </td>
+                        </tr>
+
+                        @php $return_total += $item->total_amount;  @endphp
+                    @endforeach
                 @endforeach
-            @endforeach
 
             </tbody>
             <tfoot>
+                @if ($sales_return->isNotEmpty())
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
+                        </td>
+                        <td style="text-align:right; padding-right:10px;">{{ $return_total }}</td>
+                    </tr>
+                @endif
                 <tr>
                     <td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
                     </td>
                     <td style="text-align:right; padding-right:10px;">{{ $grand_total }}</td>
                 </tr>
 
-
-                <tr>
-                    <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
-                    <td style="text-align:right; padding-right:10px;">
-                        @php
-                            $total_discount = $grand_total - $sale_grand_total;
-                        @endphp
-                        {{ $result->order_discount }}
-                        {{-- <small>({{ $result->discounts }})
+                @if ($result->order_discount > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            @php
+                                $total_discount = $grand_total - $sale_grand_total;
+                            @endphp
+                            {{ $result->order_discount }}
+                            {{-- <small>({{ $result->discounts }})
                         </small> --}}
 
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
-                    <td style="text-align:right; padding-right:10px;">
-                        @php
-                            
-                        @endphp
-                        {{ $tax = $result->taxes_value }}
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
-                    <td style="text-align:right; padding-right:10px;">
-                        @php
-                            $shipping = $result->shipping_charge;
-                        @endphp
-                        {{ $shipping }}
-                    </td>
-                </tr>
+                        </td>
+                    </tr>
+                @endif
+                @php
+                    $tax = $result->taxes_value ? $result->taxes_value : 0;
+                @endphp
+                @if ($tax > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            {{ $tax }}
+                        </td>
+                    </tr>
+                @endif
+                @if ($result->shipping_charge > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            @php
+                                $shipping = $result->shipping_charge;
+                            @endphp
+                            {{ $shipping }}
+                        </td>
+                    </tr>
+                @endif
                 <tr>
                     <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
                     </td>
@@ -220,14 +232,18 @@
 
                     </td>
                 </tr>
-                <tr>
-                    <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
-                    </td>
-                    <td style="text-align:right; font-weight:bold;">
+                
+                @if ($result->paid > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+                        </td>
+                        <td style="text-align:right; font-weight:bold;">
 
-                        {{ $result->paid }}
-                    </td>
-                </tr>
+                            {{ $result->paid }}
+                        </td>
+                    </tr>
+                @endif
+
                 @if ($result->due > 0)
                     <tr>
                         <td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
