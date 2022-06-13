@@ -54,7 +54,7 @@
                         {{ $item->product->name }} - ({{ $item->product->sku }})
                     </td>
                     <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                    <td style="width: 100px; text-align:right; vertical-align:middle;">
+                    <td style="width: 100px; text-align:center; vertical-align:middle;">
                         {{ $item->product->cost_price }}
                     </td>
                     <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->purchase_cost }}
@@ -74,7 +74,7 @@
         <tfoot>
             <tr>
                 <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
-                <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
+                <td style="text-align:center; font-weight:bold;">{{ $totalItemQuantity }}</td>
                 <td style="text-align:right; font-weight:bold;">{{ $purchase_return_details->total_amount }}</td>
             </tr>
         </tfoot>

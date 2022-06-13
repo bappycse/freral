@@ -149,7 +149,7 @@
                                         <label class="table-label">Order Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Code - Name)</th>
@@ -188,6 +188,7 @@
                                                                 $product_id = $value['product_id'];
                                                                 $warehouse_id = $value['warehouse_id'];
                                                                 $product_name = $value['name'];
+                                                                $product_sku = $value['sku'];
                                                                 
                                                                 $product_price = $value['price'];
                                                                 $sale_price = $value['sale_price'];
@@ -206,7 +207,9 @@
                                                                 // $total_tax += $tax_value;
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}
+                                                                <th>{{ $product_name }} 
+                                                                    <strong>SKU: </strong>
+                                                                    <small>{{ $product_sku }}</small>
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
@@ -230,7 +233,6 @@
                                                                 <th>
                                                                     <input type="number" name="quantity[]"
                                                                         value="{{ $sale_quantity }}" min="0"
-                                                                        max="{{ $quantity }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
@@ -318,7 +320,7 @@
                                         <label for="taxes_id">Order Tax </label>
                                         <select name="taxes_id" id="taxes_id" class="form-control"
                                             onChange="calculateTaxShippingDiscount()">
-                                            <option value="0">No Tax</option>
+                                            <option value="">No Tax</option>
                                             @foreach ($taxes as $tax)
                                                 <option value="{{ $tax->id }}"
                                                     {{ $tax->id == $product_orders->tax_rate_id ? 'selected' : '' }}>
@@ -488,8 +490,9 @@
                         <tbody>
                             <tr class="warning">
                                 <td>Items
-                                    <span class="totals_val pull-right" id="titems">{{ $totalItem ?: 0 }}</span>
-                                    <input type="hidden" id="titem" value="{{ $totalItem ?: 0 }}">
+                                    <span class="totals_val pull-right"
+                                        id="titems">{{ $totalItem ? $totalItem : 0 }}</span>
+                                    <input type="hidden" id="titem" value="{{  $totalItem ? $totalItem : 0 }}">
 
                                 </td>
                                 <td>Total
