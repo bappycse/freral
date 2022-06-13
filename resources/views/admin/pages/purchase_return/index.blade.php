@@ -243,7 +243,7 @@
     @push('scripts')
         <script>
             function PurchaseReturnDetails(pReturntId) {
-                console.log(pReturntId);
+                // console.log(pReturntId);
                 $.ajax({
                         url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
                         type: 'GET',

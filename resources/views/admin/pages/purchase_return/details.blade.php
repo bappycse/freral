@@ -120,21 +120,21 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal"
+                        <a href="" data-toggle="modal"
                             data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary"
+                        <a href="" class="tip btn btn-primary"
                             title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/edit/1741"
+                        <a href=""
                             class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                             <i class="fa fa-edit"></i>
                             <span class="hidden-sm hidden-xs">Edit</span>
@@ -142,7 +142,7 @@
                     </div>
                     <div class="btn-group">
                         <a href="#" class="tip btn btn-danger bpo" title=""
-                            data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+                            data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                             data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>

@@ -202,7 +202,7 @@
                                     <tr>
                                         <td style="text-align:center">
                                             {{ $loop->iteration }}</td>
-                                        <td style="text-align:center">
+                                        <td>
                                             {{ $details->product->name }}
                                             <br>
                                             <small> SKU: {{ $details->product->sku }} </small>
@@ -218,7 +218,7 @@
                                         <td style="text-align:center">{{ $details->unit_price }}</td>
                                         <td style="text-align:right; width:120px; padding-right:10px;">
                                             {{ $details->price }} </td>
-                                        <td style="text-align:center">
+                                        <td style="text-align:right">
                                             @php
                                                 $sub_total = $details->quantity * $details->price;
                                                 $grand_total += $sub_total;
@@ -248,61 +248,71 @@
                                     <td style="text-align:right; padding-right:10px;">{{ $grand_total }}</td>
                                 </tr>
 
+                                @if ($order_detail->order_discount > 0)
+                                    <tr>
+                                        <td colspan="5" style="text-align:right; padding-right:10px;;">Order Discount (BDT)
+                                        </td>
+                                        <td style="text-align:right; padding-right:10px;">
+                                            @php
+                                                $total_discount = $grand_total - $sale_grand_total;
+                                            @endphp
+                                            {{ $order_detail->order_discount }}
 
-                                <tr>
-                                    <td colspan="5" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
-                                    <td style="text-align:right; padding-right:10px;">
-                                        @php
-                                            $total_discount = $grand_total - $sale_grand_total;
-                                        @endphp
-                                        {{ $order_detail->order_discount }}
-                                        {{-- <small>({{ $order_detail->discounts }})
-                                        </small> --}}
+                                        </td>
+                                    </tr>
+                                @endif
+                                @php
+                                    $tax = $order_detail->taxes_value ? $order_detail->taxes_value : 0;
+                                @endphp
+                                @if ($tax > 0)
+                                    <tr>
+                                        <td colspan="5" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+                                        <td style="text-align:right; padding-right:10px;">
 
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="5" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
-                                    <td style="text-align:right; padding-right:10px;">
-                                        @php
-                                            
-                                        @endphp
-                                        {{ $tax = $order_detail->taxes_value }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="5" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
-                                    <td style="text-align:right; padding-right:10px;">
-                                        @php
-                                            $shipping = $order_detail->shipping_charge;
-                                        @endphp
-                                        {{ $shipping }}
-                                    </td>
-                                </tr>
+                                            {{ $tax }}
+                                        </td>
+                                    </tr>
+                                @endif
+                                @php
+                                    $shipping = $order_detail->shipping_charge ? $order_detail->shipping_charge : 0;
+                                @endphp
+                                @if ($shipping > 0)
+                                    <tr>
+                                        <td colspan="5" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+                                        <td style="text-align:right; padding-right:10px;">
+
+                                            {{ $shipping }}
+                                        </td>
+                                    </tr>
+                                @endif
                                 <tr>
                                     <td colspan="5" style="text-align:right; font-weight:bold;">Total Amount (BDT)
                                     </td>
                                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                         @php
-                                            $total = ($sale_grand_total + $shipping + $tax) - $order_detail->order_discount;
+                                            $total = $sale_grand_total + $shipping + $tax - ($order_detail->order_discount ? $order_detail->order_discount : 0);
                                         @endphp
                                         {{ $total }}
 
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
-                                    </td>
-                                    <td style="text-align:right; font-weight:bold;">
+                                @if ($order_detail->paid > 0)
+                                    <tr>
+                                        <td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
+                                        </td>
+                                        <td style="text-align:right; font-weight:bold;">
 
-                                        {{ $order_detail->paid }}
-                                    </td>
-                                </tr>
+                                            {{ $order_detail->paid }}
+                                        </td>
+                                    </tr>
+                                @endif
                                 @if ($order_detail->due > 0)
                                     <tr>
-                                        <td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+                                        <td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance
+                                            (BDT)
                                         </td>
-                                        <td style="text-align:right; font-weight:bold;">{{ $order_detail->due }}</td>
+                                        <td style="text-align:right; font-weight:bold;">{{ $order_detail->due }}
+                                        </td>
                                     </tr>
                                 @endif
 
@@ -341,9 +351,10 @@
                                 <input type="hidden" name="rm" value="2">
                                 <input type="hidden" name="return" value="">
                                 <input type="hidden" name="cancel_return" value="">
-                                <input type="hidden" name="notify_url" value=">
-                                                                            <input type=" hidden" name="custom"
-                                    value="SALE6010__2389.4__0">
+                                <input type="hidden" name="notify_url"
+                                    value=">
+                                                                                                                                <input type=" hidden"
+                                    name="custom" value="SALE6010__2389.4__0">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Paypal</button>
                             </form>
@@ -396,7 +407,8 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="{{ route('admin.sales.generatePDF', $order_detail->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                        <a href="{{ route('admin.sales.generatePDF', $order_detail->id) }}" class="tip btn btn-primary"
+                            title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
@@ -407,19 +419,19 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="{{ route('admin.sales.edit', $order_detail->id) }}" class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
+                        <a href="{{ route('admin.sales.edit', $order_detail->id) }}"
+                            class="tip btn btn-warning tip sledit" title="" data-original-title="Edit">
                             <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title=""
-                        onclick="
-                        var result = confirm('Are you sure you want to delete this record?');
-                        if(result){
-                        event.preventDefault();
-                        document.getElementById('delete-form-{{ $order_detail->id }}').submit();
-                        }"
-                            data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
+                        <a href="#" class="tip btn btn-danger bpo" title="" onclick="
+                                                                            var result = confirm('Are you sure you want to delete this record?');
+                                                                            if(result){
+                                                                            event.preventDefault();
+                                                                            document.getElementById('delete-form-{{ $order_detail->id }}').submit();
+                                                                            }" data-html="true" data-placement="top"
+                            data-original-title="<b>Delete Sale</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
                         </a>

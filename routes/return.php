@@ -31,6 +31,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
  Route::get('return-total-amount-delete', [ReturnController::class, 'return_order_details_deleted'])
  ->name('product.total_return_delete');
 
+ Route::get('/product-return-session-destroy', [ReturnController::class, 'product_return_session_destroy'])
+ ->name('product_return_session_destroy');
+ 
 //  single product return methods routes //
 Route::get('get-return-order-item', [ReturnController::class, 'search_order_item_details'])
 ->name('search_order_item_details');
@@ -43,6 +46,8 @@ Route::get('get-return-order-item', [ReturnController::class, 'search_order_item
 
  Route::get('/single-product-return-session-destroy', [ReturnController::class, 'single_product_return_session_destroy'])
  ->name('single_product_return_session_destroy');
+
+
 
 
 

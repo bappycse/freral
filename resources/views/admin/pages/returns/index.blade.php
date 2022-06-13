@@ -181,7 +181,8 @@
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         {!! $return->reson_for_cancellation !!}</td>
-                                                    <td class="text-right">
+                                                    <td class="text-right" onClick="returnProductDetails({{ $return->id }})"
+                                                        data-toggle="modal" data-target="#modalDetails">
                                                         <strong>{{ $return->total_amount }}</strong>
                                                     </td>
                                                     <td class="">
