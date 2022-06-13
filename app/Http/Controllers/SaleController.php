@@ -77,7 +77,7 @@ class SaleController extends Controller
             $product_item = [
                 'product_id' => $product['product_id'],
                 'warehouse_id' => intval($product['warehouse_id']),
-                'customer_id' => intval($product['customer_id']),
+                'customer_id' => $request->customer_id,
                 'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
@@ -86,7 +86,7 @@ class SaleController extends Controller
                 'product_color_id' => $product['product_color_id'],
                 'unit_price' => $product['price'],
                 // 'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['offer_price'],
+                'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
                 'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
@@ -733,11 +733,11 @@ class SaleController extends Controller
             $data['offer_price'] +=  $value['offer_price'];
             $data['discount'] += $value['offer_price'] > 0 ? ($value['price'] - $value['offer_price']) * $value['sale_quantity'] : 0;
             $data['sale_quantity'] +=  $value['sale_quantity'];
-            if($value['offer_price']>0){
-                $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
-            }else{
+            // if($value['offer_price']>0){
+            //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
+            // }else{
                 $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
-            }
+            // }
             
         }
         return response()->json($data);

@@ -146,12 +146,14 @@
                                                     {{ $return->purchase_return_date }}</td>
                                                 <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
                                                     data-target="#modalDetails">
-                                                    @php
-                                                        $extrastr = $return->purchase_id;
-                                                        if (strlen($return->purchase_id) < 6) {
-                                                            $extrastr = substr('000000', 0, floor(6 - strlen($return->purchase_id)));
-                                                    } @endphp
-                                                    PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
+                                                    @if ($return->purchase_id)
+                                                        @php
+                                                            $extrastr = $return->purchase_id;
+                                                            if (strlen($return->purchase_id) < 6) {
+                                                                $extrastr = substr('000000', 0, floor(6 - strlen($return->purchase_id)));
+                                                        } @endphp
+                                                        PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
+                                                    @endif
                                                 </td>
                                                 <td class=""
                                                     onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
@@ -173,7 +175,8 @@
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
-                                                <td class="text-right"><strong>{{ $return->total_amount }}</strong>
+                                                <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
                                                     <div class="text-center">
