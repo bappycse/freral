@@ -123,7 +123,8 @@
                             <tbody id="tbody">
                                 @foreach($orders as $item)
                                     <tr>
-                                        <td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                             @php
                                                 $i = $orders->perPage() * ($orders->currentPage() - 1);
                                             @endphp
@@ -161,7 +162,8 @@
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
-                                        <td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                             <div class="text-center">
                                                 <span class="row_status label label-success">
                                                     @if ($item->order_status == 1)
@@ -173,13 +175,20 @@
                                             </div>
                                         </td>
 
-                                        <td class="text-center">{{ $item->total_qty }}</td>
-                                        <td>
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->total_qty }}
+                                        </td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                             <div class="text-right">{{ $item->grand_total }}</div>
                                         </td>
-                                        <td>{{ $item->paid }}</td>
-                                        <td>{{ $item->due }}</td>
-                                        <td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->paid }}
+                                        </td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->due }}</td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                             <div class="text-center">
                                                 <span class="payment_status label label-success">
                                                     @if ($item->payment_status == 2)

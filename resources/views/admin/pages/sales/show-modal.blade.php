@@ -184,17 +184,17 @@
                     </td>
                     <td style="text-align:right; padding-right:10px;">{{ $grand_total }}</td>
                 </tr>
-
-                @if ($result->order_discount > 0)
+                @php
+                    $order_discount = $result->order_discount ? $result->order_discount : 0;
+                @endphp
+                @if ($order_discount > 0)
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
                         <td style="text-align:right; padding-right:10px;">
                             @php
                                 $total_discount = $grand_total - $sale_grand_total;
                             @endphp
-                            {{ $result->order_discount }}
-                            {{-- <small>({{ $result->discounts }})
-                        </small> --}}
+                            {{ $order_discount }}
 
                         </td>
                     </tr>
@@ -210,13 +210,14 @@
                         </td>
                     </tr>
                 @endif
-                @if ($result->shipping_charge > 0)
+                @php
+                    $shipping = $result->shipping_charge;
+                @endphp
+                @if ($shipping > 0)
                     <tr>
                         <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
                         <td style="text-align:right; padding-right:10px;">
-                            @php
-                                $shipping = $result->shipping_charge;
-                            @endphp
+
                             {{ $shipping }}
                         </td>
                     </tr>
@@ -226,13 +227,13 @@
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                         @php
-                            $total = $sale_grand_total + $shipping + $tax - $result->order_discount;
+                            $total = $sale_grand_total + $shipping + $tax - ($result->order_discount ? $result->order_discount : 0);
                         @endphp
                         {{ $total }}
 
                     </td>
                 </tr>
-                
+
                 @if ($result->paid > 0)
                     <tr>
                         <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
