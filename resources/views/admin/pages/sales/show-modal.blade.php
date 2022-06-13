@@ -135,6 +135,40 @@
                         <td></td>
                     </tr>
                 @endforelse
+                @if (!empty($sales_return))
+                <tr style="background: #f0ad4e30">
+                    <td></td>
+                    <td colspan="5"><strong> Returned Items</strong></td>
+                </tr>
+            @endif
+
+            @php $return_total = 0; @endphp
+
+            @foreach ($sales_return as $return_item)
+                @foreach ($return_item->product_return_item as $item)
+                    {{-- {{ $return_item->purchase_return_item }} --}}
+
+                    <tr>
+                        <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
+                            {{ $loop->iteration }}</td>
+                        <td style="vertical-align:middle;background: #f0ad4e30">
+                            {{ $item->product->name }}- ({{ $item->product->sku }})
+
+                        </td>
+                        <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
+                            {{ $item->quantity }}
+                        </td>
+                        <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                            {{ $item->price }} </td>
+                        <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+
+                            -{{ $item->total_amount }}
+                        </td>
+                    </tr>
+
+                    @php $return_total += $item->total_amount;  @endphp
+                @endforeach
+            @endforeach
 
             </tbody>
             <tfoot>

@@ -86,7 +86,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
+                                {{-- <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
                                     <div class="well well-sm">
                                         <div class="form-group" style="margin-bottom:0;">
                                             <div class="input-group wide-tip">
@@ -112,7 +112,7 @@
                                         </div>
                                         <div class="clearfix"></div>
                                     </div>
-                                </div>
+                                </div> --}}
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
                                         <label class="table-label">Order Items </label>

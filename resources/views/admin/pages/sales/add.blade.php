@@ -190,7 +190,7 @@
                                         <label class="table-label">Order Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Code - Name)</th>
@@ -226,6 +226,7 @@
                                                                 $totalItem += 1;
                                                                 $cart_product_list = Session::get('cart_product_list');
                                                                 $product_name = $cart_product_list[$key]['name'];
+                                                                $product_sku = $cart_product_list[$key]['sku'];
                                                                 $product_price = $cart_product_list[$key]['price'];
                                                                 // $product_tax_rate = $cart_product_list[$key]['tax_rate'];
                                                                 $product_id = $cart_product_list[$key]['product_id'];
@@ -262,7 +263,9 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <td>{{ $product_name }}
+                                                                <td>{{ $product_name }} <br>
+                                                                    <strong>SKU: </strong>
+                                                                    <small>{{ $product_sku }}</small>
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -766,7 +769,12 @@
                                 sales_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <td>${response.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}"></td>
+                                    <td>${response.name}<br>
+                                        <strong>SKU: </strong>
+                                        <small>${response.sku}</small>
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}"
+                                         value="${response.product_id}">
+                                        </td>
                                     <td><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></td>
                                     <td class="text-right">${unit_price}</td>
                                     <td><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})"></td>
