@@ -646,7 +646,7 @@ class SaleController extends Controller
 
             'total_amount' => $request->sub_total_amount,
             'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $request->taxes_value,
+            'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
             'shipping_charge' => $request->shipping_charge,
             'sub_total' =>  $request->sub_total_amount + $request->taxes_value + $request->shipping_charge,
             'order_discount' => $request->order_discount,
