@@ -176,7 +176,8 @@
                                                                         id="quantity_{{ $item['product_id'] }}"
                                                                         onKeyup="count_return_total({{ $item['product_id'] }})"
                                                                         onChange="count_return_total({{ $item['product_id'] }})"
-                                                                        value="{{ $item['quantity'] }}" min="1" max="{{ $item['quantity'] }}"
+                                                                        value="{{ $item['quantity'] }}" min="1"
+                                                                        max="{{ $item['quantity'] }}"
                                                                         class="form-control">
                                                                 </th>
                                                                 <th class="text-right"
@@ -269,13 +270,11 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.product.return') }}" class="btn btn-danger">Reset</a>
+                                        <a href="{{ route('admin.product_return_session_destroy') }}"
+                                            class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-                                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                    value
-                                </small>
+
                             </div>
                         </div>
                     </form>
@@ -383,7 +382,7 @@
 
         function count_return_total(id) {
             setTimeout(() => {
-            var quantity = $("#quantity_" + id + "").val();
+                var quantity = $("#quantity_" + id + "").val();
                 $.ajax({
                     type: "get",
                     url: '{{ URL::route('admin.product.total_return_update') }}',
@@ -405,7 +404,7 @@
 
 
         function deleteRow(id) {
-
+            // alert(id);
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.product.total_return_delete') }}',

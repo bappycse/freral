@@ -66,7 +66,7 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <select name="warehouse_id" id="warehouse_id" required="required"
-                                                        class="form-control input-tip select">
+                                                        class="form-control select">
                                                         @if (Session::has('purchase_warehouse_supplier'))
                                                             @php
                                                                 $warehouse_supplier = Session::get('purchase_warehouse_supplier');
@@ -312,7 +312,7 @@
                                         <label for="status">Purchase Status</label>
 
                                         <select name="status" required="required"
-                                            class="form-control input-tip select">
+                                            class="form-control">
                                             <option value="1">Pending</option>
                                             <option value="3">Completed</option>
                                         </select>
@@ -323,7 +323,7 @@
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
                                         <select name="payment_status" id="payment_status"
-                                            class="form-control input-tip select" required>
+                                            class="form-control" required>
                                             <option value="0">Due</option>
                                         </select>
 
@@ -514,7 +514,7 @@
 @endsection
 @push('scripts')
     <script>
-        $("#supplier_id").select2();
+        // $("#supplier_id").select2();
 
         $("#add_item").autocomplete({
 

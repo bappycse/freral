@@ -931,6 +931,7 @@ class SaleController extends Controller
                 "unit_discount" => $item->unit_discount,
                 "price" => $item->price,
                 "quantity" => $item->quantity,
+                "old_quantity" => $item->sale_quantity,
                 "total_discount" => $item->total_discount,
                 "total_amount" => $item->total_amount,
             );
