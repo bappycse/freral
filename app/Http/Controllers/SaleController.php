@@ -13,6 +13,7 @@ use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
+use App\Models\ProductReturn;
 use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
@@ -209,7 +210,14 @@ class SaleController extends Controller
         $result = ProductOrder::with(['order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse', 'customer'])->find($request->id);
-        $view = view('admin.pages.sales.show-modal', compact('result'))->render();
+
+
+        $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $request->id)->get();
+        $view = view('admin.pages.sales.show-modal', compact('result','sales_return'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -259,6 +267,7 @@ class SaleController extends Controller
 
             $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
+        // return session()->get('update_cart_product_list'
 
         return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
@@ -581,8 +590,8 @@ class SaleController extends Controller
         foreach ($products as $product) {
             $product_item = [
                 'product_id' => $product['product_id'],
-                'warehouse_id' => intval($product['warehouse_id']),
-                'customer_id' => intval($product['customer_id']),
+                'warehouse_id' => $request->warehouse_id,
+                'customer_id' => $request->customer_id,
                 'brand_id' => $product['brand_id'],
                 'product_name' => $product['name'],
                 'product_sku' => $product['sku'],
@@ -906,7 +915,7 @@ class SaleController extends Controller
 
         // $request->session()->forget('product_order_data');
 
-        $order_details = ProductOrder::with(['warehouse', 'order_items'])->find($id);
+        $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->find($id);
 
 
         foreach ($order_details->order_items as $item) {
@@ -940,7 +949,7 @@ class SaleController extends Controller
         $data['warehouseId'] = $order_details->warehouse_id;
         $data['warehouseName'] = $order_details->warehouse->name;
         $data['customerId'] = $order_details->customer_id;
-        $data['customerName'] = $order_details->name;
+        $data['customerName'] = $order_details->customer->name;
 
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
