@@ -55,8 +55,8 @@
                                     <div class="form-group">
                                         <label for="transfer_status">Status</label>
                                         <select name="transfer_status" id="transfer_status" class="form-control">
-                                            <option value="2">Completed</option>
                                             <option value="1">Pending</option>
+                                            <option value="2">Completed</option>
                                         </select> <small class="help-block" data-bv-validator="notEmpty"
                                             data-bv-for="status" data-bv-result="NOT_VALIDATED">Please enter/select a
                                             value</small>
