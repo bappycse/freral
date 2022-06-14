@@ -118,7 +118,7 @@
                                         <label class="table-label">Order Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Name,SKU)</th>

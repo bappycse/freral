@@ -308,6 +308,7 @@
         }
 
         function count_return_total(id) {
+            setTimeout(() => {
             var quantity = $("#quantity_" + id + "").val();
             $.ajax({
                 type: "get",
@@ -325,6 +326,7 @@
                 maxResults: 10,
                 delay: 100
             });
+        }, 2000);
         }
 
 

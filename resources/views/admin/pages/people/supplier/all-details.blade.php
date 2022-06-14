@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Customer Details
+    Supplier Details
 @endsection
 @section('content')
     <div class="row">
@@ -252,7 +252,22 @@
                                                             <td onClick="productDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">{{ $item->due }}</td>
                                                             <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->payment_status }}</td>
+                                                            data-toggle="modal" data-target="#modalDetails">
+                                                            <div class="text-center">
+
+                                                                @if ($item->payment_status == 1)
+                                                                    <span
+                                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                                @elseif($item->payment_status == 2)
+                                                                    <span
+                                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                                @else
+                                                                    <span
+                                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                                @endif
+                
+                                                            </div>
+                                                            </td>
                                                         </tr>
                                                     @empty
                                                         <tr>
@@ -597,13 +612,13 @@
                     $('#pdf').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getSalesReport/pdf/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#xls').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getSalesReport/0/xls/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#image').click(function(event) {
@@ -618,13 +633,13 @@
                     $('#pdf1').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getPaymentsReport/pdf/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#xls1').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getPaymentsReport/0/xls/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#image1').click(function(event) {

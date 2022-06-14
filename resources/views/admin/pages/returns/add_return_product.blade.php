@@ -187,7 +187,7 @@
                                         <label class="table-label">Return Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Code - Name)</th>
@@ -763,7 +763,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 1000);
+            }, 2000);
         }
 
         function removeRow(id) {
@@ -791,7 +791,7 @@
                                 <td>${value.product_name}
                                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" 
                                     value="${value.product_id}">
-                                    </td>
+                                </td>
                                 <td>
                                     <input type="text" name="serial_no" id="serial_no_${value.product_id}" 
                                     value="" class="form-control">
@@ -863,7 +863,7 @@
                     maxResults: 10,
                     delay: 1000
                 });
-            }, 1000);
+            }, 2000);
         }
 
 
