@@ -211,8 +211,9 @@
                                                                 <th>{{ $product_name }}
                                                                     <strong>SKU: </strong>
                                                                     <small>{{ $product_sku }}</small>
-                                                                    <input type="hidden" id="checkDuplicate_{{ $product_id }}" value="{{ $product_id }}"
-                                                                        name="product_id[]">
+                                                                    <input type="hidden"
+                                                                        id="checkDuplicate_{{ $product_id }}"
+                                                                        value="{{ $product_id }}" name="product_id[]">
                                                                 </th>
                                                                 <th>
                                                                     <input type="text" name="serial_no"
@@ -231,10 +232,13 @@
                                                                         onchange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         class="form-control">
                                                                 </th>
+                                                                @php
+                                                                    $maxValue = $sale_quantity + $available_quantity;
+                                                                @endphp
                                                                 <th>
                                                                     <input type="number" name="sale_quantity[]"
                                                                         value="{{ $sale_quantity }}" min="0"
-                                                                        max="{{ $available_quantity }}"
+                                                                        max="{{ $maxValue }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
@@ -477,7 +481,7 @@
                                 <div class="col-md-12">
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                             class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.product.search_product_details') }}"
+                                        <a href="{{ route('admin.sales.edit', $product_orders->id) }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
