@@ -9,7 +9,7 @@
                 <li><a href="">Home</a></li>
                 <li><a href="">Reports</a></li>
                 <li><a href="">Customers Report</a></li>
-                <li class="active">{{ $data['customer_payment']->customer->name }}</li>
+                <li class="active">{{ $customer->name }}</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li>
             </ul>
@@ -550,8 +550,8 @@
                                                     ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                     </td>
                                                     <td class="">{{ $item->order_items[0]->quantity }}</td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
+                                                    <td class="">{{ $item->order_items[0]->total_amount }}</td>
+                                                    <td class="">{{ $item->order_items[0]->return_quantity }}</td>
                                                     <td class=""></td>
                                                     <td class=""></td>
                                                     <td class=""></td>

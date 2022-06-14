@@ -93,7 +93,7 @@ class CustomerController extends Controller
         $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
-    
+
     public function edit(request $request)
     {
         if ($request->ajax()) {
@@ -159,14 +159,19 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        $data['customer_payment'] = CustomerPayment::with('customer')->where('customer_id', $id)->first();
-        $data['total_amount'] = ProductOrder::sum('total_amount');
-        $data['paid'] = ProductOrder::sum('paid');
-        $data['total_sales'] = ProductOrder::count('customer_id');
-        $data['total_return'] = ProductReturn::count('customer_id');
-        $data['sales'] = ProductOrder::where('customer_id', $id)->with('order_items', 'user', 'customer')->get();
-        $data['return'] = ProductReturn::where('customer_id', $id)->with('product_return_item', 'warehouse', 'customer', 'user')->get();
-        return view('admin.pages.people.customer.all-details', compact('data'));
+        $customer = Customer::with(['customer_payment','product_orders' => function ($q){
+            $q->with('order_items', 'user', 'customer');
+        },'product_returns' => function ($q){
+            $q->with('product_return_item', 'warehouse', 'customer', 'user');
+        }])->find($id);
+        $data['customer_payment'] = $customer->customer_payment;
+        $data['total_amount'] = ProductOrder::where('customer_id',$id)->sum('total_amount');
+        $data['paid'] = ProductOrder::where('customer_id',$id)->sum('paid');
+        $data['total_sales'] = ProductOrder::where('customer_id',$id)->count('customer_id');
+        $data['total_return'] = ProductReturn::where('customer_id',$id)->count('customer_id');
+        $data['sales'] = $customer->product_orders;
+        $data['return'] = $customer->product_returns;
+            return view('admin.pages.people.customer.all-details', compact('data','customer'));
     }
 
     public function getDistrict(Request $request)
