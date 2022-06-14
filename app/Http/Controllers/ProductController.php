@@ -850,11 +850,11 @@ class ProductController extends Controller
 
             return response()->json($product_details);
         } else {
-            $request->session()->forget('order_warehouse_customer');
-            $request->session()->forget('cart_product_list');
+            // $request->session()->forget('order_warehouse_customer');
+            // $request->session()->forget('cart_product_list');
           
-            return redirect()->back()
-            ->with('info','Purchase Reset Successfully!');
+            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            return response()->json($msg);
         }
     }
 
