@@ -261,7 +261,7 @@
                                                                     <i class="fa fa-angle-double-left"></i> Return Sale</a>
                                                             </li>
                                                         @endif
-                                                        @if ($item->payment_status == 1 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->payment_status == 1 || $item->payment_status == 2 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#"
