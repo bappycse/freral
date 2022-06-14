@@ -22,9 +22,10 @@
                 <li class=""><a href="#chart" class="tab-grey">Chart</a></li>
                 <li class="active"><a href="#sales" class="tab-grey">Sales</a></li>
                 <li class=""><a href="#return" class="tab-grey">Return</a></li>
-                <li class=""><a href="#quotes" class="tab-grey">Quotations</a></li>
                 <li class=""><a href="#purchases" class="tab-grey">Purchases</a></li>
+                <li class=""><a href="#purchaseReturn" class="tab-grey">Purchases Return</a></li>
                 <li class=""><a href="#transfers" class="tab-grey">Transfers</a></li>
+                <li class=""><a href="#quotes" class="tab-grey">Quotations</a></li>
                 <li class=""><a href="#damages" class="tab-grey">Quantity Adjustments</a></li>
             </ul>
 
@@ -1143,198 +1144,6 @@
                         </div>
                     </div>
                 </div>
-                <div id="quotes" class="tab-pane">
-                    <div class="box">
-                        <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>The Body Shop Tea
-                                Tree Skin Clearing Clay Mask 100ml Quotations</h2>
-
-                            <div class="box-icon">
-                                <ul class="btn-tasks">
-                                    <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
-                                            data-original-title="Download as PDF">
-                                            <i class="icon fa fa-file-pdf-o"></i>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
-                                            data-original-title="Download as XLS">
-                                            <i class="icon fa fa-file-excel-o"></i>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="image1" class="tip image" title=""
-                                            data-original-title="Save Image">
-                                            <i class="icon fa fa-file-picture-o"></i>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="box-content">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <p class="introtext">Please use the table below to navigate or filter the
-                                        results. You can download the table as excel and pdf.</p>
-
-                                    <div class="table-responsive">
-                                        <div id="" class="dataTables_wrapper form-inline" role="grid">
-                                            <table id=""
-                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
-                                                aria-describedby="QuRData_info">
-                                                <thead>
-                                                    <tr role="row">
-                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Date: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Date
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Reference No: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Reference No
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Biller: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Biller
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Customer: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Customer
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Product (Qty): activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Product (Qty)
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Grand Total: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Grand Total
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Status: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Status
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-
-
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    <tr class="odd">
-                                                        <td valign="top" colspan="7" class="dataTables_empty">No
-                                                            data available in table</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="purchases" class="tab-pane">
-                    <div class="box">
-                        <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
-                            </h2>
-
-                            <div class="box-icon">
-                                <ul class="btn-tasks">
-                                    <li class="dropdown">
-                                        <a href="#" id="pdf2" class="tip" title=""
-                                            data-original-title="Download as PDF">
-                                            <i class="icon fa fa-file-pdf-o"></i>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="xls2" class="tip" title=""
-                                            data-original-title="Download as XLS">
-                                            <i class="icon fa fa-file-excel-o"></i>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="image2" class="tip image" title=""
-                                            data-original-title="Save Image">
-                                            <i class="icon fa fa-file-picture-o"></i>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="box-content">
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <p class="introtext">Please use the table below to navigate or filter the
-                                        results. You can download the table as excel and pdf.</p>
-
-                                    <div class="table-responsive">
-                                        <div id="PoRData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                                            <table id=""
-                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
-                                                aria-describedby="PoRData_info">
-                                                <thead>
-                                                    <tr role="row">
-                                                        <th>SL</th>
-                                                        <th>Date</th>
-                                                        <th>Purchase Id</th>
-                                                        <th>Quantity</th>
-                                                        <th>Price</th>
-                                                        <th>Grand Total</th>
-                                                    </tr>
-                                                </thead>
-
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-
-                                                    @forelse ($data['purchase'] as $item)
-                                                        <tr class="purchase_link2" id="2442">
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">{{ $item->purchase_date }}</td>
-                                                            <td class="text-center">
-                                                                @php
-                                                                    $extrastr = $item->purchase->id;
-                                                                    if (strlen($item->purchase->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
-                                                                    }
-                                                                @endphp
-                                                                <a
-                                                                    href="{{ route('admin.purchase.show', $item->purchase->id) }}">
-                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
-                                                                </a>
-                                                            </td>
-                                                            <td class="text-center">{{ $item->quantity }}</td>
-                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
-                                                            <td>
-                                                                <div class="text-right">{{ $item->total_cost }}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    @empty
-                                                        <tr>
-                                                            <td>No Date Found</td>
-                                                        </tr>
-                                                    @endforelse
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div id="return" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
@@ -1442,6 +1251,186 @@
                         </div>
                     </div>
                 </div>
+                <div id="purchases" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
+                            </h2>
+
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf2" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="xls2" class="tip" title=""
+                                            data-original-title="Download as XLS">
+                                            <i class="icon fa fa-file-excel-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="image2" class="tip image" title=""
+                                            data-original-title="Save Image">
+                                            <i class="icon fa fa-file-picture-o"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="box-content">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <p class="introtext">Please use the table below to navigate or filter the
+                                        results. You can download the table as excel and pdf.</p>
+
+                                    <div class="table-responsive">
+                                        <div id="PoRData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                                            <table id=""
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
+                                                aria-describedby="PoRData_info">
+                                                <thead>
+                                                    <tr role="row">
+                                                        <th>SL</th>
+                                                        <th>Date</th>
+                                                        <th>Purchase Id</th>
+                                                        <th>Quantity</th>
+                                                        <th>Price</th>
+                                                        <th>Grand Total</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+
+                                                    @forelse ($data['purchase'] as $item)
+                                                        <tr class="purchase_link2" id="2442">
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">{{ $item->purchase_date }}</td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $extrastr = $item->purchase->id;
+                                                                    if (strlen($item->purchase->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                    }
+                                                                @endphp
+                                                                <a
+                                                                    href="{{ route('admin.purchase.show', $item->purchase->id) }}">
+                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center">{{ $item->quantity }}</td>
+                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
+                                                            <td>
+                                                                <div class="text-right">{{ $item->total_cost }}
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Date Found</td>
+                                                        </tr>
+                                                    @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="purchaseReturn" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
+                            </h2>
+
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf2" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="xls2" class="tip" title=""
+                                            data-original-title="Download as XLS">
+                                            <i class="icon fa fa-file-excel-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="image2" class="tip image" title=""
+                                            data-original-title="Save Image">
+                                            <i class="icon fa fa-file-picture-o"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="box-content">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <p class="introtext">Please use the table below to navigate or filter the
+                                        results. You can download the table as excel and pdf.</p>
+
+                                    <div class="table-responsive">
+                                        <div id="PoRData_wrapper" class="dataTables_wrapper form-inline" role="grid">
+                                            <table id=""
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
+                                                aria-describedby="PoRData_info">
+                                                <thead>
+                                                    <tr role="row">
+                                                        <th>SL</th>
+                                                        <th>Date</th>
+                                                        <th>Purchase Id</th>
+                                                        <th>Quantity</th>
+                                                        <th>Price</th>
+                                                        <th>Grand Total</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                    @forelse ($data['purchase_return'] as $item)
+                                                        <tr>
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center">{{ $item->purchase_date }}</td>
+                                                            <td class="text-center">
+                                                                @php
+                                                                    $extrastr = $item->purchase_return->purchase_id;
+                                                                    if (strlen($item->purchase_return->purchase_id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_return->purchase_id)));
+                                                                    }
+                                                                @endphp
+                                                                <a
+                                                                    href="{{ route('admin.purchase.show', $item->purchase_return->purchase_id) }}">
+                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return->purchase_id }}
+                                                                </a>
+                                                            </td>
+                                                            <td class="text-center">{{ $item->quantity }}</td>
+                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
+                                                            <td>
+                                                                <div class="text-right">{{ $item->total_cost }}
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Date Found</td>
+                                                        </tr>
+                                                    @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div id="transfers" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
@@ -1527,6 +1516,210 @@
                                                 @endforelse
                                             </tbody>
                                         </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="quotes" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>The Body Shop Tea
+                                Tree Skin Clearing Clay Mask 100ml Quotations</h2>
+
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf1" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="xls1" class="tip" title=""
+                                            data-original-title="Download as XLS">
+                                            <i class="icon fa fa-file-excel-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="image1" class="tip image" title=""
+                                            data-original-title="Save Image">
+                                            <i class="icon fa fa-file-picture-o"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="box-content">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <p class="introtext">Please use the table below to navigate or filter the
+                                        results. You can download the table as excel and pdf.</p>
+
+                                    <div class="table-responsive">
+                                        <div id="" class="dataTables_wrapper form-inline" role="grid">
+                                            <table id=""
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
+                                                aria-describedby="QuRData_info">
+                                                <thead>
+                                                    <tr role="row">
+                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Date: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Date
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Reference No: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Reference No
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Biller: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Biller
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Customer: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Customer
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Product (Qty): activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Product (Qty)
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Grand Total: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Grand Total
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Status: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Status
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+
+
+                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                    <tr class="odd">
+                                                        <td valign="top" colspan="7" class="dataTables_empty">No
+                                                            data available in table</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="damages" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>The Body Shop Tea
+                                Tree Skin Clearing Clay Mask 100ml Quotations</h2>
+
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf1" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="xls1" class="tip" title=""
+                                            data-original-title="Download as XLS">
+                                            <i class="icon fa fa-file-excel-o"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" id="image1" class="tip image" title=""
+                                            data-original-title="Save Image">
+                                            <i class="icon fa fa-file-picture-o"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="box-content">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <p class="introtext">Please use the table below to navigate or filter the
+                                        results. You can download the table as excel and pdf.</p>
+
+                                    <div class="table-responsive">
+                                        <div id="" class="dataTables_wrapper form-inline" role="grid">
+                                            <table id=""
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
+                                                aria-describedby="QuRData_info">
+                                                <thead>
+                                                    <tr role="row">
+                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Date: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Date
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Reference No: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Reference No
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Biller: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Biller
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Customer: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Customer
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Product (Qty): activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Product (Qty)
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Grand Total: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Grand Total
+                                                        </th>
+                                                        <th class="sorting" role="columnheader" tabindex="0"
+                                                            aria-controls="QuRData" rowspan="1" colspan="1"
+                                                            aria-label="Status: activate to sort column ascending"
+                                                            style="width: 0px;">
+                                                            Status
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+
+
+                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                    <tr class="odd">
+                                                        <td valign="top" colspan="7" class="dataTables_empty">No
+                                                            data available in table</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
