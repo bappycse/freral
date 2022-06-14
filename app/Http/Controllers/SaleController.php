@@ -199,10 +199,16 @@ class SaleController extends Controller
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse'])->find($id);
 
+        $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $id)->get();
+
         if ($order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
         } else {
-            return view('admin.pages.sales.details', compact('order_detail'));
+            return view('admin.pages.sales.details', compact('order_detail','sales_return'));
         }
     }
     public function sales_modal(Request $request, $id)
@@ -217,6 +223,7 @@ class SaleController extends Controller
                 $q->with('brand');
             }]);
         }])->where('order_id', $request->id)->get();
+
         $view = view('admin.pages.sales.show-modal', compact('result','sales_return'))->render();
         return response()->json(['html' => $view]);
     }

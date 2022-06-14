@@ -106,7 +106,7 @@
                                 <tr role="row">
                                     <th>SL</th>
                                     <th style="">Order Date</th>
-                                    <th style="">Order ID</th>
+                                    <th style="width: 180px;">Order ID</th>
                                     <th style="">Reference No</th>
                                     <th style="">Biller</th>
                                     <th style="">Customer</th>
@@ -117,11 +117,11 @@
                                     <th style="">Paid</th>
                                     <th style="">Due</th>
                                     <th style="">Payment Status</th>
-                                    <th style="width: 78px; text-align: center;">Actions</th>
+                                    <th style="width: 70px; text-align: center;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="tbody">
-                                @foreach($orders as $item)
+                                @foreach ($orders as $item)
                                     <tr>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
@@ -159,46 +159,60 @@
                                             <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
 
                                         </td>
-                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
-                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-center">
-                                                <span class="row_status label label-success">
-                                                    @if ($item->order_status == 1)
-                                                        {{ 'Pending' }}
-                                                    @else
-                                                        {{ 'Complete' }}
-                                                    @endif
-                                                </span>
+
+                                                @if ($item->order_status == 0)
+                                                    <span class="row_status label label-danger">{{ 'Cancel' }}</span>
+                                                @elseif ($item->order_status == 1)
+                                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                                @elseif ($item->order_status == 2)
+                                                    <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                                                @elseif ($item->order_status == 3)
+                                                    <span class="row_status label label-info">{{ 'Hold' }}</span>
+                                                @elseif ($item->order_status == 4)
+                                                    <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                                                @elseif ($item->order_status == 5)
+                                                    <span class="row_status label label-success">{{ 'Delivered' }}</span>
+                                                @elseif ($item->order_status == 6)
+                                                    <span
+                                                        class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                @endif
+
                                             </div>
                                         </td>
 
-                                        <td class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->total_qty }}
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->total_qty }}
                                         </td>
-                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             <div class="text-right">{{ $item->grand_total }}</div>
                                         </td>
-                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->paid }}
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->paid }}
                                         </td>
-                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->due }}</td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->due }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             <div class="text-center">
-                                                <span class="payment_status label label-success">
-                                                    @if ($item->payment_status == 2)
-                                                        {{ 'Partial' }}
-                                                    @elseif($item->payment_status == 0)
-                                                        {{ 'Due' }}
-                                                        @elseif($item->payment_status == 1)
-                                                        {{ 'Paid' }}
-                                                    @endif
-                                                </span>
+
+                                                @if ($item->payment_status == 2)
+                                                    <span
+                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                @elseif($item->payment_status == 0)
+                                                    <span
+                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                @elseif($item->payment_status == 1)
+                                                    <span
+                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                @endif
+
                                             </div>
                                         </td>
 
@@ -210,13 +224,20 @@
                                                         data-toggle="dropdown">Actions <span
                                                             class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
-                                                        <li><a href="{{ route('admin.sales.view', $item->id) }}"><i
-                                                                    class="fa fa-file-text-o"></i> Sale Details</a></li>
-                                                        <li><a href="{{ route('admin.sales.edit', $item->id) }}"
-                                                                class="sledit"><i class="fa fa-edit"></i>
-                                                                Edit Sale</a></li>
-                                                        <li><a href=""><i class="fa fa-plus-circle"></i> Duplicate
-                                                                Sale</a></li>
+                                                        <li>
+                                                            <a href="{{ route('admin.sales.view', $item->id) }}"><i
+                                                                    class="fa fa-file-text-o"></i> Sale Details</a>
+                                                        </li>
+                                                        @if ($item->payment_status == 1 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @else
+                                                            <li><a href="{{ route('admin.sales.edit', $item->id) }}"
+                                                                    class="sledit"> <i
+                                                                        class="fa fa-edit"></i>Edit Sale</a>
+                                                            </li>
+                                                        @endif
+                                                        <li>
+                                                            <a href=""><i class="fa fa-plus-circle"></i> Duplicate Sale</a>
+                                                        </li>
                                                         <li><a href="" onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i
                                                                     class="fa fa-money"></i> View Payments</a></li>
@@ -232,25 +253,29 @@
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                         </li>
                                                         <li><a href="" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-envelope"></i> Email Sale</a></li>
-                                                        <li><a href="{{ route('admin.sales.return', $item->id) }}"><i
-                                                                    class="fa fa-angle-double-left"></i> Return
-                                                                Sale</a></li>
-                                                        <li>
-                                                            <a class="" href="#" onclick="
-                                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                                        if(result){
-                                                                                        event.preventDefault();
-                                                                                        document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                                                        }">
-                                                                <i class="fa fa-trash-o"></i> Delete Product
-                                                            </a>
-                                                            <form method="POST" id="delete-form-{{ $item->id }}"
-                                                                action="{{ route('admin.sales.destroy', [$item->id]) }}">
-                                                                {{ csrf_field() }}
-                                                                <input type="hidden" name="_method" value="DELETE">
-                                                            </form>
+                                                                    class="fa fa-envelope"></i> Email Sale </a>
                                                         </li>
+                                                        @if ($item->order_status == 5)
+                                                        @else
+                                                            <li><a href="{{ route('admin.sales.return', $item->id) }}">
+                                                                    <i class="fa fa-angle-double-left"></i> Return Sale</a>
+                                                            </li>
+                                                        @endif
+                                                        @if ($item->payment_status == 1 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @else
+                                                            <li>
+                                                                <a class="" href="#"
+                                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
+                                                                    <i class="fa fa-trash-o"></i> Delete Product
+                                                                </a>
+                                                                <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                    action="{{ route('admin.sales.destroy', [$item->id]) }}">
+                                                                    {{ csrf_field() }}
+                                                                    <input type="hidden" name="_method" value="DELETE">
+                                                                </form>
+                                                            </li>
+                                                        @endif
+
                                                     </ul>
                                                 </div>
                                             </div>
@@ -312,7 +337,8 @@
                                                 <div class="form-group has-feedback">
                                                     <label for="amount">Amount *</label>
                                                     <input name="amount" type="number" id="amount" value=""
-                                                        class="form-control" onClick="amount_null()" onkeyup="maxValue()">
+                                                        class="form-control" onClick="amount_null()"
+                                                        onkeyup="maxValue()">
                                                     <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
                                                     <input type="hidden" id="paid_amount" name="paid_amount" value="">
                                                     <input type="hidden" id="total_amount" name="total_amount" value="">

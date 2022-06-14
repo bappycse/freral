@@ -57,7 +57,8 @@ class CreateProductOrdersTable extends Migration
             $table->string('coupon_type')->nullable();
             $table->decimal('coupon_discount')->nullable();
 
-            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
+            $table->foreignId('tax_rate_id')->nullable()
+            ->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->nullable()->default(0);
 
             $table->decimal('sub_total')->nullable();
@@ -77,7 +78,8 @@ class CreateProductOrdersTable extends Migration
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();
             $table->string('transaction_id')->nullable();
-            $table->tinyInteger('order_status')->default(1)->comment('Cancel=0, Pending=1, Confirm=2, Hold=3, Shipped=4, Delivered=5, Partial-Delivered=6');
+            $table->tinyInteger('order_status')->default(1)
+            ->comment('Cancel=0, Pending=1, Confirm=2, Hold=3, Shipped=4, Delivered=5, Partial-Delivered=6');
 
             $table->string('reson_for_cancellation')->nullable();
             $table->string('terms_and_condition')->nullable();
