@@ -88,12 +88,8 @@
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
-                                    <th style="">
-                                        SL
-                                    </th>
-                                    <th style="">
-                                        Image
-                                    </th>
+                                    <th>SL</th>
+                                    <th>Image</th>
                                     <th>Sku</th>
                                     <th>Name</th>
                                     <th>Brand</th>

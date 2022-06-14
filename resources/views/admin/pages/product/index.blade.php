@@ -88,12 +88,10 @@
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
-                                    <th style="width: 30px; text-align: center;">Sl</th>
-                                    <th style="min-width:40px; width: 40px; text-align: center;">
-                                        Image
-                                    </th>
+                                    <th>Sl</th>
+                                    <th>Image</th>
                                     <th>Sku</th>
-                                    <th style="width:500px;">Name</th>
+                                    <th>Name</th>
                                     <th>Brand</th>
                                     <th>Category</th>
                                     <th>Cost</th>
@@ -116,7 +114,7 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0] ? $product->productImages[0]->large_image : '' }}"
+                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image}}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
