@@ -131,7 +131,7 @@
                                         <label class="table-label">Order Items</label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product Name</th>
@@ -170,7 +170,8 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}
+                                                                <th>{{ $product_name }}<br>
+                                                                    <strong>SKU:{{ $sku }}</strong>
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -183,10 +184,13 @@
                                                                     <input type="hidden" value="{{ $product_quantity }}"
                                                                         name="product_quantity">
                                                                 </th>
+                                                                @php
+                                                                    $maxValue = $unit_quantity+$product_quantity;
+                                                                @endphp
                                                                 <th>
                                                                     <input type="number" name="unit_quantity"
                                                                         value="{{ $unit_quantity }}" min="0"
-                                                                        max="{{ $product_quantity }}"
+                                                                        max="{{ $maxValue }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"

@@ -546,9 +546,9 @@
 
             $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
                 // return confirm("Do you want to leave the step " + stepNumber + "?");
-                console.log("stepNumber " + stepNumber);
-                console.log("stepDirection " + stepDirection);
-                console.log("anchorObject " + anchorObject);
+                // console.log("stepNumber " + stepNumber);
+                // console.log("stepDirection " + stepDirection);
+                // console.log("anchorObject " + anchorObject);
                 switch (stepNumber) {
                     case (0):
                         if ($('#name').val() == "") {
