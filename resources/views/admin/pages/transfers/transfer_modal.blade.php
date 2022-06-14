@@ -122,7 +122,7 @@
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
         </div>
-        @if ($transfer->transfer_status == 1)
+        @if ($result->transfer_status == 1)
             <div class="btn-group">
                 <a href="{{ route('admin.transfer.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
                     data-original-title="Edit">
@@ -131,7 +131,7 @@
                 </a>
             </div>
         @endif
-        @if ($transfer->transfer_status == 1)
+        @if ($result->transfer_status == 1)
             <div class="btn-group">
                 <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer" onclick="
                                 var rslt = confirm('Are you sure you want to delete this record?');
