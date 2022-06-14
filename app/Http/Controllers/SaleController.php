@@ -506,7 +506,7 @@ class SaleController extends Controller
 
             return response()->json($product_details);
         } else {
-            $request->session()->forget('update_cart_product_list');
+            // $request->session()->forget('update_cart_product_list');
 
             $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
@@ -1044,6 +1044,11 @@ class SaleController extends Controller
     {
         $request->session()->forget('order_warehouse_customer');
         $request->session()->forget('cart_product_list');
+        return back()->with('info','Session Clear Successfully!');
+    }
+    public function update_sale_session_destroy(Request $request)
+    {
+        $request->session()->forget('update_cart_product_list');
         return back()->with('info','Session Clear Successfully!');
     }
 }
