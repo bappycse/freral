@@ -25,6 +25,7 @@ use App\Models\ProductImage;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
+use App\Models\PurchaseReturnItem;
 use App\Models\TransferItem;
 use PDF;
 
@@ -1041,6 +1042,7 @@ class ProductController extends Controller
             ->where('product_id', $id)->get();
 
         $data['purchase'] = PurchaseItem::with('purchase', 'warehouse')->where('product_id', $id)->get();
+        $data['purchase_return'] = PurchaseReturnItem::with('purchase_return', 'warehouse')->where('product_id', $id)->get();
 
         $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
 
