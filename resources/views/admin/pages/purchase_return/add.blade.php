@@ -23,7 +23,6 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    @include('admin.alert_message')
                     <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
                         @csrf
                         <div class="row">
@@ -179,8 +178,7 @@
                                             <div class="form-group">
                                                 <label for="purchase_return_note">Purchase Return Note</label>
                                                 <div>
-                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note"
-                                                        dir="ltr"></textarea>
+                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -214,25 +212,8 @@
                                 </small>
                             </div>
                         </div>
+                    </form>
                 </div>
-                {{-- <div id="bottom-total" class="well well-sm"
-                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
-                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                        <tbody>
-                            <tr class="warning">
-                                <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-                </div> --}}
-
-                </form>
             </div>
 
         </div>

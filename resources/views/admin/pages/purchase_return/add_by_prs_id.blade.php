@@ -86,7 +86,7 @@
                                         <label class="table-label">Purchase Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product (Name,SKU)</th>
@@ -103,8 +103,7 @@
                                                     @forelse ($purchase_details as $item)
                                                         <tr id="rowId_{{ $item['product_id'] }}">
                                                             <th>
-                                                                <strong>Name: </strong>{{ $item['product_name'] }}
-                                                                <br>SKU: {{ $item['product_sku'] }}
+                                                                {{ $item['product_sku'] }} - {{ $item['product_name'] }}
                                                                 <input type="hidden" name="product_id[]" id="productId_"
                                                                     value="{{ $item['product_id'] }}">
                                                             </th>
