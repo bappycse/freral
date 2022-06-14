@@ -159,7 +159,7 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-      $data['customer_payment'] = CustomerPayment::with('customer')->find($id);
+        $data['customer_payment'] = CustomerPayment::with('customer')->where('customer_id', $id)->first();
         $data['total_amount'] = ProductOrder::sum('total_amount');
         $data['paid'] = ProductOrder::sum('paid');
         $data['total_sales'] = ProductOrder::count('customer_id');

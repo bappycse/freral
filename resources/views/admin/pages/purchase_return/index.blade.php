@@ -175,7 +175,8 @@
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
-                                                <td class="text-right"><strong>{{ $return->total_amount }}</strong>
+                                                <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails"><strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
                                                     <div class="text-center">

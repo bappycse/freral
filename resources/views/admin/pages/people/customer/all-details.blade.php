@@ -246,7 +246,19 @@
                                                             <td class="text-right"><strong>{{ $item->total_amount }}</strong></td>
                                                             <td class="text-right"><strong>{{ $item->paid }}</strong></td>
                                                             <td class="text-right"><strong>{{ $item->due }}</strong></td>
-                                                            <td class="text-center">{{ $item->payment_status }}</td>
+                                                            <td class="text-center">
+                                                                <div class="text-center">
+                                                                    <span class="payment_status label label-success">
+                                                                        @if ($item->payment_status == 2)
+                                                                            {{ 'Partial' }}
+                                                                        @elseif($item->payment_status == 0)
+                                                                            {{ 'Due' }}
+                                                                            @elseif($item->payment_status == 1)
+                                                                            {{ 'Paid' }}
+                                                                        @endif
+                                                                    </span>
+                                                                </div>
+                                                            </td>
                                                         </tr>
                                                     @empty
                                                         <tr>
@@ -281,7 +293,7 @@
                     </script>
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Report Report </h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Return Report </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -525,11 +537,19 @@
                                             </tfoot>
 
                                             <tbody>
+                                                @forelse ($data['sales'] as $item)
                                                 <tr>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
+                                                    <td class="">{{ $loop->iteration }}</td>
+                                                    <td class="">{{ $item->order_date }}</td>
+                                                    <td class="">
+                                                        @php
+                                                        $extrastr = $item->id;
+                                                        if (strlen($item->id) < 6) {
+                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                    } @endphp
+                                                    ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                                    </td>
+                                                    <td class="">{{ $item->order_items[0]->quantity }}</td>
                                                     <td class=""></td>
                                                     <td class=""></td>
                                                     <td class=""></td>
@@ -538,6 +558,11 @@
                                                     <td class=""></td>
                                                     <td class=""></td>
                                                 </tr>
+                                                @empty
+                                                <tr>
+                                                    <td>No data available in table</td>
+                                                </tr>
+                                            @endforelse
                                             </tbody>
                                         </table>
                                     </div>

@@ -122,7 +122,8 @@
                                                 data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 {{ $item->user->name }}</td>
 
-                                            <td class="">
+                                            <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 <div class="text-center">
                                                     @if ($item->delivery_status == 1)
                                                         <span class="label label-info">
@@ -143,7 +144,8 @@
                                                     @endif
                                                 </div>
                                             </td>
-                                            <td class="text-center">
+                                            <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 @if ($item->delivery_status == 3 || $item->delivery_status == 0)
                                                     {{ $item->reason_status }}
                                                 @elseif ($item->delivery_status == 2)
@@ -152,7 +154,8 @@
                                                     <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
                                                 @endif
                                             </td>
-                                            <td class=""> </td>
+                                            <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                                data-toggle="modal" data-target="#modalDeliveryDetails"> </td>
                                             <td class="">
                                                 <div class="text-center">
                                                     <div class="btn-group text-left">
