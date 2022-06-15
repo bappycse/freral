@@ -5,36 +5,65 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
-    Route::get('list', [SaleController::class, 'index'])->name('sales.index');
-    Route::get('view/{id}', [SaleController::class, 'show'])->name('sales.view');
-    Route::get('sales-modal/{id}', [SaleController::class, 'sales_modal'])->name('sales.modal');
-    Route::get('generate-pdf/{id}', [SaleController::class, 'generatePDF'])->name('sales.generatePDF');
-    Route::get('edit/{id}', [SaleController::class, 'edit'])->name('sales.edit');
-    Route::patch('update/{id}', [SaleController::class, 'update'])->name('sales.update');
-    Route::get('add', [SaleController::class, 'salesAdd'])->name('sales.add');
-    Route::post('store', [SaleController::class, 'store'])->name('sales.store');
-    Route::delete('delete/{id}', [SaleController::class, 'destroy'])->name('sales.destroy');
-    Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])->name('sales.return');
-    Route::get('giftcard', [SaleController::class, 'giftCard'])->name('sales.giftcard');
+    Route::get('list', [SaleController::class, 'index'])
+        ->name('sales.index');
+    Route::get('view/{id}', [SaleController::class, 'show'])
+        ->name('sales.view');
+    Route::get('sales-modal/{id}', [SaleController::class, 'sales_modal'])
+        ->name('sales.modal');
+    Route::get('generate-pdf/{id}', [SaleController::class, 'generatePDF'])
+        ->name('sales.generatePDF');
+    Route::get('edit/{id}', [SaleController::class, 'edit'])
+        ->name('sales.edit');
+    Route::patch('update/{id}', [SaleController::class, 'update'])
+        ->name('sales.update');
+    Route::get('add', [SaleController::class, 'salesAdd'])
+        ->name('sales.add');
+    Route::post('store', [SaleController::class, 'store'])
+        ->name('sales.store');
+    Route::delete('delete/{id}', [SaleController::class, 'destroy'])
+        ->name('sales.destroy');
+    Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])
+        ->name('sales.return');
+    Route::get('giftcard', [SaleController::class, 'giftCard'])
+        ->name('sales.giftcard');
 
-    Route::post('sales-payment', [SaleController::class, 'sales_payment'])->name('sales.payment');
-    Route::get('sales-histroy/{id}', [SaleController::class, 'sales_histroy'])->name('sales.histroy');
-    Route::get('get-sales-histroy/{id}', [SaleController::class, 'get_sales_histroy'])->name('sales.get');
+    Route::post('sales-payment', [SaleController::class, 'sales_payment'])
+        ->name('sales.payment');
+    Route::get('sales-histroy/{id}', [SaleController::class, 'sales_histroy'])
+        ->name('sales.histroy');
+    Route::get('get-sales-histroy/{id}', [SaleController::class, 'get_sales_histroy'])
+        ->name('sales.get');
 
-    Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])->name('sales.sales_search');
-    Route::post('sales-details', [SaleController::class, 'saleDetails'])->name('sales.sales_details');
-    Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])->name('sales_get_total_amount_quantity');
-    Route::get('/update-sales-get-total-amount-quantity', [SaleController::class, 'update_sales_get_total_amount_quantity'])->name('update_sales_get_total_amount_quantity');
-    Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])->name('sales_cart_product_delete');
-    Route::get('/update-sales-cart-product-delete', [SaleController::class, 'update_sales_cart_product_delete'])->name('update_sales_cart_product_delete');
-    Route::get('/update-search-product-details', [SaleController::class, 'update_search_product_details'])->name('update_search_product_details');
-    
-    Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])->name('sales.sales_excel');
-    Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])->name('sales.sales_pdf');
-    Route::get('/filtered-sales', [SaleController::class, 'byFilter'])->name('sale.filter');
-    Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
-    Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
-    Route::get('customer-view', [SaleController::class, 'customerShow'])->name('customer.view');
-    Route::get('/session-destroy', [SaleController::class, 'sale_session_destroy'])->name('sale_session_destroy');
-    Route::get('/update-session-destroy', [SaleController::class, 'update_sale_session_destroy'])->name('update_sale_session_destroy');
+    Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])
+        ->name('sales.sales_search');
+    Route::post('sales-details', [SaleController::class, 'saleDetails'])
+        ->name('sales.sales_details');
+    Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])
+        ->name('sales_get_total_amount_quantity');
+    Route::get('/update-sales-get-total-amount-quantity', [SaleController::class, 'update_sales_get_total_amount_quantity'])
+        ->name('update_sales_get_total_amount_quantity');
+    Route::get('/sales-cart-product-delete', [SaleController::class, 'sales_cart_product_delete'])
+        ->name('sales_cart_product_delete');
+    Route::get('/update-sales-cart-product-delete', [SaleController::class, 'update_sales_cart_product_delete'])
+        ->name('update_sales_cart_product_delete');
+    Route::get('/update-search-product-details', [SaleController::class, 'update_search_product_details'])
+        ->name('update_search_product_details');
+
+    Route::get('sales-excel', [SaleController::class, 'salesDetailsExcel'])
+        ->name('sales.sales_excel');
+    Route::get('sales-pdf', [SaleController::class, 'salesDetailsPdf'])
+        ->name('sales.sales_pdf');
+    Route::get('/filtered-sales', [SaleController::class, 'byFilter'])
+        ->name('sale.filter');
+    Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])
+        ->name('customer.update');
+    Route::get('get-district', [SaleController::class, 'getCustomerArea'])
+        ->name('customer.getArea');
+    Route::get('customer-view', [SaleController::class, 'customerShow'])
+        ->name('customer.view');
+    Route::get('/session-destroy', [SaleController::class, 'sale_session_destroy'])
+        ->name('sale_session_destroy');
+    Route::get('/update-session-destroy', [SaleController::class, 'update_sale_session_destroy'])
+        ->name('update_sale_session_destroy');
 });

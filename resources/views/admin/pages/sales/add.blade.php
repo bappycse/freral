@@ -193,14 +193,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Code - Name)</th>
-                                                        <th>Serial No</th>
-                                                        <th>Unit Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
-                                                        {{-- <th>Discount</th>
-                                                        <th>Product Tax</th> --}}
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -263,19 +260,13 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <td>{{ $product_name }} <br>
-                                                                    <strong>SKU: </strong>
-                                                                    <small>{{ $product_sku }}</small>
+                                                                <td>
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </td>
-                                                                <td>
-                                                                    <input type="text" name="serial_no"
-                                                                        id="serial_no_{{ $product_id }}" value=""
-                                                                        class="form-control">
-                                                                </td>
-                                                                <td class=" text-right">
+                                                                <td class="text-center">
                                                                     {{ $product_price }}
                                                                     <input type="hidden" name="unit_price[]"
                                                                         value="{{ $product_price }}">
@@ -334,7 +325,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="2">Total</th>
+                                                        <th class="text-right">Total</th>
                                                         <th class="text-center">
 
                                                         <th class="text-right">
@@ -769,21 +760,21 @@
                                 sales_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <td>${response.name}<br>
-                                        <strong>SKU: </strong>
-                                        <small>${response.sku}</small>
-                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}"
-                                         value="${response.product_id}">
-                                        </td>
-                                    <td><input type="text" name="serial_no" id="serial_no_${response.product_id}" value="" class="form-control"></td>
-                                    <td class="text-right">${unit_price}</td>
-                                    <td><input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})"></td>
-                                    <td><input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" class="form-control" ></td>
+                                    <td>${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">${unit_price}</td>
+                                    <td>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
                                     <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
                                     <td style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o"
-                                    style="opacity:0.5; filter:alpha(opacity=50);" 
-                                    onClick="removeRow(${response.product_id})"><i>
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                     </td>
                                 </tr>`);
                                 var ntitems = titems + 1;
@@ -846,16 +837,18 @@
                             }
                             // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                                <td>${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
-                                <td><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></td>
-                                <td class="text-right">${unit_price}</td>
-                                <td><input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control"  ></td>
-                                <td><input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" class="form-control" ></td>
+                                <td>${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+                                <td class="text-center">${unit_price}</td>
+                                <td>
+                                    <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                </td>
+                                <td>
+                                    <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
+                                    onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
+                                </td>
                                 <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
                                 <td style="width: 30px !important; text-align: center;">
-                                <i class="fa fa-trash-o"
-                                style="opacity:0.5; filter:alpha(opacity=50);" 
-                                onClick="removeRow(${value.product_id})"><i>
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
                                 </td>
                             </tr>`);
                             // alert(value.sale_price);
