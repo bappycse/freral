@@ -222,7 +222,9 @@
                                                                 
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_sku }} - {{ $product_name }}
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -412,10 +414,9 @@
                                 value
                             </small>
                         </div>
+                    </form>
                 </div>
             </div>
-
-            </form>
         </div>
         {{-- Start Insert Modal --}}
         <div class="modal fade" id="addSupllierModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -484,26 +485,19 @@
                                         <label data-error="wrong" data-success="right" for="country">Country</label>
                                         <input type="text" name="country" id="country" class="form-control validate">
                                     </div>
-
                                 </div>
                             </div>
                         </div>
-
                         <div class="modal-footer ">
                             <button class="btn btn-primary">Add Supplier</button>
                         </div>
-                        {{-- <div class="modal-footer">
-                    <input type="submit" name="add_supplier" value="Add Supplier" class="btn btn-primary">
-                </div> --}}
                     </form>
                 </div>
             </div>
         </div>
         {{-- End Insert Modal --}}
-
     </div>
-    </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -584,7 +578,8 @@
                                 count_purchase_total(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.sku} - ${response.name}
+                                    <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
                                         <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
                                     </th>
                                     <th class="text-center">${price}</th>
@@ -715,7 +710,8 @@
 
                         var sub_total = value.price * value.quantity;
                         $('.ui-sortable').prepend(`<tr>
-							<th>${value.sku} - ${value.name}
+							<th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                ${value.sku} - ${value.name}
                                 <input type="hidden" name="product_id" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                             </th>
 							<th class="text-center">${value.ave_cost_price}</th>
@@ -728,7 +724,7 @@
                                 onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
                             </th>
 		
-							<th id="subTotal_${value.product_id}">${sub_total}</th>
+							<th  class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
 								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
 							</th>

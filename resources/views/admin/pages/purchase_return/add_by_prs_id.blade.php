@@ -104,7 +104,8 @@
                                                         @if ($item['quantity'] == 0)
                                                         @else
                                                             <tr id="rowId_{{ $item['product_id'] }}">
-                                                                <th>
+                                                                <th onClick="productDetails({{ $item['product_id'] }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $item['product_sku'] }} -
                                                                     {{ $item['product_name'] }}
                                                                     <input type="hidden" name="product_id[]" id="productId_"
@@ -239,14 +240,12 @@
                                 </small>
                             </div>
                         </div>
+                    </form>
                 </div>
-
-                </form>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>

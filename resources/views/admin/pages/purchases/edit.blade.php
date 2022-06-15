@@ -198,7 +198,9 @@
                                                                 
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_sku }} - {{ $product_name }}
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input id="checkDuplicate_{{ $product_id }}"
                                                                         type="hidden" value="{{ $product_id }}"
                                                                         name="product_id[]">
@@ -274,11 +276,13 @@
                                     <div class="form-group">
                                         <label for="status">Purchase Status</label>
 
-                                        <select name="status" required="required"
-                                            class="form-control input-tip select">
-                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>Completed</option>
-                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>Pending</option>
-                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>Partial Returned</option>
+                                        <select name="status" required="required" class="form-control input-tip select">
+                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>
+                                                Completed</option>
+                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>
+                                                Pending</option>
+                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>
+                                                Partial Returned</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
                                             data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
@@ -332,8 +336,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" readonly name="due" id="due" value="{{ $product_details->due }}"
-                                            class="form-control">
+                                        <input type="text" readonly name="due" id="due"
+                                            value="{{ $product_details->due }}" class="form-control">
 
                                     </div>
                                 </div>
@@ -538,8 +542,7 @@
         </div>
         {{-- End Insert Modal --}}
     </div>
-    </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -608,7 +611,8 @@
                                 count_purchase_total(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.sku} - ${response.name} 
+                                    <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name} 
                                         <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
                                     </th>
                                     <th class="text-center">${price}</th>
@@ -655,7 +659,7 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $paid =  parseInt($("#paid").val());
+                    $paid = parseInt($("#paid").val());
                     $("#due").val(result.amount - $paid);
 
 
@@ -685,10 +689,9 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
-            }else if (total_due == 0){
+            } else if (total_due == 0) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
-            }
-             else {
+            } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }
         }
@@ -746,7 +749,8 @@
 
                         var sub_total = value.price * value.quantity;
                         $('.ui-sortable').prepend(`<tr>
-							<th>${value.sku} - ${value.name}
+							<th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                ${value.sku} - ${value.name}
                                 <input type="hidden" name="product_id" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                             </th>
 							<th class="text-center">${value.ave_cost_price}</th>

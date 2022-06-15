@@ -29,6 +29,15 @@
 @if ($errors->any())
 <div class="alert alert-danger">
     <button type="button" class="close" data-dismiss="alert">&times;</button>
-    Check the following errors :(
+    Check the following errors !!!
 </div>
 @endif
+
+<script>
+    $("document").ready(function(){
+    setTimeout(function(){
+       $("div.alert").remove();
+    }, 5000 ); // 5 secs
+
+});
+</script>
