@@ -791,7 +791,7 @@
 
                             // console.log(value.product_id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                                <th>${value.name} - ${value.name}
+                                <th>${value.sku} - ${value.name}
                                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" 
                                     value="${value.product_id}">
                                 </th>

@@ -19,21 +19,21 @@
         </div>
         <div class="row" style="display: flex; align-items: center;">
 
-       
-        <div class="col-xs-4">
-            @php
-                $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-            @endphp
-                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-'.$extrastr. $return_details->id, $generator::TYPE_CODE_128,1,50) !!}
+
+            <div class="col-xs-4">
+                @php
+                    $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                @endphp
+                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $extrastr . $return_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
+            </div>
+            <div class="col-xs-4">
+                {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
+            </div>
         </div>
-        <div class="col-xs-4">
-            {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
-        </div>
-    </div>
-        </div>
-        <div class="clearfix"></div>
     </div>
     <div class="clearfix"></div>
+</div>
+<div class="clearfix"></div>
 </div>
 <div class="row">
     <div class="col-xs-6">
@@ -48,13 +48,12 @@
     <table class="table table-bordered table-hover table-striped order-table">
         <thead>
             <tr>
-                <th style="text-align:center; vertical-align:middle;">No.</th>
-                <th style="vertical-align:middle;">Description</th>
-                <th style="text-align:center; vertical-align:middle;">Cost Price</th>
-                <th style="text-align:center; vertical-align:middle;">Unit Price</th>
-                <th style="text-align:center; vertical-align:middle;">Sale Price</th>
-                <th style="text-align:center; vertical-align:middle;">Quantity</th>
-                <th style="text-align:center; vertical-align:middle;">Subtotal</th>
+                <th class="text-center">No.</th>
+                <th class="text-center">Description</th>
+                <th class="text-center">Unit Price</th>
+                <th class="text-center">Sale Price</th>
+                <th class="text-center">Quantity</th>
+                <th class="text-center">Subtotal</th>
             </tr>
         </thead>
         <tbody>
@@ -63,19 +62,14 @@
             @endphp
             @forelse ($return_details->product_return_item as $item)
                 <tr>
-                    <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
-                    <td style="text-align:left;">
-                        {{ $item->product->name }} - ({{ $item->product_sku }})
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    <td>
+                        {{ $item->product_sku }} - {{ $item->product->name }}
                     </td>
-                    <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                    <td style="width: 100px; text-align:right; vertical-align:middle;">{{ $item->cost_price }}
-                    </td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_price }}
-                    </td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td>
-                    <td style="width:80px; text-align:center; ">{{ $item->quantity }}</td>
-                    <td style="width:100px; text-align:right; vertical-align:middle;">
-                        {{ $item->total_amount }}</td>
+                    <td class="text-center">{{ $item->unit_price }}</td>
+                    <td>{{ $item->price }}</td>
+                    <td class="text-right">{{ $item->quantity }}</td>
+                    <td class="text-right">{{ number_format($item->total_amount, 2) }}</td>
                 </tr>
                 @php
                     $totalItemQuantity += $item->quantity;
@@ -85,9 +79,10 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="5" style="text-align:right; font-weight:bold;">Total: </td>
-                <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
-                <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
+                <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity, 2) }}</td>
+                <td style="text-align:right; font-weight:bold;">{{ number_format($return_details->total_amount, 2) }}
+                </td>
             </tr>
         </tfoot>
     </table>
@@ -113,33 +108,36 @@
 <div class="buttons">
     <div class="btn-group btn-group-justified">
         <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal"
-                data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+            <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title=""
+                data-original-title="Email">
                 <i class="fa fa-envelope-o"></i>
                 <span class="hidden-sm hidden-xs">Email</span>
             </a>
         </div>
         <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary" title=""
-                data-original-title="Download as PDF">
+            <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                 <i class="fa fa-download"></i>
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
         </div>
         <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/edit/1741" class="tip btn btn-warning sledit"
-                title="" data-original-title="Edit">
+            <a href="" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                 <i class="fa fa-edit"></i>
                 <span class="hidden-sm hidden-xs">Edit</span>
             </a>
         </div>
         <div class="btn-group">
-            <a href="#" class="tip btn btn-danger bpo" title=""
-                data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+            <a href="#" class="tip btn btn-danger" title="" data-original-title="<b>Delete</b>"
+                onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return_details->id }}').submit();}">
                 <i class="fa fa-trash-o"></i>
                 <span class="hidden-sm hidden-xs">Delete</span>
             </a>
+
+            <form method="POST" id="delete-form-{{ $return_details->id }}"
+                action="{{ route('admin.returns.destroy', [$return_details->id]) }}">
+                {{ csrf_field() }}
+                <input type="hidden" name="_method" value="DELETE">
+            </form>
         </div>
     </div>
 </div>

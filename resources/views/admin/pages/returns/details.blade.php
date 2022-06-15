@@ -63,7 +63,6 @@
                         <tr>
                             <th>No.</th>
                             <th>Description</th>
-                            <th>Cost Price</th>
                             <th>Unit Price</th>
                             <th>Sale Price</th>
                             <th>Quantity</th>
@@ -78,17 +77,12 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    {{ $item->product->name }} - ({{ $item->product_sku }})
+                                    {{ $item->product_sku }} - {{ $item->product->name }}
                                 </td>
-                                <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                                <td>{{ $item->cost_price }}
-                                </td>
-                                <td>{{ $item->unit_price }}
-                                </td>
-                                <td>{{ $item->price }}</td>
-                                <td>{{ $item->quantity }}</td>
-                                <td>
-                                    {{ $item->total_amount }}</td>
+                                <td class="text-center">{{ $item->unit_price }}</td>
+                                <td class="text-center">{{ $item->price }}</td>
+                                <td class="text-right">{{ $item->quantity }}</td>
+                                <td class="text-right">{{ number_format($item->total_amount,2) }}</td>
                             </tr>
                             @php
                                 $totalItemQuantity += $item->quantity;
@@ -98,9 +92,9 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="5" style="text-align:right; font-weight:bold;">Total: </td>
-                            <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
-                            <td style="text-align:right; font-weight:bold;">{{ $return_details->total_amount }}</td>
+                            <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                            <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity,2) }}</td>
+                            <td style="text-align:right; font-weight:bold;">{{ number_format($return_details->total_amount,2) }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -126,33 +120,38 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal"
+                        <a href="" data-toggle="modal"
                             data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary"
+                        <a href="" class="tip btn btn-primary"
                             title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/edit/1741"
+                        <a href=""
                             class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                             <i class="fa fa-edit"></i>
                             <span class="hidden-sm hidden-xs">Edit</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title=""
-                            data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                            data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+                        <a href="#" class="tip btn btn-danger" title="" data-original-title="<b>Delete</b>"
+                            onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return_details->id }}').submit();}">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
                         </a>
+            
+                        <form method="POST" id="delete-form-{{ $return_details->id }}"
+                            action="{{ route('admin.returns.destroy', [$return_details->id]) }}">
+                            {{ csrf_field() }}
+                            <input type="hidden" name="_method" value="DELETE">
+                        </form>
                     </div>
                 </div>
             </div>

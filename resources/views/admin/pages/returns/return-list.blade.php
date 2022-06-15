@@ -1,8 +1,7 @@
 @forelse ($order_details as $item)
     <tr id="rowId_{{ $item['product_id'] }}">
         <th>
-            <strong>Name: </strong>{{ $item['product_name'] }}
-            <br>SKU: {{ $item['product_sku'] }}
+            {{ $item['product_sku'] }} - {{ $item['product_name'] }}
             <input type="hidden" name="product_id[]" id="productId_" value="{{ $item['product_id'] }}">
             <input type="hidden" name="product_name[]" value="{{ $item['product_name'] }}">
             <input type="hidden" name="product_sku[]" value="{{ $item['product_sku'] }}">

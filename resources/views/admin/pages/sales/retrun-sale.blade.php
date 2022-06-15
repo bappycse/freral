@@ -121,11 +121,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Name,SKU)</th>
-                                                        <th>Unit Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -143,8 +143,7 @@
                                                         @forelse (Session::get('product_order_data') as $item)
                                                             <tr id="rowId_{{ $item['product_id'] }}">
                                                                 <th>
-                                                                    <strong>Name: </strong>{{ $item['product_name'] }}
-                                                                    <br>SKU: {{ $item['product_sku'] }}
+                                                                    {{ $item['product_sku'] }} - {{ $item['product_name'] }}
                                                                     <input type="hidden" name="product_id[]" id="productId_"
                                                                         value="{{ $item['product_id'] }}">
                                                                     <input type="hidden" name="product_name[]"
@@ -205,7 +204,9 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="3">Total</th>
+                                                        <th class="text-right">Total</th>
+                                                        <th></th>
+                                                        <th></th>
                                                         <th>
                                                             <strong id="totalReturnQuantity">&nbsp;&nbsp;&nbsp;
                                                                 {{ $quantity }}</strong>
