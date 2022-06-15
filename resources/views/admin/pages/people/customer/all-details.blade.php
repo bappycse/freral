@@ -231,8 +231,10 @@
                                                     @forelse ($data['sales'] as $item)
                                                         <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">{{ $item->order_date }}</td>
-                                                            <td class="text-center">
+                                                            <td class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails">{{ $item->order_date }}</td>
+                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails">
                                                                 @php
                                                                     $extrastr = $item->id;
                                                                     if (strlen($item->id) < 6) {
@@ -240,13 +242,20 @@
                                                                 } @endphp
                                                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                             </td>
-                                                            <td class="text-center">{{ $item->user ? $item->user->name : '' }}</td>
-                                                            <td class="text-center">{{ $item->customer ? $item->customer->name : '' }}</td>
-                                                            <td class="text-right"><strong>{{ $item->total_qty }}</strong></td>
-                                                            <td class="text-right"><strong>{{ $item->total_amount }}</strong></td>
-                                                            <td class="text-right"><strong>{{ $item->paid }}</strong></td>
-                                                            <td class="text-right"><strong>{{ $item->due }}</strong></td>
-                                                            <td class="text-center">
+                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
+                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails"><strong>{{ $item->total_qty }}</strong></td>
+                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails"><strong>{{ $item->total_amount }}</strong></td>
+                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails"><strong>{{ $item->paid }}</strong></td>
+                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails"><strong>{{ $item->due }}</strong></td>
+                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                data-target="#modalDetails">
                                                                 <div class="text-center">
                                                                     <span class="payment_status label label-success">
                                                                         @if ($item->payment_status == 2)
@@ -551,8 +560,8 @@
                                                     </td>
                                                     <td class="">{{ $item->order_items[0]->quantity }}</td>
                                                     <td class="">{{ $item->order_items[0]->total_amount }}</td>
-                                                    <td class="">{{ $item->order_items[0]->return_quantity }}</td>
-                                                    <td class=""></td>
+                                                    <td class="">{{ $item->order_items[0]->product_returns }}</td>
+                                                    <td class="">{{ $item->product_return_item }}</td>
                                                     <td class=""></td>
                                                     <td class=""></td>
                                                     <td class=""></td>
@@ -582,13 +591,13 @@
                     $('#pdf').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getSalesReport/pdf/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#xls').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getSalesReport/0/xls/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#image').click(function(event) {
@@ -603,13 +612,13 @@
                     $('#pdf1').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getPaymentsReport/pdf/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#xls1').click(function(event) {
                         event.preventDefault();
                         window.location.href =
-                            "http://localhost/azanwholesale/admin/reports/getPaymentsReport/0/xls/?v=1&customer=256";
+                            "";
                         return false;
                     });
                     $('#image1').click(function(event) {
@@ -627,36 +636,42 @@
         </div>
     </div>
     </div>
-    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    {{-- End Insert Modal --}}
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
-                </div>
-                <div class="modal-body">
 
-                    <span id="details_content"></span>
+                <span id="details_content"></span>
 
-
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
             </div>
         </div>
     </div>
-    {{-- End Insert Modal --}}
-@endsection
+<script>
+     function saleDetails(saletId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                    type: 'GET',
+                    data: {
+                        id: saletId
+                    },
 
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+</script>
 {{-- @push('select2_scripts')
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush --}}
+
+@endsection

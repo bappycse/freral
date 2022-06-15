@@ -160,9 +160,9 @@ class CustomerController extends Controller
     public function getAllDetails($id)
     {
         $customer = Customer::with(['customer_payment','product_orders' => function ($q){
-            $q->with('order_items', 'user', 'customer');
-        },'product_returns' => function ($q){
-            $q->with('product_return_item', 'warehouse', 'customer', 'user');
+            $q->with(['order_items','product_returns'  => function ($q){
+                $q->with('product_return_item', 'order', 'warehouse', 'customer', 'user');
+            } ]);
         }])->find($id);
         $data['customer_payment'] = $customer->customer_payment;
         $data['total_amount'] = ProductOrder::where('customer_id',$id)->sum('total_amount');

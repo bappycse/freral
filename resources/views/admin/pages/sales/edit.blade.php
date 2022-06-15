@@ -959,7 +959,7 @@
                     maxResults: 10,
                     delay: 100
                 });
-            }, 1000);
+            }, 2000);
         }
 
         function paidAmount() {
