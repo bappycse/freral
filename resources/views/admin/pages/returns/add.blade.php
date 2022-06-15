@@ -64,15 +64,17 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
-                                                    <input type="text" class="form-control" id="warehouseID" value="" readonly>
-                                                    
+                                                    <input type="text" class="form-control" id="warehouseID" value=""
+                                                        readonly>
+
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
-                                                    <input type="text" class="form-control" id="customerID" value="" readonly>
-                                                    
+                                                    <input type="text" class="form-control" id="customerID" value=""
+                                                        readonly>
+
                                                     @error('customer_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -171,8 +173,7 @@
                                             <div class="form-group">
                                                 <label for="return_note">Staff Note</label>
                                                 <div>
-                                                    <textarea name="return_note" cols="40" rows="10" class="form-control"
-                                                        id="return_note" dir="ltr"></textarea>
+                                                    <textarea name="return_note" cols="40" rows="10" class="form-control" id="return_note" dir="ltr"></textarea>
                                                 </div>
 
                                             </div>
@@ -181,8 +182,7 @@
                                             <div class="form-group">
                                                 <label for="return_note">Reson for cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10"
-                                                        class="form-control" id="reson_for_cancellation"
+                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
 
@@ -194,7 +194,8 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.returns.create') }}" class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.returns.create') }}" class="btn btn-danger" id="reset"
+                                            tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                                 <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
@@ -203,15 +204,14 @@
                                 </small>
                             </div>
                         </div>
+                    </form>
                 </div>
-                
-                </form>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
+
 @push('scripts')
     <script>
         $("#customer_id").select2();
@@ -309,24 +309,24 @@
 
         function count_return_total(id) {
             setTimeout(() => {
-            var quantity = $("#quantity_" + id + "").val();
-            $.ajax({
-                type: "get",
-                url: '{{ URL::route('admin.product.total_return_update') }}',
-                data: {
-                    product_id: id,
-                    return_quantity: quantity,
-                },
-                success: function(response) {
-                    $('#tbody').html(response.html);
-                    // console.log(response.html);
-                    get_return_total_amount_quantity();
-                },
-                dataType: 'json',
-                maxResults: 10,
-                delay: 100
-            });
-        }, 2000);
+                var quantity = $("#quantity_" + id + "").val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.total_return_update') }}',
+                    data: {
+                        product_id: id,
+                        return_quantity: quantity,
+                    },
+                    success: function(response) {
+                        $('#tbody').html(response.html);
+                        // console.log(response.html);
+                        get_return_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 2000);
         }
 
 

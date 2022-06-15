@@ -260,7 +260,8 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <td>
+                                                                <td onClick="productDetails({{ $product_id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
@@ -658,6 +659,8 @@
             {{-- End Show Modal --}}
         </div>
     </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
 
 
@@ -760,7 +763,8 @@
                                 sales_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <td>${response.sku} - ${response.name}
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
                                     <td class="text-center">${unit_price}</td>
@@ -837,7 +841,8 @@
                             }
                             // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                                <td>${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+                                <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
                                 <td class="text-center">${unit_price}</td>
                                 <td>
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">

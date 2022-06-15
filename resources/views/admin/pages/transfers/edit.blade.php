@@ -24,8 +24,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.transfer.update',$transfer_details->id) }}" enctype="multipart/form-data" method="post"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.transfer.update', $transfer_details->id) }}"
+                        enctype="multipart/form-data" method="post" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
                         <div class="row">
@@ -169,7 +169,9 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $sku }} - {{ $product_name }}
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -179,7 +181,7 @@
                                                                         name="product_quantity">
                                                                 </th>
                                                                 @php
-                                                                    $maxValue = $unit_quantity+$product_quantity;
+                                                                    $maxValue = $unit_quantity + $product_quantity;
                                                                 @endphp
                                                                 <th>
                                                                     <input type="number" name="unit_quantity"
@@ -244,20 +246,19 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.update_transfer_session_forget') }}" class="btn btn-danger" id="reset"
-                                            tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.update_transfer_session_forget') }}"
+                                            class="btn btn-danger" id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </form>
                 </div>
-
-                </form>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
 @push('scripts')
     <script>
@@ -322,7 +323,7 @@
                     success: function(response) {
                         // cosole.log(response);
                         if (response.data == 0) {
-                                alert(response.msg);
+                            alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             // var quantity = response.quantity;
@@ -337,7 +338,8 @@
                                 // alert(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.sku} - ${response.name} 
+                                    <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name} 
                                         <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </th>
                                     <th class="text-center">${response.quantity}</th>
@@ -419,7 +421,7 @@
             }
         }
 
-       
+
         function delete_transfer_items(id) {
             $.ajax({
                 type: "get",
@@ -434,7 +436,8 @@
                     $.each(response, function(key, value) {
 
                         $('.ui-sortable').prepend(`<tr>
-                            <th>${value.sku} - ${value.name} 
+                            <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                ${value.sku} - ${value.name} 
                                 <input type="hidden" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                             </th>
                             <th class="text-center">${value.product_quantity}</th>

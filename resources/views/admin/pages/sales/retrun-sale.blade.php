@@ -144,7 +144,8 @@
                                                             @if ($item['quantity'] == 0)
                                                             @else
                                                                 <tr id="rowId_{{ $item['product_id'] }}">
-                                                                    <th>
+                                                                    <th onClick="productDetails({{ $item['product_id'] }})"
+                                                                        data-toggle="modal" data-target="#modalDetails">
                                                                         {{ $item['product_sku'] }} -
                                                                         {{ $item['product_name'] }}
                                                                         <input type="hidden" name="product_id[]"
@@ -230,18 +231,13 @@
 
                                                         </th>
                                                     </tr>
-
                                                 </tfoot>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -254,7 +250,6 @@
                                                 <div>
                                                     <textarea name="return_note" cols="40" rows="10" class="form-control" id="return_note" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -264,11 +259,8 @@
                                                     <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
 
                                 </div>
@@ -280,18 +272,17 @@
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </form>
                 </div>
-
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
+
 @push('scripts')
     <script>
         $("#customer_id").select2();

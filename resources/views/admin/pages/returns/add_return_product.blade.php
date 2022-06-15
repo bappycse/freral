@@ -245,7 +245,8 @@
                                                                 // $total_tax += $tax_value;
                                                             @endphp
                                                             <tr>
-                                                                <td>
+                                                                <td onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
@@ -483,7 +484,6 @@
 
                             <span id="details_content"></span>
 
-
                             <script type="text/javascript">
                                 $(document).ready(function() {
                                     $('.tip').tooltip();
@@ -496,6 +496,8 @@
             {{-- End Show Modal --}}
         </div>
     </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
 
 
@@ -598,7 +600,7 @@
                                 sales_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <td>
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
@@ -777,7 +779,7 @@
 
                             // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                                <td>
+                                <tdonClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${value.product_sku} - ${value.product_name}
                                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
                                 </td>
