@@ -239,7 +239,7 @@
                                                         <th colspan="2" class="text-right"> <strong>Total
                                                                 Quantity : </strong></th>
 
-                                                        <th>
+                                                        <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_transfer_qty">{{ $total_qty }}</strong>
                                                             <input type="hidden" name="total_transfer_quantity"
                                                                 id="transfer_total_qty" value="{{ $total_qty }}">

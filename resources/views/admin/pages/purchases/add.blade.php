@@ -272,14 +272,16 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th class="text-right">Total</th>
-                                                        <th class="text-center"><input type="hidden" name="total_price"
-                                                                value="{{ $pr }}"></th>
-                                                                
+                                                        <th class="text-center">
+                                                            <input type="hidden" name="total_price"
+                                                                value="{{ $pr }}">
+                                                        </th>
+
                                                         <th></th>
-                                                        <th>
+                                                        <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
-                                                                value="{{ $qty }}">
+                                                            <input type="hidden" id="purchase_total_qty"
+                                                                name="purchase_total_qty" value="{{ $qty }}">
                                                         </th>
                                                         <th class="text-right">
                                                             <strong id="total_purchase_price"> {{ $pr }}
@@ -304,8 +306,7 @@
                                     <div class="form-group">
                                         <label for="status">Purchase Status</label>
 
-                                        <select name="status" required="required"
-                                            class="form-control">
+                                        <select name="status" required="required" class="form-control">
                                             <option value="1">Pending</option>
                                             <option value="3">Completed</option>
                                         </select>
@@ -315,8 +316,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control" required>
+                                        <select name="payment_status" id="payment_status" class="form-control" required>
                                             <option value="0">Due</option>
                                         </select>
 
@@ -568,7 +568,7 @@
                     success: function(response) {
                         // alert(response);
                         if (response.data == 0) {
-                                alert(response.msg);
+                            alert(response.msg);
                         } else {
                             $('#cart_quantity').val(1);
                             var price = response.cost_price;

@@ -159,7 +159,7 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total:</th>
-                                                        <th class="text-right">
+                                                        <th>&nbsp;&nbsp;&nbsp;
                                                             <strong
                                                                 id="totalReturnQuantity">{{ $data['total_qty'] }}</strong>
                                                             <input type="hidden" name="totalQuantity"
