@@ -69,7 +69,8 @@
                             <tr>
                                 <td class="text-center">{{ $loop->iteration }}</td>
                                 <td>
-                                    {{ $item->product->sku }} - {{ $item->product->name }}
+                                    {{ $item->product->name }}<br>
+                                    <small> SKU: {{ $item->product->sku }} </small>
                                 </td>
                                 <td class="text-center">{{ $item->product->cost_price }}</td>
                                 <td class="text-center">{{ $item->purchase_cost }}</td>

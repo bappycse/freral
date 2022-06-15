@@ -134,8 +134,7 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product Name</th>
-                                                        <th>SKU</th>
+                                                        <th style="width:50%">Product Name & SKU</th>
                                                         <th>Available Qty</th>
                                                         <th>Quantity</th>
                                                         <th>Action</th>
@@ -170,15 +169,10 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}<br>
-                                                                    <strong>SKU:{{ $sku }}</strong>
+                                                                <th>{{ $sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
-                                                                </th>
-                                                                <th class="text-center">{{ $sku }}
-                                                                    <input type="hidden" value="{{ $sku }}"
-                                                                        name="sku[]">
                                                                 </th>
                                                                 <th class="text-center">{{ $product_quantity }}
                                                                     <input type="hidden" value="{{ $product_quantity }}"
@@ -212,7 +206,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="3" class="text-right"> <strong>Total
+                                                        <th colspan="2" class="text-right"> <strong>Total
                                                                 Quantity : </strong></th>
 
                                                         <th>
@@ -251,7 +245,7 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.transfer.details') }}" class="btn btn-danger" id="reset"
+                                        <a href="{{ route('admin.update_transfer_session_forget') }}" class="btn btn-danger" id="reset"
                                             tabindex="-1">Reset</a>
                                     </div>
                                 </div>
@@ -344,16 +338,15 @@
                                 // alert(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.name} 
+                                    <th>${response.sku} - ${response.name} 
                                         <input type="hidden" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </th>
-                                    <th class="text-center">${response.sku}</th>
                                     <th class="text-center">${response.quantity}</th>
                                     <th>
                                         <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
                                         onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
                                         onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
-                                        value="1" min="0" max="${response.quantity}"  class="form-control" >
+                                        value="1" min="0" max="${response.quantity}" class="form-control">
                                     </th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o" onclick="delete_transfer_items(${response.product_id})"
@@ -442,20 +435,19 @@
                     $.each(response, function(key, value) {
 
                         $('.ui-sortable').prepend(`<tr>
-                            <th>${value.name} 
+                            <th>${value.sku} - ${value.name} 
                                 <input type="hidden" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
-                                </th>
-                            <th class="text-center">${value.sku}</th>
+                            </th>
                             <th class="text-center">${value.product_quantity}</th>
                             <th>
                                 <input type="number" name="unit_quantity" id="quantity_${value.product_id}" 
                                 onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
                                 onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
-                                value="${value.unit_quantity}" min="0" max="${value.product_quantity}"  class="form-control" >
+                                value="${value.unit_quantity}" min="0" max="${value.product_quantity}" class="form-control">
                             </th>
                             <th style="width: 30px !important; text-align: center;">
-                            <i class="fa fa-trash-o" onclick="delete_transfer_items(${value.product_id})"
-                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                <i class="fa fa-trash-o" onclick="delete_transfer_items(${value.product_id})"
+                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
                             </th>
                         </tr>`);
 
