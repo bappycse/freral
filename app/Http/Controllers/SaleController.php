@@ -682,8 +682,8 @@ class SaleController extends Controller
             'due' => $request->due,
 
             'order_status' => $request->order_status,
+            'reson_for_cancellation' => $request->reson_for_cancellation ? $request->reson_for_cancellation : NULL,
             'payment_term' => $request->payment_term,
-            'payment_status' => $request->payment_status,
             'payment_status' => $request->payment_status,
             // 'attachment' => $attachment,
 
@@ -696,31 +696,45 @@ class SaleController extends Controller
 
         ];
 
-
+        return $product_order;
 
         $productOrder = ProductOrder::find($id);
         $productOrder->update($product_order);
 
         $order_details = ProductOrder::with('order_items')->find($id);
 
-        $productOrder->order_items()->forcedelete();
+        if ($product_order['order_status'] == 0) {
+            foreach ($order_details->order_items as $item) {
+                // return  $item->product_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
+        } else {
+            foreach ($order_details->order_items as $item) {
+                // return  $item->product_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
 
-        foreach ($order_details->order_items as $item) {
-            // return  $item->product_id;
-            ProductPrice::where('product_id', $item->product_id)
-                ->where('warehouse_id', $item->warehouse_id)
-                ->increment('quantity', $item->quantity);
+            foreach ($order_details->order_items as $item) {
+                // return  $item->product_id;
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
+
+            $productOrder->order_items()->forcedelete();
+            $productOrder->order_items()->createMany($product_items);
+
+            foreach ($product_items as $item) {
+                // return  $item['product_id'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+            }
         }
-
-        $productOrder->order_items()->createMany($product_items);
-
-        foreach ($product_items as $item) {
-            // return  $item['product_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['quantity']);
-        }
-
         $request->session()->forget('update_cart_product_list');
         return redirect('admin/sales/list')->with('success', 'Product Sale Updated Successfully!!!');
     }
@@ -1044,11 +1058,29 @@ class SaleController extends Controller
     {
         $request->session()->forget('order_warehouse_customer');
         $request->session()->forget('cart_product_list');
-        return back()->with('info','Session Clear Successfully!');
+        return back()->with('info', 'Session Clear Successfully!');
     }
     public function update_sale_session_destroy(Request $request)
     {
         $request->session()->forget('update_cart_product_list');
-        return back()->with('info','Session Clear Successfully!');
+        return back()->with('info', 'Session Clear Successfully!');
+    }
+    public function change_order_status(Request $request)
+    {
+        // return $request->all();
+        $productOrder = ProductOrder::find($request->order_id);
+        $order_items =  $productOrder->with('order_items')->get();
+
+        if ($request->order_status == 0) {
+            foreach ($order_items  as $item) {
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
+        }
+
+        $productOrder->update(array('order_status' => $request->order_status));
+
+        return back()->with('success', 'Change Order Status Successfully!');
     }
 }

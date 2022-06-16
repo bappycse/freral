@@ -206,7 +206,7 @@
                                                             @endphp
                                                             <tr>
                                                                 <th onClick="productDetails({{ $product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden"
                                                                         id="checkDuplicate_{{ $product_id }}"
@@ -401,30 +401,43 @@
                                     <div class="form-group">
                                         <label for="order_status">Sale Status</label>
 
-                                        <select name="order_status" class="form-control input-tip select">
-                                            <option value="0"
-                                                {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel
-                                            </option>
-                                            <option value="1"
-                                                {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending
-                                            </option>
-                                            <option value="2"
-                                                {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm
-                                            </option>
-                                            <option value="3"
-                                                {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold
-                                            </option>
-                                            <option value="4"
-                                                {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped
-                                            </option>
-                                            <option value="5"
-                                                {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered
-                                            </option>
-                                            <option value="6"
-                                                {{ $product_orders->order_status == '6' ? 'selected' : '' }}>
-                                                Partial-Delivered</option>
+                                        <select name="order_status" id="order_status_{{ $product_orders->id }}"
+                                            onchange="changeOrderStatus({{ $product_orders->id }})"
+                                            class="form-control select">
+                                            @if ($product_orders->order_status == 0)
+                                                <option value="0">Cancel</option>
+                                            @elseif($product_orders->order_status == 6)
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 5)
+                                                <option value="5">Delivered</option>
+                                            @elseif($product_orders->order_status == 4)
+                                                <option value="4" selected>Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 3)
+                                                <option value="2">Confirm</option>
+                                                <option value="3" selected>Hold</option>
+                                                <option value="4">Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                                <option value="0">Cancel</option>
+                                            @elseif($product_orders->order_status == 2)
+                                                <option value="2" selected>Confirm</option>
+                                                <option value="3">Hold</option>
+                                                <option value="4">Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 1)
+                                                <option value="1" selected>Pending</option>
+                                                <option value="2">Confirm</option>
+                                                <option value="3">Hold</option>
+                                                <option value="4">Shipped </option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                                <option value="0">Cancel</option>
+                                            @endif
                                         </select>
-
+                                        <span id="reason_for_cancel"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -1114,7 +1127,23 @@
                     alert("server not responding....");
                 })
         }
+        // for Change Order Status
+        function changeOrderStatus(orderId) {
+            var order_status = $(`#order_status_${orderId} option:selected`).val();
+            // alert(orderId);
+            var ht = `<select name="reson_for_cancellation" class="form-control">`;
+            ht += `<option value="">Selecet Reason</option>`;
+            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
+            ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
+            ht += `<option value="Others">Others</option>`;
+            ht += `</select>`;
+            if (order_status == 0) {
+                $("#reason_for_cancel").html(ht);
+            }else{
+                $("#reason_for_cancel").html('');
+            }
 
+        }
         // barcode scanner double enter preventDefault
         $(":input").keypress(function(event) {
             if (event.which == '13') {

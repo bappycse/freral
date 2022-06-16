@@ -25,7 +25,8 @@
                 <ul class="btn-tasks">
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title=""
+                                data-original-title="Actions">
                             </i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
@@ -51,8 +52,9 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-building-o tip"
-                                data-placement="left" title="" data-original-title="Warehouses"></i></a>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
+                                class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li><a href=""><i class="fa fa-building-o"></i> All Warehouses</a></li>
                             <li class="divider"></li>
@@ -111,7 +113,7 @@
                                     <th style="">Biller</th>
                                     <th style="">Customer</th>
                                     <th style="">Warehouse</th>
-                                    <th style="">Sale Status</th>
+                                    <th style="width: 150px;">Sale Status</th>
                                     <th style="">Quantity</th>
                                     <th style="">Grand Total</th>
                                     <th style="">Paid</th>
@@ -162,11 +164,67 @@
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
-                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
+                                        <td class="text-center">
                                             <div class="text-center">
+                                                <form action="{{ route('admin.change.order_status') }}"
+                                                    id="changeOrderStatus" method="GET">
+                                                    @csrf
+                                                    <select name="order_status" id="order_status_{{ $item->id }}"
+                                                        onchange="changeOrderStatus({{ $item->id }})"
+                                                        class="form-control">
+                                                        @if ($item->order_status == 6)
+                                                            <option class="text-warning" value="6">Partial-Delivered
+                                                            </option>
+                                                        @elseif($item->order_status == 5)
+                                                            <option class="text-success" value="5">Delivered
+                                                            </option>
+                                                        @elseif($item->order_status == 4)
+                                                            <option class="text-info" value="4" selected>Shipped
+                                                            </option>
+                                                            <option class="text-success" value="5">Delivered
+                                                            </option>
+                                                            <option class="text-warning" value="6">Partial-Delivered
+                                                            </option>
+                                                        @elseif($item->order_status == 3)
+                                                            <option class="text-success" value="2">Confirm
+                                                            </option>
+                                                            <option class="text-warning" value="3" selected>Hold
+                                                            </option>
+                                                            <option class="text-info" value="4">Shipped
+                                                            </option>
+                                                            <option class="text-success" value="5">Delivered
+                                                            </option>
+                                                            <option class="text-warning" value="6">Partial-Delivered
+                                                            </option>
+                                                        @elseif($item->order_status == 2)
+                                                            <option class="text-success" value="2" selected>Confirm
+                                                            </option>
+                                                            <option class="text-info" value="4">Shipped
+                                                            </option>
+                                                            <option class="text-success" value="5">Delivered
+                                                            </option>
+                                                            <option class="text-warning" value="6">Partial-Delivered
+                                                            </option>
+                                                        @elseif($item->order_status == 1)
+                                                            <option class="text-info" value="1" selected>Pending
+                                                            </option>
+                                                            <option class="text-success" value="2">Confirm
+                                                            </option>
+                                                            <option class="text-warning" value="3">Hold
+                                                            </option>
+                                                            <option class="text-info" value="4">Shipped
+                                                            </option>
+                                                            <option class="text-success" value="5">Delivered
+                                                            </option>
+                                                            <option class="text-warning" value="6">Partial-Delivered
+                                                            </option>
+                                                        @else
+                                                            <option class="text-danger" value="0">Canceled</option>
+                                                        @endif
 
-                                                @if ($item->order_status == 0)
+                                                    </select>
+                                                </form>
+                                                {{-- @if ($item->order_status == 0)
                                                     <span class="row_status label label-danger">{{ 'Cancel' }}</span>
                                                 @elseif ($item->order_status == 1)
                                                     <span class="row_status label label-info">{{ 'Pending' }}</span>
@@ -181,7 +239,7 @@
                                                 @elseif ($item->order_status == 6)
                                                     <span
                                                         class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-                                                @endif
+                                                @endif --}}
 
                                             </div>
                                         </td>
@@ -228,34 +286,40 @@
                                                             <a href="{{ route('admin.sales.view', $item->id) }}"><i
                                                                     class="fa fa-file-text-o"></i> Sale Details</a>
                                                         </li>
-                                                        @if ($item->payment_status == 1 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
                                                         @else
                                                             <li><a href="{{ route('admin.sales.edit', $item->id) }}"
-                                                                    class="sledit"> <i
-                                                                        class="fa fa-edit"></i>Edit Sale</a>
+                                                                    class="sledit"> <i class="fa fa-edit"></i>Edit
+                                                                    Sale</a>
                                                             </li>
                                                         @endif
                                                         <li>
-                                                            <a href=""><i class="fa fa-plus-circle"></i> Duplicate Sale</a>
+                                                            <a href=""><i class="fa fa-plus-circle"></i> Duplicate
+                                                                Sale</a>
                                                         </li>
-                                                        <li><a href="" onClick="paymentDetails({{ $item->id }})"
+                                                        <li><a href=""
+                                                                onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i
                                                                     class="fa fa-money"></i> View Payments</a></li>
-                                                        <li><a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#addPaymentForm"
                                                                 onClick="addPayment({{ $item->id }})"><i
                                                                     class="fa fa-money"></i> Add Payment</a></li>
-                                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-archive"></i> Packing List</a></li>
-                                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-truck"></i> Add Delivery</a></li>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-archive"></i>
+                                                                Packing List</a></li>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-truck"></i> Add
+                                                                Delivery</a></li>
 
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                         </li>
-                                                        <li><a href="" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-envelope"></i> Email Sale </a>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-envelope"></i>
+                                                                Email Sale </a>
                                                         </li>
-                                                        @if ($item->order_status == 5)
+                                                        @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 0)
                                                         @else
                                                             <li><a href="{{ route('admin.sales.return', $item->id) }}">
                                                                     <i class="fa fa-angle-double-left"></i> Return Sale</a>
@@ -314,8 +378,8 @@
                             <div class="col-sm-6">
                                 <div class="form-group has-feedback">
                                     <label for="date">Date *</label>
-                                    <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
-                                        id="date">
+                                    <input type="date" name="date" value="{{ date('Y-m-d') }}"
+                                        class="form-control" id="date">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -339,10 +403,14 @@
                                                     <input name="amount" type="number" id="amount" value=""
                                                         class="form-control" onClick="amount_null()"
                                                         onkeyup="maxValue()">
-                                                    <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
-                                                    <input type="hidden" id="paid_amount" name="paid_amount" value="">
-                                                    <input type="hidden" id="total_amount" name="total_amount" value="">
-                                                    <input type="hidden" id="customerId" name="customer_id" value="">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount"
+                                                        value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount"
+                                                        value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount"
+                                                        value="">
+                                                    <input type="hidden" id="customerId" name="customer_id"
+                                                        value="">
                                                     <input type="hidden" id="sId" name="sales_id" value="">
                                                 </div>
                                             </div>
@@ -377,8 +445,9 @@
                             <span class="file-input file-input-new">
                                 <div class="input-group ">
                                     <div class="input-group-btn">
-                                        <input id="attachment" type="file" data-browse-label="Browse ..." name="userfile"
-                                            data-show-upload="false" data-show-preview="false" class="form-control file">
+                                        <input id="attachment" type="file" data-browse-label="Browse ..."
+                                            name="userfile" data-show-upload="false" data-show-preview="false"
+                                            class="form-control file">
                                     </div>
                                 </div>
                             </span>
@@ -402,7 +471,8 @@
     {{-- End Insert Modal --}}
 
     {{-- Start Payment Details --}}
-    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -543,7 +613,7 @@
         }
 
         function paymentDetails(salesId) {
-            console.log(salesId);
+            // console.log(salesId);
             $.ajax({
                     url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
                     type: 'GET',
@@ -562,6 +632,32 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+        function changeOrderStatus(orderId) {
+            var order_status = $(`#order_status_${orderId} option:selected`).val();
+            // alert(orderId);
+            var result = confirm("Are You Sure?");
+            if (result) {
+                $.ajax({
+                        url: '{{ URL::route('admin.change.order_status') }}',
+                        type: 'GET',
+                        data: {
+                            order_id: orderId,
+                            order_status: order_status
+                        },
+
+                    })
+                    .done(function(data) {
+                        // window.location.reload();
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
+
         }
         $(document).ready(function() {
             var table = $('#example').DataTable({

@@ -65,7 +65,7 @@
                                                 <div class="form-group">
                                                     <label for="warehouse_id">Warehouse </label>
                                                     <select name="warehouse_id" id="warehouse_id" required="required"
-                                                        class="form-control input-tip">
+                                                        class="form-control select">
                                                         @if (Session::has('order_warehouse_customer'))
                                                             @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                 @php
@@ -97,7 +97,7 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <select name="customer_id" id="customer_id"
-                                                            onchange="getCustomer();" class="form-control">
+                                                            onchange="getCustomer();" class="form-control select">
                                                             @if (Session::has('order_warehouse_customer'))
                                                                 @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                     @php

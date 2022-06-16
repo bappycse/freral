@@ -66,4 +66,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sale_session_destroy');
     Route::get('/update-session-destroy', [SaleController::class, 'update_sale_session_destroy'])
         ->name('update_sale_session_destroy');
+
+    Route::get('/change-order-status', [SaleController::class, 'change_order_status'])
+        ->name('change.order_status');
 });
