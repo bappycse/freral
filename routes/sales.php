@@ -35,4 +35,6 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::put('customer-update/{id}', [SaleController::class, 'customerUpdate'])->name('customer.update');
     Route::get('get-district', [SaleController::class, 'getCustomerArea'])->name('customer.getArea');
     Route::get('customer-view', [SaleController::class, 'customerShow'])->name('customer.view');
+    Route::get('/session-destroy', [SaleController::class, 'sale_session_destroy'])->name('sale_session_destroy');
+    Route::get('/update-session-destroy', [SaleController::class, 'update_sale_session_destroy'])->name('update_sale_session_destroy');
 });

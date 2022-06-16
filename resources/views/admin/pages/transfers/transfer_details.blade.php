@@ -20,7 +20,8 @@
                 onclick="window.print();">
                 <i class="fa fa-print"></i> Print </button>
             <div class="text-center" style="margin-bottom:20px;">
-                <img src="{{ @App::make('url')->to('/') . $transfer_details->warehouse->photo }}" alt="{{ $transfer_details->warehouse->name.' Photo' }}">
+                <img src="{{ @App::make('url')->to('/') . $transfer_details->warehouse->photo }}"
+                    alt="{{ $transfer_details->warehouse->name . ' Photo' }}">
             </div>
             <div class="well well-sm">
                 <div class="row bold">
@@ -127,47 +128,46 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal"
-                            data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+                        <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title=""
+                            data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary"
-                            title="" data-original-title="Download as PDF">
+                        <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
-                    <div class="btn-group">
-                        <a href="http://localhost/azanwholesale/admin/transfers/edit/1741"
-                            class="tip btn btn-warning sledit" title="" data-original-title="Edit">
-                            <i class="fa fa-edit"></i>
-                            <span class="hidden-sm hidden-xs">Edit</span>
-                        </a>
-                    </div>
-                    <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer" onclick="
-                                            var result = confirm('Are you sure you want to delete this record?');
-                                            if(result){
-                                            event.preventDefault();
-                                            document.getElementById('delete-form-{{ $transfer_details->id }}').submit();
-                                            }">
-                            <i class="fa fa-trash-o"></i>Delete Transfer
-                        </a>
-                        <form method="POST" id="delete-form-{{ $transfer_details->id }}"
-                            action="{{ route('admin.transfer.destroy', [$transfer_details->id]) }}">
-                            @csrf
-                            <input type="hidden" name="_method" value="DELETE">
-                        </form>
-                        {{-- <a href="#" class="tip btn btn-danger bpo" title=""
+                    @if ($transfer->transfer_status == 1)
+                        <div class="btn-group">
+                            <a href="{{ route('admin.transfer.edit', $transfer_details->id) }}"
+                                class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                                <i class="fa fa-edit"></i>
+                                <span class="hidden-sm hidden-xs">Edit</span>
+                            </a>
+                        </div>
+                    @endif
+                    @if ($transfer->transfer_status == 1)
+                        <div class="btn-group">
+                            <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer"
+                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $transfer_details->id }}').submit(); }">
+                                <i class="fa fa-trash-o"></i>Delete Transfer
+                            </a>
+                            <form method="POST" id="delete-form-{{ $transfer_details->id }}"
+                                action="{{ route('admin.transfer.destroy', [$transfer_details->id]) }}">
+                                @csrf
+                                <input type="hidden" name="_method" value="DELETE">
+                            </form>
+                            {{-- <a href="#" class="tip btn btn-danger bpo" title=""
                             data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                             data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
-                        </a> --}}
-                    </div>
+                            </a> --}}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

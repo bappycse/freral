@@ -526,53 +526,64 @@
                                             style="width: 100%;">
 
                                             <thead>
-                                                <tr>
-                                                    <th>Sl</th>
+                                                <tr role="row">
+                                                    <th>SL</th>
                                                     <th>Date</th>
-                                                    <th>Order ID</th>
-                                                    <th>Total Qty</th>
-                                                    <th>Total Amount</th>
-                                                    <th>Return Qty</th>
-                                                    <th>Return Amount</th>
-                                                    <th>Paid Amount</th>
-                                                    <th>Due Amount</th>
-                                                    <th>Balance</th>
-                                                    <th>Payment Method</th>
+                                                    <th>Payment Amount</th>
+                                                    <th>Sales Return Total Amount</th>
+                                                    <th>Grand Total</th>
                                                 </tr>
                                             </thead>
-
-                                            <tfoot class="">
-                                                <tr></tr>
-                                            </tfoot>
-
+                                            @php
+                                                $payment_amount = 0;
+                                                $purchase_amount = 0;
+                                                $grand_total = 0;
+                                            @endphp
                                             <tbody>
                                                 @forelse ($data['sales'] as $item)
-                                                <tr>
-                                                    <td class="">{{ $loop->iteration }}</td>
-                                                    <td class="">{{ $item->order_date }}</td>
-                                                    <td class="">
-                                                        @php
-                                                        $extrastr = $item->id;
-                                                        if (strlen($item->id) < 6) {
-                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                                    } @endphp
-                                                    ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
-                                                    </td>
-                                                    <td class="">{{ $item->order_items[0]->quantity }}</td>
-                                                    <td class="">{{ $item->order_items[0]->total_amount }}</td>
-                                                    <td class="">{{ $item->order_items[0]->product_returns }}</td>
-                                                    <td class="">{{ $item->product_return_item }}</td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
-                                                    <td class=""></td>
-                                                </tr>
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td class="">{{ $item->order_date }}</td>
+                                                        <td class="">
+                                                            @php
+                                                                    $payment_amount += $item->total_amount;
+                                                            @endphp
+                                                            {{ $item->total_amount }}
+                                                        </td>
+                                                        <td class="">
+                                                            @php
+                                                                $purchase_return_total =  $item->purchase_return ? $item->purchase_return->total_amount : 0;
+                                                                $purchase_amount +=$purchase_return_total;
+                                                            @endphp
+                                                            {{ $purchase_return_total}}
+                                                        </td>
+                                                        <td class="">
+                                                            <div class="text-right">
+                                                                @php
+                                                                        $grand_total += $item->total_amount  -  $purchase_return_total;
+                                                                @endphp
+                                                                {{ $item->total_amount  -  $purchase_return_total}}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
                                                 @empty
-                                                <tr>
-                                                    <td>No data available in table</td>
-                                                </tr>
-                                            @endforelse
+                                                    <tr>
+                                                        <td>No Data Found</td>
+                                                    </tr>
+                                                @endforelse
                                             </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th class="text-center" colspan="2">TOTAL</th>
+                                                    <th>{{ $payment_amount }}</th>
+                                                    <th>{{ $purchase_amount }}</th>
+                                                    <th class="text-right">{{ $grand_total }}</th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="text-right" colspan="4">Balance</th>
+                                                    <th class="text-right">{{ $grand_total }}</th>
+                                                </tr>
+                                            </tfoot>
                                         </table>
                                     </div>
                                 </div>

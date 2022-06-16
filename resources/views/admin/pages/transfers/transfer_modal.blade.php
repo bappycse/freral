@@ -1,5 +1,6 @@
 <div class="text-center" style="margin-bottom:20px;">
-    <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" alt="{{ $result->warehouse->name.' Photo' }}">
+    <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+        alt="{{ $result->warehouse->name . ' Photo' }}">
 </div>
 <div class="well well-sm">
     <div class="row bold">
@@ -18,7 +19,7 @@
             @endphp
             <div class="row" style="display: flex; align-items: center;">
 
-                <div class="col-xs-5" >{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128,1,50) !!}</div>
+                <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128, 1, 50) !!}</div>
                 <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
                 <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.transfer.show', $result->id)) !!}</div>
             </div>
@@ -121,19 +122,31 @@
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
         </div>
-        <div class="btn-group">
-            <a href="{{ route('admin.transfer.edit', $result->id) }}" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
-                <i class="fa fa-edit"></i>
-                <span class="hidden-sm hidden-xs">Edit</span>
-            </a>
-        </div>
-        <div class="btn-group">
-            <a href="#" class="tip btn btn-danger bpo" title=""
-                data-content="<div style='width:120px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
-                <i class="fa fa-trash-o"></i>
-                <span class="hidden-sm hidden-xs">Delete</span>
-            </a>
-        </div>
+        @if ($result->transfer_status == 1)
+            <div class="btn-group">
+                <a href="{{ route('admin.transfer.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
+                    data-original-title="Edit">
+                    <i class="fa fa-edit"></i>
+                    <span class="hidden-sm hidden-xs">Edit</span>
+                </a>
+            </div>
+        @endif
+        @if ($result->transfer_status == 1)
+            <div class="btn-group">
+                <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer" onclick="
+                                var rslt = confirm('Are you sure you want to delete this record?');
+                                if(rslt){
+                                event.preventDefault();
+                                document.getElementById('delete-form-{{ $result->id }}').submit();
+                                }">
+                    <i class="fa fa-trash-o"></i>Delete Transfer
+                </a>
+                <form method="POST" id="delete-form-{{ $result->id }}"
+                    action="{{ route('admin.transfer.destroy', [$result->id]) }}">
+                    @csrf
+                    <input type="hidden" name="_method" value="DELETE">
+                </form>
+            </div>
+        @endif
     </div>
 </div>

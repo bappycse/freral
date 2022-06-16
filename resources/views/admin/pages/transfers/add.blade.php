@@ -55,8 +55,8 @@
                                     <div class="form-group">
                                         <label for="transfer_status">Status</label>
                                         <select name="transfer_status" id="transfer_status" class="form-control">
-                                            <option value="2">Completed</option>
                                             <option value="1">Pending</option>
+                                            <option value="2">Completed</option>
                                         </select> <small class="help-block" data-bv-validator="notEmpty"
                                             data-bv-for="status" data-bv-result="NOT_VALIDATED">Please enter/select a
                                             value</small>
@@ -164,7 +164,7 @@
                                         <label class="table-label">Transfer Items</label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th>Product Name</th>
@@ -203,7 +203,8 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}
+                                                                <th>{{ $product_name }}<br>
+                                                                    <strong>SKU:{{ $sku }}</strong>
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">

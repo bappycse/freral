@@ -54,7 +54,7 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
-                        @include('admin.alert_message')
+                    @include('admin.alert_message')
                     <div class="">
                         <div id="" class="" role="">
                             <table id="example" cellpadding="0" cellspacing="0" border="0"
@@ -121,7 +121,9 @@
                                                     @elseif($transfer->transfer_status == 2)
                                                         <span
                                                             class="row_status label label-success">{{ 'Complete' }}</span>
-                                                    @else
+                                                    @elseif($transfer->transfer_status == 0)
+                                                        <span
+                                                            class="row_status label label-danger">{{ 'Cancel' }}</span>
                                                     @endif
                                                 </div>
                                             </td>
@@ -138,7 +140,7 @@
                                                                         class="fa fa-file-text-o"></i> Transfer Details</a>
                                                             </li>
 
-                                                            @if ($transfer->transfer_status != 0)
+                                                            @if ($transfer->transfer_status == 1)
                                                                 <li><a
                                                                         href="{{ route('admin.transfer.edit', $transfer->id) }}"><i
                                                                             class="fa fa-edit"></i> Edit Transfer</a>

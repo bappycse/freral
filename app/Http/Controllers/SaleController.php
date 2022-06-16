@@ -93,7 +93,7 @@ class SaleController extends Controller
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->tax_rate_id,
                 // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' =>$product['sale_price'] * $product['sale_quantity'],
+                'total_amount' => $product['sale_price'] * $product['sale_quantity'],
                 'product_type' => $product['product_type'],
             ];
             array_push($product_items, $product_item);
@@ -167,17 +167,17 @@ class SaleController extends Controller
         $created_order->order_items()->createMany($product_items);
 
         if ($request->paid > 0) {
-        $customer_payment = [
-            'customer_id' => $request->customer_id,
-            'sales_id' => $created_order->id,
-            'amount' => $request->paid,
-            'paid_by' => $request->payment_term,
-            'note' => "This payment for Purchase $created_order->id",
-            'date' => now(),
-            'status' => 1,
-        ];
-        CustomerPayment::create($customer_payment);
-    }
+            $customer_payment = [
+                'customer_id' => $request->customer_id,
+                'sales_id' => $created_order->id,
+                'amount' => $request->paid,
+                'paid_by' => $request->payment_term,
+                'note' => "This payment for Purchase $created_order->id",
+                'date' => now(),
+                'status' => 1,
+            ];
+            CustomerPayment::create($customer_payment);
+        }
 
 
         foreach ($product_items as $item) {
@@ -199,10 +199,16 @@ class SaleController extends Controller
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse'])->find($id);
 
+        $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $id)->get();
+
         if ($order_detail->order_items->isEmpty()) {
             return back()->with('info', 'Order Item Not Found !!!');
         } else {
-            return view('admin.pages.sales.details', compact('order_detail'));
+            return view('admin.pages.sales.details', compact('order_detail', 'sales_return'));
         }
     }
     public function sales_modal(Request $request, $id)
@@ -217,7 +223,8 @@ class SaleController extends Controller
                 $q->with('brand');
             }]);
         }])->where('order_id', $request->id)->get();
-        $view = view('admin.pages.sales.show-modal', compact('result','sales_return'))->render();
+
+        $view = view('admin.pages.sales.show-modal', compact('result', 'sales_return'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -255,8 +262,9 @@ class SaleController extends Controller
                 "unit_discount" =>  $item->unit_discount,
                 "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
 
-                "quantity" => $product_details->quantity,
-                "sale_quantity" => $item->quantity,
+                "available_quantity" => $product_details->quantity,
+                "quantity" => $item->quantity,
+                "sale_quantity" => $item->sale_quantity,
 
                 "tax_rate" => $item->tax_rate,
                 "offer_start_date" => $item->offer_start_date,
@@ -317,7 +325,8 @@ class SaleController extends Controller
                     "sale_price" => $sale_price,
                     "unit_discount" => $product_details->price - $offer_price,
 
-                    "quantity" => $product_details->quantity,
+                    "available_quantity" => $product_details->quantity,
+                    "quantity" => $sale_quantity,
                     "sale_quantity" => $sale_quantity,
 
                     "tax_rate" => $product_details->tax_rate,
@@ -328,11 +337,12 @@ class SaleController extends Controller
                 );
                 $request->session()->put('update_cart_product_list', $update_cart_product_list);
             } else {
-
+                $cart_product_list_pp = Session::get('update_cart_product_list');
                 $product_has = 0;
                 foreach ($cart_list as $key => $value) {
 
                     if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
+
                         if ($type == 1) {
                             $sale_quantity = $value['sale_quantity'] + $sale_quantity;
                         } else {
@@ -387,7 +397,8 @@ class SaleController extends Controller
                             "sale_price" => $sale_price,
                             "unit_discount" => $product_details->price - $sale_price,
 
-                            "quantity" => $product_details->quantity,
+                            "available_quantity" => $product_details->quantity,
+                            "quantity" => $sale_quantity,
                             "sale_quantity" => $sale_quantity,
 
                             "tax_rate" => $product_details->tax_rate,
@@ -418,6 +429,7 @@ class SaleController extends Controller
                             "sale_price" => $value['sale_price'],
                             "unit_discount" => $value['unit_discount'],
 
+                            "available_quantity" => $value['available_quantity'],
                             "quantity" => $value['quantity'],
                             "sale_quantity" => $value['sale_quantity'],
 
@@ -477,7 +489,8 @@ class SaleController extends Controller
                         "offer_price" => $product_details->offer_price,
                         "sale_price" => $sale_price,
                         "unit_discount" => $product_details->price - $sale_price,
-                        "quantity" => $product_details->quantity,
+                        "available_quantity" => $product_details->quantity,
+                        "quantity" => $sale_quantity,
                         "sale_quantity" => $sale_quantity,
 
                         "tax_rate" => $product_details->tax_rate,
@@ -488,13 +501,14 @@ class SaleController extends Controller
                     );
                     $request->session()->push('update_cart_product_list', $update_cart_product_list);
                 }
+                //return $update_cart_product_list;
             }
 
             return response()->json($product_details);
         } else {
-            $request->session()->forget('update_cart_product_list');
+            // $request->session()->forget('update_cart_product_list');
 
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+            $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
     }
@@ -509,8 +523,8 @@ class SaleController extends Controller
         foreach ($cart_list as $key => $value) {
 
             $data['unit_price'] +=  $value['price'];
-            $data['total_discount'] += $value['unit_discount'] * $value['sale_quantity'];
-            $data['sale_quantity'] +=  $value['sale_quantity'];
+            $data['total_discount'] += $value['unit_discount'] * $value['quantity'];
+            $data['sale_quantity'] +=  $value['quantity'];
             $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
         }
         return response()->json($data);
@@ -548,6 +562,7 @@ class SaleController extends Controller
                         "sale_price" => $value['sale_price'],
                         "unit_discount" => $value['unit_discount'],
 
+                        "available_quantity" => $value['available_quantity'],
                         "quantity" => $value['quantity'],
                         "sale_quantity" => $value['sale_quantity'],
 
@@ -604,18 +619,19 @@ class SaleController extends Controller
                 'unit_price' => $product['price'],
                 // 'unit_discount' => $product['unit_discount'],
                 'price' => $product['sale_price'],
-                'quantity' => $product['sale_quantity'],
+                'quantity' => $product['quantity'],
+                'sale_quantity' => $product['sale_quantity'],
                 // 'total_discount' => $request->discounts,
                 // 'tax_rate_id' => $request->taxes_id,
                 // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
-                'total_amount' => $product['sale_price'] * $product['sale_quantity'],
+                'total_amount' => $product['sale_price'] * $product['quantity'],
 
             ];
 
             array_push($product_items, $product_item);
 
             $unit_price += $product['price'];
-            $item_Qty += $product['sale_quantity'];
+            $item_Qty += $product['quantity'];
             $without_discount_total_amount = $unit_price * $item_Qty;
         }
 
@@ -745,9 +761,9 @@ class SaleController extends Controller
             // if($value['offer_price']>0){
             //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
             // }else{
-                $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
             // }
-            
+
         }
         return response()->json($data);
         // return $amount;
@@ -968,14 +984,14 @@ class SaleController extends Controller
     }
     public function sales_payment(Request $request)
     {
-         // return $request->all();
-         $old_due_amount = $request->old_due_amount;
-         $amount = $request->amount;
-         $paid_amount = $request->paid_amount;
-         // $total_amount = $request->total_amount;
-         $present_due = $old_due_amount - $amount;
-         $present_paid = $paid_amount + $amount;
-         $payment_status = '';
+        // return $request->all();
+        $old_due_amount = $request->old_due_amount;
+        $amount = $request->amount;
+        $paid_amount = $request->paid_amount;
+        // $total_amount = $request->total_amount;
+        $present_due = $old_due_amount - $amount;
+        $present_paid = $paid_amount + $amount;
+        $payment_status = '';
 
         if ($request->total_amount == $present_paid) {
             // Paid
@@ -989,7 +1005,7 @@ class SaleController extends Controller
         }
 
 
-       $purchase_payment = [
+        $purchase_payment = [
             'due' => $present_due,
             'paid' => $present_paid,
             'payment_status' => $payment_status,
@@ -1018,9 +1034,21 @@ class SaleController extends Controller
         return redirect()->back()->with('success', 'Payment  successfully!');
     }
 
-    public function sales_histroy(Request $request){
+    public function sales_histroy(Request $request)
+    {
         $result =  CustomerPayment::where('sales_id', $request->id)->get();
         $view = view('admin.pages.sales.payment-histroy', compact('result'))->render();
         return response()->json(['html' => $view]);
+    }
+    public function sale_session_destroy(Request $request)
+    {
+        $request->session()->forget('order_warehouse_customer');
+        $request->session()->forget('cart_product_list');
+        return back()->with('info','Session Clear Successfully!');
+    }
+    public function update_sale_session_destroy(Request $request)
+    {
+        $request->session()->forget('update_cart_product_list');
+        return back()->with('info','Session Clear Successfully!');
     }
 }

@@ -501,14 +501,14 @@
                             </div>
 
                             <div class="">
-                                <label for="image">
+                                {{-- <label for="image">
                                     <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i
                                             class="fa-fw fa fa-plus"></i> Add
                                         Images</a>
-                                </label>
+                                </label> --}}
 
-                                <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
-                                    style="visibility: hidden; position: absolute;" multiple required />
+                                <input type="file" class="form-control" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
+                                     multiple required />
                                 <span class="error-msg" id="image_error"></span>
                             </div>
                             <div id="files-area">
