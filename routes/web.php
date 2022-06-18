@@ -147,6 +147,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
+    Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
 
     
     // Calender

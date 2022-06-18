@@ -120,7 +120,7 @@
                                         $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                     @endphp
 
-                                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128,1,100) !!}
+                                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 100) !!}
                                     {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
                                 </div>
                                 <div class="clearfix"></div>
@@ -191,7 +191,8 @@
 
                                                 </td>
                                                 <td style="background: #f0ad4e30">
-                                                    {{ $item->product->brand->brand_name }}</td>
+                                                    {{ $item->product->brand ? $item->product->brand->brand_name : '' }}
+                                                </td>
                                                 <td
                                                     style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
                                                     {{ $item->quantity }}
