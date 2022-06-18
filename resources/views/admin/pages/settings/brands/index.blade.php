@@ -89,16 +89,16 @@
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $brand->logo }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $brand->logo }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $brand->logo }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $brand->banner }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $brand->banner }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $brand->banner }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
@@ -110,11 +110,12 @@
                                                 <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
                                                 </a>
-                                                <a href="" onclick="editBrandModal({{ $brand->id }})" data-toggle="modal"
-                                                    data-target="#modalEditBrandForm" class="tip"
+                                                <a href="" onclick="editBrandModal({{ $brand->id }})"
+                                                    data-toggle="modal" data-target="#modalEditBrandForm" class="tip"
                                                     data-original-title="Edit Brand"><i class="fa fa-edit"></i>
                                                 </a>
-                                                <a class="" href="#" onclick="
+                                                <a class="" href="#"
+                                                    onclick="
                                             var result = confirm('Are you sure you want to delete this record?');
                                             if(result){
                                             event.preventDefault();
@@ -155,7 +156,8 @@
                     <p>Please update the information below. The field labels marked with * are required input fields.</p>
                 </div>
 
-                <form action="{{ route('admin.brands.store') }}" id="brand_form" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.brands.store') }}" id="brand_form" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
@@ -164,7 +166,8 @@
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="brand_name">Name</label>
-                            <input type="text" name="brand_name" id="brand_name" class="form-control validate" required>
+                            <input type="text" name="brand_name" id="brand_name" class="form-control validate"
+                                required>
                             <div class="error-msg" id="brand_name_error"></div>
                         </div>
                         <div class="md-form mb-4">
@@ -206,8 +209,10 @@
                             @enderror
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="meta_description">Meta Description</label>
-                            <input type="text" name="meta_description" id="meta_description" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="meta_description">Meta
+                                Description</label>
+                            <input type="text" name="meta_description" id="meta_description"
+                                class="form-control validate">
                             @error('meta_description')
                                 <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -280,30 +285,30 @@
             Text = Text.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
             setTimeout(() => {
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'brands',
+                        colum_name: 'slug',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
 
-                    } else {
+                        } else {
 
-                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 5) + 1);
+                            $("#slug").val(Text + '-' + Math.floor(Math.random() * 5) + 1);
+                        }
+
                     }
-
-                }
-            });
-        }, 2000);
+                });
+            }, 2000);
 
         });
         $("#slug").keyup(function() {
@@ -312,92 +317,93 @@
             Text = Text.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
             setTimeout(() => {
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
-                        $("#slug_error").html(' ');
-                    } else {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'brands',
+                        colum_name: 'slug',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
+                            $("#slug_error").html(' ');
+                        } else {
 
-                        $("#slug_error").html('<b style="color:red;">' + Text +
-                            '</b> has already been used<br/>');
+                            $("#slug_error").html('<b style="color:red;">' + Text +
+                                '</b> has already been used<br/>');
+                        }
+
                     }
-
-                }
-            });
-        }, 2000);
+                });
+            }, 2000);
 
         });
 
         $("#brand_name").keyup(function() {
             setTimeout(() => {
-            var Text = $(this).val();
-            // console.log(Text);
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.brand_name') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'brand_name',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#brand_name").val(Text);
-                        $("#brand_name_error").html(' ');
-                        $("#brand_form").submit();
-                    } else {
-
-                        $("#brand_name_error").html('<b style="color:red;">' + Text +
-                            '</b> has already been used<br/>');
+                var Text = $(this).val();
+                // console.log(Text);
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.brand_name') }}",
+                    data: {
+                        table_name: 'brands',
+                        colum_name: 'brand_name',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        console.log(res);
+                        if (res == 0) {
+                            $("#brand_name").val(Text);
+                            $("#brand_name_error").html(' ');
                             $("#brand_form").submit();
-                    }
+                        } else {
 
-                }
-            });
-        }, 2000);
+                            $("#brand_name_error").html('<b style="color:red;">' + Text +
+                                '</b> has already been used<br/>');
+                            $("#brand_form").submit();
+                        }
+
+                    }
+                });
+            }, 2000);
         });
+
         function checkBrandName() {
             setTimeout(() => {
-            var Text = $("#brand_name").val();
-            // console.log(Text);
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.brand_name') }}",
-                data: {
-                    table_name: 'brands',
-                    colum_name: 'brand_name',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#brand_form").submit(true);
-                    } else {
+                var Text = $("#brand_name").val();
+                // console.log(Text);
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.brand_name') }}",
+                    data: {
+                        table_name: 'brands',
+                        colum_name: 'brand_name',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        console.log(res);
+                        if (res == 0) {
+                            $("#brand_form").submit(true);
+                        } else {
                             $("#brand_form").submit(false);
-                    }
+                        }
 
-                }
-            });
-        }, 2000);
+                    }
+                });
+            }, 2000);
         }
         $(document).ready(function() {
             var table = $('#example').DataTable({
@@ -407,5 +413,4 @@
 
         });
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

@@ -60,8 +60,8 @@
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $blog->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $blog->image }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $blog->image }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $blog->title }}</td></a>
@@ -70,12 +70,13 @@
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editBlogModal({{ $blog->id }})" data-toggle="modal"
-                                                    data-target="#modalBlogEditForm" class="tip"
+                                                <a href="" onclick="editBlogModal({{ $blog->id }})"
+                                                    data-toggle="modal" data-target="#modalBlogEditForm" class="tip"
                                                     data-original-title="Edit Blog"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="
+                                                <a class="" href="#"
+                                                    onclick="
                                                         var result = confirm('Are you sure you want to delete this record?');
                                                         if(result){
                                                         event.preventDefault();
@@ -129,11 +130,13 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label for="url">Url</label>
-                                <input type="text" name="url" id="url" class="form-control validate" required>
+                                <input type="text" name="url" id="url" class="form-control validate"
+                                    required>
                             </div>
                             <div class="md-form mb-4">
                                 <label for="status">Status</label>
-                                <input type="text" name="status" id="status" class="form-control validate" required>
+                                <input type="text" name="status" id="status" class="form-control validate"
+                                    required>
                             </div>
 
                         </div>
@@ -172,40 +175,39 @@
             </div>
         </div>
         {{-- End Edit Modal --}}
-    @endsection
+    </div>
+@endsection
 
-    @push('scripts')
-        <script>
-            function editBlogModal(blogId) {
-                // console.log(brandId);
-                $.ajax({
-                        url: '{{ URL::route('admin.blogs.edit', 'blogId') }}',
-                        type: 'GET',
-                        data: {
-                            id: blogId
-                        },
+@push('scripts')
+    <script>
+        function editBlogModal(blogId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.blogs.edit', 'blogId') }}',
+                    type: 'GET',
+                    data: {
+                        id: blogId
+                    },
 
-                    })
+                })
 
-                    .done(function(data) {
+                .done(function(data) {
 
-                        $("#BlogUpdateFormModal").html(data.html);
-                        // console.log(data);
+                    $("#BlogUpdateFormModal").html(data.html);
+                    // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-            $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    responsive: true
-                });
-
-                new $.fn.dataTable.FixedHeader(table);
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
             });
-            
-        </script>
-        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    @endpush
+
+            new $.fn.dataTable.FixedHeader(table);
+        });
+    </script>
+@endpush

@@ -199,5 +199,4 @@ Pos Sales
         </div>
      </div>
     
-    
 @endsection

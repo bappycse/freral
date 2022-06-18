@@ -183,7 +183,7 @@
 
 
                             <label for="brand">Brand</label>
-                            <select class="form-control" name="brand_id" id="brand" required>
+                            <select class="form-control select" name="brand_id" id="brand" required>
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
@@ -702,7 +702,6 @@
         });
     </script>
 
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     <script>
         $("#category_id").select2();
 
