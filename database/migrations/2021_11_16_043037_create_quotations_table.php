@@ -15,16 +15,14 @@ class CreateQuotationsTable extends Migration
     {
         Schema::create('quotations', function (Blueprint $table) {
             $table->id();
-            $table->date('date')->nullable();
-            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
-            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
-            $table->foreignId('biller_id')->constrained('users')->onDelete('cascade');
-            // $table->foreignId('order_tax_id')->constrained('')->onDelete('cascade');
-            $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
-            // $table->boolean('pos')->default(0);
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade');
+            $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
+            $table->foreignId('supplier_id')->nullable()->constrained('suppliers')->onDelete('cascade');
+            $table->boolean('pos')->default(0);
 
             $table->boolean('product_order_publish')->default(1);
-            $table->enum('supplier_type',['register','guest'])->default('register');//n
+            $table->enum('customer_type',['register','guest'])->default('register');//n
 
             $table->string('name')->nullable();
             $table->string('email')->nullable();

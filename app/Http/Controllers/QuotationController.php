@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use App\Models\Quotation;
 use App\Models\Supplier;
+use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuotationController extends Controller
 {
@@ -31,11 +33,13 @@ class QuotationController extends Controller
      */
     public function create()
     {
-        $biller = User::orderBy('name', 'ASC')->get();
+        $biller = Auth::user();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $supplier = Supplier::orderBy('name', 'ASC')->get();
-        return view('admin.pages.quotation.add', compact('biller', 'customers', 'warehouses', 'supplier'));
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+        return view('admin.pages.quotation.add', 
+        compact('biller', 'customers', 'warehouses', 'supplier','taxes'));
     }
 
     /**
