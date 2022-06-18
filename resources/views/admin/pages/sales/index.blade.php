@@ -113,7 +113,7 @@
                                     <th style="">Biller</th>
                                     <th style="">Customer</th>
                                     <th style="">Warehouse</th>
-                                    <th style="width: 150px;">Sale Status</th>
+                                    <th style="">Sale Status</th>
                                     <th style="">Quantity</th>
                                     <th style="">Grand Total</th>
                                     <th style="">Paid</th>
@@ -224,8 +224,8 @@
 
                                                     </select>
                                                 </form>
-                                                {{-- @if ($item->order_status == 0)
-                                                    <span class="row_status label label-danger">{{ 'Cancel' }}</span>
+                                                @if ($item->order_status == 0)
+                                                    <span class="row_status label label-danger">{{ 'Canceled' }}</span>
                                                 @elseif ($item->order_status == 1)
                                                     <span class="row_status label label-info">{{ 'Pending' }}</span>
                                                 @elseif ($item->order_status == 2)
@@ -239,7 +239,7 @@
                                                 @elseif ($item->order_status == 6)
                                                     <span
                                                         class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-                                                @endif --}}
+                                                @endif
 
                                             </div>
                                         </td>
