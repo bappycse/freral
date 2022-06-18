@@ -116,8 +116,6 @@ Expense Quotation List
                         </tr>
                         @empty
                         <span>Data Not Found</span>
-                      
-                        
                     @endforelse
                 </tbody>
             </table>
@@ -126,8 +124,4 @@ Expense Quotation List
 </div>
 </div>
 </div>
-
-
-
-
 @endsection
