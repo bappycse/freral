@@ -595,6 +595,7 @@
                     },
                     success: function(response) {
                         // alert(response);
+                        $("#add_item").val('');
                         if (response == 0) {
                             alert('Error Corrued');
                         } else {

@@ -102,7 +102,7 @@
                                                                 @foreach (Session::get('order_warehouse_customer') as $key => $value)
                                                                     @php
                                                                         $customer = Session::get('order_warehouse_customer');
-                                                                        $customer_id = $warehouse['customer_id'];
+                                                                        $customer_id = $customer['customer_id'];
                                                                     @endphp
                                                                     @foreach ($customers as $item)
                                                                         @if ($customer_id == $item->id)
@@ -394,7 +394,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="payment_term">Order Discount</label>
+                                        <label for="order_discount">Order Discount</label>
                                         <input type="number" name="order_discount" id="order_discount" value="0" min="0"
                                             class="form-control" onKeyUp="calculateTaxShippingDiscount()"
                                             onclick="orderDiscountNull()">
@@ -463,10 +463,6 @@
                                 </div>
                                 <div class="clearfix"></div>
 
-
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
-
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
                                         <div class="col-md-6">
@@ -500,10 +496,7 @@
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-                                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                    value
-                                </small>
+                               
                             </div>
                         </div>
                 </div>
@@ -727,6 +720,7 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
                         } else {

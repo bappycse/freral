@@ -707,6 +707,7 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
                         } else {
@@ -790,7 +791,8 @@
                     product_id: id,
                 },
                 success: function(response) {
-                    console.log(response);
+                    // console.log(response);
+                    
                     $('.ui-sortable').html('');
                     var total_qty = 0;
                     var total_sales_price = 0;

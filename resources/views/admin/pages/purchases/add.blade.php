@@ -158,7 +158,7 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                                <input type="text" name="add_item" value="" onchange="set_null();" onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
@@ -561,6 +561,7 @@
                     },
                     success: function(response) {
                         // alert(response);
+                        $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
                         } else {
