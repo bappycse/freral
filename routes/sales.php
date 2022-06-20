@@ -19,6 +19,8 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.update');
     Route::get('add', [SaleController::class, 'salesAdd'])
         ->name('sales.add');
+    Route::get('add-sale-by-quotation/{id}', [SaleController::class, 'add_sale_by_quotation'])
+        ->name('add_sale_by_quotation');
     Route::post('store', [SaleController::class, 'store'])
         ->name('sales.store');
     Route::delete('delete/{id}', [SaleController::class, 'destroy'])

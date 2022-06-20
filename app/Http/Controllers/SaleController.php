@@ -14,6 +14,7 @@ use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
 use App\Models\ProductReturn;
+use App\Models\Quotation;
 use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
@@ -830,7 +831,6 @@ class SaleController extends Controller
         }
     }
 
-
     public function salesAdd()
     {
         $billers = Auth::user();
@@ -838,6 +838,72 @@ class SaleController extends Controller
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
+        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
+    }
+    // add sale by quotation  and quotation item table
+    public function add_sale_by_quotation(Request $request, $id)
+    {
+        $billers = Auth::user();
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $products = Product::orderBy('name', 'ASC')->get();
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
+        $district = District::orderBy('id', 'ASC')->get();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
+
+        if (Session::has('cart_product_list')) {
+            $request->session()->forget('cart_product_list');
+        }
+
+        if ($quotation_details) {
+            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+            if (!$order_warehouse_customer) {
+                $order_warehouse_customers = array(
+
+                    "warehouse_id" => $quotation_details->warehouse_id,
+                    "customer_id" => $quotation_details->customer_id,
+
+                );
+                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+            }
+        }
+        foreach ($quotation_details->quotation_items as  $item) {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+                ->where('products.id', $item->product_id)
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
+
+            $cart_product_list[] = array(
+                "product_id" => $item->product_id,
+                "warehouse_id" => $item->warehouse_id,
+                "brand_id" => $item->brand_id,
+                "product_size_id" => $item->product_size_id,
+                "product_color_id" => $item->product_color_id,
+                "name" => $item->product_name,
+                "sku" => $item->product_sku,
+                "product_type" => $item->product_type,
+
+                "cost_price" => $item->cost_price,
+                "price" => $item->unit_price,
+                "sale_price" => $item->price,
+                "unit_discount" =>  $item->unit_price,
+                "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
+
+                "available_quantity" => $product_details->quantity,
+                "quantity" => $product_details->quantity,
+                "sale_quantity" => $item->quantity,
+
+                "tax_rate" => $item->tax_rate,
+                "offer_start_date" => $product_details->offer_start_date,
+                "offer_end_date" => $product_details->offer_end_date,
+
+                "customer_id" => $quotation_details->customer_id,
+            );
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+        }
         return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
     }
 

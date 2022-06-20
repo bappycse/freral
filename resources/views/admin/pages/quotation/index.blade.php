@@ -118,10 +118,10 @@
                                                                     class="fa fa-edit"></i> Edit Quotation</a>
                                                         </li>
                                                         <li>
-                                                            <a href=""><i class="fa fa-heart"></i> Create Sale</a>
+                                                            <a href="{{ route('admin.add_sale_by_quotation',$quote->id) }}"><i class="fa fa-heart"></i> Create Sale</a>
                                                         </li>
                                                         <li>
-                                                            <a href=""><i class="fa fa-star"></i> Create Purchase</a>
+                                                            <a href="{{ route('admin.add_purchase_by_quotation',$quote->id) }}"><i class="fa fa-star"></i> Create Purchase</a>
                                                         </li>
                                                         <li>
                                                             <a href=""><i class="fa fa-file-pdf-o"></i> Download as

@@ -65,7 +65,7 @@
                                             class="form-control select">
                                             <option value="">No Tax</option>
                                             @foreach ($taxes as $item)
-                                                <option value="{{ $item->id }}" {{ $quotation_details->taxes_id == $item->id ? 'selected' : '' }}>
+                                                <option value="{{ $item->id }}" {{ $quotation_details->tax_rate_id == $item->id ? 'selected' : '' }}>
                                                     {{ $item->rate }}</option>
                                             @endforeach
                                         </select>
@@ -247,7 +247,7 @@
                                                         // $total_tax = 0;
                                                         $s_total = 0;
                                                     @endphp
-                                                    @if (Session::has('quotation_product_list'))
+                                                    @if (Session::has('update_quotation_product_list'))
                                                         @php
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
@@ -255,25 +255,25 @@
                                                             // print_r(Session::get('quotation_product_list'));
                                                         @endphp
 
-                                                        @foreach (Session::get('quotation_product_list') as $key => $value)
+                                                        @foreach (Session::get('update_quotation_product_list') as $key => $value)
                                                             @php
                                                                 $totalItem += 1;
-                                                                $cart_product_list = Session::get('quotation_product_list');
-                                                                $product_name = $cart_product_list[$key]['name'];
-                                                                $product_sku = $cart_product_list[$key]['sku'];
-                                                                $product_price = $cart_product_list[$key]['price'];
-                                                                // $product_tax_rate = $cart_product_list[$key]['tax_rate'];
-                                                                $product_id = $cart_product_list[$key]['product_id'];
-                                                                $warehouse_id = $cart_product_list[$key]['warehouse_id'];
-                                                                $quantity = $cart_product_list[$key]['quantity'];
-                                                                $sale_quantity = $cart_product_list[$key]['sale_quantity'];
+                                                                // $cart_product_list = Session::get('update_quotation_product_list');
+                                                                $product_name = $value['name'];
+                                                                $product_sku = $value['sku'];
+                                                                $product_price = $value['price'];
+                                                                // $product_tax_rate = $value['tax_rate'];
+                                                                $product_id = $value['product_id'];
+                                                                $warehouse_id = $value['warehouse_id'];
+                                                                $quantity = $value['quantity'];
+                                                                $sale_quantity = $value['sale_quantity'];
                                                                 
-                                                                $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['quantity'];
+                                                                $total_sale = $value['price'] * $value['quantity'];
                                                                 $sub_total = $total_sale;
-                                                                $sale_price = $cart_product_list[$key]['price'];
+                                                                $sale_price = $value['price'];
                                                                 
-                                                                $pr += $cart_product_list[$key]['price'];
-                                                                $qty += $cart_product_list[$key]['quantity'];
+                                                                $pr += $value['price'];
+                                                                $qty += $value['quantity'];
                                                                 // $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 
@@ -389,7 +389,7 @@
                                             <div class="form-group">
                                                 <label for="note">Note</label>
                                                 <div>
-                                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note"></textarea>
+                                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note">{{ $quotation_details->note }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -497,7 +497,7 @@
                 // console.log(titems);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.quotation.search_product_details') }}',
+                    url: '{{ URL::route('admin.quotation.update_search_product_details') }}',
                     data: {
                         id: product_id,
                         warehouse_id: warehouse_id,
@@ -585,7 +585,7 @@
             // console.log(id);
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.quotation_product_delete') }}',
+                url: '{{ URL::route('admin.update_quotation_product_delete') }}',
                 data: {
                     product_id: id,
                 },
@@ -672,7 +672,7 @@
 
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.quotation.search_product_details') }}',
+                    url: '{{ URL::route('admin.quotation.update_search_product_details') }}',
                     data: {
                         id: id,
                         warehouse_id: warehouse_id,
@@ -736,7 +736,7 @@
                 var sale_price = $("#net_price_" + id + "").val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.quotation.search_product_details') }}',
+                    url: '{{ URL::route('admin.quotation.update_search_product_details') }}',
                     data: {
                         id: id,
                         warehouse_id: warehouse_id,
@@ -769,7 +769,7 @@
         function quotation_get_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.quotation_get_total_amount_quantity') }}',
+                url: '{{ URL::route('admin.update_quotation_get_total_amount_quantity') }}',
                 data: {
 
                 },

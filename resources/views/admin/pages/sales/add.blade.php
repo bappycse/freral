@@ -221,39 +221,39 @@
                                                         @foreach (Session::get('cart_product_list') as $key => $value)
                                                             @php
                                                                 $totalItem += 1;
-                                                                $cart_product_list = Session::get('cart_product_list');
-                                                                $product_name = $cart_product_list[$key]['name'];
-                                                                $product_sku = $cart_product_list[$key]['sku'];
-                                                                $product_price = $cart_product_list[$key]['price'];
-                                                                // $product_tax_rate = $cart_product_list[$key]['tax_rate'];
-                                                                $product_id = $cart_product_list[$key]['product_id'];
-                                                                $warehouse_id = $cart_product_list[$key]['warehouse_id'];
-                                                                $quantity = $cart_product_list[$key]['quantity'];
-                                                                $sale_quantity = $cart_product_list[$key]['sale_quantity'];
+                                                                // $cart_product_list = Session::get('cart_product_list');
+                                                                $product_name = $value['name'];
+                                                                $product_sku = $value['sku'];
+                                                                $product_price = $value['price'];
+                                                                // $product_tax_rate = $value['tax_rate'];
+                                                                $product_id = $value['product_id'];
+                                                                $warehouse_id = $value['warehouse_id'];
+                                                                $quantity = $value['quantity'];
+                                                                $sale_quantity = $value['sale_quantity'];
                                                                 
-                                                                if ($cart_product_list[$key]['offer_price'] > 0) {
-                                                                    // $discount = ($cart_product_list[$key]['price'] - $cart_product_list[$key]['offer_price']) * $cart_product_list[$key]['sale_quantity'];
-                                                                    // $tax_value = ceil(($cart_product_list[$key]['offer_price'] / 100) * $cart_product_list[$key]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                    $total_sale = $cart_product_list[$key]['offer_price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                if ($value['offer_price'] > 0) {
+                                                                    // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
+                                                                    // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
+                                                                    $total_sale = $value['offer_price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
-                                                                    $sale_price = $cart_product_list[$key]['offer_price'];
+                                                                    $sale_price = $value['offer_price'];
                                                                 
-                                                                    $pr += $cart_product_list[$key]['price'];
-                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                    $pr += $value['price'];
+                                                                    $offer_pr += $value['offer_price'];
+                                                                    $qty += $value['sale_quantity'];
                                                                     // $disc += $discount;
                                                                     $s_total += $sub_total;
                                                                     // $total_tax += $tax_value;
                                                                 } else {
                                                                     // $discount = 0;
-                                                                    // $tax_value = ceil(($cart_product_list[$key]['price'] / 100) * $cart_product_list[0]['tax_rate'] * $cart_product_list[$key]['sale_quantity']);
-                                                                    $total_sale = $cart_product_list[$key]['price'] * $cart_product_list[$key]['sale_quantity'];
+                                                                    // $tax_value = ceil(($value['price'] / 100) * $cart_product_list[0]['tax_rate'] * $value['sale_quantity']);
+                                                                    $total_sale = $value['price'] * $value['sale_quantity'];
                                                                     $sub_total = $total_sale;
-                                                                    $sale_price = $cart_product_list[$key]['price'];
+                                                                    $sale_price = $value['price'];
                                                                 
-                                                                    $pr += $cart_product_list[$key]['price'];
-                                                                    $offer_pr += $cart_product_list[$key]['offer_price'];
-                                                                    $qty += $cart_product_list[$key]['sale_quantity'];
+                                                                    $pr += $value['price'];
+                                                                    $offer_pr += $value['offer_price'];
+                                                                    $qty += $value['sale_quantity'];
                                                                     // $disc += $discount;
                                                                     $s_total += $sub_total;
                                                                     // $total_tax += $tax_value;

@@ -7,6 +7,7 @@ use App\Models\ProductPrice;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturn;
+use App\Models\Quotation;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\TaxRate;
@@ -65,6 +66,59 @@ class PurchaseController extends Controller
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
+        return view('admin.pages.purchases.add', compact('warehouses', 'suppliers', 'taxes', 'billers'));
+    }
+
+    public function add_purchase_by_quotation(Request $request, $id)
+    {
+        // $request->session()->forget('cart_purchase_list');
+
+        if ($request->session()->has('cart_purchase_list')) {
+            $request->session()->forget('cart_purchase_list');
+        }
+
+        $billers = Auth::user();
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
+        if ($quotation_details) {
+            $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
+            if (!$purchase_warehouse_supplier) {
+                $purchase_warehouse_suppliers = array(
+
+                    "warehouse_id" => $quotation_details->warehouse_id,
+                    "supplier_id" => $quotation_details->supplier_id,
+
+                );
+                $request->session()->put('purchase_warehouse_supplier', $purchase_warehouse_suppliers);
+            }
+        }
+
+        // $cart_purchase_list = [];
+        foreach ($quotation_details->quotation_items as $item) {
+            // return $product;
+            $product_details = Product::where('id', $item->product_id)->first();
+            $purchase_items[] = array(
+                "product_id" => $product_details->id,
+                "brand_id" => $product_details->brand_id,
+                "sku" => $product_details->sku,
+                "name" => $product_details->name,
+                "product_type" => $product_details->product_type,
+                "product_size_id" => $product_details->product_size_id,
+                "product_color_id" => $product_details->product_color_id,
+                "product_exp_date" => $product_details->product_exp_date,
+                "ave_cost_price" => $product_details->cost_price,
+                "price" => $item->price,
+                "quantity" => $item->quantity
+            );
+            // array_push($cart_purchase_list, $purchase_items);
+            $request->session()->put('cart_purchase_list', $purchase_items);
+        }
+        // return $cart_purchase_list;
+
+
         return view('admin.pages.purchases.add', compact('warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
@@ -557,12 +611,12 @@ class PurchaseController extends Controller
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('cart_purchase_list');
-            
+
             return redirect()->route('admin.purchase.create')
-            ->with('info','Purchase Reset Successfully!');
+                ->with('info', 'Purchase Reset Successfully!');
         }
     }
-   
+
     public function get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('cart_purchase_list');
