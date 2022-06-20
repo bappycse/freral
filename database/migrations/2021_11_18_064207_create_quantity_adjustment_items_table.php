@@ -6,22 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateQuantityAdjustmentItemsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+    
     public function up()
     {
         Schema::create('quantity_adjustment_items', function (Blueprint $table) {
-            // $table->id();
-            // $table->foreignId('adjustment_id')->constrained('quantity_adjustments')->onDelete('casecade')->nullable();
-            // $table->foreignId('product_id')->constrained('products')->onDelete('casecade')->nullable();
-            // $table->decimal('quantity')->nullable();
-            // $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('casecade')->nullable();
-            // $table->varchar('serial_no')->nullable();
-            // $table->varchar('type')->nullable();
-            
+            $table->id();
+            $table->foreignId('quantity_adjustment_id')->constrained('quantity_adjustments')->onDelete('cascade');
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
+            $table->decimal('quantity')->nullable();
+            $table->integer('product_quantity')->default(0);
+            $table->string('type')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
@@ -29,11 +24,6 @@ class CreateQuantityAdjustmentItemsTable extends Migration
             $table->softDeletes();
         });
     } 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('quantity_adjustment_items');
