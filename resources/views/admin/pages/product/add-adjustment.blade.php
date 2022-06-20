@@ -467,9 +467,3 @@
     </script>
 @endpush
 
-<<<<<<< HEAD
-=======
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush
->>>>>>> 70acb87a3aef62c6d51fe8bebdeccdd76e8f018b
