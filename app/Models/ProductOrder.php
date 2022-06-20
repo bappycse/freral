@@ -29,6 +29,10 @@ class ProductOrder extends Model
     {
         return $this->hasMany(ProductOrderItem::class);
     }
+    public function product_returns(): HasMany
+    {
+        return $this->hasMany(ProductReturn::class, 'order_id');
+    }
 
     public function user(): BelongsTo
     {

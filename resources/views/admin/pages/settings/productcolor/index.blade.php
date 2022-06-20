@@ -66,8 +66,8 @@
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $item->color_image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $item->color_image }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $item->color_image }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td>{{ $item->name }}</td>
@@ -93,17 +93,12 @@
                                                 @endif
                                                 <span> &nbsp; &nbsp; &nbsp; </span>
                                                 <a href="" onclick="editColorModalForm({{ $item->id }})"
-                                                    data-toggle="modal" data-target="#editColorModalForm"
-                                                    class="tip" data-original-title="Edit Product Color"><i
-                                                        class="fa fa-edit"></i>
+                                                    data-toggle="modal" data-target="#editColorModalForm" class="tip"
+                                                    data-original-title="Edit Product Color"><i class="fa fa-edit"></i>
                                                 </a>
                                                 <span> &nbsp;</span>
-                                                <a class="" href="#" onclick="
-                                     var result = confirm('Are you sure you want to delete this record?');
-                                     if(result){
-                                     event.preventDefault();
-                                     document.getElementById('delete-form-{{ $item->id }}').submit();
-                                     }">
+                                                <a class="" href="#"
+                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $item->id }}"
@@ -219,5 +214,4 @@
 
         });
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

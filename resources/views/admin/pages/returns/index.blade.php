@@ -181,7 +181,8 @@
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         {!! $return->reson_for_cancellation !!}</td>
-                                                    <td class="text-right" onClick="returnProductDetails({{ $return->id }})"
+                                                    <td class="text-right"
+                                                        onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         <strong>{{ $return->total_amount }}</strong>
                                                     </td>
@@ -194,12 +195,8 @@
                                                                 <i class="fa fa-file-text-o"></i>
                                                             </a>
                                                             <a href="#" class="tip" title=""
-                                                                data-original-title="Delete Return" onclick="
-                                                                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                                                                        if(result){
-                                                                                                        event.preventDefault();
-                                                                                                        document.getElementById('delete-form-{{ $return->id }}').submit();
-                                                                                                        }">
+                                                                data-original-title="Delete Return"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $return->id }}').submit();}">
                                                                 <i class="fa fa-trash-o"></i>
                                                             </a>
                                                             <form method="POST" id="delete-form-{{ $return->id }}"

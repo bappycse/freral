@@ -121,11 +121,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Name,SKU)</th>
-                                                        <th>Unit Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -141,59 +141,64 @@
                                                             $subtotal = 0;
                                                         @endphp
                                                         @forelse (Session::get('product_order_data') as $item)
-                                                            <tr id="rowId_{{ $item['product_id'] }}">
-                                                                <th>
-                                                                    <strong>Name: </strong>{{ $item['product_name'] }}
-                                                                    <br>SKU: {{ $item['product_sku'] }}
-                                                                    <input type="hidden" name="product_id[]" id="productId_"
-                                                                        value="{{ $item['product_id'] }}">
-                                                                    <input type="hidden" name="product_name[]"
-                                                                        value="{{ $item['product_name'] }}">
-                                                                    <input type="hidden" name="product_sku[]"
-                                                                        value="{{ $item['product_sku'] }}">
-                                                                    <input type="hidden" name="product_type[]"
-                                                                        value="{{ $item['product_type'] }}">
-                                                                    <input type="hidden" name="brand_id[]"
-                                                                        value="{{ $item['brand_id'] }}">
-                                                                    <input type="hidden" name="product_size_id[]"
-                                                                        value="{{ $item['product_size_id'] }}">
-                                                                    <input type="hidden" name="product_color_id[]"
-                                                                        value="{{ $item['product_color_id'] }}">
-                                                                </th>
-                                                                <th class="text-center">
-                                                                    {{ $item['unit_price'] }}
-                                                                    <input type="hidden" name="unit_price[]"
-                                                                        value="{{ $item['unit_price'] }}">
-                                                                </th>
-                                                                <th class="text-center">
-                                                                    {{ $item['price'] }}
-                                                                    <input type="hidden" name="price[]"
-                                                                        id="price_{{ $item['product_id'] }}"
-                                                                        value="{{ $item['price'] }}">
-                                                                </th>
-                                                                <th class="text-center">
-                                                                    <input type="number" name="quantity[]"
-                                                                        id="quantity_{{ $item['product_id'] }}"
-                                                                        onKeyup="count_return_total({{ $item['product_id'] }})"
-                                                                        onChange="count_return_total({{ $item['product_id'] }})"
-                                                                        value="{{ $item['quantity'] }}" min="1"
-                                                                        max="{{ $item['quantity'] }}"
-                                                                        class="form-control">
-                                                                </th>
-                                                                <th class="text-right"
-                                                                    id="subTotal_{{ $item['product_id'] }}">
-                                                                    {{ number_format($item['total_amount'], 2) }}
-                                                                    <input type="hidden" class="subTotal"
-                                                                        name="total_amount[]"
-                                                                        id="total_amount_{{ $item['product_id'] }}"
-                                                                        value="{{ $item['total_amount'] }}">
-                                                                </th>
-                                                                <th style="width: 30px !important; text-align: center;">
-                                                                    <i onClick="deleteRow({{ $item['product_id'] }})"
-                                                                        class="fa fa-trash-o"
-                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                                </th>
-                                                            </tr>
+                                                            @if ($item['quantity'] == 0)
+                                                            @else
+                                                                <tr id="rowId_{{ $item['product_id'] }}">
+                                                                    <th onClick="productDetails({{ $item['product_id'] }})"
+                                                                        data-toggle="modal" data-target="#modalDetails">
+                                                                        {{ $item['product_sku'] }} -
+                                                                        {{ $item['product_name'] }}
+                                                                        <input type="hidden" name="product_id[]"
+                                                                            id="productId_"
+                                                                            value="{{ $item['product_id'] }}">
+                                                                        <input type="hidden" name="product_name[]"
+                                                                            value="{{ $item['product_name'] }}">
+                                                                        <input type="hidden" name="product_sku[]"
+                                                                            value="{{ $item['product_sku'] }}">
+                                                                        <input type="hidden" name="product_type[]"
+                                                                            value="{{ $item['product_type'] }}">
+                                                                        <input type="hidden" name="brand_id[]"
+                                                                            value="{{ $item['brand_id'] }}">
+                                                                        <input type="hidden" name="product_size_id[]"
+                                                                            value="{{ $item['product_size_id'] }}">
+                                                                        <input type="hidden" name="product_color_id[]"
+                                                                            value="{{ $item['product_color_id'] }}">
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        {{ $item['unit_price'] }}
+                                                                        <input type="hidden" name="unit_price[]"
+                                                                            value="{{ $item['unit_price'] }}">
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        {{ $item['price'] }}
+                                                                        <input type="hidden" name="price[]"
+                                                                            id="price_{{ $item['product_id'] }}"
+                                                                            value="{{ $item['price'] }}">
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        <input type="number" name="quantity[]"
+                                                                            id="quantity_{{ $item['product_id'] }}"
+                                                                            onKeyup="count_return_total({{ $item['product_id'] }})"
+                                                                            onChange="count_return_total({{ $item['product_id'] }})"
+                                                                            value="{{ $item['quantity'] }}" min="1"
+                                                                            max="{{ $item['quantity'] }}"
+                                                                            class="form-control">
+                                                                    </th>
+                                                                    <th class="text-right"
+                                                                        id="subTotal_{{ $item['product_id'] }}">
+                                                                        {{ number_format($item['total_amount'], 2) }}
+                                                                        <input type="hidden" class="subTotal"
+                                                                            name="total_amount[]"
+                                                                            id="total_amount_{{ $item['product_id'] }}"
+                                                                            value="{{ $item['total_amount'] }}">
+                                                                    </th>
+                                                                    <th style="width: 30px !important; text-align: center;">
+                                                                        <i onClick="deleteRow({{ $item['product_id'] }})"
+                                                                            class="fa fa-trash-o"
+                                                                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                    </th>
+                                                                </tr>
+                                                            @endif
                                                             @php
                                                                 $quantity += $item['quantity'];
                                                                 $subtotal += $item['total_amount'];
@@ -205,9 +210,11 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="3">Total</th>
-                                                        <th>
-                                                            <strong id="totalReturnQuantity">&nbsp;&nbsp;&nbsp;
+                                                        <th class="text-right">Total</th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th>&nbsp;&nbsp;&nbsp;
+                                                            <strong id="totalReturnQuantity">
                                                                 {{ $quantity }}</strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="{{ $quantity }}">
@@ -224,18 +231,13 @@
 
                                                         </th>
                                                     </tr>
-
                                                 </tfoot>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -248,7 +250,6 @@
                                                 <div>
                                                     <textarea name="return_note" cols="40" rows="10" class="form-control" id="return_note" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -258,11 +259,8 @@
                                                     <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
 
                                 </div>
@@ -274,18 +272,17 @@
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </form>
                 </div>
-
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
+
 @push('scripts')
     <script>
         $("#customer_id").select2();
@@ -428,6 +425,4 @@
         }
     </script>
 @endpush
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush
+

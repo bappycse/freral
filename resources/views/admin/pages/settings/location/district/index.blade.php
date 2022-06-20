@@ -58,7 +58,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        
+
                         <form action="{{ route('admin.districts.index') }}" method="GET">
                             <table class="table table-bordered">
                                 <tr>
@@ -71,13 +71,13 @@
                                         </select>
                                     </th>
                                     <th style="width: 20%">
-                                        <input type="text" class="form-control" id="keyword" name="keyword" value="{{ @$keyword }}"
-                                            placeholder="Search by Name">
+                                        <input type="text" class="form-control" id="keyword" name="keyword"
+                                            value="{{ @$keyword }}" placeholder="Search by Name">
                                     </th>
                                     <th style="width: 10%">
                                         <input type="submit" class="btn btn-info btn-block" value="Search">
                                     </th>
-                                    
+
                                     <th></th>
                                 </tr>
                             </table>
@@ -110,9 +110,8 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onClick="editDistrictModal({{ $district->id }})"
-                                                    data-toggle="modal" data-target="#editDistModalForm"
-                                                    class="tip" data-original-title="Edit District"><i
-                                                        class="fa fa-edit"></i>
+                                                    data-toggle="modal" data-target="#editDistModalForm" class="tip"
+                                                    data-original-title="Edit District"><i class="fa fa-edit"></i>
                                                 </a>
 
                                             </div>
@@ -230,9 +229,4 @@
                 })
         }
     </script>
-@endpush
-
-@push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    
 @endpush

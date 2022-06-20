@@ -120,6 +120,9 @@ require __DIR__ . '/purchase.php';
 // Purchase Return
 require __DIR__ . '/purchaseReturn.php';
 
+// Transfer
+require __DIR__ . '/transfer.php';
+
 // Sale Return
 require __DIR__ . '/return.php';
 
@@ -128,6 +131,10 @@ require __DIR__ . '/reports.php';
 
 //Sales
 require __DIR__ . '/sales.php';
+
+//Quotation
+require __DIR__ . '/quotation.php';
+
 
 
 // TestRoute
@@ -140,6 +147,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
+    Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
 
     
     // Calender
@@ -147,22 +155,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Quotation
     Route::resource('quotes', QuotationController::class);
-
-
-    // Transfer
-    Route::resource('transfer', TransferController::class);
-    Route::get('transfer-modal/{id}', [TransferController::class, 'transfer_modal'])->name('transfer.modal');
-    Route::get('transfer-towarehouse', [TransferController::class, 'transfer_towarehouse'])->name('transfer.towarehouse');
-    Route::get('transfer-change-status/{id}', [TransferController::class, 'changeStatus'])->name('transfer.change.status');
-
-    Route::get('transfer-details', [TransferController::class, 'transfer_details'])->name('transfer.details');
-    Route::get('update-transfer-details', [TransferController::class, 'update_transfer_details'])->name('update.transfer.details');
-    
-    Route::get('/get-total-quantity', [TransferController::class, 'get_total_quantity'])->name('get_total_quantity');
-    Route::get('/update-get-total-quantity', [TransferController::class, 'update_get_total_quantity'])->name('update.get_total_quantity');
-
-    Route::get('/transfer-cart-product-delete', [TransferController::class, 'transfer_cart_product_delete'])->name('transfer_cart_product_delete');
-    Route::get('/update-transfer-cart-product-delete', [TransferController::class, 'update_transfer_cart_product_delete'])->name('update.transfer_cart_product_delete');
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
@@ -238,10 +230,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
     Route::post('deliveryman/{id}', [DeliveryManController::class, 'deliverymanStatus'])->name('deliveryman.status');
-
-    //Quotations
-    Route::resource('quotations', QuotationController::class);
-    // return view('admin.pages.quotation.quotes');
 
    
     // Frontend

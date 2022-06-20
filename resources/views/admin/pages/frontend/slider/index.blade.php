@@ -34,7 +34,7 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                       SL
+                                        SL
                                     </th>
                                     <th>Title</th>
                                     <th>Image</th>
@@ -50,14 +50,14 @@
                                     <tr>
                                         <td class="">
                                             {{ $loop->iteration }}
-                                            </td>
+                                        </td>
                                         <td class="">{{ $slider->title }}</td></a>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $slider->photo }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $slider->photo }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $slider->photo }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $slider->url }}</td>
@@ -67,9 +67,8 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editSliderModal({{ $slider->id }})"
-                                                    data-toggle="modal" data-target="#modalSliderEditForm"
-                                                    class="tip" data-original-title="Edit Category"><i
-                                                        class="fa fa-edit"></i>
+                                                    data-toggle="modal" data-target="#modalSliderEditForm" class="tip"
+                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
                                             </div>
                                         </td>
@@ -116,7 +115,8 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label for="photo_alt">Caption</label>
-                                <input type="text" name="photo_alt" id="photo_alt" class="form-control validate" required>
+                                <input type="text" name="photo_alt" id="photo_alt" class="form-control validate"
+                                    required>
                             </div>
                             <div class="md-form mb-4">
                                 <label for="photo_description">Description</label>
@@ -157,38 +157,38 @@
             </div>
         </div>
         {{-- End Edit Modal --}}
-    @endsection
+    </div>
+@endsection
 
-    @push('scripts')
-        <script>
-            function editSliderModal(sliderId) {
-                // console.log(brandId);
-                $.ajax({
-                        url: '{{ URL::route('admin.sliders.edit', 'sliderId') }}',
-                        type: 'GET',
-                        data: {
-                            id: sliderId
-                        },
+@push('scripts')
+    <script>
+        function editSliderModal(sliderId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sliders.edit', 'sliderId') }}',
+                    type: 'GET',
+                    data: {
+                        id: sliderId
+                    },
 
-                    })
+                })
 
-                    .done(function(data) {
+                .done(function(data) {
 
-                        $("#UpdateSliderFormModal").html(data.html);
-                        // console.log(data);
+                    $("#UpdateSliderFormModal").html(data.html);
+                    // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            }
-            $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    responsive: true
-                });
-
-                
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
             });
-        </script>
-        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    @endpush
+
+
+        });
+    </script>
+@endpush

@@ -21,4 +21,13 @@ class Supplier extends Model
     {
         return $this->hasMany(SupplierPayment::class);
     }
+
+    public function purchase(): HasMany
+    {
+        return $this->hasMany(Purchase::class);
+    }
+    public function purchase_return(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class);
+    }
 }

@@ -33,14 +33,12 @@
     <table class="table table-bordered table-hover table-striped order-table">
         <thead>
             <tr>
-                <th style="text-align:center; vertical-align:middle;">No.</th>
-                <th style="vertical-align:middle;">Description</th>
-                <th style="text-align:center; vertical-align:middle;">Cost Price</th>
-                <th style="text-align:center; vertical-align:middle;">Unit Price</th>
-                {{-- <th style="text-align:center; vertical-align:middle;">Unit Discount</th> --}}
-                {{-- <th style="text-align:center; vertical-align:middle;">Sale Price</th> --}}
-                <th style="text-align:center; vertical-align:middle;">Quantity</th>
-                <th style="text-align:center; vertical-align:middle;">Subtotal</th>
+                <th class="text-right">No.</th>
+                <th class="text-right">Description</th>
+                <th class="text-right">Cost Price</th>
+                <th class="text-right">Unit Price</th>
+                <th class="text-right">Quantity</th>
+                <th class="text-right">Subtotal</th>
             </tr>
         </thead>
         <tbody>
@@ -49,21 +47,17 @@
             @endphp
             @forelse ($purchase_return_details->purchase_return_item as $item)
                 <tr>
-                    <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
-                    <td style="text-align:left;">
-                        {{ $item->product->name }} - ({{ $item->product->sku }})
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    <td>
+                        {{ $item->product->name }}<br>
+                        <small> SKU: {{ $item->product->sku }} </small>
                     </td>
-                    <!-- td style="text-align:center; width:80px; ">12.00 1</td> -->
-                    <td style="width: 100px; text-align:center; vertical-align:middle;">
-                        {{ $item->product->cost_price }}
+                    <td class="text-center">{{ $item->product->cost_price }}</td>
+                    <td class="text-center">{{ $item->purchase_cost }}</td>
+                    <td class="text-right">{{ $item->quantity }}</td>
+                    <td class="text-right">
+                        {{ $item->purchase_cost * $item->quantity }}
                     </td>
-                    <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->purchase_cost }}
-                    </td>
-                    {{-- <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->unit_discount }}</td> --}}
-                    {{-- <td style="width: 80px; text-align:right; vertical-align:middle;">{{ $item->price }}</td> --}}
-                    <td style="width:80px; text-align:center; ">{{ $item->quantity }}</td>
-                    <td style="width:100px; text-align:right; vertical-align:middle;">
-                        {{ $item->purchase_cost * $item->quantity }}</td>
                 </tr>
                 @php
                     $totalItemQuantity += $item->quantity;
@@ -73,7 +67,9 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
+                <td colspan="2" style="text-align:right; font-weight:bold;">Total: </td>
+                <td></td>
+                <td></td>
                 <td style="text-align:center; font-weight:bold;">{{ $totalItemQuantity }}</td>
                 <td style="text-align:right; font-weight:bold;">{{ $purchase_return_details->total_amount }}</td>
             </tr>
@@ -101,34 +97,41 @@
 <div class="buttons">
     <div class="btn-group btn-group-justified">
         <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/email/1741" data-toggle="modal"
+            <a href="" data-toggle="modal"
                 data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
                 <i class="fa fa-envelope-o"></i>
                 <span class="hidden-sm hidden-xs">Email</span>
             </a>
         </div>
         <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/pdf/1741" class="tip btn btn-primary" title=""
+            <a href="" class="tip btn btn-primary" title=""
                 data-original-title="Download as PDF">
                 <i class="fa fa-download"></i>
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>
         </div>
-        <div class="btn-group">
-            <a href="http://localhost/azanwholesale/admin/transfers/edit/1741" class="tip btn btn-warning sledit"
+
+        {{-- <div class="btn-group">
+            <a href="" class="tip btn btn-warning sledit"
                 title="" data-original-title="Edit">
                 <i class="fa fa-edit"></i>
                 <span class="hidden-sm hidden-xs">Edit</span>
             </a>
-        </div>
+        </div> --}}
+
         <div class="btn-group">
-            <a href="#" class="tip btn btn-danger bpo" title=""
-                data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanwholesale/admin/transfers/delete/1741'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                data-html="true" data-placement="top" data-original-title="<b>Delete</b>">
+            <a href="#" class="tip btn btn-danger" title=""onclick="var result =confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $purchase_return_details->id }}').submit();}" 
+                data-original-title="<b>Delete</b>">
                 <i class="fa fa-trash-o"></i>
                 <span class="hidden-sm hidden-xs">Delete</span>
             </a>
+            <form method="POST" id="delete-form-{{ $purchase_return_details->id }}"
+                action="{{ route('admin.purchase-return.destroy', [$purchase_return_details->id]) }}">
+                {{ csrf_field() }}
+                <input type="hidden" name="_method" value="DELETE">
+            </form>
         </div>
+
     </div>
 </div>
 </div>

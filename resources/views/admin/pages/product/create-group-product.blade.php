@@ -166,7 +166,7 @@
 
 
                             <label for="brand">Brand</label>
-                            <select class="form-control" name="brand_id" id="brand">
+                            <select class="form-control select" name="brand_id" id="brand">
                                 <option value=""> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->brand_name }}</option>

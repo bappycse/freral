@@ -162,12 +162,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Code - Name)</th>
-                                                        <th>Serial No</th>
-                                                        <th class="text-right">Unit&nbsp;Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Purchase Price</th>
                                                         <th>Quantity</th>
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th>Action</th>
                                                     </tr>
                                                 </thead>
@@ -199,19 +198,14 @@
                                                                 
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }} <br>
-                                                                    <strong>SKU: </strong>
-                                                                    <small>{{ $product_sku }}</small>
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input id="checkDuplicate_{{ $product_id }}"
                                                                         type="hidden" value="{{ $product_id }}"
                                                                         name="product_id[]">
                                                                 </th>
-                                                                <th>
-                                                                    <input type="text" name="serial_no"
-                                                                        id="serial_no_{{ $product_id }}" value=""
-                                                                        class="form-control">
-                                                                </th>
-                                                                <th class="text-right">
+                                                                <th class="text-center">
                                                                     {{ $product_price }}
                                                                     <input type="hidden" name="unit_price[]"
                                                                         value="{{ $product_price }}">
@@ -250,11 +244,11 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="2">Total</th>
+                                                        <th class="text-right">Total</th>
                                                         <th class="text-center"><input type="hidden" name="total_price"
                                                                 value="{{ $pr }}"></th>
                                                         <th></th>
-                                                        <th>
+                                                        <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_purchase_qty"> {{ $qty }} </strong>
                                                             <input type="hidden" id="purchase_total_qty"
                                                                 name="purchase_total_qty" value="{{ $qty }}">
@@ -282,11 +276,13 @@
                                     <div class="form-group">
                                         <label for="status">Purchase Status</label>
 
-                                        <select name="status" required="required"
-                                            class="form-control input-tip select">
-                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>Completed</option>
-                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>Pending</option>
-                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>Partial Returned</option>
+                                        <select name="status" required="required" class="form-control input-tip select">
+                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>
+                                                Completed</option>
+                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>
+                                                Pending</option>
+                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>
+                                                Partial Returned</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
                                             data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
@@ -340,8 +336,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" readonly name="due" id="due" value="{{ $product_details->due }}"
-                                            class="form-control">
+                                        <input type="text" readonly name="due" id="due"
+                                            value="{{ $product_details->due }}" class="form-control">
 
                                     </div>
                                 </div>
@@ -546,8 +542,7 @@
         </div>
         {{-- End Insert Modal --}}
     </div>
-    </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -600,6 +595,7 @@
                     },
                     success: function(response) {
                         // alert(response);
+                        $("#add_item").val('');
                         if (response == 0) {
                             alert('Error Corrued');
                         } else {
@@ -616,12 +612,19 @@
                                 count_purchase_total(response.id);
                             } else {
                                 $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.name} <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}"> <br> <strong>SKU: </strong> <small>${response.sku}</small></th>
-                                    <th><input type="text" name="serial_no" id="serial_no_${response.id}" value="" class="form-control"></th>
-                                    <th class="text-right">${price}</th>
-                                    <th><input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control"></th>
-                                    <th><input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control"></th>
-
+                                    <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name} 
+                                        <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
+                                    </th>
+                                    <th class="text-center">${price}</th>
+                                    <th>
+                                        <input type="number" id="net_price_${response.id}" name="net_price"  value="${price}" class="form-control"
+                                        onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})">
+                                    </th>
+                                    <th>
+                                        <input type="number" name="quantity" value="1" min="0" id="quantity_${response.id}" class="form-control"
+                                        onKeyup="count_purchase_total(${response.id})" onchange="count_purchase_total(${response.id})">
+                                    </th>
                                     <th id="subTotal_${response.id}" class="text-right">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
                                     <i class="fa fa-trash-o"
@@ -657,7 +660,7 @@
                     $("#purchase_total_qty").val(result.quantity);
                     $("#purchase_total_amount").val(result.amount);
 
-                    $paid =  parseInt($("#paid").val());
+                    $paid = parseInt($("#paid").val());
                     $("#due").val(result.amount - $paid);
 
 
@@ -687,10 +690,9 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
-            }else if (total_due == 0){
+            } else if (total_due == 0) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
-            }
-             else {
+            } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
             }
         }
@@ -748,12 +750,19 @@
 
                         var sub_total = value.price * value.quantity;
                         $('.ui-sortable').prepend(`<tr>
-							<th>${value.name} <br> <strong>SKU: </strong> <small>${value.sku}</small></th>
-							<th><input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" class="form-control"></th>
-							<th class="text-right">${value.ave_cost_price}</th>
-							<th><input type="number" id="net_price_${value.product_id}" name="net_price" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})"  value="${value.price}" class="form-control"  ></th>
-							<th><input type="number" name="quantity" value="${value.quantity}" min="0" onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})" id="quantity_${value.product_id}" class="form-control" ></th>
-		
+							<th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                ${value.sku} - ${value.name}
+                                <input type="hidden" name="product_id" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
+                            </th>
+							<th class="text-center">${value.ave_cost_price}</th>
+							<th>
+                                <input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.price}" class="form-control"
+                                onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
+                            </th>
+							<th>
+                                <input type="number" name="quantity" value="${value.quantity}" min="0" id="quantity_${value.product_id}" class="form-control" 
+                                onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
+                            </th>
 							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
 								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
@@ -811,6 +820,4 @@
         });
     </script>
 @endpush
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush
+
