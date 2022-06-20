@@ -47,17 +47,18 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">{{$eutube->embeded_code}}</td></a>
-                                        <td class="">{{$eutube->status}}</td>
+                                        <td class="">{{ $eutube->embeded_code }}</td></a>
+                                        <td class="">{{ $eutube->status }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
-                                                <a href="" onclick="editEuTubeModal({{$eutube->id}})"
+                                                <a href="" onclick="editEuTubeModal({{ $eutube->id }})"
                                                     data-toggle="modal" data-target="#modalEutubeEditForm" class="tip"
                                                     data-original-title="Edit EuTube"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="
+                                                <a class="" href="#"
+                                                    onclick="
                                                     var result = confirm('Are you sure you want to delete this record?');
                                                     if(result){
                                                     event.preventDefault();
@@ -81,105 +82,105 @@
             </div>
         </div>
 
-{{-- Start Insert Modal --}}
-<div class="modal fade" id="modalEutubeADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Add Eutube</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body mx-6">
-            <p>Please update the information below. The field labels marked with * are required input fields.
-            </p>
-        </div>
-        <form action="{{route('admin.eutube.store')}}" method="POST" enctype="multipart/form-data">
-            @csrf
+        {{-- Start Insert Modal --}}
+        <div class="modal fade" id="modalEutubeADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add Eutube</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+                    <form action="{{ route('admin.eutube.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
 
-            <div class="modal-body mx-3 col-md-12">
+                        <div class="modal-body mx-3 col-md-12">
 
-                <div class="md-form mb-4">
-                    <label for="embeded_code">Embeded_Code</label>
-                    <input type="text" name="embeded_code" id="embeded_code" class="form-control validate" required>
+                            <div class="md-form mb-4">
+                                <label for="embeded_code">Embeded_Code</label>
+                                <input type="text" name="embeded_code" id="embeded_code" class="form-control validate"
+                                    required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="status">Status</label>
+                                <input type="text" name="status" id="status" class="form-control validate">
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button class="btn btn-primary">Add EuTube</button>
+                        </div>
+                    </form>
                 </div>
-                <div class="md-form mb-4">
-                    <label for="status">Status</label>
-                    <input type="text" name="status" id="status" class="form-control validate">
-                </div>
-
             </div>
+        </div>
+        {{-- End Insert Modal --}}
 
-                <div class="modal-footer d-flex justify-content-center">
-                    <button class="btn btn-primary">Add EuTube</button>
+        {{-- Start Edit Modal --}}
+        <div class="modal fade" id="modalEutubeEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add EuTube</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+
+                    {{-- Start Update Modal --}}
+                    <div id="UpdateEutubeFormModal">
+                    </div>
+
+                    {{-- End Update Modal --}}
                 </div>
-        </form>
+            </div>
+        </div>
+        {{-- End Edit Modal --}}
     </div>
-</div>
-</div>
-{{-- End Insert Modal --}}
-
-{{-- Start Edit Modal --}}
-<div class="modal fade" id="modalEutubeEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-aria-hidden="true">
-<div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title w-100 font-weight-bold">Add EuTube</h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body mx-6">
-            <p>Please update the information below. The field labels marked with * are required input fields.</p>
-        </div>
-
-        {{-- Start Update Modal --}}
-        <div id="UpdateEutubeFormModal">
-        </div>
-
-        {{-- End Update Modal --}}
-    </div>
-</div>
-</div>
-{{-- End Edit Modal --}}
-
 @endsection
 
 @push('scripts')
-        <script>
-            function editEuTubeModal(eutubeId) {
-                // console.log(brandId);
-                $.ajax({
-                        url: '{{ URL::route('admin.eutube.edit', 'eutubeId') }}',
-                        type: 'GET',
-                        data: {
-                            id: eutubeId
-                        },
+    <script>
+        function editEuTubeModal(eutubeId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.eutube.edit', 'eutubeId') }}',
+                    type: 'GET',
+                    data: {
+                        id: eutubeId
+                    },
 
-                    })
+                })
 
-                    .done(function(data) {
+                .done(function(data) {
 
-                        $("#UpdateEutubeFormModal").html(data.html);
-                        // console.log(data);
+                    $("#UpdateEutubeFormModal").html(data.html);
+                    // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            }
-            
-            $(document).ready(function() {
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
-        
-        });
-        </script>
 
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+        });
+    </script>
 @endpush

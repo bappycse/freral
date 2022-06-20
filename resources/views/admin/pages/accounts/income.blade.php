@@ -438,6 +438,4 @@
             }
         }
     </script>
-
-
 @endpush

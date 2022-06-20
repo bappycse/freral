@@ -57,7 +57,8 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate
                         or filter the results. You can download the table as
-                        excel and pdf.</p>
+                        excel and pdf.
+                    </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
@@ -112,14 +113,13 @@
                                             <td class="">
                                                 <div class="text-center">
                                                     <a href="" title="" class="tip"
-                                                        data-original-title="Print Barcodes"><i
-                                                            class="fa fa-print"></i></a>
+                                                        data-original-title="Print Barcodes"><i class="fa fa-print"></i></a>
                                                     <a href="" onclick="editCatModal({{ $category->id }})"
-                                                        data-toggle="modal" data-target="#modalEditForm"
-                                                        class="tip" data-original-title="Edit Category"><i
-                                                            class="fa fa-edit"></i></a>
+                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                        data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
 
-                                                    <a class="" href="#" onclick="
+                                                    <a class="" href="#"
+                                                        onclick="
                                             var result = confirm('Are you sure you want to delete this record?');
                                             
                                             if(result){
@@ -173,7 +173,7 @@
                     <div class="modal-body mx-3">
                         <div class="row">
                             <div class="col-md-6">
-                            <div class="md-form mb-4">
+                                <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="name">
                                         Category Name
                                     </label>
@@ -185,7 +185,8 @@
 
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="slug">Slug </label>
-                                    <input type="text" id="slug" name="slug" class="form-control validate" required>
+                                    <input type="text" id="slug" name="slug" class="form-control validate"
+                                        required>
                                     @error('slug')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -193,14 +194,17 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title </label>
-                                    <input type="text" name="meta_title" id="meta_title" class="form-control validate">
+                                    <input type="text" name="meta_title" id="meta_title"
+                                        class="form-control validate">
                                     @error('meta_title')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword </label>
-                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate">
+                                    <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword
+                                    </label>
+                                    <input type="text" name="meta_keyword" id="meta_keyword"
+                                        class="form-control validate">
                                     @error('meta_keyword')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -257,7 +261,7 @@
                                         <option value="1">Yes</option>
                                     </select>
                                 </div>
-                                
+
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="home_view_category">Home View
                                         Category</label>
@@ -268,7 +272,8 @@
                                     </select>
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="special_category">Special Category</label>
+                                    <label data-error="wrong" data-success="right" for="special_category">Special
+                                        Category</label>
                                     <select id="special_category" name="special_category" class="form-control" required>
                                         <option value="0" selected>No</option>
                                         <option value="1">Yes</option>
@@ -277,11 +282,12 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="special_category_image">Special
                                         Category Image </label>
-                                    <input type="file" value="" id="special_category_image" name="special_category_image"
-                                        class="form-control validate">
+                                    <input type="file" value="" id="special_category_image"
+                                        name="special_category_image" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo </label>
+                                    <label data-error="wrong" data-success="right" for="banner_photo">Banner Photo
+                                    </label>
                                     <input type="file" value="" id="banner_photo" name="banner_photo"
                                         class="form-control validate">
                                 </div>
@@ -431,5 +437,4 @@
 
         });
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

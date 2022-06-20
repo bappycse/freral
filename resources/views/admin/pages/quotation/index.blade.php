@@ -1,127 +1,179 @@
 @extends('admin.layouts.master')
 @section('title')
-Expense Quotation List
+    Expense Quotation List
 @endsection
 @section('content')
-<div class="row">
-<div class="col-sm-12 col-md-12">
-<ul class="breadcrumb">
-    <li><a href="#">Home</a></li>
-    <li class="active">Quotation</li>
-    <li class="right_log hidden-xs">
-        Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
-    </li>
-</ul>
-</div>
-</div>
-
-<div class="box">
-<div class="box-header">
-<h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Quotations (All Warehouses)
-</h2>
-
-<div class="box-icon">
-    <ul class="btn-tasks">
-        <li class="dropdown">
-            <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
-            </a>
-            <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                <li>
-                    <a href="{{ route('admin.quotations.create') }}" >
-                        <i class="fa fa-plus"></i> Add Quotation </a>
-                </li>
-                <li>
-                    <a href="#" id="excel" data-action="export_excel">
-                        <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
-                </li>
-                <li>
-                  <a href="#" id="excel" data-action="export_pdf">
-                      <i class="fa fa-file-pdf-o"></i> Combine to Pdf </a>
-              </li>
-                <li class="divider"></li>
-                <li>
-                    <a href="#" id="delete" data-action="delete">
-                        <i class="fa fa-trash-o"></i> Delete Quotation </a>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li class="active">Quotation</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
                 </li>
             </ul>
-        </li>
-    </ul>
-</div>
-</div>
-
-<div class="box-content">
-<div class="row">
-    <div class="col-lg-12">
-        <p class="introtext">Please use the table below to navigate
-            or filter the results. You can download the table as
-            excel and pdf.</p>
-        @include('admin.alert_message')
-        <div class="table-responsive">
-            <table id="example" class="table table-bordered table-hover table-striped reports-table">
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Reference No</th>
-                        <th>Biller</th>
-                        <th>Customer</th>
-                        <th>Supllier</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                        <th style="width:100px;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                    @forelse ($quotes as $quote)
-                        <tr>
-                            <div class="odd">
-                                
-                                <td class="">{{$quote->date}}</td>
-                                <td class="">{{$quote->reference_no}}</td>
-                                <td class="">{{$quote->biller->name}}</td>
-                                <td class="">{{$quote->customer->name}}</td>
-                                <td class="">{{$quote->supplier->name}}</td>
-                                <td class="">{{$quote->warehouse->name}}</td>
-                                <td class="">{{$quote->status}}</td>
-                                <td class="">
-                                    <div class="text-center">
-                                        <a href="#"
-                                            title="" class="tip"
-                                            data-original-title="Print Barcodes"><i
-                                                class="fa fa-print"></i></a>
-                                        <a href="" onclick="editUnitModal"
-                                            data-toggle="modal" data-target="#modalEditForm"
-                                            class="tip"
-                                            data-original-title="Edit Expense Category"><i
-                                                class="fa fa-edit"></i></a>
-
-                                        {{-- <a class="" href="#" onclick="
-                                        var result = confirm('Are you sure you want to delete this record?');
-
-                                        if(result){
-                                        event.preventDefault();
-                                        document.getElementById('delete-form-{{ $unit->id }}').submit();
-                                        }">
-                                            <i class="fa fa-trash-o"></i>
-                                        </a>
-
-                                        <form method="POST" id="delete-form-{{ $unit->id }}"
-                                            action="{{ route('admin.units.destroy', [$unit->id]) }}">
-                                            {{ csrf_field() }}
-                                            <input type="hidden" name="_method" value="DELETE">
-                                        </form> --}}
-                                    </div>
-                                </td>
-                            </div>
-                        </tr>
-                        @empty
-                        <span>Data Not Found</span>
-                    @endforelse
-                </tbody>
-            </table>
         </div>
     </div>
-</div>
-</div>
-</div>
+
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Quotations (All Warehouses)
+            </h2>
+
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="{{ route('admin.quotations.create') }}">
+                                    <i class="fa fa-plus"></i> Add Quotation </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel" data-action="export_excel">
+                                    <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel" data-action="export_pdf">
+                                    <i class="fa fa-file-pdf-o"></i> Combine to Pdf </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="#" id="delete" data-action="delete">
+                                    <i class="fa fa-trash-o"></i> Delete Quotation </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="box-content">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p class="introtext">Please use the table below to navigate
+                        or filter the results. You can download the table as
+                        excel and pdf.</p>
+                    @include('admin.alert_message')
+                    <div class="table-responsive">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>Sl</th>
+                                    <th>Date</th>
+                                    <th>Reference No</th>
+                                    <th>Biller</th>
+                                    <th>Customer</th>
+                                    <th>Supllier</th>
+                                    <th>Warehouse</th>
+                                    <th>Status</th>
+                                    <th style="width:100px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($quotes as $quote)
+                                    <tr>
+                                        <td>
+                                            {{ $loop->iteration }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $quote->quotation_date }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $quote->reference_no }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $quote->biller->name }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $quote->customer ? $quote->customer->name : '' }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $quote->supplier ? $quote->supplier->name : '' }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ ucfirst($quote->warehouse->name) }}
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($quote->order_status == 1)
+                                                <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                            @elseif($quote->order_status == 2)
+                                                <span class="row_status label label-seccess">{{ 'Sent' }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="text-center">
+                                                <div class="btn-group text-left"><button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            <a href=""><i class="fa fa-file-text-o"></i> Quotation
+                                                                Details</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="{{ route('admin.quotations.edit', $quote->id) }}"><i
+                                                                    class="fa fa-edit"></i> Edit Quotation</a>
+                                                        </li>
+                                                        @if ($quote->customer_id)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.add_sale_by_quotation', $quote->id) }}"><i
+                                                                        class="fa fa-heart"></i> Create Sale</a>
+                                                            </li>
+                                                        @endif
+                                                        @if ($quote->supplier_id)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.add_purchase_by_quotation', $quote->id) }}"><i
+                                                                        class="fa fa-star"></i> Create Purchase</a>
+                                                            </li>
+                                                        @endif
+                                                        <li>
+                                                            <a href=""><i class="fa fa-file-pdf-o"></i> Download as
+                                                                PDF</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="" data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-envelope"></i> Email Quotation</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="" href="#" class="po"
+                                                                title="<b>Delete Quotation</b>" rel="popover"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $quote->id }}').submit(); }">
+                                                                <i class="fa fa-trash-o"></i> Delete Quotation
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $quote->id }}"
+                                                                action="{{ route('admin.quotations.destroy', [$quote->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                @empty
+                                    <span>Data Not Found</span>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
+@push('scripts')
+    <script>
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+        });
+    </script>
+@endpush

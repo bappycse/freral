@@ -167,8 +167,7 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product Name</th>
-                                                        <th>SKU</th>
+                                                        <th style="width:50%">Product Name & SKU</th>
                                                         <th>Available Qty</th>
                                                         <th>Quantity</th>
                                                         <th>Action</th>
@@ -203,15 +202,12 @@
                                                                 }
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}<br>
-                                                                    <strong>SKU:{{ $sku }}</strong>
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
-                                                                </th>
-                                                                <th class="text-center">{{ $sku }}
-                                                                    <input type="hidden" value="{{ $sku }}"
-                                                                        name="sku[]">
                                                                 </th>
                                                                 <th class="text-center">{{ $product_quantity }}
                                                                     <input type="hidden" value="{{ $product_quantity }}"
@@ -242,10 +238,10 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="3" class="text-right"> <strong>Total
+                                                        <th colspan="2" class="text-right"> <strong>Total
                                                                 Quantity : </strong></th>
 
-                                                        <th>
+                                                        <th>&nbsp;&nbsp;&nbsp;
                                                             <strong id="total_transfer_qty">{{ $total_qty }}</strong>
                                                             <input type="hidden" name="total_transfer_quantity"
                                                                 id="transfer_total_qty" value="{{ $total_qty }}">
@@ -280,20 +276,19 @@
                                     <div class="fprom-group">
                                         <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.transfer.create') }}" class="btn btn-danger" id="reset"
-                                            tabindex="-1">Reset</a>
+                                        <a href="{{ route('admin.transfer_session_forget') }}" class="btn btn-danger"
+                                            id="reset" tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </form>
                 </div>
-
-                </form>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
 @push('scripts')
     <script>
@@ -375,11 +370,11 @@
                                     // alert(response.id);
                                 } else {
                                     $('.ui-sortable').prepend(`<tr>
-                                    <th>${response.name} 
+                                    <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name} 
                                         <input type="hidden" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
                                     </th>
-                                    <th class="text-center">${response.sku}</th>
                                     <th class="text-center">${response.quantity}</th>
                                     <th>
                                         <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
@@ -395,7 +390,7 @@
                                 }
                                 get_cart_total_quantity();
                             }
-                            
+
                         },
                         dataType: 'json',
                         maxResults: 10,
@@ -503,17 +498,17 @@
                     $.each(response, function(key, value) {
 
                         $('.ui-sortable').prepend(`<tr>
-                            <th>${value.name} 
+                            <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                ${value.sku} - ${value.name} 
                                 <input type="hidden" id="checkDuplicate_${value.product_id}" 
                                 value="${value.product_id}">
                             </th>
-                            <th class="text-center">${value.sku}</th>
                             <th class="text-center">${value.product_quantity}</th>
                             <th>
                                 <input type="number" name="unit_quantity" id="quantity_${value.product_id}" 
                                 onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
                                 onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
-                                value="${value.unit_quantity}" min="0" max="${value.product_quantity}"  class="form-control" >
+                                value="${value.unit_quantity}" min="0" max="${value.product_quantity}" class="form-control">
                             </th>
                             <th style="width: 30px !important; text-align: center;">
                             <i class="fa fa-trash-o"
@@ -550,6 +545,3 @@
     </script>
 @endpush
 
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush

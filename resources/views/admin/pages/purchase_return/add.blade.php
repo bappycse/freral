@@ -140,7 +140,7 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total:</th>
-                                                        <th class="text-right">
+                                                        <th class="text-right">&nbsp;&nbsp;&nbsp;
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="">
@@ -163,11 +163,7 @@
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -180,7 +176,6 @@
                                                 <div>
                                                     <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -190,13 +185,9 @@
                                                     <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
-
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
@@ -215,10 +206,9 @@
                     </form>
                 </div>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -364,6 +354,4 @@
         }
     </script>
 @endpush
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush
+

@@ -34,7 +34,7 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                        SL 
+                                        SL
                                     </th>
                                     <th>Image</th>
                                     <th>Name</th>
@@ -48,13 +48,13 @@
                                     <tr>
                                         <td class="">
                                             {{ $loop->iteration }}
-                                             </td>
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $event->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $event->image }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $event->image }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $event->name }}</td></a>
@@ -62,11 +62,12 @@
                                         <td class="">{{ $event->status }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editEventModal({{ $event->id }})" data-toggle="modal"
-                                                    data-target="#editEventModal" class="tip"
+                                                <a href="" onclick="editEventModal({{ $event->id }})"
+                                                    data-toggle="modal" data-target="#editEventModal" class="tip"
                                                     data-original-title="Edit Category"><i class="fa fa-edit"></i>
                                                 </a>
-                                                <a class="" href="#" onclick="
+                                                <a class="" href="#"
+                                                    onclick="
                                                             var result = confirm('Are you sure you want to delete this record?');
                                                             
                                                             if(result){
@@ -117,11 +118,13 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label for="image_1">Image</label>
-                                <input type="file" id="image_1" name="image" class="form-control" accept="image/png, image/gif, image/jpeg">
+                                <input type="file" id="image_1" name="image" class="form-control"
+                                    accept="image/png, image/gif, image/jpeg">
                             </div>
                             <div class="md-form mb-4">
                                 <label for="url1">Link</label>
-                                <input type="text" name="url" id="url1" class="form-control validate" required>
+                                <input type="text" name="url" id="url1" class="form-control validate"
+                                    required>
                             </div>
 
                         </div>
@@ -163,38 +166,38 @@
             </div>
         </div>
         {{-- End Edit Modal --}}
-    @endsection
+    </div>
+@endsection
 
-    @push('scripts')
-        <script>
-            function editEventModal(eventId) {
-                // console.log(brandId);
-                $.ajax({
-                        url: '{{ URL::route('admin.social_events.edit', 'eventId') }}',
-                        type: 'GET',
-                        data: {
-                            id: eventId
-                        },
+@push('scripts')
+    <script>
+        function editEventModal(eventId) {
+            // console.log(brandId);
+            $.ajax({
+                    url: '{{ URL::route('admin.social_events.edit', 'eventId') }}',
+                    type: 'GET',
+                    data: {
+                        id: eventId
+                    },
 
-                    })
+                })
 
-                    .done(function(data) {
+                .done(function(data) {
 
-                        $("#UpdateEventFormModal").html(data.html);
-                        // console.log(data);
+                    $("#UpdateEventFormModal").html(data.html);
+                    // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            }
-            $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    responsive: true
-                });
-
-                
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
             });
-        </script>
-        <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    @endpush
+
+
+        });
+    </script>
+@endpush

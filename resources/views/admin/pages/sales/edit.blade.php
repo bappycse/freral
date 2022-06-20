@@ -107,9 +107,7 @@
                                                     @error('customer_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
-                                                    <small class="help-block" data-bv-validator="notEmpty"
-                                                        data-bv-for="customer" data-bv-result="NOT_VALIDATED"
-                                                        style="display: none;">Please enter/select a value</small>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
@@ -152,14 +150,11 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Code - Name)</th>
-                                                        <th>Serial No</th>
-                                                        <th>Unit Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th style="width: 100px">Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
-                                                        {{-- <th>Discounts</th>
-                                                        <th>Product Tax</th> --}}
-                                                        <th> Subtotal (<span class="currency">BDT</span>) </th>
+                                                        <th>Subtotal (<span class="currency">BDT</span>) </th>
                                                         <th style="width: 20px">Action</th>
                                                     </tr>
                                                 </thead>
@@ -208,17 +203,12 @@
                                                                 // $total_tax += $tax_value;
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_name }}
-                                                                    <strong>SKU: </strong>
-                                                                    <small>{{ $product_sku }}</small>
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         value="{{ $product_id }}" name="product_id[]">
-                                                                </th>
-                                                                <th>
-                                                                    <input type="text" name="serial_no"
-                                                                        id="serial_no_{{ $product_id }}" value=""
-                                                                        class="form-control">
                                                                 </th>
                                                                 <th class="text-center">
                                                                     {{ $product_price }}
@@ -287,7 +277,7 @@
                                                 </tbody>
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
-                                                        <th colspan="2">Total</th>
+                                                        <th class="text-right">Total</th>
                                                         <th class="text-center"></th>
                                                         <th class="text-right"></th>
                                                         <th class="">&nbsp;&nbsp;&nbsp;
@@ -409,30 +399,43 @@
                                     <div class="form-group">
                                         <label for="order_status">Sale Status</label>
 
-                                        <select name="order_status" class="form-control input-tip select">
-                                            <option value="0"
-                                                {{ $product_orders->order_status == '0' ? 'selected' : '' }}>Cancel
-                                            </option>
-                                            <option value="1"
-                                                {{ $product_orders->order_status == '1' ? 'selected' : '' }}>Pending
-                                            </option>
-                                            <option value="2"
-                                                {{ $product_orders->order_status == '2' ? 'selected' : '' }}>Confirm
-                                            </option>
-                                            <option value="3"
-                                                {{ $product_orders->order_status == '3' ? 'selected' : '' }}>Hold
-                                            </option>
-                                            <option value="4"
-                                                {{ $product_orders->order_status == '4' ? 'selected' : '' }}>Shipped
-                                            </option>
-                                            <option value="5"
-                                                {{ $product_orders->order_status == '5' ? 'selected' : '' }}>Delivered
-                                            </option>
-                                            <option value="6"
-                                                {{ $product_orders->order_status == '6' ? 'selected' : '' }}>
-                                                Partial-Delivered</option>
+                                        <select name="order_status" id="order_status_{{ $product_orders->id }}"
+                                            onchange="changeOrderStatus({{ $product_orders->id }})"
+                                            class="form-control select">
+                                            @if ($product_orders->order_status == 0)
+                                                <option value="0">Cancel</option>
+                                            @elseif($product_orders->order_status == 6)
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 5)
+                                                <option value="5">Delivered</option>
+                                            @elseif($product_orders->order_status == 4)
+                                                <option value="4" selected>Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 3)
+                                                <option value="2">Confirm</option>
+                                                <option value="3" selected>Hold</option>
+                                                <option value="4">Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                                <option value="0">Cancel</option>
+                                            @elseif($product_orders->order_status == 2)
+                                                <option value="2" selected>Confirm</option>
+                                                <option value="3">Hold</option>
+                                                <option value="4">Shipped</option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                            @elseif($product_orders->order_status == 1)
+                                                <option value="1" selected>Pending</option>
+                                                <option value="2">Confirm</option>
+                                                <option value="3">Hold</option>
+                                                <option value="4">Shipped </option>
+                                                <option value="5">Delivered</option>
+                                                <option value="6">Partial-Delivered</option>
+                                                <option value="0">Cancel</option>
+                                            @endif
                                         </select>
-
+                                        <span id="reason_for_cancel"></span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -481,7 +484,7 @@
                                 <div class="col-md-12">
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Update" id=""
                                             class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.sales.edit', $product_orders->id) }}"
+                                        <a href="{{ route('admin.update_sale_session_destroy') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
@@ -636,8 +639,7 @@
                         </div>
                         <div class="modal-body">
 
-                            <span id="details_content"></span>
-
+                            <span id="customer_details_content"></span>
 
                             <script type="text/javascript">
                                 $(document).ready(function() {
@@ -649,10 +651,10 @@
                 </div>
             </div>
             {{-- End Show Modal --}}
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
+
 @endsection
 @push('scripts')
     <script>
@@ -705,6 +707,7 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
                         } else {
@@ -742,20 +745,17 @@
                                 update_sales_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                                    <th>${response.name}
+                                    <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
                                         value="${response.product_id}">
-                                        </th>
-                                    <th>
-                                        <input type="text" name="serial_no" id="serial_no_${response.product_id}" 
-                                        value="" class="form-control">
-                                        </th>
+                                    </th>
                                     <th class="text-center">${unit_price}</th>
                                     <th class="text-right">
                                         <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
                                         value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
                                         onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
-                                        </th>
+                                    </th>
                                     <th class="text-right">
                                         <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
@@ -791,7 +791,8 @@
                     product_id: id,
                 },
                 success: function(response) {
-                    console.log(response);
+                    // console.log(response);
+                    
                     $('.ui-sortable').html('');
                     var total_qty = 0;
                     var total_sales_price = 0;
@@ -804,13 +805,10 @@
 
                             // console.log(value.product_id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                                <th>${value.name}
+                                <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${value.sku} - ${value.name}
                                     <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" 
                                     value="${value.product_id}">
-                                </th>
-                                <th>
-                                    <input type="text" name="serial_no" id="serial_no_${value.product_id}" value="" 
-                                    class="form-control">
                                 </th>
                                 <th class="text-center">${value.price}</th>
                                 <th class="text-right">
@@ -1121,7 +1119,7 @@
 
                 .done(function(data) {
 
-                    $("#details_content").html(data.html);
+                    $("#customer_details_content").html(data.html);
                     // console.log(data);
 
                 })
@@ -1129,7 +1127,23 @@
                     alert("server not responding....");
                 })
         }
+        // for Change Order Status
+        function changeOrderStatus(orderId) {
+            var order_status = $(`#order_status_${orderId} option:selected`).val();
+            // alert(orderId);
+            var ht = `<select name="reson_for_cancellation" class="form-control">`;
+            ht += `<option value="">Selecet Reason</option>`;
+            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
+            ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
+            ht += `<option value="Others">Others</option>`;
+            ht += `</select>`;
+            if (order_status == 0) {
+                $("#reason_for_cancel").html(ht);
+            }else{
+                $("#reason_for_cancel").html('');
+            }
 
+        }
         // barcode scanner double enter preventDefault
         $(":input").keypress(function(event) {
             if (event.which == '13') {
@@ -1137,7 +1151,4 @@
             }
         });
     </script>
-@endpush
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

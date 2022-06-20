@@ -5,12 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Quotation extends Model
 {
-    use HasFactory;
+    use HasFactory,SoftDeletes;
     protected $guarded = [];
 
+    public function quotation_items(): HasMany
+    {
+        return $this->hasMany(QuotationItem::class);
+    }
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class,'customer_id');
