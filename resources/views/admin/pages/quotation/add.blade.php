@@ -295,6 +295,7 @@
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
+                                                            
                                                         @endphp
 
                                                         @foreach (Session::get('quotation_product_list') as $key => $value)
@@ -310,33 +311,16 @@
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
                                                                 
-                                                                if ($value['offer_price'] > 0) {
-                                                                    // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
-                                                                    // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
-                                                                    $total_sale = $value['offer_price'] * $value['sale_quantity'];
-                                                                    $sub_total = $total_sale;
-                                                                    $sale_price = $value['offer_price'];
+                                                                $total_sale = $value['price'] * $value['sale_quantity'];
+                                                                $sub_total = $total_sale;
+                                                                $sale_price = $value['price'];
                                                                 
-                                                                    $pr += $value['price'];
-                                                                    $offer_pr += $value['offer_price'];
-                                                                    $qty += $value['sale_quantity'];
-                                                                    // $disc += $discount;
-                                                                    $s_total += $sub_total;
-                                                                    // $total_tax += $tax_value;
-                                                                } else {
-                                                                    // $discount = 0;
-                                                                    // $tax_value = ceil(($value[$key]['price'] / 100) * $value[0]['tax_rate'] * $value[$key]['sale_quantity']);
-                                                                    $total_sale = $value[$key]['price'] * $value[$key]['sale_quantity'];
-                                                                    $sub_total = $total_sale;
-                                                                    $sale_price = $value[$key]['price'];
-                                                                
-                                                                    $pr += $value[$key]['price'];
-                                                                    $offer_pr += $value[$key]['offer_price'];
-                                                                    $qty += $value[$key]['sale_quantity'];
-                                                                    // $disc += $discount;
-                                                                    $s_total += $sub_total;
-                                                                    // $total_tax += $tax_value;
-                                                                }
+                                                                $pr += $value['price'];
+                                                                $offer_pr += $value['offer_price'];
+                                                                $qty += $value['sale_quantity'];
+                                                                // $disc += $discount;
+                                                                $s_total += $sub_total;
+                                                               
                                                             @endphp
                                                             <tr>
                                                                 <td onClick="productDetails({{ $product_id }})"
@@ -442,7 +426,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 <div class="row" id="bt">
                                     <div class="col-sm-12">
                                         <div class="col-sm-12">
@@ -472,21 +456,26 @@
                                     <tr class="warning">
                                         <td>Items
                                             @if (Session::has('quotation_product_list'))
-                                                <span class="totals_val pull-right" id="titems">{{ $totalItem }}</span>
-                                                <input type="hidden" name="" id="titem" value="{{ $totalItem }}">
+                                                <span class="totals_val pull-right"
+                                                    id="titems">{{ $totalItem }}</span>
+                                                <input type="hidden" name="" id="titem"
+                                                    value="{{ $totalItem }}">
                                             @else
                                                 <span class="totals_val pull-right" id="titems">0.00</span>
                                                 <input type="hidden" name="" id="titem" value="0">
                                             @endif
-        
+
                                         </td>
-                                        <td>Total <span class="totals_val pull-right" id="total">{{ $s_total }}</span></td>
-                                        <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
+                                        <td>Total <span class="totals_val pull-right"
+                                                id="total">{{ $s_total }}</span></td>
+                                        <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span>
+                                        </td>
                                         <td>
                                             Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span>
                                         </td>
                                         <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                        <td>Grand Total <span class="totals_val pull-right" id="gtotal">{{ $s_total }}</span>
+                                        <td>Grand Total <span class="totals_val pull-right"
+                                                id="gtotal">{{ $s_total }}</span>
                                         </td>
                                     </tr>
                                 </tbody>

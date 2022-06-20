@@ -147,14 +147,14 @@ class QuotationController extends Controller
 
     public function edit(Request $request, $id)
     {
-     
+
         $biller = Auth::user();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
-        
-        $quotation_details =Quotation::with('quotation_items','warehouse','supplier',)->find($id);
+
+        $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)->find($id);
 
         if (Session::has('update_quotation_product_list')) {
             $request->session()->forget('update_quotation_product_list');
@@ -162,12 +162,12 @@ class QuotationController extends Controller
 
 
         foreach ($quotation_details->quotation_items as  $item) {
-            
+
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $item->product_id)
-            ->where('product_prices.warehouse_id', $item->warehouse_id)
-            ->where('product_prices.deleted_at', NULL)
-            ->first();
+                ->where('products.id', $item->product_id)
+                ->where('product_prices.warehouse_id', $item->warehouse_id)
+                ->where('product_prices.deleted_at', NULL)
+                ->first();
 
             $update_quotation_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -193,11 +193,10 @@ class QuotationController extends Controller
 
             );
             $request->session()->put('update_quotation_product_list', $update_quotation_product_list);
-
         }
         return view(
             'admin.pages.quotation.edit',
-            compact('quotation_details','biller', 'customers', 'warehouses', 'suppliers', 'taxes')
+            compact('quotation_details', 'biller', 'customers', 'warehouses', 'suppliers', 'taxes')
         );
     }
 
@@ -305,8 +304,8 @@ class QuotationController extends Controller
     public function destroy($id)
     {
         $quotation = Quotation::find($id);
-        $quotation->destroy($id);
-        $quotation->quotation_items()->detach($id);
+        Quotation::destroy($id);
+        $quotation->quotation_items()->delete();
 
         return redirect()->back()->with('error', 'Quotation Deleted successfully!');
     }
@@ -322,6 +321,13 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
+        $tax = TaxRate::find($request->taxes_id);
+        if ($tax) {
+            $taxe_rate = $tax->rate;
+        } else {
+            $taxe_rate = 0;
+        }
+        
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
@@ -363,7 +369,7 @@ class QuotationController extends Controller
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
-                    "tax_rate" => $product_details->tax_rate,
+                    "tax_rate" => $taxe_rate,
                     "offer_start_date" => $product_details->offer_start_date,
                     "offer_end_date" => $product_details->offer_end_date,
 
@@ -420,7 +426,7 @@ class QuotationController extends Controller
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
-                            "tax_rate" => $product_details->tax_rate,
+                            "tax_rate" => $taxe_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
                         );
@@ -472,7 +478,7 @@ class QuotationController extends Controller
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
-                        "tax_rate" => $product_details->tax_rate,
+                        "tax_rate" => $taxe_rate,
                         "offer_start_date" => $product_details->offer_start_date,
                         "offer_end_date" => $product_details->offer_end_date,
 
@@ -504,6 +510,13 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
+        $tax = TaxRate::find($request->taxes_id);
+        if ($tax) {
+            $taxe_rate = $tax->rate;
+        } else {
+            $taxe_rate = 0;
+        }
+
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
@@ -511,7 +524,7 @@ class QuotationController extends Controller
             ->first();
 
         if ($product_details) {
-           
+
             $cart_list = $request->session()->get('update_quotation_product_list');
             if (!$cart_list) {
                 // return strtotime($product_details->offer_end_date);
@@ -535,7 +548,7 @@ class QuotationController extends Controller
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
-                    "tax_rate" => $product_details->tax_rate,
+                    "tax_rate" => $taxe_rate,
                     "offer_start_date" => $product_details->offer_start_date,
                     "offer_end_date" => $product_details->offer_end_date,
 
@@ -592,7 +605,7 @@ class QuotationController extends Controller
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
                             "sale_quantity" => $sale_quantity,
-                            "tax_rate" => $product_details->tax_rate,
+                            "tax_rate" => $taxe_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
                         );
@@ -644,7 +657,7 @@ class QuotationController extends Controller
                         "offer_price" => $product_details->offer_price,
                         "quantity" => $product_details->quantity,
                         "sale_quantity" => $sale_quantity,
-                        "tax_rate" => $product_details->tax_rate,
+                        "tax_rate" => $taxe_rate,
                         "offer_start_date" => $product_details->offer_start_date,
                         "offer_end_date" => $product_details->offer_end_date,
 
@@ -690,7 +703,7 @@ class QuotationController extends Controller
         return response()->json($data);
         // return $amount;
     }
-    
+
     public function update_quotation_get_total_amount_quantity(Request $request)
     {
         $cart_list = $request->session()->get('update_quotation_product_list');
@@ -732,23 +745,23 @@ class QuotationController extends Controller
                 } else {
 
                     $cart_product_list_ar = array(
-                        "product_id" => $cart_product_list_pp[$key]['product_id'],
-                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
-                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
-                        "sku" => $cart_product_list_pp[$key]['sku'],
-                        "product_type" => $cart_product_list_pp[$key]['product_type'],
-                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
-                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
-                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
-                        "name" => $cart_product_list_pp[$key]['name'],
-                        "price" => $cart_product_list_pp[$key]['price'],
-                        "sale_price" => $cart_product_list_pp[$key]['sale_price'],
-                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
-                        "quantity" => $cart_product_list_pp[$key]['quantity'],
-                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
-                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
-                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
-                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+                        "product_id" => $value['product_id'],
+                        "warehouse_id" => $value['warehouse_id'],
+                        "brand_id" => $value['brand_id'],
+                        "sku" => $value['sku'],
+                        "product_type" => $value['product_type'],
+                        "product_size_id" => $value['product_size_id'],
+                        "product_color_id" => $value['product_color_id'],
+                        "cost_price" => $value['cost_price'],
+                        "name" => $value['name'],
+                        "price" => $value['price'],
+                        "sale_price" => $value['sale_price'],
+                        "offer_price" => $value['offer_price'],
+                        "quantity" => $value['quantity'],
+                        "sale_quantity" => $value['sale_quantity'],
+                        "tax_rate" => $value['tax_rate'],
+                        "offer_start_date" => $value['offer_start_date'],
+                        "offer_end_date" => $value['offer_end_date'],
 
                     );
                     $cart_product_list[] = $cart_product_list_ar;
@@ -772,27 +785,27 @@ class QuotationController extends Controller
             $cart_product_list_pp = Session::get('update_quotation_product_list');
             foreach ($cart_list as $key => $value) {
 
-                if ($cart_product_list_pp[$key]['product_id'] == $product_id) {
+                if ($value['product_id'] == $product_id) {
                 } else {
 
                     $cart_product_list_ar = array(
-                        "product_id" => $cart_product_list_pp[$key]['product_id'],
-                        "warehouse_id" => $cart_product_list_pp[$key]['warehouse_id'],
-                        "brand_id" => $cart_product_list_pp[$key]['brand_id'],
-                        "sku" => $cart_product_list_pp[$key]['sku'],
-                        "product_type" => $cart_product_list_pp[$key]['product_type'],
-                        "product_size_id" => $cart_product_list_pp[$key]['product_size_id'],
-                        "product_color_id" => $cart_product_list_pp[$key]['product_color_id'],
-                        "cost_price" => $cart_product_list_pp[$key]['cost_price'],
-                        "name" => $cart_product_list_pp[$key]['name'],
-                        "price" => $cart_product_list_pp[$key]['price'],
-                        "sale_price" => $cart_product_list_pp[$key]['sale_price'],
-                        "offer_price" => $cart_product_list_pp[$key]['offer_price'],
-                        "quantity" => $cart_product_list_pp[$key]['quantity'],
-                        "sale_quantity" => $cart_product_list_pp[$key]['sale_quantity'],
-                        "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
-                        "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
-                        "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
+                        "product_id" => $value['product_id'],
+                        "warehouse_id" => $value['warehouse_id'],
+                        "brand_id" => $value['brand_id'],
+                        "sku" => $value['sku'],
+                        "product_type" => $value['product_type'],
+                        "product_size_id" => $value['product_size_id'],
+                        "product_color_id" => $value['product_color_id'],
+                        "cost_price" => $value['cost_price'],
+                        "name" => $value['name'],
+                        "price" => $value['price'],
+                        "sale_price" => $value['sale_price'],
+                        "offer_price" => $value['offer_price'],
+                        "quantity" => $value['quantity'],
+                        "sale_quantity" => $value['sale_quantity'],
+                        "tax_rate" => $value['tax_rate'],
+                        "offer_start_date" => $value['offer_start_date'],
+                        "offer_end_date" => $value['offer_end_date'],
 
                     );
                     $cart_product_list[] = $cart_product_list_ar;

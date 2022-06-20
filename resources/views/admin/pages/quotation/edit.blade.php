@@ -69,7 +69,7 @@
                                                     {{ $item->rate }}</option>
                                             @endforeach
                                         </select>
-                                        <input type="hidden" name="taxes_value" id="tax_value" value="">
+                                        <input type="hidden" name="taxes_value" id="tax_value" value="{{ $quotation_details->taxes_value }}">
                                     </div>
                                 </div>
 
@@ -815,7 +815,7 @@
         function grandTotal() {
             var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
             var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
-            var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
+            // var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
             var sub_total_amount = $('#sub_total_amount').val();
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);

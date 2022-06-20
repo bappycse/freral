@@ -904,7 +904,7 @@ class SaleController extends Controller
 
             $request->session()->put('cart_product_list', $cart_product_list);
         }
-        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
+        return view('admin.pages.sales.add_sale_by_quotation', compact('quotation_details','billers', 'warehouses', 'customers', 'products', 'taxes'));
     }
 
     public function deliveries()
