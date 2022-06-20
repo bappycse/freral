@@ -76,8 +76,6 @@ class QuotationController extends Controller
                 'unit_price' => $product['price'],
                 'price' => $product['sale_price'],
                 'quantity' => $product['sale_quantity'],
-                // 'tax_rate_id' => $request->tax_rate_id,
-                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => $product['sale_price'] * $product['sale_quantity'],
             ];
             array_push($product_items, $product_item);
@@ -110,7 +108,7 @@ class QuotationController extends Controller
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $request->taxes_value,
+            'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
 
             'reference_no' => $request->reference_no,
             'total_qty' => $total_qty,
@@ -235,8 +233,6 @@ class QuotationController extends Controller
                 'unit_price' => $product['price'],
                 'price' => $price,
                 'quantity' => $qty,
-                // 'tax_rate_id' => $request->tax_rate_id,
-                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                 'total_amount' => $price * $qty,
             ];
             array_push($product_items, $product_item);
@@ -269,7 +265,7 @@ class QuotationController extends Controller
             'billing_company' => 'ABCD',
 
             'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $request->taxes_value,
+            'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
 
             'reference_no' => $request->reference_no,
             'total_qty' => $total_qty,

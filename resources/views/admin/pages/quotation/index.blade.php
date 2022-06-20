@@ -117,14 +117,23 @@
                                                             <a href="{{ route('admin.quotations.edit', $quote->id) }}"><i
                                                                     class="fa fa-edit"></i> Edit Quotation</a>
                                                         </li>
+                                                        @if ($quote->customer_id)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.add_sale_by_quotation', $quote->id) }}"><i
+                                                                        class="fa fa-heart"></i> Create Sale</a>
+                                                            </li>
+                                                        @endif
+                                                        @if ($quote->supplier_id)
+                                                            <li>
+                                                                <a
+                                                                    href="{{ route('admin.add_purchase_by_quotation', $quote->id) }}"><i
+                                                                        class="fa fa-star"></i> Create Purchase</a>
+                                                            </li>
+                                                        @endif
                                                         <li>
-                                                            <a href="{{ route('admin.add_sale_by_quotation',$quote->id) }}"><i class="fa fa-heart"></i> Create Sale</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="{{ route('admin.add_purchase_by_quotation',$quote->id) }}"><i class="fa fa-star"></i> Create Purchase</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href=""><i class="fa fa-file-pdf-o"></i> Download as PDF</a>
+                                                            <a href=""><i class="fa fa-file-pdf-o"></i> Download as
+                                                                PDF</a>
                                                         </li>
                                                         <li>
                                                             <a href="" data-toggle="modal" data-target="#myModal"><i

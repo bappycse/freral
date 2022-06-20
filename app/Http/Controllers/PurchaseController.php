@@ -83,6 +83,7 @@ class PurchaseController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
+        
         if ($quotation_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
             if (!$purchase_warehouse_supplier) {
@@ -119,7 +120,7 @@ class PurchaseController extends Controller
         // return $cart_purchase_list;
 
 
-        return view('admin.pages.purchases.add', compact('warehouses', 'suppliers', 'taxes', 'billers'));
+        return view('admin.pages.purchases.add_purchases_by_quotation', compact('quotation_details','warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
     public function store(Request $request)
