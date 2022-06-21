@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Azan Wholesale
+    Eurasia Admin
 @endsection
 @section('content')
     <div class="row">
@@ -45,8 +45,7 @@
                 <div class="col-lg-12">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa fa-th"></i><span
-                                    class="break"></span>Quick Links</h2>
+                            <h2 class="blue"><i class="fa fa-th"></i><span class="break"></span>Quick Links</h2>
                         </div>
                         <div class="box-content">
                             <div class="col-lg-1 col-md-2 col-xs-6">
@@ -160,57 +159,86 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="sales-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="sales-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
                                                                 <tr>
                                                                     <th style="width:30px !important;">#</th>
                                                                     <th>Date</th>
-                                                                    <th>Reference No</th>
+                                                                    <th>Order No</th>
                                                                     <th>Customer</th>
                                                                     <th>Status</th>
                                                                     <th>Total</th>
-                                                                    <th>Payment Status</th>
+                                                                    <th>Payment</th>
                                                                     <th>Paid</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 @forelse ($sales as $item)
-
-                                                                    <tr id="6456" class="invoice_link">
-                                                                        <td>{{ $loop->iteration }}</td>
-                                                                        <td>{{ $item->order_date }}</td>
-                                                                        <td>{{ $item->reference_no }}</td>
-                                                                        <td>Fama Collection</td>
+                                                                    <tr>
+                                                                        <td class="text-center">{{ $loop->iteration }}
+                                                                        </td>
+                                                                        <td class="text-center">{{ $item->order_date }}
+                                                                        </td>
+                                                                        <td class="text-center">
+                                                                            @php
+                                                                                $extrastr = $item->id;
+                                                                                if (strlen($item->id) < 6) {
+                                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                            } @endphp
+                                                                            ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                                                        </td>
+                                                                        <td>{{ $item->name }}</td>
                                                                         <td>
                                                                             <div class="text-center">
-                                                                                @if ($item->order_status == '0')
+                                                                                @if ($item->order_status == 0)
                                                                                     <span
-                                                                                        class="label label-danger">Canceled</span>
-                                                                                @elseif ($item->order_status == '1')
+                                                                                        class="row_status label label-danger">{{ 'Canceled' }}</span>
+                                                                                @elseif ($item->order_status == 1)
                                                                                     <span
-                                                                                        class="label label-info">Pending</span>
-                                                                                @elseif ($item->order_status == '2')
+                                                                                        class="row_status label label-info">{{ 'Pending' }}</span>
+                                                                                @elseif ($item->order_status == 2)
                                                                                     <span
-                                                                                        class="label label-success">Completed</span>
+                                                                                        class="row_status label label-info">{{ 'Confirm' }}</span>
+                                                                                @elseif ($item->order_status == 3)
+                                                                                    <span
+                                                                                        class="row_status label label-info">{{ 'Hold' }}</span>
+                                                                                @elseif ($item->order_status == 4)
+                                                                                    <span
+                                                                                        class="row_status label label-info">{{ 'Shipped' }}</span>
+                                                                                @elseif ($item->order_status == 5)
+                                                                                    <span
+                                                                                        class="row_status label label-success">{{ 'Delivered' }}</span>
+                                                                                @elseif ($item->order_status == 6)
+                                                                                    <span
+                                                                                        class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
                                                                                 @endif
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ $item->grand_total }}
+                                                                            {{ number_format($item->grand_total, 2) }}
                                                                         </td>
                                                                         <td>
                                                                             <div class="text-center">
-                                                                                <span
-                                                                                    class="label label-success">Paid</span>
+                                                                                @if ($item->payment_status == 2)
+                                                                                    <span
+                                                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                                                @elseif($item->payment_status == 0)
+                                                                                    <span
+                                                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                                                @elseif($item->payment_status == 1)
+                                                                                    <span
+                                                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                                                @endif
                                                                             </div>
                                                                         </td>
-                                                                        <td class="text-right">{{ $item->paid }}</td>
+                                                                        <td class="text-right">
+                                                                            {{ number_format($item->paid, 2) }}</td>
                                                                     </tr>
 
                                                                 @empty
-
                                                                 @endforelse
 
                                                             </tbody>
@@ -225,14 +253,15 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="quotes-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="quotes-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
                                                                 <tr>
                                                                     <th style="width:30px !important;">#</th>
                                                                     <th>Date</th>
-                                                                    <th>Reference No</th>
+                                                                    <th>Quotation No</th>
                                                                     <th>Customer</th>
                                                                     <th>Status</th>
                                                                     <th>Amount</th>
@@ -241,9 +270,18 @@
                                                             <tbody>
                                                                 @forelse ($quotations as $item)
                                                                     <tr>
-                                                                        <td>{{ $loop->iteration }}</td>
-                                                                        <td>{{ $item->date }}</td>
-                                                                        <td>{{ $item->reference_no }}</td>
+                                                                        <td class="text-center">{{ $loop->iteration }}
+                                                                        </td>
+                                                                        <td class="text-center">
+                                                                            {{ $item->quotation_date }}</td>
+                                                                        <td class="text-center">
+                                                                            @php
+                                                                                $extrastr = $item->id;
+                                                                                if (strlen($item->id) < 6) {
+                                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                            } @endphp
+                                                                            QTN-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                                                        </td>
                                                                         <td>{{ $item->customer ? $item->customer->name : '' }}
                                                                         </td>
                                                                         <td>
@@ -261,7 +299,8 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ $item->grand_total }}</td>
+                                                                            {{ number_format($item->grand_total, 2) }}
+                                                                        </td>
                                                                     </tr>
                                                                 @empty
                                                                     Data Not Found!
@@ -278,15 +317,15 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="purchases-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="purchases-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
                                                                 <tr>
-                                                                    <th style="width:30px !important;">
-                                                                        #</th>
+                                                                    <th style="width:30px !important;">#</th>
                                                                     <th>Date</th>
-                                                                    <th>Reference No</th>
+                                                                    <th>Purchase No</th>
                                                                     <th>Supplier</th>
                                                                     <th>Status</th>
                                                                     <th>Amount</th>
@@ -295,26 +334,39 @@
                                                             <tbody>
                                                                 @forelse ($purchases as $item)
                                                                     <tr id="2586" class="purchase_link">
-                                                                        <td>{{ $loop->iteration }}</td>
-                                                                        <td>{{ $item->purchase_date }}</td>
-                                                                        <td>{{ $item->reference_no }}</td>
+                                                                        <td class="text-center">{{ $loop->iteration }}
+                                                                        </td>
+                                                                        <td class="text-center">
+                                                                            {{ $item->purchase_date }}</td>
+                                                                        <td class="text-center">
+                                                                            @php
+                                                                                $extrastr = $item->id;
+                                                                                if (strlen($item->id) < 6) {
+                                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                            } @endphp
+                                                                            PRS-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                                                        </td>
                                                                         <td>{{ $item->supplier->name }}</td>
                                                                         <td>
                                                                             <div class="text-center">
-                                                                                @if ($item->order_status == '0')
+                                                                                @if ($item->status == '0')
                                                                                     <span
                                                                                         class="label label-danger">Canceled</span>
-                                                                                @elseif ($item->order_status == '1')
+                                                                                @elseif ($item->status == '1')
                                                                                     <span
                                                                                         class="label label-info">Pending</span>
-                                                                                @elseif ($item->order_status == '2')
+                                                                                @elseif ($item->status == '2')
                                                                                     <span
-                                                                                        class="label label-success">Completed</span>
+                                                                                        class="label label-warning">3</span>
+                                                                                @elseif ($item->status == '3')
+                                                                                    <span
+                                                                                        class="label label-success">Recived</span>
                                                                                 @endif
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ $item->total_amount }}</td>
+                                                                            {{ number_format($item->total_amount, 2) }}
+                                                                        </td>
                                                                     </tr>
                                                                 @empty
                                                                     Data Not Found!
@@ -333,30 +385,37 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="transfers-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="transfers-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
                                                                 <tr>
-                                                                    <th style="width:30px !important;">
-                                                                        #</th>
+                                                                    <th style="width:30px !important;">#</th>
                                                                     <th>Date</th>
-                                                                    <th>Reference No</th>
+                                                                    <th>Transfer No</th>
                                                                     <th>From</th>
                                                                     <th>To</th>
                                                                     <th>Status</th>
-                                                                    <th>Amount</th>
+                                                                    <th>Total Quantity</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 @forelse ($transfers as $item)
-
-                                                                    <tr id="1741" class="transfer_link">
-                                                                        <td>{{ $loop->iteration }}</td>
-                                                                        <td>{{ $item->date }}</td>
-                                                                        <td>{{ $item->reference_no }}</td>
-                                                                        <td>{{ $item->warehouse->name }}</td>
-                                                                        <td>{{ $item->toWarehouse->name }}</td>
+                                                                    <tr>
+                                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                                        <td class="text-center">{{ $item->date }}</td>
+                                                                        <td class="text-center">
+                                                                            @php
+                                                                                $extrastr = $item->id;
+                                                                                if (strlen($item->id) < 6) {
+                                                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                                }
+                                                                            @endphp
+                                                                            TRF-{{ date('Ymd', strtotime($item->date)) . '-' . $extrastr . $item->id }}
+                                                                        </td>
+                                                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                                                        <td>{{ ucfirst($item->toWarehouse->name) }}</td>
                                                                         <td>
                                                                             <div class="text-center">
                                                                                 @if ($item->transfer_status == '0')
@@ -373,7 +432,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ $item->grand_total }}</td>
+                                                                            {{ $item->quantity }}</td>
                                                                     </tr>
                                                                 @empty
                                                                     Data Not Found!
@@ -391,7 +450,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="customers-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="customers-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
@@ -406,8 +466,7 @@
                                                             </thead>
                                                             <tbody>
                                                                 @forelse ($customers as $item)
-
-                                                                    <tr id="841" class="customer_link pointer">
+                                                                    <tr>
                                                                         <td>{{ $loop->iteration }}</td>
                                                                         <td></td>
                                                                         <td>{{ $item->name }}</td>
@@ -432,7 +491,8 @@
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <div class="table-responsive">
-                                                        <table id="suppliers-tbl" cellpadding="0" cellspacing="0" border="0"
+                                                        <table id="suppliers-tbl" cellpadding="0" cellspacing="0"
+                                                            border="0"
                                                             class="table table-bordered table-hover table-striped"
                                                             style="margin-bottom: 0;">
                                                             <thead>
@@ -447,8 +507,7 @@
                                                             </thead>
                                                             <tbody>
                                                                 @forelse ($suppliers as $item)
-
-                                                                    <tr id="833" class="supplier_link pointer">
+                                                                    <tr>
                                                                         <td>{{ $loop->iteration }}</td>
                                                                         <td>{{ $item->company }}</td>
                                                                         <td>{{ $item->name }}</td>
@@ -542,7 +601,6 @@
         .tooltip-inner {
             max-width: 500px;
         }
-
     </style>
     <script src="{{ asset('admin') }}/js/hc/highcharts.js"></script>
     <script type="text/javascript">
@@ -866,8 +924,6 @@
 
     <!-- unkown js -->
     {{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
-
-
 @endpush
 @push('select2_scripts')
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
