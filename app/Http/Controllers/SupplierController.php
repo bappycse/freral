@@ -116,18 +116,26 @@ class SupplierController extends Controller
 
     public function getAllDetails($id)
     {
-        $data['supplier_payment'] = SupplierPayment::with('supplier')->where('supplier_id', $id)->first();
 
-        $data['total_amount'] = Purchase::sum('total_amount');
-        $data['paid'] = Purchase::sum('paid');
-        $data['total_purchase'] = Purchase::count('supplier_id');
-        $data['total_return'] = PurchaseReturn::count('supplier_id');
+        $supplier = Supplier::with(['supplier_payment','purchase' => function ($q){
+            $q->with('purchase_items','purchase_return','warehouse');
+        },'purchase_return' => function ($q){
+            $q->with('purchase_return_item');
+        }])->find($id);
 
-        $data['purchase'] = Purchase::where('supplier_id',$id)->with('purchase_items','purchase_return','warehouse')->get();
-        $data['purchase_return'] = PurchaseReturn::where('supplier_id',$id)->with('purchase_return_item')->get();
-        $data['balance'] = SupplierPayment::where('supplier_id',$id)->get();
 
-        return view('admin.pages.people.supplier.all-details', compact('data'));
+        $data['supplier_payment'] = $supplier->supplier_payment;
+
+        $data['total_amount'] = Purchase::where('supplier_id',$id)->sum('total_amount');
+        $data['paid'] = Purchase::where('supplier_id',$id)->sum('paid');
+        $data['total_purchase'] = Purchase::where('supplier_id',$id)->count('supplier_id');
+        $data['total_return'] = PurchaseReturn::where('supplier_id',$id)->count('supplier_id');
+
+        $data['purchase'] = $supplier->purchase;
+        $data['purchase_return'] = $supplier->purchase_return;
+        // $data['balance'] = $supplier->supplier_payment;
+
+        return view('admin.pages.people.supplier.all-details', compact('data','supplier'));
     }
 
     

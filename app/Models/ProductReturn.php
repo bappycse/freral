@@ -18,7 +18,7 @@ class ProductReturn extends Model
     }
     public function order(): BelongsTo
     {
-        return $this->belongsTo(ProductOrder::class,'order_id');
+        return $this->belongsTo(ProductOrder::class, 'order_id');
     }
 
     public function product(): BelongsTo

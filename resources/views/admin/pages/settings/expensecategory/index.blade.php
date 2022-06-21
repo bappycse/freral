@@ -86,15 +86,15 @@
                                                 <div class="text-center">
                                                     <a href="http://localhost/azanholesale/admin/products/print_barcodes/?category=110"
                                                         title="" class="tip"
-                                                        data-original-title="Print Barcodes"><i
-                                                            class="fa fa-print"></i></a>
-                                                    <a href="" onclick="editexpCatModal({{ $expensecategory->id }})"
+                                                        data-original-title="Print Barcodes"><i class="fa fa-print"></i></a>
+                                                    <a href=""
+                                                        onclick="editexpCatModal({{ $expensecategory->id }})"
                                                         data-toggle="modal" data-target="#editExpCateModalForm"
-                                                        class="tip"
-                                                        data-original-title="Edit Expense Category"><i
+                                                        class="tip" data-original-title="Edit Expense Category"><i
                                                             class="fa fa-edit"></i></a>
 
-                                                    <a class="" href="#" onclick="
+                                                    <a class="" href="#"
+                                                        onclick="
                                                     var result = confirm('Are you sure you want to delete this record?');
 
                                                     if(result){
@@ -113,7 +113,6 @@
                                             </td>
                                         </div>
                                     </tr>
-
                                 @endforeach
                             </tbody>
                         </table>
@@ -138,7 +137,8 @@
                     <p>Please fill in the information below. The field labels marked with * are required input fields.
                     </p>
                 </div>
-                <form action="{{ route('admin.expense_categories.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admin.expense_categories.store') }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <div class="modal-body mx-3">
                         <div class="md-form mb-5">
@@ -186,10 +186,8 @@
     </div>
 
     {{-- End Edit Modal --}}
-
 @endsection
 @push('scripts')
-
     <script>
         function editexpCatModal(expcatId) {
             // console.log(brandId);
@@ -220,5 +218,4 @@
 
         });
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

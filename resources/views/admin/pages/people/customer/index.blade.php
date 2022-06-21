@@ -68,12 +68,12 @@
                                     <th>Name</th>
                                     <th>Email Address</th>
                                     <th>Phone</th>
-                                    <th>Price Group</th>
+                                    {{-- <th>Price Group</th>
                                     <th>Customer Group</th>
                                     <th>Vat Number</th>
                                     <th>GST Number</th>
                                     <th>Deposit</th>
-                                    <th>Award Points</th>
+                                    <th>Award Points</th> --}}
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -87,12 +87,12 @@
                                         <td class="">{{ $customer->name }}</td>
                                         <td class="">{{ $customer->email }}</td>
                                         <td class="">{{ $customer->phone }}</td>
-                                        <td class="">Retailer</td>
+                                        {{-- <td class="">Retailer</td>
                                         <td class="">Gold</td>
                                         <td class="">12345</td>
                                         <td class="">54321</td>
                                         <td class="">1 Cr</td>
-                                        <td class="">500 points</td>
+                                        <td class="">500 points</td> --}}
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"
@@ -397,5 +397,4 @@
             });
         }
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

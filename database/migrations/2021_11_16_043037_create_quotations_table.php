@@ -15,16 +15,14 @@ class CreateQuotationsTable extends Migration
     {
         Schema::create('quotations', function (Blueprint $table) {
             $table->id();
-            $table->date('date')->nullable();
-            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
-            $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
-            $table->foreignId('biller_id')->constrained('users')->onDelete('cascade');
-            // $table->foreignId('order_tax_id')->constrained('')->onDelete('cascade');
-            $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
-            // $table->boolean('pos')->default(0);
+            $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('biller_id')->nullable()->constrained('users')->onDelete('cascade');
+            $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
+            $table->foreignId('supplier_id')->nullable()->constrained('suppliers')->onDelete('cascade');
+            $table->boolean('pos')->default(0);
 
             $table->boolean('product_order_publish')->default(1);
-            $table->enum('supplier_type',['register','guest'])->default('register');//n
+            $table->enum('customer_type',['register','guest'])->default('register');
 
             $table->string('name')->nullable();
             $table->string('email')->nullable();
@@ -40,37 +38,34 @@ class CreateQuotationsTable extends Migration
             $table->string('billing_company')->nullable();
 
             $table->string('comments')->nullable();
-            $table->string('payment_getway')->nullable();
-            $table->string('sale_status')->nullable();
-
             $table->decimal('total_amount')->nullable();
             $table->decimal('discount_amount')->default(0);
 
             $table->string('coupon_code')->nullable();
-            $table->string('coupon_type')->nullable();//n
+            $table->string('coupon_type')->nullable();
             $table->decimal('coupon_discount')->nullable();
 
-            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');//n
+            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->default(0);
 
             $table->decimal('sub_total')->nullable();
             $table->decimal('subtotal_amount')->nullable();
-            // $table->decimal('delivary_charge')->nullable();
-            $table->string('shipping_type')->nullable();//n
-            $table->string('shipping_time')->nullable();//n
+            $table->decimal('order_discount')->nullable();
+            
+            $table->string('shipping_type')->nullable();
+            $table->string('shipping_time')->nullable();
             $table->decimal('shipping_charge')->nullable();
 
+            $table->decimal('total_qty')->nullable();
             $table->decimal('grand_total')->nullable();
             
-            $table->decimal('paid')->nullable();//n
-            $table->decimal('due')->nullable();//n
-            $table->string('payment_status')->nullable();
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();
             $table->tinyInteger('order_status')->default(1)->comment('pending=1, complete=2, cancel=0');
 
+            $table->date('quotation_date')->nullable();
             $table->string('note')->nullable();
-            $table->integer('process_by')->nullable();//n
+            $table->integer('process_by')->nullable();
 
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();

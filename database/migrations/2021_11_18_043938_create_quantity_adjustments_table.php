@@ -14,15 +14,12 @@ class CreateQuantityAdjustmentsTable extends Migration
     public function up()
     {
         Schema::create('quantity_adjustments', function (Blueprint $table) {
-            // $table->id();
-            // $table->timestamp('date');
-            // $table->varcher('reference_no');
-            // $table->int('warehouse_id');
-            // $table->text('note');
-            // $table->varchar('attachment');
-            // $table->text('note');
-            // $table->int('count_id');
-            
+            $table->id();
+            $table->timestamp('date');
+            $table->string('reference_no')->nullable();
+            $table->foreignId('warehouse_id')->nullable()->constrained()->onDelete('cascade');
+            $table->text('note')->nullable();
+            $table->string('attachment')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();

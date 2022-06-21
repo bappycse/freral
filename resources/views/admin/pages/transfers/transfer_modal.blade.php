@@ -63,14 +63,8 @@
                 <tr>
                     <td style="text-align:center;">{{ $loop->iteration }}</td>
                     <td style="text-align:left;">
-                        @php
-                            $extrastr = $result->id;
-                            if (strlen($result->id) < 6) {
-                                $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
-                            }
-                        @endphp
-                        TRF-{{ date('Ymd', strtotime($result->date)) . '-' . $extrastr . $result->id }}
-                        - {{ $item->product->name }} </td>
+                        {{ $item->product->sku }} - {{ $item->product->name }} 
+                    </td>
                     <!-- td style="text-align:center; width:80px; ">12.00 1</td -->
                     <td class="text-right">{{ $item->unit_quantity }}</td>
                 </tr>

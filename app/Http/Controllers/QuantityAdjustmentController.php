@@ -2,89 +2,221 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
 use App\Models\QuantityAdjustment;
 use App\Models\Warehouse;
-use Illuminate\Http\Request;
 
 class QuantityAdjustmentController extends Controller
 {
-     function __construct()
+    function __construct()
     {
-         $this->middleware('permission:quantity_adjustments-list|quantity_adjustments-create|quantity_adjustments-edit|quantity_adjustments-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:quantity_adjustments-create', ['only' => ['create','store']]);
-         $this->middleware('permission:quantity_adjustments-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:quantity_adjustments-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:quantity_adjustments-list|quantity_adjustments-create|quantity_adjustments-edit|quantity_adjustments-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:quantity_adjustments-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:quantity_adjustments-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:quantity_adjustments-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
-        return view('admin.pages.product.quantity-adjustments');
+        $quantity_adjustments = QuantityAdjustment::orderBy('id', 'DESC')->get();
+        return view('admin.pages.product.quantity-adjustments', compact('quantity_adjustments'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         return view('admin.pages.product.add-adjustment', compact('warehouses'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
-        //
+        $adjustments = Session::get('cart_adjustment_list');
+        // return $products;
+        $adjustment_items = [];
+        foreach ($adjustments as $adjustment) {
+            $adjustment_item = [
+                'product_id' => $adjustment['product_id'],
+                'warehouse_id' => $request->warehouse_id,
+                'type' => $request->action_type,
+                'quantity' => intval($adjustment['changble_quantity']),
+                'product_quantity' => intval($adjustment['quantity']),
+                'status' => 1,
+            ];
+            array_push($adjustment_items, $adjustment_item);
+        }
+
+        // if ($request->hasfile('attachment')) {
+        //     $attachment = $request->file('attachment');
+        //     $folder = 'files';
+        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+        // }
+
+        $adjustment = [
+            'warehouse_id' => $request->warehouse_id,
+            'reference_no' => $request->reference_no,
+            'note' => $request->note,
+            'attachment' => 1,
+            'status' => 1,
+            'date' => $request->date,
+            'created_by' => Auth::user()->id,
+            // 'adjustment_items' =>$adjustment_items 
+
+        ];
+        $created_purchase = QuantityAdjustment::create($adjustment);
+        $created_purchase->adjustment_items()->createMany($adjustment_items);
+
+        // foreach ($purchase_items as $item) {
+        //     // return  $item['product_id'];
+        //     ProductPrice::where('product_id', $item['product_id'])
+        //         ->where('warehouse_id', $item['warehouse_id'])
+        //         ->increment('quantity', $item['quantity']);
+
+        //     Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
+        // }
+
+
+        $request->session()->forget('cart_adjustment_list');
+        $request->session()->forget('adjustment_warehouse');
+
+
+        return redirect()->route('admin.quantity_adjustments.index')->with('success', 'Adjustment Insert Successfully!!!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\QuantityAdjustment  $quantityAdjustment
-     * @return \Illuminate\Http\Response
-     */
-    public function show(QuantityAdjustment $quantityAdjustment)
+    public function show(Request $request, $id)
+    {
+        $result =  QuantityAdjustment::with(['warehouse', 'adjustment_items' => function ($query) {
+            $query->with('product');
+        }])->find($request->id);
+        $view = view('admin.pages.product.quantity-adjustment-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
+
+
+    public function edit(Request $request)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\QuantityAdjustment  $quantityAdjustment
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(QuantityAdjustment $quantityAdjustment)
+    public function update(Request $request)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\QuantityAdjustment  $quantityAdjustment
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, QuantityAdjustment $quantityAdjustment)
+    public function destroy(Request $request)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\QuantityAdjustment  $quantityAdjustment
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(QuantityAdjustment $quantityAdjustment)
+    public function adjustment_details(Request $request)
     {
-        //
+        // return $request->all();
+        $product_id = $request->product_id;
+        $warehouse_id = $request->warehouse_id;
+        $changble_quantity = $request->changble_quantity ? $request->changble_quantity : 1;
+        $action_type = $request->action_type;
+        // $type = $request->type;
+
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->first();
+        if ($product_details) {
+            $adjustment_warehouse = $request->session()->get('adjustment_warehouse');
+            if (!$adjustment_warehouse) {
+                $adjustment_warehouses = array(
+
+                    "warehouse_id" => $warehouse_id,
+
+                );
+                $request->session()->put('adjustment_warehouse', $adjustment_warehouses);
+            }
+            $cart_list = $request->session()->get('cart_adjustment_list');
+            if (!$cart_list) {
+
+                $cart_adjustment_list[] = array(
+                    "product_id" => $product_details->id,
+                    "sku" => $product_details->sku,
+                    "name" => $product_details->name,
+                    "action_type" => $action_type,
+                    "quantity" => $product_details->quantity,
+                    "changble_quantity" => 1
+                );
+                $request->session()->put('cart_adjustment_list', $cart_adjustment_list);
+            } else {
+
+                $product_has = 0;
+                foreach ($cart_list as $key => $value) {
+
+                    if ($value['product_id'] == $product_id) {
+
+
+                        $cart_purchase_list_ar = array(
+                            "product_id" => $product_details->id,
+                            "sku" => $product_details->sku,
+                            "action_type" => $action_type,
+                            "name" => $product_details->name,
+                            "quantity" => $product_details->quantity,
+                            "changble_quantity" => $request->changble_quantity
+                        );
+                        $product_has = 1;
+                    } else {
+
+                        $cart_purchase_list_ar = array(
+                            "product_id" => $value['product_id'],
+                            "sku" => $value['sku'],
+                            "action_type" => $value['action_type'],
+                            "name" => $value['name'],
+                            "quantity" => $value['quantity'],
+                            "changble_quantity" => $value['changble_quantity'],
+                        );
+                    }
+                    $cart_adjustment_list[] = $cart_purchase_list_ar;
+                }
+
+                $request->session()->forget('cart_adjustment_list');
+
+                $request->session()->put('cart_adjustment_list', $cart_adjustment_list);
+
+                if ($product_has == 0) {
+                    $cart_adjustment_list = array(
+                        "product_id" => $product_details->id,
+                        "name" => $product_details->name,
+                        "sku" => $product_details->sku,
+                        "action_type" => $action_type,
+                        "quantity" => $product_details->quantity,
+                        "changble_quantity" => $changble_quantity
+                    );
+                    $request->session()->push('cart_adjustment_list', $cart_adjustment_list);
+                }
+            }
+            //$request->session()->forget('cart_purchase_list');
+            //return $cart_purchase_list;
+
+            return response()->json($product_details);
+        } else {
+            $request->session()->forget('adjustment_warehouse');
+            $request->session()->forget('cart_adjustment_list');
+
+            return redirect()->route('admin.quantity_adjustments.create')
+                ->with('info', 'Adjustment Reset Successfully!');
+        }
+    }
+
+    public function count_adjustment_quantity(Request $request)
+    {
+        $cart_list = $request->session()->get('cart_adjustment_list');
+        foreach ($cart_list as $key => $value) {
+        $cart_purchase_list_ar = array(
+            "product_id" => $value['product_id'],
+            "sku" => $value['sku'],
+            "action_type" => $request->action_type,
+            "name" => $value['name'],
+            "quantity" => $value['quantity'],
+            "changble_quantity" => $$request->changble_quantity,
+        );
+    }
+            $request->session()->put('cart_adjustment_list', $cart_purchase_list_ar);
     }
 }

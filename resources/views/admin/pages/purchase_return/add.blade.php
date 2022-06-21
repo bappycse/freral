@@ -23,7 +23,6 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    @include('admin.alert_message')
                     <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
                         @csrf
                         <div class="row">
@@ -141,7 +140,7 @@
                                                 <tfoot>
                                                     <tr id="tfoot" class="tfoot active">
                                                         <th colspan="5">Total:</th>
-                                                        <th class="text-right">
+                                                        <th class="text-right">&nbsp;&nbsp;&nbsp;
                                                             <strong id="totalReturnQuantity"></strong>
                                                             <input type="hidden" name="totalQuantity"
                                                                 id="total_return_quantity" value="">
@@ -164,11 +163,7 @@
                                     </div>
                                 </div>
 
-
-
                                 <div class="clearfix"></div>
-
-
 
                                 <input type="hidden" name="total_items" value="" id="total_items" required="required"
                                     data-bv-field="total_items">
@@ -179,10 +174,8 @@
                                             <div class="form-group">
                                                 <label for="purchase_return_note">Purchase Return Note</label>
                                                 <div>
-                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note"
-                                                        dir="ltr"></textarea>
+                                                    <textarea name="purchase_return_note" cols="40" rows="10" class="form-control" id="purchase_return_note" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -192,13 +185,9 @@
                                                     <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
                                                         dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
-
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
@@ -214,30 +203,12 @@
                                 </small>
                             </div>
                         </div>
+                    </form>
                 </div>
-                {{-- <div id="bottom-total" class="well well-sm"
-                    style="margin-bottom: 0px; position: fixed; bottom: 0px; width: 1197px; z-index: 2;">
-                    <table class="table table-bordered table-condensed totals" style="margin-bottom:0;">
-                        <tbody>
-                            <tr class="warning">
-                                <td>Items <span class="totals_val pull-right" id="titems">0</span></td>
-                                <td>Total <span class="totals_val pull-right" id="total">0.00</span></td>
-                                <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
-                                <td>Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span></td>
-                                <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">0.00</span></td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-                </div> --}}
-
-                </form>
             </div>
-
         </div>
     </div>
-    </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -383,6 +354,4 @@
         }
     </script>
 @endpush
-@push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush
+

@@ -83,9 +83,8 @@
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onClick="editDivisionModal({{ $division->id }})"
-                                                    data-toggle="modal" data-target="#editDivisionModalForm"
-                                                    class="tip" data-original-title="Edit Division"><i
-                                                        class="fa fa-edit"></i>
+                                                    data-toggle="modal" data-target="#editDivisionModalForm" class="tip"
+                                                    data-original-title="Edit Division"><i class="fa fa-edit"></i>
                                                 </a>
 
                                             </div>
@@ -121,8 +120,7 @@
                     <div class="modal-body mx-3">
                         <div class="md-form mb-4">
                             <label for="Division_name">Division Name <span style="color: red">*</span> </label>
-                            <input type="text" name="division_name" id="division_name" class="form-control"
-                                required>
+                            <input type="text" name="division_name" id="division_name" class="form-control" required>
                         </div>
                         <div class="md-form mb-4">
                             <label for="bn_name">Bangla Name <span style="color: red">*</span> </label>
@@ -200,9 +198,4 @@
 
         });
     </script>
-@endpush
-
-@push('select2_scripts')
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-    
 @endpush

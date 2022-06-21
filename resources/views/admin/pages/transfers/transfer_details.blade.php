@@ -81,14 +81,8 @@
                             <tr>
                                 <td style="text-align:center; width:25px;">{{ $loop->iteration }}</td>
                                 <td style="text-align:left;">
-                                    @php
-                                        $extrastr = $transfer_details->id;
-                                        if (strlen($transfer_details->id) < 6) {
-                                            $extrastr = substr('000000', 0, floor(6 - strlen($transfer_details->id)));
-                                        }
-                                    @endphp
-                                    TRF-{{ date('Ymd', strtotime($transfer_details->date)) . '-' . $extrastr . $transfer_details->id }}
-                                    - {{ $item->product->name }}
+
+                                    {{ $item->product->sku }} - {{ $item->product->name }}
                                 </td>
                                 <td style="text-align:right; width:80px; ">{{ $item->unit_quantity }}</td>
                             </tr>
@@ -140,7 +134,7 @@
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
-                    @if ($transfer->transfer_status == 1)
+                    @if ($transfer_details->transfer_status == 1)
                         <div class="btn-group">
                             <a href="{{ route('admin.transfer.edit', $transfer_details->id) }}"
                                 class="tip btn btn-warning sledit" title="" data-original-title="Edit">
@@ -149,7 +143,7 @@
                             </a>
                         </div>
                     @endif
-                    @if ($transfer->transfer_status == 1)
+                    @if ($transfer_details->transfer_status == 1)
                         <div class="btn-group">
                             <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer"
                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $transfer_details->id }}').submit(); }">

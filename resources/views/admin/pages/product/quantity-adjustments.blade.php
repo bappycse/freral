@@ -50,8 +50,9 @@
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-building-o tip"
-                                data-placement="left" title="" data-original-title="Warehouses"></i></a>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
+                                class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li><a href="#"><i class="fa fa-building-o"></i> All Warehouses</a></li>
                             <li class="divider"></li>
@@ -69,13 +70,15 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
+                        @include('admin.alert_message')
                     <div class="table-responsive">
                         <div id="dmpData_wrapper" class="dataTables_wrapper form-inline" role="grid">
 
                             <table class="table table-bordered table-condensed table-hover table-striped dataTable"
-                                aria-describedby="dmpData_info">
+                                id="example" aria-describedby="dmpData_info">
                                 <thead>
                                     <tr class="primary" role="row">
+                                        <th>SL</th>
                                         <th style="width: 198px;">Date</th>
                                         <th style="width: 198px;">Reference No</th>
                                         <th style="width: 198px;">Warehouse</th>
@@ -90,22 +93,39 @@
 
                                 </tfoot>
                                 <tbody>
-                                    <tr>
-                                        <td>27/09/2021 18:52:00</td>
-                                        <td>3405</td>
-                                        <td>Eurasia Supplies</td>
-                                        <td>Jasim Uddin</td>
-                                        <td></td>
-                                        <td></td>
-                                        <td>
-                                            <div class="text-center"><a href="#" class="tip" title=""
-                                                    data-original-title="Edit Adjustment"><i class="fa fa-edit"></i></a>
-                                                <a href="#" class="tip po" title=""
-                                                    data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='#'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
-                                                    rel="popover" data-original-title="<b>Delete Adjustment</b>"><i
-                                                        class="fa fa-trash-o"></i></a></div>
-                                        </td>
-                                    </tr>
+                                    @foreach ($quantity_adjustments as $item)
+                                        <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails" class="tip">{{ $item->date }}</td>
+                                            <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails" class="tip">{{ $item->reference_no }}</td>
+                                            <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails" class="tip">
+                                                {{ ucfirst($item->warehouse->name) }}</td>
+                                            <td onClick="quantityAdjustmentDetails({{ $item->id }})" data-toggle="modal"
+                                                data-target="#modalDetails" class="tip">{{ Auth::user()->name }}</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>
+                                                <div class="text-center"><a href="#"><i class="fa fa-edit"></i></a>
+                                                    <a href="#" href="#"
+                                                        onclick="
+                                                var result = confirm('Are you sure you want to delete this record?');
+                                                if(result){
+                                                event.preventDefault();
+                                                document.getElementById('delete-form-{{ $item->id }}').submit();
+                                                }"><i
+                                                            class="fa fa-trash-o"></i></a>
+                                                    <form method="POST" id="delete-form-{{ $item->id }}"
+                                                        action="{{ route('admin.products.destroy', [$item->id]) }}">
+                                                        {{ csrf_field() }}
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -114,7 +134,43 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <span id="details_content"></span>
+        </div>
+    </div>
 @endsection
 @push('scripts')
+    <script>
+        function quantityAdjustmentDetails(qaId) {
+            console.log(qaId);
+            $.ajax({
+                    url: '{{ URL::route('admin.quantity_adjustments.show', 'qaId') }}',
+                    type: 'GET',
+                    data: {
+                        id: qaId
+                    },
 
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
+    </script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

@@ -9,7 +9,7 @@
                 <li><a href="">Home</a></li>
                 <li><a href="">Reports</a></li>
                 <li><a href="">Supplier Report</a></li>
-                <li class="active">{{ $data['supplier_payment'] ? $data['supplier_payment']->supplier->name : '' }}</li>
+                <li class="active">{{ $supplier->name }}</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 20/03/2022 16:03 )</span> </li>
             </ul>
@@ -659,6 +659,3 @@
     </div>
 @endsection
 
-{{-- @push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush --}}
