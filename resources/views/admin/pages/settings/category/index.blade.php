@@ -120,13 +120,7 @@
                                                         data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#"
-                                                        onclick="
-                                            var result = confirm('Are you sure you want to delete this record?');
-                                            
-                                            if(result){
-                                                event.preventDefault();
-                                                document.getElementById('delete-form-{{ $category->id }}').submit();
-                                            }">
+                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
                                                         <i class="fa fa-trash-o"></i>
                                                     </a>
 

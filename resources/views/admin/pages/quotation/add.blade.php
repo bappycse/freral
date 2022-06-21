@@ -657,12 +657,12 @@
                                 Date.now()) {
                                 var discount = unit_price - offer_price;
                                 var sale_price = offer_price;
-                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price;
                             } else {
                                 var sale_price = unit_price;
                                 var discount = 0;
-                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
                                 var sub_total = sale_price;
                             }
                             // console.log(value.id);
@@ -794,7 +794,7 @@
                         var unit_price = result.price;
                         var discount_price = (quantity * unit_price) - (sale_price * quantity);
                         var total_product_price = sale_price * quantity;
-                        var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
+                        // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                         var sub_total = total_product_price;
                         // alert(discount_price);
                         $("#net_price_" + id + "").val(sale_price);
@@ -878,10 +878,11 @@
                 tax_rate = parseInt(tax);
             }
             // console.log(tax_rate);
-            var sale_amount = $("#sub_total_amount").val();
-            // console.log(sale_amount);
-            var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+            var sub_total_amount = $("#sub_total_amount").val();
+            // console.log(sub_total_amount);
+            var total_tax = Math.ceil((sub_total_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
+            $("#tax_value").val(total_tax);
             $("#tax_value").val(total_tax);
 
             var shipping_charge = $("#shipping_charge").val();
