@@ -1,6 +1,6 @@
 <header id="header" class="navbar">
     <div class="container">
-        <a class="navbar-brand" href="{{route('admin.dashboard')}}"><span class="logo">Azan Wholesale</span></a>
+        <a class="navbar-brand" href="{{route('admin.dashboard')}}"><span class="logo">Eurasia Admin</span></a>
 
         <div class="btn-group visible-xs pull-right btn-visible-sm">
             <button class="navbar-toggle btn" type="button" data-toggle="collapse" data-target="#sidebar_menu">
