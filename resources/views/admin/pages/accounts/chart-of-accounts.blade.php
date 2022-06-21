@@ -75,8 +75,8 @@
                                     </thead>
                                     <tbody role="alert" aria-live="polite" aria-relevant="all">
                                         @foreach ($incomeItems as $item)
-                                        <tr>
-                                            {{-- <td class="">
+                                            <tr>
+                                                {{-- <td class="">
                                                 <div class="text-center">
                                                     <div class="icheckbox_square-blue" style="position: relative;"
                                                         aria-checked="false" aria-disabled="false">
@@ -89,29 +89,32 @@
                                                     </div>
                                                 </div>
                                             </td> --}}
-                                            <td class="">{{ $loop->iteration }}</td>
-                                            <td class="">{{ $item->item_name }}</td>
-                                            <td class="">{{ $item->item_for }}</td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <a href="" onclick="accountEditForm({{ $item->id }})" data-toggle="modal"
-                                                        data-target="#modalAccountEditForm" class="tip"
-                                                        data-original-title="Edit Customer"><i class="fa fa-edit"></i>
-                                                    </a>
+                                                <td class="">{{ $loop->iteration }}</td>
+                                                <td class="">{{ $item->item_name }}</td>
+                                                <td class="">{{ $item->item_for }}</td>
+                                                <td class="">
+                                                    <div class="text-center">
+                                                        <a href="" onclick="accountEditForm({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalAccountEditForm"
+                                                            class="tip" data-original-title="Edit Customer"><i
+                                                                class="fa fa-edit"></i>
+                                                        </a>
 
-                                                    <a class="" href="#" onclick="
+                                                        <a class="" href="#"
+                                                            onclick="
                                                      var result = confirm('Are you sure you want to delete this record?');
                                                     if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();
                                                                             }">
-                                                        <i class="fa fa-trash-o"></i>
-                                                    </a>
-                                                    <form method="POST" id="delete-form-{{ $item->id }}" action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                            <i class="fa fa-trash-o"></i>
+                                                        </a>
+                                                        <form method="POST" id="delete-form-{{ $item->id }}"
+                                                            action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
@@ -131,32 +134,30 @@
                                     </thead>
                                     <tbody role="alert" aria-live="polite" aria-relevant="all">
                                         @foreach ($expenseItems as $item)
-                                        <tr>
-                                            <td class="">{{ $loop->iteration }}</td>
-                                            <td class="">{{ $item->item_name }}</td>
-                                            <td class="">{{ $item->item_for }}</td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <a href="" onclick="accountEditForm({{ $item->id }})" data-toggle="modal"
-                                                        data-target="#modalAccountEditForm" class="tip"
-                                                        data-original-title="Edit Account"><i class="fa fa-edit"></i>
-                                                    </a>
+                                            <tr>
+                                                <td class="">{{ $loop->iteration }}</td>
+                                                <td class="">{{ $item->item_name }}</td>
+                                                <td class="">{{ $item->item_for }}</td>
+                                                <td class="">
+                                                    <div class="text-center">
+                                                        <a href="" onclick="accountEditForm({{ $item->id }})"
+                                                            data-toggle="modal" data-target="#modalAccountEditForm"
+                                                            class="tip" data-original-title="Edit Account"><i
+                                                                class="fa fa-edit"></i>
+                                                        </a>
 
-                                                    <a class="" href="#" onclick="
-                                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                                            if(result){
-                                                                            event.preventDefault();
-                                                                            document.getElementById('delete-form-{{ $item->id }}').submit();
-                                                                            }">
-                                                        <i class="fa fa-trash-o"></i>
-                                                    </a>
-                                                    <form method="POST" id="delete-form-{{ $item->id }}" action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                        <a class="" href="#"
+                                                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit();}">
+                                                            <i class="fa fa-trash-o"></i>
+                                                        </a>
+                                                        <form method="POST" id="delete-form-{{ $item->id }}"
+                                                            action="{{ route('admin.chart_acounts.destroy', [$item->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
@@ -192,7 +193,8 @@
                             <div class="col-md-12">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="item_name">Account Name</label>
-                                    <input type="text" name="item_name" id="item_name" class="form-control validate" required>
+                                    <input type="text" name="item_name" id="item_name" class="form-control validate"
+                                        required>
                                 </div>
 
                                 <div class="md-form mb-4">
@@ -246,7 +248,6 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
-
 @endsection
 @push('scripts')
     <script>
@@ -271,15 +272,13 @@
                     alert("server not responding....");
                 })
         }
-    
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
-            
+
         });
-
     </script>
-
 @endpush

@@ -56,12 +56,15 @@
                                 class="icon fa fa-building-o tip" data-placement="left" title=""
                                 data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href=""><i class="fa fa-building-o"></i> All Warehouses</a></li>
+                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Warehouses</a></li>
                             <li class="divider"></li>
-                            <li><a href="/6"><i class="fa fa-building"></i>Azan Wholesale</a></li>
-                            <li><a href="/7"><i class="fa fa-building"></i>Eurasia Supplies</a></li>
-                            <li><a href="/8"><i class="fa fa-building"></i>Shop Eurasia Supplies</a></li>
-                            <li><a href="/9"><i class="fa fa-building"></i>Eurasia SKS Shop</a></li>
+                            @foreach ($warehouses as $item)
+                                
+                            <li><a href="{{ route('admin.sale.by_warehouse',$item->id) }}">
+                                <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
+                            </li>
+                            @endforeach
+                            
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -83,29 +86,10 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
-                            <table class="table">
-                                <th style="width: 15%">
-                                    <select name="per_page" id="per_page" class="form-control">
-                                        <option value="">Select One</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                        <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
-                                        <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                        <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
-                                        </option>
-                                    </select>
-                                </th>
-
-                                <th> </th>
-                                <th style="width: 25%">
-                                    <input type="text" id="keyword" name="keyword" class="form-control"
-                                        placeholder="Search" onkeyup="getProductsByFilter()" value="{{ @$keyword }}">
-                                </th>
-                            </table>
-                        </form> --}}
+                       
                         <table id="example" class="table table-bordered table-hover table-striped dataTable">
                             <thead>
-                                <tr role="row">
+                                <tr>
                                     <th>SL</th>
                                     <th style="">Order Date</th>
                                     <th style="width: 180px;">Order ID</th>
@@ -127,11 +111,7 @@
                                     <tr>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            @php
-                                                $i = $orders->perPage() * ($orders->currentPage() - 1);
-                                            @endphp
-                                            {{-- {{ $i }} --}}
-                                            {{ $loop->iteration + $i }}
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">

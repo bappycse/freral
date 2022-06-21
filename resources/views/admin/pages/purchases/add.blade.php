@@ -107,7 +107,7 @@
                                                                 @foreach ($suppliers as $item)
                                                                     @if ($supplier_id == $item->id)
                                                                         <option value="{{ $supplier_id }}">
-                                                                            {{ $item->name }}</option>
+                                                                            {{ $item->name }} - {{ $item->phone }}</option>
                                                                     @endif
                                                                 @endforeach
                                                             @else
@@ -115,7 +115,7 @@
                                                                 </option>
                                                                 @foreach ($suppliers as $item)
                                                                     <option value="{{ $item->id }}">
-                                                                        {{ $item->name }}
+                                                                        {{ $item->name }} - {{ $item->phone }}
                                                                     </option>
                                                                 @endforeach
                                                             @endif
@@ -501,7 +501,6 @@
 @endsection
 @push('scripts')
     <script>
-        // $("#supplier_id").select2();
 
         $("#add_item").autocomplete({
 

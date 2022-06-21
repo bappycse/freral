@@ -27,27 +27,34 @@ class ReturnController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 10;
-        $keyword = $request->keyword;
-        $warehouse_id = $request->warehouse_id;
-        $customer_id = $request->customer_id;
         $warehouses = Warehouse::orderBy('name', 'ASC')->get();
         $customers = Customer::orderBy('name', 'ASC')->get();
 
         $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
             ->orderBy('id', 'DESC')
-            ->WithFilters($request->keyword, $warehouse_id, $customer_id)
-            ->paginate($per_page)
-            ->withQueryString();
+            ->get();
 
         return view('admin.pages.returns.index', compact(
             'returns',
-            'per_page',
-            'keyword',
             'customers',
             'warehouses',
-            'warehouse_id',
-            'customer_id'
+        ));
+    }
+    public function getDataByWarehouse($warehouse_id)
+    {
+       
+        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+
+        $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
+            ->orderBy('id', 'DESC')
+            ->where('warehouse_id',$warehouse_id)
+            ->get();
+
+        return view('admin.pages.returns.index', compact(
+            'returns',
+            'customers',
+            'warehouses',
         ));
     }
 

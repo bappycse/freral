@@ -46,4 +46,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/product/search-product-details', [ProductController::class, 'search_product_details'])
     ->name('product.search_product_details');
+    Route::get('/product/warehouse/{id}', [ProductController::class, 'getDataByWarehouse'])
+    ->name('product.by_warehouse');
 });
