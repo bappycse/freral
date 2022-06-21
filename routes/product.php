@@ -30,7 +30,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'product'], function () {
         Route::resource('/quantity_adjustments', QuantityAdjustmentController::class);
         Route::get('/adjustment-details', [QuantityAdjustmentController::class, 'adjustment_details'])->name('adjustment_details');
+        Route::get('/adjustment-details-session-forget', [QuantityAdjustmentController::class, 'adjustment_details_session_forget'])->name('adjustment_details_session_forget');
         Route::get('/count-adjustment-quantity', [QuantityAdjustmentController::class, 'count_adjustment_quantity'])->name('count_adjustment_quantity');
+        Route::get('/quantity-adjustment-product-delete', [QuantityAdjustmentController::class, 'quantity_adjustment_product_delete'])
+        ->name('quantity_adjustment_product_delete');
     });
 
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');
