@@ -513,7 +513,7 @@
                         <tbody>
                             <tr class="warning">
                                 @php
-                                    $g_total = $quotation_details->taxes_value + $quotation_details->shipping_charge - $quotation_details->order_discount;
+                                    $g_total = ($s_total + $quotation_details->taxes_value + $quotation_details->shipping_charge) - $quotation_details->order_discount;
                                 @endphp
                                 <td>Items
                                     @if (Session::has('cart_product_list'))

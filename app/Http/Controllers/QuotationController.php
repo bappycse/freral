@@ -52,8 +52,10 @@ class QuotationController extends Controller
         $total = $request->sub_total_amount + $taxes_value + $shipping;
         $order_discount = $request->order_discount;
         $grand_total = $total - $order_discount;
-
         $customer_id = $request->customer_id;
+
+        // $tax = TaxRate::find($request->taxes_id);
+        
         $customer = Customer::where('id', $customer_id)->first();
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 

@@ -815,7 +815,7 @@
         function grandTotal() {
             var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
             var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
-            // var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
+            var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
             var sub_total_amount = $('#sub_total_amount').val();
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
@@ -834,10 +834,11 @@
                 tax_rate = parseInt(tax);
             }
             // console.log(tax_rate);
-            var sale_amount = $("#sub_total_amount").val();
-            // console.log(sale_amount);
-            var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+            var sub_total_amount = $("#sub_total_amount").val();
+            // console.log(sub_total_amount);
+            var total_tax = Math.ceil((sub_total_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
+            $("#tax_value").val(total_tax);
             $("#tax_value").val(total_tax);
 
             var shipping_charge = $("#shipping_charge").val();
