@@ -65,8 +65,8 @@ class QuantityAdjustmentController extends Controller
             // 'adjustment_items' =>$adjustment_items 
 
         ];
-        $created_purchase = QuantityAdjustment::create($adjustment);
-        $created_purchase->adjustment_items()->createMany($adjustment_items);
+        $created_adjustment = QuantityAdjustment::create($adjustment);
+        $created_adjustment->adjustment_items()->createMany($adjustment_items);
 
         foreach ($adjustment_items as $item) {
             // return  $item['product_id'];
@@ -142,7 +142,7 @@ class QuantityAdjustmentController extends Controller
             if (!$cart_list) {
 
                 $cart_adjustment_list[] = array(
-                    "product_id" => $product_details->id,
+                    "product_id" => $product_details->product_id,
                     "sku" => $product_details->sku,
                     "name" => $product_details->name,
                     "action_type" => $action_type,
@@ -159,7 +159,7 @@ class QuantityAdjustmentController extends Controller
 
 
                         $cart_purchase_list_ar = array(
-                            "product_id" => $product_details->id,
+                            "product_id" => $product_details->product_id,
                             "sku" => $product_details->sku,
                             "action_type" => $action_type,
                             "name" => $product_details->name,
@@ -187,7 +187,7 @@ class QuantityAdjustmentController extends Controller
 
                 if ($product_has == 0) {
                     $cart_adjustment_list = array(
-                        "product_id" => $product_details->id,
+                        "product_id" => $product_details->product_id,
                         "name" => $product_details->name,
                         "sku" => $product_details->sku,
                         "action_type" => $action_type,

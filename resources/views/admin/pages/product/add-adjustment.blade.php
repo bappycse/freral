@@ -157,7 +157,7 @@
                                                                 $action_type = $cart_adjustment_list[$key]['action_type'];
                                                                 $quantity = $cart_adjustment_list[$key]['quantity'];
                                                                 $changble_quantity = $cart_adjustment_list[$key]['changble_quantity'];
-                                                                
+                                                                // $qty += $cart_adjustment_list[$key]['changble_quantity'];
                                                             @endphp
                                                             <tr>
                                                                 <th>{{ $product_sku }} - {{ $product_name }}
@@ -204,32 +204,17 @@
                                                     @endif
 
                                                 </tbody>
-                                                <tfoot>
-                                                    {{-- <tr id="tfoot" class="tfoot active">
-                                                        <th class="text-right">Total</th>
-                                                        <th class="text-center"><input type="hidden" name="total_price"
-                                                                value="{{ $pr }}"></th>
-                                                                
-                                                        <th></th>
+                                                {{-- <tfoot>
+                                                    <tr id="tfoot" class="tfoot active">
+                                                        <th class="text-right" colspan="3">Total</th>
                                                         <th>
-                                                            <strong id="total_purchase_qty"> {{ $qty }} </strong>
-                                                            <input type="hidden" id="purchase_total_qty" name="purchase_total_qty"
-                                                                value="{{ $qty }}">
-                                                        </th>
-                                                        <th class="text-right">
-                                                            <strong id="total_purchase_price"> {{ $pr }}
-                                                            </strong>
-                                                            <input type="hidden" id="purchase_total_amount"
-                                                                name="purchase_total_amount" value="{{ $pr }}">
-                                                        </th>
-                                                        <th class="text-center">
-                                                            <i class="fa fa-trash-o"
-                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                            <strong id="total_adjustment_qty"> {{ $qty }}
+                                                            </strong> --}}
+                                                            {{-- <input type="hidden" id="adjustment_total_qty"
+                                                                name="adjustment_total_qty" value="{{ $qty }}"> --}}
+                                                    {{-- </tr>
 
-                                                        </th>
-                                                    </tr> --}}
-
-                                                </tfoot>
+                                                </tfoot> --}}
                                             </table>
                                         </div>
                                     </div>
@@ -394,7 +379,8 @@
                         action_type: action_type,
                     },
                     success: function(result) {
-
+                        // $("#total_adjustment_qty").html(quantity);
+                        // $("#adjustment_total_qty").val(result.changble_quantity);
                     },
                     dataType: 'json',
                     maxResults: 10,
