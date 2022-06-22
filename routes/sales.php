@@ -71,4 +71,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('/change-order-status', [SaleController::class, 'change_order_status'])
         ->name('change.order_status');
+
+    Route::get('/sale/warehouse/{id}', [SaleController::class, 'getDataByWarehouse'])
+        ->name('sale.by_warehouse');
 });

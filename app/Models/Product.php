@@ -123,4 +123,5 @@ class Product extends Model
       ->orWhere('name', 'LIKE', "%$keyword%");
     });
   }
+  
 }

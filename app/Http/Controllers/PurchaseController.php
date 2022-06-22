@@ -29,27 +29,40 @@ class PurchaseController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 10;
-        $keyword = $request->keyword;
-        $warehouse_id = $request->warehouse_id;
-        $supplier_id = $request->supplier_id;
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        // $per_page = \Request::get('per_page') ?: 10;
+        // $keyword = $request->keyword;
+        // $warehouse_id = $request->warehouse_id;
+        // $supplier_id = $request->supplier_id;
+        $warehouses = Warehouse::all();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $purchases = Purchase::orderBy('id', 'DESC')
             ->with('supplier', 'warehouse')
-            ->WithFilters($keyword, $warehouse_id, $supplier_id)
-            ->paginate($per_page)
-            ->withQueryString();
+            // ->WithFilters($keyword, $warehouse_id, $supplier_id)
+            // ->paginate($per_page)
+            // ->withQueryString();
+            ->get();
 
         return view('admin.pages.purchases.index', compact(
             'purchases',
             'suppliers',
-            'warehouses',
-            'per_page',
-            'keyword',
-            'warehouse_id',
-            'supplier_id'
+            'warehouses'
+        ));
+    }
+    public function getDataByWarehouse($warehouse_id)
+    {
+        $warehouses = Warehouse::all();
+        $suppliers = Supplier::orderBy('name', 'ASC')->get();
+
+        $purchases = Purchase::orderBy('id', 'DESC')
+            ->with('supplier', 'warehouse')
+            ->where('warehouse_id',$warehouse_id)
+            ->get();
+
+        return view('admin.pages.purchases.index', compact(
+            'purchases',
+            'suppliers',
+            'warehouses'
         ));
     }
 
@@ -71,10 +84,12 @@ class PurchaseController extends Controller
 
     public function add_purchase_by_quotation(Request $request, $id)
     {
-        // $request->session()->forget('cart_purchase_list');
 
         if ($request->session()->has('cart_purchase_list')) {
             $request->session()->forget('cart_purchase_list');
+        }
+        if ($request->session()->has('purchase_warehouse_supplier')) {
+            $request->session()->forget('purchase_warehouse_supplier');
         }
 
         $billers = Auth::user();

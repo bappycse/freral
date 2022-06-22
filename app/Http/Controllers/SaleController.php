@@ -37,16 +37,26 @@ class SaleController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 10;
-        $keyword = $request->keyword;
+        
+        $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
-            ->WithSaleFilters($request->keyword)
-            ->paginate($per_page)
-            ->withQueryString();
-        return view('admin.pages.sales.index', compact('orders', 'per_page', 'keyword'));
+            ->get();
+        return view('admin.pages.sales.index', compact('orders','warehouses'));
+    }
+
+    public function getDataByWarehouse($warehouse_id)
+    {
+        $warehouses = Warehouse::all();
+        $orders = ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'customer' => function ($query) {
+                $query->with('customer_address');
+            }])
+            ->where('warehouse_id',$warehouse_id)
+            ->get();
+        return view('admin.pages.sales.index', compact('orders', 'warehouses'));
     }
 
     public function create()
@@ -697,7 +707,7 @@ class SaleController extends Controller
 
         ];
 
-        return $product_order;
+        // return $product_order;
 
         $productOrder = ProductOrder::find($id);
         $productOrder->update($product_order);
@@ -834,7 +844,7 @@ class SaleController extends Controller
     public function salesAdd()
     {
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
@@ -844,7 +854,7 @@ class SaleController extends Controller
     public function add_sale_by_quotation(Request $request, $id)
     {
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
@@ -856,6 +866,9 @@ class SaleController extends Controller
 
         if (Session::has('cart_product_list')) {
             $request->session()->forget('cart_product_list');
+        }
+        if (Session::has('order_warehouse_customer')) {
+            $request->session()->forget('order_warehouse_customer');
         }
 
         if ($quotation_details) {
