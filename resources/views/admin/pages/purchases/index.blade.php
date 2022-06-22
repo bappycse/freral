@@ -61,7 +61,7 @@
                             </li>
                             @foreach ($warehouses as $item)
                                 <li>
-                                    <a href="{{ route('admin.purchase.by_warehouse',$item->id) }}">
+                                    <a href="{{ route('admin.purchase.by_warehouse', $item->id) }}">
                                         <i class="fa fa-building">
                                         </i>{{ ucfirst($item->name) }}
                                     </a>
@@ -277,7 +277,8 @@
                                                             </a>
 
                                                         </li>
-                                                        @if ($purchase->paid != $purchase->total_amount)
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 3)
+                                                        @else
                                                             <li>
                                                                 <a
                                                                     href="{{ route('admin.purchase.edit', $purchase->id) }}">
@@ -306,7 +307,8 @@
                                                             </a>
                                                         </li>
 
-                                                        @if ($purchase->paid < $purchase->total_amount)
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 3)
+                                                        @else
                                                             <li>
                                                                 <a
                                                                     href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
@@ -316,7 +318,8 @@
                                                             </li>
                                                         @endif
 
-                                                        @if ($purchase->paid < 1)
+                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 2 || $purchase->status == 3)
+                                                        @else
                                                             <li>
                                                                 <a class="" href="#" class="po"
                                                                     title="<b>Delete Purchase</b>" rel="popover"
