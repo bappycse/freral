@@ -581,7 +581,7 @@ class ReturnController extends Controller
         if ($isOrdItem) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $isOrdItem->product_id)->where('product_prices.warehouse_id', $isOrdItem->warehouse_id)
-                ->where('product_prices.quantity', '>', 0)->first();
+                ->first();
         }
         // return  $product_details;
         if ($product_details) {

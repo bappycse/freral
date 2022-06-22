@@ -390,50 +390,18 @@
                     <div id="payment_buttons" class="row text-center padding10 no-print">
 
                         <div class="col-xs-6 text-center">
-                            <form action="" method="post">
-                                <input type="hidden" name="cmd" value="_xclick">
-                                <input type="hidden" name="business" value="mypaypal@paypal.com">
-                                <input type="hidden" name="item_name" value="SALE6010">
-                                <input type="hidden" name="item_number" value="6457">
-                                <input type="hidden" name="image_url" value="">
-                                <input type="hidden" name="amount" value="2389.4">
-                                <input type="hidden" name="no_shipping" value="1">
-                                <input type="hidden" name="no_note" value="1">
-                                <input type="hidden" name="currency_code" value="BDT">
-                                <input type="hidden" name="bn" value="FC-BuyNow">
-                                <input type="hidden" name="rm" value="2">
-                                <input type="hidden" name="return" value="">
-                                <input type="hidden" name="cancel_return" value="">
-                                <input type="hidden" name="notify_url"
-                                    value=">
-                                                                                                                                        <input type=" hidden"
-                                    name="custom" value="SALE6010__2389.4__0">
+                            {{-- <form action="" method="post">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Paypal</button>
-                            </form>
+                            </form> --}}
                         </div>
 
 
                         <div class="col-xs-6 text-center">
-                            <form action="" method="post">
-                                <input type="hidden" name="pay_to_email" value="testaccount2@moneybookers.com">
-                                <input type="hidden" name="status_url" value="">
-                                <input type="hidden" name="cancel_url" value="">
-                                <input type="hidden" name="return_url" value="">
-                                <input type="hidden" name="language" value="EN">
-                                <input type="hidden" name="ondemand_note" value="SALE6010">
-                                <input type="hidden" name="merchant_fields" value="item_name,item_number">
-                                <input type="hidden" name="item_name" value="SALE6010">
-                                <input type="hidden" name="item_number" value="6457">
-                                <input type="hidden" name="amount" value="2389.4">
-                                <input type="hidden" name="currency" value="BDT">
-                                <input type="hidden" name="detail1_description" value="SALE6010">
-                                <input type="hidden" name="detail1_text"
-                                    value="Payment for the sale invoice SALE6010: 2389.4000(+ fee: 0) = 2,389.40">
-                                <input type="hidden" name="logo_url" value="">
+                            {{-- <form action="" method="post">
                                 <button type="submit" name="submit" class="btn btn-primary btn-lg btn-block"><i
                                         class="fa fa-money"></i> Pay by Skrill</button>
-                            </form>
+                            </form> --}}
                         </div>
                         <div class="clearfix"></div>
                     </div>
@@ -478,12 +446,7 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title="" onclick="
-                                                                                    var result = confirm('Are you sure you want to delete this record?');
-                                                                                    if(result){
-                                                                                    event.preventDefault();
-                                                                                    document.getElementById('delete-form-{{ $order_detail->id }}').submit();
-                                                                                    }" data-html="true"
+                        <a href="#" class="tip btn btn-danger bpo" title="" onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $order_detail->id }}').submit(); }" data-html="true"
                             data-placement="top" data-original-title="<b>Delete Sale</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
