@@ -33,16 +33,9 @@ class SupplierController extends Controller
     {
         // return $request->all();
         $this->validate($request, [
-            'company' => 'required',
             'name' => 'required',
-            'vat' => 'required',
-            'gst' => 'required',
             'email' => 'required',
             'phone' => 'required',
-            'address' => 'required',
-            'city' => 'required',
-            'state' => 'required',
-            'postal' => 'required'
         ]);
         $supplierData = [
             'company' => $request->company,
@@ -61,7 +54,7 @@ class SupplierController extends Controller
         //return $supplierData;
 		Supplier::create($supplierData);
 
-        return redirect(route('admin.suppliers.index'))->with('success', 'Supplier Insert Successfully');
+        return redirect()->back()->with('success', 'Supplier Insert Successfully');
 
     }
 
@@ -83,10 +76,7 @@ class SupplierController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            // 'company' => 'required',
             'name' => 'required',
-            // 'vat' => 'required',
-            // 'gst' => 'required',
             'email' => 'required',
             'phone' => 'required'
         ]);
@@ -105,7 +95,7 @@ class SupplierController extends Controller
         ];
         Supplier::where('id', $id)->update($supplierData);
 
-        return redirect(route('admin.suppliers.index'))->with('info', 'Update Successfully');
+        return redirect()->back()->with('info', 'Update Successfully');
     }
 
     public function destroy($id)

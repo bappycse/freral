@@ -49,6 +49,31 @@
                             </li>
                         </ul>
                     </li>
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Warehouses">
+                            </i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="{{ route('admin.products.index') }}">
+                                    <i class="fa fa-building-o">
+                                    </i> All Warehouses
+                                </a>
+                            </li>
+                            <li class="divider">
+                            </li>
+                            @foreach ($warehouses as $item)
+                                <li>
+                                    <a href="{{ route('admin.product.by_warehouse',$item->id) }}">
+                                        <i class="fa fa-building">
+                                        </i>{{ ucfirst($item->name) }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -114,7 +139,7 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image}}"
+                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image }}"
                                                     data-toggle="lightbox">
                                                     @if ($product->productImages)
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
@@ -225,7 +250,8 @@
                                                         @endif
                                                     </li>
                                                     <li>
-                                                        <a class="" href="#" onclick="
+                                                        <a class="" href="#"
+                                                            onclick="
                                                                                     var result = confirm('Are you sure you want to delete this record?');
                                                                                     if(result){
                                                                                     event.preventDefault();
@@ -322,12 +348,13 @@
     }
 
     $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-
+        var table = $('#example').DataTable({
+            responsive: true
         });
+
+
+    });
+
+    
 </script>
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush
