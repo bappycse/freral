@@ -30,7 +30,7 @@ class PurchaseReturnController extends Controller
         $keyword = $request->keyword;
         $warehouse_id = $request->warehouse_id;
         $supplier_id = $request->supplier_id;
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
