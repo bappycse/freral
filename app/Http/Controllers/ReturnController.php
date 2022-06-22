@@ -27,7 +27,7 @@ class ReturnController extends Controller
     }
     public function index(Request $request)
     {
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
 
         $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
@@ -43,7 +43,7 @@ class ReturnController extends Controller
     public function getDataByWarehouse($warehouse_id)
     {
        
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
 
         $returns = ProductReturn::with('product_return_item', 'order', 'customer', 'warehouse', 'user')
@@ -66,7 +66,7 @@ class ReturnController extends Controller
 
         $billers = Auth::user();
 
-        // $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        // $warehouses = Warehouse::all();
         // $customers = Customer::orderBy('name', 'ASC')->get();
 
 
@@ -78,7 +78,7 @@ class ReturnController extends Controller
         // $request->session()->forget('return_product_order_data');
 
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();

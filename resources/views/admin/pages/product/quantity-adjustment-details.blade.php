@@ -48,7 +48,6 @@
                     <tr>
                         <th>No</th>
                         <th>Description</th>
-                        <th>Available Quantity</th>
                         <th>Type</th>
                         <th>Quantity</th>
                     </tr>
@@ -61,7 +60,6 @@
                         <td>{{ $loop->iteration }}</td>
                         <td style="vertical-align:middle;">
                             {{ $item->product->sku .'-'. $item->product->name }} </td>
-                        <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->variant }}</td>
                         <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->type }}</td>
                         <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->quantity }}</td>
                     </tr>
