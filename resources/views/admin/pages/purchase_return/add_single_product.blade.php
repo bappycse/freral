@@ -42,8 +42,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -107,7 +107,8 @@
                                                                 @foreach ($suppliers as $item)
                                                                     @if ($supplier_id == $item->id)
                                                                         <option value="{{ $supplier_id }}">
-                                                                            {{ $item->name }} - {{ $item->phone }}</option>
+                                                                            {{ $item->name }} - {{ $item->phone }}
+                                                                        </option>
                                                                     @endif
                                                                 @endforeach
                                                             @else
@@ -121,31 +122,17 @@
                                                             @endif
                                                         </select>
                                                         <div class="input-group-addon no-print"
-                                                            style="padding: 2px 8px; border-left: 0;">
-                                                            <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                            <a href="" id="add-customer" class="external"
-                                                                data-toggle="modal" data-target="#addSupllierModalForm"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                data-toggle="modal" data-target="#myModal" tabindex="-1">
+                                                                <i class="fa fa-eye" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i>
+                                                            </a>
                                                         </div>
                                                     </div> @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
-                                                    <small class="help-block" data-bv-validator="notEmpty"
-                                                        data-bv-for="customer" data-bv-result="NOT_VALIDATED"
-                                                        style="display: none;">Please enter/select a value</small>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
@@ -158,20 +145,23 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                                <input type="text" name="add_item" value=""
+                                                    onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -223,8 +213,8 @@
                                                             @endphp
                                                             <tr>
                                                                 <th onClick="productDetails({{ $product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $product_sku }} - {{ $product_name }}
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -235,8 +225,10 @@
                                                                         value="{{ $product_price }}">
                                                                 </th>
                                                                 <th>
-                                                                    <input type="number" id="net_price_{{ $product_id }}"
-                                                                        name="net_price[]" value="{{ $purchase_price }}"
+                                                                    <input type="number"
+                                                                        id="net_price_{{ $product_id }}"
+                                                                        name="net_price[]"
+                                                                        value="{{ $purchase_price }}"
                                                                         onKeyup="count_purchase_total({{ $product_id }})"
                                                                         onchange="count_purchase_total({{ $product_id }})"
                                                                         class="form-control">
@@ -249,8 +241,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
-                                                                <th class="text-right"
-                                                                    id="subTotal_{{ $product_id }}">
+                                                                <th class="text-right" id="subTotal_{{ $product_id }}">
                                                                     {{ $prchase_total_price }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $prchase_total_price }}">
@@ -571,4 +562,3 @@
         });
     </script>
 @endpush
-
