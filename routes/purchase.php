@@ -24,4 +24,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('add-purchase-by-quotation/{id}', [PurchaseController::class, 'add_purchase_by_quotation'])
     ->name('add_purchase_by_quotation');
 
+    Route::get('/purchase/warehouse/{id}', [PurchaseController::class, 'getDataByWarehouse'])
+    ->name('purchase.by_warehouse');
+
 });

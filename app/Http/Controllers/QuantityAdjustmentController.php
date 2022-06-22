@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Product;
+use App\Models\ProductPrice;
 use App\Models\QuantityAdjustment;
 use App\Models\Warehouse;
 
@@ -35,13 +36,13 @@ class QuantityAdjustmentController extends Controller
         $adjustments = Session::get('cart_adjustment_list');
         // return $products;
         $adjustment_items = [];
-        foreach ($adjustments as $adjustment) {
+        foreach ($adjustments as $item) {
             $adjustment_item = [
-                'product_id' => $adjustment['product_id'],
+                'product_id' => $item['product_id'],
                 'warehouse_id' => $request->warehouse_id,
                 'type' => $request->action_type,
-                'quantity' => intval($adjustment['changble_quantity']),
-                'product_quantity' => intval($adjustment['quantity']),
+                'quantity' => intval($item['changble_quantity']),
+                'product_quantity' => intval($item['quantity']),
                 'status' => 1,
             ];
             array_push($adjustment_items, $adjustment_item);
@@ -67,14 +68,19 @@ class QuantityAdjustmentController extends Controller
         $created_purchase = QuantityAdjustment::create($adjustment);
         $created_purchase->adjustment_items()->createMany($adjustment_items);
 
-        // foreach ($purchase_items as $item) {
-        //     // return  $item['product_id'];
-        //     ProductPrice::where('product_id', $item['product_id'])
-        //         ->where('warehouse_id', $item['warehouse_id'])
-        //         ->increment('quantity', $item['quantity']);
-
-        //     Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
-        // }
+        foreach ($adjustment_items as $item) {
+            // return  $item['product_id'];
+            if ($item['type'] == 'subtraction') {
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+            } else {
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->increment('quantity', $item['quantity']);
+            }
+            
+        }
 
 
         $request->session()->forget('cart_adjustment_list');
@@ -204,19 +210,61 @@ class QuantityAdjustmentController extends Controller
         }
     }
 
-    public function count_adjustment_quantity(Request $request)
+    public function adjustment_details_session_forget(Request $request)
     {
-        $cart_list = $request->session()->get('cart_adjustment_list');
-        foreach ($cart_list as $key => $value) {
-        $cart_purchase_list_ar = array(
-            "product_id" => $value['product_id'],
-            "sku" => $value['sku'],
-            "action_type" => $request->action_type,
-            "name" => $value['name'],
-            "quantity" => $value['quantity'],
-            "changble_quantity" => $$request->changble_quantity,
-        );
+        $request->session()->forget('adjustment_warehouse');
+        $request->session()->forget('cart_adjustment_list');
+
+        return redirect()->route('admin.quantity_adjustments.create')
+            ->with('info', 'Adjustment Reset Successfully!');
     }
-            $request->session()->put('cart_adjustment_list', $cart_purchase_list_ar);
+
+    // public function count_adjustment_quantity(Request $request)
+    // {
+    //     $cart_list = $request->session()->get('cart_adjustment_list');
+    //     foreach ($cart_list as $key => $value) {
+    //     $cart_purchase_list_ar = array(
+    //         "product_id" => $value['product_id'],
+    //         "sku" => $value['sku'],
+    //         "action_type" => $request->action_type,
+    //         "name" => $value['name'],
+    //         "quantity" => $value['quantity'],
+    //         "changble_quantity" => $$request->changble_quantity,
+    //     );
+    // }
+    //         $request->session()->put('cart_adjustment_list', $cart_purchase_list_ar);
+    // }
+
+    public function quantity_adjustment_product_delete(Request $request)
+    {
+        $product_id = $request->product_id;
+        $cart_list = $request->session()->get('cart_adjustment_list');
+        if (!$cart_list) {
+            $request->session()->forget('cart_adjustment_list');
+            return 0;
+        } else {
+            $quantity_adjustment_list_pp = Session::get('cart_adjustment_list');
+            foreach ($quantity_adjustment_list_pp as $key => $value) {
+
+                if ($value['product_id'] == $product_id) {
+                } else {
+
+                    $quantity_adjustment_list_ar = array(
+                        "product_id" => $value['product_id'],
+                        "sku" => $value['sku'],
+                        "name" => $value['name'],
+                        "quantity" => $value['quantity'],
+                        "changble_quantity" => $value['changble_quantity'],
+                        "action_type" => $value['action_type']
+                    );
+                    $cart_adjustment_list[] = $quantity_adjustment_list_ar;
+                }
+            }
+            $request->session()->forget('cart_adjustment_list');
+
+            $request->session()->put('cart_adjustment_list', $cart_adjustment_list);
+            return $cart_adjustment_list;
+            return response()->json($cart_adjustment_list);
+        }
     }
 }

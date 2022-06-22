@@ -43,15 +43,13 @@
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-building-o tip"
                                 data-placement="left" title="" data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href="#"><i class="fa fa-building-o"></i> All
+                            <li><a href="{{ route('admin.returns.index') }}"><i class="fa fa-building-o"></i> All
                                     Warehouses</a></li>
                             <li class="divider"></li>
-                            <li><a href="#"><i class="fa fa-building"></i>Azan
-                                    Wholesale</a></li>
-                            <li><a href="#"><i class="fa fa-building"></i>Eurasia Supplies</a></li>
-                            <li><a href="#"><i class="fa fa-building"></i>Shop
-                                    Eurasia Supplies</a></li>
-                            <li><a href="#"><i class="fa fa-building"></i>Eurasia SKS Shop</a></li>
+                            @foreach ($warehouses as $item)
+                            <li><a href="{{ route('admin.return.by_warehouse',$item->id) }}"><i class="fa fa-building">
+                            </i>{{ ucfirst($item->name) }}</a>
+                            @endforeach
                         </ul>
                     </li>
                 </ul>
@@ -137,11 +135,8 @@
                                             @foreach ($returns as $return)
                                                 <tr>
                                                     <td>
-                                                        @php
-                                                            $i = $returns->perPage() * ($returns->currentPage() - 1);
-                                                        @endphp
                                                         {{-- {{ $i }} --}}
-                                                        {{ $loop->iteration + $i }}
+                                                        {{ $loop->iteration }}
                                                     </td>
                                                     <td onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">

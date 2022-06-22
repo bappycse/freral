@@ -47,7 +47,8 @@ Route::get('get-return-order-item', [ReturnController::class, 'search_order_item
  Route::get('/single-product-return-session-destroy', [ReturnController::class, 'single_product_return_session_destroy'])
  ->name('single_product_return_session_destroy');
 
-
+ Route::get('/return/warehouse/{id}', [ReturnController::class, 'getDataByWarehouse'])
+ ->name('return.by_warehouse');
 
 
 

@@ -107,7 +107,7 @@
                                                                     @foreach ($customers as $item)
                                                                         @if ($customer_id == $item->id)
                                                                             <option value="{{ $customer_id }}">
-                                                                                {{ $item->name }}</option>
+                                                                                {{ $item->name }} - {{ $item->phone }}</option>
                                                                         @endif
                                                                     @endforeach
                                                                 @endforeach
@@ -116,7 +116,7 @@
                                                                 </option>
                                                                 @foreach ($customers as $item)
                                                                     <option value="{{ $item->id }}">
-                                                                        {{ $item->name }}
+                                                                        {{ $item->name }} - {{ $item->phone }}
                                                                     </option>
                                                                 @endforeach
                                                             @endif

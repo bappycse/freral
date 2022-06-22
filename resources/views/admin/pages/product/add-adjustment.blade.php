@@ -256,7 +256,7 @@
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
                                             id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.adjustment_details') }}"
+                                        <a href="{{ route('admin.adjustment_details_session_forget') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
@@ -327,7 +327,7 @@
                         warehouse_id: warehouse_id,
                     },
                     success: function(response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('ok');
                         } else {
@@ -376,10 +376,10 @@
             var quantity = parseInt($("#changble_quantity_" + id + "").val());
             var action_type = $("#action_type_" + id + " option:selected").val();
             // alert(avialable_quantity + ' avialable_quantity' + quantity +' quantity' + action_type);
-            
+
             if (action_type == 'subtraction' && quantity > avialable_quantity) {
-                    alert("Qunatity less than " + avialable_quantity + " ");
-                    $('#changble_quantity_' + id + '').val(avialable_quantity);
+                alert("Qunatity less than " + avialable_quantity + " ");
+                $('#changble_quantity_' + id + '').val(avialable_quantity);
             }
             quantity = parseInt($("#changble_quantity_" + id + "").val());
             setTimeout(() => {
@@ -403,54 +403,55 @@
 
             }, 1000);
         }
+
         function delete_adjustment_items(id) {
-            alert(id);
-            // $.ajax({
-            //     type: "get",
-            //     url: '{{ URL::route('admin.purchase_cart_product_delete') }}',
-            //     data: {
-            //         product_id: id,
-            //     },
-            //     success: function(response) {
-            //         $('.ui-sortable').html('');
-            //         var total_qty = 0;
-            //         var total_product_price = 0;
-            //         $.each(response, function(key, value) {
+            // alert(id);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
+                data: {
+                    product_id: id,
+                },
+                success: function(response) {
+                    // console.log(response);
+                    if (response == 0) {
+                        // alert('ok');
+                    } else {
+                        $('.ui-sortable').html('');
+                        $.each(response, function(key, value) {
+                            console.log(value);
+                            var quantity = value.quantity;
+                            $('.ui-sortable').prepend(` <tr>
+                        <th>${value.sku}-${value.name}
+                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}"
+                                    value="${value.product_id}">
+                            </th>
+                        <th>${value.quantity} <input type="hidden" name="quantity" 
+                            id="quantity_${value.product_id}" value="${value.quantity}"></th>
+                        <th>
+                            <select name="action_type" id="action_type_${value.product_id}" class="form-control" 
+                            onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})">
+                            <option value="addition">Addition</option>
+                            <option value="subtraction">Subtraction</option>
+                            </select>
+                        </th>
+                        <th><input type="number" name="changble_quantity" value="${value.changble_quantity}" min="0"  
+                            onkeyup="count_adjustment_quantity(${value.product_id},${value.warehouse_id})" 
+                            onchange="count_adjustment_quantity(${value.product_id},${value.warehouse_id})"
+                            id="changble_quantity_${value.product_id}" class="form-control" ></th>
+                        <th style="width: 30px !important; text-align: center;">
+                        <i class="fa fa-trash-o"
+                        style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_adjustment_items(${value.product_id})"></i>
+                        </th>
+                    </tr>`);
 
-            //             var sub_total = value.price * value.quantity;
-            //             $('.ui-sortable').prepend(`<tr>
-			// 				<th>${value.sku} - ${value.name}
-            //                     <input type="hidden" name="product_id" id="checkDuplicate_${value.product_id}" value="${value.product_id}">
-            //                 </th>
-			// 				<th class="text-center">${value.ave_cost_price}</th>
-			// 				<th>
-            //                     <input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.price}" class="form-control"
-            //                     onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
-            //                 </th>
-			// 				<th>
-            //                     <input type="number" name="quantity" value="${value.quantity}" min="0" id="quantity_${value.product_id}" class="form-control"
-            //                     onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
-            //                 </th>
-		
-			// 				<th id="subTotal_${value.product_id}">${sub_total}</th>
-			// 				<th style="width: 30px !important; text-align: center;">
-			// 					<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
-			// 				</th>
-            //             </tr>`);
-
-            //             total_qty = total_qty + value.quantity;
-            //             total_product_price = total_product_price + value.price;
-
-            //         });
-            //         $("#total_purchase_qty").html(total_qty);
-            //         $("#total_purchase_price").html(total_product_price);
-
-            //         get_cart_total_amount_quantity();
-            //     },
-            //     dataType: 'json',
-            //     maxResults: 10,
-            //     delay: 100
-            // });
+                        });
+                    }
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
         }
 
         function checkValue() {
@@ -466,4 +467,3 @@
         }
     </script>
 @endpush
-

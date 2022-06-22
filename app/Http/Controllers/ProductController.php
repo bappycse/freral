@@ -46,6 +46,7 @@ class ProductController extends Controller
 
         // $per_page = $request->per_page ?: 10;
         // $keyword = $request->keyword;
+        $warehouses = Warehouse::all();
         $products = Product::with([
             'brand',
             'categories',
@@ -59,9 +60,31 @@ class ProductController extends Controller
             ->orderBy('id', 'DESC')
             ->get();
         // ->withPath('products?keyword=' . $request->keyword);
-
         // return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
-        return view('admin.pages.product.index', compact('products'));
+        
+        return view('admin.pages.product.index', compact('products','warehouses'));
+    }
+    public function getDataByWarehouse($warehouse_id)
+    {
+        $result = ProductPrice::where('warehouse_id',$warehouse_id)
+       ->where('quantity', '>',0)
+       ->pluck('product_id')->toArray();
+        $warehouses = Warehouse::all();
+        $products = Product::with([
+            'brand',
+            'categories',
+            'unit',
+            'productImages',
+            'productPrices' => function ($query) {
+                $query->with('warehouse');
+            }
+        ])
+            ->where('product_type', 1)
+            ->whereIn('id', $result)
+            ->orderBy('id', 'DESC')
+            ->get();
+        
+        return view('admin.pages.product.index', compact('products','warehouses'));
     }
 
     public function create(Request $request)

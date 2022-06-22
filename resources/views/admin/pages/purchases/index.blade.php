@@ -30,10 +30,12 @@
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i class="fa fa-file-excel-o"></i> Export
+                            <li><a href="#" id="excel" data-action="export_excel"><i
+                                        class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i class="fa fa-file-excel-o"></i> Combine
+                            <li><a href="#" id="excel" data-action="export_excel"><i
+                                        class="fa fa-file-excel-o"></i> Combine
                                     to pdf </a>
                             </li>
                             <li class="divider"></li>
@@ -50,37 +52,22 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="">
+                                <a href="{{ route('admin.purchase.index') }}">
                                     <i class="fa fa-building-o">
                                     </i> All Warehouses
                                 </a>
                             </li>
                             <li class="divider">
                             </li>
-                            <li>
-                                <a href="">
-                                    <i class="fa fa-building">
-                                    </i>Azan Wholesale
-                                </a>
-                            </li>
-                            <li>
-                                <a href="">
-                                    <i class="fa fa-building">
-                                    </i>Eurasia Supplies
-                                </a>
-                            </li>
-                            <li>
-                                <a href="">
-                                    <i class="fa fa-building">
-                                    </i>Shop Eurasia Supplies
-                                </a>
-                            </li>
-                            <li>
-                                <a href="">
-                                    <i class="fa fa-building">
-                                    </i>Eurasia SKS Shop
-                                </a>
-                            </li>
+                            @foreach ($warehouses as $item)
+                                <li>
+                                    <a href="{{ route('admin.purchase.by_warehouse',$item->id) }}">
+                                        <i class="fa fa-building">
+                                        </i>{{ ucfirst($item->name) }}
+                                    </a>
+                                </li>
+                            @endforeach
+
                         </ul>
                     </li>
                 </ul>
@@ -141,7 +128,8 @@
                                 </th>
                             </table>
                         </form> --}}
-                        <table id="example" class="table table-bordered table-hover table-striped reports-table dataTable">
+                        <table id="example"
+                            class="table table-bordered table-hover table-striped reports-table dataTable">
                             <thead>
                                 <tr class="active" role="row">
                                     <th>SL</th>
@@ -201,8 +189,9 @@
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            <div class="text-center" class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-center" class="text-center"
+                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 @if ($purchase->status == 0)
                                                     <span class="row_status label label-danger">{{ 'Returned' }}</span>
                                                 @elseif($purchase->status == 1)
@@ -211,31 +200,36 @@
                                                     <span class="row_status label label-warning">
                                                         {{ 'Partial Returned' }}</span>
                                                 @elseif($purchase->status == 3)
-                                                    <span class="row_status label label-seccess">{{ 'Received' }}</span>
+                                                    <span
+                                                        class="row_status label label-seccess">{{ 'Received' }}</span>
                                                 @else
                                                 @endif
                                             </div>
                                         </td>
                                         <td class="">
-                                            <div class="text-right" class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-right" class="text-center"
+                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 <strong>{{ $purchase->total_amount }}</strong>
                                             </div>
                                         </td>
                                         <td class="">
-                                            <div class="text-right" class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
-                                                data-toggle="modal" data-target="#modalDetails"> <strong>{{ $purchase->paid }}</strong>
+                                            <div class="text-right" class="text-center"
+                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                                data-target="#modalDetails"> <strong>{{ $purchase->paid }}</strong>
                                             </div>
                                         </td>
                                         <td class="">
-                                            <div class="text-right" class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-right" class="text-center"
+                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
                                                 <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
                                             </div>
                                         </td>
                                         <td class="">
-                                            <div class="text-center" class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
-                                                data-toggle="modal" data-target="#modalDetails">
+                                            <div class="text-center" class="text-center"
+                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                                data-target="#modalDetails">
 
                                                 @if ($purchase->payment_status == 1)
                                                     <span
@@ -267,14 +261,16 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="" onClick="paymentDetails({{ $purchase->id }})"
+                                                            <a href=""
+                                                                onClick="paymentDetails({{ $purchase->id }})"
                                                                 data-toggle="modal" data-target="#payment">
                                                                 <i class="fa fa-money">
                                                                 </i> View Payments
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                            <a href="" data-toggle="modal"
+                                                                data-target="#addPaymentForm"
                                                                 onClick="addPayment({{ $purchase->id }})">
                                                                 <i class="fa fa-money">
                                                                 </i> Add Payment
@@ -314,7 +310,8 @@
                                                             <li>
                                                                 <a
                                                                     href="{{ route('admin.purchase-return.add.byId', $purchase->id) }}">
-                                                                    <i class="fa fa-angle-double-left"> </i> Return Purchase
+                                                                    <i class="fa fa-angle-double-left"> </i> Return
+                                                                    Purchase
                                                                 </a>
                                                             </li>
                                                         @endif
@@ -326,7 +323,8 @@
                                                                     onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase->id }}').submit(); }">
                                                                     <i class="fa fa-trash-o"></i> Delete Purchase
                                                                 </a>
-                                                                <form method="POST" id="delete-form-{{ $purchase->id }}"
+                                                                <form method="POST"
+                                                                    id="delete-form-{{ $purchase->id }}"
                                                                     action="{{ route('admin.purchase.destroy', [$purchase->id]) }}">
                                                                     {{ csrf_field() }}
                                                                     <input type="hidden" name="_method" value="DELETE">
@@ -369,8 +367,8 @@
                             <div class="col-sm-6">
                                 <div class="form-group has-feedback">
                                     <label for="date">Date *</label>
-                                    <input type="date" name="date" value="{{ date('Y-m-d') }}" class="form-control"
-                                        id="date">
+                                    <input type="date" name="date" value="{{ date('Y-m-d') }}"
+                                        class="form-control" id="date">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -392,12 +390,18 @@
                                                 <div class="form-group has-feedback">
                                                     <label for="amount">Amount *</label>
                                                     <input name="amount" type="number" id="amount" value=""
-                                                        class="form-control" onClick="amount_null()" onkeyup="maxValue()">
-                                                    <input type="hidden" id="old_due_amount" name="old_due_amount" value="">
-                                                    <input type="hidden" id="paid_amount" name="paid_amount" value="">
-                                                    <input type="hidden" id="total_amount" name="total_amount" value="">
-                                                    <input type="hidden" id="supplierId" name="supplier_id" value="">
-                                                    <input type="hidden" id="pId" name="purchase_id" value="">
+                                                        class="form-control" onClick="amount_null()"
+                                                        onkeyup="maxValue()">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount"
+                                                        value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount"
+                                                        value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount"
+                                                        value="">
+                                                    <input type="hidden" id="supplierId" name="supplier_id"
+                                                        value="">
+                                                    <input type="hidden" id="pId" name="purchase_id"
+                                                        value="">
                                                 </div>
                                             </div>
                                         </div>
@@ -431,8 +435,9 @@
                             <span class="file-input file-input-new">
                                 <div class="input-group ">
                                     <div class="input-group-btn">
-                                        <input id="attachment" type="file" data-browse-label="Browse ..." name="userfile"
-                                            data-show-upload="false" data-show-preview="false" class="form-control file">
+                                        <input id="attachment" type="file" data-browse-label="Browse ..."
+                                            name="userfile" data-show-upload="false" data-show-preview="false"
+                                            class="form-control file">
                                     </div>
                                 </div>
                             </span>
@@ -468,7 +473,8 @@
     {{-- End Purcchase Details --}}
 
     {{-- Start Payment Details --}}
-    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">

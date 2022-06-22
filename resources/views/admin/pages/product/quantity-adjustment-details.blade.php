@@ -48,7 +48,7 @@
                     <tr>
                         <th>No</th>
                         <th>Description</th>
-                        <th>Variant</th>
+                        <th>Available Quantity</th>
                         <th>Type</th>
                         <th>Quantity</th>
                     </tr>

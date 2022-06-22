@@ -113,7 +113,7 @@
                                                     @foreach ($suppliers as $item)
                                                         @if ($supplier_id == $item->id)
                                                             <option value="{{ $supplier_id }}">
-                                                                {{ $item->name }}</option>
+                                                                {{ $item->name }} - {{ $item->phone }}</option>
                                                         @endif
                                                     @endforeach
                                                 @endforeach
