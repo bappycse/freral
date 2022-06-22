@@ -180,7 +180,7 @@
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
-                                                        <select name="customer_id" id="customer_id"
+                                                        <select name="customer_id" id="customer_id" onchange="getCustomer();"
                                                             class="form-control select">
                                                             @if (Session::has('quotation_warehouse_customer_supplier'))
                                                                 @foreach (Session::get('quotation_warehouse_customer_supplier') as $key => $value)
@@ -204,30 +204,28 @@
                                                                 @endforeach
                                                             @endif
                                                         </select>
-                                                        <div class="input-group-addon no-print"
-                                                            style="padding: 2px 8px; border-left: 0;">
-                                                            <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1">
+                                                        <input type="hidden" id="getCustomerId" value="">
+                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
+                                                            <a href="" id="add-customer" class="external"
+                                                                data-toggle="modal" data-target="#modalCustomerEdit"
+                                                                tabindex="-1">
                                                                 <i class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i>
+                                                                    style="font-size: 1.2em;">
+                                                                </i>
                                                             </a>
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal"
-                                                                tabindex="-1">
-                                                                <i class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i>
-                                                            </a>
+                                                            <a href="#" onClick="" class="external"
+                                                                data-toggle="modal" data-target="#customerModalView"
+                                                                tabindex="-1"> <i class="fa fa-eye" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1">
-                                                                <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i>
-                                                            </a>
+                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
+                                                                    style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -486,6 +484,126 @@
             </div>
         </div>
     </div>
+    {{-- Start Insert Modal --}}
+    <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body mx-6">
+                <p>Please update the information below. The field labels marked with * are required input
+                    fields.</p>
+            </div>
+            <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+
+                <div class="modal-body mx-3 ">
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="">Company</label>
+                        <input type="text" id="" name="" class="form-control validate">
+                    </div>
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="name">Name</label>
+                        <input type="text" name="name" id="name" class="form-control validate" required>
+                    </div>
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                        <input type="email" name="email" id="email" class="form-control validate">
+                    </div>
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                        <input type="text" name="phone" id="phone" class="form-control validate" required>
+                    </div>
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="password">Password</label>
+                        <input type="password" name="password" id="password" class="form-control validate"
+                            value="">
+                    </div>
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="address">Address</label>
+                        <input type="text" name="address" id="address" Class="form-control validate" required>
+                    </div>
+
+                    <div class="md-form mb-4">
+                        <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                        <input type="text" name="" class="form-control validate">
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary">Add Customer</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{{-- End Insert Modal --}}
+
+{{-- Start Edit Modal --}}
+<div class="modal fade" id="modalCustomerEdit">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body mx-6">
+                <p>Please update the information below. The field labels marked with * are required input
+                    fields.</p>
+            </div>
+
+            {{-- Start Update Modal --}}
+            <div id="UpdateCustomerFormModal"> </div>
+
+            {{-- End Update Modal --}}
+
+        </div>
+    </div>
+</div>
+{{-- End Insert Modal --}}
+
+{{-- Start Show Modal --}}
+<div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                    style="margin-right:15px;" onclick="window.print();">
+                    <i class="fa fa-print"></i> Print </button>
+                <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
+            </div>
+            <div class="modal-body">
+
+                <span id="customer_details_content"></span>
+
+
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- End Show Modal --}}
+@include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
@@ -903,6 +1021,152 @@
 
         function paid_null() {
             document.getElementById("paid").value = "";
+        }
+
+        function getCustomer() {
+            var customerId = $("#customer_id").children("option:selected").val();
+            // alert(customerId);
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#UpdateCustomerFormModal").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#customer_details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function getDistrict() {
+            var division_id = $('#divison_id').val();
+            // console.log(division_id); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getDistrict') }}",
+                data: {
+                    division_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.districts);
+                    var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
+                        <option value="">Selecet District</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#dist').hide();
+                    $('#district').html(ht);
+
+                }
+            });
+        }
+
+        function getArea() {
+            var district_id = $('#district_id').val();
+            console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" >`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar').hide();
+                    $('#area').html(ht);
+
+                }
+            });
+        }
+
+        function getDistrictModal() {
+            var division_id = $('#divison_id_modal').val();
+            // console.log(division_id_modal); 
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getDistrict') }}",
+                data: {
+                    division_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.districts);
+                    var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
+                        <option value="">Selecet District</option>`;
+                    $.each(response.districts, function(key, value) {
+                        ht += `<option value="${value.id}">${value.district_name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#dist_modal').hide();
+                    $('#district_modal').html(ht);
+
+                }
+            });
+        }
+
+        function getAreaModal() {
+            var district_id = $('#district_id_modal').val();
+            console.log(district_id_modal);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" >
+                    <option value="">Selecet District</option>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar_modal').hide();
+                    $('#area_modal').html(ht);
+
+                }
+            });
         }
         // barcode scanner double enter preventDefault
         $(":input").keypress(function(event) {

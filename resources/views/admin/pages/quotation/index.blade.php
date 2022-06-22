@@ -75,28 +75,36 @@
                             <tbody>
                                 @forelse ($quotes as $quote)
                                     <tr>
-                                        <td>
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $quote->quotation_date }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $quote->reference_no }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $quote->biller->name }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $quote->customer ? $quote->customer->name : '' }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $quote->supplier ? $quote->supplier->name : '' }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ ucfirst($quote->warehouse->name) }}
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @if ($quote->order_status == 1)
                                                 <span class="row_status label label-info">{{ 'Pending' }}</span>
                                             @elseif($quote->order_status == 2)
@@ -110,7 +118,7 @@
                                                         data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href=""><i class="fa fa-file-text-o"></i> Quotation
+                                                            <a href="{{ route('admin.quotations.show',$quote->id) }}"><i class="fa fa-file-text-o"></i> Quotation
                                                                 Details</a>
                                                         </li>
                                                         <li>
@@ -167,9 +175,41 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+
+                <span id="quotation_details_content"></span>
+
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
     <script>
+        function quotationDetails(id) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.quotation.modal.view') }}',
+                    type: 'GET',
+                    data: {
+                        quotation_id: id
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#quotation_details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

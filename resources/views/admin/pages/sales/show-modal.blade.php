@@ -289,42 +289,46 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title=""
-                    data-original-title="Email">
+                <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
+                    title="" data-original-title="Email">
                     <i class="fa fa-envelope-o"></i>
                     <span class="hidden-sm hidden-xs">Email</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.sales.generatePDF', $result->id) }}" class="tip btn btn-primary" title=""
-                    data-original-title="Download as PDF">
+                <a href="{{ route('admin.sales.generatePDF', $result->id) }}" class="tip btn btn-primary"
+                    title="" data-original-title="Download as PDF">
                     <i class="fa fa-download"></i>
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            <div class="btn-group">
-                <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
-                    data-original-title="Edit">
-                    <i class="fa fa-edit"></i>
-                    <span class="hidden-sm hidden-xs">Edit</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title="" onclick="
-                var result = confirm('Are you sure you want to delete this record?');
-                if(result){
-                event.preventDefault();
-                document.getElementById('delete-form-{{ $result->id }}').submit();
-                }" data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
-                    <i class="fa fa-trash-o"></i>
-                    <span class="hidden-sm hidden-xs">Delete</span>
-                </a>
-                <form method="POST" id="delete-form-{{ $result->id }}"
-                    action="{{ route('admin.sales.destroy', [$result->id]) }}">
-                    {{ csrf_field() }}
-                    <input type="hidden" name="_method" value="DELETE">
-                </form>
-            </div>
+            @if ($result->order_status == 0 || $result->order_status == 4 || $result->order_status == 5 || $result->order_status == 6)
+            @else
+                <div class="btn-group">
+                    <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit"
+                        title="" data-original-title="Edit">
+                        <i class="fa fa-edit"></i>
+                        <span class="hidden-sm hidden-xs">Edit</span>
+                    </a>
+                </div>
+            @endif
+
+            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->order_status == 4 || $result->order_status == 5 || $result->order_status == 6)
+            @else
+                <div class="btn-group">
+                    <a href="#" class="tip btn btn-danger bpo" title=""
+                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }"
+                        data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
+                        <i class="fa fa-trash-o"></i>
+                        <span class="hidden-sm hidden-xs">Delete</span>
+                    </a>
+                    <form method="POST" id="delete-form-{{ $result->id }}"
+                        action="{{ route('admin.sales.destroy', [$result->id]) }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
 

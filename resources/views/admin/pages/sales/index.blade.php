@@ -266,7 +266,7 @@
                                                             <a href="{{ route('admin.sales.view', $item->id) }}"><i
                                                                     class="fa fa-file-text-o"></i> Sale Details</a>
                                                         </li>
-                                                        @if ($item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->order_status == 0 ||$item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
                                                         @else
                                                             <li><a href="{{ route('admin.sales.edit', $item->id) }}"
                                                                     class="sledit"> <i class="fa fa-edit"></i>Edit
@@ -629,7 +629,7 @@
 
                     })
                     .done(function(data) {
-                        // window.location.reload();
+                        window.location.reload();
                         // console.log(data);
 
                     })
@@ -647,5 +647,4 @@
 
         });
     </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

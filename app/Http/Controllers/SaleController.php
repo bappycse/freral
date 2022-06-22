@@ -38,7 +38,7 @@ class SaleController extends Controller
     public function index(Request $request)
     {
         
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'customer' => function ($query) {
                 $query->with('customer_address');
@@ -49,7 +49,7 @@ class SaleController extends Controller
 
     public function getDataByWarehouse($warehouse_id)
     {
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'customer' => function ($query) {
                 $query->with('customer_address');
@@ -844,7 +844,7 @@ class SaleController extends Controller
     public function salesAdd()
     {
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
@@ -854,7 +854,7 @@ class SaleController extends Controller
     public function add_sale_by_quotation(Request $request, $id)
     {
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
@@ -1021,11 +1021,9 @@ class SaleController extends Controller
 
     public function sale_return(Request $request, $id)
     {
-
         // $request->session()->forget('product_order_data');
 
         $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->find($id);
-
 
         foreach ($order_details->order_items as $item) {
 

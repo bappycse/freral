@@ -99,22 +99,21 @@
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 8px; border-left: 0;">
                                                             <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                class="external" tabindex="-1"> <i class="fa fa-pencil"
+                                                                    id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
+                                                                data-toggle="modal" data-target="#myModal" tabindex="-1">
+                                                                <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#addSupllierModalForm"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                tabindex="-1"> <i class="fa fa-plus-circle"
+                                                                    id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div> @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -134,20 +133,23 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                                <input type="text" name="add_item" value=""
+                                                    onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -197,46 +199,51 @@
                                                                 $qty += $cart_purchase_list[$key]['quantity'];
                                                                 
                                                             @endphp
-                                                            <tr>
-                                                                <th onClick="productDetails({{ $product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
-                                                                    {{ $product_sku }} - {{ $product_name }}
-                                                                    <input id="checkDuplicate_{{ $product_id }}"
-                                                                        type="hidden" value="{{ $product_id }}"
-                                                                        name="product_id[]">
-                                                                </th>
-                                                                <th class="text-center">
-                                                                    {{ $product_price }}
-                                                                    <input type="hidden" name="unit_price[]"
-                                                                        value="{{ $product_price }}">
-                                                                </th>
-                                                                <th>
-                                                                    <input type="number" id="net_price_{{ $product_id }}"
-                                                                        name="net_price[]" value="{{ $purchase_price }}"
-                                                                        onKeyup="count_purchase_total({{ $product_id }})"
-                                                                        onchange="count_purchase_total({{ $product_id }})"
-                                                                        class="form-control">
-                                                                </th>
-                                                                <th>
-                                                                    <input type="number" name="quantity"
-                                                                        value="{{ $quantity }}" min="0"
-                                                                        onKeyup="count_purchase_total({{ $product_id }})"
-                                                                        onchange="count_purchase_total({{ $product_id }})"
-                                                                        id="quantity_{{ $product_id }}"
-                                                                        class="form-control">
-                                                                </th>
-                                                                <th id="subTotal_{{ $product_id }}"
-                                                                    class="text-right">
-                                                                    {{ $prchase_total_price }}
-                                                                    <input type="hidden" name="sub_total"
-                                                                        value="{{ $prchase_total_price }}">
-                                                                </th>
-                                                                <th style="width: 30px !important; text-align: center;">
-                                                                    <i class="fa fa-trash-o"
-                                                                        onclick="delete_purech_items({{ $product_id }},{{ $purchase_item_id }})"
-                                                                        style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                                </th>
-                                                            </tr>
+                                                            @if ($quantity > 0)
+                                                                <tr>
+                                                                    <th onClick="productDetails({{ $product_id }})"
+                                                                        data-toggle="modal" data-target="#modalDetails">
+                                                                        {{ $product_sku }} - {{ $product_name }}
+                                                                        <input id="checkDuplicate_{{ $product_id }}"
+                                                                            type="hidden" value="{{ $product_id }}"
+                                                                            name="product_id[]">
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        {{ $product_price }}
+                                                                        <input type="hidden" name="unit_price[]"
+                                                                            value="{{ $product_price }}">
+                                                                    </th>
+                                                                    <th>
+                                                                        <input type="number"
+                                                                            id="net_price_{{ $product_id }}"
+                                                                            name="net_price[]"
+                                                                            value="{{ $purchase_price }}"
+                                                                            onKeyup="count_purchase_total({{ $product_id }})"
+                                                                            onchange="count_purchase_total({{ $product_id }})"
+                                                                            class="form-control">
+                                                                    </th>
+                                                                    <th>
+                                                                        <input type="number" name="quantity"
+                                                                            value="{{ $quantity }}" min="0"
+                                                                            onKeyup="count_purchase_total({{ $product_id }})"
+                                                                            onchange="count_purchase_total({{ $product_id }})"
+                                                                            id="quantity_{{ $product_id }}"
+                                                                            class="form-control">
+                                                                    </th>
+                                                                    <th id="subTotal_{{ $product_id }}"
+                                                                        class="text-right">
+                                                                        {{ $prchase_total_price }}
+                                                                        <input type="hidden" name="sub_total"
+                                                                            value="{{ $prchase_total_price }}">
+                                                                    </th>
+                                                                    <th
+                                                                        style="width: 30px !important; text-align: center;">
+                                                                        <i class="fa fa-trash-o"
+                                                                            onclick="delete_purech_items({{ $product_id }},{{ $purchase_item_id }})"
+                                                                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                                                    </th>
+                                                                </tr>
+                                                            @endif
                                                         @endforeach
                                                     @else
                                                     @endif
@@ -277,11 +284,14 @@
                                         <label for="status">Purchase Status</label>
 
                                         <select name="status" required="required" class="form-control input-tip select">
-                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>
+                                            <option value="3"
+                                                {{ $product_details->status == 3 ? 'selected' : '' }}>
                                                 Completed</option>
-                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>
+                                            <option value="1"
+                                                {{ $product_details->status == 1 ? 'selected' : '' }}>
                                                 Pending</option>
-                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>
+                                            <option value="2"
+                                                {{ $product_details->status == 2 ? 'selected' : '' }}>
                                                 Partial Returned</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
@@ -328,8 +338,9 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="{{ $product_details->paid }}"
-                                            class="form-control" onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid"
+                                            value="{{ $product_details->paid }}" class="form-control"
+                                            onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
@@ -351,8 +362,8 @@
                                 </div>
                                 <div class="clearfix"></div>
 
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
@@ -432,81 +443,91 @@
         </div>
         {{-- Start Insert Modal --}}
         <div class="modal fade" id="addSupllierModalForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add SUpplier</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.
-                    </p>
-                </div>
-                <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="company">Company</label>
-                                    <input type="text" id="company" name="company" class="form-control validate"
-                                        required>
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Add SUpplier</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-6">
+                        <p>Please update the information below. The field labels marked with * are required input fields.
+                        </p>
+                    </div>
+                    <form action="{{ route('admin.suppliers.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="company">Company</label>
+                                        <input type="text" id="company" name="company"
+                                            class="form-control validate" required>
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="name">Name</label>
+                                        <input type="text" name="name" id="name"
+                                            class="form-control validate" required>
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
+                                        <input type="text" name="vat" id="vat"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="gst">GST Number</label>
+                                        <input type="text" name="gst" id="gst"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="email">Email</label>
+                                        <input type="email" name="email" id="email"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                        <input type="text" name="phone" id="phone"
+                                            class="form-control validate">
+                                    </div>
                                 </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
-                                    <input type="text" name="vat" id="vat" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="gst">GST Number</label>
-                                    <input type="text" name="gst" id="gst" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="email">Email</label>
-                                    <input type="email" name="email" id="email" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Addres</label>
-                                    <input type="text" name="address" id="address" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="city">City</label>
-                                    <input type="text" name="city" id="city" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="state">State</label>
-                                    <input type="text" name="state" id="state" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
-                                    <input type="text" name="postal" id="postal" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="country">Country</label>
-                                    <input type="text" name="country" id="country" class="form-control validate">
+                                <div class="col-md-6">
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="address">Addres</label>
+                                        <input type="text" name="address" id="address"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="city">City</label>
+                                        <input type="text" name="city" id="city"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="state">State</label>
+                                        <input type="text" name="state" id="state"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
+                                        <input type="text" name="postal" id="postal"
+                                            class="form-control validate">
+                                    </div>
+                                    <div class="md-form mb-4">
+                                        <label data-error="wrong" data-success="right" for="country">Country</label>
+                                        <input type="text" name="country" id="country"
+                                            class="form-control validate">
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="modal-footer ">
-                        <button class="btn btn-primary">Add Supplier</button>
-                    </div>
-                </form>
+                        <div class="modal-footer ">
+                            <button class="btn btn-primary">Add Supplier</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
         {{-- End Insert Modal --}}
     </div>
     @include('admin.pages.product.product_details_modal');
@@ -785,4 +806,3 @@
         });
     </script>
 @endpush
-

@@ -30,7 +30,7 @@ class PurchaseReturnController extends Controller
         $keyword = $request->keyword;
         $warehouse_id = $request->warehouse_id;
         $supplier_id = $request->supplier_id;
-        $warehouses = Warehouse::orderBy('name', 'ASC')->get();
+        $warehouses = Warehouse::all();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $returns_purchases = PurchaseReturn::with('purchase_return_item', 'order', 'supplier', 'warehouse', 'user')
@@ -225,18 +225,18 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
+                // $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
 
-                if ($prs->total_qty == $purchase_return['total_qty']) {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 0));
-                } elseif ($prs->total_qty > $purchase_return['total_qty']) {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 2));
-                } else {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 1));
-                }
+                // if ($prs->total_qty == $purchase_return['total_qty']) {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 0));
+                // } elseif ($prs->total_qty > $purchase_return['total_qty']) {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 2));
+                // } else {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 1));
+                // }
 
                 Purchase::where('id', $purchase_return['purchase_id'])
                     ->decrement('total_qty', $purchase_return['total_qty']);
