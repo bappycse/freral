@@ -5,26 +5,26 @@
     <div class="modal-body">
         <div class="row">
             <div class="col-md-6">
-
-                <div class="md-form mb-4">
-                    <label for="company">Company</label>
-                    <input type="text" id="edit_company" value="{{ $customer->company }}" name="edit_company"
-                        class="form-control validate">
-                </div>
                 <div class="md-form mb-4">
                     <label for="name">Name</label>
                     <input type="text" name="edit_name" id="edit_name" value="{{ $customer->name }}"
                         class="form-control validate" required>
                 </div>
                 <div class="md-form mb-4">
-                    <label for="email">Email</label>
-                    <input type="email" name="edit_email" id="edit_email" value="{{ $customer->email }}"
+                    <label for="email_">Email</label>
+                    <input type="email" name="edit_email" id="edit_email_" value="{{ $customer->email }}"
                         class="form-control validate">
+                        <span id="email_error_"></span>
                 </div>
                 <div class="md-form mb-4">
                     <label for="phone">Phone</label>
                     <input type="text" name="edit_phone" id="edit_phone" value="{{ $customer->phone }}"
                         class="form-control validate" required>
+                </div>
+                <div class="md-form mb-4">
+                    <label for="edit_password">Password</label>
+                    <input type="password" name="edit_password" id="edit_password" class="form-control validate"
+                        value="" placeholder="Password">
                 </div>
 
             </div>
@@ -55,7 +55,7 @@
                 <div class="md-form mb-4">
                     <label for="state">Area</label>
                     <span id="ar_modal">
-                        <select class="form-control">
+                        <select class="form-control" name="edit_area_id">
                             <option
                                 value="{{ $customer->customer_address ? $customer->customer_address->area_id : '' }}">
                                 {{ $customer->customer_address ? $customer->customer_address->area->name : '' }}
@@ -67,7 +67,7 @@
 
                 <div class="md-form mb-4">
                     <label for="zip">Postal Code</label>
-                    <input type="text" name="zip" class="form-control"
+                    <input type="text" name="edit_zip" class="form-control"
                         value="{{ $customer->customer_address ? $customer->customer_address->zip : '' }}">
                 </div>
             </div>

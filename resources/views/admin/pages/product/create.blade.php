@@ -770,7 +770,7 @@
                     console.log(res);
                     if (res == 0) {
                         $("#slug").val(Text);
-
+                        $("#name_error").html(' ');
                     } else {
                         $("#slug").val(Text);
                         $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
