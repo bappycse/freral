@@ -309,8 +309,8 @@
                                         <label for="status">Purchase Status</label>
 
                                         <select name="status" required="required" class="form-control">
-                                            <option value="1">Pending</option>
                                             <option value="3">Completed</option>
+                                            <option value="1">Pending</option>
                                         </select>
 
                                     </div>
