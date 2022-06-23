@@ -48,21 +48,32 @@
                     <tr>
                         <th>No</th>
                         <th>Description</th>
+                        <th>Available Quantity</th>
                         <th>Type</th>
-                        <th>Quantity</th>
+                        <th>Changble Quantity</th>
                     </tr>
 
                 </thead>
 
                 <tbody>
                     @forelse ($result->adjustment_items as $item)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td style="vertical-align:middle;">
-                            {{ $item->product->sku .'-'. $item->product->name }} </td>
-                        <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->type }}</td>
-                        <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->quantity }}</td>
-                    </tr>
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td style="vertical-align:middle;">
+                                {{ $item->product->sku . '-' . $item->product->name }} </td>
+                                <td>
+                                    @php
+                                        $product_quantity = \App\Models\ProductPrice::where('product_id', $item->product_id)
+                                            ->where('warehouse_id', $item->warehouse_id)
+                                            ->pluck('quantity')
+                                            ->first();
+                                    @endphp
+                                    {{ $product_quantity }}
+                                </td>
+                            <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->type }}</td>
+                            <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->quantity }}
+                            </td>
+                        </tr>
                     @empty
                         <tr>
                             <td>No Product Fund!!!</td>

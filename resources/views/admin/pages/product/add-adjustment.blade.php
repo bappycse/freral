@@ -360,7 +360,7 @@
             var avialable_quantity = parseInt($("#quantity_" + id + "").val());
             var quantity = parseInt($("#changble_quantity_" + id + "").val());
             var action_type = $("#action_type_" + id + " option:selected").val();
-            // alert(avialable_quantity + ' avialable_quantity' + quantity +' quantity' + action_type);
+            // alert("opss " + action_type);
 
             if (action_type == 'subtraction' && quantity > avialable_quantity) {
                 alert("Qunatity less than " + avialable_quantity + " ");
