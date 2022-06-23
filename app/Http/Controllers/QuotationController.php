@@ -142,7 +142,17 @@ class QuotationController extends Controller
 
     public function show($id)
     {
-        //
+        $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
+        ->find($id);
+        return view('admin.pages.quotation.details',compact('quotation_details'));
+    }
+
+    public function showModal(Request $request)
+    {
+        $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
+        ->find($request->quotation_id);
+        $view = view('admin.pages.quotation.details_modal_body',compact('quotation_details'))->render();
+        return response()->json(['html' => $view]);
     }
 
     public function edit(Request $request, $id)

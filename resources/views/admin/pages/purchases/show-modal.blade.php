@@ -219,21 +219,25 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="{{ route('admin.purchase.generatePDF', $result->id) }}" class="tip btn btn-primary" title=""
-                    data-original-title="Download as PDF">
+                <a href="{{ route('admin.purchase.generatePDF', $result->id) }}" class="tip btn btn-primary"
+                    title="" data-original-title="Download as PDF">
                     <i class="fa fa-download"></i>
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
+            @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 3)
+            @else
+                <div class="btn-group">
+                    <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit"
+                        title="" data-original-title="Edit">
+                        <i class="fa fa-edit"></i>
+                        <span class="hidden-sm hidden-xs">Edit</span>
+                    </a>
+                </div>
+            @endif
 
-            <div class="btn-group">
-                <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit" title=""
-                    data-original-title="Edit">
-                    <i class="fa fa-edit"></i>
-                    <span class="hidden-sm hidden-xs">Edit</span>
-                </a>
-            </div>
-            @if ($result->status == 1)
+            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 2 || $result->status == 3)
+            @else
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
                         onclick="var result = confirm('Are you sure you want to delete this record?');if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $result->id }}').submit(); }">

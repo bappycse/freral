@@ -84,15 +84,11 @@
                             <tfoot class="dtFilter">
                             </tfoot>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                @forelse ($orders as $item)
+                                @foreach ($orders as $item)
                                 @if($item->product_order)
                                     <tr>
                                         <td>
-                                            @php
-                                                $i = $orders->perPage() * ($orders->currentPage() - 1);
-                                            @endphp
-                                            {{-- {{ $i }} --}}
-                                            {{ $loop->iteration + $i }}
+                                            {{ $loop->iteration }}
                                         </td>
                                         <td class=""
                                             onclick="deliveryDetails({{ $item->product_order_id }})" data-toggle="modal"
@@ -168,11 +164,7 @@
                                         </td>
                                     </tr>
                                     @endif
-                                @empty
-                                    <tr>
-                                        <td>No Order Found!!!</td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
                     </div>

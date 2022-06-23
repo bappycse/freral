@@ -122,26 +122,12 @@
                                                             @endif
                                                         </select>
                                                         <input type="hidden" id="getCustomerId" value="">
-                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                            <a href="" id="add-customer" class="external"
-                                                                data-toggle="modal" data-target="#modalCustomerEdit"
-                                                                tabindex="-1">
-                                                                <i class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;">
-                                                                </i>
-                                                            </a>
-                                                        </div>
+                                                        
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" onClick="" class="external"
                                                                 data-toggle="modal" data-target="#customerModalView"
                                                                 tabindex="-1"> <i class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
-                                                        </div>
-                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                            <a href="" id="add-customer" class="external"
-                                                                data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
@@ -503,7 +489,6 @@
 
 @push('scripts')
     <script>
-        $("#customer_id").select2();
 
         $("#add_item").autocomplete({
 

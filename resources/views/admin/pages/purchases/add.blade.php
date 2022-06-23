@@ -717,11 +717,11 @@
 							<th class="text-center">${value.ave_cost_price}</th>
 							<th>
                                 <input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.price}" class="form-control"
-                                onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
+                                onKeydown="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
                             </th>
 							<th>
                                 <input type="number" name="quantity" value="${value.quantity}" min="0" id="quantity_${value.product_id}" class="form-control"
-                                onKeyup="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
+                                onKeydown="count_purchase_total(${value.product_id})" onchange="count_purchase_total(${value.product_id})">
                             </th>
 		
 							<th  class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>

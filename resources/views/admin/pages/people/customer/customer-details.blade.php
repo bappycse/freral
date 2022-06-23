@@ -9,9 +9,9 @@
                     <div class="row">
                         <div class="col-md-5">
                             <p> <strong> Name </strong> </p>
-                            <p> <strong> email </strong> </p>
-                            <p> <strong> phone </strong> </p>
-                            <p> <strong> address </strong> </p>
+                            <p> <strong> Email </strong> </p>
+                            <p> <strong> Phone </strong> </p>
+                            <p> <strong> Address </strong> </p>
                             <p> <strong> District </strong> </p>
                             <p> <strong> Area </strong> </p>
                         </div>

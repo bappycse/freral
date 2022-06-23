@@ -8,7 +8,7 @@
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="company">Company</label>
                     <input type="text" id="company" name="company" value="{{ $supplier->company }}"
-                        class="form-control validate">
+                        class="form-control">
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="name">Name</label>
@@ -39,15 +39,15 @@
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="address">Address</label>
                     <input type="text" name="address" id="address" value="{{ $supplier->address }}"
-                        class="form-control validate">
+                        class="form-control">
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="city">City</label>
-                    <input type="text" name="city" id="city" value="{{ $supplier->city }}" class="form-control validate">
+                    <input type="text" name="city" id="city" value="{{ $supplier->city }}" class="form-control">
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="state">State</label>
-                    <input type="text" name="state" id="state" value="{{ $supplier->state }}" class="form-control validate">
+                    <input type="text" name="state" id="state" value="{{ $supplier->state }}" class="form-control">
                 </div>
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="postal">Postal Code</label>

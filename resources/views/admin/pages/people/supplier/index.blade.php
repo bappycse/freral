@@ -3,14 +3,17 @@
     Supplier List
 @endsection
 @section('content')
-<div class="row">
-    <div class="col-sm-12 col-md-12">
-        <ul class="breadcrumb">
-            <li><a href="#">Home</a></li><li><a href="#">Supplier</a></li><li class="active">Suppliers List</li><li class="right_log hidden-xs">
-                Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11  )</span>                            </li>
-        </ul>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Supplier</a></li>
+                <li class="active">Suppliers List</li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
     </div>
-</div>
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Supplier
@@ -75,7 +78,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($suppliers as $supplier)
                                     <tr>
-                                        <td class=""> 
+                                        <td class="">
                                             {{ $loop->iteration }}
                                         </td>
                                         <td class="">{{ $supplier->company }}</td> </a>
@@ -86,45 +89,40 @@
                                         <td class="">{{ $supplier->country }}</td>
                                         <td class="">{{ $supplier->vat }}</td>
                                         <td class="">{{ $supplier->gst }}</td>
-                                            <td class="">
-                                                <div class="btn-group text-left">
-                                                    <button type="button"
-                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                        data-toggle="dropdown">Actions <span
-                                                            class="caret"></span></button>
-                                                    <ul class="dropdown-menu pull-right" role="menu">
-                                                        <li>
-                                                            <a href="{{ route('admin.supplier.details',$supplier->id) }}">
-                                                                <i class="fa fa-file"></i>Supplier Details
-                                                            </a>
-                                                        </li>
-    
-                                                        <li>
-                                                            <a href="" onclick="editSupplier({{ $supplier->id }})" data-toggle="modal"
-                                                                data-target="#modalEditSupplier" class="tip"
-                                                                data-original-title="Edit Supplier"> <i class="fa fa-edit"> Edit Supplier</i></a>
-                                                        </li>
-    
-                                                        <li>
-                                                            <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            
-                                                            if(result){
-                                                                event.preventDefault();
-                                                                document.getElementById('delete-form-{{ $supplier->id }}').submit();
-                                                            }">
-                                                        <i class="fa fa-trash-o"> Supplier Delete</i>
-                                                    </a>
-                                                    <form method="POST" id="delete-form-{{ $supplier->id }}"
-                                                        action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-                                                        </li>
-    
-                                                    </ul>
-                                                </div>
-                                            </td>
+                                        <td class="">
+                                            <div class="btn-group text-left">
+                                                <button type="button"
+                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                    data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                <ul class="dropdown-menu pull-right" role="menu">
+                                                    <li>
+                                                        <a href="{{ route('admin.supplier.details', $supplier->id) }}">
+                                                            <i class="fa fa-file"></i>Supplier Details
+                                                        </a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a href="" onclick="editSupplier({{ $supplier->id }})"
+                                                            data-toggle="modal" data-target="#modalEditSupplier"
+                                                            class="tip" data-original-title="Edit Supplier"> <i
+                                                                class="fa fa-edit"> Edit Supplier</i></a>
+                                                    </li>
+
+                                                    <li>
+                                                        <a class="" href="#"
+                                                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $supplier->id }}').submit();}">
+                                                            <i class="fa fa-trash-o"> Supplier Delete</i>
+                                                        </a>
+                                                        <form method="POST" id="delete-form-{{ $supplier->id }}"
+                                                            action="{{ route('admin.suppliers.destroy', [$supplier->id]) }}">
+                                                            {{ csrf_field() }}
+                                                            <input type="hidden" name="_method" value="DELETE">
+                                                        </form>
+                                                    </li>
+
+                                                </ul>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -156,51 +154,55 @@
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="company">Company</label>
-                                    <input type="text" id="company" name="company" class="form-control validate" required>
+                                    <input type="text" id="company" name="company" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
+                                    <input type="text" name="name" id="name" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
-                                    <input type="text" name="vat" id="vat" class="form-control validate">
+                                    <input type="text" name="vat" id="vat" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="gst">GST Number</label>
-                                    <input type="text" name="gst" id="gst" class="form-control validate">
+                                    <input type="text" name="gst" id="gst" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
-                                    <input type="email" name="email" id="email" class="form-control validate">
+                                    <input type="email" name="email" id="email" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate">
+                                    <input type="text" name="phone" id="phone" class="form-control validate"
+                                        required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="address">Addres</label>
-                                    <input type="text" name="address" id="address" class="form-control validate">
+                                    <input type="text" name="address" id="address" class="form-control"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="city">City</label>
-                                    <input type="text" name="city" id="city" class="form-control validate">
+                                    <input type="text" name="city" id="city" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="state">State</label>
-                                    <input type="text" name="state" id="state" class="form-control validate">
+                                    <input type="text" name="state" id="state" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
-                                    <input type="text" name="postal" id="postal" class="form-control validate">
+                                    <input type="text" name="postal" id="postal" class="form-control">
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="country">Country</label>
-                                    <input type="text" name="country" id="country" class="form-control validate">
+                                    <input type="text" name="country" id="country" class="form-control">
                                 </div>
-                                
+
                             </div>
                         </div>
                     </div>
@@ -288,12 +290,8 @@
     </div>
 
     {{-- End Edit Supplier Modal --}}
-
-
 @endsection
 @push('scripts')
-
-
     <script>
         //Edit Supplier
         function editSupplier(supId) {
@@ -327,5 +325,4 @@
             });
         });
     </script>
-    
 @endpush
