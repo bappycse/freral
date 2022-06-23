@@ -188,7 +188,7 @@ class QuantityAdjustmentController extends Controller
                     ->decrement('quantity', $item->quantity);
             }
         }
-        
+
         $adjustmentModel->update($adjustment);
         $adjustmentModel->adjustment_items()->forcedelete();
         $adjustmentModel->adjustment_items()->createMany($adjustment_items);
@@ -213,9 +213,28 @@ class QuantityAdjustmentController extends Controller
         return redirect()->route('admin.quantity_adjustments.index')->with('success', 'Adjustment Update Successfully!!!');
     }
 
-    public function destroy(Request $request)
+    public function destroy($id)
     {
-        //
+
+        $adjustmentModel = QuantityAdjustment::with('adjustment_items')->find($id);
+       
+        // this method for return back Product Price model quantity
+        $old_values = $adjustmentModel->adjustment_items();
+        foreach ($old_values as $item) {
+            // return  $item['product_id'];
+            if ($item->type == 'subtraction') {
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
+            if ($item->type == 'addition'){
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->decrement('quantity', $item->quantity);
+            }
+            QuantityAdjustment::destroy($id);
+        }
+        return redirect()->back()->with('error', 'Quantity Adjustment Deleted successfully!');
     }
 
     public function adjustment_details(Request $request)
