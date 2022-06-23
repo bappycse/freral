@@ -160,6 +160,25 @@
                                     <label data-error="wrong" data-success="right" for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         required>
+                                    @error('name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="email">Email</label>
+                                    <input type="email" name="email" id="email" class="form-control validate"
+                                        required>
+                                    @error('email')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                    <input type="text" name="phone" id="phone" class="form-control validate"
+                                        required>
+                                    @error('phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
@@ -169,22 +188,15 @@
                                     <label data-error="wrong" data-success="right" for="gst">GST Number</label>
                                     <input type="text" name="gst" id="gst" class="form-control">
                                 </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="email">Email</label>
-                                    <input type="email" name="email" id="email" class="form-control validate"
-                                        required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate"
-                                        required>
-                                </div>
+
                             </div>
                             <div class="col-md-6">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="address">Addres</label>
-                                    <input type="text" name="address" id="address" class="form-control"
-                                        required>
+                                    <input type="text" name="address" id="address" class="form-control" required>
+                                    @error('address')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="city">City</label>
@@ -217,55 +229,6 @@
             </div>
         </div>
     </div>
-    {{-- End Insert Modal --}}
-
-    {{-- Start Users List Modal --}}
-    {{-- <div class="modal fade" id="modalEditForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">List Users</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div id="UpdateSupplierFormModal">
-
-                </div>
-
-            </div>
-        </div>
-    </div> --}}
-
-    {{-- End Users List Modal --}}
-
-    {{-- Start Add Users Modal --}}
-    {{-- <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Users</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div id="UpdateSupplierFormModal">
-
-                </div>
-
-            </div>
-        </div>
-    </div> --}}
-
-    {{-- End Add Users Modal --}}
 
     {{-- Start Edit Supplier Modal --}}
     <div class="modal fade" id="modalEditSupplier" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -288,6 +251,16 @@
             </div>
         </div>
     </div>
+
+    @if (count($errors) > 0)
+        @if (session(['validation_method_fail' => 'store']))
+            <script type="text/javascript">
+                $(document).ready(function() {
+                    $('#addSupllierModalForm').modal('show');
+                });
+            </script>
+        @endif
+    @endif
 
     {{-- End Edit Supplier Modal --}}
 @endsection
@@ -312,13 +285,14 @@
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
                     $("#UpdateSupplierFormModal").html(data.html);
-                    console.log(data);
+                    // console.log(data);
 
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
         }
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

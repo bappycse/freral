@@ -29,11 +29,15 @@
 @if ($errors->any())
     <div class="alert alert-danger">
         <button type="button" class="close" data-dismiss="alert">&times;</button>
-        Somthing Wrong, Check the following errors !!!
+        <ul class="list-unstyled">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 <script>
-    $(".alert").fadeTo(5000, 500).slideUp(500, function() {
+    $(".alert").fadeTo(10000, 500).slideUp(500, function() {
         $(".alert").slideUp(500);
     });
 </script>
