@@ -285,12 +285,12 @@
                                                                 data-target="#addPaymentForm"
                                                                 onClick="addPayment({{ $item->id }})"><i
                                                                     class="fa fa-money"></i> Add Payment</a></li>
-                                                        <li><a href="" data-toggle="modal"
+                                                        {{-- <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-archive"></i>
                                                                 Packing List</a></li>
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-truck"></i> Add
-                                                                Delivery</a></li>
+                                                                Delivery</a></li> --}}
 
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
