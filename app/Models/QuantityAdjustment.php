@@ -13,13 +13,21 @@ class QuantityAdjustment extends Model
     use HasFactory, SoftDeletes;
     protected $guarded = [];
 
-    public function warehouse(): BelongsTo
+    protected static function boot()
     {
-        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+        parent::boot();
+
+        static::deleted(function ($q) {
+            $q->adjustment_items()->delete();
+          });
     }
     public function adjustment_items(): HasMany
     {
         return $this->hasMany(QuantityAdjustmentItem::class);
+    }
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
     
 }

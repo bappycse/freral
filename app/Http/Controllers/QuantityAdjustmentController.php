@@ -182,7 +182,7 @@ class QuantityAdjustmentController extends Controller
                     ->where('warehouse_id', $item->warehouse_id)
                     ->increment('quantity', $item->quantity);
             }
-            if ($item->type == 'addition'){
+            if ($item->type == 'addition') {
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
                     ->decrement('quantity', $item->quantity);
@@ -216,24 +216,23 @@ class QuantityAdjustmentController extends Controller
     public function destroy($id)
     {
 
-        $adjustmentModel = QuantityAdjustment::with('adjustment_items')->find($id);
-       
         // this method for return back Product Price model quantity
-        $old_values = $adjustmentModel->adjustment_items();
-        foreach ($old_values as $item) {
-            // return  $item['product_id'];
+        $old_values = QuantityAdjustment::with('adjustment_items')->find($id);
+        foreach ($old_values->adjustment_items as $item) {
             if ($item->type == 'subtraction') {
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
                     ->increment('quantity', $item->quantity);
             }
-            if ($item->type == 'addition'){
+            if ($item->type == 'addition') {
                 ProductPrice::where('product_id', $item->product_id)
                     ->where('warehouse_id', $item->warehouse_id)
                     ->decrement('quantity', $item->quantity);
             }
-            QuantityAdjustment::destroy($id);
         }
+
+        QuantityAdjustment::destroy($id);
+
         return redirect()->back()->with('error', 'Quantity Adjustment Deleted successfully!');
     }
 
