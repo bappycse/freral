@@ -34,7 +34,7 @@ class SupplierController extends Controller
         // return $request->all();
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required',
+            'email' => 'required|email|unique:suppliers,email',
             'phone' => 'required',
         ]);
         $supplierData = [
@@ -77,8 +77,8 @@ class SupplierController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required',
-            'phone' => 'required'
+            'email' => 'required|email|unique:suppliers,email,'.$id,
+            'phone' => 'required',
         ]);
         $supplierData = [
             'company' => $request->company,

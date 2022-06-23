@@ -79,7 +79,6 @@
                                     <th> Delivery Man </th>
                                     <th> Status </th>
                                     <th> Status Reason </th>
-                                    <th><i class="fa fa-chain"></i></th>
                                     <th> Actions </th>
                                 </tr>
                             </thead>
@@ -154,8 +153,6 @@
                                                     <i class="fa fa-spinner fa-spin fa-2x fa-fw"></i>
                                                 @endif
                                             </td>
-                                            <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
-                                                data-toggle="modal" data-target="#modalDeliveryDetails"> </td>
                                             <td class="">
                                                 <div class="text-center">
                                                     <div class="btn-group text-left">

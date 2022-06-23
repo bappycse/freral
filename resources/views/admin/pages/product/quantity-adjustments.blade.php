@@ -108,7 +108,7 @@
                                             <td></td>
                                             <td></td>
                                             <td>
-                                                <div class="text-center"><a href="#"><i class="fa fa-edit"></i></a>
+                                                <div class="text-center"><a href="{{ route('admin.quantity_adjustments.edit', [$item->id]) }}"><i class="fa fa-edit"></i></a>
                                                     <a href="#" href="#"
                                                         onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');

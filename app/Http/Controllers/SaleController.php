@@ -1021,11 +1021,9 @@ class SaleController extends Controller
 
     public function sale_return(Request $request, $id)
     {
-
         // $request->session()->forget('product_order_data');
 
         $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->find($id);
-
 
         foreach ($order_details->order_items as $item) {
 

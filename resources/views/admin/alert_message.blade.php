@@ -29,7 +29,7 @@
 @if ($errors->any())
     <div class="alert alert-danger">
         <button type="button" class="close" data-dismiss="alert">&times;</button>
-        Check the following errors :(
+        Somthing Wrong, Check the following errors !!!
     </div>
 @endif
 <script>

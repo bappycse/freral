@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Eurasia Admin
+    Admin Panel
 @endsection
 @section('content')
     <div class="row">

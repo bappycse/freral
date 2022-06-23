@@ -225,18 +225,18 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
+                // $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
 
-                if ($prs->total_qty == $purchase_return['total_qty']) {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 0));
-                } elseif ($prs->total_qty > $purchase_return['total_qty']) {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 2));
-                } else {
-                    Purchase::where('id', $purchase_return['purchase_id'])
-                        ->update(array('status' => 1));
-                }
+                // if ($prs->total_qty == $purchase_return['total_qty']) {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 0));
+                // } elseif ($prs->total_qty > $purchase_return['total_qty']) {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 2));
+                // } else {
+                //     Purchase::where('id', $purchase_return['purchase_id'])
+                //         ->update(array('status' => 1));
+                // }
 
                 Purchase::where('id', $purchase_return['purchase_id'])
                     ->decrement('total_qty', $purchase_return['total_qty']);

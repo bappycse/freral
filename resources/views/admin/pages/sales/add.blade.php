@@ -149,10 +149,6 @@
                                                     @error('customer_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
-
-                                                    <small class="help-block" data-bv-validator="notEmpty"
-                                                        data-bv-for="customer" data-bv-result="NOT_VALIDATED"
-                                                        style="display: none;">Please enter/select a value</small>
                                                 </div>
                                             </div>
                                         </div>

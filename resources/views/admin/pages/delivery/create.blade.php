@@ -65,13 +65,13 @@
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="addManually" class="tip" title=""
+                                                    <a href="" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
                                                             class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="sellGiftCard" class="tip" title=""
+                                                    <a href="" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
                                                             class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
                                                 </div>
@@ -85,7 +85,7 @@
                                         <label class="table-label">Order Items </label>
                                         <div class="controls table-controls">
                                             <table id="slTable"
-                                                class="table items table-striped table-bordered table-condensed table-hover sortable_table">
+                                                class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
                                                         <th class="col-md-4">Order Id</th>
@@ -117,10 +117,6 @@
                                         <button type="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</button>
                                     </div>
                                 </div>
-                                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                    value
-                                </small>
                             </div>
                         </div>
                 </div>
@@ -133,11 +129,9 @@
 @endsection
 @push('scripts')
     <script>
-        $("#customer_id").select2();
-
         $("#add_item").autocomplete({
 
-            minLength: 1,
+            minLength: 6,
             source: function(request, response) {
                 $.ajax({
                     type: "get",
@@ -177,9 +171,10 @@
                     },
                     success: function(response) {
                         // alert(response.id);
+                        $("#add_item").val('');
                         var date = new Date(response.order_date).toLocaleDateString();
                         var str = "" + response.id
-                        var pad = "00000"
+                        var pad = "000000"
                         var ans = pad.substring(0, pad.length - str.length) + str
                         var check_order_id = $('#checkOrderId').val()
                         if (check_order_id != response.id && response.id != 0) {

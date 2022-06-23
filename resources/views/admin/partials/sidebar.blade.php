@@ -93,7 +93,7 @@
                         </li>
                         <li id="purchases_add" class="{{ request()->is('admin/purchase/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.purchase.create') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text"> Add Purchase</span> </a>
+                                    class="fa fa-plus-circle"></i> <span class="text">Invoice Purchases</span> </a>
                         </li>
                         <li id="" class="{{ request()->is('admin/people/supplier-payment') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.supplier-payment.index') }}"> <i
@@ -207,7 +207,7 @@
                         </li>
                         <li id="returns_add" class="{{ request()->is('admin/returns/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.returns.create') }}"> <i
-                                    class="fa fa-plus-circle"></i><span class="text"> Add Return</span> </a>
+                                    class="fa fa-plus-circle"></i><span class="text"> Invoice Return</span> </a>
                         </li>
                         <li id="returns_add" class="{{ request()->is('admin/return-product') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.product.return') }}"> <i

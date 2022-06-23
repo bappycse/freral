@@ -31,9 +31,9 @@ class ProductDeliveryController extends Controller
         $per_page = \Request::get('per_page') ?: 10;
         $keyword = $request->keyword;
         $delivery = ProductDelivery::orderBy('id', 'DESC')
-        ->with('product_order', 'user')
-        ->paginate($per_page)
-        ->withQueryString();
+            ->with('product_order', 'user')
+            ->paginate($per_page)
+            ->withQueryString();
         return view('admin.pages.delivery.index', compact('delivery'));
     }
 
@@ -62,19 +62,19 @@ class ProductDeliveryController extends Controller
     public function store(Request $request)
     {
         $condition = $request->product_order_id;
-            if (is_array($condition) || is_object($condition)) {
-                foreach ($condition as $key => $condition) {
-                    $delivery = new ProductDelivery;
-                    $delivery->product_order_id = $request->product_order_id[$key];
-                    $delivery->created_at = $request->order_date;
-                    $delivery->user_id = $request->delivery_man;
-                    $delivery->created_by = Auth::user()->id;
-                    $delivery->save();
-                }
-                return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
-            } else {
-                return back()->with('error', "Please select must be one order.");
+        if (is_array($condition) || is_object($condition)) {
+            foreach ($condition as $key => $condition) {
+                $delivery = new ProductDelivery;
+                $delivery->product_order_id = $request->product_order_id[$key];
+                $delivery->created_at = $request->order_date;
+                $delivery->user_id = $request->delivery_man;
+                $delivery->created_by = Auth::user()->id;
+                $delivery->save();
             }
+            return redirect()->route('admin.delivery.index')->with('success', 'Delivery Created successfully!');
+        } else {
+            return back()->with('error', "Please select must be one order.");
+        }
     }
 
     /**
@@ -87,7 +87,7 @@ class ProductDeliveryController extends Controller
     {
 
         $result = ProductOrder::with([
-            'customer', 'order_items' , 'warehouse','product_delivery'
+            'customer', 'order_items', 'warehouse', 'product_delivery'
             => function ($query) {
                 $query->with('user');
             }
@@ -136,34 +136,38 @@ class ProductDeliveryController extends Controller
         $product_orders = [];
         $search_result = $request->term;
 
+        // $search_result = ltrim($search_result,'0'); //it's also working
+        $search_result = intval($search_result);
+
+
         $product_delivery = ProductDelivery::where('product_order_id', $search_result)->first();
 
         if ($product_delivery) {
             $order = "Already added this order";
-            $results[] = array('value' =>  $order, 'data' =>0);
+            $results[] = array('value' =>  $order, 'data' => 0);
             return response()->json($results);
         } else {
             $product_orders = ProductOrder::select("id", "order_date")
                 ->where('id', 'LIKE', "%$search_result%")
                 ->get();
-            
-                if ($product_orders->isEmpty()) {
-                    $order = "Order Not Found";
-                    $results[] = array('value' =>  $order, 'data' =>0);
-                    return response()->json($results);
-                } else {
-                    foreach ($product_orders as $product_order) {
-                        $extrastr = $product_order->id;
-        
-                        if (strlen($product_order->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($product_order->id)));
-                        }
-        
-                        $order =  'ORD' . '-' . date('Ymd', strtotime($product_order->order_date)) . '-' . $extrastr . $product_order->id;
-                        $results[] = array('value' =>  $order, 'data' => $product_order->id);
+
+            if ($product_orders->isEmpty()) {
+                $order = "Order Not Found";
+                $results[] = array('value' =>  $order, 'data' => 0);
+                return response()->json($results);
+            } else {
+                foreach ($product_orders as $product_order) {
+                    $extrastr = $product_order->id;
+
+                    if (strlen($product_order->id) < 6) {
+                        $extrastr = substr('000000', 0, floor(6 - strlen($product_order->id)));
                     }
-                    return  response()->json($results);
+
+                    $order =  'ORD' . '-' . date('Ymd', strtotime($product_order->order_date)) . '-' . $extrastr . $product_order->id;
+                    $results[] = array('value' =>  $order, 'data' => $product_order->id);
                 }
+                return  response()->json($results);
+            }
         }
     }
 
@@ -178,19 +182,17 @@ class ProductDeliveryController extends Controller
             return response()->json($details);
         } else {
             $details = ProductOrder::select('product_orders.*')
-            ->selectSub($quantitytSum, 'totalQuantity')
-            ->where('id', $request->id)
-            ->first();
+                ->selectSub($quantitytSum, 'totalQuantity')
+                ->where('id', $request->id)
+                ->first();
             return response()->json($details);
         }
-        
-        
     }
 
     public function status(Request $request, $id)
     {
 
-        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status ));
+        ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status));
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
 }
