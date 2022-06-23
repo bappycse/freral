@@ -55,8 +55,8 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($blogs as $blog)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td class="">
+                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                        <td>
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $blog->image }}"
                                                     data-toggle="lightbox"><img
@@ -66,7 +66,14 @@
                                         </td>
                                         <td class="">{{ $blog->title }}</td></a>
                                         <td class="">{{ $blog->url }}</td>
-                                        <td class="">{{ $blog->status }}</td>
+                                        <td class="text-center">
+                                            @if ($blog->status == 1)
+                                                <span class="payment_status label label-success">{{ 'Active' }}</span>
+                                            @endif
+                                            @if ($blog->status == 0)
+                                                <span class="payment_status label label-warning">{{ 'Inactive' }}</span>
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 {{-- <a href="{{ route('admin.abcdefgh.edit', $blog->id) }}">Test</a> --}}
@@ -76,12 +83,7 @@
                                                 </a>
 
                                                 <a class="" href="#"
-                                                    onclick="
-                                                        var result = confirm('Are you sure you want to delete this record?');
-                                                        if(result){
-                                                        event.preventDefault();
-                                                        document.getElementById('delete-form-{{ $blog->id }}').submit();
-                                                        }">
+                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $blog->id }}').submit(); }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $blog->id }}"
@@ -135,8 +137,10 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label for="status">Status</label>
-                                <input type="text" name="status" id="status" class="form-control validate"
-                                    required>
+                                <select name="status" id="status" class="form-control select">
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
                             </div>
 
                         </div>
@@ -207,7 +211,7 @@
                 responsive: true
             });
 
-            new $.fn.dataTable.FixedHeader(table);
+            // new $.fn.dataTable.FixedHeader(table);
         });
     </script>
 @endpush

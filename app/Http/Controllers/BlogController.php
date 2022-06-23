@@ -73,6 +73,8 @@ class BlogController extends Controller
     {
         $this->validate($request, [
             'title' => 'required',
+            'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'url' => 'required',
         ]);
 
         $fileName = '';
