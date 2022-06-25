@@ -982,7 +982,7 @@
                         var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
                         var sub_total = total_product_price + tax_value;
                         // alert(discount_price);
-                        $("#net_price_" + id + "").val(sale_price);
+                        // $("#net_price_" + id + "").val(sale_price);
                         $("#discount_" + id + "").html(discount_price);
                         $("#subTotal_" + id + "").html(sub_total);
                         $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');

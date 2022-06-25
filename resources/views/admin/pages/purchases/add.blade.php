@@ -689,7 +689,7 @@
                     },
                     success: function(result) {
                         var total_product_price = purchase_price * quantity;
-                        $("#net_price_" + id + "").val(purchase_price);
+                        //$("#net_price_" + id + "").val(purchase_price);
                         $("#subTotal_" + id + "").html(total_product_price);
 
                         get_cart_total_amount_quantity();
