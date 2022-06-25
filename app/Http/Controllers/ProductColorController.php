@@ -70,6 +70,7 @@ class ProductColorController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
+            'color_image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         $fileName = '';
