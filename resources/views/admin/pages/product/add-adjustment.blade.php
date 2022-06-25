@@ -160,7 +160,9 @@
                                                                 // $qty += $cart_adjustment_list[$key]['changble_quantity'];
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_sku }} - {{ $product_name }}
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -210,9 +212,9 @@
                                                         <th>
                                                             <strong id="total_adjustment_qty"> {{ $qty }}
                                                             </strong> --}}
-                                                            {{-- <input type="hidden" id="adjustment_total_qty"
+                                                {{-- <input type="hidden" id="adjustment_total_qty"
                                                                 name="adjustment_total_qty" value="{{ $qty }}"> --}}
-                                                    {{-- </tr>
+                                                {{-- </tr>
 
                                                 </tfoot> --}}
                                             </table>
@@ -257,6 +259,7 @@
         </div>
     </div>
     </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 
 @push('scripts')
@@ -323,7 +326,8 @@
                             } else {
                                 var quantity = response.quantity;
                                 $('.ui-sortable').prepend(` <tr>
-                                    <th>${response.sku}-${response.name}
+                                    <th onClick="productDetails(${response.product_id })"
+                                                                data-toggle="modal" data-target="#modalDetails">${response.sku}-${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}"
                                                 value="${response.product_id}">
                                         </th>
@@ -408,7 +412,8 @@
                             console.log(value);
                             var quantity = value.quantity;
                             $('.ui-sortable').prepend(` <tr>
-                        <th>${value.sku}-${value.name}
+                        <th  onClick="productDetails(${response.product_id })"
+                                                                data-toggle="modal" data-target="#modalDetails">${value.sku}-${value.name}
                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}"
                                     value="${value.product_id}">
                             </th>
