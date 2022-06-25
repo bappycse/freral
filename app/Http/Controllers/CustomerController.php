@@ -13,6 +13,7 @@ use App\Models\ProductReturn;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class CustomerController extends Controller
 {
@@ -76,6 +77,8 @@ class CustomerController extends Controller
             'name' => $request->name,
             'phone' => $request->phone,
             'email' => $request->email,
+            'email' => $request->email,
+            'password' =>Hash::make($request->password),
             'customer_details' => $customer_details
         ];
 
@@ -111,9 +114,9 @@ class CustomerController extends Controller
     {
         $this->validate($request, [
             // 'company' => 'required',
-            'name' => 'required',
-            'phone' => 'required',
-            'email' => 'required',
+            // 'name' => 'required',
+            // 'phone' => 'required',
+            // 'email' => 'required',
             // 'Price Group' => 'required',
             // 'Customer Group' => 'required',
             // 'Vat Number' => 'required',
@@ -121,7 +124,6 @@ class CustomerController extends Controller
             // 'Deposit' => 'required',
             // 'Award Points' => 'required',
         ]);
-
 
         $customer_details = [
             'name' => $request->edit_name,
@@ -135,9 +137,10 @@ class CustomerController extends Controller
 
         $customerData = [
             // 'company' => $request->company,
-            'name' => $request->name,
-            'phone' => $request->phone,
-            'email' => $request->email,
+            'name' => $request->edit_name,
+            'phone' => $request->edit_phone,
+            'email' => $request->edit_email,
+            'password' => Hash::make($request->edit_password),
         ];
 
         // $customer->save();
@@ -159,20 +162,20 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        $customer = Customer::with(['customer_payment','product_orders' => function ($q){
-            $q->with(['order_items','warehouse','product_returns' => function ($q){
+        $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) {
+            $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
                 $q->with('product_return_item');
-            } ]);
+            }]);
         }])->find($id);
-    //    return $customer->product_orders[0]->product_returns[0]->product_return_item[0]->quantity;
+        //    return $customer->product_orders[0]->product_returns[0]->product_return_item[0]->quantity;
         $data['customer_payment'] = $customer->customer_payment;
-        $data['total_amount'] = ProductOrder::where('customer_id',$id)->sum('total_amount');
-        $data['paid'] = ProductOrder::where('customer_id',$id)->sum('paid');
-        $data['total_sales'] = ProductOrder::where('customer_id',$id)->count('customer_id');
-        $data['total_return'] = ProductReturn::where('customer_id',$id)->count('customer_id');
+        $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('total_amount');
+        $data['paid'] = ProductOrder::where('customer_id', $id)->sum('paid');
+        $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
+        $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
         $data['sales'] = $customer->product_orders;
         $data['return'] = $customer->product_returns;
-            return view('admin.pages.people.customer.all-details', compact('data','customer'));
+        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
 
     public function getDistrict(Request $request)

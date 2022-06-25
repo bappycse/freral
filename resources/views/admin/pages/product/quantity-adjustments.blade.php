@@ -118,7 +118,7 @@
                                                 }"><i
                                                             class="fa fa-trash-o"></i></a>
                                                     <form method="POST" id="delete-form-{{ $item->id }}"
-                                                        action="{{ route('admin.products.destroy', [$item->id]) }}">
+                                                        action="{{ route('admin.quantity_adjustments.destroy', [$item->id]) }}">
                                                         {{ csrf_field() }}
                                                         <input type="hidden" name="_method" value="DELETE">
                                                     </form>

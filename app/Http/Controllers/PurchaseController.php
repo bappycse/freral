@@ -160,7 +160,7 @@ class PurchaseController extends Controller
                 'quantity' => intval($product['quantity']),
                 'quantity_received' => intval($product['quantity']),
                 'total_cost' => ($product['price']) * $product['quantity'],
-                'status' => 1,
+                'status' => 3,
             ];
             array_push($purchase_items, $product_item);
         }
