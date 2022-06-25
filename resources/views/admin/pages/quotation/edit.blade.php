@@ -28,7 +28,7 @@
                     @include('admin.alert_message')
 
                     <form action="{{ route('admin.quotations.update', $quotation_details->id) }}" method="POST"
-                        enctype="multipart/form-data">
+                        enctype="multipart/form-data" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
 

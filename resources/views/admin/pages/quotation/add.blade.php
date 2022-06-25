@@ -27,7 +27,7 @@
                     </p>
                     @include('admin.alert_message')
 
-                    <form action="{{ route('admin.quotations.store') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.quotations.store') }}" method="POST" enctype="multipart/form-data" onSubmit="return checkValue()">
                         @csrf
                         @method('POST')
 
