@@ -56,7 +56,7 @@ class PurchaseController extends Controller
 
         $purchases = Purchase::orderBy('id', 'DESC')
             ->with('supplier', 'warehouse')
-            ->where('warehouse_id',$warehouse_id)
+            ->where('warehouse_id', $warehouse_id)
             ->get();
 
         return view('admin.pages.purchases.index', compact(
@@ -98,7 +98,7 @@ class PurchaseController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
-        
+
         if ($quotation_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
             if (!$purchase_warehouse_supplier) {
@@ -135,114 +135,129 @@ class PurchaseController extends Controller
         // return $cart_purchase_list;
 
 
-        return view('admin.pages.purchases.add_purchases_by_quotation', compact('quotation_details','warehouses', 'suppliers', 'taxes', 'billers'));
+        return view('admin.pages.purchases.add_purchases_by_quotation', compact('quotation_details', 'warehouses', 'suppliers', 'taxes', 'billers'));
     }
 
     public function store(Request $request)
     {
+        $this->validate($request, [
+            'supplier_id' => 'required',
+            'warehouse_id' => 'required',
+            'purchase_date' => 'required',
+            'purchase_items.*.product_id' => 'required',
+            'purchase_items.*.warehouse_id' => 'required',
+            'purchase_items.*.supplier_id' => 'required',
+            'purchase_items.*.purchase_date' => 'required',
+        ]);
 
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;
 
-        $products = Session::get('cart_purchase_list');
-        // return $products;
-        $purchase_items = [];
-        foreach ($products as $product) {
-            $product_item = [
-                'product_id' => $product['product_id'],
-                'warehouse_id' => $request->warehouse_id,
-                'supplier_id' => $request->supplier_id,
-                'purchase_date' => $request->purchase_date,
-                'purchase_cost' => $product['price'],
-                'expire_date' => $product['product_exp_date'],
-                'previous_average_cost' => $product['ave_cost_price'],
-                'quantity' => intval($product['quantity']),
-                'quantity_received' => intval($product['quantity']),
-                'total_cost' => ($product['price']) * $product['quantity'],
-                'status' => 3,
-            ];
-            array_push($purchase_items, $product_item);
-        }
+        if (Session::has('cart_purchase_list')) {
+            $products = Session::get('cart_purchase_list');
+            // return $products;
+            $purchase_items = [];
+            foreach ($products as $product) {
+                $product_item = [
+                    'product_id' => $product['product_id'],
+                    'warehouse_id' => $request->warehouse_id,
+                    'supplier_id' => $request->supplier_id,
+                    'purchase_date' => $request->purchase_date,
+                    'purchase_cost' => $product['price'],
+                    'expire_date' => $product['product_exp_date'],
+                    'previous_average_cost' => $product['ave_cost_price'],
+                    'quantity' => intval($product['quantity']),
+                    'quantity_received' => intval($product['quantity']),
+                    'total_cost' => ($product['price']) * $product['quantity'],
+                    'status' => 3,
+                ];
+                array_push($purchase_items, $product_item);
+            }
 
-        // if ($request->hasfile('attachment')) {
-        //     $attachment = $request->file('attachment');
-        //     $folder = 'files';
-        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-        // }
-
-        $product_purchase = [
-            'supplier_id' => $request->supplier_id,
-            'warehouse_id' => $request->warehouse_id,
-            'biller_id' => Auth::user()->id,
-
-            'purchase_date' => $request->purchase_date,
-            'purchase_order_publish' => 1,
-            'reference_no' => $request->reference_no,
-
-            'note' => $request->note,
-            'attachment' => 1,
-            'payment_term' => $request->payment_term,
-            'payment_gateway' => $request->payment_gateway,
-            'transaction_id' => $request->transaction_id,
-            'status' => $request->status,
-            'payment_status' => $request->payment_status,
-            'total_qty' => $request->purchase_total_qty,
-            'total_amount' => $request->purchase_total_amount,
-            'paid' => $request->paid,
-            'due' => $request->due,
-            'due_date' => $request->due_date,
-            'process_by' => Auth::user()->id,
-
-            //'product_items' =>$purchase_items 
-
-        ];
-        $created_purchase = Purchase::create($product_purchase);
-        $created_purchase->purchase_items()->createMany($purchase_items);
-
-        if ($request->paid > 0) {
-            $supplier_payment = [
-                'supplier_id' => $request->supplier_id,
-                'purchase_id' => $created_purchase->id,
-                'amount' => $request->paid,
-                'paid_by' => $request->payment_gateway,
-                'mobile_banking' => $request->transaction_id,
-                'note' => "This payment on created Purchase $created_purchase->id",
-                'date' => now(),
-                'status' => 1,
-            ];
-            SupplierPayment::create($supplier_payment);
-        }
-
-        foreach ($purchase_items as $item) {
-            // return  $item['product_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->increment('quantity', $item['quantity']);
-
-            Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
-
-            // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
-            //     ->where('product_id', $item['product_id'])
-            //     ->first();
-            // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
-            //     ->where('product_id', $item['product_id'])
-            //     ->first();
-            // if($quantity->total_quantity!=0){
-            //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
-            // }else{
-            //     $averages = ceil($amount->total_amount);
+            // if ($request->hasfile('attachment')) {
+            //     $attachment = $request->file('attachment');
+            //     $folder = 'files';
+            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
             // }
-            // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
 
+            $product_purchase = [
+                'supplier_id' => $request->supplier_id,
+                'warehouse_id' => $request->warehouse_id,
+                'biller_id' => Auth::user()->id,
+
+                'purchase_date' => $request->purchase_date,
+                'purchase_order_publish' => 1,
+                'reference_no' => $request->reference_no,
+
+                'note' => $request->note,
+                'attachment' => 1,
+                'payment_term' => $request->payment_term,
+                'payment_gateway' => $request->payment_gateway,
+                'transaction_id' => $request->transaction_id,
+                'status' => $request->status,
+                'payment_status' => $request->payment_status,
+                'total_qty' => $request->purchase_total_qty,
+                'total_amount' => $request->purchase_total_amount,
+                'paid' => $request->paid,
+                'due' => $request->due,
+                'due_date' => $request->due_date,
+                'process_by' => Auth::user()->id,
+
+                //'product_items' =>$purchase_items 
+
+            ];
+
+            $created_purchase = Purchase::create($product_purchase);
+            $created_purchase->purchase_items()->createMany($purchase_items);
+
+            if ($request->paid > 0) {
+                $supplier_payment = [
+                    'supplier_id' => $request->supplier_id,
+                    'purchase_id' => $created_purchase->id,
+                    'amount' => $request->paid,
+                    'paid_by' => $request->payment_gateway,
+                    'mobile_banking' => $request->transaction_id,
+                    'note' => "This payment on created Purchase $created_purchase->id",
+                    'date' => now(),
+                    'status' => 1,
+                ];
+                SupplierPayment::create($supplier_payment);
+            }
+
+            foreach ($purchase_items as $item) {
+                // return  $item['product_id'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->increment('quantity', $item['quantity']);
+
+                Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
+
+                // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
+                //     ->where('product_id', $item['product_id'])
+                //     ->first();
+                // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
+                //     ->where('product_id', $item['product_id'])
+                //     ->first();
+                // if($quantity->total_quantity!=0){
+                //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
+                // }else{
+                //     $averages = ceil($amount->total_amount);
+                // }
+                // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
+
+            }
+
+            $request->session()->forget('cart_purchase_list');
+            $request->session()->forget('purchase_warehouse_supplier');
+
+            return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
+        } else {
+            $request->session()->forget('cart_purchase_list');
+            $request->session()->forget('purchase_warehouse_supplier');
+
+            return redirect()->back()->with('danger', 'Plese add minmum one items !!!');
         }
-
-
-        $request->session()->forget('cart_purchase_list');
-        $request->session()->forget('purchase_warehouse_supplier');
-
-
-        return redirect()->route('admin.purchase.index')->with('success', 'Purchase Successfully!!!');
     }
 
     public function show($id)
@@ -748,7 +763,7 @@ class PurchaseController extends Controller
         SupplierPayment::create($purchase_payment);
         return redirect()->back()->with('success', 'Payment  successfully!');
     }
-    
+
     public function get_paymnent_histroy(Request $request, $id)
     {
         $result = Purchase::find($request->id);

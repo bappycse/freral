@@ -277,7 +277,7 @@
                                                             </a>
 
                                                         </li>
-                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 3)
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0)
                                                         @else
                                                             <li>
                                                                 <a
@@ -307,7 +307,7 @@
                                                             </a>
                                                         </li>
 
-                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 3)
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0)
                                                         @else
                                                             <li>
                                                                 <a
@@ -318,7 +318,7 @@
                                                             </li>
                                                         @endif
 
-                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 2 || $purchase->status == 3)
+                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 2)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#" class="po"
