@@ -748,6 +748,7 @@ class PurchaseController extends Controller
         SupplierPayment::create($purchase_payment);
         return redirect()->back()->with('success', 'Payment  successfully!');
     }
+    
     public function get_paymnent_histroy(Request $request, $id)
     {
         $result = Purchase::find($request->id);
