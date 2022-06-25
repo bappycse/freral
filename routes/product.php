@@ -39,6 +39,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
             ->name('update_adjustment_details');
         Route::get('/update-quantity-adjustment-product-delete', [QuantityAdjustmentController::class, 'update_quantity_adjustment_product_delete'])
             ->name('update_quantity_adjustment_product_delete');
+            Route::get('/update-adjustment-details-session-forget', [QuantityAdjustmentController::class, 'update_adjustment_details_session_forget'])
+            ->name('update_adjustment_details_session_forget');
     });
 
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');

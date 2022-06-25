@@ -515,4 +515,11 @@ class QuantityAdjustmentController extends Controller
             return response()->json($update_adjustment_list);
         }
     }
+
+    public function update_adjustment_details_session_forget(Request $request){
+        $request->session()->forget('update_adjustment_list');
+
+        return redirect()->back()
+            ->with('info', 'Adjustment Reset Successfully!');
+    }
 }
