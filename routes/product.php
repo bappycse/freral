@@ -33,21 +33,26 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/adjustment-details-session-forget', [QuantityAdjustmentController::class, 'adjustment_details_session_forget'])->name('adjustment_details_session_forget');
         Route::get('/count-adjustment-quantity', [QuantityAdjustmentController::class, 'count_adjustment_quantity'])->name('count_adjustment_quantity');
         Route::get('/quantity-adjustment-product-delete', [QuantityAdjustmentController::class, 'quantity_adjustment_product_delete'])
-        ->name('quantity_adjustment_product_delete');
+            ->name('quantity_adjustment_product_delete');
+
+        Route::get('/product/update-adjustment-details', [QuantityAdjustmentController::class, 'update_adjustment_details'])
+            ->name('update_adjustment_details');
+        Route::get('/update-quantity-adjustment-product-delete', [QuantityAdjustmentController::class, 'update_quantity_adjustment_product_delete'])
+            ->name('update_quantity_adjustment_product_delete');
+            Route::get('/update-adjustment-details-session-forget', [QuantityAdjustmentController::class, 'update_adjustment_details_session_forget'])
+            ->name('update_adjustment_details_session_forget');
     });
 
     Route::get('/product/stock_counts', [StockCountController::class, 'index'])->name('product.stock_counts');
     Route::get('/product/count_stock', [StockCountController::class, 'create'])->name('product.count_stock');
 
     Route::get('/product/search', [ProductController::class, 'search_product'])
-    ->name('product.search_product');
+        ->name('product.search_product');
     Route::get('/product/search-for-purchase', [ProductController::class, 'search_product_for_purchase'])
-    ->name('product.search_product_for_purchase');
+        ->name('product.search_product_for_purchase');
 
     Route::get('/product/search-product-details', [ProductController::class, 'search_product_details'])
-    ->name('product.search_product_details');
-    Route::get('/product/update-adjustment-details', [ProductController::class, 'update_adjustment_details'])
-    ->name('product.update_adjustment_details');
+        ->name('product.search_product_details');
     Route::get('/product/warehouse/{id}', [ProductController::class, 'getDataByWarehouse'])
-    ->name('product.by_warehouse');
+        ->name('product.by_warehouse');
 });

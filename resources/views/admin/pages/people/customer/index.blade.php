@@ -64,7 +64,6 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         SL
                                     </th>
-                                    <th>Company</th>
                                     <th>Name</th>
                                     <th>Email Address</th>
                                     <th>Phone</th>
@@ -83,7 +82,6 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">Ambrela</td></a>
                                         <td class="">{{ $customer->name }}</td>
                                         <td class="">{{ $customer->email }}</td>
                                         <td class="">{{ $customer->phone }}</td>
@@ -162,11 +160,6 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
-
-                                <div class="md-form mb-4">
-                                    <label for="">Company</label>
-                                    <input type="text" id="" name="" class="form-control validate" placeholder="Company">
-                                </div>
                                 <div class="md-form mb-4">
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
@@ -177,6 +170,7 @@
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         placeholder="Email" required>
+                                        <span id="email_error"></span>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="phone">Phone</label>
@@ -266,7 +260,7 @@
 @push('scripts')
     <script>
         function editCustomerModal(customerId) {
-            console.log(customerId);
+            // console.log(customerId);
             $.ajax({
                     url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
                     type: 'GET',
@@ -396,5 +390,59 @@
                 }
             });
         }
+        $("#email").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.customer_email') }}",
+                data: {
+                    table_name: 'customers',
+                    colum_name: 'email',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#email_error").html(' ');
+                    } else {
+                        $("#email_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+        $("#edit_email_").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.customer_email') }}",
+                data: {
+                    table_name: 'customers',
+                    colum_name: 'email',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#email_error_").html(' ');
+                    } else {
+                        $("#email_error_").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
     </script>
 @endpush

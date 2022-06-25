@@ -28,8 +28,9 @@
                     </p>
                     @include('admin.alert_message')
                     <form action="{{ route('admin.quantity_adjustments.update',$quantity_adjustment->id) }}" enctype="multipart/form-data"
-                        method="post" onSubmit="return checkValue()">
+                        method="POST" onSubmit="return checkValue()">
                         @csrf
+                        @method('PATCH')
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
@@ -223,7 +224,7 @@
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
                                             id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.adjustment_details_session_forget') }}"
+                                        <a href="{{ route('admin.update_adjustment_details_session_forget') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
@@ -288,7 +289,7 @@
                 var warehouse_id = $('#warehouse_id').val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.update_adjustment_details') }}',
+                    url: '{{ URL::route('admin.update_adjustment_details') }}',
                     data: {
                         product_id: product_id,
                         warehouse_id: warehouse_id,
@@ -342,7 +343,7 @@
             var avialable_quantity = parseInt($("#quantity_" + id + "").val());
             var quantity = parseInt($("#changble_quantity_" + id + "").val());
             var action_type = $("#action_type_" + id + " option:selected").val();
-            // alert(avialable_quantity + ' avialable_quantity' + quantity +' quantity' + action_type);
+            // alert("opss" + action_type);
 
             if (action_type == 'subtraction' && quantity > avialable_quantity) {
                 alert("Qunatity less than " + avialable_quantity + " ");
@@ -353,7 +354,7 @@
                 // alert(avialable_quantity);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.adjustment_details') }}',
+                    url: '{{ URL::route('admin.update_adjustment_details') }}',
                     data: {
                         product_id: id,
                         warehouse_id: warehouse_id,
@@ -376,7 +377,7 @@
             // alert(id);
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.quantity_adjustment_product_delete') }}',
+                url: '{{ URL::route('admin.update_quantity_adjustment_product_delete') }}',
                 data: {
                     product_id: id,
                 },
