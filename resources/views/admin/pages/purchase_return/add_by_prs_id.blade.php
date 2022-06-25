@@ -385,6 +385,13 @@
             });
 
         }
+        function checkValue() {
+            var cart_quantity = $('#total_return_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
 
         function set_null() {
             document.getElementById("add_item").value = "";

@@ -936,7 +936,7 @@
         }
 
         function checkValue() {
-            var cart_quantity = $('#cart_quantity').val();
+            var cart_quantity = $('#sales_total_qty').val();
             if (cart_quantity == 0) {
                 alert('Select Mimimum One Product in the cart');
                 return false;
@@ -1003,7 +1003,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#UpdateCustomerFormModal").html(data.html);
@@ -1023,7 +1022,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#customer_details_content").html(data.html);
