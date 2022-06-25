@@ -58,11 +58,11 @@
 
         <div class="col-xs-6">
             To:<br>
-            <h2 style="margin-top:10px;">{{ Auth::user()->name }}</h2>
+            <h2 style="margin-top:10px;">{{ $result->customer->name }}</h2>
 
-            {{-- Tel: {{ $result->customer->phone }} --}}
+            Tel: {{ $result->customer->phone }}
             <br>
-            Email: {{ Auth::user()->email }}
+            Email: {{ $result->customer->email }}
 
         </div>
 
@@ -71,7 +71,10 @@
             <h2 style="margin-top:10px;">{{ $result->warehouse->name }}</h2>
 
             {{ $result->warehouse->address }}
-            {{-- <p></p>Tel: 01800000000<br>Email: nodata@gmail.com --}}
+            <br>
+            {{ $result->warehouse->phone }}
+            <br>
+            {{ $result->warehouse->email }}
         </div>
 
     </div>
