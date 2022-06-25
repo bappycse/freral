@@ -224,7 +224,7 @@
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
                                             id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.adjustment_details_session_forget') }}"
+                                        <a href="{{ route('admin.update_adjustment_details_session_forget') }}"
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
