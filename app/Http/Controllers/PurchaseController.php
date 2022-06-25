@@ -454,7 +454,6 @@ class PurchaseController extends Controller
         //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
         // }
 
-
         foreach ($data as $item) {
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $request->warehouse_id)
@@ -472,7 +471,6 @@ class PurchaseController extends Controller
             // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
 
         }
-
 
         $request->session()->forget('cart_purchase_list');
         $request->session()->forget('purchase_warehouse_supplier');
