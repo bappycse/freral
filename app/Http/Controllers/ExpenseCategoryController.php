@@ -76,7 +76,7 @@ class ExpenseCategoryController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $expCat = ExpenseCategory::find($id);
+		    $expCat = ExpenseCategory::findOrFail($id);
             $view = view('admin.pages.settings.expensecategory.updateform', compact('expCat'))->render();
             return response()->json(['html' => $view]);
         }
@@ -109,7 +109,7 @@ class ExpenseCategoryController extends Controller
      */
     public function destroy($id)
     {
-        $expCat = ExpenseCategory::find($id);
+        $expCat = ExpenseCategory::findOrFail($id);
         ExpenseCategory::destroy($id);
         return redirect()->back()->with('error','Expense Category Deleted successfully!');
     }

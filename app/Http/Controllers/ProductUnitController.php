@@ -82,7 +82,7 @@ class ProductUnitController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $units = ProductUnit::find($id);
+		    $units = ProductUnit::findOrFail($id);
             $view = view('admin.pages.settings.units.updateform', compact('units'))->render();
             return response()->json(['html' => $view]);
         }
@@ -118,7 +118,7 @@ class ProductUnitController extends Controller
      */
     public function destroy($id)
     {
-        $units = ProductUnit::find($id);
+        $units = ProductUnit::findOrFail($id);
         ProductUnit::destroy($id);
         return redirect()->back()->with('error','Unit Deleted successfully!');
     }

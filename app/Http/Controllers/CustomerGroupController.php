@@ -74,7 +74,7 @@ class CustomerGroupController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $customer_group = CustomerGroup::find($id);
+            $customer_group = CustomerGroup::findOrFail($id);
             $view = view('admin.pages.settings.customer_group.updateform', compact('customer_group'))->render();
             return response()->json(['html' => $view]);
         }
@@ -107,7 +107,7 @@ class CustomerGroupController extends Controller
      */
     public function destroy($id)
     {
-        $customer_group = CustomerGroup::find($id);
+        $customer_group = CustomerGroup::findOrFail($id);
         CustomerGroup::destroy($id);
         return redirect()->back()->with('error', 'Group Customer Deleted successfully!');
     }

@@ -104,7 +104,7 @@ class BrandController extends Controller
 
         if ($request->ajax()) {
             $id = $request->id;
-            $brand = Brand::find($id);
+            $brand = Brand::findOrFail($id);
             $view = view('admin.pages.settings.brands.updateform', compact('brand'))->render();
             return response()->json(['html' => $view]);
         }
@@ -123,7 +123,7 @@ class BrandController extends Controller
         ]);
 
         $fileName = '';
-        $oldData = Brand::find($id);
+        $oldData = Brand::findOrFail($id);
 
         if ($file = $request->file('logo')) {
 

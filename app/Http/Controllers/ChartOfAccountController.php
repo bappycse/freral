@@ -73,7 +73,7 @@ class ChartOfAccountController extends Controller
     {
         if ($request->ajax()) {
             
-		    $chartAccount = ChartItem::find($request->id);
+		    $chartAccount = ChartItem::findOrFail($request->id);
 
             $view = view('admin.pages.accounts.chart-of-account-updateform', compact('chartAccount'))->render();
             return response()->json(['html' => $view]);
@@ -98,7 +98,7 @@ class ChartOfAccountController extends Controller
             'item_name'=>$request->item_name,
             'item_for'=>$request->item_for,
         ];
-        ChartItem::find($id)->update($data);
+        ChartItem::findOrFail($id)->update($data);
         return redirect(route('admin.chart_acounts.index'))->with('info', 'Data updated Successfully');
     }
 
@@ -110,7 +110,7 @@ class ChartOfAccountController extends Controller
      */
     public function destroy($id)
     {
-        ChartItem::find($id)->delete();
+        ChartItem::findOrFail($id)->delete();
         return redirect(route('admin.chart_acounts.index'))->with('danger', 'Data deleted Successfully');
     }
 }

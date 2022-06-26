@@ -67,7 +67,7 @@ class SupplierController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $supplier = Supplier::find($id);
+		    $supplier = Supplier::findOrFail($id);
             $view = view('admin.pages.people.supplier.updateform', compact('supplier'))->render();
             return response()->json(['html' => $view]);
         }
@@ -111,7 +111,7 @@ class SupplierController extends Controller
             $q->with('purchase_items','purchase_return','warehouse');
         },'purchase_return' => function ($q){
             $q->with('purchase_return_item');
-        }])->find($id);
+        }])->findOrFail($id);
 
 
         $data['supplier_payment'] = $supplier->supplier_payment;

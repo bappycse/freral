@@ -98,7 +98,7 @@ class CouponController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $customers  = Customer::orderBy('name', 'ASC')->get();
-		    $coupon = Coupon::find($id);
+		    $coupon = Coupon::findOrFail($id);
             $view = view('admin.pages.settings.coupon.updateform', compact('coupon','customers'))->render();
             return response()->json(['html' => $view]);
         }
@@ -154,7 +154,7 @@ class CouponController extends Controller
      */
     public function destroy($id)
     {
-        $coupon = Coupon::find($id);
+        $coupon = Coupon::findOrFail($id);
         Coupon::destroy($id);
         return redirect()->back()->with('error','Coupon Deleted successfully!');
     }

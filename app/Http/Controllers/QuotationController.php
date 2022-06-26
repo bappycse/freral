@@ -54,10 +54,10 @@ class QuotationController extends Controller
         $grand_total = $total - $order_discount;
         $customer_id = $request->customer_id;
 
-        // $tax = TaxRate::find($request->taxes_id);
+        // $tax = TaxRate::findOrFail($request->taxes_id);
         
-        $customer = Customer::where('id', $customer_id)->first();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
+        $customer = Customer::where('id', $customer_id)->firstOrFail();
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
 
         $products = Session::get('quotation_product_list');
         // return $products;
@@ -143,14 +143,14 @@ class QuotationController extends Controller
     public function show($id)
     {
         $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
-        ->find($id);
+        ->findOrFail($id);
         return view('admin.pages.quotation.details',compact('quotation_details'));
     }
 
     public function showModal(Request $request)
     {
         $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
-        ->find($request->quotation_id);
+        ->findOrFail($request->quotation_id);
         $view = view('admin.pages.quotation.details_modal_body',compact('quotation_details'))->render();
         return response()->json(['html' => $view]);
     }
@@ -164,7 +164,7 @@ class QuotationController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
-        $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)->find($id);
+        $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)->findOrFail($id);
 
         if (Session::has('update_quotation_product_list')) {
             $request->session()->forget('update_quotation_product_list');
@@ -177,7 +177,7 @@ class QuotationController extends Controller
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.deleted_at', NULL)
-                ->first();
+                ->firstOrFail();
 
             $update_quotation_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -221,8 +221,8 @@ class QuotationController extends Controller
         $grand_total = $total - $order_discount;
 
         $customer_id = $request->customer_id;
-        $customer = Customer::where('id', $customer_id)->first();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
+        $customer = Customer::where('id', $customer_id)->firstOrFail();
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
 
         $products = Session::get('update_quotation_product_list');
         // return $products;
@@ -299,7 +299,7 @@ class QuotationController extends Controller
 
         ];
 
-        $updated_quotation = Quotation::find($id);
+        $updated_quotation = Quotation::findOrFail($id);
         $updated_quotation->update($quotation);
         $updated_quotation->quotation_items()->forcedelete();
         $updated_quotation->quotation_items()->createMany($product_items);
@@ -311,7 +311,7 @@ class QuotationController extends Controller
 
     public function destroy($id)
     {
-        $quotation = Quotation::find($id);
+        $quotation = Quotation::findOrFail($id);
         Quotation::destroy($id);
         $quotation->quotation_items()->delete();
 
@@ -329,7 +329,7 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
-        $tax = TaxRate::find($request->taxes_id);
+        $tax = TaxRate::findOrFail($request->taxes_id);
         if ($tax) {
             $taxe_rate = $tax->rate;
         } else {
@@ -340,7 +340,7 @@ class QuotationController extends Controller
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.deleted_at', NULL)
-            ->first();
+            ->firstOrFail();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('quotation_warehouse_customer_supplier');
@@ -518,7 +518,7 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
-        $tax = TaxRate::find($request->taxes_id);
+        $tax = TaxRate::findOrFail($request->taxes_id);
         if ($tax) {
             $taxe_rate = $tax->rate;
         } else {
@@ -529,7 +529,7 @@ class QuotationController extends Controller
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.deleted_at', NULL)
-            ->first();
+            ->firstOrFail();
 
         if ($product_details) {
 

@@ -109,7 +109,7 @@ class ExpenseController extends Controller
         $tableName = $request->expense_source;
         $id = $request->expense_source_id;
 
-        $data = DB::table($tableName)->where('id', $id)->select('name')->first();
+        $data = DB::table($tableName)->where('id', $id)->select('name')->firstOrFail();
         return response()->json($data);
     }
 
@@ -117,7 +117,7 @@ class ExpenseController extends Controller
     {
         $id = $request->expense_name_id;
 
-        $data = ChartItem::where('id', $id)->select('item_name')->first();
+        $data = ChartItem::where('id', $id)->select('item_name')->firstOrFail();
         return response()->json($data);
     }
 }

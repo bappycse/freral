@@ -44,7 +44,7 @@ class PromoadsController extends Controller
         
         if ($request->ajax()) {
             $id = $request->id;
-		    $promoads = PromoAd::find($id);
+		    $promoads = PromoAd::findOrFail($id);
             $view = view('admin.pages.settings.promoads.updateform', compact('promoads'))->render();
             return response()->json(['html' => $view]);
         }
@@ -56,7 +56,7 @@ class PromoadsController extends Controller
         
         $fileName1 = '';
         $fileName2 = '';
-        $oldData = PromoAd::find($id);
+        $oldData = PromoAd::findOrFail($id);
 
         if ($file = $request->file('image')) {
 

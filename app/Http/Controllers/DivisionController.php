@@ -75,7 +75,7 @@ class DivisionController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $division = Division::find($id);
+            $division = Division::findOrFail($id);
             $view = view('admin.pages.settings.location.division.updateform', compact('division'))->render();
             return response()->json(['html' => $view]);
         }

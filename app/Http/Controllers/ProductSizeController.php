@@ -71,7 +71,7 @@ class ProductSizeController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $product_size = ProductSize::find($id);
+            $product_size = ProductSize::findOrFail($id);
             $view = view('admin.pages.settings.productsize.updateform', compact('product_size'))->render();
             return response()->json(['html' => $view]);
         }
@@ -108,7 +108,7 @@ class ProductSizeController extends Controller
      */
     public function destroy($id)
     {
-        $product_size = ProductSize::find($id);
+        $product_size = ProductSize::findOrFail($id);
         
         ProductSize::destroy($id);
         return redirect()->back()->with('error', 'Size Deleted successfully!');
@@ -116,7 +116,7 @@ class ProductSizeController extends Controller
 
     public function status($id)
     {
-        $size = ProductSize::find($id);
+        $size = ProductSize::findOrFail($id);
         if ($size->status == 0) {
             ProductSize::where('id', $id)->update(['status'=>1]);
         } else {

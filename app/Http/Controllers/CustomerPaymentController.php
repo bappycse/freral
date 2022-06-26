@@ -50,7 +50,7 @@ class CustomerPaymentController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $data['customer'] = Customer::orderBy('id', 'DESC')->get();
-            $data['customer_payment'] = CustomerPayment::find($id);
+            $data['customer_payment'] = CustomerPayment::findOrFail($id);
             $view = view('admin.pages.people.customer-payment.updateform', compact('data'))->render();
             return response()->json(['html' => $view]);
         }

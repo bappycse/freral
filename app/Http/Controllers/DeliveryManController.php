@@ -57,7 +57,7 @@ class DeliveryManController extends Controller
             => function ($query) {
                 $query->with('user');
             }
-        ])->find($request->id);
+        ])->findOrFail($request->id);
         $view = view('admin.pages.deliveryman.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }

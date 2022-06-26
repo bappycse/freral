@@ -91,7 +91,7 @@ class ProductDeliveryController extends Controller
             => function ($query) {
                 $query->with('user');
             }
-        ])->find($request->id);
+        ])->findOrFail($request->id);
         $view = view('admin.pages.delivery.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -140,7 +140,7 @@ class ProductDeliveryController extends Controller
         $search_result = intval($search_result);
 
 
-        $product_delivery = ProductDelivery::where('product_order_id', $search_result)->first();
+        $product_delivery = ProductDelivery::where('product_order_id', $search_result)->firstOrFail();
 
         if ($product_delivery) {
             $order = "Already added this order";
@@ -184,7 +184,7 @@ class ProductDeliveryController extends Controller
             $details = ProductOrder::select('product_orders.*')
                 ->selectSub($quantitytSum, 'totalQuantity')
                 ->where('id', $request->id)
-                ->first();
+                ->firstOrFail();
             return response()->json($details);
         }
     }

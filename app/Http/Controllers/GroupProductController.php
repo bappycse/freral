@@ -242,13 +242,13 @@ class GroupProductController extends Controller
 
         $sProductId =  $data['product_id'][0]['product_id'];
         if ($data['brand_id'] == '' || $data['brand_id'] == NULL) {
-            $singleProduct = Product::find($sProductId);
+            $singleProduct = Product::findOrFail($sProductId);
             $data['brand_id'] = $singleProduct->brand_id;
             // Log::info( $data['brand_id']);
         }
         if (empty($data['categories'])) {
             $cc = [];
-            $singleProduct = Product::with('categories')->find($sProductId);
+            $singleProduct = Product::with('categories')->findOrFail($sProductId);
             foreach ($singleProduct->categories as $key => $value) {
                 $category = [
                     'category_id' => $value->id,
@@ -297,7 +297,7 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
-        $brand = Brand::find($product['brand_id']);
+        $brand = Brand::findOrFail($product['brand_id']);
 
         $saved_product = Product::create($product);
 
@@ -330,7 +330,7 @@ class GroupProductController extends Controller
                     $q->with('brand', 'productPrices');
                 }]);
             }
-        ])->find($id);
+        ])->findOrFail($id);
 
         $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
         $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
@@ -351,7 +351,7 @@ class GroupProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with('categories', 'productPrices', 'groupProducts')->find($id);
+        $product = Product::with('categories', 'productPrices', 'groupProducts')->findOrFail($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
@@ -384,7 +384,7 @@ class GroupProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
-        $product_model = Product::find($id);
+        $product_model = Product::findOrFail($id);
 
         $data = $sdata;
         $data['visibility'] = $request->visibility;
@@ -489,8 +489,8 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
-        $brand = Brand::find($product['brand_id']);
-        $product_model = Product::find($id);
+        $brand = Brand::findOrFail($product['brand_id']);
+        $product_model = Product::findOrFail($id);
         $product_model->update($product);
 
         if ($data['categories'] != []) {
@@ -522,7 +522,7 @@ class GroupProductController extends Controller
 
     public function destroy($id)
     {
-        $product_model = Product::find($id);
+        $product_model = Product::findOrFail($id);
         if ($product_model->productImages) {
 
             foreach ($product_model->productImages as $olditem) {
@@ -569,7 +569,7 @@ class GroupProductController extends Controller
                     $q->with('brand', 'productPrices');
                 }]);
             }
-        ])->find($request->id);
+        ])->findOrFail($request->id);
         $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
         $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
             ->min('price');

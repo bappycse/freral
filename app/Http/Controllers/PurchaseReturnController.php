@@ -79,7 +79,7 @@ class PurchaseReturnController extends Controller
 
         $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
             $q->with(['product']);
-        }])->find($id);
+        }])->findOrFail($id);
 
 
         foreach ($purchase_details->purchase_items as $item) {
@@ -213,7 +213,7 @@ class PurchaseReturnController extends Controller
 
                 // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 //     ->where('product_id', $item['product_id'])
-                //     ->first();
+                //     ->firstOrFail();
                 // if ($quantity->total_quantity > 0) {
                 //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
                 // } else {
@@ -225,7 +225,7 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
+                $prs = Purchase::where('id', $purchase_return['purchase_id'])->firstOrFail();
 
                 if ($prs->total_qty == $purchase_return['total_qty']) {
                     Purchase::where('id', $purchase_return['purchase_id'])
@@ -261,7 +261,7 @@ class PurchaseReturnController extends Controller
     {
         $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($id);
+        }, 'warehouse'])->findOrFail($id);
         return view('admin.pages.purchase_return.details', compact('purchase_return_details'));
     }
 
@@ -278,7 +278,7 @@ class PurchaseReturnController extends Controller
 
     public function destroy($id)
     {
-        $purchaseReturn = PurchaseReturn::with('purchase_return_item')->find($id);
+        $purchaseReturn = PurchaseReturn::with('purchase_return_item')->findOrFail($id);
 
         foreach ($purchaseReturn->purchase_return_item as $item) {
 
@@ -305,7 +305,7 @@ class PurchaseReturnController extends Controller
 
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
             //     ->where('product_id', $item->product_id)
-            //     ->first();
+            //     ->firstOrFail();
             // $averages = ceil($amount->total_amount / $quantity->total_quantity);\
             // Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
 
@@ -320,7 +320,7 @@ class PurchaseReturnController extends Controller
         Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('due', $purchaseReturn->total_amount);
 
-        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->first();
+        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->firstOrFail();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
                 ->update(array('status' => 0));
@@ -340,7 +340,7 @@ class PurchaseReturnController extends Controller
         $product_purchases = [];
         $search_result = $request->term;
 
-        $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
+        $product_return = PurchaseReturn::where('purchase_id', $search_result)->firstOrFail();
 
         if ($product_return) {
             $purchase = "Already added this purchase";
@@ -376,7 +376,7 @@ class PurchaseReturnController extends Controller
         if ($request->id != 0) {
             $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
                 $q->with(['product']);
-            }])->find($request->id);
+            }])->findOrFail($request->id);
 
 
             foreach ($purchase_details->purchase_items as $item) {
@@ -552,7 +552,7 @@ class PurchaseReturnController extends Controller
     {
         $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($request->id);
+        }, 'warehouse'])->findOrFail($request->id);
         $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
         return response()->json(['html' => $view]);
     }
@@ -569,7 +569,7 @@ class PurchaseReturnController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
         ->where('products.id', $product_id)
         ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->first();
+        ->where('product_prices.quantity', '>', 0)->firstOrFail();
 
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
