@@ -115,9 +115,9 @@
                             @if ($order_detail->warehouse)
                                 <div class="col-xs-10">
                                     <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2> <br>
-                                    {{ $order_detail->warehouse->phone }} <br>
-                                    {{ $order_detail->warehouse->email }}<br>
-                                    {!! $order_detail->warehouse->address !!}
+                                    Tel: {{ $order_detail->warehouse->phone }} <br>
+                                    Email: {{ $order_detail->warehouse->email }}<br>
+                                    Address: {!! $order_detail->warehouse->address !!}
                                     <br>
                                 </div>
                             @endif
@@ -149,31 +149,32 @@
 
                             <p style="font-weight:bold;">Sale Status:
                                 @if ($order_detail->order_status == 0)
-                                <span class="row_status label label-danger">{{ 'Canceled' }}</span>
-                            @elseif ($order_detail->order_status == 1)
-                                <span class="row_status label label-info">{{ 'Pending' }}</span>
-                            @elseif ($order_detail->order_status == 2)
-                                <span class="row_status label label-info">{{ 'Confirm' }}</span>
-                            @elseif ($order_detail->order_status == 3)
-                                <span class="row_status label label-info">{{ 'Hold' }}</span>
-                            @elseif ($order_detail->order_status == 4)
-                                <span class="row_status label label-info">{{ 'Shipped' }}</span>
-                            @elseif ($order_detail->order_status == 5)
-                                <span class="row_status label label-success">{{ 'Delivered' }}</span>
-                            @elseif ($order_detail->order_status == 6)
-                                <span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-                            @endif</p>
+                                    <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                                @elseif ($order_detail->order_status == 1)
+                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                @elseif ($order_detail->order_status == 2)
+                                    <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                                @elseif ($order_detail->order_status == 3)
+                                    <span class="row_status label label-info">{{ 'Hold' }}</span>
+                                @elseif ($order_detail->order_status == 4)
+                                    <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                                @elseif ($order_detail->order_status == 5)
+                                    <span class="row_status label label-success">{{ 'Delivered' }}</span>
+                                @elseif ($order_detail->order_status == 6)
+                                    <span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                                @endif
+                            </p>
 
                             <p style="font-weight:bold;">
                                 Payment Status :
 
                                 @if ($order_detail->payment_status == 2)
-                                <span class="payment_status label label-warning">{{ 'Partial' }}</span>
-                            @elseif($order_detail->payment_status == 0)
-                                <span class="payment_status label label-danger">{{ 'Due' }}</span>
-                            @elseif($order_detail->payment_status == 1)
-                                <span class="payment_status label label-success">{{ 'Paid' }}</span>
-                            @endif
+                                    <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                @elseif($order_detail->payment_status == 0)
+                                    <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                @elseif($order_detail->payment_status == 1)
+                                    <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                @endif
 
                             </p>
                             <p style="font-weight:bold;">
