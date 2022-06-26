@@ -206,7 +206,7 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with(['order_items' => function ($query) {
+        $order_detail = ProductOrder::with(['customer', 'order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse'])->find($id);
 

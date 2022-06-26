@@ -30,8 +30,32 @@
                 <p class="bold">
                     Date: {{ $result->order_date }}<br>
                     Reference: {{ $result->reference_no }}<br>
-                    Sale Status: {{ $result->status }}<br>
-                    Payment Status: {{ $result->payment_status }}<br>
+                    Sale Status:
+                    @if ($result->order_status == 0)
+                        <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                    @elseif ($result->order_status == 1)
+                        <span class="row_status label label-info">{{ 'Pending' }}</span>
+                    @elseif ($result->order_status == 2)
+                        <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                    @elseif ($result->order_status == 3)
+                        <span class="row_status label label-info">{{ 'Hold' }}</span>
+                    @elseif ($result->order_status == 4)
+                        <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                    @elseif ($result->order_status == 5)
+                        <span class="row_status label label-success">{{ 'Delivered' }}</span>
+                    @elseif ($result->order_status == 6)
+                        <span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                    @endif
+                    <br>
+                    Payment Status:
+                    @if ($result->payment_status == 2)
+                        <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                    @elseif($result->payment_status == 0)
+                        <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                    @elseif($result->payment_status == 1)
+                        <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                    @endif
+                    <br>
                     Due Date: {{ $result->due_date }}
                 </p>
             </div>
@@ -58,23 +82,25 @@
 
         <div class="col-xs-6">
             To:<br>
-            <h2 style="margin-top:10px;">{{ $result->customer->name }}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->customer ? $result->customer->name : $result->name )}}</h2>
 
-            Tel: {{ $result->customer->phone }}
+            Tel: {{ $result->customer ? $result->customer->phone : $result->phone }}
             <br>
-            Email: {{ $result->customer->email }}
+            Email: {{ $result->customer ? $result->customer->email : $result->email }}
+            <br>
+            Address: {{$result->customer ? $result->customer->customer_address->address :  $result->address }}
 
         </div>
 
         <div class="col-xs-6">
             From:
-            <h2 style="margin-top:10px;">{{ $result->warehouse->name }}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name )}}</h2>
 
-            {{ $result->warehouse->address }}
+            Email: {{ $result->warehouse->email }}
             <br>
-            {{ $result->warehouse->phone }}
+            Tel: {{ $result->warehouse->phone }}
             <br>
-            {{ $result->warehouse->email }}
+            Address: {{ $result->warehouse->address }}
         </div>
 
     </div>
@@ -285,8 +311,8 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" class="tip btn btn-primary" title="" data-toggle="modal" data-target="#myModal2"
-                    data-original-title="Add Delivery">
+                <a href="" class="tip btn btn-primary" title="" data-toggle="modal"
+                    data-target="#myModal2" data-original-title="Add Delivery">
                     <i class="fa fa-truck"></i>
                     <span class="hidden-sm hidden-xs">Delivery</span>
                 </a>
