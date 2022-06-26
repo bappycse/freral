@@ -37,14 +37,14 @@ class SaleController extends Controller
     }
     public function index(Request $request)
     {
-        
+
         $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->get();
-        return view('admin.pages.sales.index', compact('orders','warehouses'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses'));
     }
 
     public function getDataByWarehouse($warehouse_id)
@@ -54,13 +54,89 @@ class SaleController extends Controller
             ->with(['order_items', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
-            ->where('warehouse_id',$warehouse_id)
+            ->where('warehouse_id', $warehouse_id)
             ->get();
         return view('admin.pages.sales.index', compact('orders', 'warehouses'));
     }
 
     public function create()
     {
+    
+        $billers = Auth::user();
+        $warehouses = Warehouse::all();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $products = Product::orderBy('name', 'ASC')->get();
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
+    }
+    // add sale by quotation  and quotation item table
+    public function add_sale_by_quotation(Request $request, $id)
+    {
+        $billers = Auth::user();
+        $warehouses = Warehouse::all();
+        $customers = Customer::orderBy('name', 'ASC')->get();
+        $products = Product::orderBy('name', 'ASC')->get();
+        $taxes = TaxRate::orderBy('name', 'ASC')->get();
+
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
+        $district = District::orderBy('id', 'ASC')->get();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
+
+        if (Session::has('cart_product_list')) {
+            $request->session()->forget('cart_product_list');
+        }
+        if (Session::has('order_warehouse_customer')) {
+            $request->session()->forget('order_warehouse_customer');
+        }
+
+        if ($quotation_details) {
+            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+            if (!$order_warehouse_customer) {
+                $order_warehouse_customers = array(
+
+                    "warehouse_id" => $quotation_details->warehouse_id,
+                    "customer_id" => $quotation_details->customer_id,
+
+                );
+                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+            }
+        }
+        foreach ($quotation_details->quotation_items as  $item) {
+            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+                ->where('products.id', $item->product_id)
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
+
+            $cart_product_list[] = array(
+                "product_id" => $item->product_id,
+                "warehouse_id" => $item->warehouse_id,
+                "brand_id" => $item->brand_id,
+                "product_size_id" => $item->product_size_id,
+                "product_color_id" => $item->product_color_id,
+                "name" => $item->product_name,
+                "sku" => $item->product_sku,
+                "product_type" => $item->product_type,
+
+                "cost_price" => $item->cost_price,
+                "price" => $item->unit_price,
+                "sale_price" => $item->price,
+                "unit_discount" =>  $item->unit_price,
+                "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
+
+                "available_quantity" => $product_details->quantity,
+                "quantity" => $product_details->quantity,
+                "sale_quantity" => $item->quantity,
+
+                "tax_rate" => $item->tax_rate,
+                "offer_start_date" => $product_details->offer_start_date,
+                "offer_end_date" => $product_details->offer_end_date,
+
+                "customer_id" => $quotation_details->customer_id,
+            );
+
+            $request->session()->put('cart_product_list', $cart_product_list);
+        }
+        return view('admin.pages.sales.add_sale_by_quotation', compact('quotation_details', 'billers', 'warehouses', 'customers', 'products', 'taxes'));
     }
 
     public function store(Request $request)
@@ -81,126 +157,131 @@ class SaleController extends Controller
         $customer = Customer::where('id', $customer_id)->first();
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
+        if (Session::has('cart_product_list')) {
+            $products = Session::get('cart_product_list');
+            // return $products;
+            $product_items = [];
+            foreach ($products as $product) {
+                $product_item = [
+                    'product_id' => $product['product_id'],
+                    'warehouse_id' => intval($product['warehouse_id']),
+                    'customer_id' => $request->customer_id,
+                    'brand_id' => $product['brand_id'],
+                    'product_name' => $product['name'],
+                    'product_sku' => $product['sku'],
+                    'cost_price' => $product['cost_price'],
+                    'product_size_id' => $product['product_size_id'],
+                    'product_color_id' => $product['product_color_id'],
+                    'unit_price' => $product['price'],
+                    // 'unit_discount' => $product['price'] - $product['offer_price'],
+                    'price' => $product['sale_price'],
+                    'quantity' => $product['sale_quantity'],
+                    'sale_quantity' => $product['sale_quantity'],
+                    // 'total_discount' => $request->discounts,
+                    // 'tax_rate_id' => $request->tax_rate_id,
+                    // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                    'total_amount' => $product['sale_price'] * $product['sale_quantity'],
+                    'product_type' => $product['product_type'],
+                ];
+                array_push($product_items, $product_item);
+            }
 
-        $products = Session::get('cart_product_list');
-        // return $products;
-        $product_items = [];
-        foreach ($products as $product) {
-            $product_item = [
-                'product_id' => $product['product_id'],
-                'warehouse_id' => intval($product['warehouse_id']),
+            // if ($request->hasfile('attachment')) {
+            //     $attachment = $request->file('attachment');
+            //     $folder = 'files';
+            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+            // }
+
+            $product_order = [
                 'customer_id' => $request->customer_id,
-                'brand_id' => $product['brand_id'],
-                'product_name' => $product['name'],
-                'product_sku' => $product['sku'],
-                'cost_price' => $product['cost_price'],
-                'product_size_id' => $product['product_size_id'],
-                'product_color_id' => $product['product_color_id'],
-                'unit_price' => $product['price'],
-                // 'unit_discount' => $product['price'] - $product['offer_price'],
-                'price' => $product['sale_price'],
-                'quantity' => $product['sale_quantity'],
-                'sale_quantity' => $product['sale_quantity'],
-                // 'total_discount' => $request->discounts,
-                // 'tax_rate_id' => $request->tax_rate_id,
-                // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
-                'total_amount' => $product['sale_price'] * $product['sale_quantity'],
-                'product_type' => $product['product_type'],
+                'biller_id' => Auth::user()->id,
+                'warehouse_id' => $request->warehouse_id,
+
+                'division_id' => $customer_details ? $customer_details->division_id : NUll,
+                'district_id' => $customer_details ? $customer_details->district_id : NUll,
+                'area_id' => $customer_details ? $customer_details->area_id : NUll,
+
+                'billing_division_id' => $customer_details ? $customer_details->division_id : NUll,
+                'billing_district_id' => $customer_details ? $customer_details->district_id : NUll,
+                'billing_area_id' => $customer_details ? $customer_details->area_id : NUll,
+
+                'customer_type' => 'register',
+
+                'name' => $customer->name,
+                'phone' => $customer->phone,
+                'email' => $customer->email,
+                'address' => $customer->address,
+
+                'company' => 'ABCD',
+
+                'billing_name' => $customer_details ? $customer_details->name : NUll,
+                'billing_phone' => $customer_details ? $customer_details->phone : NUll,
+                'billing_email' => $customer_details ? $customer_details->email : NUll,
+                'billing_address' => $customer_details ? $customer_details->address : NUll,
+                'billing_company' => 'ABCD',
+
+                'tax_rate_id' => $request->taxes_id,
+                'taxes_value' => $request->taxes_value,
+
+                'reference_no' => $request->reference_no,
+                'total_qty' => $total_qty,
+
+                'total_amount' => $request->sub_total_amount,
+                'shipping_charge' => $shipping,
+                'sub_total' => $total,
+                'order_discount' => $order_discount,
+                'grand_total' => $grand_total,
+
+                'paid' => $request->paid ? $request->paid : 0,
+                'due' => $request->due,
+
+                'order_status' => $request->order_status,
+                'payment_term' => $request->payment_term,
+                'payment_status' => $request->payment_status,
+                // 'attachment' => $attachment,
+
+                'order_date' => $request->order_date,
+                'sale_note' => $request->sale_note,
+                'staff_note' => $request->staff_note,
+
+                // 'product_items' => $product_items
+
+
             ];
-            array_push($product_items, $product_item);
+
+
+            $created_order = ProductOrder::create($product_order);
+            $created_order->order_items()->createMany($product_items);
+
+            if ($request->paid > 0) {
+                $customer_payment = [
+                    'customer_id' => $request->customer_id,
+                    'sales_id' => $created_order->id,
+                    'amount' => $request->paid,
+                    'paid_by' => $request->payment_term,
+                    'note' => "This payment for Purchase $created_order->id",
+                    'date' => now(),
+                    'status' => 1,
+                ];
+                CustomerPayment::create($customer_payment);
+            }
+
+            foreach ($product_items as $item) {
+                // return  $item['product_id'];
+                ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])
+                    ->decrement('quantity', $item['quantity']);
+            }
+
+            $request->session()->forget('cart_product_list');
+            $request->session()->forget('order_warehouse_customer');
+            return redirect()->route('admin.sales.index')->with('success', 'Product Sale Successfully!!!');
+        } else {
+            $request->session()->forget('cart_product_list');
+            $request->session()->forget('order_warehouse_customer');
+
+            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
         }
-
-        // if ($request->hasfile('attachment')) {
-        //     $attachment = $request->file('attachment');
-        //     $folder = 'files';
-        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-        // }
-
-        $product_order = [
-            'customer_id' => $request->customer_id,
-            'biller_id' => Auth::user()->id,
-            'warehouse_id' => $request->warehouse_id,
-
-            'division_id' => $customer_details ? $customer_details->division_id : NUll,
-            'district_id' => $customer_details ? $customer_details->district_id : NUll,
-            'area_id' => $customer_details ? $customer_details->area_id : NUll,
-
-            'billing_division_id' => $customer_details ? $customer_details->division_id : NUll,
-            'billing_district_id' => $customer_details ? $customer_details->district_id : NUll,
-            'billing_area_id' => $customer_details ? $customer_details->area_id : NUll,
-
-            'customer_type' => 'register',
-
-            'name' => $customer->name,
-            'phone' => $customer->phone,
-            'email' => $customer->email,
-            'address' => $customer->address,
-
-            'company' => 'ABCD',
-
-            'billing_name' => $customer_details ? $customer_details->name : NUll,
-            'billing_phone' => $customer_details ? $customer_details->phone : NUll,
-            'billing_email' => $customer_details ? $customer_details->email : NUll,
-            'billing_address' => $customer_details ? $customer_details->address : NUll,
-            'billing_company' => 'ABCD',
-
-            'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $request->taxes_value,
-
-            'reference_no' => $request->reference_no,
-            'total_qty' => $total_qty,
-
-            'total_amount' => $request->sub_total_amount,
-            'shipping_charge' => $shipping,
-            'sub_total' => $total,
-            'order_discount' => $order_discount,
-            'grand_total' => $grand_total,
-
-            'paid' => $request->paid ? $request->paid : 0,
-            'due' => $request->due,
-
-            'order_status' => $request->order_status,
-            'payment_term' => $request->payment_term,
-            'payment_status' => $request->payment_status,
-            // 'attachment' => $attachment,
-
-            'order_date' => $request->order_date,
-            'sale_note' => $request->sale_note,
-            'staff_note' => $request->staff_note,
-
-            // 'product_items' => $product_items
-
-
-        ];
-
-
-        $created_order = ProductOrder::create($product_order);
-        $created_order->order_items()->createMany($product_items);
-
-        if ($request->paid > 0) {
-            $customer_payment = [
-                'customer_id' => $request->customer_id,
-                'sales_id' => $created_order->id,
-                'amount' => $request->paid,
-                'paid_by' => $request->payment_term,
-                'note' => "This payment for Purchase $created_order->id",
-                'date' => now(),
-                'status' => 1,
-            ];
-            CustomerPayment::create($customer_payment);
-        }
-
-
-        foreach ($product_items as $item) {
-            // return  $item['product_id'];
-            ProductPrice::where('product_id', $item['product_id'])
-                ->where('warehouse_id', $item['warehouse_id'])
-                ->decrement('quantity', $item['quantity']);
-        }
-
-        $request->session()->forget('cart_product_list');
-        $request->session()->forget('order_warehouse_customer');
-        return redirect()->route('admin.sales.index')->with('success', 'Product Sale Successfully!!!');
     }
 
     public function show($id)
@@ -607,155 +688,155 @@ class SaleController extends Controller
 
         $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
 
-        $products = Session::get('update_cart_product_list');
+        if (Session::has('update_cart_product_list')) {
+            $products = Session::get('update_cart_product_list');
 
-        $unit_price = 0;
-        $item_Qty = 0;
+            $unit_price = 0;
+            $item_Qty = 0;
 
-        $product_items = [];
-        foreach ($products as $product) {
-            $product_item = [
-                'product_id' => $product['product_id'],
-                'warehouse_id' => $request->warehouse_id,
+            $product_items = [];
+            foreach ($products as $product) {
+                $product_item = [
+                    'product_id' => $product['product_id'],
+                    'warehouse_id' => $request->warehouse_id,
+                    'customer_id' => $request->customer_id,
+                    'brand_id' => $product['brand_id'],
+                    'product_name' => $product['name'],
+                    'product_sku' => $product['sku'],
+                    'product_type' => $product['product_type'],
+                    'cost_price' => $product['cost_price'],
+
+                    'product_size_id' => $product['product_size_id'],
+                    'product_color_id' => $product['product_color_id'],
+
+                    'unit_price' => $product['price'],
+                    // 'unit_discount' => $product['unit_discount'],
+                    'price' => $product['sale_price'],
+                    'quantity' => $product['quantity'],
+                    'sale_quantity' => $product['sale_quantity'],
+                    // 'total_discount' => $request->discounts,
+                    // 'tax_rate_id' => $request->taxes_id,
+                    // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
+                    'total_amount' => $product['sale_price'] * $product['quantity'],
+
+                ];
+
+                array_push($product_items, $product_item);
+
+                $unit_price += $product['price'];
+                $item_Qty += $product['quantity'];
+                $without_discount_total_amount = $unit_price * $item_Qty;
+            }
+
+            // if ($request->hasfile('attachment')) {
+            //     $attachment = $request->file('attachment');
+            //     $folder = 'files';
+            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+            // }
+
+            $product_order = [
                 'customer_id' => $request->customer_id,
-                'brand_id' => $product['brand_id'],
-                'product_name' => $product['name'],
-                'product_sku' => $product['sku'],
-                'product_type' => $product['product_type'],
-                'cost_price' => $product['cost_price'],
+                'biller_id' => Auth::user()->id,
+                'warehouse_id' => $request->warehouse_id,
 
-                'product_size_id' => $product['product_size_id'],
-                'product_color_id' => $product['product_color_id'],
+                'division_id' => NULL,
+                'district_id' => $customer_details ? $customer_details->district_id : NULL,
+                'area_id' => $customer_details ? $customer_details->area_id : NULL,
 
-                'unit_price' => $product['price'],
-                // 'unit_discount' => $product['unit_discount'],
-                'price' => $product['sale_price'],
-                'quantity' => $product['quantity'],
-                'sale_quantity' => $product['sale_quantity'],
-                // 'total_discount' => $request->discounts,
-                // 'tax_rate_id' => $request->taxes_id,
-                // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
-                'total_amount' => $product['sale_price'] * $product['quantity'],
+                'billing_division_id' => $customer_details ? $customer_details->division_id : NULL,
+                'billing_district_id' => $customer_details ? $customer_details->district_id : NULL,
+                'billing_area_id' => $customer_details ? $customer_details->area_id : NULL,
+
+                'customer_type' => 'register',
+
+                'name' => $request->name,
+                'phone' => $customer_details ? $customer_details->phone : NULL,
+                'email' => $customer_details ? $customer_details->email : NULL,
+                'address' => $customer_details ? $customer_details->address : NULL,
+                'company' => 'ABCD',
+
+                'billing_name' => $customer_details ? $customer_details->name : NULL,
+                'billing_phone' => $customer_details ? $customer_details->phone : NULL,
+                'billing_email' => $customer_details ? $customer_details->email : NULL,
+                'billing_address' => $customer_details ? $customer_details->address : NULL,
+                'billing_company' => 'ABCD',
+                'reference_no' => $request->reference_no,
+
+                'total_amount' => $request->sub_total_amount,
+                'tax_rate_id' => $request->taxes_id,
+                'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
+                'shipping_charge' => $request->shipping_charge,
+                'sub_total' =>  $request->sub_total_amount + $request->taxes_value + $request->shipping_charge,
+                'order_discount' => $request->order_discount,
+                'total_qty' => $total_qty,
+                'grand_total' => ($request->sub_total_amount + $request->taxes_value + $request->shipping_charge) - $request->order_discount,
+
+                'paid' => $request->paid,
+                'due' => $request->due,
+
+                'order_status' => $request->order_status,
+                'reson_for_cancellation' => $request->reson_for_cancellation ? $request->reson_for_cancellation : NULL,
+                'payment_term' => $request->payment_term,
+                'payment_status' => $request->payment_status,
+                // 'attachment' => $attachment,
+
+                'order_date' => $request->order_date,
+                'sale_note' => $request->sale_note,
+                'staff_note' => $request->staff_note,
+
+                // 'product_items' =>$product_items
+
 
             ];
 
-            array_push($product_items, $product_item);
+            // return $product_order;
 
-            $unit_price += $product['price'];
-            $item_Qty += $product['quantity'];
-            $without_discount_total_amount = $unit_price * $item_Qty;
-        }
+            $productOrder = ProductOrder::find($id);
+            $productOrder->update($product_order);
 
-        // if ($request->hasfile('attachment')) {
-        //     $attachment = $request->file('attachment');
-        //     $folder = 'files';
-        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-        // }
+            $order_details = ProductOrder::with('order_items')->find($id);
 
-        $product_order = [
-            'customer_id' => $request->customer_id,
-            'biller_id' => Auth::user()->id,
-            'warehouse_id' => $request->warehouse_id,
+            if ($product_order['order_status'] == 0) {
+                foreach ($order_details->order_items as $item) {
+                    // return  $item->product_id;
+                    ProductPrice::where('product_id', $item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+                }
+            } else {
+                foreach ($order_details->order_items as $item) {
+                    // return  $item->product_id;
+                    ProductPrice::where('product_id', $item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+                }
 
-            'division_id' => NULL,
-            'district_id' => $customer_details ? $customer_details->district_id : NULL,
-            'area_id' => $customer_details ? $customer_details->area_id : NULL,
+                foreach ($order_details->order_items as $item) {
+                    // return  $item->product_id;
+                    ProductPrice::where('product_id', $item->product_id)
+                        ->where('warehouse_id', $item->warehouse_id)
+                        ->increment('quantity', $item->quantity);
+                }
 
-            'billing_division_id' => $customer_details ? $customer_details->division_id : NULL,
-            'billing_district_id' => $customer_details ? $customer_details->district_id : NULL,
-            'billing_area_id' => $customer_details ? $customer_details->area_id : NULL,
+                $productOrder->order_items()->forcedelete();
+                $productOrder->order_items()->createMany($product_items);
 
-            'customer_type' => 'register',
-
-            'name' => $request->name,
-            'phone' => $customer_details ? $customer_details->phone : NULL,
-            'email' => $customer_details ? $customer_details->email : NULL,
-            'address' => $customer_details ? $customer_details->address : NULL,
-            'company' => 'ABCD',
-
-            'billing_name' => $customer_details ? $customer_details->name : NULL,
-            'billing_phone' => $customer_details ? $customer_details->phone : NULL,
-            'billing_email' => $customer_details ? $customer_details->email : NULL,
-            'billing_address' => $customer_details ? $customer_details->address : NULL,
-            'billing_company' => 'ABCD',
-            'reference_no' => $request->reference_no,
-
-            'total_amount' => $request->sub_total_amount,
-            'tax_rate_id' => $request->taxes_id,
-            'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
-            'shipping_charge' => $request->shipping_charge,
-            'sub_total' =>  $request->sub_total_amount + $request->taxes_value + $request->shipping_charge,
-            'order_discount' => $request->order_discount,
-            'total_qty' => $total_qty,
-            'grand_total' => ($request->sub_total_amount + $request->taxes_value + $request->shipping_charge) - $request->order_discount,
-
-            'paid' => $request->paid,
-            'due' => $request->due,
-
-            'order_status' => $request->order_status,
-            'reson_for_cancellation' => $request->reson_for_cancellation ? $request->reson_for_cancellation : NULL,
-            'payment_term' => $request->payment_term,
-            'payment_status' => $request->payment_status,
-            // 'attachment' => $attachment,
-
-            'order_date' => $request->order_date,
-            'sale_note' => $request->sale_note,
-            'staff_note' => $request->staff_note,
-
-            // 'product_items' =>$product_items
-
-
-        ];
-
-        // return $product_order;
-
-        $productOrder = ProductOrder::find($id);
-        $productOrder->update($product_order);
-
-        $order_details = ProductOrder::with('order_items')->find($id);
-
-        if ($product_order['order_status'] == 0) {
-            foreach ($order_details->order_items as $item) {
-                // return  $item->product_id;
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->increment('quantity', $item->quantity);
+                foreach ($product_items as $item) {
+                    // return  $item['product_id'];
+                    ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->decrement('quantity', $item['quantity']);
+                }
             }
+            $request->session()->forget('update_cart_product_list');
+            return redirect('admin/sales/list')->with('success', 'Product Sale Updated Successfully!!!');
         } else {
-            foreach ($order_details->order_items as $item) {
-                // return  $item->product_id;
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->increment('quantity', $item->quantity);
-            }
+            $request->session()->forget('update_cart_product_list');
 
-            foreach ($order_details->order_items as $item) {
-                // return  $item->product_id;
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->increment('quantity', $item->quantity);
-            }
-
-            $productOrder->order_items()->forcedelete();
-            $productOrder->order_items()->createMany($product_items);
-
-            foreach ($product_items as $item) {
-                // return  $item['product_id'];
-                ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->decrement('quantity', $item['quantity']);
-            }
+            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
         }
-        $request->session()->forget('update_cart_product_list');
-        return redirect('admin/sales/list')->with('success', 'Product Sale Updated Successfully!!!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $order = ProductOrder::with('order_items')->find($id);
@@ -839,85 +920,6 @@ class SaleController extends Controller
             $request->session()->put('cart_product_list', $cart_product_list);
             return response()->json($cart_product_list);
         }
-    }
-
-    public function salesAdd()
-    {
-        $billers = Auth::user();
-        $warehouses = Warehouse::all();
-        $customers = Customer::orderBy('name', 'ASC')->get();
-        $products = Product::orderBy('name', 'ASC')->get();
-        $taxes = TaxRate::orderBy('name', 'ASC')->get();
-        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes'));
-    }
-    // add sale by quotation  and quotation item table
-    public function add_sale_by_quotation(Request $request, $id)
-    {
-        $billers = Auth::user();
-        $warehouses = Warehouse::all();
-        $customers = Customer::orderBy('name', 'ASC')->get();
-        $products = Product::orderBy('name', 'ASC')->get();
-        $taxes = TaxRate::orderBy('name', 'ASC')->get();
-
-        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
-        $district = District::orderBy('id', 'ASC')->get();
-        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
-        $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
-
-        if (Session::has('cart_product_list')) {
-            $request->session()->forget('cart_product_list');
-        }
-        if (Session::has('order_warehouse_customer')) {
-            $request->session()->forget('order_warehouse_customer');
-        }
-
-        if ($quotation_details) {
-            $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
-            if (!$order_warehouse_customer) {
-                $order_warehouse_customers = array(
-
-                    "warehouse_id" => $quotation_details->warehouse_id,
-                    "customer_id" => $quotation_details->customer_id,
-
-                );
-                $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
-            }
-        }
-        foreach ($quotation_details->quotation_items as  $item) {
-            $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-                ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
-
-            $cart_product_list[] = array(
-                "product_id" => $item->product_id,
-                "warehouse_id" => $item->warehouse_id,
-                "brand_id" => $item->brand_id,
-                "product_size_id" => $item->product_size_id,
-                "product_color_id" => $item->product_color_id,
-                "name" => $item->product_name,
-                "sku" => $item->product_sku,
-                "product_type" => $item->product_type,
-
-                "cost_price" => $item->cost_price,
-                "price" => $item->unit_price,
-                "sale_price" => $item->price,
-                "unit_discount" =>  $item->unit_price,
-                "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
-
-                "available_quantity" => $product_details->quantity,
-                "quantity" => $product_details->quantity,
-                "sale_quantity" => $item->quantity,
-
-                "tax_rate" => $item->tax_rate,
-                "offer_start_date" => $product_details->offer_start_date,
-                "offer_end_date" => $product_details->offer_end_date,
-
-                "customer_id" => $quotation_details->customer_id,
-            );
-
-            $request->session()->put('cart_product_list', $cart_product_list);
-        }
-        return view('admin.pages.sales.add_sale_by_quotation', compact('quotation_details','billers', 'warehouses', 'customers', 'products', 'taxes'));
     }
 
     public function deliveries()

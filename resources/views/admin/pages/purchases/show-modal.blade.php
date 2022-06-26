@@ -37,7 +37,7 @@
                         <span class="row_status label label-warning">
                             {{ 'Partial Returned' }}</span>
                     @elseif($result->status == 3)
-                        <span class="row_status label label-seccess">{{ 'Received' }}</span>
+                        <span class="row_status label label-success">{{ 'Received' }}</span>
                     @else
                     @endif
                     <br>
@@ -80,8 +80,8 @@
         <div class="col-xs-6">      
             From:<br>
             <h2 class="">{{ ucfirst($result->warehouse->name) }}</h2>
-            Tel: {{ $result->warehouse->email }}  <br>
-            Tel: {{ $result->warehouse->phone }}
+            Tel: {{ $result->warehouse->phone }} <br>
+            Email: {{ $result->warehouse->email }}
             <p>{{ $result->warehouse->address }}
             </p><br>
         </div>
