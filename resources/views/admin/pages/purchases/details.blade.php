@@ -75,9 +75,8 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->supplier->company }}</h2>
-                                        Attn: {{ $purchase_details->supplier->name }}
-                                        <br> <br>
+                                        <h2 class="">{{ ucfirst($purchase_details->supplier->company) }}</h2>
+                                        Attn: {{ ucfirst($purchase_details->supplier->name) }}
                                         <p></p>Tel: {{ $purchase_details->supplier->phone }}
                                         <br>Email: {{ $purchase_details->supplier->email }}
                                         <br>Address: {{ $purchase_details->supplier->address }}
@@ -89,8 +88,8 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-truck padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->warehouse->name }}</h2>
-                                        {{ $purchase_details->supplier->company }}
+                                        <h2 class="">{{ ucfirst($purchase_details->warehouse->name) }}</h2>
+                                        {{ ucfirst($purchase_details->supplier->company) }}
                                         <p>{{ $purchase_details->supplier->address }},
                                             {{ $purchase_details->supplier->city }},
                                             {{ $purchase_details->supplier->state }},{{ $purchase_details->supplier->postal }}
@@ -131,13 +130,18 @@
                                             @endif
                                         </p>
                                     </div>
-                                    <div class="col-xs-12 order_barcodes">
+                                    <div class="col-xs-7 pull-right text-right">
                                         @php
                                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                         @endphp
-
-                                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128) !!}
-                                        {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
+                                         <div class="row" style="display: flex; align-items: center;">
+                                            <div class="col-xs-5">
+                                                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1,50) !!}
+                                            </div>
+                                            <div class="col-xs-5">
+                                                {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="clearfix"></div>
 
