@@ -4,7 +4,7 @@
 </div>
 <div class="well well-sm">
     <div class="row bold">
-        <div class="col-xs-4">Date: {{ $purchase_return_details->return_date }} <br>Reference:</div>
+        <div class="col-xs-4">Date: {{ $purchase_return_details->purchase_return_date }} <br>Reference:</div>
         <div class="col-xs-6 pull-right text-right">
             @php
                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();

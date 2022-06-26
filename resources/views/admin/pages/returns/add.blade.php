@@ -198,10 +198,6 @@
                                             tabindex="-1">Reset</a>
                                     </div>
                                 </div>
-                                <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                    data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                    value
-                                </small>
                             </div>
                         </div>
                     </form>
@@ -264,8 +260,6 @@
                             alert('Server Not Responding!');
                         } else {
                             $('#tbody').html(response.html);
-
-
                             $('#warehouseID').val(response.data.warehouseName);
                             $('#customerID').val(response.data.customerName);
 
@@ -290,15 +284,12 @@
 
                 },
                 success: function(result) {
-
                     // alert(result.amount);
                     $("#totalReturnQuantity").html(result.quantity);
                     $("#grandTotalAmount").html(result.amount);
 
                     $("#total_return_quantity").val(result.quantity);
                     $("#grand_total_amount").val(result.amount);
-
-
 
                 },
                 dataType: 'json',
@@ -348,6 +339,13 @@
                 delay: 100
             });
 
+        }
+        function checkValue() {
+            var cart_quantity = $('#total_return_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
         }
 
         function set_null() {

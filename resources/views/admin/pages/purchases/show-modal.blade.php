@@ -28,8 +28,28 @@
                 <p class="bold">
                     Date: {{ $result->purchase_date }}<br>
                     Reference: {{ $result->reference_no }}<br>
-                    Status: {{ $result->status }}<br>
-                    Payment Status: {{ $result->payment_status }}<br> </p>
+                    Status:
+                    @if ($result->status == 0)
+                        <span class="row_status label label-danger">{{ 'Returned' }}</span>
+                    @elseif($result->status == 1)
+                        <span class="row_status label label-info">{{ 'Pending' }}</span>
+                    @elseif($result->status == 2)
+                        <span class="row_status label label-warning">
+                            {{ 'Partial Returned' }}</span>
+                    @elseif($result->status == 3)
+                        <span class="row_status label label-success">{{ 'Received' }}</span>
+                    @else
+                    @endif
+                    <br>
+                    Payment Status: @if ($result->payment_status == 1)
+                        <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                    @elseif($result->payment_status == 2)
+                        <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                    @else
+                        <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                    @endif
+                    <br>
+                </p>
             </div>
             <div class="col-xs-7 pull-right text-right">
                 @php
@@ -51,20 +71,18 @@
     <div class="row" style="margin-bottom:15px;">
         <div class="col-xs-6">
             To:
-            <h2 class="">{{ $result->supplier->company }}</h2>
-            Attn: {{ $result->supplier->name }}
-            <br> <br>
+            <h2 class="">{{ ucfirst($result->supplier->company) }}</h2>
+            Attn: {{ ucfirst($result->supplier->name) }}
             <p></p>Tel: {{ $result->supplier->phone }}
             <br>Email: {{ $result->supplier->email }}
             <br>Address: {{ $result->supplier->address }}
         </div>
-        <div class="col-xs-6">
+        <div class="col-xs-6">      
             From:<br>
-            <h2 class="">{{ $result->warehouse->name }}</h2>
-            {{ $result->supplier->company }}
-            <p>{{ $result->supplier->address }},
-                {{ $result->supplier->city }},
-                {{ $result->supplier->state }},{{ $result->supplier->postal }}
+            <h2 class="">{{ ucfirst($result->warehouse->name) }}</h2>
+            Tel: {{ $result->warehouse->phone }} <br>
+            Email: {{ $result->warehouse->email }}
+            <p>{{ $result->warehouse->address }}
             </p><br>
         </div>
     </div>
@@ -225,7 +243,7 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 3)
+            @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 2)
             @else
                 <div class="btn-group">
                     <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit"
@@ -236,7 +254,7 @@
                 </div>
             @endif
 
-            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 2 || $result->status == 3)
+            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 0 || $result->status == 2)
             @else
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"

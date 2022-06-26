@@ -27,8 +27,8 @@
                         required input fields.
                     </p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.quantity_adjustments.update',$quantity_adjustment->id) }}" enctype="multipart/form-data"
-                        method="POST" onSubmit="return checkValue()">
+                    <form action="{{ route('admin.quantity_adjustments.update', $quantity_adjustment->id) }}"
+                        enctype="multipart/form-data" method="POST" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
                         <div class="row">
@@ -47,7 +47,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="{{ $quantity_adjustment->reference_no }}"
+                                        <input type="text" name="reference_no"
+                                            value="{{ $quantity_adjustment->reference_no }}"
                                             class="form-control input-tip" id="reference_no"> @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -66,11 +67,10 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="warehouse_id">Warehouse </label>
-                                        <input name="warehouse_id" id="warehouse_id" type="hidden"
-                                                        class="form-control"
-                                                        value="{{ $quantity_adjustment->warehouse_id }}">
-                                                    <input type="text" class="form-control"
-                                                        value="{{ ucfirst($quantity_adjustment->warehouse->name) }}" readonly>
+                                        <input name="warehouse_id" id="warehouse_id" type="hidden" class="form-control"
+                                            value="{{ $quantity_adjustment->warehouse_id }}">
+                                        <input type="text" class="form-control"
+                                            value="{{ ucfirst($quantity_adjustment->warehouse->name) }}" readonly>
                                     </div>
                                 </div>
                                 <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
@@ -143,7 +143,9 @@
                                                                 $changble_quantity = $update_adjustment_list[$key]['changble_quantity'];
                                                             @endphp
                                                             <tr>
-                                                                <th>{{ $product_sku }} - {{ $product_name }}
+                                                                <th onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
                                                                         name="product_id[]">
@@ -193,9 +195,9 @@
                                                         <th>
                                                             <strong id="total_adjustment_qty"> {{ $qty }}
                                                             </strong> --}}
-                                                            {{-- <input type="hidden" id="adjustment_total_qty"
+                                                {{-- <input type="hidden" id="adjustment_total_qty"
                                                                 name="adjustment_total_qty" value="{{ $qty }}"> --}}
-                                                    {{-- </tr>
+                                                {{-- </tr>
 
                                                 </tfoot> --}}
                                             </table>
@@ -240,6 +242,7 @@
         </div>
     </div>
     </div>
+    @include('admin.pages.product.product_details_modal');
 @endsection
 
 @push('scripts')
@@ -306,7 +309,8 @@
                             } else {
                                 var quantity = response.quantity;
                                 $('.ui-sortable').prepend(` <tr>
-                                    <th>${response.sku}-${response.name}
+                                    <th onClick="productDetails(${response.product_id })"
+                                                                data-toggle="modal" data-target="#modalDetails">${response.sku}-${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}"
                                                 value="${response.product_id}">
                                         </th>
@@ -391,7 +395,8 @@
                             console.log(value);
                             var quantity = value.quantity;
                             $('.ui-sortable').prepend(` <tr>
-                        <th>${value.sku}-${value.name}
+                        <th onClick="productDetails(${value.product_id })"
+                                                                data-toggle="modal" data-target="#modalDetails">${value.sku}-${value.name}
                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}"
                                     value="${value.product_id}">
                             </th>

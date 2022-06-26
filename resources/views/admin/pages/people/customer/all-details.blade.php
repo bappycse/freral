@@ -207,27 +207,14 @@
                                                         <th>Payment Status</th>
                                                     </tr>
                                                 </thead>
-
-                                                {{-- <tfoot class="">
-                                                    <tr class="active">
-                                                        <th></th>
-                                                        <th> </th>
-                                                        <th></th>
-                                                        <th>SL</th>
-                                                        <th>Product (Qty)</th>
-                                                        <th>
-                                                            <div class="text-right">108,320.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">50,000.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">58,320.00</div>
-                                                        </th>
-                                                        <th></th>
-                                                    </tr>
-                                                </tfoot> --}}
-                                                <tbody >
+                                                @php
+                                                    $grand_qty = 0;
+                                                    $total = 0;
+                                                    $total_paid = 0;
+                                                    $total_due = 0;
+                                                @endphp
+                                                
+                                                <tbody>
                                                     @forelse ($data['sales'] as $item)
                                                         <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
@@ -243,17 +230,36 @@
                                                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                             </td>
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
+                                                                data-target="#modalDetails">{{ Auth::user()->name }}</td>
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}</td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails"><strong>{{ $item->total_qty }}</strong></td>
+                                                                data-target="#modalDetails">
+                                                                @php
+                                                                    $grand_qty = $item->total_qty;
+                                                                @endphp
+                                                                <strong>{{ $item->total_qty }}</strong></td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails"><strong>{{ $item->total_amount }}</strong></td>
+                                                                data-target="#modalDetails">
+                                                                @php
+                                                                    $total += $item->total_amount;
+                                                                @endphp
+                                                                <strong>{{ $item->total_amount }}</strong>
+                                                            </td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails"><strong>{{ $item->paid }}</strong></td>
+                                                                data-target="#modalDetails">
+                                                                @php
+                                                                    $total_paid += $item->paid;
+                                                                @endphp
+                                                                <strong>{{ $item->paid }}</strong>
+                                                            </td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails"><strong>{{ $item->due }}</strong></td>
+                                                                data-target="#modalDetails">
+                                                                @php
+                                                                    $total_due += $item->due;
+                                                                @endphp
+                                                                <strong>{{ $item->due }}</strong>
+                                                            </td>
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">
                                                                 <div class="text-center">
@@ -275,6 +281,28 @@
                                                         </tr>
                                                     @endforelse
                                                 </tbody>
+                                                <tfoot class="">
+                                                    <tr class="active">
+                                                        <th></th>
+                                                        <th> </th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th>Product (Qty)</th>
+                                                        <th>
+                                                            <div class="text-right">{{ $grand_qty }}</div>
+                                                        </th>
+                                                        <th>
+                                                            <div class="text-right">{{ $total }}</div>
+                                                        </th>
+                                                        <th>
+                                                            <div class="text-right">{{ $total_paid }}</div>
+                                                        </th>
+                                                        <th>
+                                                            <div class="text-right">{{ $total_due }}</div>
+                                                        </th>
+                                                        <th></th>
+                                                    </tr>
+                                                </tfoot>
                                             </table>
 
                                         </div>

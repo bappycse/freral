@@ -23,8 +23,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.purchase.store') }}" enctype="multipart/form-data" method="post"
-                        onSubmit="return checkValue()">
+                    <form action="{{ route('admin.purchase.store') }}" name="purchaseForm" enctype="multipart/form-data"
+                        method="post" onSubmit="return checkValue()">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
@@ -42,8 +42,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -107,7 +107,8 @@
                                                                 @foreach ($suppliers as $item)
                                                                     @if ($supplier_id == $item->id)
                                                                         <option value="{{ $supplier_id }}">
-                                                                            {{ $item->name }} - {{ $item->phone }}</option>
+                                                                            {{ $item->name }} - {{ $item->phone }}
+                                                                        </option>
                                                                     @endif
                                                                 @endforeach
                                                             @else
@@ -123,22 +124,21 @@
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 8px; border-left: 0;">
                                                             <a href="#" id="toogle-customer-read-attr"
-                                                                class="external" tabindex="-1"> <i
-                                                                    class="fa fa-pencil" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                class="external" tabindex="-1"> <i class="fa fa-pencil"
+                                                                    id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1"> <i
-                                                                    class="fa fa-eye" id="addIcon"
+                                                                data-toggle="modal" data-target="#myModal" tabindex="-1">
+                                                                <i class="fa fa-eye" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#addSupllierModalForm"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                tabindex="-1"> <i class="fa fa-plus-circle"
+                                                                    id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div> @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -158,20 +158,23 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onchange="set_null();" onclick="set_null();"
+                                                <input type="text" name="add_item" value=""
+                                                    onchange="set_null();" onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -235,8 +238,10 @@
                                                                         value="{{ $product_price }}">
                                                                 </th>
                                                                 <th>
-                                                                    <input type="number" id="net_price_{{ $product_id }}"
-                                                                        name="net_price[]" value="{{ $purchase_price }}"
+                                                                    <input type="number"
+                                                                        id="net_price_{{ $product_id }}"
+                                                                        name="net_price[]"
+                                                                        value="{{ $purchase_price }}"
                                                                         onKeyup="count_purchase_total({{ $product_id }})"
                                                                         onchange="count_purchase_total({{ $product_id }})"
                                                                         class="form-control">
@@ -249,8 +254,7 @@
                                                                         id="quantity_{{ $product_id }}"
                                                                         class="form-control">
                                                                 </th>
-                                                                <th class="text-right"
-                                                                    id="subTotal_{{ $product_id }}">
+                                                                <th class="text-right" id="subTotal_{{ $product_id }}">
                                                                     {{ $prchase_total_price }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $prchase_total_price }}">
@@ -338,8 +342,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="0" onclick="paid_null();"
-                                            class="form-control" onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid" value="0"
+                                            onclick="paid_null();" class="form-control" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
@@ -354,18 +358,20 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due_date">Due Date</label>
-                                        <input type="date" name="due_date" id="due_date" value="0" class="form-control">
+                                        <input type="date" name="due_date" id="due_date" value="0"
+                                            class="form-control">
 
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
 
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value="" class="form-control tip">
+                                        <input type="text" name="payment_term" value=""
+                                            class="form-control tip">
 
                                     </div>
                                 </div>
@@ -440,50 +446,60 @@
                                 <div class="col-md-6">
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="company">Company</label>
-                                        <input type="text" id="company" name="company" class="form-control validate"
-                                            required>
+                                        <input type="text" id="company" name="company"
+                                            class="form-control validate" required>
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="name">Name</label>
-                                        <input type="text" name="name" id="name" class="form-control validate" required>
+                                        <input type="text" name="name" id="name"
+                                            class="form-control validate" required>
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
-                                        <input type="text" name="vat" id="vat" class="form-control validate">
+                                        <input type="text" name="vat" id="vat"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="gst">GST Number</label>
-                                        <input type="text" name="gst" id="gst" class="form-control validate">
+                                        <input type="text" name="gst" id="gst"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="email">Email</label>
-                                        <input type="email" name="email" id="email" class="form-control validate">
+                                        <input type="email" name="email" id="email"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                        <input type="text" name="phone" id="phone" class="form-control validate">
+                                        <input type="text" name="phone" id="phone"
+                                            class="form-control validate">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="address">Addres</label>
-                                        <input type="text" name="address" id="address" class="form-control validate">
+                                        <input type="text" name="address" id="address"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="city">City</label>
-                                        <input type="text" name="city" id="city" class="form-control validate">
+                                        <input type="text" name="city" id="city"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="state">State</label>
-                                        <input type="text" name="state" id="state" class="form-control validate">
+                                        <input type="text" name="state" id="state"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="postal">Postal Code</label>
-                                        <input type="text" name="postal" id="postal" class="form-control validate">
+                                        <input type="text" name="postal" id="postal"
+                                            class="form-control validate">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="country">Country</label>
-                                        <input type="text" name="country" id="country" class="form-control validate">
+                                        <input type="text" name="country" id="country"
+                                            class="form-control validate">
                                     </div>
                                 </div>
                             </div>
@@ -501,7 +517,6 @@
 @endsection
 @push('scripts')
     <script>
-
         $("#add_item").autocomplete({
 
             minLength: 2,
@@ -593,7 +608,7 @@
                                     </th>
                                     <th class="text-right" id="subTotal_${response.id}">${sub_total}</th>
                                     <th style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.id})"></i>
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_purech_items(${response.id})"></i>
                                     </th>
                                 </tr>`);
                             }
@@ -674,7 +689,7 @@
                     },
                     success: function(result) {
                         var total_product_price = purchase_price * quantity;
-                        $("#net_price_" + id + "").val(purchase_price);
+                        //$("#net_price_" + id + "").val(purchase_price);
                         $("#subTotal_" + id + "").html(total_product_price);
 
                         get_cart_total_amount_quantity();
@@ -688,7 +703,7 @@
         }
 
         function checkValue() {
-            var cart_quantity = $('#cart_quantity').val();
+            var cart_quantity = $('#purchase_total_qty').val();
             if (cart_quantity == 0) {
                 alert('Select Mimimum One Product in the cart');
                 return false;
@@ -726,7 +741,7 @@
 		
 							<th  class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
-								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_purech_items(${value.product_id})"></i>
 							</th>
                         </tr>`);
 
@@ -785,4 +800,3 @@
         });
     </script>
 @endpush
-

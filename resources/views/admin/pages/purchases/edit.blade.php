@@ -711,7 +711,7 @@
         }
 
         function checkValue() {
-            var cart_quantity = $('#cart_quantity').val();
+            var cart_quantity = $('#purchase_total_qty').val();
             if (cart_quantity == 0) {
                 alert('Select Mimimum One Product in the cart');
                 return false;
@@ -751,7 +751,7 @@
                             </th>
 							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
-								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_purech_items(${value.product_id})"></i>
 							</th>
                         </tr>`);
 

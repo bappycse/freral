@@ -23,7 +23,7 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post">
+                    <form action="{{ route('admin.purchase-return.store') }}" enctype="multipart/form-data" method="post" onSubmit="return checkValue()">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
@@ -349,6 +349,14 @@
 
         }
 
+        function checkValue() {
+            var cart_quantity = $('#total_return_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product in the cart');
+                return false;
+            }
+        }
+        
         function set_null() {
             document.getElementById("add_item").value = "";
         }

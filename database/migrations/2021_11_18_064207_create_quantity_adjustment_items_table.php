@@ -14,7 +14,7 @@ class CreateQuantityAdjustmentItemsTable extends Migration
             $table->foreignId('quantity_adjustment_id')->constrained('quantity_adjustments')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
-            $table->decimal('quantity')->nullable();
+            $table->decimal('quantity')->default(0);
             $table->integer('product_quantity')->default(0);
             $table->string('type')->nullable();
             $table->boolean('status')->default(1);

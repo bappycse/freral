@@ -75,9 +75,8 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->supplier->company }}</h2>
-                                        Attn: {{ $purchase_details->supplier->name }}
-                                        <br> <br>
+                                        <h2 class="">{{ ucfirst($purchase_details->supplier->company) }}</h2>
+                                        Attn: {{ ucfirst($purchase_details->supplier->name) }}
                                         <p></p>Tel: {{ $purchase_details->supplier->phone }}
                                         <br>Email: {{ $purchase_details->supplier->email }}
                                         <br>Address: {{ $purchase_details->supplier->address }}
@@ -89,8 +88,8 @@
                                     <div class="col-xs-2"><i class="fa fa-3x fa-truck padding010 text-muted"></i>
                                     </div>
                                     <div class="col-xs-10">
-                                        <h2 class="">{{ $purchase_details->warehouse->name }}</h2>
-                                        {{ $purchase_details->supplier->company }}
+                                        <h2 class="">{{ ucfirst($purchase_details->warehouse->name) }}</h2>
+                                        {{ ucfirst($purchase_details->supplier->company) }}
                                         <p>{{ $purchase_details->supplier->address }},
                                             {{ $purchase_details->supplier->city }},
                                             {{ $purchase_details->supplier->state }},{{ $purchase_details->supplier->postal }}
@@ -102,8 +101,8 @@
 
                                 <div class="col-xs-4 border-left">
 
-                                    <div class="col-xs-2"><i
-                                            class="fa fa-3x fa-file-text-o padding010 text-muted"></i></div>
+                                    <div class="col-xs-2"><i class="fa fa-3x fa-file-text-o padding010 text-muted"></i>
+                                    </div>
                                     <div class="col-xs-10">
                                         <h2 class="">Reference: {{ $purchase_details->reference_no }}</h2>
                                         <p style="font-weight:bold;">Date: {{ $purchase_details->purchase_date }}</p>
@@ -131,13 +130,18 @@
                                             @endif
                                         </p>
                                     </div>
-                                    <div class="col-xs-12 order_barcodes">
+                                    <div class="col-xs-7 pull-right text-right">
                                         @php
                                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                         @endphp
-
-                                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128) !!}
-                                        {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
+                                         <div class="row" style="display: flex; align-items: center;">
+                                            <div class="col-xs-5">
+                                                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1,50) !!}
+                                            </div>
+                                            <div class="col-xs-5">
+                                                {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="clearfix"></div>
 
@@ -204,8 +208,8 @@
                                                         style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
                                                         {{ $loop->iteration }}</td>
                                                     <td style="vertical-align:middle;background: #f0ad4e30">
-                                                    {{ $item->product->name }}<br>
-                                                    <small> SKU: {{ $item->product->sku }} </small>
+                                                        {{ $item->product->name }}<br>
+                                                        <small> SKU: {{ $item->product->sku }} </small>
 
                                                     </td>
                                                     <td style="background: #f0ad4e30">
@@ -293,8 +297,8 @@
                     <div class="buttons">
                         <div class="btn-group btn-group-justified">
                             <div class="btn-group">
-                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                                    title="" data-original-title="View Payments">
+                                <a href="" data-toggle="modal" data-target="#myModal"
+                                    class="tip btn btn-primary tip" title="" data-original-title="View Payments">
                                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View
                                         Payments</span>
                                 </a>
@@ -306,25 +310,31 @@
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                                    title="" data-original-title="Email">
+                                <a href="" data-toggle="modal" data-target="#myModal"
+                                    class="tip btn btn-primary tip" title="" data-original-title="Email">
                                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                                 </a>
                             </div>
                             <div class="btn-group">
-                                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                                <a href="" class="tip btn btn-primary" title=""
+                                    data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>
                             </div>
-                            <div class="btn-group">
-                                <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}"
-                                    class="tip btn btn-warning tip" title="" data-original-title="Edit">
-                                    <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
-                                </a>
-                            </div>
-                            @if ($purchase_details->status == 1)
+                            @if ($purchase_details->payment_status == 1 || $purchase_details->status == 2 || $purchase_details->status == 0)
+                            @else
                                 <div class="btn-group">
-                                    <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"
+                                    <a href="{{ route('admin.purchase.edit', $purchase_details->id) }}"
+                                        class="tip btn btn-warning tip" title="" data-original-title="Edit">
+                                        <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
+                                    </a>
+                                </div>
+                            @endif
+                            @if ($purchase_details->payment_status == 1 || $purchase_details->payment_status == 2 || $purchase_details->status == 0 || $purchase_details->status == 2)
+                            @else
+                                <div class="btn-group">
+                                    <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase"
+                                        rel="popover"
                                         onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $purchase_details->id }}').submit(); }

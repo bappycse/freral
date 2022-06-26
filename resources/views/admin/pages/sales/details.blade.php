@@ -82,11 +82,13 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                             <div class="col-xs-10">
+                                
                                 <h2 class="">{{ $order_detail->name ? $order_detail->name : '' }}</h2>
-                                {{ $order_detail->area ? $order_detail->area->name : '(Area)' }}<br>{{ $order_detail->district ? $order_detail->district->district_name : '(District)' }}<br>
-                                {{ $order_detail->country ? $order_detail->country->name : '(Country)' }}<p></p>Tel:
-                                {{ $order_detail->phone }}<br>Email:
-                                {{ $order_detail->email }}
+                                {{ $order_detail->area ? $order_detail->area->name : '(Area)' }}<br>
+                                {{ $order_detail->district ? $order_detail->district->district_name : '(District)' }}<br>
+                                {{ $order_detail->country ? $order_detail->country->name : '(Country)' }}<p></p>
+                                Tel: {{ $order_detail->phone }}
+                                <br>Email:{{ $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
                         </div>
@@ -96,9 +98,9 @@
                             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                             <div class="col-xs-10">
                                 <h2 class="">{{ Auth::user()->name }}</h2>
-
-                                New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                                <p></p>Tel: 01800000000<br>Email: {{ Auth::user()->email }}
+                                {{ Auth::user()->address }}<br>
+                                {{-- <p></p>Tel: {{ Auth::user()->phone }}<br> --}}
+                                Email: {{ Auth::user()->email }}
                             </div>
                             <div class="clearfix"></div>
 
@@ -108,7 +110,9 @@
                             <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
                             @if ($order_detail->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class="">{{ $order_detail->warehouse->name }}</h2>
+                                    <h2 class="">{{ $order_detail->warehouse->name }}</h2> <br>
+                                    {{ $order_detail->warehouse->phone }} <br>
+                                    {{ $order_detail->warehouse->email }}<br>
                                     {!! $order_detail->warehouse->address !!}
                                     <br>
                                 </div>

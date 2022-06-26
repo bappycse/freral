@@ -20,7 +20,7 @@ class CreateTransfersTable extends Migration
             
             $table->text('note')->nullable();
             $table->date('date')->nullable();
-            $table->decimal('quantity')->nullable();
+            $table->decimal('quantity')->default(0);
             $table->string('reference_no')->nullable();
             $table->string('attachment')->nullable();
             $table->tinyInteger('transfer_status')->default(1)->comment('Pending=1, Complete=2, Cancel=0');

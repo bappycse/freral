@@ -21,8 +21,8 @@ class CreateTransferItemsTable extends Migration
             $table->foreignId('warehouse_id')->nullable()->constrained('warehouses')->onDelete('cascade');
             $table->foreignId('to_warehouse_id')->constrained('warehouses')->onDelete('cascade');
 
-            $table->decimal('quantity_balance')->nullable();
-            $table->decimal('unit_quantity')->nullable();
+            $table->decimal('quantity_balance')->default(0);
+            $table->decimal('unit_quantity')->default(0);
             
             $table->timestamps();
             $table->softDeletes();

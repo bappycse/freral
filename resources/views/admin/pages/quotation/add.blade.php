@@ -27,7 +27,7 @@
                     </p>
                     @include('admin.alert_message')
 
-                    <form action="{{ route('admin.quotations.store') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('admin.quotations.store') }}" method="POST" enctype="multipart/form-data" onSubmit="return checkValue()">
                         @csrf
                         @method('POST')
 
@@ -967,7 +967,7 @@
         }
 
         function checkValue() {
-            var cart_quantity = $('#cart_quantity').val();
+            var cart_quantity = $('#sales_total_qty').val();
             if (cart_quantity == 0) {
                 alert('Select Mimimum One Product in the cart');
                 return false;
