@@ -33,7 +33,8 @@
                 <ul class="btn-tasks">
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title=""
+                                data-original-title="Actions">
                             </i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
@@ -82,13 +83,16 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                             <div class="col-xs-10">
-                                
-                                <h2 class="">{{ $order_detail->name ? $order_detail->name : '' }}</h2>
-                                {{ $order_detail->area ? $order_detail->area->name : '(Area)' }}<br>
-                                {{ $order_detail->district ? $order_detail->district->district_name : '(District)' }}<br>
-                                {{ $order_detail->country ? $order_detail->country->name : '(Country)' }}<p></p>
-                                Tel: {{ $order_detail->phone }}
-                                <br>Email:{{ $order_detail->email }}
+
+                                <h2 class="">
+                                    {{ ucfirst($order_detail->customer ? $order_detail->customer->name : $order_detail->name) }}
+                                </h2>
+                                {{ $order_detail->customer ? $order_detail->customer->customer_address->address : $order_detail->address }}<br>
+                                {{ $order_detail->customer ? $order_detail->customer->customer_address->area->name : $order_detail->area->name }}<br>
+                                {{ $order_detail->customer ? $order_detail->customer->customer_address->district->district_name : $order_detail->district->district_name }}<br>
+                                Tel:
+                                {{ $order_detail->customer ? $order_detail->customer->customer_address->phone : $order_detail->phone }}
+                                <br>Email:{{ $order_detail->customer ? $order_detail->customer->customer_address->email : $order_detail->email }}
                             </div>
                             <div class="clearfix"></div>
                         </div>
@@ -110,10 +114,10 @@
                             <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
                             @if ($order_detail->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class="">{{ $order_detail->warehouse->name }}</h2> <br>
-                                    {{ $order_detail->warehouse->phone }} <br>
-                                    {{ $order_detail->warehouse->email }}<br>
-                                    {!! $order_detail->warehouse->address !!}
+                                    <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2> <br>
+                                    Tel: {{ $order_detail->warehouse->phone }} <br>
+                                    Email: {{ $order_detail->warehouse->email }}<br>
+                                    Address: {!! $order_detail->warehouse->address !!}
                                     <br>
                                 </div>
                             @endif
@@ -144,28 +148,33 @@
                             <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
                             <p style="font-weight:bold;">Sale Status:
-                                {{ $order_detail->order_status == 1 ? 'Pending' : 'Completed' }}</p>
+                                @if ($order_detail->order_status == 0)
+                                    <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                                @elseif ($order_detail->order_status == 1)
+                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                @elseif ($order_detail->order_status == 2)
+                                    <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                                @elseif ($order_detail->order_status == 3)
+                                    <span class="row_status label label-info">{{ 'Hold' }}</span>
+                                @elseif ($order_detail->order_status == 4)
+                                    <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                                @elseif ($order_detail->order_status == 5)
+                                    <span class="row_status label label-success">{{ 'Delivered' }}</span>
+                                @elseif ($order_detail->order_status == 6)
+                                    <span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                                @endif
+                            </p>
 
                             <p style="font-weight:bold;">
                                 Payment Status :
 
-                                @switch($order_detail->payment_status)
-                                    @case(1)
-                                        <span>Pending</span>
-                                    @break
-
-                                    @case(2)
-                                        <span>Due</span>
-                                    @break
-
-                                    @case(3)
-                                        <span>Partial</span>
-                                    @break
-
-                                    @case(4)
-                                        <span>Paid</span>
-                                    @break
-                                @endswitch
+                                @if ($order_detail->payment_status == 2)
+                                    <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                @elseif($order_detail->payment_status == 0)
+                                    <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                @elseif($order_detail->payment_status == 1)
+                                    <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                @endif
 
                             </p>
                             <p style="font-weight:bold;">
@@ -288,7 +297,8 @@
                             <tfoot>
                                 @if ($sales_return->isNotEmpty())
                                     <tr>
-                                        <td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
+                                        <td colspan="4" style="text-align:right; padding-right:10px;">Total Return
+                                            (BDT)
                                         </td>
                                         <td style="text-align:right; padding-right:10px;">
                                             {{ number_format($return_total, 2) }}</td>
@@ -306,7 +316,8 @@
                                 @endphp
                                 @if ($order_discount > 0)
                                     <tr>
-                                        <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)
+                                        <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount
+                                            (BDT)
                                         </td>
                                         <td style="text-align:right; padding-right:10px;">
                                             @php
@@ -322,7 +333,8 @@
                                 @endphp
                                 @if ($tax > 0)
                                     <tr>
-                                        <td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+                                        <td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)
+                                        </td>
                                         <td style="text-align:right; padding-right:10px;">
 
                                             {{ number_format($tax, 2) }}
@@ -334,7 +346,8 @@
                                 @endphp
                                 @if ($shipping > 0)
                                     <tr>
-                                        <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+                                        <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)
+                                        </td>
                                         <td style="text-align:right; padding-right:10px;">
 
                                             {{ number_format($shipping, 2) }}
@@ -414,20 +427,20 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                            data-original-title="View Payments">
+                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                            title="" data-original-title="View Payments">
                             <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View Payments</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                            data-original-title="Add Payment">
+                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                            title="" data-original-title="Add Payment">
                             <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                            data-original-title="Email">
+                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                            title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
@@ -438,8 +451,8 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                            data-original-title="Add Delivery">
+                        <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                            title="" data-original-title="Add Delivery">
                             <i class="fa fa-truck"></i> <span class="hidden-sm hidden-xs">Add Delivery</span>
                         </a>
                     </div>
@@ -450,8 +463,9 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger bpo" title="" onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $order_detail->id }}').submit(); }" data-html="true"
-                            data-placement="top" data-original-title="<b>Delete Sale</b>">
+                        <a href="#" class="tip btn btn-danger bpo" title=""
+                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $order_detail->id }}').submit(); }"
+                            data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
                         </a>

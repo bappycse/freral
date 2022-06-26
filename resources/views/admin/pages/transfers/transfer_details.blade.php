@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Add Product
+    Add Transfers
 @endsection
 @section('content')
     <div class="row">
@@ -53,18 +53,16 @@
                 <div class="col-xs-6">
                     To:<br>
                     <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->warehouse->name) }}</h3>
-                    <p></p>
-                    <p>{{ $transfer_details->warehouse->address }} &nbsp;</p>
-                    <p></p>
-                    <p><br></p>
+                    <p>Email: {{ $transfer_details->warehouse->email }}</p>
+                    <p>Tel: {{ $transfer_details->warehouse->phone }}</p>
+                    <p>Address: {{ $transfer_details->warehouse->address }} &nbsp;</p>
                 </div>
                 <div class="col-xs-6">
                     From:
                     <h3 style="margin-top:10px;">{{ ucfirst($transfer_details->toWarehouse->name) }}</h3>
-                    <p></p>
-                    <p>{{ $transfer_details->toWarehouse->address }}</p>
-                    <p></p>
-                    <p><br></p>
+                    <p>Email: {{ $transfer_details->toWarehouse->email }}</p>
+                    <p>Tel: {{ $transfer_details->toWarehouse->phone }}</p>
+                    <p>Address: {{ $transfer_details->toWarehouse->address }}</p>
                 </div>
             </div>
             <div class="table-responsive">
@@ -122,8 +120,8 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary" title=""
-                            data-original-title="Email">
+                        <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
+                            title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
@@ -145,7 +143,8 @@
                     @endif
                     @if ($transfer_details->transfer_status == 1)
                         <div class="btn-group">
-                            <a href="#" class="tip btn btn-danger bpo" title="" data-original-title="Delete Transfer"
+                            <a href="#" class="tip btn btn-danger bpo" title=""
+                                data-original-title="Delete Transfer"
                                 onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $transfer_details->id }}').submit(); }">
                                 <i class="fa fa-trash-o"></i>Delete Transfer
                             </a>

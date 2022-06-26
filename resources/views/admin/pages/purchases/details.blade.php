@@ -89,10 +89,9 @@
                                     </div>
                                     <div class="col-xs-10">
                                         <h2 class="">{{ ucfirst($purchase_details->warehouse->name) }}</h2>
-                                        {{ ucfirst($purchase_details->supplier->company) }}
-                                        <p>{{ $purchase_details->supplier->address }},
-                                            {{ $purchase_details->supplier->city }},
-                                            {{ $purchase_details->supplier->state }},{{ $purchase_details->supplier->postal }}
+                                        <p> Email: {{ $purchase_details->warehouse->email }}, <br>
+                                            Tel: {{ $purchase_details->warehouse->phone }}, <br>
+                                            Address: {{ $purchase_details->warehouse->address }}
                                         </p><br>
                                     </div>
                                     <div class="clearfix"></div>
@@ -130,13 +129,13 @@
                                             @endif
                                         </p>
                                     </div>
-                                    <div class="col-xs-7 pull-right text-right">
+                                    <div class="col-xs-7">
                                         @php
                                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                         @endphp
-                                         <div class="row" style="display: flex; align-items: center;">
+                                        <div class="row" style="display: flex; align-items: center;">
                                             <div class="col-xs-5">
-                                                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1,50) !!}
+                                                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
                                             </div>
                                             <div class="col-xs-5">
                                                 {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
