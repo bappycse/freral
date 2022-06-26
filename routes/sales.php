@@ -13,19 +13,20 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.modal');
     Route::get('generate-pdf/{id}', [SaleController::class, 'generatePDF'])
         ->name('sales.generatePDF');
+    Route::get('add', [SaleController::class, 'create'])
+        ->name('sales.add');
+    Route::post('store', [SaleController::class, 'store'])
+        ->name('sales.store');
     Route::get('edit/{id}', [SaleController::class, 'edit'])
         ->name('sales.edit');
     Route::patch('update/{id}', [SaleController::class, 'update'])
         ->name('sales.update');
-    Route::get('add', [SaleController::class, 'salesAdd'])
-        ->name('sales.add');
-    Route::get('add-sale-by-quotation/{id}', [SaleController::class, 'add_sale_by_quotation'])
-        ->name('add_sale_by_quotation');
-    Route::post('store', [SaleController::class, 'store'])
-        ->name('sales.store');
     Route::delete('delete/{id}', [SaleController::class, 'destroy'])
         ->name('sales.destroy');
-    Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])
+
+    Route::get('add-sale-by-quotation/{id}', [SaleController::class, 'add_sale_by_quotation'])
+        ->name('add_sale_by_quotation');
+    Route::get('sale-return/{id}', [SaleController::class, 'salsalesAdde_return'])
         ->name('sales.return');
     Route::get('giftcard', [SaleController::class, 'giftCard'])
         ->name('sales.giftcard');
@@ -72,6 +73,6 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
     Route::get('/change-order-status', [SaleController::class, 'change_order_status'])
         ->name('change.order_status');
 
-    Route::get('/sale/warehouse/{id}', [SaleController::class, 'getDataByWarehouse'])
+    Route::get('/warehouse/{id}', [SaleController::class, 'getDataByWarehouse'])
         ->name('sale.by_warehouse');
 });

@@ -26,14 +26,14 @@ class CreateProductReturnItemsTable extends Migration
             $table->string('product_name')->nullable();
             $table->string('product_sku')->nullable();
             $table->string('product_type')->nullable();
-            $table->decimal('cost_price')->nullable();
-            $table->decimal('unit_price')->nullable();
-            $table->decimal('unit_discount')->nullable();
-            $table->decimal('price')->nullable();
-            $table->decimal('quantity')->nullable();
-            $table->decimal('total_discount')->nullable();
-            $table->decimal('subtotal')->nullable(); 
-            $table->decimal('total_amount')->nullable();
+            $table->decimal('cost_price')->default(0);
+            $table->decimal('unit_price')->default(0);
+            $table->decimal('unit_discount')->default(0);
+            $table->decimal('price')->default(0);
+            $table->decimal('quantity')->default(0);
+            $table->decimal('total_discount')->default(0);
+            $table->decimal('subtotal',19,2)->default(0); 
+            $table->decimal('total_amount',19,2)->default(0);
 
             $table->boolean('status')->default(1);
             $table->timestamps();
