@@ -49,29 +49,29 @@ class CreateProductOrdersTable extends Migration
             $table->string('comments')->nullable();
             $table->string('payment_getway')->nullable();
             
-            $table->integer('total_qty')->nullable();
-            $table->decimal('total_amount')->nullable();
+            $table->integer('total_qty')->default(0);
+            $table->decimal('total_amount',19,2)->default(0);
             $table->decimal('discounts')->default(0);
 
             $table->string('coupon_code')->nullable();
             $table->string('coupon_type')->nullable();
-            $table->decimal('coupon_discount')->nullable();
+            $table->decimal('coupon_discount')->default(0);
 
             $table->foreignId('tax_rate_id')->nullable()
             ->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->nullable()->default(0);
 
-            $table->decimal('sub_total')->nullable();
+            $table->decimal('sub_total',19,2)->default(0);
             $table->string('shipping_type')->nullable();
             $table->string('shipping_time')->nullable();
-            $table->decimal('shipping_charge')->nullable();
+            $table->decimal('shipping_charge')->default(0);
 
-            $table->decimal('order_discount')->nullable();
+            $table->decimal('order_discount')->default(0);
 
-            $table->decimal('grand_total')->nullable();
+            $table->decimal('grand_total',19,2)->default(0);
             
-            $table->decimal('paid')->nullable();
-            $table->decimal('due')->nullable();
+            $table->decimal('paid',19,2)->default(0);
+            $table->decimal('due',19,2)->default(0);
             $table->date('due_date')->nullable();
             $table->string('payment_status')->nullable();
 

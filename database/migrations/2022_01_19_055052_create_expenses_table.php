@@ -23,7 +23,7 @@ class CreateExpensesTable extends Migration
             $table->foreignId('expense_name_id')->constrained('chart_items')->onDelete('cascade');
             $table->string('expense_name')->nullable();
             $table->integer('expense_quantity')->nullable();
-            $table->decimal('expense_amount');
+            $table->decimal('expense_amount',19,2);
             $table->string('transection_type');
             $table->string('check_number')->nullable();
             $table->longText('expense_des')->nullable();

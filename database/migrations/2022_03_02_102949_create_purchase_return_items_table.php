@@ -29,7 +29,7 @@ class CreatePurchaseReturnItemsTable extends Migration
             $table->date('expire_date')->nullable();
             $table->date('purchase_date')->nullable();
 
-            $table->decimal('total_cost')->nullable();
+            $table->decimal('total_cost',19,2)->default(0);
             $table->string('supplier_part_no')->nullable();
 
             $table->boolean('status')->default(1);

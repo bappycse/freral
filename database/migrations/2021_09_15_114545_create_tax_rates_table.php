@@ -17,7 +17,7 @@ class CreateTaxRatesTable extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->string('code')->nullable();
-            $table->decimal('rate')->nullable();
+            $table->decimal('rate')->default(0);
             $table->string('type')->nullable();
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();

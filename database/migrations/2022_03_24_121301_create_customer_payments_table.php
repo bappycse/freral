@@ -17,7 +17,7 @@ class CreateCustomerPaymentsTable extends Migration
             $table->id();
             $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
             $table->foreignId('sales_id')->nullable()->constrained('product_orders')->onDelete('cascade');
-            $table->decimal('amount')->nullable();
+            $table->decimal('amount')->default(0);
             $table->string('reference_no')->nullable();
             $table->date('date')->nullable();
             $table->string('paid_by')->nullable()->enum('Cash','Cheque','Bkash','Nagad','Rocket','Credit Card','Gift Card','Online Payment','Other');
