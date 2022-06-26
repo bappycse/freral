@@ -140,16 +140,6 @@ class PurchaseController extends Controller
 
     public function store(Request $request)
     {
-        $this->validate($request, [
-            'supplier_id' => 'required',
-            'warehouse_id' => 'required',
-            'purchase_date' => 'required',
-            'purchase_items.*.product_id' => 'required',
-            'purchase_items.*.warehouse_id' => 'required',
-            'purchase_items.*.supplier_id' => 'required',
-            'purchase_items.*.purchase_date' => 'required',
-        ]);
-
         $total = $request->sub_total_amount;
         $supplier_id = $request->supplier_id;
         $supplier_id = $request->warehouse_id;

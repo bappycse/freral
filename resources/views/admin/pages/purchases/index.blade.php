@@ -189,9 +189,7 @@
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            <div class="text-center" class="text-center"
-                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                            <div class="text-center">
                                                 @if ($purchase->status == 0)
                                                     <span class="row_status label label-danger">{{ 'Returned' }}</span>
                                                 @elseif($purchase->status == 1)
@@ -201,35 +199,31 @@
                                                         {{ 'Partial Returned' }}</span>
                                                 @elseif($purchase->status == 3)
                                                     <span
-                                                        class="row_status label label-seccess">{{ 'Received' }}</span>
+                                                        class="row_status label label-success">{{ 'Received' }}</span>
                                                 @else
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="">
-                                            <div class="text-right" class="text-center"
-                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-right">
                                                 <strong>{{ $purchase->total_amount }}</strong>
                                             </div>
                                         </td>
-                                        <td class="">
-                                            <div class="text-right" class="text-center"
-                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                                data-target="#modalDetails"> <strong>{{ $purchase->paid }}</strong>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-right"> <strong>{{ $purchase->paid }}</strong>
                                             </div>
                                         </td>
-                                        <td class="">
-                                            <div class="text-right" class="text-center"
-                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-right">
                                                 <strong>{{ $purchase->total_amount - $purchase->paid }}</strong>
                                             </div>
                                         </td>
-                                        <td class="">
-                                            <div class="text-center" class="text-center"
-                                                onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
-                                                data-target="#modalDetails">
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                        data-target="#modalDetails">
+                                            <div class="text-center">
 
                                                 @if ($purchase->payment_status == 1)
                                                     <span
@@ -277,7 +271,7 @@
                                                             </a>
 
                                                         </li>
-                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0)
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
                                                             <li>
                                                                 <a
@@ -318,7 +312,7 @@
                                                             </li>
                                                         @endif
 
-                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 2)
+                                                        @if ($purchase->payment_status == 1 || $purchase->payment_status == 2 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#" class="po"

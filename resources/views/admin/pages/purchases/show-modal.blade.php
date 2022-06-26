@@ -225,7 +225,7 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 3)
+            @if ($result->payment_status == 1 || $result->status == 0 || $result->status == 2)
             @else
                 <div class="btn-group">
                     <a href="{{ route('admin.purchase.edit', $result->id) }}" class="tip btn btn-warning sledit"
@@ -236,7 +236,7 @@
                 </div>
             @endif
 
-            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 2 || $result->status == 3)
+            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->status == 0 || $result->status == 2)
             @else
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title="Delete Purchase" rel="popover"

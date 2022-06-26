@@ -751,7 +751,7 @@
                             </th>
 							<th class="text-right" id="subTotal_${value.product_id}">${sub_total}</th>
 							<th style="width: 30px !important; text-align: center;">
-								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"></i>
+								<i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_purech_items(${value.product_id})"></i>
 							</th>
                         </tr>`);
 
