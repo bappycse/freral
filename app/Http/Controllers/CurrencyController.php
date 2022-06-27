@@ -20,22 +20,11 @@ class CurrencyController extends Controller
         return view('admin.pages.settings.currency.index', compact('currency'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this -> validate($request,[
@@ -60,40 +49,21 @@ class CurrencyController extends Controller
         return redirect()->route('admin.currencies.index')->with('success','Currency Created Successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $currency = Currency::find($id);
+		    $currency = Currency::findOrFail($id);
             $view = view('admin.pages.settings.currency.updateform', compact('currency'))->render();
             return response()->json(['html' => $view]);
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         // $this -> validate($request,[
@@ -116,15 +86,8 @@ class CurrencyController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $currency = Currency::find($id);
         Currency::destroy($id);
         return redirect()->back()->with('error','Currency Deleted successfully!');
     }

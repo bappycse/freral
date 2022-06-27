@@ -45,7 +45,7 @@ class TaxRateController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $tax = TaxRate::find($id);
+            $tax = TaxRate::findOrFail($id);
             $view = view('admin.pages.settings.tax.updateform', compact('tax'))->render();
             return response()->json(['html' => $view]);
         }

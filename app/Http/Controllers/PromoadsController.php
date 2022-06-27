@@ -44,7 +44,7 @@ class PromoadsController extends Controller
         
         if ($request->ajax()) {
             $id = $request->id;
-		    $promoads = PromoAd::find($id);
+		    $promoads = PromoAd::findOrFail($id);
             $view = view('admin.pages.settings.promoads.updateform', compact('promoads'))->render();
             return response()->json(['html' => $view]);
         }

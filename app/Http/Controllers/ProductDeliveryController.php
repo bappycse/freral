@@ -12,12 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class ProductDeliveryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-
     function __construct()
     {
         $this->middleware('permission:delivery-list|delivery-create|delivery-edit|delivery-delete', ['only' => ['index', 'show']]);
@@ -28,20 +22,12 @@ class ProductDeliveryController extends Controller
 
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 10;
-        $keyword = $request->keyword;
         $delivery = ProductDelivery::orderBy('id', 'DESC')
             ->with('product_order', 'user')
-            ->paginate($per_page)
-            ->withQueryString();
+            ->get();
         return view('admin.pages.delivery.index', compact('delivery'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         $delivery_man = User::whereHas(
@@ -53,12 +39,6 @@ class ProductDeliveryController extends Controller
         return view('admin.pages.delivery.create', compact('delivery_man'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $condition = $request->product_order_id;
@@ -77,55 +57,34 @@ class ProductDeliveryController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\ProductDelivery  $productDelivery
-     * @return \Illuminate\Http\Response
-     */
+
     public function show(Request $request, $id)
     {
 
         $result = ProductOrder::with([
-            'customer', 'order_items', 'warehouse', 'product_delivery'
+            'customer' => function ($query) {
+                $query->with('customer_address');
+            }, 'order_items', 'warehouse', 'product_delivery'
             => function ($query) {
                 $query->with('user');
             }
-        ])->find($request->id);
+        ])->findOrFail($request->id);
         $view = view('admin.pages.delivery.delivery-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\ProductDelivery  $productDelivery
-     * @return \Illuminate\Http\Response
-     */
     public function edit(ProductDelivery $productDelivery)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\ProductDelivery  $productDelivery
-     * @return \Illuminate\Http\Response
-     */
+
     public function update(Request $request, ProductDelivery $productDelivery)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\ProductDelivery  $productDelivery
-     * @return \Illuminate\Http\Response
-     */
     public function destroy(ProductDelivery $productDelivery)
     {
         //

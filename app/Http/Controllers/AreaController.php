@@ -86,7 +86,7 @@ class AreaController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $area = Area::find($id);
+            $area = Area::findOrFail($id);
             $district = District::orderBy('id', 'ASC')->get();
             $view = view('admin.pages.settings.location.area.updateform', compact('area', 'district'))->render();
             return response()->json(['html' => $view]);

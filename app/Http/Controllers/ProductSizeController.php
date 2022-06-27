@@ -19,22 +19,11 @@ class ProductSizeController extends Controller
         return view('admin.pages.settings.productsize.index', compact('productsize'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this-> validate($request, [
@@ -50,41 +39,22 @@ class ProductSizeController extends Controller
         return redirect()->route('admin.productsize.index')->with('success', 'Product Size Created successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request, $id)
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $product_size = ProductSize::find($id);
+            $product_size = ProductSize::findOrFail($id);
             $view = view('admin.pages.settings.productsize.updateform', compact('product_size'))->render();
             return response()->json(['html' => $view]);
         }
             
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $this -> validate($request, [
@@ -100,15 +70,9 @@ class ProductSizeController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $product_size = ProductSize::find($id);
+        $product_size = ProductSize::findOrFail($id);
         
         ProductSize::destroy($id);
         return redirect()->back()->with('error', 'Size Deleted successfully!');

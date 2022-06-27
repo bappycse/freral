@@ -115,7 +115,7 @@ class PurchaseController extends Controller
         // $cart_purchase_list = [];
         foreach ($quotation_details->quotation_items as $item) {
             // return $product;
-            $product_details = Product::where('id', $item->product_id)->first();
+            $product_details = Product::find($item->product_id);
             $purchase_items[] = array(
                 "product_id" => $product_details->id,
                 "brand_id" => $product_details->brand_id,
@@ -256,7 +256,7 @@ class PurchaseController extends Controller
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
-        }])->find($id);
+        }])->findOrFail($id);
 
         $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
@@ -273,7 +273,7 @@ class PurchaseController extends Controller
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
-        }])->find($request->id);
+        }])->findOrFail($request->id);
 
         $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
@@ -290,7 +290,7 @@ class PurchaseController extends Controller
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
-        }])->find($request->id);
+        }])->findOrFail($request->id);
 
         $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
@@ -308,7 +308,7 @@ class PurchaseController extends Controller
 
         $product_details = Purchase::with(['purchase_items' => function ($q) {
             $q->with('product');
-        }])->find($id);
+        }])->findOrFail($id);
 
         // $cart_purchase_list = [];
         foreach ($product_details->purchase_items as $item) {
@@ -384,7 +384,7 @@ class PurchaseController extends Controller
         $supplier_id = $request->supplier_id;
         $warehouse_id = $request->warehouse_id;
 
-        $purchases = Purchase::with('purchase_items')->find($id);
+        $purchases = Purchase::with('purchase_items')->findOrFail($id);
 
         foreach ($purchases->purchase_items as $item) {
 
@@ -487,7 +487,7 @@ class PurchaseController extends Controller
     public function destroy($id)
     {
 
-        $purchase = Purchase::with('purchase_items')->find($id);
+        $purchase = Purchase::with('purchase_items')->findOrFail($id);
 
         Purchase::destroy($id);
 
@@ -527,7 +527,7 @@ class PurchaseController extends Controller
         $supplier_id = $request->supplier_id;
         $type = $request->type;
 
-        $product_details = Product::where('id', $product_id)->first();
+        $product_details = Product::find($product_id);
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
             if (!$purchase_warehouse_supplier) {
@@ -689,7 +689,7 @@ class PurchaseController extends Controller
     }
     public function generatePDF($id)
     {
-        $purchase_details = Purchase::with('purchase_items')->find($id);
+        $purchase_details = Purchase::with('purchase_items')->findOrFail($id);
         view()->share('purchase_details', $purchase_details);
         $pdf = PDF::loadView('admin.pages.purchases.myPDF', $purchase_details);
 
@@ -756,7 +756,7 @@ class PurchaseController extends Controller
 
     public function get_paymnent_histroy(Request $request, $id)
     {
-        $result = Purchase::find($request->id);
+        $result = Purchase::findOrFail($request->id);
         return response()->json($result);
     }
 }

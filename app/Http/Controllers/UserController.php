@@ -54,20 +54,20 @@ class UserController extends Controller
 
     public function show($id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         return view('admin.pages.people.users.show', compact('user'));
     }
 
     public function edit($id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         $roles = Role::all();
         $userRole = $user->roles->all();
         return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole'));
 
         // if ($request->ajax()) {
         //     $id = $request->id;
-        //     $user = User::find($id);
+        //     $user = User::findOrFail($id);
         //     $roles = Role::all();
         //     $view = view('admin.pages.people.users.updateform', compact('user','roles'))->render();
         //     return response()->json(['html' => $view]);
@@ -90,7 +90,7 @@ class UserController extends Controller
         //     $input = Arr::except($input,array('password'));
         // }
 
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         $user->update($input);
         DB::table('model_has_roles')->where('model_id', $id)->delete();
 
@@ -102,7 +102,7 @@ class UserController extends Controller
 
     public function destroy($id)
     {
-        User::find($id)->delete();
+        User::findOrFail($id)->delete();
         return redirect()->route('admin.users.index')
             ->with('error', 'User deleted successfully');
     }

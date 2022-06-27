@@ -203,7 +203,7 @@ class ReturnController extends Controller
 
 
         $request->session()->forget('product_order_data');
-        return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
+        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
     }
 
     public function store_return_product(Request $request)
@@ -285,7 +285,7 @@ class ReturnController extends Controller
     {
         $return_details = ProductReturn::with(['product_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($id);
+        }, 'warehouse'])->findOrFail($id);
         return view('admin.pages.returns.details', compact('return_details'));
     }
 
@@ -304,7 +304,7 @@ class ReturnController extends Controller
 
     public function destroy($id)
     {
-        $returnItems = ProductReturn::with('product_return_item')->find($id);
+        $returnItems = ProductReturn::with('product_return_item')->findOrFail($id);
 
         foreach ($returnItems->product_return_item as $item) {
             ProductPrice::where('product_id', $item->product_id)
@@ -320,7 +320,7 @@ class ReturnController extends Controller
     public function search_order_for_return(Request $request)
     {
         $product_orders = [];
-        $search_result = $request->term;
+        $search_result = intval($request->term);
 
         $product_return = ProductReturn::where('order_id', $search_result)->first();
 
@@ -357,7 +357,8 @@ class ReturnController extends Controller
     public function return_order_details(Request $request)
     {
         if ($request->id != 0) {
-            $order_details = ProductOrder::with(['warehouse', 'order_items'])->find($request->id);
+            $order_details = ProductOrder::with(['warehouse', 'order_items'])
+            ->find($request->id);
 
 
             foreach ($order_details->order_items as $item) {
@@ -557,7 +558,7 @@ class ReturnController extends Controller
     {
         $return_details = ProductReturn::with(['product_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($request->id);
+        }, 'warehouse'])->findOrFail($request->id);
         $view = view('admin.pages.returns.show-modal', compact('return_details'))->render();
         return response()->json(['html' => $view]);
     }

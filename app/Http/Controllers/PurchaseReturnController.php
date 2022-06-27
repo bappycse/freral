@@ -75,7 +75,7 @@ class PurchaseReturnController extends Controller
     public function add_purchase_return_byId(Request $request, $id)
     {
 
-        // $request->session()->forget('return_purchase_data');
+        $request->session()->forget('return_purchase_data');
 
         $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
             $q->with(['product']);
@@ -225,7 +225,7 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::where('id', $purchase_return['purchase_id'])->first();
+                $prs = Purchase::find($purchase_return['purchase_id']);
 
                 if ($prs->total_qty == $purchase_return['total_qty']) {
                     Purchase::where('id', $purchase_return['purchase_id'])
@@ -261,7 +261,7 @@ class PurchaseReturnController extends Controller
     {
         $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($id);
+        }, 'warehouse'])->findOrFail($id);
         return view('admin.pages.purchase_return.details', compact('purchase_return_details'));
     }
 
@@ -278,7 +278,7 @@ class PurchaseReturnController extends Controller
 
     public function destroy($id)
     {
-        $purchaseReturn = PurchaseReturn::with('purchase_return_item')->find($id);
+        $purchaseReturn = PurchaseReturn::with('purchase_return_item')->findOrFail($id);
 
         foreach ($purchaseReturn->purchase_return_item as $item) {
 
@@ -320,7 +320,8 @@ class PurchaseReturnController extends Controller
         Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('due', $purchaseReturn->total_amount);
 
-        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->first();
+        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)
+        ->first();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
                 ->update(array('status' => 0));
@@ -338,7 +339,7 @@ class PurchaseReturnController extends Controller
     public function search_purchase_for_return(Request $request)
     {
         $product_purchases = [];
-        $search_result = $request->term;
+        $search_result = intval($request->term);
 
         $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
 
@@ -552,7 +553,7 @@ class PurchaseReturnController extends Controller
     {
         $purchase_return_details = PurchaseReturn::with(['purchase_return_item' => function ($query) {
             $query->with('product');
-        }, 'warehouse'])->find($request->id);
+        }, 'warehouse'])->findOrFail($request->id);
         $view =  view('admin.pages.purchase_return.show-modal', compact('purchase_return_details'))->render();
         return response()->json(['html' => $view]);
     }
@@ -569,7 +570,8 @@ class PurchaseReturnController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
         ->where('products.id', $product_id)
         ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->first();
+        ->where('product_prices.quantity', '>', 0)
+        ->first();
 
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
@@ -677,6 +679,12 @@ class PurchaseReturnController extends Controller
             $msg = ['msg'=>"Quantity not found!",'data'=>0];
             return response()->json($msg);
         }
+    }
+    public function purchase_product_return_session_delete(Request $request)
+    {
+        $request->session()->forget('purchase_warehouse_supplier');
+        $request->session()->forget('purchase_product_return_list');
+        return back()->with('info','Session destroy successfully!!!');
     }
 
     public function purchase_return_total_amount_quantity(Request $request)

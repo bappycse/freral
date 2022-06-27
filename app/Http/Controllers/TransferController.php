@@ -108,7 +108,7 @@ class TransferController extends Controller
     {
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse'])->find($id);
+        }, 'warehouse', 'toWarehouse'])->findOrFail($id);
         return view('admin.pages.transfers.transfer_details', compact('transfer_details'));
         // return 'opps';
     }
@@ -122,7 +122,7 @@ class TransferController extends Controller
 
         $transfer_details = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse'])->find($id);
+        }, 'warehouse', 'toWarehouse'])->findOrFail($id);
 
         $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');
 
@@ -144,7 +144,8 @@ class TransferController extends Controller
         foreach ($transfer_details->transfer_items as $item) {
 
             $product_price = ProductPrice::where('product_id', $item->product_id)
-                ->where('warehouse_id',  $item->warehouse_id)->first();
+                ->where('warehouse_id',  $item->warehouse_id)
+                ->first();
 
             // return $product;
             $transfer_items[] = array(
@@ -229,7 +230,7 @@ class TransferController extends Controller
             }
         }
 
-        $created_purchase = Transfer::find($id);
+        $created_purchase = Transfer::findOrFail($id);
         $created_purchase->transfer_items()->forcedelete();
         $created_purchase->update($product_transfer);
         $created_purchase->transfer_items()->createMany($transfer_items);
@@ -243,7 +244,7 @@ class TransferController extends Controller
 
     public function destroy($id)
     {
-        $transfer = Transfer::with('transfer_items')->find($id);
+        $transfer = Transfer::with('transfer_items')->findOrFail($id);
         if ($transfer->transfer_status == '2') {
             foreach ($transfer->transfer_items as $item) {
                 // return  $item->to_warehouse_id;
@@ -262,7 +263,7 @@ class TransferController extends Controller
     }
     public function changeStatus($id)
     {
-        $transfer = Transfer::with('transfer_items')->find($id);
+        $transfer = Transfer::with('transfer_items')->findOrFail($id);
 
         if ($transfer->transfer_status == 2) {
             foreach ($transfer->transfer_items as $item) {
@@ -304,8 +305,10 @@ class TransferController extends Controller
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->first();
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('from_warehouse_id');
@@ -418,7 +421,11 @@ class TransferController extends Controller
         $unit_quantity = $request->unit_quantity;
         $type = $request->type;
 
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->first();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)
+        ->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)
+        ->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');
@@ -624,7 +631,7 @@ class TransferController extends Controller
     {
         $result = Transfer::with(['transfer_items' => function ($query) {
             $query->with('product');
-        }, 'warehouse', 'toWarehouse'])->find($request->id);
+        }, 'warehouse', 'toWarehouse'])->findOrFail($request->id);
         $view = view('admin.pages.transfers.transfer_modal', compact('result'))->render();
         return response()->json(['html' => $view]);
     }

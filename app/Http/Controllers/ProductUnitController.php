@@ -21,22 +21,11 @@ class ProductUnitController extends Controller
         return view('admin.pages.settings.units.index', compact('units'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this -> validate($request,[
@@ -61,40 +50,21 @@ class ProductUnitController extends Controller
         return redirect()->route('admin.units.index')->with('success','Unit Created Successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $units = ProductUnit::find($id);
+		    $units = ProductUnit::findOrFail($id);
             $view = view('admin.pages.settings.units.updateform', compact('units'))->render();
             return response()->json(['html' => $view]);
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $unit = [
@@ -110,15 +80,9 @@ class ProductUnitController extends Controller
         return redirect()->route('admin.units.index')->with('info','Unit Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $units = ProductUnit::find($id);
+        $units = ProductUnit::findOrFail($id);
         ProductUnit::destroy($id);
         return redirect()->back()->with('error','Unit Deleted successfully!');
     }

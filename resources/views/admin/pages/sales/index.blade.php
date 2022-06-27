@@ -138,7 +138,12 @@
                                             <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
                                             <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }}
                                             <br>
-                                            <strong>Addr:&nbsp;</strong>{{ $item->customer ? $item->customer->address : '' }}
+                                            <strong>Addr:&nbsp;</strong>
+                                            {{ $item->customer ? $item->customer->customer_address->address : '' }}, 
+                                            {{-- {{ $item->customer->customer_address->area ? $item->customer->customer_address->area->name : '' }},
+                                            {{ $item->customer->customer_address->district ? $item->customer->customer_address->district->district_name : '' }},
+                                            {{ $item->customer->customer_address->division ? $item->customer->customer_address->division->division_name : '' }} --}}
+
 
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"

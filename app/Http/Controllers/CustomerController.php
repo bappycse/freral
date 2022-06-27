@@ -92,7 +92,8 @@ class CustomerController extends Controller
 
     public function show(Request $request, $id)
     {
-        $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($request->id);
+        $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
+        ->findOrFail($request->id);
         $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -101,7 +102,8 @@ class CustomerController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')->find($id);
+            $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
+            ->findOrFail($id);
             $districts = District::orderBy('district_name', 'ASC')->get();
 
             $view = view('admin.pages.people.customer.updateform', compact('customer', 'districts'))->render();
@@ -152,7 +154,7 @@ class CustomerController extends Controller
 
     public function destroy($id)
     {
-        $customer = Customer::find($id);
+        $customer = Customer::findOrFail($id);
         // if ($warehouse->logo) {
         // 	Storage::delete('public/images/brand/' . $warehouse->logo);
         // }

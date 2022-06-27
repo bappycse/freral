@@ -63,7 +63,7 @@ class BlogController extends Controller
 
         if ($request->ajax()) {
             $id = $request->id;
-            $blog = Blog::find($id);
+            $blog = Blog::findOrFail($id);
             $view = view('admin.pages.frontend.blog.updateform', compact('blog'))->render();
             return response()->json(['html' => $view]);
         }

@@ -297,7 +297,7 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
-        $brand = Brand::find($product['brand_id']);
+        $brand = Brand::findOrFail($product['brand_id']);
 
         $saved_product = Product::create($product);
 
@@ -330,7 +330,7 @@ class GroupProductController extends Controller
                     $q->with('brand', 'productPrices');
                 }]);
             }
-        ])->find($id);
+        ])->findOrFail($id);
 
         $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
         $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
@@ -351,7 +351,7 @@ class GroupProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with('categories', 'productPrices', 'groupProducts')->find($id);
+        $product = Product::with('categories', 'productPrices', 'groupProducts')->findOrFail($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
@@ -489,8 +489,8 @@ class GroupProductController extends Controller
         ]);
 
         // return $data;
-        $brand = Brand::find($product['brand_id']);
-        $product_model = Product::find($id);
+        $brand = Brand::findOrFail($product['brand_id']);
+        $product_model = Product::findOrFail($id);
         $product_model->update($product);
 
         if ($data['categories'] != []) {
@@ -522,7 +522,7 @@ class GroupProductController extends Controller
 
     public function destroy($id)
     {
-        $product_model = Product::find($id);
+        $product_model = Product::findOrFail($id);
         if ($product_model->productImages) {
 
             foreach ($product_model->productImages as $olditem) {
@@ -569,7 +569,7 @@ class GroupProductController extends Controller
                     $q->with('brand', 'productPrices');
                 }]);
             }
-        ])->find($request->id);
+        ])->findOrFail($request->id);
         $group_product_id = GroupProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
         $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
             ->min('price');

@@ -42,10 +42,10 @@
             </div>
             <div class="row">
                 <div class="col-xs-6">
-                    <h3 style="margin-top:10px;">{{ $purchase_return_details->warehouse->name }}</h3>
-                    <p></p>
+                    <h3 style="margin-top:10px;">{{ ucfirst($purchase_return_details->warehouse->name) }}</h3>
+                    <p>Email: {{ $purchase_return_details->warehouse->email }}</p>
+                    <p>Tel: {{ $purchase_return_details->warehouse->phone }}</p>
                     <p>{{ $purchase_return_details->warehouse->address }}&nbsp;</p>
-                    <p></p>
                     <p><br></p>
                 </div>
             </div>

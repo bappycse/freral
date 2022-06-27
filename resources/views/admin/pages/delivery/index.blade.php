@@ -90,11 +90,7 @@
                                     @if ($item->product_order)
                                         <tr>
                                             <td>
-                                                @php
-                                                    $i = $delivery->perPage() * ($delivery->currentPage() - 1);
-                                                @endphp
-                                                {{-- {{ $i }} --}}
-                                                {{ $loop->iteration + $i }}
+                                                {{ $loop->iteration  }}
                                             </td>
                                             <td class="text-center"
                                                 onclick="deliveryDetails({{ $item->product_order_id }})"

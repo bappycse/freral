@@ -104,7 +104,7 @@ class BrandController extends Controller
 
         if ($request->ajax()) {
             $id = $request->id;
-            $brand = Brand::find($id);
+            $brand = Brand::findOrFail($id);
             $view = view('admin.pages.settings.brands.updateform', compact('brand'))->render();
             return response()->json(['html' => $view]);
         }

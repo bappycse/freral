@@ -69,7 +69,7 @@ class SliderController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $slider = Slider::find($id);
+            $slider = Slider::findOrFail($id);
             $view = view('admin.pages.frontend.slider.updateform', compact('slider'))->render();
             return response()->json(['html' => $view]);
         }

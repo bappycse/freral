@@ -34,18 +34,16 @@
     <div class="col-xs-6">
         To:<br>
         <h3 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h3>
-        <p></p>
-        <p>{{ $result->warehouse->address }}&nbsp;</p>
-        <p></p>
-        <p><br></p>
+        <p>Email: {{ $result->warehouse->email }}</p>
+        <p>Tel: {{ $result->warehouse->phone }}</p>
+        <p>Address: {{ $result->warehouse->address }}&nbsp;</p>
     </div>
     <div class="col-xs-6">
         From:
         <h3 style="margin-top:10px;">{{ ucfirst($result->toWarehouse->name) }}</h3>
-        <p></p>
-        <p>{{ $result->toWarehouse->address }}</p>
-        <p></p>
-        <p><br></p>
+        <p>Email: {{ $result->toWarehouse->email }}</p>
+        <p>Tel: {{ $result->toWarehouse->phone }}</p>
+        <p>Address: {{ $result->toWarehouse->address }}</p>
     </div>
 </div>
 <div class="table-responsive">
