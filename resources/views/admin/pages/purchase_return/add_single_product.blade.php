@@ -308,7 +308,7 @@
                                 <div class="fprom-group">
                                     <input type="submit" value="Submit" class="btn btn-primary"
                                         style="padding: 6px 15px; margin:15px 0;">
-                                    <a href="{{ route('admin.add.purchase_return_by_single_product') }}"
+                                    <a href="{{ route('admin.purchase.product_return_session_delete') }}"
                                         class="btn btn-danger">Reset</a>
                                 </div>
                             </div>

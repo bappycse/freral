@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\PurchaseReturnController;
-// use App\Http\Controllers\PurchaseReturnItemController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -39,6 +38,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/purchase-product-return-delete', [PurchaseReturnController::class, 'purchase_product_return_delete'])
     ->name('purchase_product_return_delete');
+
+    Route::get('/purchase-product-return-session-delete', [PurchaseReturnController::class, 'purchase_product_return_session_delete'])
+    ->name('purchase.product_return_session_delete');
 
 
     Route::post('return-purchase-product-store', [PurchaseReturnController::class, 'returnProductstore'])
