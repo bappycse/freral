@@ -56,8 +56,8 @@ class QuotationController extends Controller
 
         // $tax = TaxRate::findOrFail($request->taxes_id);
         
-        $customer = Customer::where('id', $customer_id)->firstOrFail();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
+        $customer = Customer::findOrFail($customer_id);
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
         $products = Session::get('quotation_product_list');
         // return $products;
@@ -177,7 +177,7 @@ class QuotationController extends Controller
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
                 ->where('product_prices.deleted_at', NULL)
-                ->firstOrFail();
+                ->first();
 
             $update_quotation_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -221,8 +221,8 @@ class QuotationController extends Controller
         $grand_total = $total - $order_discount;
 
         $customer_id = $request->customer_id;
-        $customer = Customer::where('id', $customer_id)->firstOrFail();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
+        $customer = Customer::findOrFail($customer_id);
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
         $products = Session::get('update_quotation_product_list');
         // return $products;
@@ -340,7 +340,7 @@ class QuotationController extends Controller
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.deleted_at', NULL)
-            ->firstOrFail();
+            ->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('quotation_warehouse_customer_supplier');
@@ -529,7 +529,7 @@ class QuotationController extends Controller
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.deleted_at', NULL)
-            ->firstOrFail();
+            ->first();
 
         if ($product_details) {
 

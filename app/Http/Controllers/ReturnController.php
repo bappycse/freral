@@ -143,7 +143,7 @@ class ReturnController extends Controller
             // return  $item['product_id'];
             $ord_item = ProductOrderItem::where('product_id', $item['product_id'])
                 ->where('product_order_id', $product_return['order_id'])
-                ->where('warehouse_id', $item['warehouse_id'])->firstOrFail();
+                ->where('warehouse_id', $item['warehouse_id'])->first();
 
             ProductPrice::where('product_id', $item['product_id'])
                 ->where('warehouse_id', $item['warehouse_id'])
@@ -320,9 +320,9 @@ class ReturnController extends Controller
     public function search_order_for_return(Request $request)
     {
         $product_orders = [];
-        $search_result = $request->term;
+        $search_result = intval($request->term);
 
-        $product_return = ProductReturn::where('order_id', $search_result)->firstOrFail();
+        $product_return = ProductReturn::where('order_id', $search_result)->first();
 
         if ($product_return) {
             $order = "Already added this order";
@@ -418,7 +418,7 @@ class ReturnController extends Controller
         foreach ($order_details as $key => $returnItem) {
 
             $oldPrOrdItem = ProductOrderItem::where('product_order_id', $returnItem['product_order_id'])
-                ->where('product_id', $returnItem['product_id'])->firstOrFail();
+                ->where('product_id', $returnItem['product_id'])->first();
 
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['price'];
@@ -576,12 +576,12 @@ class ReturnController extends Controller
 
         $isOrdItem = ProductOrderItem::where('warehouse_id', $warehouse_id)
             ->where('product_id', $product_id)
-            ->where('customer_id', $customer_id)->firstOrFail();
+            ->where('customer_id', $customer_id)->first();
 
         if ($isOrdItem) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $isOrdItem->product_id)->where('product_prices.warehouse_id', $isOrdItem->warehouse_id)
-                ->firstOrFail();
+                ->first();
             if ($product_details) {
                 $return_order_warehouse_customer = $request->session()->get('return_order_warehouse_customer');
                 if (!$return_order_warehouse_customer) {

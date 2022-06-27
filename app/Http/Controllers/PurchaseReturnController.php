@@ -213,7 +213,7 @@ class PurchaseReturnController extends Controller
 
                 // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 //     ->where('product_id', $item['product_id'])
-                //     ->firstOrFail();
+                //     ->first();
                 // if ($quantity->total_quantity > 0) {
                 //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
                 // } else {
@@ -225,7 +225,7 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::where('id', $purchase_return['purchase_id'])->firstOrFail();
+                $prs = Purchase::findOrFail($purchase_return['purchase_id']);
 
                 if ($prs->total_qty == $purchase_return['total_qty']) {
                     Purchase::where('id', $purchase_return['purchase_id'])
@@ -305,7 +305,7 @@ class PurchaseReturnController extends Controller
 
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
             //     ->where('product_id', $item->product_id)
-            //     ->firstOrFail();
+            //     ->first();
             // $averages = ceil($amount->total_amount / $quantity->total_quantity);\
             // Product::where('id', $item->product_id)->update(array('cost_price' => $averages));
 
@@ -320,7 +320,8 @@ class PurchaseReturnController extends Controller
         Purchase::where('id', $purchaseReturn->purchase_id)
             ->increment('due', $purchaseReturn->total_amount);
 
-        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)->firstOrFail();
+        $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)
+        ->first();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
                 ->update(array('status' => 0));
@@ -338,9 +339,9 @@ class PurchaseReturnController extends Controller
     public function search_purchase_for_return(Request $request)
     {
         $product_purchases = [];
-        $search_result = $request->term;
+        $search_result = intval($request->term);
 
-        $product_return = PurchaseReturn::where('purchase_id', $search_result)->firstOrFail();
+        $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
 
         if ($product_return) {
             $purchase = "Already added this purchase";
@@ -569,7 +570,7 @@ class PurchaseReturnController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
         ->where('products.id', $product_id)
         ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->firstOrFail();
+        ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');

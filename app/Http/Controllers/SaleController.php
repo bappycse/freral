@@ -80,7 +80,7 @@ class SaleController extends Controller
 
         $quotation_details = Quotation::with('quotation_items', 'warehouse')->findOrFail($id);
         $district = District::orderBy('id', 'ASC')->get();
-        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->firstOrFail();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('cart_product_list')) {
@@ -105,7 +105,7 @@ class SaleController extends Controller
         foreach ($quotation_details->quotation_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)->firstOrFail();
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
 
             $cart_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -148,14 +148,14 @@ class SaleController extends Controller
         $order_discount = $request->order_discount;
         $shipping = $request->shipping_charge;
         // $tax_id = $request->taxes_id;
-        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->firstOrFail();
+        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
         $grand_total = $total - $request->order_discount;
         // $taxes_value = ceil(($total * $tax) / 100);
         // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
-        $customer = Customer::where('id', $customer_id)->firstOrFail();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
+        $customer = Customer::findOrFail($customer_id);
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
         if (Session::has('cart_product_list')) {
             $products = Session::get('cart_product_list');
@@ -322,10 +322,10 @@ class SaleController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $product_orders = ProductOrder::with('order_items', 'warehouse')->where('id', $id)->firstOrFail();
+        $product_orders = ProductOrder::with('order_items', 'warehouse')->where('id', $id)->first();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $district = District::orderBy('id', 'ASC')->get();
-        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->firstOrFail();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('update_cart_product_list')) {
@@ -336,7 +336,7 @@ class SaleController extends Controller
         foreach ($product_orders->order_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)->firstOrFail();
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
 
             $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -385,7 +385,7 @@ class SaleController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->firstOrFail();
+            ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
 
@@ -681,12 +681,12 @@ class SaleController extends Controller
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge;
         $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->firstOrFail();
+        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
 
         $taxes_value = $request->taxes;
         $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
-        $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->firstOrFail();
+        $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
 
         if (Session::has('update_cart_product_list')) {
             $products = Session::get('update_cart_product_list');

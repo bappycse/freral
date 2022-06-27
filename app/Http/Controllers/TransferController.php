@@ -144,7 +144,8 @@ class TransferController extends Controller
         foreach ($transfer_details->transfer_items as $item) {
 
             $product_price = ProductPrice::where('product_id', $item->product_id)
-                ->where('warehouse_id',  $item->warehouse_id)->firstOrFail();
+                ->where('warehouse_id',  $item->warehouse_id)
+                ->first();
 
             // return $product;
             $transfer_items[] = array(
@@ -304,8 +305,10 @@ class TransferController extends Controller
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-            ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->firstOrFail();
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('from_warehouse_id');
@@ -418,7 +421,11 @@ class TransferController extends Controller
         $unit_quantity = $request->unit_quantity;
         $type = $request->type;
 
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)->where('product_prices.quantity', '>', 0)->firstOrFail();
+        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+        ->where('products.id', $product_id)
+        ->where('product_prices.warehouse_id', $warehouse_id)
+        ->where('product_prices.quantity', '>', 0)
+        ->first();
 
         if ($product_details) {
             $from_warehouse_id = $request->session()->get('update_transfer_from_warehouse_id');

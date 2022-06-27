@@ -111,7 +111,7 @@ class IncomeController extends Controller
         $tableName = $request->income_source;
         $id = $request->income_source_id;
 
-        $data = DB::table($tableName)->where('id', $id)->select('name')->firstOrFail();
+        $data = DB::table($tableName)->where('id', $id)->select('name')->first();
         return response()->json($data);
     }
 
@@ -119,7 +119,7 @@ class IncomeController extends Controller
     {
         $id = $request->income_name_id;
 
-        $data = ChartItem::where('id', $id)->select('item_name')->firstOrFail();
+        $data = ChartItem::where('id', $id)->select('item_name')->first();
         return response()->json($data);
     }
 }

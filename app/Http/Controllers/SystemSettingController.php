@@ -9,7 +9,7 @@ class SystemSettingController extends Controller
 {
     public function index()
     {
-        $system_settings = SystemSetting::firstOrFail();
+        $system_settings = SystemSetting::first();
         return view('admin.pages.settings.system_settings.index', compact('system_settings'));
     }
 
