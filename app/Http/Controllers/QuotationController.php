@@ -47,10 +47,10 @@ class QuotationController extends Controller
         // return $request->all();
         $total_qty = $request->quantity1;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
-        $shipping = $request->shipping_charge;
+        $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
 
         $total = $request->sub_total_amount + $taxes_value + $shipping;
-        $order_discount = $request->order_discount;
+        $order_discount = $request->order_discount ? $request->order_discount : 0;
         $grand_total = $total - $order_discount;
         $customer_id = $request->customer_id;
 
