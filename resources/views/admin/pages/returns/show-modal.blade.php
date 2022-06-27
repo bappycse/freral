@@ -37,11 +37,10 @@
 </div>
 <div class="row">
     <div class="col-xs-6">
-        <h3 style="margin-top:10px;">{{ $return_details->warehouse->name }} ( 3 )</h3>
-        <p></p>
-        <p>{{ $return_details->warehouse->address }}&nbsp;</p>
-        <p></p>
-        <p><br></p>
+        <h3 style="margin-top:10px;">{{ ucfirst($return_details->warehouse->name) }}</h3>
+        <p>Email: {{ $return_details->warehouse->email }}</p>
+        <p>Tel: {{ $return_details->warehouse->phone }}</p>
+        <p>Address: {{ $return_details->warehouse->address }}&nbsp;</p>
     </div>
 </div>
 <div class="table-responsive">
@@ -91,8 +90,8 @@
     <div class="col-xs-12">
     </div>
     <div class="col-xs-4 pull-left">
-        <p>Created by: Jasim Uddin </p>
-        <p>Updated by: Jasim Uddin </p>
+        <p>Created by: {{ Auth::user()->name }} </p>
+        <p>Updated by: {{ Auth::user()->name }} </p>
         <p>&nbsp;</p>
         <hr>
         <p>Stamp &amp; Signature</p>

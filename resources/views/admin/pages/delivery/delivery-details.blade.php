@@ -11,35 +11,27 @@
 
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <h2 class="">{{ $result->customer->name }}</h2>
-                        @if ($result->area)
-                            {{ $result->area->name }}<br>
-                        @else
-                            {{ '(No Name)' }}<br>
-                        @endif
-                        @if ($result->district)
-                            <br>{{ $result->district->district_name }}<br>
-                        @else
-                            {{ '(No District)' }}
-                        @endif
 
-                        @if ($result->country)
-                            {{ $result->country->name }}
-                        @endif
-                        <p>Tel: {{ $result->phone }}<br>
-                            Email:{{ $result->email }}</p>
+                        <h2 class="">
+                            {{ $result->customer ? ucfirst($result->customer->name) : ucfirst($result->name) }}</h2>
+                        {{ $result->customer ? $result->customer->customer_address->address : $result->address }}
+                        <br>{{ $result->customer ? $result->customer->customer_address->district->district_name : $result->district->district_name }}
+                        <p>Tel: {{ $result->customer ? $result->customer->phone : $result->phone }}
+                            Email:{{ $result->customer ? $result->customer->email : $result->email }}</p>
                     </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-4">
                     <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-                            @if ($result->warehouse)
-                                <div class="col-xs-10">
-                                    <h2 class="">{{ $result->warehouse->name }}</h2>
-                                    {!! $result->warehouse->address !!}
-                                    <br>
-                                </div>
-                            @endif
+                    @if ($result->warehouse)
+                        <div class="col-xs-10">
+                            <h2 class="">{{ ucfirst($result->warehouse->name) }}</h2>
+                            Email: {{ $result->warehouse->email }}
+                            Tel: {{ $result->warehouse->phone }}
+                            Address:{!! $result->warehouse->address !!}
+                            <br>
+                        </div>
+                    @endif
 
                     <div class="clearfix"></div>
                 </div>
@@ -47,10 +39,9 @@
                 <div class="col-xs-4 border-right">
                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                     <div class="col-xs-10">
-                        <h2 class=""> {{ $result->product_delivery->user->name }}</h2>
-
-                        New DOHS Mohakhali<br>Dhaka Dhaka<br>
-                        <p></p>Tel: 01800000000<br>Email: {{ $result->product_delivery->user->email }}
+                        <h2 class=""> {{ ucfirst($result->product_delivery->user->name) }}</h2>
+                        Tel:{{ $result->product_delivery->user->phone }} <br>
+                        Email: {{ $result->product_delivery->user->email }}
                     </div>
                     <div class="clearfix"></div>
 
@@ -132,7 +123,7 @@
                         <tr>
                             <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
                             <td style="text-align:right; padding-right:10px;">
-                                {{  $result->shipping_charge}}
+                                {{ $result->shipping_charge }}
                             </td>
                         </tr>
                         <tr>
@@ -153,7 +144,8 @@
                         <tr>
                             <td colspan="4" style="text-align:right; font-weight:bold;">Balance (BDT)
                             </td>
-                            <td style="text-align:right; font-weight:bold;">{{ $result->grand_total - $result->paid }}</td>
+                            <td style="text-align:right; font-weight:bold;">
+                                {{ $result->grand_total - $result->paid }}</td>
                         </tr>
 
                     </tfoot>
@@ -170,8 +162,7 @@
 
                             <div class="col-md-5">
                                 <select name="delivery_status" id="delivery_status"
-                                    onChange="getReasonStatus('delivery_status', 'reason_status')"
-                                    class="form-control">
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control">
                                     <option value=""> Select Status </option>
                                     <option value="1"> Pending </option>
                                     <option value="2"> Delivered </option>
@@ -207,20 +198,20 @@
     <div class="buttons">
         <div class="btn-group btn-group-justified">
             <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="View Payments">
+                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                    title="" data-original-title="View Payments">
                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View Payments</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Add Payment">
+                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                    title="" data-original-title="Add Payment">
                     <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Email">
+                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                    title="" data-original-title="Email">
                     <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
                 </a>
             </div>
@@ -230,8 +221,8 @@
                 </a>
             </div>
             <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip" title=""
-                    data-original-title="Add Delivery">
+                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
+                    title="" data-original-title="Add Delivery">
                     <i class="fa fa-truck"></i> <span class="hidden-sm hidden-xs">Add Delivery</span>
                 </a>
             </div>

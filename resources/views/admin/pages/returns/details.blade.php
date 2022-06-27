@@ -20,7 +20,8 @@
                 onclick="window.print();">
                 <i class="fa fa-print"></i> Print </button>
             <div class="text-center" style="margin-bottom:20px;">
-                <img src="{{ asset('admin') }}/uploads/logos/logo2.png" alt="Azan Wholesale">
+                <img src="{{ @App::make('url')->to('/') . $return_details->warehouse->photo }}"
+                    alt="{{ $return_details->warehouse->name }}">
             </div>
             <div class="well well-sm">
                 <div class="row bold">
@@ -33,16 +34,17 @@
                                 $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
                             }
                         @endphp
-                       <br>Order ID: ORD-{{ date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id }}
+                        <br>Order ID:
+                        ORD-{{ date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id }}
 
                     </div>
                     <div class="col-xs-6 pull-right text-right order_barcodes">
                         @php
-                        $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                    @endphp
-            
-                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $return_details->id, $generator::TYPE_CODE_128) !!}
-                    {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
+                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                        @endphp
+
+                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($return_details->created_at)) . '-' . $return_details->id, $generator::TYPE_CODE_128) !!}
+                        {!! QrCode::size(100)->generate(route('admin.returns.show', $return_details->id)) !!}
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -50,11 +52,10 @@
             </div>
             <div class="row">
                 <div class="col-xs-6">
-                    <h3 style="margin-top:10px;">{{ $return_details->warehouse->name }} ( 3 )</h3>
-                    <p></p>
-                    <p>Gulshan Shopping Center Gulshan Dhaka&nbsp;</p>
-                    <p></p>
-                    <p><br></p>
+                    <h3 style="margin-top:10px;">{{ ucfirst($return_details->warehouse->name) }} </h3>
+                    <p>Email: {{ $return_details->warehouse->email }}</p>
+                    <p>Tel: {{ $return_details->warehouse->phone }}</p>
+                    <p>Address: {{ $return_details->warehouse->address }}</p>
                 </div>
             </div>
             <div class="table-responsive">
@@ -76,13 +77,14 @@
                         @forelse ($return_details->product_return_item as $item)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td style="text-align:left;">
+                                <td style="text-align:left;" onClick="productDetails({{ $item->product_id }})"
+                                    data-toggle="modal" data-target="#modalDetails">
                                     {{ $item->product_sku }} - {{ $item->product->name }}
                                 </td>
                                 <td class="text-center">{{ $item->unit_price }}</td>
                                 <td class="text-center">{{ $item->price }}</td>
                                 <td class="text-right">{{ $item->quantity }}</td>
-                                <td class="text-right">{{ number_format($item->total_amount,2) }}</td>
+                                <td class="text-right">{{ number_format($item->total_amount, 2) }}</td>
                             </tr>
                             @php
                                 $totalItemQuantity += $item->quantity;
@@ -93,8 +95,10 @@
                     <tfoot>
                         <tr>
                             <td colspan="4" style="text-align:right; font-weight:bold;">Total: </td>
-                            <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity,2) }}</td>
-                            <td style="text-align:right; font-weight:bold;">{{ number_format($return_details->total_amount,2) }}</td>
+                            <td style="text-align:right; font-weight:bold;">{{ number_format($totalItemQuantity, 2) }}
+                            </td>
+                            <td style="text-align:right; font-weight:bold;">
+                                {{ number_format($return_details->total_amount, 2) }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -120,22 +124,20 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="" data-toggle="modal"
-                            data-target="#myModal2" class="tip btn btn-primary" title="" data-original-title="Email">
+                        <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
+                            title="" data-original-title="Email">
                             <i class="fa fa-envelope-o"></i>
                             <span class="hidden-sm hidden-xs">Email</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" class="tip btn btn-primary"
-                            title="" data-original-title="Download as PDF">
+                        <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href=""
-                            class="tip btn btn-warning sledit" title="" data-original-title="Edit">
+                        <a href="" class="tip btn btn-warning sledit" title="" data-original-title="Edit">
                             <i class="fa fa-edit"></i>
                             <span class="hidden-sm hidden-xs">Edit</span>
                         </a>
@@ -146,7 +148,7 @@
                             <i class="fa fa-trash-o"></i>
                             <span class="hidden-sm hidden-xs">Delete</span>
                         </a>
-            
+
                         <form method="POST" id="delete-form-{{ $return_details->id }}"
                             action="{{ route('admin.returns.destroy', [$return_details->id]) }}">
                             {{ csrf_field() }}
@@ -157,6 +159,7 @@
             </div>
         </div>
     </div>
+    @include('admin.pages.product.product_details_modal')
 @endsection
 @push('scripts')
     <script>
@@ -165,7 +168,7 @@
                 responsive: true
             });
 
-            
+
         });
     </script>
     <script>
