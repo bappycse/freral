@@ -21,22 +21,11 @@ class ExpenseCategoryController extends Controller
         return view('admin.pages.settings.expensecategory.index', compact('expensecat'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this->validate($request, [
@@ -55,23 +44,11 @@ class ExpenseCategoryController extends Controller
         return redirect()->route('admin.expense_categories.index')->with('success','Expense Category Created Successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -82,13 +59,6 @@ class ExpenseCategoryController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         
@@ -101,15 +71,8 @@ class ExpenseCategoryController extends Controller
         return redirect()->route('admin.expense_categories.index')->with('info','Expense Category Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $expCat = ExpenseCategory::findOrFail($id);
         ExpenseCategory::destroy($id);
         return redirect()->back()->with('error','Expense Category Deleted successfully!');
     }

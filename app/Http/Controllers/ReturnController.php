@@ -176,7 +176,7 @@ class ReturnController extends Controller
             }
         }
 
-        // $ord = ProductOrder::findOrFail($product_return['order_id']);
+        // $ord = ProductOrder::find($product_return['order_id']);
         // if ($ord->total_qty == $product_return['total_qty']) {
         //     ProductOrder::where('id', $product_return['order_id'])
         //         ->update(array('order_status' => 0));
@@ -357,7 +357,8 @@ class ReturnController extends Controller
     public function return_order_details(Request $request)
     {
         if ($request->id != 0) {
-            $order_details = ProductOrder::with(['warehouse', 'order_items'])->findOrFail($request->id);
+            $order_details = ProductOrder::with(['warehouse', 'order_items'])
+            ->find($request->id);
 
 
             foreach ($order_details->order_items as $item) {

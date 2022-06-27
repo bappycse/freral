@@ -54,9 +54,9 @@ class QuotationController extends Controller
         $grand_total = $total - $order_discount;
         $customer_id = $request->customer_id;
 
-        // $tax = TaxRate::findOrFail($request->taxes_id);
+        // $tax = TaxRate::find($request->taxes_id);
         
-        $customer = Customer::findOrFail($customer_id);
+        $customer = Customer::find($customer_id);
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
         $products = Session::get('quotation_product_list');
@@ -164,7 +164,8 @@ class QuotationController extends Controller
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
-        $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)->findOrFail($id);
+        $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)
+        ->findOrFail($id);
 
         if (Session::has('update_quotation_product_list')) {
             $request->session()->forget('update_quotation_product_list');
@@ -221,7 +222,7 @@ class QuotationController extends Controller
         $grand_total = $total - $order_discount;
 
         $customer_id = $request->customer_id;
-        $customer = Customer::findOrFail($customer_id);
+        $customer = Customer::find($customer_id);
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
         $products = Session::get('update_quotation_product_list');
@@ -329,7 +330,7 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
-        $tax = TaxRate::findOrFail($request->taxes_id);
+        $tax = TaxRate::find($request->taxes_id);
         if ($tax) {
             $taxe_rate = $tax->rate;
         } else {
@@ -518,7 +519,7 @@ class QuotationController extends Controller
         $sale_price = $request->sale_price;
         $type = $request->type;
 
-        $tax = TaxRate::findOrFail($request->taxes_id);
+        $tax = TaxRate::find($request->taxes_id);
         if ($tax) {
             $taxe_rate = $tax->rate;
         } else {

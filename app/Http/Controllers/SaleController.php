@@ -78,7 +78,7 @@ class SaleController extends Controller
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
-        $quotation_details = Quotation::with('quotation_items', 'warehouse')->findOrFail($id);
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
         $district = District::orderBy('id', 'ASC')->get();
         $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
@@ -1025,10 +1025,10 @@ class SaleController extends Controller
     {
         // $request->session()->forget('product_order_data');
 
-        $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->findOrFail($id);
+        $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])
+        ->findOrFail($id);
 
         foreach ($order_details->order_items as $item) {
-
 
             $return_item_list[] = array(
                 "product_order_id" => $id,
@@ -1062,9 +1062,7 @@ class SaleController extends Controller
 
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
-
         $order_details =  $request->session()->get('product_order_data');
-
 
         $billers = Auth::user();
         return view('admin.pages.sales.retrun-sale', compact('billers', 'data'));

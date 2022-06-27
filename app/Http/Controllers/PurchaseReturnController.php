@@ -75,11 +75,11 @@ class PurchaseReturnController extends Controller
     public function add_purchase_return_byId(Request $request, $id)
     {
 
-        // $request->session()->forget('return_purchase_data');
+        $request->session()->forget('return_purchase_data');
 
         $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
             $q->with(['product']);
-        }])->findOrFail($id);
+        }])->find($id);
 
 
         foreach ($purchase_details->purchase_items as $item) {
@@ -225,7 +225,7 @@ class PurchaseReturnController extends Controller
 
             if ($purchase_return['total_qty'] > 0) {
 
-                $prs = Purchase::findOrFail($purchase_return['purchase_id']);
+                $prs = Purchase::find($purchase_return['purchase_id']);
 
                 if ($prs->total_qty == $purchase_return['total_qty']) {
                     Purchase::where('id', $purchase_return['purchase_id'])
@@ -377,7 +377,7 @@ class PurchaseReturnController extends Controller
         if ($request->id != 0) {
             $purchase_details = Purchase::with(['warehouse', 'supplier', 'purchase_items' => function ($q) {
                 $q->with(['product']);
-            }])->findOrFail($request->id);
+            }])->find($request->id);
 
 
             foreach ($purchase_details->purchase_items as $item) {

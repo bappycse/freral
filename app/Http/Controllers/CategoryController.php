@@ -140,7 +140,7 @@ class CategoryController extends Controller
         $bannerName = '';
         $specialPhoto = '';
 
-        $oldData = Category::findOrFail($id);
+        $oldData = Category::find($id);
 
         // Cover Photo
         if ($file = $request->file('cover_photo')) {
@@ -212,7 +212,7 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-        // $cat = Category::findOrFail($id);
+        // $cat = Category::find($id);
         // if ($cat->cover_photo) {
         // 	Storage::delete('public' . $cat->cover_photo);
         // }
@@ -239,7 +239,7 @@ class CategoryController extends Controller
     public function special_update(Request $request, $id)
     {
         $fileName = '';
-        $oldData = Category::findOrFail($id);
+        $oldData = Category::find($id);
 
         if ($file = $request->file('special_category_image')) {
 
@@ -283,7 +283,7 @@ class CategoryController extends Controller
     public function home_update(Request $request, $id)
     {
         // $fileName = '';
-        // $oldData = Category::findOrFail($id);
+        // $oldData = Category::find($id);
 
         // if ($file = $request->file('special_category_image')) {
 

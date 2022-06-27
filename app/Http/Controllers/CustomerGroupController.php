@@ -64,12 +64,6 @@ class CustomerGroupController extends Controller
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request)
     {
         if ($request->ajax()) {
@@ -80,13 +74,6 @@ class CustomerGroupController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $customer_group = [
@@ -99,15 +86,8 @@ class CustomerGroupController extends Controller
         return redirect()->route('admin.customer_groups.index')->with('info', 'Group Customer Updated Successfully!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
-        $customer_group = CustomerGroup::findOrFail($id);
         CustomerGroup::destroy($id);
         return redirect()->back()->with('error', 'Group Customer Deleted successfully!');
     }

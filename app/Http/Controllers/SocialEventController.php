@@ -104,7 +104,7 @@ class SocialEventController extends Controller
 
     public function destroy($id)
     {
-        // $event = SocialEvent::findOrFail($id);
+        // $event = SocialEvent::find($id);
 		// if ($event->image) {
 		// 	Storage::delete('public' . $event->image);
 		// }

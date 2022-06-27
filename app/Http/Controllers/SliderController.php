@@ -87,7 +87,7 @@ class SliderController extends Controller
         ]);
 
         $fileName = '';
-        $old_img = Slider::findOrFail($id);
+        $old_img = Slider::find($id);
 
         if ($file = $request->file('photo')) {
 

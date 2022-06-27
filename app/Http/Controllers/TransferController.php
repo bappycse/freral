@@ -203,7 +203,7 @@ class TransferController extends Controller
 
         ];
 
-        $transfer = Transfer::with('transfer_items')->findOrFail($id);
+        $transfer = Transfer::with('transfer_items')->find($id);
         if ($transfer->transfer_status == '2') {
             foreach ($transfer->transfer_items as $item) {
                 // return  $item['to_warehouse_id'];

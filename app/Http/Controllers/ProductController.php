@@ -443,7 +443,7 @@ class ProductController extends Controller
     {
         $sdata = $request->session()->get('product');
 
-        $product_model = Product::findOrFail($id);
+        $product_model = Product::find($id);
 
         $data = $sdata;
         $data['visibility'] = $request->visibility;
@@ -1050,7 +1050,7 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }, 'purchase_item'])->findOrFail($id);
+        }, 'purchase_item'])->find($id);
 
         if ($data['product']->purchase_item->sum('quantity') > 0) {
             $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));

@@ -56,7 +56,7 @@ class PromoadsController extends Controller
         
         $fileName1 = '';
         $fileName2 = '';
-        $oldData = PromoAd::findOrFail($id);
+        $oldData = PromoAd::find($id);
 
         if ($file = $request->file('image')) {
 
