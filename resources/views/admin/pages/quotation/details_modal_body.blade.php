@@ -29,10 +29,18 @@
                 <i class="fa fa-3x fa-user padding010 text-muted"></i>
             </div>
             <div class="col-xs-10">
-                <h2 class="">{{ $quotation_details->customer->name }}</h2>
-                <br> <br>
-                <p></p>Tel: {{ $quotation_details->customer->phone }}<br>Email:
-                {{ $quotation_details->customer->email }}
+                <h2 class="">
+                    {{ $quotation_details->customer ? $quotation_details->customer->name : $quotation_details->name }}
+                </h2>
+                <p>Tel:
+                    {{ $quotation_details->customer ? $quotation_details->customer->phone : $quotation_details->phone }}
+                </p>
+                <p> Email:{{ $quotation_details->customer ? $quotation_details->customer->email : $quotation_details->phone }}
+                </p>
+                <p> Address:{{ $quotation_details->customer ? $quotation_details->customer->customer_address->address : $quotation_details->address }},
+                    {{ $quotation_details->customer ? $quotation_details->customer->customer_address->area->name : $quotation_details->area->name }}
+                    ,{{ $quotation_details->customer ? $quotation_details->customer->customer_address->district->district_name : $quotation_details->district->district_name }}
+                </p>
             </div>
             <div class="clearfix"></div>
 
@@ -42,7 +50,7 @@
             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
             </div>
             <div class="col-xs-10">
-                <h2 class="">{{ $quotation_details->warehouse->name }}</h2>
+                <h2 class="">{{ ucfirst($quotation_details->warehouse->name) }}</h2>
                 {{ $quotation_details->warehouse->address }}<br>
                 <p></p>Tel: {{ $quotation_details->warehouse->phone }}<br>Email:
                 {{ $quotation_details->warehouse->email }}

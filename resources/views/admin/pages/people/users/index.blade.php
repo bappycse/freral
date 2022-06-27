@@ -163,8 +163,7 @@
                             <label data-error="wrong" data-success="right" for="">User Roles</label>
 
                             <span id="selectRole">
-                                <select name="role[]" id="" class="form-control" multiple="">
-                                    <option value="" aria-readonly="">Select One</option>
+                                <select name="role[]" id="" class="form-control select" multiple="">
                                     @forelse ($roles as $role)
                                         <option value="{{ $role->id }}">{{ $role->name }}</option>
                                     @empty
@@ -208,7 +207,6 @@
     {{-- end edit Modal --}}
 @endsection
 @push('scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     {{-- <script>
         function editUser(userId) {
             // console.log(brandId);
