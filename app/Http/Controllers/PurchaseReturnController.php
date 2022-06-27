@@ -570,7 +570,8 @@ class PurchaseReturnController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
         ->where('products.id', $product_id)
         ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)->first();
+        ->where('product_prices.quantity', '>', 0)
+        ->first();
 
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
@@ -678,6 +679,12 @@ class PurchaseReturnController extends Controller
             $msg = ['msg'=>"Quantity not found!",'data'=>0];
             return response()->json($msg);
         }
+    }
+    public function purchase_product_return_session_delete(Request $request)
+    {
+        $request->session()->forget('purchase_warehouse_supplier');
+        $request->session()->forget('purchase_product_return_list');
+        return back()->with('info','Session destroy successfully!!!');
     }
 
     public function purchase_return_total_amount_quantity(Request $request)
