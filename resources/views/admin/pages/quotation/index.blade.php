@@ -89,15 +89,15 @@
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ $quote->biller->name }}
+                                            {{ ucfirst($quote->biller->name) }}
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ $quote->customer ? $quote->customer->name : '' }}
+                                            {{ $quote->customer ? ucfirst($quote->customer->name) : '' }}
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ $quote->supplier ? $quote->supplier->name : '' }}
+                                            {{ $quote->supplier ? ucfirst($quote->supplier->name) : '' }}
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
