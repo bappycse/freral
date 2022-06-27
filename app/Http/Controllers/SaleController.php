@@ -78,9 +78,9 @@ class SaleController extends Controller
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
-        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->findOrFail($id);
         $district = District::orderBy('id', 'ASC')->get();
-        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->firstOrFail();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('cart_product_list')) {
@@ -105,7 +105,7 @@ class SaleController extends Controller
         foreach ($quotation_details->quotation_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->firstOrFail();
 
             $cart_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -148,14 +148,14 @@ class SaleController extends Controller
         $order_discount = $request->order_discount;
         $shipping = $request->shipping_charge;
         // $tax_id = $request->taxes_id;
-        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->firstOrFail();
         $grand_total = $total - $request->order_discount;
         // $taxes_value = ceil(($total * $tax) / 100);
         // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
 
         $customer_id = $request->customer_id;
-        $customer = Customer::where('id', $customer_id)->first();
-        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
+        $customer = Customer::where('id', $customer_id)->firstOrFail();
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->firstOrFail();
 
         if (Session::has('cart_product_list')) {
             $products = Session::get('cart_product_list');
@@ -289,7 +289,7 @@ class SaleController extends Controller
 
         $order_detail = ProductOrder::with(['customer', 'order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
-        }, 'area', 'district', 'warehouse'])->find($id);
+        }, 'area', 'district', 'warehouse'])->findOrFail($id);
 
         $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
@@ -307,7 +307,7 @@ class SaleController extends Controller
     {
         $result = ProductOrder::with(['order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
-        }, 'area', 'district', 'warehouse', 'customer'])->find($request->id);
+        }, 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
 
 
         $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
@@ -322,10 +322,10 @@ class SaleController extends Controller
 
     public function edit(Request $request, $id)
     {
-        $product_orders = ProductOrder::with('order_items', 'warehouse')->where('id', $id)->first();
+        $product_orders = ProductOrder::with('order_items', 'warehouse')->where('id', $id)->firstOrFail();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $district = District::orderBy('id', 'ASC')->get();
-        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->first();
+        $order_district_id = ProductOrder::where('id', $id)->pluck('district_id')->firstOrFail();
         $order_district_area = Area::where('district_id', $order_district_id)->orderBy('name', 'ASC')->get();
 
         if (Session::has('update_cart_product_list')) {
@@ -336,7 +336,7 @@ class SaleController extends Controller
         foreach ($product_orders->order_items as  $item) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
-                ->where('product_prices.warehouse_id', $item->warehouse_id)->first();
+                ->where('product_prices.warehouse_id', $item->warehouse_id)->firstOrFail();
 
             $update_cart_product_list[] = array(
                 "product_id" => $item->product_id,
@@ -385,7 +385,7 @@ class SaleController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->first();
+            ->where('product_prices.quantity', '>', 0)->firstOrFail();
 
         if ($product_details) {
 
@@ -681,12 +681,12 @@ class SaleController extends Controller
         $sub_total = $request->sub_total_amount;
         $shipping = $request->shipping_charge;
         $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->firstOrFail();
 
         $taxes_value = $request->taxes;
         $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
-        $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
+        $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->firstOrFail();
 
         if (Session::has('update_cart_product_list')) {
             $products = Session::get('update_cart_product_list');
@@ -791,10 +791,10 @@ class SaleController extends Controller
 
             // return $product_order;
 
-            $productOrder = ProductOrder::find($id);
+            $productOrder = ProductOrder::findOrFail($id);
             $productOrder->update($product_order);
 
-            $order_details = ProductOrder::with('order_items')->find($id);
+            $order_details = ProductOrder::with('order_items')->findOrFail($id);
 
             if ($product_order['order_status'] == 0) {
                 foreach ($order_details->order_items as $item) {
@@ -839,7 +839,7 @@ class SaleController extends Controller
 
     public function destroy($id)
     {
-        $order = ProductOrder::with('order_items')->find($id);
+        $order = ProductOrder::with('order_items')->findOrFail($id);
         ProductOrder::destroy($id);
 
         foreach ($order->order_items  as $item) {
@@ -934,7 +934,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     {
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->find($id);
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->findOrFail($id);
         view()->share('order_detail', $data);
         $customPaper = array(0, 0, 1000.00, 1000.80);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data)->setPaper($customPaper, 'landscape');
@@ -1006,7 +1006,7 @@ class SaleController extends Controller
 
     public function customerShow(Request $request)
     {
-        $result = ProductOrder::find($request->id);
+        $result = ProductOrder::findOrFail($request->id);
         $view = view('admin.pages.sales.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -1025,7 +1025,7 @@ class SaleController extends Controller
     {
         // $request->session()->forget('product_order_data');
 
-        $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->find($id);
+        $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])->findOrFail($id);
 
         foreach ($order_details->order_items as $item) {
 
@@ -1072,7 +1072,7 @@ class SaleController extends Controller
 
     public function get_sales_histroy(Request $request, $id)
     {
-        $result = ProductOrder::find($request->id);
+        $result = ProductOrder::findOrFail($request->id);
         return response()->json($result);
     }
     public function sales_payment(Request $request)
@@ -1147,7 +1147,7 @@ class SaleController extends Controller
     public function change_order_status(Request $request)
     {
         // return $request->all();
-        $productOrder = ProductOrder::find($request->order_id);
+        $productOrder = ProductOrder::findOrFail($request->order_id);
         $order_items =  $productOrder->with('order_items')->get();
 
         if ($request->order_status == 0) {

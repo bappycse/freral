@@ -119,7 +119,7 @@ class CategoryController extends Controller
 
         if ($request->ajax()) {
             $id = $request->id;
-            $cat = Category::find($id);
+            $cat = Category::findOrFail($id);
             $categories = Category::all();
             $view = view('admin.pages.settings.category.updateform', compact('cat', 'categories'))->render();
             return response()->json(['html' => $view]);
@@ -140,7 +140,7 @@ class CategoryController extends Controller
         $bannerName = '';
         $specialPhoto = '';
 
-        $oldData = Category::find($id);
+        $oldData = Category::findOrFail($id);
 
         // Cover Photo
         if ($file = $request->file('cover_photo')) {
@@ -212,7 +212,7 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-        // $cat = Category::find($id);
+        // $cat = Category::findOrFail($id);
         // if ($cat->cover_photo) {
         // 	Storage::delete('public' . $cat->cover_photo);
         // }
@@ -230,7 +230,7 @@ class CategoryController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $special = Category::find($id);
+            $special = Category::findOrFail($id);
             $view = view('admin.pages.settings.category.updatespecial', compact('special'))->render();
             return response()->json(['html' => $view]);
         }
@@ -239,7 +239,7 @@ class CategoryController extends Controller
     public function special_update(Request $request, $id)
     {
         $fileName = '';
-        $oldData = Category::find($id);
+        $oldData = Category::findOrFail($id);
 
         if ($file = $request->file('special_category_image')) {
 
@@ -274,7 +274,7 @@ class CategoryController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $home = Category::find($id);
+            $home = Category::findOrFail($id);
             $view = view('admin.pages.settings.category.updatehome', compact('home'))->render();
             return response()->json(['html' => $view]);
         }
@@ -283,7 +283,7 @@ class CategoryController extends Controller
     public function home_update(Request $request, $id)
     {
         // $fileName = '';
-        // $oldData = Category::find($id);
+        // $oldData = Category::findOrFail($id);
 
         // if ($file = $request->file('special_category_image')) {
 

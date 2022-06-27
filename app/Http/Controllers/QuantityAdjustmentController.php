@@ -93,7 +93,7 @@ class QuantityAdjustmentController extends Controller
     {
         $result =  QuantityAdjustment::with(['warehouse', 'adjustment_items' => function ($query) {
             $query->with(['product']);
-        }])->find($request->id);
+        }])->findOrFail($request->id);
 
 
 
@@ -106,7 +106,7 @@ class QuantityAdjustmentController extends Controller
     {
         $quantity_adjustment = QuantityAdjustment::with(['warehouse', 'adjustment_items' => function ($query) {
             $query->with('product');
-        }])->where('id', $id)->first();
+        }])->where('id', $id)->firstOrFail();
 
         if (Session::has('update_adjustment_list')) {
             $request->session()->forget('update_adjustment_list');
@@ -117,7 +117,7 @@ class QuantityAdjustmentController extends Controller
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
                 ->where('products.id', $item->product_id)
                 ->where('product_prices.warehouse_id', $item->warehouse_id)
-                ->first();
+                ->firstOrFail();
 
             $update_adjustment_list[] = array(
                 "sku" => $product_details->sku,
@@ -171,7 +171,7 @@ class QuantityAdjustmentController extends Controller
             // 'adjustment_items' =>$adjustment_items 
 
         ];
-        $adjustmentModel = QuantityAdjustment::find($id);
+        $adjustmentModel = QuantityAdjustment::findOrFail($id);
 
         // this method for return back Product Price model quantity
         $old_values = $adjustmentModel->adjustment_items();
@@ -217,7 +217,7 @@ class QuantityAdjustmentController extends Controller
     {
 
         // this method for return back Product Price model quantity
-        $old_values = QuantityAdjustment::with('adjustment_items')->find($id);
+        $old_values = QuantityAdjustment::with('adjustment_items')->findOrFail($id);
         foreach ($old_values->adjustment_items as $item) {
             if ($item->type == 'subtraction') {
                 ProductPrice::where('product_id', $item->product_id)
@@ -248,7 +248,7 @@ class QuantityAdjustmentController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
-            ->first();
+            ->firstOrFail();
         if ($product_details) {
             $adjustment_warehouse = $request->session()->get('adjustment_warehouse');
             if (!$adjustment_warehouse) {
@@ -400,7 +400,7 @@ class QuantityAdjustmentController extends Controller
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
-            ->first();
+            ->firstOrFail();
         if ($product_details) {
             $adjustment_warehouse = $request->session()->get('adjustment_warehouse');
             if (!$adjustment_warehouse) {

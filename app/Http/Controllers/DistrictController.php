@@ -85,7 +85,7 @@ class DistrictController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $district = District::find($id);
+            $district = District::findOrFail($id);
             $divisions = Division::orderBy('id', 'ASC')->get();
             $view = view('admin.pages.settings.location.district.updateform', compact('district', 'divisions'))->render();
             return response()->json(['html' => $view]);
@@ -125,7 +125,7 @@ class DistrictController extends Controller
      */
     public function destroy($id)
     {
-        $brand = District::find($id);
+        $brand = District::findOrFail($id);
         District::destroy($id);
         return redirect()->back()->with('error', 'District Deleted successfully!');
     }

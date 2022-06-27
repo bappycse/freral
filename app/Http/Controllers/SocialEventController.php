@@ -63,7 +63,7 @@ class SocialEventController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $event = SocialEvent::find($id);
+            $event = SocialEvent::findOrFail($id);
             $view = view('admin.pages.frontend.social_event.updateform', compact('event'))->render();
             return response()->json(['html' => $view]);
         }
@@ -78,7 +78,7 @@ class SocialEventController extends Controller
         // ]);
 
         $fileName = '';
-		$old_img = SocialEvent::find($id);
+		$old_img = SocialEvent::findOrFail($id);
 
         if( $file = $request->file('image') ) {
 
@@ -104,7 +104,7 @@ class SocialEventController extends Controller
 
     public function destroy($id)
     {
-        // $event = SocialEvent::find($id);
+        // $event = SocialEvent::findOrFail($id);
 		// if ($event->image) {
 		// 	Storage::delete('public' . $event->image);
 		// }

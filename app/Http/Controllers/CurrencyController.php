@@ -81,7 +81,7 @@ class CurrencyController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $currency = Currency::find($id);
+		    $currency = Currency::findOrFail($id);
             $view = view('admin.pages.settings.currency.updateform', compact('currency'))->render();
             return response()->json(['html' => $view]);
         }
@@ -124,7 +124,7 @@ class CurrencyController extends Controller
      */
     public function destroy($id)
     {
-        $currency = Currency::find($id);
+        $currency = Currency::findOrFail($id);
         Currency::destroy($id);
         return redirect()->back()->with('error','Currency Deleted successfully!');
     }

@@ -91,7 +91,7 @@ class WarehouseController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-            $warehouse = Warehouse::find($id);
+            $warehouse = Warehouse::findOrFail($id);
             $view = view('admin.pages.settings.warehouse.updateform', compact('warehouse'))->render();
             return response()->json(['html' => $view]);
         }
@@ -116,7 +116,7 @@ class WarehouseController extends Controller
         ]);
 
         $fileName = '';
-        $oldData = Warehouse::find($id);
+        $oldData = Warehouse::findOrFail($id);
 
         if ($file = $request->file('photo')) {
 
@@ -155,7 +155,7 @@ class WarehouseController extends Controller
      */
     public function destroy($id)
     {
-        $warehouse = Warehouse::find($id);
+        $warehouse = Warehouse::findOrFail($id);
         // if ($warehouse->logo) {
         // 	Storage::delete('public/images/brand/' . $warehouse->logo);
         // }

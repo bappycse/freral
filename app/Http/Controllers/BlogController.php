@@ -63,7 +63,7 @@ class BlogController extends Controller
 
         if ($request->ajax()) {
             $id = $request->id;
-            $blog = Blog::find($id);
+            $blog = Blog::findOrFail($id);
             $view = view('admin.pages.frontend.blog.updateform', compact('blog'))->render();
             return response()->json(['html' => $view]);
         }
@@ -78,7 +78,7 @@ class BlogController extends Controller
         ]);
 
         $fileName = '';
-        $oldData = Blog::find($id);
+        $oldData = Blog::findOrFail($id);
 
         if ($file = $request->file('image')) {
 
@@ -108,7 +108,7 @@ class BlogController extends Controller
 
     public function destroy($id)
     {
-        // $blog = Blog::find($id);
+        // $blog = Blog::findOrFail($id);
         // if ($blog->image) {
         //     Storage::delete('public' . $blog->image);
         // }

@@ -51,7 +51,7 @@ class SupplierPaymentController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $data['supplier'] = Supplier::orderBy('id','DESC')->get();
-		    $data['supplier_payment'] = SupplierPayment::find($id);
+		    $data['supplier_payment'] = SupplierPayment::findOrFail($id);
             $view = view('admin.pages.people.supplier-payment.updateform', compact('data'))->render();
             return response()->json(['html' => $view]);
         }

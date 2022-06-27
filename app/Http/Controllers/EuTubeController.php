@@ -52,7 +52,7 @@ class EuTubeController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $eutube = EurTube::find($id);
+		    $eutube = EurTube::findOrFail($id);
             $view = view('admin.pages.frontend.eutube.updateform',compact('eutube'))->render();
             return response()->json(['html' => $view]);
         }
@@ -78,7 +78,7 @@ class EuTubeController extends Controller
 
     public function destroy($id)
     {
-        $blog = EurTube::find($id);
+        $blog = EurTube::findOrFail($id);
         EurTube::destroy($id);
         return redirect()->back()->with('error','EuTube Deleted successfully!');
     }

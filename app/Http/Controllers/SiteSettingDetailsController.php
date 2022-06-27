@@ -24,7 +24,7 @@ class SiteSettingDetailsController extends Controller
 
     public function siteSettingsDetails($id)
     {
-         $siteSetting = SiteSetting::find($id); 
+         $siteSetting = SiteSetting::findOrFail($id); 
          $siteSettingsDetials = SiteSettingDetails::where('site_setting_id',$id)->get(); 
          return view('admin.pages.settings.siteSetting.siteSettingDetails',compact('siteSettingsDetials','siteSetting'));
     }
@@ -71,7 +71,7 @@ class SiteSettingDetailsController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $siteSettings = SiteSettingDetails::find($id);
+		    $siteSettings = SiteSettingDetails::findOrFail($id);
             $view = view('admin.pages.settings.siteSetting.updateform', compact('siteSettings'))->render();
             return response()->json(['html' => $view]);
         }
@@ -88,7 +88,7 @@ class SiteSettingDetailsController extends Controller
     {
         $imageName = '';
         $iconName = '';
-		$ss = SiteSettingDetails::find($id);
+		$ss = SiteSettingDetails::findOrFail($id);
         if ($request->hasFile('image')) {
 			$file = $request->file('image');
 			$imageName = time() . '.' . $file->getClientOriginalExtension();
@@ -141,7 +141,7 @@ class SiteSettingDetailsController extends Controller
     {
         if ($request->ajax()) {
             $id = $request->id;
-		    $siteSettings = SiteSetting::find($id);
+		    $siteSettings = SiteSetting::findOrFail($id);
             $view = view('admin.pages.settings.sitesetting.updatesite', compact('siteSettings'))->render();
             return response()->json(['html' => $view]);
         }
@@ -149,7 +149,7 @@ class SiteSettingDetailsController extends Controller
      
     public function siteupdate(Request $request, $id)
     {
-        $ss = SiteSetting::find($id);
+        $ss = SiteSetting::findOrFail($id);
 		$Data = [
             'title' => $request->title
         ];
