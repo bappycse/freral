@@ -144,12 +144,12 @@ class SaleController extends Controller
         // return $request->all();
         $total_qty = $request->quantity1;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
-        $total = $request->sub_total_amount + $taxes_value + $request->shipping_charge;
-        $order_discount = $request->order_discount;
-        $shipping = $request->shipping_charge;
+        $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
+        $total = $request->sub_total_amount + $taxes_value + $shipping;
+        $order_discount = $request->order_discount ? $request->order_discount : 0;
         // $tax_id = $request->taxes_id;
         // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
-        $grand_total = $total - $request->order_discount;
+        $grand_total = $total - $order_discount;
         // $taxes_value = ceil(($total * $tax) / 100);
         // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
 
@@ -679,12 +679,13 @@ class SaleController extends Controller
         //  $request->all();
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
-        $shipping = $request->shipping_charge;
+        $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
+        $order_discount = $request->order_discount ? $request->order_discount : 0;
         $tax_id = $request->taxes_id;
-        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $taxes_value = $request->taxes_value ? $request->taxes_value : 0;
 
-        $taxes_value = $request->taxes;
-        $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
+        $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        // $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
         $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
 
@@ -764,12 +765,12 @@ class SaleController extends Controller
 
                 'total_amount' => $request->sub_total_amount,
                 'tax_rate_id' => $request->taxes_id,
-                'taxes_value' => $request->taxes_value ? $request->taxes_value : 0,
-                'shipping_charge' => $request->shipping_charge,
-                'sub_total' =>  $request->sub_total_amount + $request->taxes_value + $request->shipping_charge,
-                'order_discount' => $request->order_discount,
+                'taxes_value' => $taxes_value,
+                'shipping_charge' => $shipping,
+                'sub_total' =>  $request->sub_total_amount + $taxes_value + $shipping,
+                'order_discount' => $order_discount,
                 'total_qty' => $total_qty,
-                'grand_total' => ($request->sub_total_amount + $request->taxes_value + $request->shipping_charge) - $request->order_discount,
+                'grand_total' => ($request->sub_total_amount + $taxes_value + $shipping) - $order_discount,
 
                 'paid' => $request->paid,
                 'due' => $request->due,
