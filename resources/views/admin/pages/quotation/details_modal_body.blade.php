@@ -29,7 +29,8 @@
                 <i class="fa fa-3x fa-user padding010 text-muted"></i>
             </div>
             <div class="col-xs-10">
-                <h2 class="">
+                @if ($quotation_details->customer_id)
+                <h2>
                     {{ $quotation_details->customer ? $quotation_details->customer->name : $quotation_details->name }}
                 </h2>
                 <p>Tel:
@@ -41,6 +42,22 @@
                     {{ $quotation_details->customer ? $quotation_details->customer->customer_address->area->name : $quotation_details->area->name }}
                     ,{{ $quotation_details->customer ? $quotation_details->customer->customer_address->district->district_name : $quotation_details->district->district_name }}
                 </p>
+                @else
+                <h2>
+                    {{  $quotation_details->supplier->name  }}
+                </h2>
+                <p>Tel:
+                    {{  $quotation_details->supplier->phone  }}
+                </p>
+                <p> Email:{{ $quotation_details->supplier->email }}
+                </p>
+                <p> Address:{{  $quotation_details->supplier->address  }},
+                    {{  $quotation_details->supplier->state  }},
+                    {{  $quotation_details->supplier->city  }},
+                    {{  $quotation_details->supplier->country  }}
+                </p>
+                @endif
+                
             </div>
             <div class="clearfix"></div>
 
