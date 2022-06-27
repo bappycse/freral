@@ -62,54 +62,6 @@
                         the table as excel and pdf.</p>
                     @include('admin.alert_message')
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.returns.index') }}" method="GET">
-                            <table class="table">
-                                <th style="width: 15%">
-                                    <select name="per_page" id="per_page" class="form-control">
-                                        <option value="">Select One</option>
-                                        <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                        <option value="20" {{ $per_page == '20' ? 'selected' : '' }}>20</option>
-                                        <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                        <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100
-                                        </option>
-                                    </select>
-                                </th>
-
-                                <th> </th>
-                                <th style="width: 15%">
-                                    <select name="warehouse_id" id="warehouse_id" onchange="getOrderByFilter()"
-                                        class="form-control">
-                                        <option value="">Select Warehouse</option>
-                                        @forelse ($warehouses as $item)
-                                            <option value="{{ $item->id }}"
-                                                {{ $item->id == $warehouse_id ? 'selected' : '' }}>
-                                                {{ ucfirst($item->name) }}
-                                            </option>
-                                        @empty
-                                            <option value="">Data not Found!</option>
-                                        @endforelse
-                                        </option>
-                                    </select>
-                                </th>
-                                <th style="width: 15%">
-                                    <select name="customer_id" id="customer_id" onchange="getOrderByFilter()"
-                                        class="form-control">
-                                        <option value="">Select Customer</option>
-                                        @forelse ($customers as $item)
-                                            <option value="{{ $item->id }}"
-                                                {{ $item->id == $customer_id ? 'selected' : '' }}> {{ $item->name }}
-                                            </option>
-                                        @empty
-                                            <option value="">Data not Found!</option>
-                                        @endforelse
-                                    </select>
-                                </th>
-                                <th style="width: 25%">
-                                    <input type="text" id="keyword" name="keyword" class="form-control"
-                                        placeholder="Search" onkeyup="getOrderByFilter()" value="{{ @$keyword }}">
-                                </th>
-                            </table>
-                        </form> --}}
                         <div id="" class="" role="">
                             <div class="row">
 
@@ -156,13 +108,13 @@
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         @if ($return->user)
-                                                            {{ $return->user->name }}
+                                                            {{ ucfirst($return->user->name) }}
                                                         @endif
                                                     </td>
                                                     <td class=""
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
-                                                        {{ $return->customer->name }}</td>
+                                                        {{ ucfirst($return->customer->name) }}</td>
                                                     <td class=""
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">

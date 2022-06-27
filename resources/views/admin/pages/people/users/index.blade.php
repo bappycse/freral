@@ -65,7 +65,7 @@
                             <thead>
                                 <tr>
                                     <th style="min-width:30px; width: 30px; text-align: center;">
-                                       SL
+                                        SL
                                     </th>
                                     <th>Name</th>
                                     <th>Email Address</th>
@@ -90,11 +90,12 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ route('admin.users.edit',$user->id) }}"  class="tip"
+                                                <a href="{{ route('admin.users.edit', $user->id) }}" class="tip"
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="
+                                                <a class="" href="#"
+                                                    onclick="
                                                          var result = confirm('Are you sure you want to delete this record?');
                                                          if(result){
                                                          event.preventDefault();
@@ -135,7 +136,7 @@
                 </div>
                 <form action="{{ route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    
+
                     <div class="modal-body mx-6">
 
                         <div class="md-form mb-4">
@@ -149,7 +150,8 @@
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="password">Password</label>
-                            <input type="password" name="password" id="password" Class="form-control validate" required>
+                            <input type="password" name="password" id="password" Class="form-control validate"
+                                required>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="password_confirmation">Confirm
@@ -164,7 +166,6 @@
                                 <select name="role[]" id="" class="form-control" multiple="">
                                     <option value="" aria-readonly="">Select One</option>
                                     @forelse ($roles as $role)
-
                                         <option value="{{ $role->id }}">{{ $role->name }}</option>
                                     @empty
                                         <option value="">Data not fund</option>
@@ -207,8 +208,7 @@
     {{-- end edit Modal --}}
 @endsection
 @push('scripts')
-
-<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
     {{-- <script>
         function editUser(userId) {
             // console.log(brandId);
