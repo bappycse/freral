@@ -242,13 +242,13 @@ class GroupProductController extends Controller
 
         $sProductId =  $data['product_id'][0]['product_id'];
         if ($data['brand_id'] == '' || $data['brand_id'] == NULL) {
-            $singleProduct = Product::findOrFail($sProductId);
+            $singleProduct = Product::find($sProductId);
             $data['brand_id'] = $singleProduct->brand_id;
             // Log::info( $data['brand_id']);
         }
         if (empty($data['categories'])) {
             $cc = [];
-            $singleProduct = Product::with('categories')->findOrFail($sProductId);
+            $singleProduct = Product::with('categories')->find($sProductId);
             foreach ($singleProduct->categories as $key => $value) {
                 $category = [
                     'category_id' => $value->id,
@@ -384,7 +384,7 @@ class GroupProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
-        $product_model = Product::findOrFail($id);
+        $product_model = Product::find($id);
 
         $data = $sdata;
         $data['visibility'] = $request->visibility;

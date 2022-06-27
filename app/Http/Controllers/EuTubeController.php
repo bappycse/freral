@@ -78,7 +78,6 @@ class EuTubeController extends Controller
 
     public function destroy($id)
     {
-        $blog = EurTube::findOrFail($id);
         EurTube::destroy($id);
         return redirect()->back()->with('error','EuTube Deleted successfully!');
     }

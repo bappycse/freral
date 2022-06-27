@@ -123,7 +123,7 @@ class BrandController extends Controller
         ]);
 
         $fileName = '';
-        $oldData = Brand::findOrFail($id);
+        $oldData = Brand::find($id);
 
         if ($file = $request->file('logo')) {
 

@@ -19,22 +19,11 @@ class ProductSizeController extends Controller
         return view('admin.pages.settings.productsize.index', compact('productsize'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         $this-> validate($request, [
@@ -50,23 +39,11 @@ class ProductSizeController extends Controller
         return redirect()->route('admin.productsize.index')->with('success', 'Product Size Created successfully!');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Request $request, $id)
     {
         if ($request->ajax()) {
@@ -78,13 +55,6 @@ class ProductSizeController extends Controller
             
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $this -> validate($request, [
@@ -100,12 +70,6 @@ class ProductSizeController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $product_size = ProductSize::findOrFail($id);
@@ -116,7 +80,7 @@ class ProductSizeController extends Controller
 
     public function status($id)
     {
-        $size = ProductSize::findOrFail($id);
+        $size = ProductSize::find($id);
         if ($size->status == 0) {
             ProductSize::where('id', $id)->update(['status'=>1]);
         } else {

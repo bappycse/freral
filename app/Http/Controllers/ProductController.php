@@ -443,7 +443,7 @@ class ProductController extends Controller
     {
         $sdata = $request->session()->get('product');
 
-        $product_model = Product::findOrFail($id);
+        $product_model = Product::find($id);
 
         $data = $sdata;
         $data['visibility'] = $request->visibility;
@@ -709,7 +709,7 @@ class ProductController extends Controller
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.quantity', '>', 0)
             ->where('product_prices.deleted_at', NULL)
-            ->firstOrFail();
+            ->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
@@ -890,7 +890,7 @@ class ProductController extends Controller
         $customer_id = $request->customer_id;
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)->where('product_prices.warehouse_id', $warehouse_id)
-            ->where('product_prices.quantity', '>', 0)->firstOrFail();
+            ->where('product_prices.quantity', '>', 0)->first();
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
@@ -1050,7 +1050,7 @@ class ProductController extends Controller
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }, 'purchase_item'])->findOrFail($id);
+        }, 'purchase_item'])->find($id);
 
         if ($data['product']->purchase_item->sum('quantity') > 0) {
             $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));

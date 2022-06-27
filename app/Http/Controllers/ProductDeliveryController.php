@@ -99,7 +99,7 @@ class ProductDeliveryController extends Controller
         $search_result = intval($search_result);
 
 
-        $product_delivery = ProductDelivery::where('product_order_id', $search_result)->firstOrFail();
+        $product_delivery = ProductDelivery::where('product_order_id', $search_result)->first();
 
         if ($product_delivery) {
             $order = "Already added this order";
@@ -143,7 +143,7 @@ class ProductDeliveryController extends Controller
             $details = ProductOrder::select('product_orders.*')
                 ->selectSub($quantitytSum, 'totalQuantity')
                 ->where('id', $request->id)
-                ->firstOrFail();
+                ->first();
             return response()->json($details);
         }
     }

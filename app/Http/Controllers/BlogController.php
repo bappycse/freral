@@ -78,7 +78,7 @@ class BlogController extends Controller
         ]);
 
         $fileName = '';
-        $oldData = Blog::findOrFail($id);
+        $oldData = Blog::find($id);
 
         if ($file = $request->file('image')) {
 
@@ -108,7 +108,7 @@ class BlogController extends Controller
 
     public function destroy($id)
     {
-        // $blog = Blog::findOrFail($id);
+        // $blog = Blog::find($id);
         // if ($blog->image) {
         //     Storage::delete('public' . $blog->image);
         // }

@@ -97,7 +97,7 @@ class PurchaseController extends Controller
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
-        $quotation_details = Quotation::with('quotation_items', 'warehouse')->findOrFail($id);
+        $quotation_details = Quotation::with('quotation_items', 'warehouse')->find($id);
 
         if ($quotation_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
@@ -115,7 +115,7 @@ class PurchaseController extends Controller
         // $cart_purchase_list = [];
         foreach ($quotation_details->quotation_items as $item) {
             // return $product;
-            $product_details = Product::where('id', $item->product_id)->firstOrFail();
+            $product_details = Product::find($item->product_id);
             $purchase_items[] = array(
                 "product_id" => $product_details->id,
                 "brand_id" => $product_details->brand_id,
@@ -225,10 +225,10 @@ class PurchaseController extends Controller
 
                 // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 //     ->where('product_id', $item['product_id'])
-                //     ->firstOrFail();
+                //     ->first();
                 // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
                 //     ->where('product_id', $item['product_id'])
-                //     ->firstOrFail();
+                //     ->first();
                 // if($quantity->total_quantity!=0){
                 //     $averages = ceil($amount->total_amount / $quantity->total_quantity);
                 // }else{
@@ -468,10 +468,10 @@ class PurchaseController extends Controller
 
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
-            //     ->firstOrFail();
+            //     ->first();
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
             //     ->where('product_id', $item['product_id'])
-            //     ->firstOrFail();
+            //     ->first();
             // $averages = ceil($amount->total_amount / $quantity->total_quantity);
             // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
 
@@ -499,10 +499,10 @@ class PurchaseController extends Controller
 
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
-            //     ->firstOrFail();
+            //     ->first();
             // $amount = PurchaseItem::select(DB::raw('SUM(total_cost) as total_amount'))
             //     ->where('product_id', $item['product_id'])
-            //     ->firstOrFail();
+            //     ->first();
             // $averages = ceil($amount->total_amount / $quantity->total_quantity);
             // Product::where('id', $item['product_id'])->update(array('cost_price' => $averages));
         }
@@ -527,7 +527,7 @@ class PurchaseController extends Controller
         $supplier_id = $request->supplier_id;
         $type = $request->type;
 
-        $product_details = Product::where('id', $product_id)->firstOrFail();
+        $product_details = Product::find($product_id);
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
             if (!$purchase_warehouse_supplier) {
