@@ -145,35 +145,37 @@
 
                                     <div id="form" style="display: none;">
 
-                                        <form action="" method="post">
+                                        <form action="{{ route('admin.customer.sales_report') }}" method="post" enctype="multipart/form-data">
+                                            @csrf
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
-                                                        <select name="warehouse" class="form-control select input-xs"
-                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
+                                                        <select name="warehouse_id" class="form-control select input-xs"
+                                                            id="warehouse_id" data-placeholder="Select Warehouse" tabindex="-1"
                                                             title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
-                                                            <option value="6">Azan Wholesale</option>
-                                                            <option value="7">Eurasia Supplies</option>
-                                                            <option value="8">Shop Eurasia Supplies</option>
-                                                            <option value="9">Eurasia SKS Shop</option>
+                                                            @forelse ($data['warehouse'] as $item)
+                                                                
+                                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                            @empty
+                                                                
+                                                            @endforelse
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="start_date" value=""
-                                                            class="form-control datetime input-xs" id="start_date">
+                                                        <label for="start_date">Start Date</label> 
+                                                        <input type="date" name="start_date" id="start_date" class="form-control validate"
+                                                        value="{{ date('Y-m-d') }}" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value="" class="form-control datetime input-xs"
-                                                            id="end_date">
+                                                        <label for="end_date">End Date</label> 
+                                                        <input type="date" name="end_date" id="end_date" class="form-control validate" value="">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -232,7 +234,7 @@
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">{{ Auth::user()->name }}</td>
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}</td>
+                                                                data-target="#modalDetails">{{ $item->customer ? ucfirst($item->customer->name) : $item->name }}</td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">
                                                                 @php
@@ -312,7 +314,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div id="return-con" class="tab-pane">
                     <script type="text/javascript">

@@ -10,6 +10,7 @@ use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
 use App\Models\ProductReturn;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -175,6 +176,7 @@ class CustomerController extends Controller
         $data['paid'] = ProductOrder::where('customer_id', $id)->sum('paid');
         $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
+        $data['warehouse'] = Warehouse::orderBy('id',"DESC")->get();
         $data['sales'] = $customer->product_orders;
         $data['return'] = $customer->product_returns;
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
@@ -198,5 +200,25 @@ class CustomerController extends Controller
             $data['area'] = Area::where('district_id', $district_id)->get();
             return response()->json($data);
         }
+    }
+
+    public function salesReport(Request $request){
+
+      return  $data = Customer::with(['customer_payment', 'product_orders' => function ($q) {
+            $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
+                $q->with('product_return_item');
+            }]);
+        }])
+        ->withFilters(
+            $request->start_date,
+            $request->end_date,
+            $request->warehouse_id
+        )
+        ->get();
+
+    // $request->session()->put('income_data',  $data);
+
+    // $view = view('admin.pages.reports.income-report-list', compact('data'))->render();
+    // return response()->json(['html' => $view]);
     }
 }

@@ -87,4 +87,22 @@ class Customer extends Authenticatable
     {
         return $this->hasMany(CustomerPayment::class);
     }
+
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id)
+    {
+        // \Log::info($price);
+
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('order_date', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('order_date', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            });
+    }
 }
