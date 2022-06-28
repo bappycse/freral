@@ -56,15 +56,15 @@
                                 class="icon fa fa-building-o tip" data-placement="left" title=""
                                 data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All
-                                    Warehouses</a></li>
+                            <li><a href="{{ route('admin.sales.index') }}"><i class="fa fa-building-o"></i> All Warehouses</a></li>
                             <li class="divider"></li>
                             @foreach ($warehouses as $item)
-                                <li><a href="{{ route('admin.sale.by_warehouse', $item->id) }}">
-                                        <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
-                                </li>
+                                
+                            <li><a href="{{ route('admin.sale.by_warehouse',$item->id) }}">
+                                <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
+                            </li>
                             @endforeach
-
+                            
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -86,7 +86,7 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     <div class="">
-
+                       
                         <table id="example" class="table table-bordered table-hover table-striped dataTable">
                             <thead>
                                 <tr>
@@ -138,16 +138,11 @@
                                             <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : $item->name }}&nbsp;&nbsp;
                                             <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : $item->phone }}
                                             <br>
-                                            <strong>Addr:&nbsp;</strong>
-                                            @if ($item->customer || $item->address)
-                                                {{ $item->customer ? $item->customer->customer_address->address : $item->address }},
-                                            @endif
-                                            @if ($item->customer || $item->area)
-                                                {{ $item->customer ? $item->customer->customer_address->area->name : $item->area->name }},
-                                            @endif
-                                            @if ($item->customer || $item->district)
-                                                {{ $item->customer ? $item->customer->customer_address->district->district_name : $item->district->district_name }}
-                                            @endif
+                                            <strong>Addr:&nbsp;</strong> 
+                                            {{-- {{ $item->address }} --}}
+                                            {{ $item->customer ? $item->customer->customer_address->address : $item->address }},
+                                            {{ $item->customer ? $item->customer->customer_address->area->name : $item->area->name }},
+                                            {{ $item->customer ? $item->customer->customer_address->district->district_name :  $item->district->district_name }}
 
 
                                         </td>
@@ -225,8 +220,7 @@
                                                 @elseif ($item->order_status == 4)
                                                     <span class="row_status label label-info">{{ 'Shipped' }}</span>
                                                 @elseif ($item->order_status == 5)
-                                                    <span
-                                                        class="row_status label label-success">{{ 'Delivered' }}</span>
+                                                    <span class="row_status label label-success">{{ 'Delivered' }}</span>
                                                 @elseif ($item->order_status == 6)
                                                     <span
                                                         class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
@@ -277,7 +271,7 @@
                                                             <a href="{{ route('admin.sales.view', $item->id) }}"><i
                                                                     class="fa fa-file-text-o"></i> Sale Details</a>
                                                         </li>
-                                                        @if ($item->order_status == 0 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->order_status == 0 ||$item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
                                                         @else
                                                             <li><a href="{{ route('admin.sales.edit', $item->id) }}"
                                                                     class="sledit"> <i class="fa fa-edit"></i>Edit
