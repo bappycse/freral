@@ -55,7 +55,7 @@ class QuotationController extends Controller
         $customer_id = $request->customer_id;
 
         // $tax = TaxRate::find($request->taxes_id);
-        
+
         $customer = Customer::find($customer_id);
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
 
@@ -142,16 +142,16 @@ class QuotationController extends Controller
 
     public function show($id)
     {
-        $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
-        ->findOrFail($id);
-        return view('admin.pages.quotation.details',compact('quotation_details'));
+        $quotation_details = Quotation::with('quotation_items', 'customer', 'warehouse', 'supplier')
+            ->findOrFail($id);
+        return view('admin.pages.quotation.details', compact('quotation_details'));
     }
 
     public function showModal(Request $request)
     {
-        $quotation_details = Quotation::with('quotation_items','customer','warehouse','supplier')
-        ->findOrFail($request->quotation_id);
-        $view = view('admin.pages.quotation.details_modal_body',compact('quotation_details'))->render();
+        $quotation_details = Quotation::with('quotation_items', 'customer', 'warehouse', 'supplier')
+            ->findOrFail($request->quotation_id);
+        $view = view('admin.pages.quotation.details_modal_body', compact('quotation_details'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -165,7 +165,7 @@ class QuotationController extends Controller
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
 
         $quotation_details = Quotation::with('quotation_items', 'warehouse', 'supplier',)
-        ->findOrFail($id);
+            ->findOrFail($id);
 
         if (Session::has('update_quotation_product_list')) {
             $request->session()->forget('update_quotation_product_list');
@@ -195,8 +195,8 @@ class QuotationController extends Controller
                 "sale_price" => $item->price,
                 "unit_discount" =>  $item->unit_discount,
                 "offer_price" => $product_details->offer_price ? $product_details->offer_price : 0,
-                "quantity" => $item->quantity,
-                "sale_quantity" => $item->sale_quantity,
+                "quantity" => $product_details->quantity,
+                "sale_quantity" => $item->quantity,
 
                 "tax_rate" => $item->tax_rate,
                 "offer_start_date" => $product_details->offer_start_date,
@@ -229,7 +229,7 @@ class QuotationController extends Controller
         // return $products;
         $product_items = [];
         foreach ($products as $product) {
-            $qty = $product['sale_quantity'] ? $product['sale_quantity'] : $request->quantity;
+            $qty = $product['sale_quantity'] ? $product['sale_quantity'] : $request->sale_quantity;
             $price = $product['sale_price'] ? $product['sale_price'] : $request->net_price;
             $product_item = [
                 'brand_id' => $product['brand_id'],
@@ -336,7 +336,7 @@ class QuotationController extends Controller
         } else {
             $taxe_rate = 0;
         }
-        
+
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
@@ -613,7 +613,7 @@ class QuotationController extends Controller
                             "sale_price" => $sale_price,
                             "offer_price" => $sale_price,
                             "quantity" => $product_details->quantity,
-                            "sale_quantity" => $sale_quantity,
+                            "sale_quantity" =>$sale_quantity,
                             "tax_rate" => $taxe_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
@@ -730,7 +730,7 @@ class QuotationController extends Controller
             // if($value['offer_price']>0){
             //     $data['sale_amount'] +=  $value['sale_quantity'] * $value['offer_price'];
             // }else{
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
+            $data['sale_amount'] +=  $value['sale_quantity'] * $value['price'];
             // }
 
         }

@@ -216,7 +216,7 @@
 
         $("#add_item").autocomplete({
 
-            minLength: 1,
+            minLength: 19,
             source: function(request, response) {
                 $.ajax({
                     type: "get",
@@ -257,7 +257,7 @@
                         id: purchase_id,
                     },
                     success: function(response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response == 0) {
                             alert('Server Not Responding!');
                         } else {

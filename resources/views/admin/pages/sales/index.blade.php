@@ -278,10 +278,10 @@
                                                                     Sale</a>
                                                             </li>
                                                         @endif
-                                                        <li>
+                                                        {{-- <li>
                                                             <a href=""><i class="fa fa-plus-circle"></i> Duplicate
                                                                 Sale</a>
-                                                        </li>
+                                                        </li> --}}
                                                         <li><a href=""
                                                                 onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i

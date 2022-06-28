@@ -147,6 +147,7 @@
 
                                         <form action="{{ route('admin.customer.sales_report') }}" method="post" enctype="multipart/form-data">
                                             @csrf
+                                            <input type="hidden" name="customer_id" value="{{ $customer->id }}">
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -202,6 +203,7 @@
                                                         <th>Order ID</th>
                                                         <th>Biller</th>
                                                         <th>Customer</th>
+                                                        <th>Warehouse</th>
                                                         <th>Quantity</th>
                                                         <th>Grand Total</th>
                                                         <th>Paid</th>
@@ -235,6 +237,8 @@
                                                                 data-target="#modalDetails">{{ Auth::user()->name }}</td>
                                                             <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">{{ $item->customer ? ucfirst($item->customer->name) : $item->name }}</td>
+                                                                <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                                                    data-target="#modalDetails">{{ $item->warehouse->name   }}</td>
                                                             <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                                                 data-target="#modalDetails">
                                                                 @php

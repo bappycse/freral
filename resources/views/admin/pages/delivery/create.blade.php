@@ -119,8 +119,8 @@
                                     <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
                                             id="" class="btn btn-primary"
                                             style="padding: 6px 15px; margin:15px 0;">
-                                        <button type="button" class="btn btn-danger" id="reset"
-                                            tabindex="-1">Reset</button>
+                                        <a href="" class="btn btn-danger" id="reset"
+                                            tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                             </div>
@@ -135,7 +135,7 @@
     <script>
         $("#add_item").autocomplete({
 
-            minLength: 6,
+            minLength: 19,
             source: function(request, response) {
                 $.ajax({
                     type: "get",
