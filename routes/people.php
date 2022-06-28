@@ -20,6 +20,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::resource('customers', CustomerController::class);
     Route::resource('customers-payment', CustomerPaymentController::class);
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
+    Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])->name('customer.sales_report');
     Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
     Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
 });
