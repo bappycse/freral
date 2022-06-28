@@ -214,7 +214,7 @@
 
         $("#add_item").autocomplete({
 
-            minLength: 1,
+            minLength: 19,
             source: function(request, response) {
                 $.ajax({
                     type: "get",

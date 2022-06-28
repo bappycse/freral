@@ -135,7 +135,7 @@
     <script>
         $("#add_item").autocomplete({
 
-            minLength: 6,
+            minLength: 19,
             source: function(request, response) {
                 $.ajax({
                     type: "get",

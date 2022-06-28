@@ -173,7 +173,7 @@
                                                     $extrastr = substr('000000', 0, floor(6 - strlen($purchase->id)));
                                                 }
                                             @endphp
-                                            PRS-{{ date('Ymd', strtotime($purchase->order_date)) . '-' . $extrastr . $purchase->id }}
+                                            PRS-{{ date('Ymd', strtotime($purchase->purchase_date)) . '-' . $extrastr . $purchase->id }}
                                         </td>
                                         <td class="text-center" onClick="purchaseDetails({{ $purchase->id }})"
                                             data-toggle="modal" data-target="#modalDetails">{{ $purchase->reference_no }}
