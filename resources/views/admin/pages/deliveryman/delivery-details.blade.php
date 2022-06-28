@@ -12,19 +12,15 @@
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
                         <h2 class="">
-                            {{$result->customer ? $result->customer->name : '' }}
+                            {{ ucfirst($result->customer ? $result->customer->name : $result->name) }}
                         </h2>
-
-                        {{-- {{ $result->area }} <br> --}}
-                        {{-- {{ $result->district->district_name }} <br> --}}
-
-                        @if ($result->country) 
-                        {{ $result->country->name }} 
-                        @endif
-                        <p></p>
-                        Tel: {{ $result->phone }} <br>
-                        Email:
-                        {{ $result->email }}
+                        <p> Tel: {{ $result->customer ? $result->customer->phone : $result->phone }} <br>
+                            Email: {{ $result->customer ? $result->customer->email : $result->email }} 
+                            Address: {{ $result->customer ? $result->customer->customer_address->address : $result->address }},
+                            {{ $result->customer ? $result->customer->customer_address->area->name : $result->area->name }},
+                            {{ $result->customer ? $result->customer->customer_address->district->district_name : $result->district->district_name }},
+                            {{ $result->customer ? $result->customer->customer_address->zip : ' ' }}
+                        </p>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -33,12 +29,14 @@
                     <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                     <div class="col-xs-10">
                         @if ($result->warehouse)
-                                <div class="col-xs-10">
-                                    <h2 class="">{{ $result->warehouse->name }}</h2>
-                                    {!! $result->warehouse->address !!}
-                                    <br>
-                                </div>
-                            @endif
+                            <div class="col-xs-10">
+                                <h2 class="">{{ ucfirst($result->warehouse->name) }}</h2>
+                                Email: {{ $result->warehouse->email }}
+                                Tel: {{ $result->warehouse->phone }}
+                                Address: {!! $result->warehouse->address !!}
+                                <br>
+                            </div>
+                        @endif
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -47,21 +45,21 @@
                     <div class="col-xs-2"><i class="fa fa-3x fas fa-truck padding010 text-muted"></i></div>
                     <div class="col-xs-10">
                         {{-- <span>Order Number: </span> --}}
-                            <h2 class="">  
+                        <h2 class="">
                             @php
-                            $extrastr = $result->id;
-                            
-                            if (strlen($result->id) < 6) {
-                                $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
-                            }
-                            
-                        @endphp
-                        ORD-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}</h2>
+                                $extrastr = $result->id;
+                                
+                                if (strlen($result->id) < 6) {
+                                    $extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
+                                }
+                                
+                            @endphp
+                            ORD-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}</h2>
 
-                        
+
                         <p></p>Order Date: {{ $result->order_date }}
 
-                        
+
                     </div>
                     <div class="clearfix"></div>
 
@@ -91,7 +89,7 @@
                     </thead>
 
                     <tbody>
-                        
+
                         @php
                             $grand_total = null;
                         @endphp
@@ -116,7 +114,6 @@
                                     {{ $sub_total }}
                                 </td>
                             </tr>
-
                         @endforeach
                     </tbody>
                     <tfoot>
@@ -159,7 +156,7 @@
                             </td>
                             <td style="text-align:right; padding-right:10px; font-weight:bold;">
                                 @php
-                                    $total = ($grand_total + $tax + $shipping) - $unit_discount;
+                                    $total = $grand_total + $tax + $shipping - $unit_discount;
                                 @endphp
                                 {{ $total }}
 
@@ -187,16 +184,16 @@
 
             <div class="row">
                 <div class="col-xs-6">
-                    @if ($result->product_delivery->delivery_status==1)
-                        <form action="{{ route('admin.deliveryman.status', $result->product_delivery->id) }}" method="POST"
-                            enctype="multipart/form-data">
+                    @if ($result->product_delivery->delivery_status == 1)
+                        <form action="{{ route('admin.deliveryman.status', $result->product_delivery->id) }}"
+                            method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
 
                                 <div class="col-md-5">
                                     <select name="delivery_status" id="delivery_status"
                                         onChange="getReasonStatus('delivery_status', 'reason_status')"
-                                        class="form-control" >
+                                        class="form-control" required>
                                         <option value="">Select Status </option>
                                         <option value="2">Delivered </option>
                                         <option value="3">Partial </option>
@@ -205,7 +202,8 @@
 
                                 </div>
                                 <div class="col-md-7">
-                                    <select name="reason_status" id="reason_status" class="form-control" style="display: none">
+                                    <select name="reason_status" id="reason_status" class="form-control"
+                                        style="display: none">
                                         <option value="">Select Reason </option>
                                     </select>
                                 </div>
@@ -218,11 +216,11 @@
                 </div>
 
                 <div class="col-xs-6">
-                            <div class="well well-sm">
-                                <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
-                                <p>Date: {{$result->product_delivery->admin_user->created_at }}</p>
-                            </div>
-                        </div>
+                    <div class="well well-sm">
+                        <p>Created by: {{ $result->product_delivery->admin_user->name }} </p>
+                        <p>Date: {{ $result->product_delivery->admin_user->created_at }}</p>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -238,7 +236,8 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht += `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
+            ht +=
+                `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
             ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
             ht += `<option value="C">C</option>`;
             ht += `<option value="D">D</option>`;
@@ -246,12 +245,12 @@
             $('#' + reason_status + '').show();
 
             $('#' + reason_status + '').html(ht);
-        }else if(delivery_status == '2') {
-            
-            
+        } else if (delivery_status == '2') {
+
+
             $('#' + reason_status + '').hide();
-            
-        
+
+
         }
 
     }

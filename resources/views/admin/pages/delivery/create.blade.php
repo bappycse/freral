@@ -1,5 +1,7 @@
 @extends('admin.layouts.master')
-@section('title') Add Delivery @endsection
+@section('title')
+    Add Delivery
+@endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -29,11 +31,12 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="order_date">Date</label>
-                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}" class="form-control input-tip "
-                                            id="order_date" data-bv-field="order_date" required> 
-                                            @error('order_date')
-                                        <div class="alert alert-danger">{{ $message }}</div> 
-                                            @enderror
+                                        <input type="date" name="order_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control input-tip " id="order_date" data-bv-field="order_date"
+                                            required>
+                                        @error('order_date')
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -44,12 +47,12 @@
                                             @forelse ($delivery_man as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @empty
-
                                             @endforelse
 
                                         </select>
                                         @error('delivery_man')
-                                        <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
@@ -61,7 +64,8 @@
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
                                                 <input type="text" name="`" value=""
-                                                    class="form-control ui-autocomplete-input input-lg" onClick="set_null();" id="add_item"
+                                                    class="form-control ui-autocomplete-input input-lg"
+                                                    onClick="set_null();" id="add_item"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
@@ -112,26 +116,26 @@
                                 </div>
                                 <div class="clearfix"></div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit" id=""
-                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
-                                        <button type="button" class="btn btn-danger" id="reset" tabindex="-1">Reset</button>
+                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Submit"
+                                            id="" class="btn btn-primary"
+                                            style="padding: 6px 15px; margin:15px 0;">
+                                        <a href="" class="btn btn-danger" id="reset"
+                                            tabindex="-1">Reset</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </form>
                 </div>
-
-                </form>
             </div>
         </div>
-    </div>
     </div>
 @endsection
 @push('scripts')
     <script>
         $("#add_item").autocomplete({
 
-            minLength: 6,
+            minLength: 19,
             source: function(request, response) {
                 $.ajax({
                     type: "get",
@@ -193,9 +197,9 @@
                             </tr>
                             `);
                         } else {
-                            
+
                         }
-                        
+
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -213,11 +217,8 @@
             }
         }
 
-        function set_null(){
-		    document.getElementById("add_item").value = "";
-	    }
-
-        
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
     </script>
-
 @endpush

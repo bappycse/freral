@@ -96,14 +96,14 @@ class PermissionTableSeeder extends Seeder
                     'calendar-delete'
                 ]
             ],
-            //quotes 
+            //quotations 
             [
-                'group_name' => 'quotes',
+                'group_name' => 'quotations',
                 'permissions' => [
-                    'quotes-list',
-                    'quotes-create',
-                    'quotes-edit',
-                    'quotes-delete'
+                    'quotations-list',
+                    'quotations-create',
+                    'quotations-edit',
+                    'quotations-delete'
                 ]
             ],
             //transfer 
@@ -265,16 +265,6 @@ class PermissionTableSeeder extends Seeder
                     'sales-create',
                     'sales-edit',
                     'sales-delete'
-                ]
-            ],
-            //quotations 
-            [
-                'group_name' => 'quotations',
-                'permissions' => [
-                    'quotations-list',
-                    'quotations-create',
-                    'quotations-edit',
-                    'quotations-delete'
                 ]
             ],
             //returns 

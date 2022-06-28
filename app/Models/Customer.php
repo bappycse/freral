@@ -87,4 +87,6 @@ class Customer extends Authenticatable
     {
         return $this->hasMany(CustomerPayment::class);
     }
+
+    
 }

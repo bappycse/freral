@@ -194,11 +194,11 @@
                                                                 
                                                                 // $discount = $value['unit_discount'] * $sale_quantity;
                                                                 // $tax_value = ceil(($value['price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
-                                                                $sub_total = $sale_price * $sale_quantity;
-                                                                
-                                                                $pr += $value['price'];
-                                                                $qty += $value['sale_quantity'];
+                                                                $sub_total = $sale_price * $quantity;
                                                                 $s_total += $sub_total;
+                                                                
+                                                                $pr += $value['sale_price'];
+                                                                $qty += $value['quantity'];
                                                                 // $disc += $discount;
                                                                 // $total_tax += $tax_value;
                                                             @endphp

@@ -321,7 +321,7 @@ class PurchaseReturnController extends Controller
             ->increment('due', $purchaseReturn->total_amount);
 
         $prsRtrn = PurchaseReturn::where('purchase_id', $purchaseReturn->purchase_id)
-        ->first();
+            ->first();
         if ($prsRtrn) {
             Purchase::where('id', $purchaseReturn->purchase_id)
                 ->update(array('status' => 0));
@@ -339,8 +339,13 @@ class PurchaseReturnController extends Controller
     public function search_purchase_for_return(Request $request)
     {
         $product_purchases = [];
-        $search_result = intval($request->term);
-
+        $search_result = $request->term;
+        if ($search_result != "") {
+            $result =  explode('-', $search_result);
+        }
+        // $search_result = ltrim($search_result,'0'); //it's also working
+        $search_result = intval($result[2]);
+        
         $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
 
         if ($product_return) {
@@ -568,10 +573,10 @@ class PurchaseReturnController extends Controller
         $type = $request->type;
 
         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
-        ->where('products.id', $product_id)
-        ->where('product_prices.warehouse_id', $warehouse_id)
-        ->where('product_prices.quantity', '>', 0)
-        ->first();
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)
+            ->where('product_prices.quantity', '>', 0)
+            ->first();
 
         if ($product_details) {
             $purchase_warehouse_supplier = $request->session()->get('purchase_warehouse_supplier');
@@ -675,8 +680,8 @@ class PurchaseReturnController extends Controller
         } else {
             $request->session()->forget('purchase_warehouse_supplier');
             $request->session()->forget('purchase_product_return_list');
-            
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+
+            $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
     }
@@ -684,7 +689,7 @@ class PurchaseReturnController extends Controller
     {
         $request->session()->forget('purchase_warehouse_supplier');
         $request->session()->forget('purchase_product_return_list');
-        return back()->with('info','Session destroy successfully!!!');
+        return back()->with('info', 'Session destroy successfully!!!');
     }
 
     public function purchase_return_total_amount_quantity(Request $request)
@@ -747,7 +752,7 @@ class PurchaseReturnController extends Controller
         $supplier_id = $request->warehouse_id;
 
         $products = Session::get('purchase_product_return_list');
-         $products;
+        $products;
         $purchase_items = [];
         foreach ($products as $product) {
             $product_item = [
@@ -792,20 +797,20 @@ class PurchaseReturnController extends Controller
             // 'product_items' =>$purchase_items 
 
         ];
-        
+
         foreach ($purchase_items as $item) {
             ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->decrement('quantity', $item['quantity']);
+                ->where('warehouse_id', $item['warehouse_id'])
+                ->decrement('quantity', $item['quantity']);
         }
 
         $created_purchase = PurchaseReturn::create($product_purchase);
         $created_purchase->purchase_return_item()->createMany($purchase_items);
-    
+
         $request->session()->forget('purchase_product_return_list');
         $request->session()->forget('purchase_warehouse_supplier');
 
         return redirect()->route('admin.purchase-return.index')
-        ->with('success', 'Purchase Return Successfully!!!');
+            ->with('success', 'Purchase Return Successfully!!!');
     }
 }

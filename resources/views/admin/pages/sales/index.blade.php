@@ -135,14 +135,12 @@
                                             data-target="#modalDetails">{{ Auth::user()->name }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : '' }}&nbsp;&nbsp;
-                                            <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : '' }}
+                                            <strong>Name:&nbsp;</strong>{{ $item->customer ? $item->customer->name : $item->name }}&nbsp;&nbsp;
+                                            <strong>Phone:&nbsp;</strong>{{ $item->customer ? $item->customer->phone : $item->phone }}
                                             <br>
-                                            <strong>Addr:&nbsp;</strong>
-                                            {{ $item->customer ? $item->customer->customer_address->address : '' }}, 
-                                            {{-- {{ $item->customer->customer_address->area ? $item->customer->customer_address->area->name : '' }},
-                                            {{ $item->customer->customer_address->district ? $item->customer->customer_address->district->district_name : '' }},
-                                            {{ $item->customer->customer_address->division ? $item->customer->customer_address->division->division_name : '' }} --}}
+                                            <strong>Addr:&nbsp;</strong> 
+                                            {{ $item->customer->customer_address->area ? $item->customer->customer_address->area->name : $item->area->name }},
+                                            {{ $item->customer->customer_address->district ? $item->customer->customer_address->district->district_name :  $item->district->district_name }}
 
 
                                         </td>
@@ -278,10 +276,10 @@
                                                                     Sale</a>
                                                             </li>
                                                         @endif
-                                                        <li>
+                                                        {{-- <li>
                                                             <a href=""><i class="fa fa-plus-circle"></i> Duplicate
                                                                 Sale</a>
-                                                        </li>
+                                                        </li> --}}
                                                         <li><a href=""
                                                                 onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i

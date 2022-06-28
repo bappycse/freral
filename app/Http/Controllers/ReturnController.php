@@ -203,7 +203,7 @@ class ReturnController extends Controller
 
 
         $request->session()->forget('product_order_data');
-        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
+        return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
     }
 
     public function store_return_product(Request $request)
@@ -320,7 +320,12 @@ class ReturnController extends Controller
     public function search_order_for_return(Request $request)
     {
         $product_orders = [];
-        $search_result = intval($request->term);
+        $search_result = $request->term;
+        if ($search_result != "") {
+            $result =  explode('-', $search_result);
+        }
+        // $search_result = ltrim($search_result,'0'); //it's also working
+        $search_result = intval($result[2]);
 
         $product_return = ProductReturn::where('order_id', $search_result)->first();
 

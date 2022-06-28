@@ -94,10 +94,11 @@ class ProductDeliveryController extends Controller
     {
         $product_orders = [];
         $search_result = $request->term;
-
+        if ($search_result != ""){
+          $result=  explode('-', $search_result);
+        }
         // $search_result = ltrim($search_result,'0'); //it's also working
-        $search_result = intval($search_result);
-
+        $search_result = intval($result[2]);
 
         $product_delivery = ProductDelivery::where('product_order_id', $search_result)->first();
 

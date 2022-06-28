@@ -31,7 +31,7 @@
             <div class="col-xs-10">
                 @if ($quotation_details->customer_id)
                 <h2>
-                    {{ $quotation_details->customer ? $quotation_details->customer->name : $quotation_details->name }}
+                    {{ $quotation_details->customer ? ucfirst($quotation_details->customer->name) : ucfirst($quotation_details->name) }}
                 </h2>
                 <p>Tel:
                     {{ $quotation_details->customer ? $quotation_details->customer->phone : $quotation_details->phone }}
@@ -44,14 +44,14 @@
                 </p>
                 @else
                 <h2>
-                    {{  $quotation_details->supplier->name  }}
+                    {{  ucfirst($quotation_details->supplier->name)  }}
                 </h2>
                 <p>Tel:
                     {{  $quotation_details->supplier->phone  }}
                 </p>
                 <p> Email:{{ $quotation_details->supplier->email }}
                 </p>
-                <p> Address:{{  $quotation_details->supplier->address  }},
+                <p> Address:{{  $quotation_details->supplier ? $quotation_details->supplier->address : '' }},
                     {{  $quotation_details->supplier->state  }},
                     {{  $quotation_details->supplier->city  }},
                     {{  $quotation_details->supplier->country  }}
