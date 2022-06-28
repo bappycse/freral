@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
-
     Route::resource('roles', RoleController::class); /// for role 
     Route::resource('users', UserController::class); /// for  user
 
