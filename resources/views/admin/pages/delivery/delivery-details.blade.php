@@ -162,7 +162,7 @@
 
                             <div class="col-md-5">
                                 <select name="delivery_status" id="delivery_status"
-                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control">
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control" required>
                                     <option value=""> Select Status </option>
                                     <option value="1"> Pending </option>
                                     <option value="2"> Delivered </option>
