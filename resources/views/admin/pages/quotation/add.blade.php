@@ -77,7 +77,7 @@
                                     <div class="form-group">
                                         <label for="order_discount">Discount</label>
                                         <input type="text" name="order_discount" onKeyUp="calculateTaxShippingDiscount()"
-                                            class="form-control" id="order_discount">
+                                            class="form-control set_null" id="order_discount" value="">
                                     </div>
                                 </div>
 
@@ -85,8 +85,8 @@
                                     <div class="form-group">
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
-                                            onKeyUp="calculateTaxShippingDiscount()" class="form-control"
-                                            id="shipping_charge">
+                                            onKeyUp="calculateTaxShippingDiscount()" class="form-control set_null"
+                                            id="shipping_charge" value="">
                                     </div>
                                 </div>
 
