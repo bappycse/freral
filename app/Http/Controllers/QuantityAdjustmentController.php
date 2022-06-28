@@ -33,60 +33,67 @@ class QuantityAdjustmentController extends Controller
 
     public function store(Request $request)
     {
-        $adjustments = Session::get('cart_adjustment_list');
-        // return $products;
-        $adjustment_items = [];
-        foreach ($adjustments as $item) {
-            $adjustment_item = [
-                'product_id' => $item['product_id'],
-                'warehouse_id' => $request->warehouse_id,
-                'type' => $item['action_type'],
-                'quantity' => intval($item['changble_quantity']),
-                'product_quantity' => intval($item['quantity']),
-                'status' => 1,
-            ];
-            array_push($adjustment_items, $adjustment_item);
-        }
+        if (Session::has('cart_adjustment_list')) {
 
-        // if ($request->hasfile('attachment')) {
-        //     $attachment = $request->file('attachment');
-        //     $folder = 'files';
-        //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-        // }
-
-        $adjustment = [
-            'warehouse_id' => $request->warehouse_id,
-            'reference_no' => $request->reference_no,
-            'note' => $request->note,
-            'attachment' => 1,
-            'status' => 1,
-            'date' => $request->date,
-            'created_by' => Auth::user()->id,
-            // 'adjustment_items' =>$adjustment_items 
-
-        ];
-        $created_adjustment = QuantityAdjustment::create($adjustment);
-        $created_adjustment->adjustment_items()->createMany($adjustment_items);
-
-        foreach ($adjustment_items as $item) {
-            // return  $item['product_id'];
-            if ($item['type'] == 'subtraction') {
-                ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->decrement('quantity', $item['quantity']);
-            } else {
-                ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->increment('quantity', $item['quantity']);
+            $adjustments = Session::get('cart_adjustment_list');
+            // return $products;
+            $adjustment_items = [];
+            foreach ($adjustments as $item) {
+                $adjustment_item = [
+                    'product_id' => $item['product_id'],
+                    'warehouse_id' => $request->warehouse_id,
+                    'type' => $item['action_type'],
+                    'quantity' => intval($item['changble_quantity']),
+                    'product_quantity' => intval($item['quantity']),
+                    'status' => 1,
+                ];
+                array_push($adjustment_items, $adjustment_item);
             }
+
+            // if ($request->hasfile('attachment')) {
+            //     $attachment = $request->file('attachment');
+            //     $folder = 'files';
+            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+            // }
+
+            $adjustment = [
+                'warehouse_id' => $request->warehouse_id,
+                'reference_no' => $request->reference_no,
+                'note' => $request->note,
+                'attachment' => 1,
+                'status' => 1,
+                'date' => $request->date,
+                'created_by' => Auth::user()->id,
+                // 'adjustment_items' =>$adjustment_items 
+
+            ];
+            $created_adjustment = QuantityAdjustment::create($adjustment);
+            $created_adjustment->adjustment_items()->createMany($adjustment_items);
+
+            foreach ($adjustment_items as $item) {
+                // return  $item['product_id'];
+                if ($item['type'] == 'subtraction') {
+                    ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->decrement('quantity', $item['quantity']);
+                } else {
+                    ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->increment('quantity', $item['quantity']);
+                }
+            }
+
+            $request->session()->forget('cart_adjustment_list');
+            $request->session()->forget('adjustment_warehouse');
+
+            return redirect()->route('admin.quantity_adjustments.index')
+                ->with('success', 'Adjustment Insert Successfully!!!');
+        } else {
+            $request->session()->forget('cart_adjustment_list');
+            $request->session()->forget('adjustment_warehouse');
+
+            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
         }
-
-
-        $request->session()->forget('cart_adjustment_list');
-        $request->session()->forget('adjustment_warehouse');
-
-
-        return redirect()->route('admin.quantity_adjustments.index')->with('success', 'Adjustment Insert Successfully!!!');
     }
 
     public function show(Request $request, $id)
@@ -516,7 +523,8 @@ class QuantityAdjustmentController extends Controller
         }
     }
 
-    public function update_adjustment_details_session_forget(Request $request){
+    public function update_adjustment_details_session_forget(Request $request)
+    {
         $request->session()->forget('update_adjustment_list');
 
         return redirect()->back()
