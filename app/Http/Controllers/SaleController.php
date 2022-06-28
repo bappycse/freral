@@ -210,7 +210,7 @@ class SaleController extends Controller
                 'name' => $customer->name,
                 'phone' => $customer->phone,
                 'email' => $customer->email,
-                'address' => $customer->address,
+                'address' => $customer_details ? $customer_details->address : NUll,
 
                 'company' => 'ABCD',
 
