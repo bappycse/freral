@@ -34,6 +34,7 @@ class QuantityAdjustmentController extends Controller
     public function store(Request $request)
     {
         $adjustments = Session::get('cart_adjustment_list');
+        $adjustment_warehouse = Session::get('adjustment_warehouse');
         // return $products;
         $adjustment_items = [];
         foreach ($adjustments as $item) {
