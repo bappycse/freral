@@ -436,7 +436,7 @@ class SaleController extends Controller
                     if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
 
                         if ($type == 1) {
-                            $sale_quantity = $value['sale_quantity'] + $sale_quantity;
+                            $sale_quantity = $value['quantity'] + $sale_quantity;
                         } else {
                             $sale_quantity = $sale_quantity;
                         }
@@ -470,8 +470,6 @@ class SaleController extends Controller
                             }
                         }
 
-
-
                         $update_cart_product_list_ar = array(
                             "product_id" => $product_details->product_id,
                             "warehouse_id" => $product_details->warehouse_id,
@@ -491,7 +489,7 @@ class SaleController extends Controller
 
                             "available_quantity" => $product_details->quantity,
                             "quantity" => $sale_quantity,
-                            "sale_quantity" => $sale_quantity,
+                            "sale_quantity" => $value['sale_quantity'],
 
                             "tax_rate" => $product_details->tax_rate,
                             "offer_start_date" => $product_details->offer_start_date,
@@ -617,7 +615,7 @@ class SaleController extends Controller
             $data['unit_price'] +=  $value['price'];
             $data['total_discount'] += $value['unit_discount'] * $value['quantity'];
             $data['sale_quantity'] +=  $value['quantity'];
-            $data['sale_amount'] +=  $value['sale_quantity'] * $value['sale_price'];
+            $data['sale_amount'] +=  $value['quantity'] * $value['sale_price'];
         }
         return response()->json($data);
         // return $amount;

@@ -263,7 +263,7 @@
                                                             $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
-                                                            // print_r(Session::get('quotation_product_list'));
+                                                            // print_r(Session::get('update_quotation_product_list'));
                                                         @endphp
 
                                                         @foreach (Session::get('update_quotation_product_list') as $key => $value)
@@ -279,12 +279,12 @@
                                                                 $quantity = $value['quantity'];
                                                                 $sale_quantity = $value['sale_quantity'];
                                                                 
-                                                                $total_sale = $value['price'] * $value['quantity'];
+                                                                $total_sale = $value['price'] * $value['sale_quantity'];
                                                                 $sub_total = $total_sale;
                                                                 $sale_price = $value['price'];
                                                                 
                                                                 $pr += $value['price'];
-                                                                $qty += $value['quantity'];
+                                                                $qty += $value['sale_quantity'];
                                                                 // $disc += $discount;
                                                                 $s_total += $sub_total;
                                                                 
@@ -311,8 +311,8 @@
                                                                         class="form-control">
                                                                 </td>
                                                                 <td>
-                                                                    <input type="number" name="quantity"
-                                                                        value="{{ $quantity }}" min="0"
+                                                                    <input type="number" name="sale_quantity"
+                                                                        value="{{ $sale_quantity }}" min="0"
                                                                         max=""
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
@@ -676,33 +676,36 @@
                                 quotation_get_total_amount_quantity();
                             } else {
                                 $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
-                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
-                            ${response.sku} - ${response.name}
-                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
-                        </td>
-                        <td class="text-center">${unit_price}</td>
-                        <td>
-                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
-                            onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
-                        </td>
-                        <td>
-                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max=""  class="form-control"
-                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
-                        </td>
-                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
-                        <td style="width: 30px !important; text-align: center;">
-                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
-                        </td>
-                    </tr>`);
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">${unit_price}</td>
+                                    <td>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
+                                        onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="sale_quantity" id="quantity_${response.product_id}" value="1" min="0" max=""  class="form-control" 
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                        onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" 
+                                        onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+
                                 var ntitems = titems + 1;
                                 $('#titems').html(ntitems);
                                 $('#titem').val(ntitems);
 
-                                quotation_get_total_amount_quantity();
                             }
-
                         }
                         quotation_get_total_amount_quantity();
+                        calculateTaxShippingDiscount()
                     },
                     dataType: 'json',
                     maxResults: 10,
@@ -754,28 +757,31 @@
                             }
                             // console.log(value.id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-                    <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
-                        ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
-                    <td class="text-center">${unit_price}</td>
-                    <td>
-                        <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
-                    </td>
-                    <td>
-                        <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="" class="form-control" 
-                        onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
-                    </td>
-                    <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
-                    <td style="width: 30px !important; text-align: center;">
-                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
-                    </td>
-                </tr>`);
+                                <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${value.sku} - ${value.name}
+                                    <input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+                                <td class="text-center">${unit_price}</td>
+                                <td>
+                                    <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                </td>
+                                <td>
+                                    <input type="number" name="sale_quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="" class="form-control" 
+                                        onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
+                                        onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
+                                </td>
+                                <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
+                                <td style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
+                                </td>
+                            </tr>`);
                             // alert(value.sale_price);
-                            total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
-                            total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
+                            // total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
+                            // total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
                         });
-                        $("#total_sales_qty").html(total_qty);
-                        $("#total_sales_price").html(total_sales_price);
+                        // $("#total_sales_qty").html(total_qty);
+                        // $("#total_sales_price").html(total_sales_price);
                         quotation_get_total_amount_quantity();
+                        calculateTaxShippingDiscount();
                     }
                 },
                 dataType: 'json',

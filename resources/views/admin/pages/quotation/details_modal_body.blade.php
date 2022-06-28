@@ -51,7 +51,7 @@
                 </p>
                 <p> Email:{{ $quotation_details->supplier->email }}
                 </p>
-                <p> Address:{{  $quotation_details->supplier->address  }},
+                <p> Address:{{  $quotation_details->supplier ? $quotation_details->supplier->address : '' }},
                     {{  $quotation_details->supplier->state  }},
                     {{  $quotation_details->supplier->city  }},
                     {{  $quotation_details->supplier->country  }}
