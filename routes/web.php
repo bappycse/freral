@@ -30,17 +30,14 @@ use App\Http\Controllers\SocialEventController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\QuotationController;
-use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TaxRateController;
-use App\Http\Controllers\TransferController;
 use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\TestController;
-use App\Models\SupplierPayment;
 use Illuminate\Support\Facades\Route;
 
 
@@ -66,7 +63,6 @@ Route::get('/pos-sale-modal-view', function () {
 Route::get('/view-receipt', function () {
     return view('admin.pages.pos.view_receipt');
 });
-
 
 Route::get('/system-settings', function () {
     return view('admin.pages.settings.system_settings.index');
@@ -104,8 +100,6 @@ Route::get('/add-page', function () {
     return view('admin.pages.frontend.pages.add_page');
 });
 
-
-
 require __DIR__ . '/auth.php';
 
 // Products
@@ -135,7 +129,11 @@ require __DIR__ . '/sales.php';
 //Quotation
 require __DIR__ . '/quotation.php';
 
+//People
+require __DIR__ . '/people.php';
 
+//People
+require __DIR__ . '/delivery.php';
 
 // TestRoute
 Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
@@ -150,20 +148,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
     Route::post('/check-customer-email', [CheckDataController::class, 'checkCustomerEmail'])->name('check.customer_email');
 
-    
     // Calender
     Route::resource('calendar', CalendarController::class);
-
-    // Quotation
-    Route::resource('quotes', QuotationController::class);
 
     // System Settings
     Route::group(['prefix' => 'settings'], function () {
 
-        
         Route::resource('tax', TaxRateController::class);
         Route::resource('brands', BrandController::class);
         Route::resource('categories', CategoryController::class);
+        
         Route::get('special', [CategoryController::class, 'special'])->name('special');
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
@@ -201,38 +195,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('productsize-status/{id}', [ProductSizeController::class, 'status'])->name('productsize.status');
     });
 
-
-
-    // People
-    Route::group(['prefix' => 'people'], function () {
-
-        Route::resource('roles', RoleController::class); /// for role 
-        Route::resource('users', UserController::class); /// for  user
-
-        Route::resource('suppliers', SupplierController::class);
-        Route::resource('supplier-payment', SupplierPaymentController::class);
-        Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])->name('supplier.details');
-
-        Route::resource('customers', CustomerController::class);
-        Route::resource('customers-payment', CustomerPaymentController::class);
-        Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
-        Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
-        Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
-    });
-
-
-
-    Route::resource('delivery', ProductDeliveryController::class);
-    Route::get('delivery-order', [ProductDeliveryController::class, 'search_delivery'])->name('delivery.order');
-    Route::get('delivery-details', [ProductDeliveryController::class, 'details'])->name('delivery.details');
-    Route::post('status/{id}', [ProductDeliveryController::class, 'status'])->name('delivery.status');
-
-
-    Route::resource('delivery_man', DeliveryManController::class);
-    Route::get('profile', [DeliveryManController::class, 'profile'])->name('delivery-man.profile');
-    Route::post('deliveryman/{id}', [DeliveryManController::class, 'deliverymanStatus'])->name('deliveryman.status');
-
-   
     // Frontend
     Route::group(['prefix' => 'frontend'], function () {
 

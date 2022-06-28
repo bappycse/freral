@@ -18,10 +18,10 @@ class QuotationController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:quotes-list|quotes-create|quotes-edit|quotes-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:quotes-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:quotes-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:quotes-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:quotations-list|quotations-create|quotations-edit|quotations-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:quotations-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:quotations-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:quotations-delete', ['only' => ['destroy']]);
     }
     public function index()
     {
@@ -236,7 +236,7 @@ class QuotationController extends Controller
                 'product_id' => $product['product_id'],
                 'warehouse_id' => $request->warehouse_id,
                 'customer_id' => $request->customer_id ? $request->customer_id : NULL,
-                'supplier_id' => $request->supplier_id  ? $request->supplier_id : NULL,
+                'supplier_id' => $request->supplier_id ? $request->supplier_id : NULL,
                 'product_size_id' => $product['product_size_id'],
                 'product_color_id' => $product['product_color_id'],
                 'product_name' => $product['name'],
