@@ -26,7 +26,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('add-sale-by-quotation/{id}', [SaleController::class, 'add_sale_by_quotation'])
         ->name('add_sale_by_quotation');
-    Route::get('sale-return/{id}', [SaleController::class, 'salsalesAdde_return'])
+    Route::get('sale-return/{id}', [SaleController::class, 'sale_return'])
         ->name('sales.return');
     Route::get('giftcard', [SaleController::class, 'giftCard'])
         ->name('sales.giftcard');
