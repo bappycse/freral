@@ -82,19 +82,20 @@
 
         <div class="col-xs-6">
             To:<br>
-            <h2 style="margin-top:10px;">{{ ucfirst($result->customer ? $result->customer->name : $result->name )}}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->customer ? $result->customer->name : $result->name) }}
+            </h2>
 
             Tel: {{ $result->customer ? $result->customer->phone : $result->phone }}
             <br>
             Email: {{ $result->customer ? $result->customer->email : $result->email }}
             <br>
-            Address: {{$result->customer ? $result->customer->customer_address->address :  $result->address }}
+            Address: {{ $result->customer ? $result->customer->customer_address->address : $result->address }}
 
         </div>
 
         <div class="col-xs-6">
             From:
-            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name )}}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
 
             Email: {{ $result->warehouse->email }}
             <br>
