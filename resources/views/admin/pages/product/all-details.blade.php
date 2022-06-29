@@ -58,7 +58,7 @@
                                             <li class="divider"></li>
                                             <li>
                                                 <a href="#" class="bpo" title="<b>Delete Product</b>"
-                                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanholesale/admin/products/delete/370'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
+                                                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href=''>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
                                                     data-html="true" data-placement="left">
                                                     <i class="fa fa-trash-o"></i> Delete
                                                 </a>
@@ -74,16 +74,17 @@
                                     <p class="introtext">Product Details</p>
                                     <div class="row">
                                         <div class="col-xs-5">
-                                            <img id="pr-image"
-                                                src="{{ @App::make('url')->to('/') . $data['product']->productImages[0]->image }}"
-                                                alt="Product-Image" class="img-responsive img-thumbnail">
-
+                                            @if ($data['product']->productImages->isNotEmpty())
+                                                <img id="pr-image"
+                                                    src="{{ @App::make('url')->to('/') . $data['product']->productImages[0]->image }}"
+                                                    alt="Product-Image" class="img-responsive img-thumbnail">
+                                            @endif
                                             <div id="multiimages" class="padding10">
                                                 @forelse ($data['product']->productImages as $item)
                                                     <a href="{{ @App::make('url')->to('/') . $item->image }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/') . $item->image }}" alt=""
-                                                            style="width:50px; height:50px;">
+                                                        <img src="{{ @App::make('url')->to('/') . $item->image }}"
+                                                            alt="" style="width:50px; height:50px;">
                                                     </a>
                                                 @empty
                                                 @endforelse
@@ -104,7 +105,7 @@
                                                                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                                             @endphp
                                                             <td style="width:30%;">Barcode &amp; QRcode
-                                                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128) !!} </td>
+                                                                {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128) !!} </td>
                                                             <td style="width:70%;">
                                                                 {!! QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id)) !!}
                                                             </td>
@@ -236,7 +237,8 @@
                                                 </a>
                                             </div>
                                             <div class="btn-group">
-                                                <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
+                                                <a href="#" class="tip btn btn-danger"
+                                                    data-original-title="Delete Product"
                                                     onclick="
                                                         var cnfrm = confirm('Are you sure you want to delete this record?');
                                                         if(cnfrm){
@@ -468,7 +470,8 @@
                                                         <div class="col-md-12">
                                                             <div id="soldchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="0">
-                                                                <div class="highcharts-container" id="highcharts-0" style="
+                                                                <div class="highcharts-container" id="highcharts-0"
+                                                                    style="
                                                                                                         position: relative;
                                                                                                         overflow: hidden;
                                                                                                         width: 100px;
@@ -486,65 +489,76 @@
                                                                         <desc>Created with Highcharts 4.1.4</desc>
                                                                         <defs>
                                                                             <clipPath id="highcharts-1">
-                                                                                <rect x="0" y="0" width="523" height="400">
+                                                                                <rect x="0" y="0"
+                                                                                    width="523" height="400">
                                                                                 </rect>
                                                                             </clipPath>
-                                                                            <radialGradient cx="0.5" cy="0.3" r="0.7"
-                                                                                id="highcharts-4">
+                                                                            <radialGradient cx="0.5" cy="0.3"
+                                                                                r="0.7" id="highcharts-4">
                                                                                 <stop offset="0" stop-color="#7cb5ec"
                                                                                     stop-opacity="1"></stop>
                                                                                 <stop offset="1"
                                                                                     stop-color="rgb(48,105,160)"
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
-                                                                            <radialGradient cx="0.5" cy="0.3" r="0.7"
-                                                                                id="highcharts-5">
+                                                                            <radialGradient cx="0.5" cy="0.3"
+                                                                                r="0.7" id="highcharts-5">
                                                                                 <stop offset="0" stop-color="#434348"
                                                                                     stop-opacity="1"></stop>
-                                                                                <stop offset="1" stop-color="rgb(0,0,0)"
+                                                                                <stop offset="1"
+                                                                                    stop-color="rgb(0,0,0)"
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
                                                                         </defs>
-                                                                        <rect x="0" y="0" width="579" height="450"
-                                                                            strokeWidth="0" fill="#FFFFFF"
-                                                                            class="highcharts-background"></rect>
+                                                                        <rect x="0" y="0"
+                                                                            width="579" height="450" strokeWidth="0"
+                                                                            fill="#FFFFFF" class="highcharts-background">
+                                                                        </rect>
                                                                         <g class="highcharts-grid" zIndex="1"></g>
                                                                         <g class="highcharts-grid" zIndex="1">
-                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 330.5 L 569 330.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 250.5 L 569 250.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 170.5 L 569 170.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 410.5 L 569 410.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 330.5 L 569 330.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 250.5 L 569 250.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 170.5 L 569 170.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 90.5 L 569 90.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 9.5 L 569 9.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                         </g>
                                                                         <g class="highcharts-axis" zIndex="2">
-                                                                            <path fill="none" d="M 219.5 410 L 219.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 219.5 410 L 219.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 394.5 410 L 394.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 394.5 410 L 394.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 569.5 410 L 569.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 569.5 410 L 569.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
                                                                             <path fill="none" d="M 45.5 410 L 45.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
-                                                                                stroke="#C0D0E0" stroke-width="1" zIndex="7"
-                                                                                visibility="visible">
+                                                                            <path fill="none"
+                                                                                d="M 46 410.5 L 569 410.5"
+                                                                                stroke="#C0D0E0" stroke-width="1"
+                                                                                zIndex="7" visibility="visible">
                                                                             </path>
                                                                         </g>
                                                                         <g class="highcharts-axis" zIndex="2"></g>
@@ -565,7 +579,8 @@
                                                                                     visibility="visible"
                                                                                     stroke="rgba(192,192,192,0.0001)"
                                                                                     stroke-width="22" zIndex="2"
-                                                                                    class="highcharts-tracker" style="">
+                                                                                    class="highcharts-tracker"
+                                                                                    style="">
                                                                                 </path>
                                                                             </g>
                                                                             <g class="highcharts-markers highcharts-tracker"
@@ -602,7 +617,8 @@
                                                                                     visibility="visible"
                                                                                     stroke="rgba(192,192,192,0.0001)"
                                                                                     stroke-width="22" zIndex="2"
-                                                                                    class="highcharts-tracker" style="">
+                                                                                    class="highcharts-tracker"
+                                                                                    style="">
                                                                                 </path>
                                                                             </g>
                                                                             <g class="highcharts-markers highcharts-tracker"
@@ -652,38 +668,44 @@
                                                                             zIndex="7">
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="413" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="413"
+                                                                                opacity="1">
                                                                                 0k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="333" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="333"
+                                                                                opacity="1">
                                                                                 5k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="253" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="253"
+                                                                                opacity="1">
                                                                                 10k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="173" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="173"
+                                                                                opacity="1">
                                                                                 15k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="93" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="93"
+                                                                                opacity="1">
                                                                                 20k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="13" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="13"
+                                                                                opacity="1">
                                                                                 25k
                                                                             </text>
                                                                         </g>
@@ -697,7 +719,8 @@
                                                                     </svg>
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
-                                                                        <span style="
+                                                                        <span
+                                                                            style="
                                                                                                                 position: absolute;
                                                                                                                 font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
                                                                                                                 font-size: 14px;
@@ -720,15 +743,16 @@
                                         <div class="col-sm-6">
                                             <div class="box" style="border-top: 1px solid #dbdee0;">
                                                 <div class="box-header">
-                                                    <h2 class="blue"><i
-                                                            class="fa-fw fa fa-bar-chart-o"></i>Purchased</h2>
+                                                    <h2 class="blue"><i class="fa-fw fa fa-bar-chart-o"></i>Purchased
+                                                    </h2>
                                                 </div>
                                                 <div class="box-content">
                                                     <div class="row">
                                                         <div class="col-md-12">
                                                             <div id="purchasedchart" style="width: 100%; height: 450px;"
                                                                 data-highcharts-chart="1">
-                                                                <div class="highcharts-container" id="highcharts-6" style="
+                                                                <div class="highcharts-container" id="highcharts-6"
+                                                                    style="
                                                                                                         position: relative;
                                                                                                         overflow: hidden;
                                                                                                         width: 100px;
@@ -746,77 +770,91 @@
                                                                         <desc>Created with Highcharts 4.1.4</desc>
                                                                         <defs>
                                                                             <clipPath id="highcharts-7">
-                                                                                <rect x="0" y="0" width="523" height="400">
+                                                                                <rect x="0" y="0"
+                                                                                    width="523" height="400">
                                                                                 </rect>
                                                                             </clipPath>
-                                                                            <radialGradient cx="0.5" cy="0.3" r="0.7"
-                                                                                id="highcharts-10">
+                                                                            <radialGradient cx="0.5" cy="0.3"
+                                                                                r="0.7" id="highcharts-10">
                                                                                 <stop offset="0" stop-color="#7cb5ec"
                                                                                     stop-opacity="1"></stop>
                                                                                 <stop offset="1"
                                                                                     stop-color="rgb(48,105,160)"
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
-                                                                            <radialGradient cx="0.5" cy="0.3" r="0.7"
-                                                                                id="highcharts-11">
+                                                                            <radialGradient cx="0.5" cy="0.3"
+                                                                                r="0.7" id="highcharts-11">
                                                                                 <stop offset="0" stop-color="#434348"
                                                                                     stop-opacity="1"></stop>
-                                                                                <stop offset="1" stop-color="rgb(0,0,0)"
+                                                                                <stop offset="1"
+                                                                                    stop-color="rgb(0,0,0)"
                                                                                     stop-opacity="1"></stop>
                                                                             </radialGradient>
                                                                         </defs>
-                                                                        <rect x="0" y="0" width="579" height="450"
-                                                                            strokeWidth="0" fill="#FFFFFF"
-                                                                            class="highcharts-background"></rect>
+                                                                        <rect x="0" y="0"
+                                                                            width="579" height="450" strokeWidth="0"
+                                                                            fill="#FFFFFF" class="highcharts-background">
+                                                                        </rect>
                                                                         <g class="highcharts-grid" zIndex="1"></g>
                                                                         <g class="highcharts-grid" zIndex="1">
-                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 366.5 L 569 366.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 321.5 L 569 321.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 277.5 L 569 277.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 232.5 L 569 232.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 188.5 L 569 188.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
-                                                                            <path fill="none" d="M 46 143.5 L 569 143.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 410.5 L 569 410.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 366.5 L 569 366.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 321.5 L 569 321.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 277.5 L 569 277.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 232.5 L 569 232.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 188.5 L 569 188.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
+                                                                            <path fill="none"
+                                                                                d="M 46 143.5 L 569 143.5"
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 99.5 L 569 99.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 54.5 L 569 54.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                             <path fill="none" d="M 46 9.5 L 569 9.5"
-                                                                                stroke="#D8D8D8" stroke-width="1" zIndex="1"
-                                                                                opacity="1"></path>
+                                                                                stroke="#D8D8D8" stroke-width="1"
+                                                                                zIndex="1" opacity="1"></path>
                                                                         </g>
                                                                         <g class="highcharts-axis" zIndex="2">
-                                                                            <path fill="none" d="M 219.5 410 L 219.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 219.5 410 L 219.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 394.5 410 L 394.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 394.5 410 L 394.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 569.5 410 L 569.5 420"
+                                                                            <path fill="none"
+                                                                                d="M 569.5 410 L 569.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
                                                                             <path fill="none" d="M 45.5 410 L 45.5 420"
                                                                                 stroke="#C0D0E0" stroke-width="1"
                                                                                 opacity="1"></path>
-                                                                            <path fill="none" d="M 46 410.5 L 569 410.5"
-                                                                                stroke="#C0D0E0" stroke-width="1" zIndex="7"
-                                                                                visibility="visible">
+                                                                            <path fill="none"
+                                                                                d="M 46 410.5 L 569 410.5"
+                                                                                stroke="#C0D0E0" stroke-width="1"
+                                                                                zIndex="7" visibility="visible">
                                                                             </path>
                                                                         </g>
                                                                         <g class="highcharts-axis" zIndex="2"></g>
@@ -837,7 +875,8 @@
                                                                                     visibility="visible"
                                                                                     stroke="rgba(192,192,192,0.0001)"
                                                                                     stroke-width="22" zIndex="2"
-                                                                                    class="highcharts-tracker" style="">
+                                                                                    class="highcharts-tracker"
+                                                                                    style="">
                                                                                 </path>
                                                                             </g>
                                                                             <g class="highcharts-markers highcharts-tracker"
@@ -874,7 +913,8 @@
                                                                                     visibility="visible"
                                                                                     stroke="rgba(192,192,192,0.0001)"
                                                                                     stroke-width="22" zIndex="2"
-                                                                                    class="highcharts-tracker" style="">
+                                                                                    class="highcharts-tracker"
+                                                                                    style="">
                                                                                 </path>
                                                                             </g>
                                                                             <g class="highcharts-markers highcharts-tracker"
@@ -924,62 +964,72 @@
                                                                             zIndex="7">
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="413" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="413"
+                                                                                opacity="1">
                                                                                 0k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="368" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="368"
+                                                                                opacity="1">
                                                                                 5k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="324" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="324"
+                                                                                opacity="1">
                                                                                 10k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="279" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="279"
+                                                                                opacity="1">
                                                                                 15k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="235" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="235"
+                                                                                opacity="1">
                                                                                 20k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="190" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="190"
+                                                                                opacity="1">
                                                                                 25k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="146" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="146"
+                                                                                opacity="1">
                                                                                 30k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="101" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="101"
+                                                                                opacity="1">
                                                                                 35k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="57" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="57"
+                                                                                opacity="1">
                                                                                 40k
                                                                             </text>
                                                                             <text x="31"
                                                                                 style="color: #606060; cursor: default; font-size: 11px; fill: #606060; width: 181px; text-overflow: clip;"
-                                                                                text-anchor="end" transform="translate(0,0)"
-                                                                                y="13" opacity="1">
+                                                                                text-anchor="end"
+                                                                                transform="translate(0,0)" y="13"
+                                                                                opacity="1">
                                                                                 45k
                                                                             </text>
                                                                         </g>
@@ -993,7 +1043,8 @@
                                                                     </svg>
                                                                     <div class="highcharts-tooltip"
                                                                         style="position: absolute; left: 0px; top: -9999px;">
-                                                                        <span style="
+                                                                        <span
+                                                                            style="
                                                                                                                 position: absolute;
                                                                                                                 font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Helvetica, sans-serif;
                                                                                                                 font-size: 14px;
@@ -1434,14 +1485,14 @@
                 <div id="transfers" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i
-                                    class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
                                         <a href="#" id="pdf3" class="tip" title=""
-                                            data-original-title="Download as PDF"><i class="icon fa fa-file-pdf-o"></i></a>
+                                            data-original-title="Download as PDF"><i
+                                                class="icon fa fa-file-pdf-o"></i></a>
                                     </li>
                                     <li class="dropdown">
                                         <a href="#" id="xls3" class="tip" title=""
@@ -1737,8 +1788,8 @@
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                            onclick="window.print();">
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
                             <i class="fa fa-print"></i> Print </button>
                         <h4 class="modal-title" id="myModalLabel">Product Details</h4>
                     </div>
@@ -1853,8 +1904,8 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                        style="margin-right:15px;" onclick="window.print();">
                         <i class="fa fa-print"></i> Print </button>
                     <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
                 </div>

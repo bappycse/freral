@@ -1,9 +1,10 @@
 <h3><b>{{ $result->name }}</b></h3>
 <div class="row">
     <div class="col-xs-5">
-        <img id="pr-image" src="{{ @App::make('url')->to('/') . $result->productImages[0]->image }}"
-            alt="Product-Image" class="img-responsive img-thumbnail">
-
+        @if ($result->productImages->isNotEmpty())
+            <img id="pr-image" src="{{ @App::make('url')->to('/') . $result->productImages[0]->image }}"
+                alt="Product-Image" class="img-responsive img-thumbnail">
+        @endif
         <div id="multiimages" class="padding10">
             @forelse ($result->productImages as $item)
                 <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
@@ -26,7 +27,7 @@
                     <tr>
                         @php
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                            @endphp
+                        @endphp
                         <td style="width:30%;">
                             {!! $generator->getBarcode($result->sku, $generator::TYPE_CODE_128) !!}
                         </td>
@@ -81,16 +82,16 @@
                     <tr>
                         <td>Last Purchase Cost</td>
                         <td>
-                            <strong> {{ $result->cost_price }} </strong> 
+                            <strong> {{ $result->cost_price }} </strong>
                         </td>
                     </tr>
                     <tr>
                         <td>Avg Cost</td>
                         <td>
-                            <strong> {{ $result->avg_cost }} </strong> 
+                            <strong> {{ $result->avg_cost }} </strong>
                         </td>
                     </tr>
-                    
+
                 </tbody>
             </table>
         </div>
@@ -155,7 +156,8 @@
             </a>
         </div>
         <div class="btn-group">
-            <a href="#" class="tip btn btn-danger" data-original-title="Delete Product" onclick="
+            <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
+                onclick="
                 var cnfrm = confirm('Are you sure you want to delete this record?');
                 if(cnfrm){
                 event.preventDefault();
