@@ -14,7 +14,7 @@
                     <label for="email_">Email</label>
                     <input type="email" name="edit_email" id="edit_email_" value="{{ $customer->email }}"
                         class="form-control validate">
-                        <span id="email_error_"></span>
+                    <span id="email_error"></span>
                 </div>
                 <div class="md-form mb-4">
                     <label for="phone">Phone</label>
@@ -41,12 +41,20 @@
                     <label for="district">District</label>
                     <select class="form-control" name="edit_district_id" id="edit_district_id"
                         onChange="getAreaModal()">
-                        <option
+                        {{-- <option
                             value="{{ $customer->customer_address ? $customer->customer_address->district_id : '' }}">
                             {{ $customer->customer_address ? $customer->customer_address->district->district_name : '' }}
-                        </option>
+                        </option> --}}
+                        @php
+                            if ($customer->customer_address) {
+                                $district_id = $customer->customer_address->district_id;
+                            } else {
+                                $district_id = null;
+                            }
+                        @endphp
+                        <option value="">Select District</option>
                         @foreach ($districts as $item)
-                            <option value="{{ $item->id }} {{ $item->id == $item->id ? 'selected' : '' }}">
+                            <option value="{{ $item->id }}" {{ $district_id == $item->id ? 'selected' : '' }}>
                                 {{ $item->district_name }}</option>
                         @endforeach
                     </select>

@@ -46,7 +46,6 @@
             background: white;
             color: black;
         }
-
     </style>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 @endpush
@@ -94,18 +93,18 @@
                                 <option value="2">Group</option>
                             </select>
                             <label for="name">Product Name </label>
-                            <input class="form-control" type="text" name="name" id="name" value="{{ $product->name }}"
-                                required>
+                            <input class="form-control" type="text" name="name" id="name"
+                                value="{{ $product->name }}" required>
                             <span id="name_error"></span>
 
                             <label for="sku">SKU </label>
-                            <input class="form-control" type="text" name="sku" id="sku" value="{{ $product->sku }}"
-                                required>
+                            <input class="form-control" type="text" name="sku" id="sku"
+                                value="{{ $product->sku }}" required>
                             <span id="sku_error"></span>
 
                             <label for="slug">Slug </label>
-                            <input class="form-control" type="text" name="slug" id="slug" value="{{ $product->slug }}"
-                                required>
+                            <input class="form-control" type="text" name="slug" id="slug"
+                                value="{{ $product->slug }}" required>
                             <span id="slug_error"></span>
 
                             <label for="product_size">Product Size </label>
@@ -138,8 +137,8 @@
                                 <option value="1" {{ $product->top_selling == '1' ? 'selected' : '' }}>Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control set_null" type="number" min="1" value="{{ $product->stock_aleart }}"
-                                name="stock_aleart" id="stock_aleart" required>
+                            <input class="form-control set_null" type="number" min="1"
+                                value="{{ $product->stock_aleart }}" name="stock_aleart" id="stock_aleart" required>
                         </div>
 
                         <div class="col-md-6">
@@ -200,7 +199,8 @@
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
-                                <option value="flat rate" {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
+                                <option value="flat rate"
+                                    {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
                                     flat rate</option>
                                 <option value="free shipping"
                                     {{ $product->shipping_type == 'free shipping' ? 'selected' : '' }}>free shipping
@@ -211,8 +211,9 @@
                                 </option>
                             </select>
                             <label for="flat_rate_value">Flat Rate Value</label>
-                            <input class="form-control" type="number" min="1" name="flat_rate_value" id="flat_rate_value"
-                                value="{{ $product->flat_rate_value }}" placeholder="(if shipping type is flat rate)">
+                            <input class="form-control" type="number" min="1" name="flat_rate_value"
+                                id="flat_rate_value" value="{{ $product->flat_rate_value }}"
+                                placeholder="(if shipping type is flat rate)">
 
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
@@ -228,8 +229,10 @@
 
                             <label for="stock_avilability">Stock Avilability</label>
                             <select class="form-control" name="stock_avilability" id="stock_avilability" required>
-                                <option value="1" {{ $product->stock_avilability == '1' ? 'selected' : '' }}>Yes</option>
-                                <option value="0" {{ $product->stock_avilability == '0' ? 'selected' : '' }}>No</option>
+                                <option value="1" {{ $product->stock_avilability == '1' ? 'selected' : '' }}>Yes
+                                </option>
+                                <option value="0" {{ $product->stock_avilability == '0' ? 'selected' : '' }}>No
+                                </option>
                             </select>
                             <label for="manufacture_country">Manufacture Country</label>
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
@@ -316,8 +319,8 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                    <select class="form-control" name="warehouse_id[]" id="warehouse_{{ $item->id }}"
-                                        required>
+                                    <select class="form-control" name="warehouse_id[]"
+                                        id="warehouse_{{ $item->id }}" required>
                                         {{-- @forelse ($warehouses as $item) --}}
                                         <option value="{{ $item->id }}">{{ $item->name }}
                                             ({{ $item->type }})
@@ -330,13 +333,13 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]"
-                                        id="tier_quantity_one_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
 
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_one[]"
-                                        id="tier_price_one_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_one[]" id="tier_price_one_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
                                 </div>
 
@@ -348,24 +351,24 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]"
-                                        id="tier_quantity_two_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
 
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_two[]"
-                                        id="tier_price_two_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_two[]" id="tier_price_two_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_three[]"
-                                        id="tier_quantity_three_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
 
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_three[]"
-                                        id="tier_price_three_{{ $item->id }}"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_three[]" id="tier_price_three_{{ $item->id }}"
                                         value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
                                 </div>
                             </div>
@@ -470,19 +473,25 @@
                             </span>
                         </div>
                         <div>
+                            @php
+                                $i = 0;
+                            @endphp
                             @forelse ($product->productImages as $item)
                                 <span class="pip" id="oldImage_{{ $item->id }}">
                                     <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
                                         <img class="imageThumb" src="{{ @App::make('url')->to('/') . $item->image }}"
                                             alt="">
                                     </a><br>
-                                    <span class="remove"
-                                        onclick="deleteOldImage({{ $item->id }})">Delete</span>
+                                    <span class="remove" onclick="deleteOldImage({{ $item->id }})">Delete</span>
                                 </span>
+                                @php
+                                    $i++;
+                                @endphp
                             @empty
-
-                                <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png" alt="">
+                                <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png"
+                                    alt="">
                             @endforelse
+                            <input type="hidden" id="total_image" name="total_image" value="{{ $i }}">
                         </div>
                     </div>
                     <div class="col-md-6 descripDiv">
@@ -828,7 +837,7 @@
 
         });
     </script>
-    
+
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
         $(document).ready(function() {
@@ -892,22 +901,26 @@
     <script>
         // Delete old Image from database
         function deleteOldImage(Id) {
-
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.remove.product.image') }}",
-                data: {
-                    id: Id,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(response) {
-                    alert("Image delete successfull");
-                    // console.log(response);
-                }
-            });
-            $("#oldImage_" + Id).remove();
+            var totalImage = $("#total_image").val();
+            // alert(totalImage);
+            if (totalImage > 1) {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.remove.product.image') }}",
+                    data: {
+                        id: Id,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(response) {
+                        alert("Image delete successfull");
+                        // console.log(response);
+                        $("#total_image").val(totalImage - 1);
+                    }
+                });
+                $("#oldImage_" + Id).remove();
+            }
         }
     </script>
 @endpush

@@ -147,9 +147,15 @@ class CustomerController extends Controller
         ];
 
         // $customer->save();
-
-        Customer::where('id', $id)->update($customerData);
-        CustomerAddress::where('customer_id', $id)->update($customer_details);
+        
+        $customer = Customer::find($id);
+        $customer ->update($customerData);
+        $customer_address = CustomerAddress::where('customer_id', $id)->first();
+        if($customer_address){
+            CustomerAddress::where('customer_id', $id)->update($customer_details);
+        }else{
+            $customer->customer_address()->create($customer_details);
+        }
         return redirect()->route('admin.customers.index')->with('info', 'Customer Updated Successfully!');
     }
 

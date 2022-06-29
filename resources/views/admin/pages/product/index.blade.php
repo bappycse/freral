@@ -66,7 +66,7 @@
                             </li>
                             @foreach ($warehouses as $item)
                                 <li>
-                                    <a href="{{ route('admin.product.by_warehouse',$item->id) }}">
+                                    <a href="{{ route('admin.product.by_warehouse', $item->id) }}">
                                         <i class="fa fa-building">
                                         </i>{{ ucfirst($item->name) }}
                                     </a>
@@ -139,14 +139,14 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image }}"
-                                                    data-toggle="lightbox">
-                                                    @if ($product->productImages)
+                                                @if ($product->productImages->isNotEmpty())
+                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->large_image }}"
+                                                        data-toggle="lightbox">
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
-                                                    @endif
-                                                </a>
+                                                    </a>
+                                                @endif
                                             </div>
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
@@ -354,7 +354,5 @@
 
 
     });
-
-    
 </script>
 @endpush

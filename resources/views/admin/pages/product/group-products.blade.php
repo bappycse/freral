@@ -111,14 +111,14 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
-                                                    data-toggle="lightbox">
-                                                    @if ($product->productImages)
+                                                @if ($product->productImages->isNotEmpty())
+                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                        data-toggle="lightbox">
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
                                                         {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
-                                                    @endif
-                                                </a>
+                                                    </a>
+                                                @endif
                                             </div>
                                         </td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
@@ -158,8 +158,7 @@
                                             <div class="btn-group text-left">
                                                 <button type="button"
                                                     class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
+                                                    data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
                                                         <a
@@ -174,7 +173,8 @@
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a class="" href="#" onclick="
+                                                        <a class="" href="#"
+                                                            onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?');
                                                                     if(result){
                                                                     event.preventDefault();
@@ -316,12 +316,12 @@
     }
 
     $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
-
-
+        var table = $('#example').DataTable({
+            responsive: true
         });
-    </script>
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+
+
+    });
+</script>
+<script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

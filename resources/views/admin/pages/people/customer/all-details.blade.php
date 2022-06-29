@@ -110,12 +110,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                                        <a href="#" class="toggle_up tip" title=""
+                                            data-original-title="Hide Form">
                                             <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                                        <a href="#" class="toggle_down tip" title=""
+                                            data-original-title="Show Form">
                                             <i class="icon fa fa-toggle-down"></i>
                                         </a>
                                     </li>
@@ -145,7 +147,8 @@
 
                                     <div id="form" style="display: none;">
 
-                                        <form action="{{ route('admin.customer.sales_report') }}" method="post" enctype="multipart/form-data">
+                                        <form action="{{ route('admin.customer.sales_report') }}" method="post"
+                                            enctype="multipart/form-data">
                                             @csrf
                                             <input type="hidden" name="customer_id" value="{{ $customer->id }}">
                                             <div class="row">
@@ -153,30 +156,31 @@
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
                                                         <select name="warehouse_id" class="form-control select input-xs"
-                                                            id="warehouse_id" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse">
+                                                            id="warehouse_id" data-placeholder="Select Warehouse"
+                                                            tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
                                                             @forelse ($data['warehouse'] as $item)
-                                                                
-                                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}</option>
                                                             @empty
-                                                                
                                                             @endforelse
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> 
-                                                        <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                                        value="{{ date('Y-m-d') }}" required>
+                                                        <label for="start_date">Start Date</label>
+                                                        <input type="date" name="start_date" id="start_date"
+                                                            class="form-control validate" value="{{ date('Y-m-d') }}"
+                                                            required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> 
-                                                        <input type="date" name="end_date" id="end_date" class="form-control validate" value="">
+                                                        <label for="end_date">End Date</label>
+                                                        <input type="date" name="end_date" id="end_date"
+                                                            class="form-control validate" value="">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -217,15 +221,18 @@
                                                     $total_paid = 0;
                                                     $total_due = 0;
                                                 @endphp
-                                                
+
                                                 <tbody>
                                                     @forelse ($data['sales'] as $item)
                                                         <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">{{ $item->order_date }}</td>
-                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                            <td class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->order_date }}</td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $extrastr = $item->id;
                                                                     if (strlen($item->id) < 6) {
@@ -233,48 +240,61 @@
                                                                 } @endphp
                                                                 ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
                                                             </td>
-                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">{{ Auth::user()->name }}</td>
-                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">{{ $item->customer ? ucfirst($item->customer->name) : $item->name }}</td>
-                                                                <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                    data-target="#modalDetails">{{ $item->warehouse->name   }}</td>
-                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ Auth::user()->name }}</td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->customer ? ucfirst($item->customer->name) : $item->name }}
+                                                            </td>
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->warehouse->name }}</td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $grand_qty = $item->total_qty;
                                                                 @endphp
-                                                                <strong>{{ $item->total_qty }}</strong></td>
-                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                                <strong>{{ $item->total_qty }}</strong>
+                                                            </td>
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total += $item->total_amount;
                                                                 @endphp
                                                                 <strong>{{ $item->total_amount }}</strong>
                                                             </td>
-                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_paid += $item->paid;
                                                                 @endphp
                                                                 <strong>{{ $item->paid }}</strong>
                                                             </td>
-                                                            <td class="text-right" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                            <td class="text-right" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_due += $item->due;
                                                                 @endphp
                                                                 <strong>{{ $item->due }}</strong>
                                                             </td>
-                                                            <td class="text-center" class="text-center" onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                                                data-target="#modalDetails">
+                                                            <td class="text-center" class="text-center"
+                                                                onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-center">
                                                                     <span class="payment_status label label-success">
                                                                         @if ($item->payment_status == 2)
                                                                             {{ 'Partial' }}
                                                                         @elseif($item->payment_status == 0)
                                                                             {{ 'Due' }}
-                                                                            @elseif($item->payment_status == 1)
+                                                                        @elseif($item->payment_status == 1)
                                                                             {{ 'Paid' }}
                                                                         @endif
                                                                     </span>
@@ -340,12 +360,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                                        <a href="#" class="toggle_up tip" title=""
+                                            data-original-title="Hide Form">
                                             <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                                        <a href="#" class="toggle_down tip" title=""
+                                            data-original-title="Show Form">
                                             <i class="icon fa fa-toggle-down"></i>
                                         </a>
                                     </li>
@@ -381,28 +403,29 @@
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
                                                         <select name="warehouse" class="form-control select input-xs"
-                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse">
+                                                            id="warehouse" data-placeholder="Select Warehouse"
+                                                            tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
-                                                            <option value="6">Azan Wholesale</option>
-                                                            <option value="7">Eurasia Supplies</option>
-                                                            <option value="8">Shop Eurasia Supplies</option>
-                                                            <option value="9">Eurasia SKS Shop</option>
+                                                            @forelse ($data['warehouse'] as $item)
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}</option>
+                                                            @empty
+                                                            @endforelse
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="start_date" value=""
-                                                            class="form-control datetime input-xs" id="start_date">
+                                                        <label for="start_date">Start Date</label> <input type="date"
+                                                            name="start_date" value="{{ date('Y-m-d') }}"
+                                                            class="form-control" id="start_date">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value="" class="form-control datetime input-xs"
+                                                        <label for="end_date">End Date</label> <input type="date"
+                                                            name="end_date" class="form-control" value=""
                                                             id="end_date">
                                                     </div>
                                                 </div>
@@ -444,8 +467,10 @@
                                                         <td class="text-center">{{ $item->warehouse->name }}</td>
                                                         <td>{!! $item->return_note !!}</td>
                                                         <td>{!! $item->reson_for_cancellation !!}</td>
-                                                        <td class="text-right"><strong>{{ $item->total_qty }}</strong></td>
-                                                        <td class="text-right"><strong>{{ $item->total_amount }}</strong></td>
+                                                        <td class="text-right"><strong>{{ $item->total_qty }}</strong>
+                                                        </td>
+                                                        <td class="text-right">
+                                                            <strong>{{ $item->total_amount }}</strong></td>
                                                     </tr>
                                                 @empty
                                                     <tr>
@@ -485,12 +510,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" class="paytoggle_up tip" title="" data-original-title="Hide Form">
+                                        <a href="#" class="paytoggle_up tip" title=""
+                                            data-original-title="Hide Form">
                                             <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" class="paytoggle_down tip" title="" data-original-title="Show Form">
+                                        <a href="#" class="paytoggle_down tip" title=""
+                                            data-original-title="Show Form">
                                             <i class="icon fa fa-toggle-down"></i>
                                         </a>
                                     </li>
@@ -530,25 +557,30 @@
                                             <div class="row">
                                                 <div class="col-sm-4">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="pay_start_date" value=""
-                                                            class="form-control date input-xs" id="start_date">
+                                                        <label for="start_date">Start Date</label> <input type="date"
+                                                            name="pay_start_date" value="{{ date('Y-m-d') }}"
+                                                            class="form-control" id="start_date">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="pay_end_date" value="" class="form-control date input-xs"
+                                                        <label for="end_date">End Date</label> 
+                                                        <input type="date"
+                                                            name="pay_end_date" value="" class="form-control"
                                                             id="end_date">
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="form-group">
-                                                <div class="controls"> <input type="submit"
-                                                        name="submit_payment_report" value="Submit"
-                                                        class="btn btn-primary input-xs">
+                                            <div class="col-sm-4">
+                                                <div class="form-group">
+                                                    <label for=""> &nbsp;</label>
+                                                    <div class="controls"> 
+                                                        <input type="submit"
+                                                            name="submit_payment_report" value="Submit"
+                                                            class="btn btn-primary input-xs">
+                                                    </div>
                                                 </div>
                                             </div>
+                                        </div>
                                         </form>
                                     </div>
                                     <div class="clearfix"></div>
@@ -579,23 +611,23 @@
                                                         <td class="">{{ $item->order_date }}</td>
                                                         <td class="">
                                                             @php
-                                                                    $payment_amount += $item->total_amount;
+                                                                $payment_amount += $item->total_amount;
                                                             @endphp
                                                             {{ $item->total_amount }}
                                                         </td>
                                                         <td class="">
                                                             @php
-                                                                $purchase_return_total =  $item->purchase_return ? $item->purchase_return->total_amount : 0;
-                                                                $purchase_amount +=$purchase_return_total;
+                                                                $purchase_return_total = $item->purchase_return ? $item->purchase_return->total_amount : 0;
+                                                                $purchase_amount += $purchase_return_total;
                                                             @endphp
-                                                            {{ $purchase_return_total}}
+                                                            {{ $purchase_return_total }}
                                                         </td>
                                                         <td class="">
                                                             <div class="text-right">
                                                                 @php
-                                                                        $grand_total += $item->total_amount  -  $purchase_return_total;
+                                                                    $grand_total += $item->total_amount - $purchase_return_total;
                                                                 @endphp
-                                                                {{ $item->total_amount  -  $purchase_return_total}}
+                                                                {{ $item->total_amount - $purchase_return_total }}
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -628,8 +660,7 @@
 
             </div>
 
-            <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}">
-            </script>
+            <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
                     $('#pdf').click(function(event) {
@@ -691,8 +722,8 @@
             </div>
         </div>
     </div>
-<script>
-     function saleDetails(saletId) {
+    <script>
+        function saleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
                     url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
@@ -713,6 +744,5 @@
                     alert("server not responding....");
                 })
         }
-</script>
-
+    </script>
 @endsection
