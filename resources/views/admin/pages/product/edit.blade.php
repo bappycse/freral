@@ -11,7 +11,7 @@
     <style>
         /* product details scroll style */
         .descripDiv {
-            max-height: 650px;
+            max-height: 690px;
             overflow-y: auto;
         }
 
@@ -80,7 +80,7 @@
             </li>
         </ul>
 
-        <div class="tab-content">
+        <div class="tab-content" style="height: 690px">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="" id="quickForm">
                     {{-- @csrf --}}
@@ -511,7 +511,7 @@
                                             class="fa-fw fa fa-plus"></i> Add
                                         Images</a>
                                 </label> --}}
-
+                                <label for="image">Images</label>
                                 <input type="file" class="form-control" name="image[]"
                                     accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
                                 <span class="error-msg" id="image_error"></span>
