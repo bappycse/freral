@@ -3,10 +3,11 @@
         <div class="row">
             <div class="row">
                 <div class="col-xs-5">
-                    <img id="pr-image"
-                        src="{{ @App::make('url')->to('/') . $data['product_details']->productImages[0]->image }}"
-                        alt="Product-Image" class="img-responsive img-thumbnail">
-
+                    @if ($data['product_details']->productImages->isNotEmpty())
+                        <img id="pr-image"
+                            src="{{ @App::make('url')->to('/') . $data['product_details']->productImages[0]->image }}"
+                            alt="Product-Image" class="img-responsive img-thumbnail">
+                    @endif
                     <div id="multiimages" class="padding10">
                         @forelse ($data['product_details']->productImages as $item)
                             <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
@@ -31,7 +32,7 @@
                                         $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                     @endphp
                                     <td style="width:30%;">
-                                    {!! $generator->getBarcode($data['product_details']->sku, $generator::TYPE_CODE_128) !!} </td>
+                                        {!! $generator->getBarcode($data['product_details']->sku, $generator::TYPE_CODE_128) !!} </td>
                                     <td style="width:70%;">
                                         {!! QrCode::size(100)->generate(route('admin.group-products.show', $data['product_details']->id)) !!}
                                     </td>
@@ -150,7 +151,8 @@
             <div class="buttons">
                 <div class="btn-group btn-group-justified">
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
+                        <a href="#" class="tip btn btn-primary" title=""
+                            data-original-title="Print Barcode/Label">
                             <i class="fa fa-print"></i>
                             <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
                         </a>
@@ -169,7 +171,8 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="#" class="tip btn btn-danger" data-original-title="Delete Product" onclick="
+                        <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
+                            onclick="
                 var cnfrm = confirm('Are you sure you want to delete this record?');
                 if(cnfrm){
                 event.preventDefault();

@@ -40,7 +40,7 @@ class SaleController extends Controller
 
         $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items', 'customer' => function ($query) {
+            ->with(['order_items','user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->get();
@@ -51,7 +51,7 @@ class SaleController extends Controller
     {
         $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items', 'customer' => function ($query) {
+            ->with(['order_items','user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->where('warehouse_id', $warehouse_id)
@@ -287,11 +287,11 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with(['customer', 'order_items' => function ($query) {
+        $order_detail = ProductOrder::with(['customer','user', 'order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse'])->findOrFail($id);
 
-        $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
+        $sales_return = ProductReturn::with(['customer','user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
@@ -307,10 +307,10 @@ class SaleController extends Controller
     {
         $result = ProductOrder::with(['order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
-        }, 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
+        },'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
 
 
-        $sales_return = ProductReturn::with(['customer', 'warehouse', 'product_return_item' => function ($q) {
+        $sales_return = ProductReturn::with(['customer','user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);

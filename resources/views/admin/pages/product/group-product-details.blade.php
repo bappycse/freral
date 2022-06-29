@@ -57,10 +57,11 @@
             <div class="row">
                 <div class="row">
                     <div class="col-xs-5">
-                        <img id="pr-image"
-                            src="{{ @App::make('url')->to('/') . $data['product_details']->productImages[0]->image }}"
-                            alt="Product-Image" class="img-responsive img-thumbnail">
-
+                        @if ($data['product_details']->productImages->isNotEmpty())
+                            <img id="pr-image"
+                                src="{{ @App::make('url')->to('/') . $data['product_details']->productImages[0]->image }}"
+                                alt="Product-Image" class="img-responsive img-thumbnail">
+                        @endif
                         <div id="multiimages" class="padding10">
                             @forelse ($data['product_details']->productImages as $item)
                                 <a href="{{ @App::make('url')->to('/') . $item->image }}" data-toggle="lightbox">
@@ -85,7 +86,7 @@
                                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                         @endphp
                                         <td style="width:30%;">Barcode &amp; QRcode
-                                        {!! $generator->getBarcode($data['product_details']->sku, $generator::TYPE_CODE_128) !!} </td>
+                                            {!! $generator->getBarcode($data['product_details']->sku, $generator::TYPE_CODE_128) !!} </td>
                                         <td style="width:70%;">
                                             {!! QrCode::size(100)->generate(route('admin.group-products.show', $data['product_details']->id)) !!}
                                         </td>
@@ -134,7 +135,8 @@
                                     <tr>
                                         <td>Price</td>
                                         <td><strong> {{ $data['min_price'] }}</strong> -
-                                            <strong>{{ $data['max_price'] }} </strong></td>
+                                            <strong>{{ $data['max_price'] }} </strong>
+                                        </td>
                                     </tr>
 
                                 </tbody>
@@ -167,10 +169,12 @@
                                                         {{ $item->product->name }}</td>
                                                     <td onclick="productDetails({{ $item->product->id }})"
                                                         data-toggle="modal" data-target="#modalDetails"
-                                                        data-original-title="Details Product">{{ $item->product->sku }}</td>
+                                                        data-original-title="Details Product">{{ $item->product->sku }}
+                                                    </td>
                                                     <td onclick="productDetails({{ $item->product->id }})"
                                                         data-toggle="modal" data-target="#modalDetails"
-                                                        data-original-title="Details Product">{{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}
+                                                        data-original-title="Details Product">
+                                                        {{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}
                                                     </td>
                                                 </tr>
                                             @empty
@@ -192,7 +196,8 @@
                 <div class="buttons">
                     <div class="btn-group btn-group-justified">
                         <div class="btn-group">
-                            <a href="#" class="tip btn btn-primary" title="" data-original-title="Print Barcode/Label">
+                            <a href="#" class="tip btn btn-primary" title=""
+                                data-original-title="Print Barcode/Label">
                                 <i class="fa fa-print"></i>
                                 <span class="hidden-sm hidden-xs">Print Barcode/Label</span>
                             </a>
@@ -204,14 +209,15 @@
                             </a>
                         </div>
                         <div class="btn-group">
-                            <a href="{{ $data['product_details']->product_type == '1'? route('admin.products.edit', $data['product_details']->id): route('admin.group-products.edit', $data['product_details']->id) }}"
+                            <a href="{{ $data['product_details']->product_type == '1' ? route('admin.products.edit', $data['product_details']->id) : route('admin.group-products.edit', $data['product_details']->id) }}"
                                 class="tip btn btn-warning tip" title="" data-original-title="Edit Product">
                                 <i class="fa fa-edit"></i>
                                 <span class="hidden-sm hidden-xs">Edit</span>
                             </a>
                         </div>
                         <div class="btn-group">
-                            <a href="#" class="tip btn btn-danger" data-original-title="Delete Product" onclick="
+                            <a href="#" class="tip btn btn-danger" data-original-title="Delete Product"
+                                onclick="
                     var cnfrm = confirm('Are you sure you want to delete this record?');
                     if(cnfrm){
                     event.preventDefault();
@@ -233,32 +239,32 @@
     </div>
 
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                    onclick="window.print();">
-                    <i class="fa fa-print"></i> Print </button>
-                <h4 class="modal-title" id="myModalLabel">Product Details</h4>
-            </div>
-            <div class="modal-body">
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Product Details</h4>
+                </div>
+                <div class="modal-body">
 
-                <span id="details_content"></span>
+                    <span id="details_content"></span>
 
 
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('.tip').tooltip();
-                    });
-                </script>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 @push('scripts')
     <script>
@@ -285,4 +291,3 @@
         }
     </script>
 @endpush
-
