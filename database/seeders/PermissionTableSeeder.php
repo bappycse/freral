@@ -267,16 +267,6 @@ class PermissionTableSeeder extends Seeder
                     'sales-delete'
                 ]
             ],
-            //quotations 
-            [
-                'group_name' => 'quotations',
-                'permissions' => [
-                    'quotations-list',
-                    'quotations-create',
-                    'quotations-edit',
-                    'quotations-delete'
-                ]
-            ],
             //returns 
             [
                 'group_name' => 'returns',

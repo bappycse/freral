@@ -81,7 +81,7 @@
                                     <div class="form-group">
                                         <label for="order_discount">Discount</label>
                                         <input type="text" name="order_discount" onKeyUp="calculateTaxShippingDiscount()"
-                                            value="{{ $quotation_details->order_discount }}" class="form-control"
+                                            value="{{ $quotation_details->order_discount }}" class="form-control set_null"
                                             id="order_discount">
                                     </div>
                                 </div>
@@ -91,7 +91,7 @@
                                         <label for="shipping_charge">Shipping</label>
                                         <input type="text" name="shipping_charge"
                                             onKeyUp="calculateTaxShippingDiscount()"
-                                            value="{{ $quotation_details->shipping_charge }}" class="form-control"
+                                            value="{{ $quotation_details->shipping_charge }}" class="form-control set_null"
                                             id="shipping_charge">
                                     </div>
                                 </div>

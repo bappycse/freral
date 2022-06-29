@@ -203,7 +203,7 @@ class ReturnController extends Controller
 
 
         $request->session()->forget('product_order_data');
-        return redirect()->route('admin.returns.index')->with('success', 'Product Return Successfully!!!');
+        return redirect()->route('admin.sales.index')->with('success', 'Product Return Successfully!!!');
     }
 
     public function store_return_product(Request $request)

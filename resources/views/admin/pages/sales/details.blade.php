@@ -87,12 +87,29 @@
                                 <h2 class="">
                                     {{ ucfirst($order_detail->customer ? $order_detail->customer->name : $order_detail->name) }}
                                 </h2>
-                                {{ $order_detail->customer ? $order_detail->customer->customer_address->address : $order_detail->address }}<br>
-                                {{ $order_detail->customer ? $order_detail->customer->customer_address->area->name : $order_detail->area->name }}<br>
-                                {{ $order_detail->customer ? $order_detail->customer->customer_address->district->district_name : $order_detail->district->district_name }}<br>
-                                Tel:
-                                {{ $order_detail->customer ? $order_detail->customer->customer_address->phone : $order_detail->phone }}
-                                <br>Email:{{ $order_detail->customer ? $order_detail->customer->customer_address->email : $order_detail->email }}
+                                Tel:{{ $order_detail->customer ? $order_detail->customer->customer_address->phone : $order_detail->phone }}
+                                <br>
+                                Email:{{ $order_detail->customer ? $order_detail->customer->customer_address->email : $order_detail->email }}
+                                <br>
+                                Address:
+                                @if ($order_detail->address)
+                                    {{ $order_detail->address }},
+                                @elseif($order_detail->customer)
+                                    {{ $order_detail->customer->customer_address->address }},
+                                @else
+                                @endif
+                                @if ($order_detail->area)
+                                    {{ $order_detail->area->name }},
+                                @elseif($order_detail->customer)
+                                    {{ $order_detail->customer->customer_address->area->name }},
+                                @else
+                                @endif
+                                @if ($order_detail->district)
+                                    {{ $order_detail->district->district_name }}
+                                @elseif($order_detail->customer)
+                                    {{ $order_detail->customer->customer_address->district->district_name }}
+                                @else
+                                @endif
                             </div>
                             <div class="clearfix"></div>
                         </div>
@@ -114,7 +131,7 @@
                             <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
                             @if ($order_detail->warehouse)
                                 <div class="col-xs-10">
-                                    <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2> <br>
+                                    <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
                                     Tel: {{ $order_detail->warehouse->phone }} <br>
                                     Email: {{ $order_detail->warehouse->email }}<br>
                                     Address: {!! $order_detail->warehouse->address !!}
