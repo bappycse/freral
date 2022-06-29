@@ -82,19 +82,37 @@
 
         <div class="col-xs-6">
             To:<br>
-            <h2 style="margin-top:10px;">{{ ucfirst($result->customer ? $result->customer->name : $result->name )}}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->customer ? $result->customer->name : $result->name) }}
+            </h2>
 
             Tel: {{ $result->customer ? $result->customer->phone : $result->phone }}
             <br>
             Email: {{ $result->customer ? $result->customer->email : $result->email }}
             <br>
-            Address: {{$result->customer ? $result->customer->customer_address->address :  $result->address }}
+            Address: @if ($result->address)
+                {{ $result->address }},
+            @elseif($result->customer)
+                {{ $result->customer->customer_address->address }},
+            @else
+            @endif
+            @if ($result->area)
+                {{ $result->area->name }},
+            @elseif($result->customer)
+                {{ $result->customer->customer_address->area->name }},
+            @else
+            @endif
+            @if ($result->district)
+                {{ $result->district->district_name }}
+            @elseif($result->customer)
+                {{ $result->customer->customer_address->district->district_name }}
+            @else
+            @endif
 
         </div>
 
         <div class="col-xs-6">
             From:
-            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name )}}</h2>
+            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
 
             Email: {{ $result->warehouse->email }}
             <br>
