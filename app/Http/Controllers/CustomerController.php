@@ -51,16 +51,11 @@ class CustomerController extends Controller
     public function store(Request $request, Customer $customer)
     {
         $this->validate($request, [
-            // 'company' => 'required',
             'name' => 'required',
-            'phone' => 'required',
-            // 'email' => 'required',
-            // 'Price Group' => 'required',
-            // 'Customer Group' => 'required',
-            // 'Vat Number' => 'required',
-            // 'GST Number' => 'required',
-            // 'Deposit' => 'required',
-            // 'Award Points' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers',
+            'address' => 'required',
+            'district_id' => 'required',
         ]);
 
         $customer_details = [
@@ -74,13 +69,11 @@ class CustomerController extends Controller
         ];
 
         $customerData = [
-            // 'company' => $request->company,
             'name' => $request->name,
             'phone' => $request->phone,
             'email' => $request->email,
-            'email' => $request->email,
-            'password' =>Hash::make($request->password),
-            'customer_details' => $customer_details
+            'password' => Hash::make($request->password),
+            // 'customer_details' => $customer_details
         ];
 
         // $customer->save();
@@ -94,7 +87,7 @@ class CustomerController extends Controller
     public function show(Request $request, $id)
     {
         $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
-        ->findOrFail($request->id);
+            ->findOrFail($request->id);
         $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
@@ -104,7 +97,7 @@ class CustomerController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
-            ->findOrFail($id);
+                ->findOrFail($id);
             $districts = District::orderBy('district_name', 'ASC')->get();
 
             $view = view('admin.pages.people.customer.updateform', compact('customer', 'districts'))->render();
@@ -116,18 +109,12 @@ class CustomerController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            // 'company' => 'required',
-            // 'name' => 'required',
-            // 'phone' => 'required',
-            // 'email' => 'required',
-            // 'Price Group' => 'required',
-            // 'Customer Group' => 'required',
-            // 'Vat Number' => 'required',
-            // 'GST Number' => 'required',
-            // 'Deposit' => 'required',
-            // 'Award Points' => 'required',
+            'name' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers,email,'.$id,
+            'address' => 'required',
+            'district_id' => 'required',
         ]);
-
         $customer_details = [
             'name' => $request->edit_name,
             'phone' => $request->edit_phone,
@@ -147,13 +134,13 @@ class CustomerController extends Controller
         ];
 
         // $customer->save();
-        
+
         $customer = Customer::find($id);
-        $customer ->update($customerData);
+        $customer->update($customerData);
         $customer_address = CustomerAddress::where('customer_id', $id)->first();
-        if($customer_address){
+        if ($customer_address) {
             CustomerAddress::where('customer_id', $id)->update($customer_details);
-        }else{
+        } else {
             $customer->customer_address()->create($customer_details);
         }
         return redirect()->route('admin.customers.index')->with('info', 'Customer Updated Successfully!');
@@ -182,7 +169,7 @@ class CustomerController extends Controller
         $data['paid'] = ProductOrder::where('customer_id', $id)->sum('paid');
         $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
-        $data['warehouse'] = Warehouse::orderBy('id',"DESC")->get();
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
         $data['sales'] = $customer->product_orders;
         $data['return'] = $customer->product_returns;
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
@@ -208,18 +195,19 @@ class CustomerController extends Controller
         }
     }
 
-    public function salesReport(Request $request){
+    public function salesReport(Request $request)
+    {
 
-        $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) use($request) {
+        $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) use ($request) {
             $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
                 $q->with('product_return_item');
             }])
-            ->withFilters(
-                $request->start_date,
-                $request->end_date,
-                $request->warehouse_id,
-                $request->order_status
-            );
+                ->withFilters(
+                    $request->start_date,
+                    $request->end_date,
+                    $request->warehouse_id,
+                    $request->order_status
+                );
         }])->find($request->customer_id);
         //    return $customer->product_orders[0]->product_returns[0]->product_return_item[0]->quantity;
         $data['customer_payment'] = $customer->customer_payment;
@@ -227,9 +215,94 @@ class CustomerController extends Controller
         $data['paid'] = ProductOrder::where('customer_id', $request->customer_id)->sum('paid');
         $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['warehouse'] = Warehouse::orderBy('id',"DESC")->get();
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
         $data['sales'] = $customer->product_orders;
         $data['return'] = $customer->product_returns;
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+    }
+
+    public function storeFromSale(Request $request)
+    {
+        $this->validate($request, [
+            'name' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers',
+            'address' => 'required',
+            'district_id' => 'required',
+        ]);
+
+        $customer_details = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
+        ];
+
+        $customerData = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            // 'customer_details' => $customer_details
+        ];
+
+        // $customer->save();
+
+        $created_customer = Customer::create($customerData);
+        $created_customer->customer_address()->create($customer_details);
+        // return response()->json($created_customer->id);
+        $customers = Customer::orderBy('id','DESC')->get();
+        $view = view('admin.pages.people.customer.updatelist', compact('customers'))->render();
+        return response()->json(['html' => $view]);
+    }
+
+    public function editStoreFromSale(request $request)
+    {
+        if ($request->ajax()) {
+            $id = $request->id;
+            $customer = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
+                ->findOrFail($id);
+            $districts = District::orderBy('district_name', 'ASC')->get();
+
+            $view = view('admin.pages.people.customer.updateformsale', compact('customer', 'districts'))->render();
+            return response()->json(['html' => $view]);
+        }
+    }
+
+    public function updateStoreFromSale(Request $request, $id)
+    {
+
+        $customer_details = [
+            'name' => $request->edit_name,
+            'phone' => $request->edit_phone,
+            'email' => $request->edit_email,
+            'address' => $request->edit_address,
+            'district_id' => $request->edit_district_id,
+            'area_id' => $request->edit_area_id,
+            'zip' => $request->edit_zip,
+        ];
+
+        $customerData = [
+            // 'company' => $request->company,
+            'name' => $request->edit_name,
+            'phone' => $request->edit_phone,
+            'email' => $request->edit_email,
+            'password' => Hash::make($request->edit_password),
+        ];
+
+        // $customer->save();
+
+        $customer = Customer::find($id);
+        $customer->update($customerData);
+        $customer_address = CustomerAddress::where('customer_id', $id)->first();
+        if ($customer_address) {
+            CustomerAddress::where('customer_id', $id)->update($customer_details);
+        } else {
+            $customer->customer_address()->create($customer_details);
+        }
+        return redirect()->route('admin.sales.add')->with('info', 'Customer Updated Successfully!');
     }
 }
