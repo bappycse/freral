@@ -598,8 +598,8 @@
                                 @enderror
                             </div>
                             <div class="md-form mb-4">
-                                <label for="district">District</label>
-                                <select class="form-control" name="district" id="district_id" onChange="getArea()"
+                                <label data-error="wrong" data-success="right" for="district">District *</label>
+                                <select class="form-control validate" name="district" id="district_id" onChange="getArea()"
                                     required>
                                     <option value="">Select District</option>
                                     @foreach ($districts as $item)
@@ -612,7 +612,7 @@
                             </div>
 
                             <div class="md-form mb-4">
-                                <label for="state">Area</label>
+                                <label for="state">Area *</label>
                                 <span id="ar">
                                     <select class="form-control" name="n_area_id" id="n_area_id">
                                         <option value="">Select Area</option>
@@ -1416,7 +1416,7 @@
                 },
                 dataType: "json",
                 success: function(response) {
-                    console.log(response);
+                    // console.log(response);
                     // window.location.reload();
                     // $("#cform")[0].reset();
                     $('#modalCustomerADD').modal('hide');
@@ -1434,5 +1434,6 @@
                 }
             });
         }
+        
     </script>
 @endpush

@@ -447,7 +447,7 @@
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="company">Company</label>
                                         <input type="text" id="company" name="company"
-                                            class="form-control validate" required>
+                                            class="form-control">
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="name">Name</label>
@@ -467,19 +467,19 @@
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="email">Email</label>
                                         <input type="email" name="email" id="email"
-                                            class="form-control validate">
+                                            class="form-control validate" required>
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                         <input type="text" name="phone" id="phone"
-                                            class="form-control validate">
+                                            class="form-control validate" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="address">Addres</label>
                                         <input type="text" name="address" id="address"
-                                            class="form-control validate">
+                                            class="form-control validate" required>
                                     </div>
                                     <div class="md-form mb-4">
                                         <label data-error="wrong" data-success="right" for="city">City</label>

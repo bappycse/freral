@@ -51,16 +51,11 @@ class CustomerController extends Controller
     public function store(Request $request, Customer $customer)
     {
         $this->validate($request, [
-            // 'company' => 'required',
             'name' => 'required',
-            'phone' => 'required',
-            // 'email' => 'required',
-            // 'Price Group' => 'required',
-            // 'Customer Group' => 'required',
-            // 'Vat Number' => 'required',
-            // 'GST Number' => 'required',
-            // 'Deposit' => 'required',
-            // 'Award Points' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers',
+            'address' => 'required',
+            'district_id' => 'required',
         ]);
 
         $customer_details = [
@@ -114,18 +109,12 @@ class CustomerController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            // 'company' => 'required',
-            // 'name' => 'required',
-            // 'phone' => 'required',
-            // 'email' => 'required',
-            // 'Price Group' => 'required',
-            // 'Customer Group' => 'required',
-            // 'Vat Number' => 'required',
-            // 'GST Number' => 'required',
-            // 'Deposit' => 'required',
-            // 'Award Points' => 'required',
+            'name' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers,email,'.$id,
+            'address' => 'required',
+            'district_id' => 'required',
         ]);
-
         $customer_details = [
             'name' => $request->edit_name,
             'phone' => $request->edit_phone,
@@ -234,12 +223,13 @@ class CustomerController extends Controller
 
     public function storeFromSale(Request $request)
     {
-        // $this->validate($request, [
-        //     'name' => 'required',
-        //     'phone' => 'required|unique:customers',
-        //     'email' => 'required|email|unique:customers',
-        //     'address' => 'required',
-        // ]);
+        $this->validate($request, [
+            'name' => 'required',
+            'phone' => 'required|unique:customers',
+            'email' => 'required|email|unique:customers',
+            'address' => 'required',
+            'district_id' => 'required',
+        ]);
 
         $customer_details = [
             'name' => $request->name,

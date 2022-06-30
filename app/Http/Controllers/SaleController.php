@@ -684,9 +684,10 @@ class SaleController extends Controller
         $taxes_value = $request->taxes_value ? $request->taxes_value : 0;
 
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
-        // $grand_total = ceil(($sub_total * $tax) / 100 + $sub_total) + $shipping;
 
         $customer_details = CustomerAddress::where('customer_id', $request->customer_id)->first();
+
+        $old_order_data = ProductOrder::find($id);
 
         if (Session::has('update_cart_product_list')) {
             $products = Session::get('update_cart_product_list');
@@ -739,26 +740,26 @@ class SaleController extends Controller
                 'biller_id' => Auth::user()->id,
                 'warehouse_id' => $request->warehouse_id,
 
-                'division_id' => NULL,
-                'district_id' => $customer_details ? $customer_details->district_id : NULL,
-                'area_id' => $customer_details ? $customer_details->area_id : NULL,
+                'division_id' => $customer_details ? $customer_details->division_id : $old_order_data->division_id,
+                'district_id' => $customer_details ? $customer_details->district_id : $old_order_data->district_id,
+                'area_id' => $customer_details ? $customer_details->area_id : $old_order_data->area_id,
 
-                'billing_division_id' => $customer_details ? $customer_details->division_id : NULL,
-                'billing_district_id' => $customer_details ? $customer_details->district_id : NULL,
-                'billing_area_id' => $customer_details ? $customer_details->area_id : NULL,
+                'billing_division_id' => $customer_details ? $customer_details->division_id : $old_order_data->division_id,
+                'billing_district_id' => $customer_details ? $customer_details->district_id : $old_order_data->district_id,
+                'billing_area_id' => $customer_details ? $customer_details->area_id : $old_order_data->area_id,
 
                 'customer_type' => 'register',
 
-                'name' => $request->name,
-                'phone' => $customer_details ? $customer_details->phone : NULL,
-                'email' => $customer_details ? $customer_details->email : NULL,
-                'address' => $customer_details ? $customer_details->address : NULL,
+                'name' =>$customer_details ? $customer_details->name : $old_order_data->name,
+                'phone' => $customer_details ? $customer_details->phone : $old_order_data->phone,
+                'email' => $customer_details ? $customer_details->email : $old_order_data->email,
+                'address' => $customer_details ? $customer_details->address : $old_order_data->address,
                 'company' => 'ABCD',
 
-                'billing_name' => $customer_details ? $customer_details->name : NULL,
-                'billing_phone' => $customer_details ? $customer_details->phone : NULL,
-                'billing_email' => $customer_details ? $customer_details->email : NULL,
-                'billing_address' => $customer_details ? $customer_details->address : NULL,
+                'billing_name' => $customer_details ? $customer_details->name : $old_order_data->name,
+                'billing_phone' => $customer_details ? $customer_details->phone : $old_order_data->phone,
+                'billing_email' => $customer_details ? $customer_details->email : $old_order_data->email,
+                'billing_address' => $customer_details ? $customer_details->address : $old_order_data->address,
                 'billing_company' => 'ABCD',
                 'reference_no' => $request->reference_no,
 
