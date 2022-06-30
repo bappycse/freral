@@ -41,8 +41,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -96,31 +96,37 @@
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
-                                                        <select name="customer_id" id="customer_id"
-                                                            onchange="getCustomer();" class="form-control select">
-                                                            @if (Session::has('order_warehouse_customer'))
-                                                                @foreach (Session::get('order_warehouse_customer') as $key => $value)
-                                                                    @php
-                                                                        $customer = Session::get('order_warehouse_customer');
-                                                                        $customer_id = $customer['customer_id'];
-                                                                    @endphp
-                                                                    @foreach ($customers as $item)
-                                                                        @if ($customer_id == $item->id)
-                                                                            <option value="{{ $customer_id }}">
-                                                                                {{ $item->name }} - {{ $item->phone }}</option>
-                                                                        @endif
+                                                        <span id="replace_customer_section"></span>
+                                                        <span id="customer_section">
+                                                            <select name="customer_id" id="customer_id"
+                                                                onchange="getCustomer();" class="form-control select"
+                                                                required>
+                                                                @if (Session::has('order_warehouse_customer'))
+                                                                    @foreach (Session::get('order_warehouse_customer') as $key => $value)
+                                                                        @php
+                                                                            $customer = Session::get('order_warehouse_customer');
+                                                                            $customer_id = $customer['customer_id'];
+                                                                        @endphp
+                                                                        @foreach ($customers as $item)
+                                                                            @if ($customer_id == $item->id)
+                                                                                <option value="{{ $customer_id }}">
+                                                                                    {{ $item->name }} -
+                                                                                    {{ $item->phone }}
+                                                                                </option>
+                                                                            @endif
+                                                                        @endforeach
                                                                     @endforeach
-                                                                @endforeach
-                                                            @else
-                                                                <option value="">Select Customer
-                                                                </option>
-                                                                @foreach ($customers as $item)
-                                                                    <option value="{{ $item->id }}">
-                                                                        {{ $item->name }} - {{ $item->phone }}
+                                                                @else
+                                                                    <option value="">Select Customer
                                                                     </option>
-                                                                @endforeach
-                                                            @endif
-                                                        </select>
+                                                                    @foreach ($customers as $item)
+                                                                        <option value="{{ $item->id }}">
+                                                                            {{ $item->name }} - {{ $item->phone }}
+                                                                        </option>
+                                                                    @endforeach
+                                                                @endif
+                                                            </select>
+                                                        </span>
                                                         <input type="hidden" id="getCustomerId" value="">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
@@ -141,8 +147,8 @@
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i> </a>
+                                                                tabindex="-1"> <i class="fa fa-plus-circle"
+                                                                    id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
 
@@ -161,20 +167,23 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onclick="set_null();"
-                                                    id="add_item" class="form-control ui-autocomplete-input input-lg"
+                                                <input type="text" name="add_item" value=""
+                                                    onclick="set_null();" id="add_item"
+                                                    class="form-control ui-autocomplete-input input-lg"
                                                     placeholder="Please add products to order list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -257,7 +266,7 @@
                                                             @endphp
                                                             <tr>
                                                                 <td onClick="productDetails({{ $product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $product_sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
@@ -269,7 +278,8 @@
                                                                         value="{{ $product_price }}">
                                                                 </td>
                                                                 <td>
-                                                                    <input type="number" id="net_price_{{ $product_id }}"
+                                                                    <input type="number"
+                                                                        id="net_price_{{ $product_id }}"
                                                                         onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         name="net_price[]" value="{{ $sale_price }}"
@@ -296,8 +306,7 @@
                                                                     <input type="hidden" name="product_tax_rate"
                                                                         value=" {{ $product_tax_rate }}">
                                                                 </td> --}}
-                                                                <td class="text-right"
-                                                                    id="subTotal_{{ $product_id }}">
+                                                                <td class="text-right" id="subTotal_{{ $product_id }}">
                                                                     {{ $sub_total }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $sub_total }}">
@@ -391,8 +400,8 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="order_discount">Order Discount</label>
-                                        <input type="number" name="order_discount" id="order_discount" value="0" min="0"
-                                            class="form-control" onKeyUp="calculateTaxShippingDiscount()"
+                                        <input type="number" name="order_discount" id="order_discount" value="0"
+                                            min="0" class="form-control" onKeyUp="calculateTaxShippingDiscount()"
                                             onclick="orderDiscountNull()">
 
                                     </div>
@@ -401,8 +410,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid" value="0" onclick="paid_null();"
-                                            class="form-control" onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid" value="0"
+                                            onclick="paid_null();" class="form-control" onKeyup="paidAmount()">
 
                                     </div>
                                 </div>
@@ -492,7 +501,7 @@
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-                               
+
                             </div>
                         </div>
                 </div>
@@ -504,20 +513,23 @@
                                 <td>Items
                                     @if (Session::has('cart_product_list'))
                                         <span class="totals_val pull-right" id="titems">{{ $totalItem }}</span>
-                                        <input type="hidden" name="" id="titem" value="{{ $totalItem }}">
+                                        <input type="hidden" name="" id="titem"
+                                            value="{{ $totalItem }}">
                                     @else
                                         <span class="totals_val pull-right" id="titems">0.00</span>
                                         <input type="hidden" name="" id="titem" value="0">
                                     @endif
 
                                 </td>
-                                <td>Total <span class="totals_val pull-right" id="total">{{ $s_total }}</span></td>
+                                <td>Total <span class="totals_val pull-right" id="total">{{ $s_total }}</span>
+                                </td>
                                 <td>Order Discount <span class="totals_val pull-right" id="tds">0.00</span></td>
                                 <td>
                                     Order Tax <span class="totals_val pull-right" id="ttax2">0.00</span>
                                 </td>
                                 <td>Shipping <span class="totals_val pull-right" id="tship">0.00</span></td>
-                                <td>Grand Total <span class="totals_val pull-right" id="gtotal">{{ $s_total }}</span>
+                                <td>Grand Total <span class="totals_val pull-right"
+                                        id="gtotal">{{ $s_total }}</span>
                                 </td>
                             </tr>
                         </tbody>
@@ -542,51 +554,83 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
-                            @csrf
+                        {{-- <form action="" method="get" enctype="multipart/form-data" id="saleCuatomerForm"> --}}
+                        {{-- @csrf --}}
 
-                            <div class="modal-body mx-3 ">
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Company</label>
-                                    <input type="text" id="" name="" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                                    <input type="email" name="email" id="email" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="password">Password</label>
-                                    <input type="password" name="password" id="password" class="form-control validate"
-                                        value="">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="address">Address</label>
-                                    <input type="text" name="address" id="address" Class="form-control validate" required>
-                                </div>
-
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="">Postal Code</label>
-                                    <input type="text" name="" class="form-control validate">
-                                </div>
-
-
-
+                        <div class="modal-body mx-3 ">
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="name">Name</label>
+                                <input type="text" name="name" id="name" class="form-control validate"
+                                    required>
+                                @error('name')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
-                            <div class="modal-footer">
-
-                                <div class="modal-footer d-flex justify-content-center">
-                                    <button class="btn btn-primary">Add Customer</button>
-                                </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="email">Email Address</label>
+                                <input type="email" name="email" id="email" class="form-control validate"
+                                    required>
+                                <span id="email_error"></span>
+                                @error('email')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
-                        </form>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                <input type="text" name="phone" id="phone" class="form-control validate"
+                                    required>
+                                <span id="phone_error"></span>
+                                @error('phone')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="password">Password</label>
+                                <input type="password" name="password" id="password" class="form-control validate"
+                                    value="">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="address">Address</label>
+                                <input type="text" name="address" id="address" Class="form-control validate"
+                                    required>
+                                @error('address')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="md-form mb-4">
+                                <label for="district">District</label>
+                                <select class="form-control" name="district" id="district_id" onChange="getArea()"
+                                    required>
+                                    <option value="">Select District</option>
+                                    @foreach ($districts as $item)
+                                        <option value="{{ $item->id }}">{{ $item->district_name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('district')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="md-form mb-4">
+                                <label for="state">Area</label>
+                                <span id="ar">
+                                    <select class="form-control" name="n_area_id" id="n_area_id">
+                                        <option value="">Select Area</option>
+                                    </select>
+                                </span>
+                                <span id="area"></span>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="">Postal Code</label>
+                                <input type="text" name="postal" id="postal" class="form-control validate">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="modal-footer d-flex justify-content-center">
+                                <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
+                            </div>
+                        </div>
+                        {{-- </form> --}}
                     </div>
                 </div>
             </div>
@@ -649,14 +693,20 @@
         </div>
     </div>
     @include('admin.pages.product.product_details_modal');
-
+    @if (count($errors) > 0)
+        @if (session(['validation_method_fail' => 'store_from_sale']))
+            <script type="text/javascript">
+                $(document).ready(function() {
+                    $('#modalCustomerADD').modal('show');
+                });
+            </script>
+        @endif
+    @endif
 @endsection
 
 
 @push('scripts')
     <script>
-        //$("#customer_id").select2();
-
         $("#add_item").autocomplete({
 
             minLength: 2,
@@ -1108,7 +1158,7 @@
             var customerId = $("#customer_id").children("option:selected").val();
             // alert(customerId);
             $.ajax({
-                    url: '{{ URL::route('admin.customers.edit', 'customerId') }}',
+                    url: '{{ URL::route('admin.customer.edit_store_from_sale', 'customerId') }}',
                     type: 'GET',
                     data: {
                         id: customerId
@@ -1147,31 +1197,31 @@
                 })
         }
 
-        function getDistrict() {
-            var division_id = $('#divison_id').val();
-            // console.log(division_id); 
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.people.getDistrict') }}",
-                data: {
-                    division_id
-                },
-                dataType: "json",
-                success: function(response) {
-                    console.log(response.districts);
-                    var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
-                        <option value="">Selecet District</option>`;
-                    $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.district_name}</option>`;
-                        // console.log(value);
-                    });
-                    ht += `</select>`;
-                    $('#dist').hide();
-                    $('#district').html(ht);
+        // function getDistrict() {
+        //     var division_id = $('#divison_id').val();
+        //     // console.log(division_id); 
+        //     $.ajax({
+        //         type: "get",
+        //         url: "{{ route('admin.people.getDistrict') }}",
+        //         data: {
+        //             division_id
+        //         },
+        //         dataType: "json",
+        //         success: function(response) {
+        //             console.log(response.districts);
+        //             var ht = `<select class="form-control" id="district_id" name="district_id" onChange="getArea()">
+    //                 <option value="">Selecet District</option>`;
+        //             $.each(response.districts, function(key, value) {
+        //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
+        //                 // console.log(value);
+        //             });
+        //             ht += `</select>`;
+        //             $('#dist').hide();
+        //             $('#district').html(ht);
 
-                }
-            });
-        }
+        //         }
+        //     });
+        // }
 
         function getArea() {
             var district_id = $('#district_id').val();
@@ -1225,8 +1275,8 @@
         }
 
         function getAreaModal() {
-            var district_id = $('#district_id_modal').val();
-            console.log(district_id_modal);
+            var district_id = $('#edit_district_id').val();
+            // console.log(district_id_modal);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getArea') }}",
@@ -1235,9 +1285,9 @@
                 },
                 dataType: "json",
                 success: function(response) {
-                    console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" >
-                    <option value="">Selecet District</option>`;
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="edit_area_id" required>
+                    <option value="">Selecet Area</option>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
                         console.log(value);
@@ -1259,6 +1309,130 @@
         function paid_null() {
             document.getElementById("paid").value = "";
         }
+
+        $("#email").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.customer_email') }}",
+                data: {
+                    table_name: 'customers',
+                    colum_name: 'email',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#email_error").html(' ');
+                    } else {
+                        $("#email_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+        $("#phone").keyup(function() {
+            var phone = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.customer_email') }}",
+                data: {
+                    table_name: 'customers',
+                    colum_name: 'phone',
+                    colum_value: phone
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#phone_error").html(' ');
+                    } else {
+                        $("#phone_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+
+        function getArea() {
+            var district_id = $('#district_id').val();
+            // console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" id="area_id" required>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar').hide();
+                    $('#area').html(ht);
+
+                }
+            });
+        }
+
+        function saveCustomer() {
+            // $('#saleCuatomerForm').submit();
+            var name = $('#name').val();
+            var email = $('#email').val();
+            var phone = $('#phone').val();
+            var password = $('#password').val();
+            var address = $('#address').val();
+            var district_id = $('#district_id option:selected').val();
+            var area_id = $('#area option:selected').val();
+            var zip = $('#postal').val();
+            // console.log(name+' name'+email+' email'+phone+' phone'+password+' password'+address+' address'+district_id+' district_id'+area_id+' area_id'+zip+' zip');
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.customer.store_from_sale') }}",
+                data: {
+                    name,
+                    email,
+                    phone,
+                    password,
+                    address,
+                    district_id,
+                    area_id,
+                    zip,
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response);
+                    // window.location.reload();
+                    // $("#cform")[0].reset();
+                    $('#modalCustomerADD').modal('hide');
+                    $('#customer_section').html('');
+                    $('#replace_customer_section').html(response.html);
+                    
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('phone').value = '';
+                    document.getElementById('password').value = '';
+                    document.getElementById('address').value = '';
+                    document.getElementById('district_id').value = '';
+                    document.getElementById('area_id').value = '';
+                    document.getElementById('postal').value = '';
+                }
+            });
+        }
     </script>
 @endpush
-
