@@ -14,7 +14,7 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
-        $sales = ProductOrder::orderBy('id','DESC')->take(10)->get();
+        $sales = ProductOrder::with('customer')->orderBy('id','DESC')->take(10)->get();
         $quotations = Quotation::with('customer')->orderBy('id','DESC')->take(10)->get();
         $purchases = Purchase::with('supplier')->orderBy('id','DESC')->take(10)->get();
         $transfers = Transfer::with('warehouse','toWarehouse')->orderBy('id','DESC')->take(10)->get();
