@@ -14,16 +14,23 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::resource('users', UserController::class); /// for  user
 
     Route::resource('suppliers', SupplierController::class);
+    Route::get('store-from-purchase', [SupplierController::class, 'storeFromPurchase'])
+        ->name('supplier.store_from_purchase');
+    Route::get('edit-store-from-purchase/{id}', [SupplierController::class, 'editStoreFromPurchase'])
+        ->name('purchase.edit_store_from_purchase');
+    Route::patch('update-store-from-purchase/{id}', [SupplierController::class, 'updateStoreFromPurchase'])
+        ->name('purchase.update_store_from_purchase');
+
     Route::resource('supplier-payment', SupplierPaymentController::class);
     Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])->name('supplier.details');
 
     Route::resource('customers', CustomerController::class);
     Route::get('store-from-sale', [CustomerController::class, 'storeFromSale'])
-    ->name('customer.store_from_sale');
+        ->name('customer.store_from_sale');
     Route::get('edit-store-from-sale/{id}', [CustomerController::class, 'editStoreFromSale'])
         ->name('customer.edit_store_from_sale');
     Route::patch('update-store-from-sale/{id}', [CustomerController::class, 'updateStoreFromSale'])
-    ->name('customer.update_store_from_sale');
+        ->name('customer.update_store_from_sale');
 
 
     Route::resource('customers-payment', CustomerPaymentController::class);

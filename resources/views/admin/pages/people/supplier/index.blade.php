@@ -168,6 +168,7 @@
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         required>
+                                        <span id="email_error"></span>
                                     @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -176,6 +177,7 @@
                                     <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         required>
+                                        <span id="phone_error"></span>
                                     @error('phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -297,6 +299,60 @@
             var table = $('#example').DataTable({
                 responsive: true
             });
+        });
+        $("#email").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.supplier_email') }}",
+                data: {
+                    table_name: 'suppliers',
+                    colum_name: 'email',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#email_error").html(' ');
+                    } else {
+                        $("#email_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+        $("#phone").keyup(function() {
+            var email = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.supplier_email') }}",
+                data: {
+                    table_name: 'suppliers',
+                    colum_name: 'phone',
+                    colum_value: email
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#phone_error").html(' ');
+                    } else {
+                        $("#phone_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
         });
     </script>
 @endpush

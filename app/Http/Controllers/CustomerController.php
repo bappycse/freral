@@ -56,6 +56,7 @@ class CustomerController extends Controller
             'email' => 'required|email|unique:customers',
             'address' => 'required',
             'district_id' => 'required',
+            'area_id' => 'required',
         ]);
 
         $customer_details = [
@@ -111,7 +112,7 @@ class CustomerController extends Controller
         // $this->validate($request, [
         //     'name' => 'required',
         //     'phone' => 'required|unique:customers',
-        //     'email' => 'required|email|unique:customers,email,' . $id,
+        //     'email' => 'required|email|unique:customers,email,'. $id,
         //     'address' => 'required',
         //     'district_id' => 'required',
         // ]);
@@ -126,7 +127,6 @@ class CustomerController extends Controller
         ];
 
         $customerData = [
-            // 'company' => $request->company,
             'name' => $request->edit_name,
             'phone' => $request->edit_phone,
             'email' => $request->edit_email,
