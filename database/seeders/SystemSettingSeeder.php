@@ -27,7 +27,8 @@ class SystemSettingSeeder extends Seeder
             'version' => '1.0',
             'shipping_inside' =>60,
             'shipping_outside' =>120,
-            'free_shipping' =>'Dhaka',
+            'free_shipping_inside' =>5000,
+            'free_shipping_outside' =>50000,
 
         ]);
     }
