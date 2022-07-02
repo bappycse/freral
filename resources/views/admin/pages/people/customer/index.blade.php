@@ -164,6 +164,9 @@
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         placeholder="Name" required>
+                                        @error('name')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
@@ -171,12 +174,18 @@
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         placeholder="Email" required>
                                         <span id="email_error"></span>
+                                        @error('email')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         placeholder="Phone" required>
                                         <span id="phone_error"></span>
+                                        @error('phone')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="password">Password</label>
@@ -191,6 +200,9 @@
                                     <label for="address">Address</label>
                                     <input type="text" name="address" id="address" Class="form-control validate"
                                         placeholder="Address" required>
+                                        @error('address')
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="district_id">District</label>
@@ -201,16 +213,22 @@
                                             <option value="{{ $item->id }}">{{ $item->district_name }}</option>
                                         @endforeach
                                     </select>
+                                    @error('district_id')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
                                     <label for="state">Area</label>
                                     <span id="ar">
-                                        <select class="form-control">
+                                        <select class="form-control" name="area_name">
                                             <option value="">Select Area</option>
                                         </select>
                                     </span>
                                     <span id="area"></span>
+                                    @error('area_name')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
