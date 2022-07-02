@@ -30,7 +30,7 @@ class CreatePurchaseReturnsTable extends Migration
             $table->string('transaction_id')->nullable();
 
             $table->integer('total_qty')->default(0);
-            $table->decimal('total_amount',19,2)->default(0);
+            $table->decimal('total_amount',15,2)->default(0);
             
             $table->boolean('status')->default(1);
             $table->integer('created_by')->nullable();

@@ -34,9 +34,9 @@ class CreateProductOrderItemsTable extends Migration
             $table->decimal('unit_price');
             $table->decimal('unit_discount')->default(0);
             $table->decimal('price')->default(0);
-            $table->decimal('quantity')->default(0);
-            $table->decimal('sale_quantity')->default(0);
-            $table->decimal('return_quantity')->default(0);
+            $table->integer('quantity')->default(0);
+            $table->integer('sale_quantity')->default(0);
+            $table->integer('return_quantity')->default(0);
 
             $table->decimal('total_discount')->default(0);
             $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
