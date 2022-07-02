@@ -82,12 +82,12 @@
 
         <div class="col-xs-6">
             To:<br>
-            <h2 style="margin-top:10px;">{{ ucfirst($result->name ? $result->name : $result->customer->name) }}
+            <h2 style="margin-top:10px;">{{ ucfirst($result->name) }}
             </h2>
 
-            Tel: {{ $result->phone ? $result->phone : $result->customer->phone }}
+            Tel: {{ $result->phone }}
             <br>
-            Email: {{ $result->email ? $result->email : $result->customer->email }}
+            Email: {{ $result->email }}
             <br>
             Address: @if ($result->address)
                 {{ $result->address }},

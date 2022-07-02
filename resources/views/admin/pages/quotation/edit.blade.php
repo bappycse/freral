@@ -214,7 +214,7 @@
                                                 <input type="text" name="add_item" value=""
                                                     onclick="set_null();"
                                                     class="form-control input-lg ui-autocomplete-input" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="off">
+                                                    placeholder="Please add products to Quotation list" autocomplete="off">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""

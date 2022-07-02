@@ -71,7 +71,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">From Warehouse</label>
-                                                    <select name="warehouse_id" id="warehouse_id" class="form-control"
+                                                    <select name="warehouse_id" id="warehouse_id" class="form-control select"
                                                         onChange="getWarehouse()" required>
                                                         @if (Session::has('from_warehouse_id'))
                                                             @foreach (Session::get('from_warehouse_id') as $key => $value)
@@ -102,7 +102,7 @@
                                                 <div class="form-group">
                                                     <label for="to_warehouse_id">To Warehouse <span>*</span></label>
                                                     <span id="to_warehouse_1">
-                                                        <select class="form-control" name="to_warehouse_id">
+                                                        <select class="form-control select" name="to_warehouse_id">
                                                             @if (Session::has('to_warehouse_id'))
                                                                 @foreach (Session::get('to_warehouse_id') as $key => $value)
                                                                     @php
@@ -139,7 +139,7 @@
                                                 </div>
                                                 <input type="text" name="add_item" value="" onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="on">
+                                                    placeholder="Please add products to Transfer list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""

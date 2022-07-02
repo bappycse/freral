@@ -78,7 +78,9 @@
                                         </td>
                                         <td class="">{{ $item->date }}</td>
                                         <td class="">{{ $item->supplier->name }}</td> </a>
-                                        <td class="text-right">{{ $item->amount }}</td>
+                                        <td class="text-right">
+                                            <strong>{{ $item->amount }}</strong>
+                                        </td>
                                         <td class="">
                                             @if ($item->paid_by == 'CC')
                                             {{ 'Credit Card' }} <br>

@@ -169,7 +169,7 @@
                                                 <input type="text" name="add_item" value=""
                                                     onchange="set_null();" onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="on">
+                                                    placeholder="Please add products to Purchase list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -465,14 +465,6 @@
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
-                                    <input type="text" name="vat" id="vat" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="gst">GST Number</label>
-                                    <input type="text" name="gst" id="gst" class="form-control validate">
-                                </div>
-                                <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         required>
@@ -489,6 +481,14 @@
                                     @error('phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="vat">VAT Number</label>
+                                    <input type="text" name="vat" id="vat" class="form-control validate">
+                                </div>
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="gst">GST Number</label>
+                                    <input type="text" name="gst" id="gst" class="form-control validate">
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -581,7 +581,7 @@
         </div>
         {{-- End Show Modal --}}
     </div>
-    @include('admin.pages.product.product_details_modal');
+    @include('admin.pages.product.product_details_modal')
 @endsection
 @push('scripts')
     <script>

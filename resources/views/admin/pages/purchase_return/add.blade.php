@@ -94,7 +94,7 @@
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
                                                 <input type="text" name="add_item" onClick="set_null();" value=""
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="on">
+                                                    placeholder="Please add Purchase ID to Purchase Return list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
