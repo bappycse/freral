@@ -659,7 +659,7 @@
                     </div>
                 </div>
             </div>
-            {{-- End Insert Modal --}}
+            {{-- End Edit Modal --}}
 
             {{-- Start Show Modal --}}
             <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
