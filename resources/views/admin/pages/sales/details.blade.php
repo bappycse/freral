@@ -118,10 +118,10 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                             <div class="col-xs-10">
-                                <h2 class="">{{ Auth::user()->name }}</h2>
-                                {{ Auth::user()->address }}<br>
-                                {{-- <p></p>Tel: {{ Auth::user()->phone }}<br> --}}
-                                Email: {{ Auth::user()->email }}
+                                <h2 class="">{{ $order_detail->user ? $order_detail->user->name : ''   }}</h2>
+                                {{-- {{ $order_detail->user ? $order_detail->user->address : ''   }}<br> --}}
+                                {{-- <p></p>Tel: {{ $order_detail->user ? $order_detail->user->phone }}<br> --}}
+                                Email: {{ $order_detail->user ? $order_detail->user->email : ''   }}
                             </div>
                             <div class="clearfix"></div>
 
@@ -415,8 +415,8 @@
 
                         <div class="col-xs-6">
                             <div class="well well-sm">
-                                <p>Created by: {{ Auth::user()->name }} </p>
-                                <p>Date: {{ Auth::user()->created_at }}</p>
+                                <p>Created by: {{ $order_detail->user ? $order_detail->user->name : ''  }} </p> <br>
+                                <p>Date: {{ $order_detail->created_at }}</p>
                             </div>
                         </div>
                     </div>

@@ -132,7 +132,7 @@
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ Auth::user()->name }}</td>
+                                            data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             <strong>Name:&nbsp;</strong>{{ $item->name ? $item->name : $item->customer->name }}&nbsp;&nbsp;

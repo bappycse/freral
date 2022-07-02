@@ -28,7 +28,8 @@ class CreateSystemSettingsTable extends Migration
 
             $table->string('shipping_inside')->nullable();
             $table->string('shipping_outside')->nullable();
-            $table->string('free_shipping')->nullable();
+            $table->integer('free_shipping_inside',15)->default(0);
+            $table->integer('free_shipping_outside',15)->default(0);
 
             $table->string('meta_title')->nullable();
             $table->string('meta_keyword')->nullable();

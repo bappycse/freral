@@ -354,6 +354,7 @@
                         },
                         success: function(response) {
                             // console.log(response);
+                            $("#add_item").val('');
                             if (response.data == 0) {
                                 alert(response.msg);
                             } else {

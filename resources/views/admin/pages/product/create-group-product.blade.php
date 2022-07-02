@@ -11,7 +11,7 @@
     <style>
         /* product details scroll style */
         .descripDiv {
-            max-height: 650px;
+            max-height: 690px;
             overflow-y: auto;
         }
 
@@ -46,7 +46,6 @@
             background: white;
             color: black;
         }
-
     </style>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 @endpush
@@ -82,7 +81,7 @@
             </li>
         </ul>
 
-        <div class="tab-content">
+        <div class="tab-content" style="height: 690px">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -131,8 +130,8 @@
                                 <option value="1">Yes</option>
                             </select>
                             <label for="stock_aleart">Stock aleart</label>
-                            <input class="form-control set_null" type="number" min="1" value="5" name="stock_aleart"
-                                id="stock_aleart" required>
+                            <input class="form-control set_null" type="number" min="1" value="5"
+                                name="stock_aleart" id="stock_aleart" required>
                         </div>
 
                         <div class="col-md-6">
@@ -182,8 +181,8 @@
                             </select>
 
                             <label for="flat_rate_value">Flat Rate Value</label>
-                            <input class="form-control" type="number" min="1" name="flat_rate_value" id="flat_rate_value"
-                                placeholder="(if shipping type is flat rate)">
+                            <input class="form-control" type="number" min="1" name="flat_rate_value"
+                                id="flat_rate_value" placeholder="(if shipping type is flat rate)">
 
                             <label for="product_availability">Product Availability</label>
                             <select class="form-control" name="product_availability_id" id="product_availability"
@@ -225,8 +224,9 @@
                                     <tr>
                                         <th></th>
                                         <th>
-                                            <input type="text" name="product_id" id="keyword" onKeyup="getProductList()"
-                                                class="form-control" placeholder="Search products by SKU or Name">
+                                            <input type="text" name="product_id" id="keyword"
+                                                onKeyup="getProductList()" class="form-control"
+                                                placeholder="Search products by SKU or Name">
                                         </th>
                                         <th>SKU</th>
                                         <th>Brand</th>
@@ -270,8 +270,8 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                    <select class="form-control" name="warehouse_id[]" id="warehouse_{{ $item->id }}"
-                                        required>
+                                    <select class="form-control" name="warehouse_id[]"
+                                        id="warehouse_{{ $item->id }}" required>
                                         {{-- @forelse ($warehouses as $item) --}}
                                         <option value="{{ $item->id }}">{{ $item->name }}
                                             ({{ $item->type }})
@@ -284,12 +284,13 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_one[]" value="0"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_one[]" value="0"
                                         id="tier_quantity_one_{{ $item->id }}">
 
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_one[]" value="0"
-                                        id="tier_price_one_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_one[]" value="0" id="tier_price_one_{{ $item->id }}">
                                 </div>
 
                             </div>
@@ -300,21 +301,23 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_two[]" value="0"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_two[]" value="0"
                                         id="tier_quantity_two_{{ $item->id }}">
 
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_two[]" value="0" 
-                                        id="tier_price_two_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_two[]" value="0" id="tier_price_two_{{ $item->id }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_quantity_three[]"
-                                        value="0"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_quantity_three[]" value="0"
                                         id="tier_quantity_three_{{ $item->id }}">
 
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1" name="tier_price_three[]" value="0"
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="tier_price_three[]" value="0"
                                         id="tier_price_three_{{ $item->id }}">
                                 </div>
                             </div>
@@ -351,7 +354,8 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="product_exp_date">Product Expired Date</label>
-                                <input class="form-control" type="date" name="product_exp_date" id="product_exp_date">
+                                <input class="form-control" type="date" name="product_exp_date"
+                                    id="product_exp_date">
                                 <span id="product_exp_date_error"></span>
 
                                 <label for="group_display_type">Group Display Type</label>
@@ -387,12 +391,13 @@
                         </div>
 
                         <div class="">
-                            <label for="image">
+                            {{-- <label for="image">
                                 <a class="btn btn-primary text-light" role="button" aria-disabled="false">+ Add
                                     Image</a>
-                            </label>
-                            <input type="file" name="image[]" accept=".jpg, .jpeg, .png, .jfif, .gif" id="image"
-                                style="visibility: hidden; position: absolute;" multiple required />
+                            </label> --}}
+                            <label for="image">Images</label>
+                            <input type="file" class="form-control" name="image[]"
+                                accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
                             <span id="image_error"></span>
                         </div>
                         <div id="files-area">
@@ -655,102 +660,103 @@
     <script>
         $("#name").keyup(function() {
             setTimeout(() => {
-            var name = $(this).val();
-            Text = name.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+                var name = $(this).val();
+                Text = name.toLowerCase();
+                Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'name',
-                    colum_value: name
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'name',
+                        colum_value: name
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
 
-                    } else {
-                        $("#slug").val(Text);
-                        $("#name_error").html('<b style="color:red;">' + 'It has already been used!' +
-                            '</b><br/>');
-                        $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                        } else {
+                            $("#slug").val(Text);
+                            $("#name_error").html('<b style="color:red;">' +
+                                'It has already been used!' +
+                                '</b><br/>');
+                            $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
+                        }
+
                     }
-
-                }
-            });
-        } ,2000);
+                });
+            }, 2000);
         });
 
         $("#slug").keyup(function() {
             setTimeout(() => {
-            var name = $(this).val();
-            Text = name.toLowerCase();
-            Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
+                var name = $(this).val();
+                Text = name.toLowerCase();
+                Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'slug',
-                    colum_value: Text
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    console.log(res);
-                    if (res == 0) {
-                        $("#slug").val(Text);
-                        $("#slug_error").html(' ');
-                    } else {
-                        $("#slug").val(Text);
-                        $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
-                            '</b><br/>');
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'slug',
+                        colum_value: Text
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        console.log(res);
+                        if (res == 0) {
+                            $("#slug").val(Text);
+                            $("#slug_error").html(' ');
+                        } else {
+                            $("#slug").val(Text);
+                            $("#slug_error").html('<b style="color:red;">' +
+                                'It has already been used!' +
+                                '</b><br/>');
+                        }
+
                     }
-
-                }
-            });
-        }, 2000);
+                });
+            }, 2000);
         });
 
         $("#sku").keyup(function() {
-            setTimeout(() =>
-            {
-            var sku = $(this).val();
-            sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
+            setTimeout(() => {
+                var sku = $(this).val();
+                sku = sku.replace(/[^a-zA-Z0-9]+/g, '');
 
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.check.data') }}",
-                data: {
-                    table_name: 'products',
-                    colum_name: 'sku',
-                    colum_value: sku
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                },
-                success: function(res) {
-                    // console.log(res);
-                    if (res == 0) {
-                        $("#sku").val(sku);
-                        $("#sku_error").html(' ');
-                    } else {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.check.data') }}",
+                    data: {
+                        table_name: 'products',
+                        colum_name: 'sku',
+                        colum_value: sku
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(res) {
+                        // console.log(res);
+                        if (res == 0) {
+                            $("#sku").val(sku);
+                            $("#sku_error").html(' ');
+                        } else {
 
-                        $("#sku_error").html('<b style="color:red;">' + sku +
-                            '</b> has already been used<br/>');
+                            $("#sku_error").html('<b style="color:red;">' + sku +
+                                '</b> has already been used<br/>');
+                        }
+
                     }
-
-                }
-            });
-        } ,2000);
+                });
+            }, 2000);
         });
     </script>
     <script>
@@ -777,7 +783,7 @@
                 })
         }
     </script>
-   
+
     <script>
         const dt = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
         $(document).ready(function() {

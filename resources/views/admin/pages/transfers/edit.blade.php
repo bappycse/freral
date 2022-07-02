@@ -322,6 +322,7 @@
                     },
                     success: function(response) {
                         // cosole.log(response);
+                        $("#add_item").val('');
                         if (response.data == 0) {
                             alert(response.msg);
                         } else {
