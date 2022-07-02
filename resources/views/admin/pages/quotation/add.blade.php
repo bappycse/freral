@@ -244,7 +244,7 @@
                                                 <input type="text" name="add_item" value=""
                                                     onclick="set_null();"
                                                     class="form-control input-lg ui-autocomplete-input" id="add_item"
-                                                    placeholder="Please add products to order list" autocomplete="off">
+                                                    placeholder="Please add products to Quotaition list" autocomplete="off">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -591,8 +591,7 @@
             <div class="modal-body">
 
                 <span id="customer_details_content"></span>
-
-
+                
                 <script type="text/javascript">
                     $(document).ready(function() {
                         $('.tip').tooltip();
@@ -603,7 +602,7 @@
     </div>
 </div>
 {{-- End Show Modal --}}
-@include('admin.pages.product.product_details_modal');
+@include('admin.pages.product.product_details_modal')
 @endsection
 @push('scripts')
     <script>

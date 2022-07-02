@@ -135,8 +135,8 @@
                                             data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            <strong>Name:&nbsp;</strong>{{ $item->name ? $item->name : $item->customer->name }}&nbsp;&nbsp;
-                                            <strong>Phone:&nbsp;</strong>{{ $item->phone ? $item->phone : $item->customer->phone }}
+                                            <strong>Name:&nbsp;</strong>{{ $item->name }}&nbsp;&nbsp;
+                                            <strong>Phone:&nbsp;</strong>{{ $item->phone }}
                                             <br>
                                             <strong>Addr:&nbsp;</strong>
                                             {{-- {{ $item->address }} --}}

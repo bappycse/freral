@@ -22,7 +22,8 @@
             <table class="table table-borderless table-striped dfTable table-right-left">
                 <tbody>
                     <tr>
-                        <td colspan="2" style="background-color:#FFF;"></td>
+                        <td style="background-color:#FFF; text-align:right">Barcode</td>
+                        <td style="background-color:#FFF; font-weight:100">QRcode</td>
                     </tr>
                     <tr>
                         @php

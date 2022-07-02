@@ -129,23 +129,19 @@
                                             @endif
                                         </p>
                                     </div>
-                                    <div class="col-xs-7">
-                                        @php
-                                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                                        @endphp
-                                        <div class="row" style="display: flex; align-items: center;">
-                                            <div class="col-xs-5">
-                                                {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
-                                            </div>
-                                            <div class="col-xs-5">
-                                                {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
-                                            </div>
-                                        </div>
-                                    </div>
                                     <div class="clearfix"></div>
-
-
                                 </div>
+                                @php
+                                    $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                                @endphp
+                                <div class="col-xs-4 border-left"></div>
+                                <div class="col-xs-4 border-left" style="display: flex; align-items: center;">
+                                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                                </div>
+                                <div class="col-xs-4 border-left" style="display: flex; align-items: center;">
+                                    {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
+                                </div>
+
                                 <div class="clearfix"></div>
                             </div>
 
@@ -170,7 +166,8 @@
                                                 <tr>
                                                     <td style="text-align:center; width:40px; vertical-align:middle;">
                                                         {{ $loop->iteration }}</td>
-                                                    <td style="vertical-align:middle;">
+                                                    <td style="vertical-align:middle;" onClick="productDetails({{ $item->product_id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                         {{ $item->product->name }}<br>
                                                         <small> SKU: {{ $item->product->sku }} </small>
 
@@ -355,4 +352,5 @@
             <div class="clearfix"></div>
         </div>
     </div>
+    @include('admin.pages.product.product_details_modal')
 @endsection

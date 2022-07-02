@@ -85,11 +85,11 @@
                             <div class="col-xs-10">
 
                                 <h2 class="">
-                                    {{ ucfirst($order_detail->name ?$order_detail->name  :$order_detail->customer->name ) }}
+                                    {{ ucfirst($order_detail->name) }}
                                 </h2>
-                                Tel:{{ $order_detail->phone ? $order_detail->phone   :$order_detail->customer->customer_address->phone}}
+                                Tel:{{ $order_detail->phone }}
                                 <br>
-                                Email:{{ $order_detail->email ?$order_detail->email  :  $order_detail->customer->customer_address->email}}
+                                Email:{{ $order_detail->email }}
                                 <br>
                                 Address:
                                 @if ($order_detail->address)
