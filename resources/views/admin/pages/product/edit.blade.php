@@ -237,7 +237,7 @@
                             <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}"
-                                        {{ $product->manufacture_country_id ? $m_country->id : 'selected' }}>
+                                        {{ $product->manufacture_country_id == $m_country->id ? 'selected' : '' }}>
                                         {{ $m_country->name }}</option>
                                 @empty
                                 @endforelse

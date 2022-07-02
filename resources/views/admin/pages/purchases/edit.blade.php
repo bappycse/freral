@@ -177,15 +177,15 @@
                                                         $qty = 0;
                                                         $pr = 0;
                                                     @endphp
-                                                    @if (Session::has('cart_purchase_list'))
+                                                    @if (Session::has('update_cart_purchase_list'))
                                                         @php
                                                             $cart_quantity = 1;
                                                         @endphp
 
-                                                        @foreach (Session::get('cart_purchase_list') as $key => $value)
+                                                        @foreach (Session::get('update_cart_purchase_list') as $key => $value)
                                                             @php
                                                                 
-                                                                $cart_purchase_list = Session::get('cart_purchase_list');
+                                                                $cart_purchase_list = Session::get('update_cart_purchase_list');
                                                                 $purchase_item_id = $cart_purchase_list[$key]['purchase_item_id'] ? $cart_purchase_list[$key]['purchase_item_id'] : 0;
                                                                 $product_name = $cart_purchase_list[$key]['name'];
                                                                 $product_exp_date = $cart_purchase_list[$key]['product_exp_date'];
@@ -572,7 +572,7 @@
                 var supplier_id = $('#supplier_id').val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    url: '{{ URL::route('admin.edit_purchase_product_details') }}',
                     data: {
                         product_id: product_id,
                         warehouse_id: warehouse_id,
@@ -633,7 +633,7 @@
         function get_cart_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.get_total_amount_quantity') }}',
+                url: '{{ URL::route('admin.edit_get_total_amount_quantity') }}',
                 data: {
 
                 },
@@ -689,7 +689,7 @@
                 var quantity = $("#quantity_" + id + "").val();
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.purchase_product_details') }}',
+                    url: '{{ URL::route('admin.edit_purchase_product_details') }}',
                     data: {
                         product_id: id,
                         sale_quantity: quantity,
@@ -697,7 +697,7 @@
                     },
                     success: function(result) {
                         var total_product_price = purchase_price * quantity;
-                        $("#net_price_" + id + "").val(purchase_price);
+                        // $("#net_price_" + id + "").val(purchase_price);
                         $("#subTotal_" + id + "").html(total_product_price);
 
                         get_cart_total_amount_quantity();
@@ -723,7 +723,7 @@
             // console.log(purchase_item_id);
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.purchase_item_delete') }}',
+                url: '{{ URL::route('admin.edit_purchase_cart_product_delete') }}',
                 data: {
                     product_id: product_id,
                     purchase_item_id: purchase_item_id,

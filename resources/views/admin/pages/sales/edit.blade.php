@@ -82,8 +82,8 @@
                                                         <input name="customer_id" id="customer_id" type="hidden"
                                                             class="form-control"
                                                             value="{{ $product_orders->customer_id }}">
-                                                        <input type="text" class="form-control"
-                                                            value="{{ $product_orders->customer->name }}" readonly>
+                                                        <input type="text" name="customer_name" class="form-control"
+                                                            value="{{ $product_orders->customer ? $product_orders->customer->name : $product_orders->name}}" readonly>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEditForm"

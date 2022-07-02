@@ -38,7 +38,7 @@ class CreateQuotationsTable extends Migration
             $table->string('billing_company')->nullable();
 
             $table->string('comments')->nullable();
-            $table->decimal('total_amount',19,2)->default(0);
+            $table->decimal('total_amount',15,2)->default(0);
             $table->decimal('discount_amount')->default(0);
 
             $table->string('coupon_code')->nullable();
@@ -48,16 +48,16 @@ class CreateQuotationsTable extends Migration
             $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
             $table->decimal('taxes_value')->default(0);
 
-            $table->decimal('sub_total',19,2)->default(0);
-            $table->decimal('subtotal_amount',19,2)->default(0);
+            $table->decimal('sub_total',15,2)->default(0);
+            $table->decimal('subtotal_amount',15,2)->default(0);
             $table->decimal('order_discount')->default(0);
             
             $table->string('shipping_type')->nullable();
             $table->string('shipping_time')->nullable();
             $table->decimal('shipping_charge')->default(0);
 
-            $table->decimal('total_qty')->default(0);
-            $table->decimal('grand_total',19,2)->default(0);
+            $table->integer('total_qty')->default(0);
+            $table->decimal('grand_total',15,2)->default(0);
             
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();

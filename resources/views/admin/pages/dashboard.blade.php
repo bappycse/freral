@@ -218,7 +218,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ number_format($item->grand_total, 2) }}
+                                                                            <strong>{{ number_format($item->grand_total, 2) }}</strong>
                                                                         </td>
                                                                         <td>
                                                                             <div class="text-center">
@@ -235,7 +235,8 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ number_format($item->paid, 2) }}</td>
+                                                                            <strong>{{ number_format($item->paid, 2) }}</strong>
+                                                                        </td>
                                                                     </tr>
 
                                                                 @empty
@@ -299,7 +300,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ number_format($item->grand_total, 2) }}
+                                                                            <strong>{{ number_format($item->grand_total, 2) }}</strong>
                                                                         </td>
                                                                     </tr>
                                                                 @empty
@@ -357,7 +358,7 @@
                                                                                         class="label label-info">Pending</span>
                                                                                 @elseif ($item->status == '2')
                                                                                     <span
-                                                                                        class="label label-warning">3</span>
+                                                                                        class="label label-warning">Partial</span>
                                                                                 @elseif ($item->status == '3')
                                                                                     <span
                                                                                         class="label label-success">Recived</span>
@@ -365,7 +366,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ number_format($item->total_amount, 2) }}
+                                                                            <strong>{{ number_format($item->total_amount, 2) }}</strong>
                                                                         </td>
                                                                     </tr>
                                                                 @empty
@@ -432,7 +433,8 @@
                                                                             </div>
                                                                         </td>
                                                                         <td class="text-right">
-                                                                            {{ $item->quantity }}</td>
+                                                                            <strong>{{ $item->quantity }}</strong>
+                                                                        </td>
                                                                     </tr>
                                                                 @empty
                                                                     Data Not Found!
@@ -457,7 +459,6 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th style="width:30px !important;">#</th>
-                                                                    <th>Company</th>
                                                                     <th>Name</th>
                                                                     <th>Email</th>
                                                                     <th>Phone</th>
@@ -468,7 +469,6 @@
                                                                 @forelse ($customers as $item)
                                                                     <tr>
                                                                         <td>{{ $loop->iteration }}</td>
-                                                                        <td></td>
                                                                         <td>{{ $item->name }}</td>
                                                                         <td>{{ $item->email }}</td>
                                                                         <td>{{ $item->phone }}</td>

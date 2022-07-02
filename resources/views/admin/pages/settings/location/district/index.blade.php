@@ -58,32 +58,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-
-                        <form action="{{ route('admin.districts.index') }}" method="GET">
-                            <table class="table table-bordered">
-                                <tr>
-                                    <th style="width: 10%">
-                                        <select class="form-control" name="per_page" id="per_page">
-                                            <option value="">Select Per Page</option>
-                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
-                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                        </select>
-                                    </th>
-                                    <th style="width: 20%">
-                                        <input type="text" class="form-control" id="keyword" name="keyword"
-                                            value="{{ @$keyword }}" placeholder="Search by Name">
-                                    </th>
-                                    <th style="width: 10%">
-                                        <input type="submit" class="btn btn-info btn-block" value="Search">
-                                    </th>
-
-                                    <th></th>
-                                </tr>
-                            </table>
-                        </form>
-
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
 
@@ -120,7 +95,6 @@
                                 @endforeach
                             </tbody>
                         </table>
-                        {{ $districts->links() }}
                     </div>
                 </div>
             </div>
@@ -228,5 +202,11 @@
                     alert("server not responding....");
                 })
         }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+        });
     </script>
 @endpush
