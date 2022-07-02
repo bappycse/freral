@@ -108,13 +108,13 @@ class CustomerController extends Controller
 
     public function update(Request $request, $id)
     {
-        $this->validate($request, [
-            'name' => 'required',
-            'phone' => 'required|unique:customers',
-            'email' => 'required|email|unique:customers,email,'.$id,
-            'address' => 'required',
-            'district_id' => 'required',
-        ]);
+        // $this->validate($request, [
+        //     'name' => 'required',
+        //     'phone' => 'required|unique:customers',
+        //     'email' => 'required|email|unique:customers,email,' . $id,
+        //     'address' => 'required',
+        //     'district_id' => 'required',
+        // ]);
         $customer_details = [
             'name' => $request->edit_name,
             'phone' => $request->edit_phone,
@@ -230,7 +230,6 @@ class CustomerController extends Controller
             'address' => 'required',
             'district_id' => 'required',
         ]);
-
         $customer_details = [
             'name' => $request->name,
             'phone' => $request->phone,
@@ -250,11 +249,15 @@ class CustomerController extends Controller
         ];
 
         // $customer->save();
-
+        // if ($validate) {
+        //     return redirect()->back();
+        // }else{
+            
+        // }
         $created_customer = Customer::create($customerData);
         $created_customer->customer_address()->create($customer_details);
         // return response()->json($created_customer->id);
-        $customers = Customer::orderBy('id','DESC')->get();
+        $customers = Customer::orderBy('id', 'DESC')->get();
         $view = view('admin.pages.people.customer.updatelist', compact('customers'))->render();
         return response()->json(['html' => $view]);
     }
