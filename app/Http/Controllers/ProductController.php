@@ -26,6 +26,9 @@ use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturnItem;
+use App\Models\QuantityAdjustment;
+use App\Models\QuantityAdjustmentItem;
+use App\Models\QuotationItem;
 use App\Models\TransferItem;
 use PDF;
 
@@ -1073,6 +1076,13 @@ class ProductController extends Controller
             $q->with(['warehouse', 'toWarehouse']);
         }])->where('product_id', $id)->get();
 
+        $data['quotations '] = QuotationItem::with(['quotation' => function ($query){
+            $query->with('biller', 'customer');
+        }])->where('product_id', $id)->get();
+
+        $data['quantity_adjustment'] = QuantityAdjustmentItem::with(['product','quantity_adjustment' => function ($query){
+            $query->with('user', 'warehouse');
+        }])->where('product_id', $id)->get();
         return view('admin.pages.product.all-details', compact('data'));
     }
 

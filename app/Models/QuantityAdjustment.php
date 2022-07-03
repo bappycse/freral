@@ -19,7 +19,7 @@ class QuantityAdjustment extends Model
 
         static::deleted(function ($q) {
             $q->adjustment_items()->delete();
-          });
+        });
     }
     public function adjustment_items(): HasMany
     {
@@ -28,6 +28,11 @@ class QuantityAdjustment extends Model
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
     
 }
