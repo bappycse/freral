@@ -144,7 +144,7 @@
 @push('scripts')
     <script>
         function quantityAdjustmentDetails(qaId) {
-            console.log(qaId);
+            // console.log(qaId);
             $.ajax({
                     url: '{{ URL::route('admin.quantity_adjustments.show', 'qaId') }}',
                     type: 'GET',

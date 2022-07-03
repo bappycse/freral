@@ -1131,17 +1131,17 @@
                                                         <tr class="" id="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center"
-                                                                onClick="productDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->order_date }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->reference_no }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->user ? $item->order->user->name : '' }}
                                                             </td>
-                                                            <td onClick="productDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->customer ? $item->order->customer->name : '' }}
                                                             </td>
@@ -1156,15 +1156,15 @@
                                                                     ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                                                 </a>
                                                             <td class="text-center"
-                                                                onClick="productDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ (float) $item->quantity, 5, '.', '' }}</td>
                                                             <td class="text-center"
-                                                                onClick="productDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->price }}</td>
                                                             <td class=""
-                                                                onClick="productDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
@@ -1254,7 +1254,8 @@
                                                     @forelse ($data['return'] as $item)
                                                         <tr class="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">
+                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                data-toggle="modal" data-target="#returnModalDetails">
                                                                 {{ $item->product_return->return_date }}</td>
                                                             <td class="text-center">
 
@@ -1270,7 +1271,8 @@
                                                                     ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
                                                                 </a>
                                                             </td>
-                                                            <td class="text-center">{{ $item->warehouse->name }}</td>
+                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                data-toggle="modal" data-target="#returnModalDetails">{{ $item->warehouse->name }}</td>
                                                             <td class="text-center">
                                                                 <a href="#"
                                                                     onClick="customerView({{ $item->customer_id }})"
@@ -1280,9 +1282,11 @@
 
                                                                 </a>
                                                             </td>
-                                                            <td class="text-center">{{ $item->quantity }}</td>
+                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                data-toggle="modal" data-target="#returnModalDetails">{{ $item->quantity }}</td>
                                                             <td class="text-center">
-                                                                <div class="text-right">{{ $item->price }}</div>
+                                                                <div class="text-right" onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                    data-toggle="modal" data-target="#returnModalDetails">{{ $item->price }}</div>
                                                             </td>
                                                             <td class="">
                                                                 <div class="text-right">{{ $item->total_amount }}
@@ -1357,9 +1361,12 @@
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
 
                                                     @forelse ($data['purchase'] as $item)
-                                                        <tr class="purchase_link2" id="2442">
+                                                        <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">{{ $item->purchase_date }}</td>
+                                                            <td class="text-center"
+                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                data-toggle="modal" data-target="#purchaseModalDetails">
+                                                                {{ $item->purchase_date }}</td>
                                                             <td class="text-center">
                                                                 @php
                                                                     $extrastr = $item->purchase->id;
@@ -1372,10 +1379,20 @@
                                                                     PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
                                                                 </a>
                                                             </td>
-                                                            <td class="text-center">{{ $item->quantity }}</td>
-                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
+                                                            <td class="text-center"
+                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                data-toggle="modal" data-target="#purchaseModalDetails">
+                                                                {{ $item->quantity }}</td>
+                                                            <td class="text-center"
+                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                data-toggle="modal" data-target="#purchaseModalDetails">
+                                                                {{ $item->purchase_cost }}</td>
                                                             <td>
-                                                                <div class="text-right">{{ $item->total_cost }}
+                                                                <div class="text-right"
+                                                                    onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                    data-toggle="modal"
+                                                                    data-target="#purchaseModalDetails">
+                                                                    {{ $item->total_cost }}
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -1449,7 +1466,10 @@
                                                     @forelse ($data['purchase_return'] as $item)
                                                         <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center">{{ $item->purchase_date }}</td>
+                                                            <td class="text-center"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                {{ $item->purchase_date }}</td>
                                                             <td class="text-center">
                                                                 @php
                                                                     $extrastr = $item->purchase_return->purchase_id;
@@ -1462,10 +1482,19 @@
                                                                     PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return->purchase_id }}
                                                                 </a>
                                                             </td>
-                                                            <td class="text-center">{{ $item->quantity }}</td>
-                                                            <td class="text-center">{{ $item->purchase_cost }}</td>
+                                                            <td class="text-center"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                {{ $item->quantity }}</td>
+                                                            <td class="text-center"
+                                                                onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                {{ $item->purchase_cost }}</td>
                                                             <td>
-                                                                <div class="text-right">{{ $item->total_cost }}
+                                                                <div class="text-right"
+                                                                    onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
+                                                                    data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                    {{ $item->total_cost }}
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -1502,7 +1531,8 @@
                                     </li>
                                     <li class="dropdown">
                                         <a href="#" id="image3" class="tip image" title=""
-                                            data-original-title="Save Image"><i class="icon fa fa-file-picture-o"></i></a>
+                                            data-original-title="Save Image"><i
+                                                class="icon fa fa-file-picture-o"></i></a>
                                     </li>
                                 </ul>
                             </div>
@@ -1535,7 +1565,8 @@
                                                 @forelse ($data['transfer'] as $item)
                                                     <tr class="" id="">
                                                         <td> {{ $loop->iteration }}</td>
-                                                        <td class="text-center">{{ $item->transfer->date }}</td>
+                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
+                                                data-toggle="modal" data-target="#transferModalDetails">{{ $item->transfer->date }}</td>
                                                         <td class="text-center">
                                                             @php
                                                                 $extrastr = $item->transfer->id;
@@ -1547,13 +1578,17 @@
                                                                 href="{{ route('admin.transfer.show', $item->transfer->id) }}">
                                                                 TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="text-center">
+                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
+                                                data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->transfer->warehouse->name }}
                                                         </td>
-                                                        <td class="text-center">
+                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
+                                                data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->transfer->toWarehouse->name }}</td>
-                                                        <td class="text-center">{{ $item->unit_quantity }}</td>
-                                                        <td class="text-center">{{ $data['product']->cost_price }}
+                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
+                                                data-toggle="modal" data-target="#transferModalDetails">{{ $item->unit_quantity }}</td>
+                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
+                                                data-toggle="modal" data-target="#transferModalDetails">{{ $data['product']->cost_price }}
                                                         </td>
                                                         <td class="text-center">
                                                             <div class="text-right">
@@ -1577,8 +1612,8 @@
                 <div id="quotes" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>The Body Shop Tea
-                                Tree Skin Clearing Clay Mask 100ml Quotations</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>{{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1610,63 +1645,74 @@
                                         results. You can download the table as excel and pdf.</p>
 
                                     <div class="table-responsive">
-                                        <div id="" class="dataTables_wrapper form-inline" role="grid">
+                                        <div id="" class="dataTables_wrapper form-inline">
                                             <table id=""
-                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
-                                                aria-describedby="QuRData_info">
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Date: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Date
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Reference No: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Reference No
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Biller: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Biller
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Customer: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Customer
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Product (Qty): activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Product (Qty)
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Grand Total: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Grand Total
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Status: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Status
-                                                        </th>
+                                                        <th>SL</th>
+                                                        <th> Date </th>
+                                                        <th> Reference No </th>
+                                                        <th> Biller </th>
+                                                        <th> Customer </th>
+                                                        <th> Product (Qty) </th>
+                                                        <th> Grand Total </th>
+                                                        <th> Status </th>
                                                     </tr>
                                                 </thead>
 
-
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    <tr class="odd">
-                                                        <td valign="top" colspan="7" class="dataTables_empty">No
-                                                            data available in table</td>
-                                                    </tr>
+                                                <tbody>
+                                                    @forelse ($data['quotations '] as $item)
+                                                        <tr class="odd">
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->quotation_date }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->reference_no) }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->biller->name) }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ ucfirst($item->quotation->customer->name) }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->total_qty }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                {{ $item->quotation->grand_total }}</td>
+                                                            <td class="text-center"
+                                                                onClick="quotationDetails({{ $item->quotation->id }})"
+                                                                data-toggle="modal"
+                                                                data-target="#quatationModalDetails">
+                                                                @if ($item->quotation->order_status == 1)
+                                                                    <span
+                                                                        class="row_status label label-info">{{ 'Pending' }}</span>
+                                                                @elseif($item->quotation->order_status == 2)
+                                                                    <span
+                                                                        class="row_status label label-seccess">{{ 'Sent' }}</span>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Data Found!!!</td>
+                                                        </tr>
+                                                    @endforelse
                                                 </tbody>
                                             </table>
                                         </div>
@@ -1679,8 +1725,8 @@
                 <div id="damages" class="tab-pane">
                     <div class="box">
                         <div class="box-header">
-                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>The Body Shop Tea
-                                Tree Skin Clearing Clay Mask 100ml Quotations</h2>
+                            <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>{{ $data['product']->name }}
+                            </h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
@@ -1712,62 +1758,58 @@
                                         results. You can download the table as excel and pdf.</p>
 
                                     <div class="table-responsive">
-                                        <div id="" class="dataTables_wrapper form-inline" role="grid">
+                                        <div id="" class="dataTables_wrapper form-inline">
                                             <table id=""
-                                                class="table table-bordered table-hover table-striped table-condensed dataTable"
-                                                aria-describedby="QuRData_info">
+                                                class="table table-bordered table-hover table-striped table-condensed dataTable">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th class="sorting_desc" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Date: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Date
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Reference No: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Reference No
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Biller: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Biller
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Customer: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Customer
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Product (Qty): activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Product (Qty)
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Grand Total: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Grand Total
-                                                        </th>
-                                                        <th class="sorting" role="columnheader" tabindex="0"
-                                                            aria-controls="QuRData" rowspan="1" colspan="1"
-                                                            aria-label="Status: activate to sort column ascending"
-                                                            style="width: 0px;">
-                                                            Status
-                                                        </th>
+                                                        <th>SL</th>
+                                                        <th> Date </th>
+                                                        <th> Reference No  </th>
+                                                        <th> Warehouse </th>
+                                                        <th> Ceated By </th>
+                                                        <th> Note </th>
+                                                        <th> Products </th>
                                                     </tr>
                                                 </thead>
 
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                                     <tr class="odd">
-                                                        <td valign="top" colspan="7" class="dataTables_empty">No
-                                                            data available in table</td>
+                                                        @forelse ($data['quantity_adjustment'] as $item)
+                                                            <td class="text-center">{{ $loop->iteration }}</td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">{{ $item->quantity_adjustment->date }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ $item->quantity_adjustment->reference_no }}</td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ ucfirst($item->quantity_adjustment->warehouse->name) }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ ucfirst($item->quantity_adjustment->user->name) }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">{{ $item->quantity_adjustment->note }}
+                                                            </td>
+                                                            <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
+                                                                data-toggle="modal" data-target="#quantityModalDetails"
+                                                                class="tip">
+                                                                {{ $item->product->name }}-({{ $item->quantity }})
+                                                            </td>
+                                                        @empty
+                                                    <tr>
+                                                        <td>No Data found!!!</td>
+                                                    </tr>
+                                                    @endforelse
                                                     </tr>
                                                 </tbody>
                                             </table>
@@ -1808,6 +1850,117 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="quatationModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+
+                    <span id="quotation_details_content"></span>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="quantityModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <span id="quantity_details_content"></span>
+            </div>
+        </div>
+
+        {{-- Start Purcchase Details --}}
+        <div class="modal fade" id="purchaseModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <span id="purchase_details_content"></span>
+
+                </div>
+            </div>
+        </div>
+        {{-- End Purcchase Details --}}
+        {{-- Start Modal --}}
+        <div class="modal fade" id="purchaseReturnModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                            onclick="window.print();">
+                            <i class="fa fa-print"></i> Print </button>
+                        <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <span id="purchase_return_details_content"></span>
+
+
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{-- End Modal --}}
+        <div class="modal fade" id="returnModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="return_details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="transferModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();">
+                        <i class="fa fa-print"></i> Print </button>
+                    <h4 class="modal-title" id="myModalLabel">Transfer Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="transfer_details_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
         <script type="text/javascript">
             $(document).ready(function() {
                 $("#pdf").click(function(event) {
@@ -1912,7 +2065,7 @@
                 </div>
                 <div class="modal-body">
 
-                    <span id="details_content"></span>
+                    <span id="quantity_details_content"></span>
 
 
                     <script type="text/javascript">
@@ -1939,14 +2092,13 @@
                 type: 'GET',
                 data: {
                     id: customerId,
-
                 },
 
             })
 
             .done(function(data) {
 
-                $("#details_content").html(data.html);
+                $("#customer_details_content").html(data.html);
                 // console.log(data);
 
             })
@@ -1955,20 +2107,64 @@
             })
     }
 
-    function productDetails(productId) {
-        // console.log(productId);
+    // function productDetails(productId) {
+    //     // console.log(productId);
+    //     $.ajax({
+    //             url: '{{ URL::route('admin.products.show', 'productId') }}',
+    //             type: 'GET',
+    //             data: {
+    //                 id: productId
+    //             },
+
+    //         })
+
+    //         .done(function(data) {
+
+    //             $("#details_content").html(data.html);
+    //             // console.log(data);
+
+    //         })
+    //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+    //             alert("server not responding....");
+    //         })
+    // }
+
+    function saleDetails(saletId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                    type: 'GET',
+                    data: {
+                        id: saletId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+    function quotationDetails(id) {
+        // console.log(saletId);
         $.ajax({
-                url: '{{ URL::route('admin.products.show', 'productId') }}',
+                url: '{{ URL::route('admin.quotation.modal.view') }}',
                 type: 'GET',
                 data: {
-                    id: productId
+                    quotation_id: id
                 },
 
             })
 
             .done(function(data) {
 
-                $("#details_content").html(data.html);
+                $("#quotation_details_content").html(data.html);
                 // console.log(data);
 
             })
@@ -1976,4 +2172,112 @@
                 alert("server not responding....");
             })
     }
+
+    function quantityAdjustmentDetails(qaId) {
+        // console.log(qaId);
+        $.ajax({
+                url: '{{ URL::route('admin.quantity_adjustments.show', 'qaId') }}',
+                type: 'GET',
+                data: {
+                    id: qaId
+                },
+
+            })
+
+            .done(function(data) {
+
+                $("#quantity_details_content").html(data.html);
+                // console.log(data);
+
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
+
+    function purchaseDetails(purchasetId) {
+        // console.log(saletId);
+        $.ajax({
+                url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
+                type: 'GET',
+                data: {
+                    id: purchasetId
+                },
+
+            })
+
+            .done(function(data) {
+
+                $("#purchase_details_content").html(data.html);
+                // console.log(data);
+
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
+    function PurchaseReturnDetails(pReturntId) {
+                // console.log(pReturntId);
+                $.ajax({
+                        url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
+                        type: 'GET',
+                        data: {
+                            id: pReturntId
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#purchase_return_details_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            };
+
+            function returnProductDetails(rProductId) {
+                // console.log(rProductId);
+                $.ajax({
+                        url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
+                        type: 'GET',
+                        data: {
+                            id: rProductId
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#return_details_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            };
+            function transferDetails(transferId) {
+            // console.log(transferId);
+            $.ajax({
+                    url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
+                    type: 'GET',
+                    data: {
+                        id: transferId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#transfer_details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
 </script>
