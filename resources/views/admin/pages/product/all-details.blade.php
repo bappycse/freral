@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Product List
+    Product Details
 @endsection
 @section('content')
     <div class="row">
@@ -1131,17 +1131,17 @@
                                                         <tr class="" id="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center"
-                                                                onClick="saleDetails({{ $item->id }})"
+                                                                onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->order_date }}</td>
-                                                            <td onClick="saleDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->reference_no }}</td>
-                                                            <td onClick="saleDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->user ? $item->order->user->name : '' }}
                                                             </td>
-                                                            <td onClick="saleDetails({{ $item->id }})"
+                                                            <td onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->order->customer ? $item->order->customer->name : '' }}
                                                             </td>
@@ -1265,11 +1265,12 @@
                                                                         $extrastr = substr('000000', 0, floor(6 - strlen($item->product_return->order_id)));
                                                                 } @endphp
 
-
+                                                                @if ($item->product_return->order_id)
                                                                 <a
-                                                                    href="{{ route('admin.returns.show', $item->product_return->id) }}">
-                                                                    ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
-                                                                </a>
+                                                                href="{{ route('admin.returns.show', $item->product_return->id) }}">
+                                                                ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
+                                                            </a>
+                                                                @endif
                                                             </td>
                                                             <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
                                                                 data-toggle="modal" data-target="#returnModalDetails">{{ $item->warehouse->name }}</td>
