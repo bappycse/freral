@@ -456,5 +456,12 @@
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+
+        // barcode scanner double enter preventDefault
+        $(":input").keypress(function(event) {
+            if (event.which == '13') {
+                event.preventDefault();
+            }
+        });
     </script>
 @endpush
