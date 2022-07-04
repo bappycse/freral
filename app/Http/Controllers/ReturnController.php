@@ -265,8 +265,8 @@ class ReturnController extends Controller
 
         ];
 
-        $request->session()->forget('cart_product_list');
-        $request->session()->forget('order_warehouse_customer');
+        $request->session()->forget('return_product_order_data');
+        $request->session()->forget('return_order_warehouse_customer');
 
         $created_order = ProductReturn::create($product_return);
         $created_order->product_return_item()->createMany($product_return_items);
