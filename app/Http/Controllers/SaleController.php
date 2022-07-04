@@ -812,13 +812,6 @@ class SaleController extends Controller
                         ->increment('quantity', $item->quantity);
                 }
 
-                foreach ($order_details->order_items as $item) {
-                    // return  $item->product_id;
-                    ProductPrice::where('product_id', $item->product_id)
-                        ->where('warehouse_id', $item->warehouse_id)
-                        ->increment('quantity', $item->quantity);
-                }
-
                 $productOrder->order_items()->forcedelete();
                 $productOrder->order_items()->createMany($product_items);
 
