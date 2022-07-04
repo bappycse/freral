@@ -7,14 +7,18 @@
         <div class="col-xs-4">
             Date: {{ $return_details->return_date }}
             <br>Reference: {{ $return_details->reference_no }}
+            
             @php
                 $extrastr = $return_details->order_id;
                 if (strlen($return_details->order_id) < 6) {
                     $extrastr = substr('000000', 0, floor(6 - strlen($return_details->order_id)));
                 }
             @endphp
+            @if ($return_details->order_id)
             <br>Order ID:
             ORD-{{ date('Ymd', strtotime($return_details ? $return_details->return_date : '')) . '-' . $extrastr . $return_details->order_id }}
+            @endif
+            
 
         </div>
         <div class="row" style="display: flex; align-items: center;">

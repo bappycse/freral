@@ -87,5 +87,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(ProductDelivery::class);
     }
+    public function quantity_adjustment(): HasMany
+    {
+        return $this->hasMany(QuantityAdjustment::class);
+    }
 
 }

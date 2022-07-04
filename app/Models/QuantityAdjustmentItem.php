@@ -14,7 +14,7 @@ class QuantityAdjustmentItem extends Model
     
     public function quantity_adjustment(): BelongsTo
     {
-        return $this->belongsTo(QuantityAdjustment::class, 'adjustment_id');
+        return $this->belongsTo(QuantityAdjustment::class, 'quantity_adjustment_id');
     }
     public function product(): BelongsTo
     {
