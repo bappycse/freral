@@ -94,21 +94,12 @@
                                 Address:
                                 @if ($order_detail->address)
                                     {{ $order_detail->address }},
-                                @elseif($order_detail->customer)
-                                    {{ $order_detail->customer->customer_address->address }},
-                                @else
                                 @endif
                                 @if ($order_detail->area)
                                     {{ $order_detail->area->name }},
-                                @elseif($order_detail->customer)
-                                    {{ $order_detail->customer->customer_address->area->name }},
-                                @else
                                 @endif
                                 @if ($order_detail->district)
                                     {{ $order_detail->district->district_name }}
-                                @elseif($order_detail->customer)
-                                    {{ $order_detail->customer->customer_address->district->district_name }}
-                                @else
                                 @endif
                             </div>
                             <div class="clearfix"></div>

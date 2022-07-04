@@ -142,21 +142,12 @@
                                             {{-- {{ $item->address }} --}}
                                             @if ($item->address)
                                                 {{ $item->address }},
-                                            @elseif($item->customer)
-                                                {{ $item->customer->customer_address->address }},
-                                            @else
                                             @endif
                                             @if ($item->area)
                                                 {{ $item->area->name }},
-                                            @elseif($item->customer)
-                                                {{ $item->customer->customer_address->area->name }},
-                                            @else
                                             @endif
                                             @if ($item->district)
                                                 {{ $item->district->district_name }}
-                                            @elseif($item->customer)
-                                                {{ $item->customer->customer_address->district->district_name }}
-                                            @else
                                             @endif
 
                                         </td>
