@@ -91,21 +91,12 @@
             <br>
             Address: @if ($result->address)
                 {{ $result->address }},
-            @elseif($result->customer)
-                {{ $result->customer->customer_address->address }},
-            @else
             @endif
             @if ($result->area)
                 {{ $result->area->name }},
-            @elseif($result->customer)
-                {{ $result->customer->customer_address->area->name }},
-            @else
             @endif
             @if ($result->district)
                 {{ $result->district->district_name }}
-            @elseif($result->customer)
-                {{ $result->customer->customer_address->district->district_name }}
-            @else
             @endif
 
         </div>
