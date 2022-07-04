@@ -229,6 +229,8 @@
                                                 placeholder="Search products by SKU or Name">
                                         </th>
                                         <th>SKU</th>
+                                        <th>Color</th>
+                                        <th>Size</th>
                                         <th>Brand</th>
                                     </tr>
                                 </thead>
@@ -241,6 +243,8 @@
                                             </td>
                                             <td>{{ $product->name }}</td>
                                             <td>{{ $product->sku }}</td>
+                                            <td>{{ ucfirst($product->productColor ? $product->productColor->name : '') }}</td>
+                                            <td>{{ ucfirst($product->productSize ? $product->productSize->name : '')}}</td>
                                             <td>{{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         </tr>
 

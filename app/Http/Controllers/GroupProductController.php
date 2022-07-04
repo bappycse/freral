@@ -63,7 +63,8 @@ class GroupProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = Product::with('brand')->orderBy('id', 'DESC')->where('product_type', 1)
+        $singleProducts = Product::with('brand','productColor','productSize')
+        ->orderBy('id', 'DESC')->where('product_type', 1)
         ->where('group_display_type', 1)->paginate(15);
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
@@ -358,7 +359,8 @@ class GroupProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = Product::with('brand')->orderBy('id', 'DESC')->where('product_type', 1)
+        $singleProducts = Product::with('brand','productColor','productSize')
+        ->orderBy('id', 'DESC')->where('product_type', 1)
         ->where('group_display_type', 1)->paginate(15);
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
