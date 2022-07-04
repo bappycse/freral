@@ -50,7 +50,7 @@ class CreateProductsTable extends Migration
 
             // 4th step 
             $table->enum('visibility', ['CatalogSearch', 'Catalog'])->default('CatalogSearch');
-            $table->string('group_display_type')->nullable(); //Q
+            $table->boolean('group_display_type')->default(0); //Q
             $table->date('product_created_date')->nullable();
             $table->date('product_exp_date')->nullable();
             $table->string('packaging')->nullable();

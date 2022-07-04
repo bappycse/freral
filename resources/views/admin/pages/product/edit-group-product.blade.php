@@ -260,6 +260,8 @@
                                         <th></th>
                                         <th>Name</th>
                                         <th>SKU</th>
+                                        <th>Color</th>
+                                        <th>Size</th>
                                         <th>Brand</th>
                                     </tr>
                                 </thead>
@@ -290,6 +292,8 @@
 
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->sku }}</td>
+                                            <td>{{ ucfirst($item->productColor ? $item->productColor->name : '') }}</td>
+                                            <td>{{ ucfirst($item->productSize ? $item->productSize->name : '')}}</td>
                                             <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
                                         </tr>
 
