@@ -299,6 +299,7 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        $("#add_item").val('');
                         if (response == 0) {
                             alert('ok');
                         } else {
