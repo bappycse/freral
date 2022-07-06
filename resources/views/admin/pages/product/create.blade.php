@@ -201,7 +201,8 @@
                             </select>
 
                             <label for="manufacture_country">Manufacture Country</label>
-                            <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
+                            <select class="form-control" name="manufacture_country_id" id="manufacture_country">
+                                <option value="" class="form-control">Select Country</option>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}">{{ $m_country->name }}</option>
                                 @empty

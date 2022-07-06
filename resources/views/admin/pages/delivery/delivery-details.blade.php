@@ -13,11 +13,13 @@
                     <div class="col-xs-10">
 
                         <h2 class="">
-                            {{ $result->customer ? ucfirst($result->customer->name) : ucfirst($result->name) }}</h2>
-                        {{ $result->customer ? $result->customer->customer_address->address : $result->address }}
-                        <br>{{ $result->customer ? $result->customer->customer_address->district->district_name : $result->district->district_name }}
-                        <p>Tel: {{ $result->customer ? $result->customer->phone : $result->phone }}
-                            Email:{{ $result->customer ? $result->customer->email : $result->email }}</p>
+                            {{ ucfirst($result->customer->name) }}</h2>
+                        {{ $result->address }}
+                        @if ($result->district)
+                        <br>{{ $result->district->district_name }}
+                        @endif
+                        <p>Tel: {{ $result->phone }}
+                            Email:{{ $result->email }}</p>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -162,7 +164,8 @@
 
                             <div class="col-md-5">
                                 <select name="delivery_status" id="delivery_status"
-                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control" required>
+                                    onChange="getReasonStatus('delivery_status', 'reason_status')" class="form-control"
+                                    required>
                                     <option value=""> Select Status </option>
                                     <option value="1"> Pending </option>
                                     <option value="2"> Delivered </option>
