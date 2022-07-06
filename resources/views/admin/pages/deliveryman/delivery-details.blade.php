@@ -12,17 +12,16 @@
                     <div class="col-xs-2"><i class="fa fa-3x fa-user padding010 text-muted"></i></div>
                     <div class="col-xs-10">
                         <h2 class="">
-                            {{ ucfirst($result->customer ? $result->customer->name : $result->name) }}
+                            {{ ucfirst($result->name) }}
                         </h2>
                         <p> Tel: {{ $result->phone }} <br>
-                            Email: {{  $result->email }} 
+                            Email: {{ $result->email }}
                             Address: {{ $result->address }},
                             @if ($result->area)
-                                
-                            {{ $result->area->name }},
+                                {{ $result->area->name }},
                             @endif
                             @if ($result->district)
-                            {{  $result->district->district_name }},
+                                {{ $result->district->district_name }},
                             @endif
                             {{-- {{ $result->customer ? $result->customer->customer_address->zip : ' ' }} --}}
                         </p>
