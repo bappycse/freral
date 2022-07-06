@@ -14,12 +14,17 @@
                         <h2 class="">
                             {{ ucfirst($result->customer ? $result->customer->name : $result->name) }}
                         </h2>
-                        <p> Tel: {{ $result->customer ? $result->customer->phone : $result->phone }} <br>
-                            Email: {{ $result->customer ? $result->customer->email : $result->email }} 
-                            Address: {{ $result->customer ? $result->customer->customer_address->address : $result->address }},
-                            {{ $result->customer ? $result->customer->customer_address->area->name : $result->area->name }},
-                            {{ $result->customer ? $result->customer->customer_address->district->district_name : $result->district->district_name }},
-                            {{ $result->customer ? $result->customer->customer_address->zip : ' ' }}
+                        <p> Tel: {{ $result->phone }} <br>
+                            Email: {{  $result->email }} 
+                            Address: {{ $result->address }},
+                            @if ($result->area)
+                                
+                            {{ $result->area->name }},
+                            @endif
+                            @if ($result->district)
+                            {{  $result->district->district_name }},
+                            @endif
+                            {{-- {{ $result->customer ? $result->customer->customer_address->zip : ' ' }} --}}
                         </p>
                     </div>
                     <div class="clearfix"></div>
