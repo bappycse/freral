@@ -13,7 +13,7 @@
                     <div class="col-xs-10">
 
                         <h2 class="">
-                            {{ ucfirst($result->customer->name) }}</h2>
+                            {{ ucfirst($result->name) }}</h2>
                         {{ $result->address }}
                         @if ($result->district)
                         <br>{{ $result->district->district_name }}
