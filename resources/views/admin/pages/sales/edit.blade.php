@@ -233,6 +233,8 @@
                                                                         <input type="number" name="sale_quantity[]"
                                                                             value="{{ $quantity }}" min="0"
                                                                             max="{{ $maxValue }}"
+                                                                            onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                            onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                             id="quantity_{{ $product_id }}"
                                                                             class="form-control">
                                                                     </th>
