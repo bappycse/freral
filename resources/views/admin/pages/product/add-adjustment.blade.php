@@ -316,6 +316,7 @@
                     },
                     success: function(response) {
                         // console.log(response);
+                        $("#add_item").val('');
                         if (response == 0) {
                             alert('ok');
                         } else {
@@ -405,11 +406,10 @@
                 success: function(response) {
                     // console.log(response);
                     if (response == 0) {
-                        // alert('ok');
                     } else {
                         $('.ui-sortable').html('');
                         $.each(response, function(key, value) {
-                            console.log(value);
+                            // console.log(value);
                             var quantity = value.quantity;
                             $('.ui-sortable').prepend(` <tr>
                         <th  onClick="productDetails(${response.product_id })"

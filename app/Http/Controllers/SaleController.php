@@ -1052,7 +1052,7 @@ class SaleController extends Controller
         $data['warehouseId'] = $order_details->warehouse_id;
         $data['warehouseName'] = $order_details->warehouse->name;
         $data['customerId'] = $order_details->customer_id;
-        $data['customerName'] = $order_details->customer->name;
+        $data['customerName'] = $order_details->name;
 
         $request->session()->put('product_order_data', $return_item_list);
         // return $order_details;
