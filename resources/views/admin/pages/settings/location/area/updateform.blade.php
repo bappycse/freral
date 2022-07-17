@@ -7,13 +7,15 @@
             <label for="district_id">District Name <span style="color: red">*</span> </label>
             <select name="district_id" id="district_id" class="form-control" required>
                 @foreach ($district as $item)
-                    <option value="{{ $item->id }}" >{{ $item->district_name }}</option>
+                    <option value="{{ $item->id }}" {{ $area->district->id == $item->id ? 'selected' : '' }}>
+                        {{ $item->district_name }}</option>
                 @endforeach
             </select>
         </div>
         <div class="md-form mb-4">
             <label for="name">Area Name <span style="color: red">*</span> </label>
-            <input type="text" name="name" id="name" value="{{ $area->name }}" class="form-control" required>
+            <input type="text" name="name" id="name" value="{{ $area->name }}" class="form-control"
+                required>
         </div>
         <div class="md-form mb-4">
             <label for="bn_name">Bangla Name <span style="color: red">*</span> </label>

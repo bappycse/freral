@@ -41,9 +41,7 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        <input class="checkbox checkth" type="checkbox" name="check" />
-                                    </th>
+                                    <th>SL</th>
                                     <th>Title</th>
                                     <th>Logo</th>
                                     <th>Status</th>
@@ -53,19 +51,7 @@
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 {{-- @foreach ($eutubes as $eutube) --}}
                                     <tr>
-                                        <td class="">
-                                            <div class="text-center">
-                                                <div class="icheckbox_square-blue" style="position: relative;"
-                                                    aria-checked="false" aria-disabled="false">
-                                                    <input class="checkbox multi-select input-xs" type="checkbox"
-                                                        name="val[]" value="110"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    <ins class="iCheck-helper"
-                                                        style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255) none repeat scroll 0% 0%; border: 0px none; opacity: 0;">
-                                                    </ins>
-                                                </div>
-                                            </div>
-                                        </td>
+                                        <td>1</td>
                                         <td class="">111</td></a>
                                         <td class="">111</td>
                                         <td class="">1111</td>
