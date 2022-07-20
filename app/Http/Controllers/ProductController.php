@@ -64,14 +64,14 @@ class ProductController extends Controller
             ->get();
         // ->withPath('products?keyword=' . $request->keyword);
         // return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
-        
-        return view('admin.pages.product.index', compact('products','warehouses'));
+
+        return view('admin.pages.product.index', compact('products', 'warehouses'));
     }
     public function getDataByWarehouse($warehouse_id)
     {
-        $result = ProductPrice::where('warehouse_id',$warehouse_id)
-       ->where('quantity', '>',0)
-       ->pluck('product_id')->toArray();
+        $result = ProductPrice::where('warehouse_id', $warehouse_id)
+            ->where('quantity', '>', 0)
+            ->pluck('product_id')->toArray();
         $warehouses = Warehouse::all();
         $products = Product::with([
             'brand',
@@ -86,8 +86,8 @@ class ProductController extends Controller
             ->whereIn('id', $result)
             ->orderBy('id', 'DESC')
             ->get();
-        
-        return view('admin.pages.product.index', compact('products','warehouses'));
+
+        return view('admin.pages.product.index', compact('products', 'warehouses'));
     }
 
     public function create(Request $request)
@@ -165,7 +165,9 @@ class ProductController extends Controller
                         $category = [
                             'category_id' => $request->category_id[$key],
                         ];
-                        array_push($cc, $category);
+                        if (!in_array($category, $cc, true)) {
+                            array_push($cc, $category);
+                        }
                     }
                     $data['categories'] = $cc;
                 } else {
@@ -654,7 +656,7 @@ class ProductController extends Controller
                 ->get();
         }
         // return ($products);
-       
+
         if (!$products->isEmpty()) {
             foreach ($products as $product) {
                 $results[] = array('value' => $product->name, 'data' => $product->id);
@@ -878,8 +880,8 @@ class ProductController extends Controller
         } else {
             // $request->session()->forget('order_warehouse_customer');
             // $request->session()->forget('cart_product_list');
-          
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+
+            $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
     }
@@ -1041,8 +1043,8 @@ class ProductController extends Controller
         } else {
             $request->session()->forget('order_warehouse_customer');
             $request->session()->forget('cart_product_list');
-            
-            $msg = ['msg'=>"Quantity not found!",'data'=>0];
+
+            $msg = ['msg' => "Quantity not found!", 'data' => 0];
             return response()->json($msg);
         }
     }
@@ -1076,11 +1078,11 @@ class ProductController extends Controller
             $q->with(['warehouse', 'toWarehouse']);
         }])->where('product_id', $id)->get();
 
-        $data['quotations '] = QuotationItem::with(['quotation' => function ($query){
+        $data['quotations '] = QuotationItem::with(['quotation' => function ($query) {
             $query->with('biller', 'customer');
         }])->where('product_id', $id)->get();
 
-        $data['quantity_adjustment'] = QuantityAdjustmentItem::with(['product','quantity_adjustment' => function ($query){
+        $data['quantity_adjustment'] = QuantityAdjustmentItem::with(['product', 'quantity_adjustment' => function ($query) {
             $query->with('user', 'warehouse');
         }])->where('product_id', $id)->get();
         return view('admin.pages.product.all-details', compact('data'));

@@ -949,7 +949,7 @@ class SaleController extends Controller
 
         $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
-        }])->where('product_id', $product_id)
+        },'order'])->where('product_id', $product_id)
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
