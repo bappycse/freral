@@ -7,14 +7,14 @@ use Maatwebsite\Excel\Concerns\FromView;
 
 class InventoryExport implements FromView
 {
-    public function __construct($products)
+    public function __construct($data)
     {
-        $this->products = $products;
+        $this->data = $data;
     }
     public function view(): View
     {
         return view('admin.pages.reports.inventory.excel',[
-            'products' => $this->products
+            'data' => $this->data
         ]);
 
     }
@@ -22,7 +22,7 @@ class InventoryExport implements FromView
     public function inventory_pdf(): View
     {
         return view('admin.pages.reports.inventory.pdf',[
-            'products' => $this->products
+            'data' => $this->data
         ]);
 
     }

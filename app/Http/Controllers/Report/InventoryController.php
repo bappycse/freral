@@ -14,78 +14,37 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class InventoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
-        $warehouse = Warehouse::orderBy('name', 'DESC')->get();
+        $warehouse = Warehouse::all();
         return view('admin.pages.reports.inventory.inventory', compact('warehouse'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Inventory  $inventory
-     * @return \Illuminate\Http\Response
-     */
     public function show(Inventory $inventory)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Inventory  $inventory
-     * @return \Illuminate\Http\Response
-     */
     public function edit(Inventory $inventory)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Inventory  $inventory
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, Inventory $inventory)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Inventory  $inventory
-     * @return \Illuminate\Http\Response
-     */
     public function destroy(Inventory $inventory)
     {
         //
@@ -95,49 +54,68 @@ class InventoryController extends Controller
     {
         $per_page = \Request::get('per_page') ?: 15;
 
-        $warehouse = $request->warehoue_id;
+        $warehouseId = $request->warehoue_id;
 
-        if ($warehouse == 'all') {
+        if ($warehouseId != 'all') {
+            $warehouse = Warehouse::find($warehouseId);
+        } else {
+            $warehouse = 'All';
+        }
+
+        if ($warehouseId == 'all') {
             $products = ProductPrice::with(['product' => function ($query) {
                 $query->with('brand', 'productColor', 'productSize');
-            }])->orderBy('product_id', 'ASC')->paginate($per_page);
+            }, 'warehouse'])->orderBy('product_id', 'ASC')->paginate($per_page);
         } else {
-            $products = ProductPrice::where('warehouse_id', $warehouse)
-            ->with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }])->orderBy('product_id', 'ASC')->paginate($per_page);
+            $products = ProductPrice::where('warehouse_id', $warehouseId)
+                ->with(['product' => function ($query) {
+                    $query->with('brand', 'productColor', 'productSize');
+                }, 'warehouse'])->orderBy('product_id', 'ASC')->paginate($per_page);
         }
-        return view('admin.pages.reports.inventory.inventory-report', compact('products', 'warehouse'));
+        return view('admin.pages.reports.inventory.inventory-report', compact('products', 'warehouseId', 'warehouse'));
     }
 
     public function export($warehouse)
     {
-        if ($warehouse == 'all') {
-            $products = ProductPrice::with(['product' => function ($query) {
-                $query->with('brand', 'productColor', 'productSize');
-            }])->orderBy('product_id', 'ASC')->get();
+        // return "ok";
+        if ($warehouse != 'all') {
+            $data['warehouse'] = Warehouse::find($warehouse);
         } else {
-            $products = ProductPrice::where('warehouse_id', $warehouse)
+            $data['warehouse'] = 'All';
+        }
+
+        if ($warehouse == 'all') {
+            $data['products'] = ProductPrice::with(['product' => function ($query) {
+                $query->with('brand', 'productColor', 'productSize');
+            }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+        } else {
+            $data['products'] = ProductPrice::where('warehouse_id', $warehouse)
                 ->with(['product' => function ($query) {
                     $query->with('brand', 'productColor', 'productSize');
-                }])->orderBy('product_id', 'ASC')->get();
+                }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
         }
-        return Excel::download(new InventoryExport($products), 'Inventory.xlsx');
+        return Excel::download(new InventoryExport($data), 'Inventory.xlsx');
     }
 
     public function pdf($warehouse)
     {
+        if ($warehouse != 'all') {
+            $data['warehouse'] = Warehouse::find($warehouse);
+        } else {
+            $data['warehouse'] = 'All';
+        }
+
         if ($warehouse == 'all') {
-            $products = ProductPrice::with(['product' => function ($query) {
+            $data['products'] = ProductPrice::with(['product' => function ($query) {
                 $query->with('brand', 'productColor', 'productSize');
             }])->orderBy('product_id', 'ASC')->get();
         } else {
-            $products = ProductPrice::where('warehouse_id', $warehouse)
+            $data['products'] = ProductPrice::where('warehouse_id', $warehouse)
                 ->with(['product' => function ($query) {
                     $query->with('brand', 'productColor', 'productSize');
                 }])->orderBy('product_id', 'ASC')->get();
         }
-        return Excel::download(new InventoryExport($products), 'Inventory.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+        return Excel::download(new InventoryExport($data), 'Inventory.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
 
     public function low_inventory()

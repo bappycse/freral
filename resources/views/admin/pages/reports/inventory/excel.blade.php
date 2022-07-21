@@ -1,14 +1,30 @@
 <style>
-table {
-    border-collapse: collapse;
-    border: 1px solid black;
-}
-thead {
-    border: 1px solid black;
-}
+    table {
+        border-collapse: collapse;
+        border: 1px solid black;
+    }
+
+    thead {
+        border: 1px solid black;
+    }
 </style>
 <table>
     <thead>
+        <tr>
+            <th colspan="3">
+                @if ($data['warehouse'] != 'All')
+                    Warehouse: {{ ucfirst($data['warehouse']->name) }}
+                @else
+                    Warehouse: All
+                @endif
+            </th>
+            <th colspan="5" style="text-align: center">
+                Inventory Summery
+            </th>
+            <th colspan="3" style="text-align: right">
+                Date: {{ date('Y-m-d H:m A') }}
+            </th>
+        </tr>
         <tr>
             <th>SL</th>
             <th>Product SKU</th>
@@ -16,8 +32,10 @@ thead {
             <th>Brand</th>
             <th>Color</th>
             <th>Size</th>
-            <th>Quantity</th>
+            <th>Warehouse</th>
+            <th>Sale Price</th>
             <th>Cost Price</th>
+            <th>Quantity</th>
             <th>Total</th>
         </tr>
     </thead>
@@ -26,18 +44,19 @@ thead {
         $total_price = 0;
     @endphp
     <tbody>
-        @foreach ($products as $item)
-
+        @foreach ($data['products'] as $item)
             <tr>
-                <td>{{ $loop->iteration }}</td>
+                <td style="text-align: center">{{ $loop->iteration }}</td>
                 <td>{{ $item->product->sku }}</td>
                 <td>{{ $item->product->name }}</td>
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
                 <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
                 <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                <td>{{ $item->quantity }}</td>
-                <td>{{ $item->product->cost_price }}</td>
-                <td>{{ $item->product->cost_price * $item->quantity }}</td>
+                <td>{{ ucfirst($item->warehouse->name) }}</td>
+                <td style="text-align: right">{{ $item->product->price }}</td>
+                <td style="text-align: right">{{ $item->product->cost_price }}</td>
+                <td style="text-align: right">{{ $item->quantity }}</td>
+                <td style="text-align: right">{{ $item->product->cost_price * $item->quantity }}</td>
             </tr>
 
             @php
@@ -48,9 +67,11 @@ thead {
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="7">Total:</th>
-            <th>{{ $total_quantity }}</th>
-            <th>{{ $total_price }}</th>
+            <th colspan="7" style="text-align: right"><strong>Total: </strong></th>
+            <th></th>
+            <th></th>
+            <th><strong>{{ $total_quantity }}</strong></th>
+            <th><strong>{{ $total_price }}</strong></th>
         </tr>
     </tfoot>
 </table>

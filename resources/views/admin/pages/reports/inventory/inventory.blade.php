@@ -58,11 +58,11 @@
                             @csrf
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="start_date">Warehouse </label>
-                                    <select name="warehoue_id" id="" class="form-control" required>
+                                    <label data-error="wrong" data-success="right" for="warehoue_id">Warehouse </label>
+                                    <select name="warehoue_id" id="warehoue_id" class="form-control" required>
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
                                         @empty
                                         @endforelse
                                         <option value="all">All Warehouse</option>
