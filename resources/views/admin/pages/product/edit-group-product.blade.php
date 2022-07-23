@@ -107,7 +107,7 @@
                                 value="{{ $product->slug }}" required>
                             <span id="slug_error"></span>
 
-                            <label for="product_size">Product Size </label>
+                            {{-- <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($sizes as $size)
@@ -116,9 +116,9 @@
                                     </option>
                                 @empty
                                 @endforelse
-                            </select>
-
-                            <label for="product_color">Product Color</label>
+                            </select> --}}
+                            
+                            {{--<label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
@@ -129,7 +129,7 @@
 
                                 @empty
                                 @endforelse
-                            </select>
+                            </select> --}}
 
                             <label for="top_selling">Top Selling</label>
                             <select class="form-control" name="top_selling" id="top_selling" required>

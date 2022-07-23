@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Inventory Report</a></li>
-                <li class="active">Add Inventory Report </li>
+                <li class="active">Low Inventory </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Inventory Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Low Inventory
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -29,11 +29,6 @@
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Inventory Report by CSV </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -58,11 +53,11 @@
                             @csrf
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="start_date">Warehouse </label>
-                                    <select name="warehoue_id" id="" class="form-control" required>
+                                    <label data-error="wrong" data-success="right" for="warehoue_id">Warehouse </label>
+                                    <select name="warehoue_id" id="warehoue_id" class="form-control" required>
                                         <option value="">Select Warehouse</option>
                                         @forelse ($warehouse as $item)
-                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
                                         @empty
                                         @endforelse
                                         <option value="all">All Warehouse</option>
@@ -75,7 +70,6 @@
                                     <input type="submit" class="btn btn-info btn-block" value="Next">
                                 </div>
                             </div>
-
                         </form>
                     </div>
                     <br>

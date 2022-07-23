@@ -9,7 +9,7 @@
                 @endif
             </th>
             <th colspan="5" style="text-align: center">
-                Inventory Summery
+                Low Inventory 
             </th>
             <th colspan="3" style="text-align: right">
                 Date: {{ date('Y-m-d H:m A') }}
@@ -17,17 +17,17 @@
         </tr>
 
         <tr>
-            <th>SL</th>
-            <th>Product SKU</th>
-            <th>Product Name</th>
-            <th>Brand</th>
-            <th>Color</th>
-            <th>Size</th>
-            <th>Warehouse</th>
-            <th>Sale Price</th>
-            <th>Cost Price</th>
-            <th>Quantity</th>
-            <th>Total</th>
+            <th style="text-align: center">SL</th>
+            <th style="text-align: center">Product SKU</th>
+            <th style="text-align: center">Product Name</th>
+            <th style="text-align: center">Brand</th>
+            <th style="text-align: center">Color</th>
+            <th style="text-align: center">Size</th>
+            <th style="text-align: center">Warehouse</th>
+            <th style="text-align: center">Sale Price</th>
+            <th style="text-align: center">Cost Price</th>
+            <th style="text-align: center">Quantity</th>
+            <th style="text-align: center">Total</th>
         </tr>
     </thead>
     @php

@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Inventory Report</a></li>
-                <li class="active">Add Inventory Report </li>
+                <li class="active">Inventory Summmery </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Inventory Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Inventory Summmery 
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -29,11 +29,6 @@
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#">
                                     <i class="fa fa-plus"></i> Add/Update Inventory Report by CSV </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
