@@ -8,7 +8,7 @@
         border: 1px solid black;
     }
 </style>
-<table class="table table-bordered table-hover table-striped reports-table">
+<table>
     <thead>
         <tr>
             <th colspan="3">
@@ -36,7 +36,7 @@
             <th style="text-align: center">Sale Price</th>
             <th style="text-align: center">Cost Price</th>
             <th style="text-align: center">Quantity</th>
-            <th style="text-align: center">Total</th>
+            <th style="text-align: center">Total Cost</th>
         </tr>
     </thead>
     @php

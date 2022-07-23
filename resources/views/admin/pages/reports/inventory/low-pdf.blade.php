@@ -1,3 +1,20 @@
+<style>
+    table,
+    td,
+    th {
+        border: 1px solid black;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    td,
+    th {
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
 <table>
     <thead>
         <tr>
@@ -8,26 +25,26 @@
                     Warehouse: All
                 @endif
             </th>
-            <th colspan="5" style="text-align: center">
+            <th colspan="5">
                 Low Inventory
             </th>
-            <th colspan="3" style="text-align: right">
+            <th colspan="3">
                 Date: {{ date('Y-m-d H:m A') }}
             </th>
         </tr>
 
         <tr>
-            <th style="text-align: center">SL</th>
-            <th style="text-align: center">Product SKU</th>
-            <th style="text-align: center">Product Name</th>
-            <th style="text-align: center">Brand</th>
-            <th style="text-align: center">Color</th>
-            <th style="text-align: center">Size</th>
-            <th style="text-align: center">Warehouse</th>
-            <th style="text-align: center">Sale Price</th>
-            <th style="text-align: center">Cost Price</th>
-            <th style="text-align: center">Quantity</th>
-            <th style="text-align: center">Total</th>
+            <th>SL</th>
+            <th>Product SKU</th>
+            <th>Product Name</th>
+            <th>Brand</th>
+            <th>Color</th>
+            <th>Size</th>
+            <th>Warehouse</th>
+            <th>Sale Price</th>
+            <th>Cost Price</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
         </tr>
     </thead>
     @php
@@ -37,7 +54,7 @@
     <tbody>
         @foreach ($data['products'] as $item)
             <tr>
-                <td style="text-align: center">{{ $loop->iteration }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>{{ $item->product->sku }}</td>
                 <td>{{ $item->product->name }}</td>
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>

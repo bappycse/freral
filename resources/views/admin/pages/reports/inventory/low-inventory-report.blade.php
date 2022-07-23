@@ -84,7 +84,7 @@
                                     <th>Sale Price</th>
                                     <th>Cost Price</th>
                                     <th>Quantity</th>
-                                    <th>Total</th>
+                                    <th>Total Cost</th>
                                 </tr>
                             </thead>
                             <tbody>
