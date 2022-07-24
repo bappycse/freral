@@ -7,20 +7,20 @@ use Maatwebsite\Excel\Concerns\FromView;
 
 class LowInventoryExport implements FromView
 {
-    public function __construct($products)
+    public function __construct($data)
     {
-        $this->products = $products;
+        $this->data = $data;
     }
     public function view(): View{
         return view('admin.pages.reports.inventory.low-excel',[
-            'products' => $this->products
+            'data' => $this->data
         ]);
     }
 
     public function low_pdf(): View
     {
         return view('admin.pages.reports.inventory.low-pdf',[
-            'products' => $this->products
+            'data' => $this->data
         ]);
 
     }

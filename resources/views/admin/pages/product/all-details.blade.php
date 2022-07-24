@@ -1163,8 +1163,7 @@
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 {{ $item->price }}</td>
-                                                            <td class=""
-                                                                onClick="saleDetails({{ $item->id }})"
+                                                            <td class="" onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-right">
                                                                     {{ $item->order->grand_total }}</div>
@@ -1254,7 +1253,8 @@
                                                     @forelse ($data['return'] as $item)
                                                         <tr class="">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                            <td class="text-center"
+                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
                                                                 data-toggle="modal" data-target="#returnModalDetails">
                                                                 {{ $item->product_return->return_date }}</td>
                                                             <td class="text-center">
@@ -1266,14 +1266,16 @@
                                                                 } @endphp
 
                                                                 @if ($item->product_return->order_id)
-                                                                <a
-                                                                href="{{ route('admin.returns.show', $item->product_return->id) }}">
-                                                                ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
-                                                            </a>
+                                                                    <a
+                                                                        href="{{ route('admin.returns.show', $item->product_return->id) }}">
+                                                                        ORD-{{ date('Ymd', strtotime($item->product_return->return_date)) . '-' . $extrastr . $item->product_return->order_id }}
+                                                                    </a>
                                                                 @endif
                                                             </td>
-                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                data-toggle="modal" data-target="#returnModalDetails">{{ $item->warehouse->name }}</td>
+                                                            <td class="text-center"
+                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                data-toggle="modal" data-target="#returnModalDetails">
+                                                                {{ $item->warehouse->name }}</td>
                                                             <td class="text-center">
                                                                 <a href="#"
                                                                     onClick="customerView({{ $item->customer_id }})"
@@ -1283,11 +1285,15 @@
 
                                                                 </a>
                                                             </td>
-                                                            <td class="text-center" onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                data-toggle="modal" data-target="#returnModalDetails">{{ $item->quantity }}</td>
+                                                            <td class="text-center"
+                                                                onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                data-toggle="modal" data-target="#returnModalDetails">
+                                                                {{ $item->quantity }}</td>
                                                             <td class="text-center">
-                                                                <div class="text-right" onClick="returnProductDetails({{ $item->product_return->id }})"
-                                                                    data-toggle="modal" data-target="#returnModalDetails">{{ $item->price }}</div>
+                                                                <div class="text-right"
+                                                                    onClick="returnProductDetails({{ $item->product_return->id }})"
+                                                                    data-toggle="modal" data-target="#returnModalDetails">
+                                                                    {{ $item->price }}</div>
                                                             </td>
                                                             <td class="">
                                                                 <div class="text-right">{{ $item->total_amount }}
@@ -1469,7 +1475,8 @@
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center"
                                                                 onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
-                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                data-toggle="modal"
+                                                                data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->purchase_date }}</td>
                                                             <td class="text-center">
                                                                 @php
@@ -1485,16 +1492,19 @@
                                                             </td>
                                                             <td class="text-center"
                                                                 onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
-                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                data-toggle="modal"
+                                                                data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->quantity }}</td>
                                                             <td class="text-center"
                                                                 onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
-                                                                data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                data-toggle="modal"
+                                                                data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->purchase_cost }}</td>
                                                             <td>
                                                                 <div class="text-right"
                                                                     onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"
-                                                                    data-toggle="modal" data-target="#purchaseReturnModalDetails">
+                                                                    data-toggle="modal"
+                                                                    data-target="#purchaseReturnModalDetails">
                                                                     {{ $item->total_cost }}
                                                                 </div>
                                                             </td>
@@ -1566,8 +1576,10 @@
                                                 @forelse ($data['transfer'] as $item)
                                                     <tr class="" id="">
                                                         <td> {{ $loop->iteration }}</td>
-                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
-                                                data-toggle="modal" data-target="#transferModalDetails">{{ $item->transfer->date }}</td>
+                                                        <td class="text-center" class="text-center"
+                                                            onClick="transferDetails({{ $item->transfer->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item->transfer->date }}</td>
                                                         <td class="text-center">
                                                             @php
                                                                 $extrastr = $item->transfer->id;
@@ -1579,17 +1591,23 @@
                                                                 href="{{ route('admin.transfer.show', $item->transfer->id) }}">
                                                                 TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
-                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                        <td class="text-center" class="text-center"
+                                                            onClick="transferDetails({{ $item->transfer->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->transfer->warehouse->name }}
                                                         </td>
-                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
-                                                data-toggle="modal" data-target="#transferModalDetails">
+                                                        <td class="text-center" class="text-center"
+                                                            onClick="transferDetails({{ $item->transfer->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->transfer->toWarehouse->name }}</td>
-                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
-                                                data-toggle="modal" data-target="#transferModalDetails">{{ $item->unit_quantity }}</td>
-                                                        <td class="text-center" class="text-center" onClick="transferDetails({{ $item->transfer->id }})"
-                                                data-toggle="modal" data-target="#transferModalDetails">{{ $data['product']->cost_price }}
+                                                        <td class="text-center" class="text-center"
+                                                            onClick="transferDetails({{ $item->transfer->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $item->unit_quantity }}</td>
+                                                        <td class="text-center" class="text-center"
+                                                            onClick="transferDetails({{ $item->transfer->id }})"
+                                                            data-toggle="modal" data-target="#transferModalDetails">
+                                                            {{ $data['product']->cost_price }}
                                                         </td>
                                                         <td class="text-center">
                                                             <div class="text-right">
@@ -1766,7 +1784,7 @@
                                                     <tr role="row">
                                                         <th>SL</th>
                                                         <th> Date </th>
-                                                        <th> Reference No  </th>
+                                                        <th> Reference No </th>
                                                         <th> Warehouse </th>
                                                         <th> Ceated By </th>
                                                         <th> Note </th>
@@ -1776,8 +1794,8 @@
 
 
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
-                                                    <tr class="odd">
-                                                        @forelse ($data['quantity_adjustment'] as $item)
+                                                    @forelse ($data['quantity_adjustment'] as $item)
+                                                        <tr>
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td onClick="quantityAdjustmentDetails({{ $item->quantity_adjustment->id }})"
                                                                 data-toggle="modal" data-target="#quantityModalDetails"
@@ -1806,12 +1824,12 @@
                                                                 class="tip">
                                                                 {{ $item->product->name }}-({{ $item->quantity }})
                                                             </td>
-                                                        @empty
-                                                    <tr>
-                                                        <td>No Data found!!!</td>
-                                                    </tr>
+                                                        </tr>
+                                                    @empty
+                                                        <tr>
+                                                            <td>No Data found!!!</td>
+                                                        </tr>
                                                     @endforelse
-                                                    </tr>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -1880,16 +1898,16 @@
         </div>
         {{-- End Purcchase Details --}}
         {{-- Start Modal --}}
-        <div class="modal fade" id="purchaseReturnModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-            aria-hidden="true">
+        <div class="modal fade" id="purchaseReturnModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                            onclick="window.print();">
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
                             <i class="fa fa-print"></i> Print </button>
                         <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
                     </div>
@@ -1908,60 +1926,60 @@
             </div>
         </div>
         {{-- End Modal --}}
-        <div class="modal fade" id="returnModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
-                </div>
-                <div class="modal-body">
+        <div class="modal fade" id="returnModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
+                            <i class="fa fa-print"></i> Print </button>
+                        <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
+                    </div>
+                    <div class="modal-body">
 
-                    <span id="return_details_content"></span>
-
-
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="transferModalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
-                        <i class="fa fa-print"></i> Print </button>
-                    <h4 class="modal-title" id="myModalLabel">Transfer Details</h4>
-                </div>
-                <div class="modal-body">
-
-                    <span id="transfer_details_content"></span>
+                        <span id="return_details_content"></span>
 
 
-                    <script type="text/javascript">
-                        $(document).ready(function() {
-                            $('.tip').tooltip();
-                        });
-                    </script>
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+        <div class="modal fade" id="transferModalDetails" tabindex="-1" role="dialog"
+            aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
+                            <i class="fa fa-print"></i> Print </button>
+                        <h4 class="modal-title" id="myModalLabel">Transfer Details</h4>
+                    </div>
+                    <div class="modal-body">
+
+                        <span id="transfer_details_content"></span>
+
+
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script type="text/javascript">
             $(document).ready(function() {
                 $("#pdf").click(function(event) {
@@ -2131,26 +2149,26 @@
     // }
 
     function saleDetails(saletId) {
-            // console.log(saletId);
-            $.ajax({
-                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
-                    type: 'GET',
-                    data: {
-                        id: saletId
-                    },
+        // console.log(saletId);
+        $.ajax({
+                url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                type: 'GET',
+                data: {
+                    id: saletId
+                },
 
-                })
+            })
 
-                .done(function(data) {
+            .done(function(data) {
 
-                    $("#details_content").html(data.html);
-                    // console.log(data);
+                $("#details_content").html(data.html);
+                // console.log(data);
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    }
 
     function quotationDetails(id) {
         // console.log(saletId);
@@ -2217,68 +2235,70 @@
                 alert("server not responding....");
             })
     }
+
     function PurchaseReturnDetails(pReturntId) {
-                // console.log(pReturntId);
-                $.ajax({
-                        url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
-                        type: 'GET',
-                        data: {
-                            id: pReturntId
-                        },
+        // console.log(pReturntId);
+        $.ajax({
+                url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
+                type: 'GET',
+                data: {
+                    id: pReturntId
+                },
 
-                    })
+            })
 
-                    .done(function(data) {
+            .done(function(data) {
 
-                        $("#purchase_return_details_content").html(data.html);
-                        // console.log(data);
+                $("#purchase_return_details_content").html(data.html);
+                // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            };
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    };
 
-            function returnProductDetails(rProductId) {
-                // console.log(rProductId);
-                $.ajax({
-                        url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
-                        type: 'GET',
-                        data: {
-                            id: rProductId
-                        },
+    function returnProductDetails(rProductId) {
+        // console.log(rProductId);
+        $.ajax({
+                url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
+                type: 'GET',
+                data: {
+                    id: rProductId
+                },
 
-                    })
+            })
 
-                    .done(function(data) {
+            .done(function(data) {
 
-                        $("#return_details_content").html(data.html);
-                        // console.log(data);
+                $("#return_details_content").html(data.html);
+                // console.log(data);
 
-                    })
-                    .fail(function(jqXHR, ajaxOptions, thrownError) {
-                        alert("server not responding....");
-                    })
-            };
-            function transferDetails(transferId) {
-            // console.log(transferId);
-            $.ajax({
-                    url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
-                    type: 'GET',
-                    data: {
-                        id: transferId
-                    },
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    };
 
-                })
+    function transferDetails(transferId) {
+        // console.log(transferId);
+        $.ajax({
+                url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
+                type: 'GET',
+                data: {
+                    id: transferId
+                },
 
-                .done(function(data) {
+            })
 
-                    $("#transfer_details_content").html(data.html);
-                    // console.log(data);
+            .done(function(data) {
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        };
+                $("#transfer_details_content").html(data.html);
+                // console.log(data);
+
+            })
+            .fail(function(jqXHR, ajaxOptions, thrownError) {
+                alert("server not responding....");
+            })
+    };
 </script>

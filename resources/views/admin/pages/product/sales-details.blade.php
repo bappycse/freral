@@ -56,7 +56,8 @@
                             <img src="{{ @App::make('url')->to('/') . '/storage' . $data[0]->product->productImages[0]->image }}"
                                 alt="" style="width:300px; height:300px;">
                         @else
-                            <img src="{{ asset('admin/images') }}/female.png" alt="" style="width:300px; height:300px;">
+                            <img src="{{ asset('admin/images') }}/female.png" alt=""
+                                style="width:300px; height:300px;">
                         @endif
                     @else
                         <img src="" alt="No Images Found">
@@ -81,28 +82,27 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $i=1;
+                                    $i = 1;
                                 @endphp
                                 @forelse ($data as $item)
-                                @if ($i==1)
-                                    <tr>
-                                        <td>{{ $item->product_name }}</td>
-                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                                        <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}
-                                        </td>
-                                        <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}
-                                        </td>
-                                    </tr>
-                                    @php 
-                                        $i=2;
-                                    @endphp
-                                @endif
-                                    
+                                    @if ($i == 1)
+                                        <tr>
+                                            <td>{{ $item->product_name }}</td>
+                                            <td class="text-center">{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                            <td class="text-center">{{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                            </td>
+                                            <td class="text-center">{{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                                            </td>
+                                        </tr>
+                                        @php
+                                            $i = 2;
+                                        @endphp
+                                    @endif
+
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="4">Product Not Found!</th>
                                     </tr>
-
                                 @endforelse
 
                             </tbody>
@@ -148,48 +148,58 @@
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->created_at }}</td>
-                                        <td>{{ $item->id }}</td>
-                                        <td>{{ $item->order->warehouse->name }}</td>
-                                        <td>
+                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                        <td class="text-center">{{ $item->created_at }}</td>
+                                        <td class="text-center">
+                                            @if ($item->product_order_id)
+                                                @php
+                                                    $extrastr = $item->product_order_id;
+                                                    if (strlen($item->product_order_id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->product_order_id)));
+                                                    }
+                                                @endphp
+                                                ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->product_order_id }}
+                                            @endif
+                                        </td>
+                                        <td class="text-center">{{ $item->order->warehouse->name }}</td>
+                                        <td class="text-right">
                                             {{ $item->quantity }}
                                             @php
                                                 $quantity += $item->quantity;
                                             @endphp
                                         </td>
-                                        <td>
+                                        <td class="text-right">
                                             {{ $item->cost_price }}
                                             @php
                                                 $cost_price += $item->cost_price;
                                             @endphp
                                         </td>
 
-                                        <td>
+                                        <td class="text-right">
                                             {{ $item->unit_price }}
                                             @php
                                                 $unit_price += $item->unit_price;
                                             @endphp
                                         </td>
-                                        <td>
+                                        <td class="text-right">
                                             {{ $item->total_discount }}
                                             @php
                                                 $discount += $item->total_discount;
                                             @endphp
                                         </td>
-                                        <td>
+                                        <td class="text-right">
                                             @php
                                                 $total_cost_price = $item->quantity * $item->cost_price;
                                                 $grand_total_cost += $total_cost_price;
                                             @endphp
-                                            {{ $total_cost_price }}
+                                            {{ number_format($total_cost_price, 2) }}
                                         </td>
-                                        <td>
+                                        <td class="text-right">
                                             @php
                                                 $total_sale_price = ($item->unit_price - $item->total_discount) * $item->quantity;
                                                 $grand_total_sale += $total_sale_price;
                                             @endphp
-                                            {{ $total_sale_price }}
+                                            {{ number_format($total_sale_price, 2) }}
                                         </td>
 
                                     </tr>
@@ -202,12 +212,12 @@
                             <tfoot>
                                 <tr>
                                     <th class="text-center" colspan="4">TOTAL</th>
-                                    <th>{{ $quantity }}</th>
-                                    <th>{{ $cost_price }}</th>
-                                    <th>{{ $unit_price }}</th>
-                                    <th>{{ $discount }}</th>
-                                    <th>{{ $grand_total_cost }}</th>
-                                    <th>{{ $grand_total_sale }}</th>
+                                    <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ number_format($cost_price, 2) }}</th>
+                                    <th class="text-right">{{ number_format($unit_price, 2) }}</th>
+                                    <th class="text-right">{{ number_format($discount, 2) }}</th>
+                                    <th class="text-right">{{ number_format($grand_total_cost, 2) }}</th>
+                                    <th class="text-right">{{ number_format($grand_total_sale, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
