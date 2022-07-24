@@ -49,7 +49,10 @@ class Purchase extends Model
     {
         return $this->hasOne(PurchaseReturn::class);
     }
-
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'biller_id');
+    }
     public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
     {
         $result = substr($keyword, 0, 4);

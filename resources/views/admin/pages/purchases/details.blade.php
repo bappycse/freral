@@ -174,7 +174,7 @@
                                                     </td>
                                                     <td>{{ $item->product->brand->brand_name }}</td>
                                                     <td style="width: 120px; text-align:center; vertical-align:middle;">
-                                                        {{ $item->quantity_received }}
+                                                        {{ $item->quantity }}
                                                     </td>
                                                     <td style="text-align:right; width:120px; padding-right:10px;">
                                                         {{ $item->purchase_cost }} </td>
@@ -182,7 +182,7 @@
                                                         @php
                                                             $grand_total += $item->total_cost;
                                                         @endphp
-                                                        {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
+                                                        {{ number_format($item->quantity * $item->purchase_cost, 2) }}
                                                     </td>
                                                 </tr>
                                             @endif
