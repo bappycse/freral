@@ -1,4 +1,7 @@
-<table>
+<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
+<link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
+<table class="table table-bordered table-hover table-striped">
     <thead>
         <tr>
             <th>SL</th>
