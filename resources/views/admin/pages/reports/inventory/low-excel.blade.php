@@ -1,17 +1,8 @@
-<style>
-    table {
-        border-collapse: collapse;
-        border: 1px solid black;
-    }
 
-    thead {
-        border: 1px solid black;
-    }
-</style>
 <table>
     <thead>
         <tr>
-            <th colspan="3">
+            <th colspan="2">
                 @if ($data['warehouse'] != 'All')
                     Warehouse: {{ ucfirst($data['warehouse']->name) }}
                 @else
@@ -19,9 +10,9 @@
                 @endif
             </th>
             <th colspan="5" style="text-align: center">
-                Lower Inventory
+                Low Inventory
             </th>
-            <th colspan="3" style="text-align: right">
+            <th colspan="4" style="text-align: right">
                 Date: {{ date('Y-m-d H:m A') }}
             </th>
         </tr>
