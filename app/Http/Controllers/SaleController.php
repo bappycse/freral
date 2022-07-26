@@ -40,7 +40,7 @@ class SaleController extends Controller
 
         $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items','user', 'customer' => function ($query) {
+            ->with(['order_items', 'user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->get();
@@ -51,7 +51,7 @@ class SaleController extends Controller
     {
         $warehouses = Warehouse::all();
         $orders = ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items','user', 'customer' => function ($query) {
+            ->with(['order_items', 'user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->where('warehouse_id', $warehouse_id)
@@ -61,14 +61,14 @@ class SaleController extends Controller
 
     public function create()
     {
-    
+
         $billers = Auth::user();
         $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         $districts = District::orderBy('district_name', 'ASC')->get();
-        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes','districts'));
+        return view('admin.pages.sales.add', compact('billers', 'warehouses', 'customers', 'products', 'taxes', 'districts'));
     }
     // add sale by quotation  and quotation item table
     public function add_sale_by_quotation(Request $request, $id)
@@ -163,6 +163,7 @@ class SaleController extends Controller
             // return $products;
             $product_items = [];
             foreach ($products as $product) {
+
                 $product_item = [
                     'product_id' => $product['product_id'],
                     'warehouse_id' => intval($product['warehouse_id']),
@@ -250,33 +251,51 @@ class SaleController extends Controller
 
             ];
 
-
-            $created_order = ProductOrder::create($product_order);
-            $created_order->order_items()->createMany($product_items);
-
-            if ($request->paid > 0) {
-                $customer_payment = [
-                    'customer_id' => $request->customer_id,
-                    'sales_id' => $created_order->id,
-                    'amount' => $request->paid,
-                    'paid_by' => $request->payment_term,
-                    'note' => "This payment for Purchase $created_order->id",
-                    'date' => now(),
-                    'status' => 1,
-                ];
-                CustomerPayment::create($customer_payment);
-            }
-
+            $checkQty = 1;
+            $sku_list="";
             foreach ($product_items as $item) {
-                // return  $item['product_id'];
-                ProductPrice::where('product_id', $item['product_id'])
-                    ->where('warehouse_id', $item['warehouse_id'])
-                    ->decrement('quantity', $item['quantity']);
-            }
+                $result = ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])->first();
 
-            $request->session()->forget('cart_product_list');
-            $request->session()->forget('order_warehouse_customer');
-            return redirect()->route('admin.sales.index')->with('success', 'Product Sale Successfully!!!');
+                if ($item['quantity'] > $result->quantity) {
+                    $checkQty = 0;
+                    $sku_list.=$item['product_sku'];
+                    $sku_list.=",";
+                }
+            }
+            if ($checkQty == 1) {
+
+                $created_order = ProductOrder::create($product_order);
+                $created_order->order_items()->createMany($product_items);
+
+                if ($request->paid > 0) {
+                    $customer_payment = [
+                        'customer_id' => $request->customer_id,
+                        'sales_id' => $created_order->id,
+                        'amount' => $request->paid,
+                        'paid_by' => $request->payment_term,
+                        'note' => "This payment for Purchase $created_order->id",
+                        'date' => now(),
+                        'status' => 1,
+                    ];
+                    CustomerPayment::create($customer_payment);
+                }
+
+                foreach ($product_items as $item) {
+                    // return  $item['product_id'];
+                    ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->decrement('quantity', $item['quantity']);
+                }
+
+                $request->session()->forget('cart_product_list');
+                $request->session()->forget('order_warehouse_customer');
+                return redirect()->route('admin.sales.index')
+                    ->with('success', 'Product Sale Successfully!!!');
+            } else {
+               
+                return redirect()->back()->with('danger', "sku $sku_list Out of Stock recently!!!");
+            }
         } else {
             $request->session()->forget('cart_product_list');
             $request->session()->forget('order_warehouse_customer');
@@ -288,11 +307,11 @@ class SaleController extends Controller
     public function show($id)
     {
 
-        $order_detail = ProductOrder::with(['customer','user', 'order_items' => function ($query) {
+        $order_detail = ProductOrder::with(['customer', 'user', 'order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
         }, 'area', 'district', 'warehouse'])->findOrFail($id);
 
-        $sales_return = ProductReturn::with(['customer','user', 'warehouse', 'product_return_item' => function ($q) {
+        $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
@@ -308,10 +327,10 @@ class SaleController extends Controller
     {
         $result = ProductOrder::with(['order_items' => function ($query) {
             $query->orderBy('id', 'DESC');
-        },'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
+        }, 'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
 
 
-        $sales_return = ProductReturn::with(['customer','user', 'warehouse', 'product_return_item' => function ($q) {
+        $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');
             }]);
@@ -750,7 +769,7 @@ class SaleController extends Controller
 
                 'customer_type' => 'register',
 
-                'name' =>$customer_details ? $customer_details->name : $old_order_data->name,
+                'name' => $customer_details ? $customer_details->name : $old_order_data->name,
                 'phone' => $customer_details ? $customer_details->phone : $old_order_data->phone,
                 'email' => $customer_details ? $customer_details->email : $old_order_data->email,
                 'address' => $customer_details ? $customer_details->address : $old_order_data->address,
@@ -948,7 +967,7 @@ class SaleController extends Controller
 
         $data = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
-        },'order'])->where('product_id', $product_id)
+        }, 'order'])->where('product_id', $product_id)
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -1019,7 +1038,7 @@ class SaleController extends Controller
         // $request->session()->forget('product_order_data');
 
         $order_details = ProductOrder::with(['warehouse', 'customer', 'order_items'])
-        ->findOrFail($id);
+            ->findOrFail($id);
 
         foreach ($order_details->order_items as $item) {
 
