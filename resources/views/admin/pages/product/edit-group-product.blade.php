@@ -107,7 +107,7 @@
                                 value="{{ $product->slug }}" required>
                             <span id="slug_error"></span>
 
-                            <label for="product_size">Product Size </label>
+                            {{-- <label for="product_size">Product Size </label>
                             <select class="form-control" name="product_size_id" id="product_size">
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($sizes as $size)
@@ -116,9 +116,9 @@
                                     </option>
                                 @empty
                                 @endforelse
-                            </select>
-
-                            <label for="product_color">Product Color</label>
+                            </select> --}}
+                            
+                            {{--<label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
@@ -129,7 +129,7 @@
 
                                 @empty
                                 @endforelse
-                            </select>
+                            </select> --}}
 
                             <label for="top_selling">Top Selling</label>
                             <select class="form-control" name="top_selling" id="top_selling" required>
@@ -146,7 +146,10 @@
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
 
-                                <option value="" disabled> -----Select Category----- </option>
+                                @forelse ($product->categories as $item)
+                                    <option value="{{ $item->id }}" selected>{{ $item->name }}</option>
+                                @empty
+                                @endforelse
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -173,11 +176,11 @@
                             <span id="category_id_error"></span>
 
                             <div class="text-right">
-                                @forelse ($product->categories as $item)
+                                {{-- @forelse ($product->categories as $item)
                                     <span class="row_status label label-info">{{ $item->name }}</span>
                                 @empty
                                     <span class="row_status label label-danger">Category Not Found!</span>
-                                @endforelse
+                                @endforelse --}}
                             </div>
 
 
@@ -294,7 +297,7 @@
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->sku }}</td>
                                             <td>{{ ucfirst($item->productColor ? $item->productColor->name : '') }}</td>
-                                            <td>{{ ucfirst($item->productSize ? $item->productSize->name : '')}}</td>
+                                            <td>{{ ucfirst($item->productSize ? $item->productSize->name : '') }}</td>
                                             <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
                                         </tr>
 

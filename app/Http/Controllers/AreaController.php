@@ -18,18 +18,11 @@ class AreaController extends Controller
     }
     public function index(Request $request)
     {
-        $per_page = \Request::get('per_page') ?: 20;
-        $keyword = $request->keyword;
-        $district_id = $request->district_id;
-
-        $areas = Area::orderBy('id', 'DESC')
-            ->withFilters($request->keyword,$request->district_id)
-            ->paginate($per_page)
-            ->withPath('areas?keyword=' . $request->keyword);
+        $areas = Area::orderBy('id', 'DESC')->get();
 
         $districts = District::orderby('district_name', 'ASC')->get();
 
-        return view('admin.pages.settings.location.area.index', compact('areas', 'districts', 'per_page', 'keyword','district_id'));
+        return view('admin.pages.settings.location.area.index', compact('areas', 'districts'));
     }
 
     /**

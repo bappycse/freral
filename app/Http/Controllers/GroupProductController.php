@@ -118,7 +118,9 @@ class GroupProductController extends Controller
                         $category = [
                             'category_id' => $request->category_id[$key],
                         ];
-                        array_push($cc, $category);
+                        if (!in_array($category, $cc, true)) {
+                            array_push($cc, $category);
+                        }
                     }
                     $data['categories'] = $cc;
                 } else {
@@ -178,7 +180,7 @@ class GroupProductController extends Controller
                 $data = NULL;
         }
 
-        print_r($data['product_id']);
+        // print_r($data['product_id']);
 
         // return $sdata;
 

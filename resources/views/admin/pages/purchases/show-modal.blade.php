@@ -115,7 +115,7 @@
                                 <small> SKU: {{ $item->product->sku }} </small>
                             </td>
                             <td style="width: 120px; text-align:center; vertical-align:middle;">
-                                {{ $item->quantity_received }}
+                                {{ $item->quantity }}
                             </td>
                             <td style="text-align:right; width:120px; padding-right:10px;">
                                 {{ $item->purchase_cost }} </td>
@@ -123,7 +123,7 @@
                                 @php
                                     $grand_total += $item->total_cost;
                                 @endphp
-                                {{ number_format($item->quantity_received * $item->purchase_cost, 2) }}
+                                {{ number_format($item->quantity * $item->purchase_cost, 2) }}
                             </td>
                         </tr>
                     @endif
@@ -214,7 +214,7 @@
         <div class="col-xs-5 pull-right">
             <div class="well well-sm">
                 <p>
-                <p>Created by : {{ Auth::user()->name }} </p>
+                <p>Created by : {{ $result->user->name }} </p>
 
                 <p>Date: {{ $result->created_at }} </p>
             </div>

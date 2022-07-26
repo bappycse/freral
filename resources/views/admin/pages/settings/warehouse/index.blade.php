@@ -76,7 +76,7 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class="sorting_1">{{ $warehouse->name }}</td>
+                                        <td class="sorting_1">{{ ucfirst($warehouse->name) }}</td>
                                         <td class="">{{ $warehouse->type }}</td>
                                         <td class="">{{ $warehouse->phone }}</td>
                                         <td class="">{{ $warehouse->email }}</td>

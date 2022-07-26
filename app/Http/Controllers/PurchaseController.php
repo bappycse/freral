@@ -426,7 +426,7 @@ class PurchaseController extends Controller
                 ->increment('quantity', $item['quantity']);
 
             Product::where('id', $item['product_id'])
-            ->update(array('cost_price' => $item['price']));
+                ->update(array('cost_price' => $item['price']));
 
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
@@ -443,7 +443,7 @@ class PurchaseController extends Controller
         $request->session()->forget('update_purchase_warehouse_supplier');
 
         return redirect()->route('admin.purchase.index')
-        ->with('success', 'Purchase Update Successfully!!!');
+            ->with('success', 'Purchase Update Successfully!!!');
     }
 
     public function destroy($id)
@@ -824,11 +824,13 @@ class PurchaseController extends Controller
 
     public function generatePDF($id)
     {
-        $purchase_details = Purchase::with('purchase_items')->findOrFail($id);
+        $purchase_details = Purchase::with(['warehouse', 'user', 'purchase_items' => function ($query) {
+            $query->with('product');
+        }],)->findOrFail($id);
         view()->share('purchase_details', $purchase_details);
         $pdf = PDF::loadView('admin.pages.purchases.myPDF', $purchase_details);
 
-        return $pdf->download('order_detail.pdf');
+        return $pdf->download('Purchase.pdf');
     }
 
     public function paymnent_histroy(Request $request, $id)

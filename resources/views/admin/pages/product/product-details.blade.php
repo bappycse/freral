@@ -115,7 +115,7 @@
                         <tbody>
                             @forelse ($result->productPrices as $item)
                                 <tr>
-                                    <td>{{ $item->warehouse->name }}</td>
+                                    <td>{{ ucfirst($item->warehouse->name) }}</td>
                                     <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
                                     <td class="text-center"><strong>{{ $item->price }}</strong></td>
                                 </tr>

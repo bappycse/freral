@@ -1,4 +1,5 @@
-*, html {
+*,
+html {
     padding: 0;
     margin: 0;
     font-family: DejaVu Sans !important;
@@ -8,15 +9,21 @@ body {
     padding: 50px 15px;
     margin: 0;
     height: 100%;
-    background: #FFF !important;
+    background: #fff !important;
     line-height: 1.15 !important;
 }
 
-body:before, body:after {
+body:before,
+body:after {
     display: none !important;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: DejaVu Sans !important;
     margin: 10px 0 !important;
 }
@@ -47,10 +54,11 @@ h6 {
     line-height: 12px;
 }
 
-header, footer {
+header,
+footer {
     text-align: center;
     padding: 5px 25px !important;
-    background-color: #F9F9FF;
+    background-color: #f9f9ff;
     height: 20px;
     color: #000;
     position: fixed;
@@ -58,8 +66,12 @@ header, footer {
     right: 0;
     margin: 0;
 }
-header { top: 10px; }
-footer { bottom: 10px; }
+header {
+    top: 10px;
+}
+footer {
+    bottom: 10px;
+}
 
 .title {
     text-transform: uppercase !important;
@@ -78,9 +90,9 @@ footer { bottom: 10px; }
 }
 
 .order_barcodes {
-  /* uncomment line below to hide the barcodes */
-  /* display: none; */
-  margin-top: 10px;
+    /* uncomment line below to hide the barcodes */
+    /* display: none; */
+    margin-top: 10px;
 }
 
 .barcode .bcimg {
@@ -94,6 +106,20 @@ footer { bottom: 10px; }
 .page {
     page-break-after: always;
 }
+.lower_inventory_table {
+    padding: 0px !important;
+}
+.lower_inventory_table tbody {
+    padding: 0px !important;
+}
+.lower_inventory_table > tbody > tr:nth-child(odd) > td,
+.lower_inventory_table > tbody > tr:nth-child(odd) > th {
+    background-color: #f9f9f9;
+}
 
-@page { margin: 100px 25px; }
-.pagenum:before { content: counter(page); }
+@page {
+    margin: 100px 25px;
+}
+.pagenum:before {
+    content: counter(page);
+}

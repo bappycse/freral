@@ -144,8 +144,10 @@
 
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
-
-                                <option value="" disabled> -----Select Category----- </option>
+                                @forelse ($product->categories as $item)
+                                    <option value="{{ $item->id }}" selected>{{ $item->name }}</option>
+                                @empty
+                                @endforelse
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -172,11 +174,11 @@
                             <div class="error-msg" id="category_id_error"></div>
 
                             <div class="text-right">
-                                @forelse ($product->categories as $item)
+                                {{-- @forelse ($product->categories as $item)
                                     <span class="row_status label label-info">{{ $item->name }}</span>
                                 @empty
                                     <span class="row_status label label-danger">Category Not Found!</span>
-                                @endforelse
+                                @endforelse --}}
                             </div>
 
                             <label for="brand">Brand</label>
@@ -767,8 +769,8 @@
             });
             // Ajax content loading with "stepContent" event
             $("#smartwizard").on("stepContent", function(e, anchorObject, stepIndex, stepDirection) {
-                console.log("stepIndex " + stepIndex);
-                console.log("stepDirection " + stepDirection);
+                // console.log("stepIndex " + stepIndex);
+                // console.log("stepDirection " + stepDirection);
 
                 // good way to remove disabled class in btn-finish
                 if (stepIndex == 3) {
@@ -786,7 +788,7 @@
 
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-
+                // console.log(result);
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
@@ -797,7 +799,7 @@
                     },
                     success: function(res) {
                         // alert("successful post");
-                        JSON.stringify(console.log(res));
+                        // JSON.stringify(console.log(res));
                         /*$("#editPage").jqmHide();*/
                     }
                 });
