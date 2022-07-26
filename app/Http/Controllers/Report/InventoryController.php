@@ -167,7 +167,7 @@ class InventoryController extends Controller
                     $query->with('brand', 'productColor', 'productSize');
                 }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
         }
-        return Excel::download(new LowInventoryExport($data), 'Low-Inventory.xlsx');
+        return Excel::download(new LowInventoryExport($data), 'Low-Inventory.csv');
     }
 
     public function low_pdf($warehouse)
