@@ -45,7 +45,7 @@
                                 {{ $item->product->productSize ? $item->product->productSize->name : '' }}
                                 </td>
                             <td style="padding: 0px">{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                            <td style="text-align: right; padding: 0px">{{ $item->product->price }}</td>
+                            <td style="text-align: right; padding: 0px">{{ $item->price }}</td>
                             <td style="text-align: right; padding: 0px">{{ $item->product->cost_price }}</td>
                             <td style="text-align: right; padding: 0px">{{ $item->quantity }}</td>
                             <td style="text-align: right; padding: 0px">{{ $item->product->cost_price * $item->quantity }}</td>

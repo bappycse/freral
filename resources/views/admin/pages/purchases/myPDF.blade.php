@@ -16,25 +16,31 @@
                         </h2>
                         <p>Date:
                             {{ $purchase_details->purchase_date }}</p>
-                        <p>Status:
-                            @if ($purchase_details->order_status == 1)
-                                Pending
-                            @elseif($purchase_details->order_status == 2)
-                                Complete
-                            @else
-                                Cancel
-                            @endif
+                        <p>Purchase Status:
+                            @if ($purchase_details->status == 0)
+                            <span class="">{{ 'Returned' }}</span>
+                        @elseif($purchase_details->status == 1)
+                            <span class="">{{ 'Pending' }}</span>
+                        @elseif($purchase_details->status == 2)
+                            <span class="">
+                                {{ 'Partial Returned' }}</span>
+                        @elseif($purchase_details->status == 3)
+                            <span
+                                class="">{{ 'Received' }}</span>
+                        @else
+                        @endif
                         </p>
                         <p>Payment Status:
-                            @if ($purchase_details->order_status == 1)
-                                Pending
-                            @elseif($purchase_details->order_status == 2)
-                                Paid
-                            @elseif($purchase_details->order_status == 3)
-                                Partial
-                            @else
-                                Due
-                            @endif
+                            @if ($purchase_details->payment_status == 1)
+                            <span
+                                class="">{{ 'Paid' }}</span>
+                        @elseif($purchase_details->payment_status == 2)
+                            <span
+                                class="">{{ 'Partial' }}</span>
+                        @else
+                            <span
+                                class="">{{ 'Due' }}</span>
+                        @endif
                         </p>
                         </p>
                     </div>
@@ -151,7 +157,7 @@
                 <div class="well well-sm">
                     <p class="bold">Note:</p>
 
-                    <div>{{ $purchase_details->note }}</div>
+                    <div>{!! $purchase_details->note !!}</div>
                 </div>
 
             </div>
