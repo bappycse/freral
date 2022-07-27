@@ -65,8 +65,8 @@
                     <span id="ar_modal">
                         <select class="form-control" name="edit_area_id">
                             <option
-                                value="{{ $customer->customer_address ? $customer->customer_address->area_id : '' }}">
-                                {{ $customer->customer_address ? $customer->customer_address->area->name : '' }}
+                                value="{{ $customer->customer_address->area_id ? $customer->customer_address->area_id : '' }}">
+                                {{ $customer->customer_address->area ? $customer->customer_address->area->name : '' }}
                             </option>
                         </select>
                     </span>

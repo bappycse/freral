@@ -1703,7 +1703,7 @@
                                                                 onClick="quotationDetails({{ $item->quotation->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#quatationModalDetails">
-                                                                {{ ucfirst($item->quotation->customer->name) }}</td>
+                                                                {{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}</td>
                                                             <td class="text-center"
                                                                 onClick="quotationDetails({{ $item->quotation->id }})"
                                                                 data-toggle="modal"

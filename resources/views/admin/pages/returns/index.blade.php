@@ -114,11 +114,11 @@
                                                     <td class=""
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
-                                                        {{ ucfirst($return->customer->name) }}</td>
+                                                        {{ ucfirst($return->customer ? $return->customer->name : '') }}</td>
                                                     <td class=""
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
-                                                        {{ ucfirst($return->warehouse->name) }}</td>
+                                                        {{ ucfirst($return->warehouse ? $return->warehouse->name : '') }}</td>
                                                     <td class=""
                                                         onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
