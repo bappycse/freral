@@ -293,14 +293,13 @@ class SaleController extends Controller
                 return redirect()->route('admin.sales.index')
                     ->with('success', 'Product Sale Successfully!!!');
             } else {
-               
-                return redirect()->route('admin.sales.add')->with("success", "sku $sku_list Out of Stock recently!!!");
+                return redirect()->route('admin.sales.add')->with("warning", "sku $sku_list Out of Stock recently!!!");
             }
         } else {
             $request->session()->forget('cart_product_list');
             $request->session()->forget('order_warehouse_customer');
 
-            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
+            return redirect()->back()->with('warning', 'Plese add minimum one items !!!');
         }
     }
 
