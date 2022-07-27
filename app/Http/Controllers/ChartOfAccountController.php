@@ -111,6 +111,6 @@ class ChartOfAccountController extends Controller
     public function destroy($id)
     {
         ChartItem::findOrFail($id)->delete();
-        return redirect(route('admin.chart_acounts.index'))->with('danger', 'Data deleted Successfully');
+        return redirect(route('admin.chart_acounts.index'))->with('error', 'Data deleted Successfully');
     }
 }
