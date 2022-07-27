@@ -27,9 +27,24 @@
                             <p> <strong>{{ $result->name }}</strong> </p>
                             <p> <strong>{{ $result->email }}</strong> </p>
                             <p> <strong>{{ $result->phone }}</strong> </p>
-                            <p> <strong>{{ $result->customer_address ? $result->customer_address->address : '' }}</strong> </p>
-                            <p><strong>{{ $result->customer_address->district  ? $result->customer_address->district->district_name : '' }}</strong> </p>
-                            <p><strong>{{ $result->customer_address->area  ? $result->customer_address->area->name : '' }}</strong> </p>
+                            <p> <strong>{{ $result->customer_address ? $result->customer_address->address : '' }}</strong>
+                            </p>
+                            <p>
+                                <strong>
+                                    @if ($result->customer_address)
+                                        {{ $result->customer_address->district ? $result->customer_address->district->district_name : '' }}
+                                        @else
+                                    @endif
+                                </strong>
+                            </p>
+                            <p>
+                                <strong>
+                                    @if ($result->customer_address)
+                                        {{ $result->customer_address->area ? $result->customer_address->area->name : '' }}
+                                        @else
+                                    @endif
+                                </strong>
+                            </p>
                             </tr>
                         </div>
                     </div>
