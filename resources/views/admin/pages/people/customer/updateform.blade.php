@@ -64,10 +64,15 @@
                     <label for="state">Area</label>
                     <span id="ar_modal">
                         <select class="form-control" name="edit_area_id">
-                            <option
-                                value="{{ $customer->customer_address->area_id ? $customer->customer_address->area_id : '' }}">
-                                {{ $customer->customer_address->area ? $customer->customer_address->area->name : '' }}
-                            </option>
+                            @if ($customer->customer_address)
+                                <option value="{{ $customer->customer_address->area_id }}">
+                                    {{ $customer->customer_address->area->name }}
+                                </option>
+                            @else
+                                <option value="">
+                                </option>
+                            @endif
+
                         </select>
                     </span>
                     <span id="area_modal"></span>
