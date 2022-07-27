@@ -28,8 +28,8 @@
                             <p> <strong>{{ $result->email }}</strong> </p>
                             <p> <strong>{{ $result->phone }}</strong> </p>
                             <p> <strong>{{ $result->customer_address ? $result->customer_address->address : '' }}</strong> </p>
-                            <p><strong>{{ $result->customer_address  ? $result->customer_address->district->district_name : '' }}</strong> </p>
-                            <p><strong>{{ $result->customer_address  ? $result->customer_address->area->name : '' }}</strong> </p>
+                            <p><strong>{{ $result->customer_address->district  ? $result->customer_address->district->district_name : '' }}</strong> </p>
+                            <p><strong>{{ $result->customer_address->area  ? $result->customer_address->area->name : '' }}</strong> </p>
                             </tr>
                         </div>
                     </div>
