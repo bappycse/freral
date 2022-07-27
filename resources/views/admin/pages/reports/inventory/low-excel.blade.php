@@ -13,7 +13,7 @@
         <tr>
             <th colspan="3">
                 @if ($data['warehouse'] != 'All')
-                    Warehouse: {{ ucfirst($data['warehouse']->name) }}
+                    Warehouse: {{ $data['warehouse']->name }}
                 @else
                     Warehouse: All
                 @endif
@@ -52,7 +52,7 @@
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
                 <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
                 <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                <td>{{ ucfirst($item->warehouse->name) }}</td>
+                <td>{{ $item->warehouse->name}}</td>
                 <td style="text-align: right">{{ $item->product->price }}</td>
                 <td style="text-align: right">{{ $item->product->cost_price }}</td>
                 <td style="text-align: right">{{ $item->quantity }}</td>

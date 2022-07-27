@@ -1,7 +1,3 @@
-<link href="{{ asset('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
-<link href="{{ asset('admin/styles/style.css') }}" rel="stylesheet">
-<link href="{{ asset('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
-
 <div class="row">
     <div class="col-lg-12">
         <div class="table-responsive">
