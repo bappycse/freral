@@ -263,6 +263,7 @@ class SaleController extends Controller
                     $sku_list.=",";
                 }
             }
+
             if ($checkQty == 1) {
 
                 $created_order = ProductOrder::create($product_order);
