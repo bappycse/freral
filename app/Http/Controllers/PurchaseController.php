@@ -246,7 +246,7 @@ class PurchaseController extends Controller
             $request->session()->forget('cart_purchase_list');
             $request->session()->forget('purchase_warehouse_supplier');
 
-            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
+            return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
     }
 
