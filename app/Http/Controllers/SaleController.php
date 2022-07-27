@@ -61,7 +61,6 @@ class SaleController extends Controller
 
     public function create()
     {
-
         $billers = Auth::user();
         $warehouses = Warehouse::all();
         $customers = Customer::orderBy('name', 'ASC')->get();
@@ -295,7 +294,7 @@ class SaleController extends Controller
                     ->with('success', 'Product Sale Successfully!!!');
             } else {
                
-                return redirect()->route('admin.sales.add')->with("danger", "sku $sku_list Out of Stock recently!!!");
+                return redirect()->route('admin.sales.add')->with("success", "sku $sku_list Out of Stock recently!!!");
             }
         } else {
             $request->session()->forget('cart_product_list');
