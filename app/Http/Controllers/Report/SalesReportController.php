@@ -101,7 +101,7 @@ class SalesReportController extends Controller
                 $request->order_status
             )
             ->get();
-            $request->session()->put('sale_data',  $data);
+        $request->session()->put('sale_data',  $data);
 
         return view('admin.pages.reports.sales.report-by-date', compact('data', 'warehouse'));
     }
@@ -110,7 +110,9 @@ class SalesReportController extends Controller
     {
         $data = $request->session()->get('sale_data');
 
-        return Excel::download(new SalesExport($data), 'Sale Report.xlsx');
+        $exl = Excel::download(new SalesExport($data), 'Sale Report.csv');
+        ob_end_clean();
+        return $exl;
     }
 
     public function pdf(Request $request)
@@ -140,7 +142,7 @@ class SalesReportController extends Controller
     public function getItemReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items','warehouse')
+        $data = ProductOrder::with('order_items', 'warehouse')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -148,7 +150,7 @@ class SalesReportController extends Controller
                 $request->order_status,
             )
             ->get();
-            $request->session()->put('sales_item_data',  $data);
+        $request->session()->put('sales_item_data',  $data);
         return view('admin.pages.reports.sales.report-by-item', compact('data', 'warehouse'));
     }
 
@@ -156,7 +158,9 @@ class SalesReportController extends Controller
     {
         $data = $request->session()->get('sales_item_data');
 
-        return Excel::download(new SalesItemExport($data), 'SalesItem Report.xlsx');
+        $exl = Excel::download(new SalesItemExport($data), 'Sales-Item Report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 
     public function itemPdf(Request $request)

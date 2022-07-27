@@ -1,27 +1,18 @@
-<style>
-    table {
-        border-collapse: collapse;
-        border: 1px solid black;
-    }
 
-    thead {
-        border: 1px solid black;
-    }
-</style>
 <table>
     <thead>
         <tr>
-            <th colspan="3">
+            <th colspan="2">
                 @if ($data['warehouse'] != 'All')
-                    Warehouse: {{ ucfirst($data['warehouse']->name) }}
+                    Warehouse: {{ $data['warehouse']->name }}
                 @else
                     Warehouse: All
                 @endif
             </th>
             <th colspan="5" style="text-align: center">
-                Lower Inventory
+                Low Inventory
             </th>
-            <th colspan="3" style="text-align: right">
+            <th colspan="4" style="text-align: right">
                 Date: {{ date('Y-m-d H:m A') }}
             </th>
         </tr>
@@ -52,7 +43,7 @@
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
                 <td>{{ $item->product->productColor ? $item->product->productColor->name : '' }}</td>
                 <td>{{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                <td>{{ ucfirst($item->warehouse->name) }}</td>
+                <td>{{ $item->warehouse->name}}</td>
                 <td style="text-align: right">{{ $item->product->price }}</td>
                 <td style="text-align: right">{{ $item->product->cost_price }}</td>
                 <td style="text-align: right">{{ $item->quantity }}</td>

@@ -116,6 +116,16 @@ footer {
 .lower_inventory_table > tbody > tr:nth-child(odd) > th {
     background-color: #f9f9f9;
 }
+.inventory_summary_table {
+    padding: 0px !important;
+}
+.inventory_summary_table tbody {
+    padding: 0px !important;
+}
+.inventory_summary_table > tbody > tr:nth-child(odd) > td,
+.inventory_summary_table > tbody > tr:nth-child(odd) > th {
+    background-color: #f9f9f9;
+}
 
 @page {
     margin: 100px 25px;

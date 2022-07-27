@@ -93,7 +93,9 @@ class InventoryController extends Controller
                     $query->with('brand', 'productColor', 'productSize');
                 }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
         }
-        return Excel::download(new InventoryExport($data), 'Inventory.xlsx');
+        $exl = Excel::download(new InventoryExport($data), 'Inventory.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 
     public function pdf($warehouse)
@@ -167,7 +169,13 @@ class InventoryController extends Controller
                     $query->with('brand', 'productColor', 'productSize');
                 }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
         }
-        return Excel::download(new LowInventoryExport($data), 'Low-Inventory.xlsx');
+<<<<<<< HEAD
+        $exl = Excel::download(new LowInventoryExport($data), 'Low-Inventory.xlsx');
+        ob_end_clean();
+        return $exl;
+=======
+        return Excel::download(new LowInventoryExport($data), 'low_inventory.xlsx');
+>>>>>>> 6a093f592fbdd9f278a9980be6ee0c77edb5b8b4
     }
 
     public function low_pdf($warehouse)

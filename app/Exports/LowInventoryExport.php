@@ -11,7 +11,8 @@ class LowInventoryExport implements FromView
     {
         $this->data = $data;
     }
-    public function view(): View{
+    public function view(): View
+    {
         return view('admin.pages.reports.inventory.low-excel',[
             'data' => $this->data
         ]);
