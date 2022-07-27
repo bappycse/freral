@@ -201,6 +201,12 @@ class PurchaseController extends Controller
             $created_purchase = Purchase::create($product_purchase);
             $created_purchase->purchase_items()->createMany($purchase_items);
 
+            $extrastr = $created_purchase->id;
+            if (strlen($created_purchase->id) < 6) {
+                $extrastr = substr('000000', 0, floor(6 - strlen($created_purchase->id)));
+            }
+            $prsId = 'PRS-' . date('Ymd', strtotime($request->purchase_date)) . '-' . $extrastr . $created_purchase->id;
+
             if ($request->paid > 0) {
                 $supplier_payment = [
                     'supplier_id' => $request->supplier_id,
@@ -208,7 +214,7 @@ class PurchaseController extends Controller
                     'amount' => $request->paid,
                     'paid_by' => $request->payment_gateway,
                     'mobile_banking' => $request->transaction_id,
-                    'note' => "This payment on created Purchase $created_purchase->id",
+                    'note' => "This payment on Purchase <strong> $prsId </strong>",
                     'date' => now(),
                     'status' => 1,
                 ];

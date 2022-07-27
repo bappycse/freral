@@ -172,7 +172,7 @@
                                                     <div class="form-group">
                                                         <label for="start_date">Start Date</label>
                                                         <input type="date" name="start_date" id="start_date"
-                                                            class="form-control validate" value="{{ date('Y-m-d') }}"
+                                                            class="form-control validate" value=""
                                                             required>
                                                     </div>
                                                 </div>
@@ -180,7 +180,7 @@
                                                     <div class="form-group">
                                                         <label for="end_date">End Date</label>
                                                         <input type="date" name="end_date" id="end_date"
-                                                            class="form-control validate" value="">
+                                                            class="form-control validate" value="{{ date('Y-m-d') }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
