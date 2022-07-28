@@ -68,7 +68,7 @@
     <div class="clearfix"></div>
     <div class="row">
         <div class="col-xs-3">
-            <p>Prepared by: {{ ucfirst($result->user->name) }}</p>
+            <p>Prepared by: {{  $result->user : ucfirst($result->user->name)  : ''}}</p>
             <p style="height:80px;"> </p>
             <hr>
             <p>Stamp & Signature</p>
