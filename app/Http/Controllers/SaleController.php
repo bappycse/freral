@@ -954,7 +954,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     {
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->findOrFail($id);
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
 
