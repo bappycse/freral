@@ -1,38 +1,37 @@
 <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
 <link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
 <div id="wrap">
-        <div class="text-center" style="margin-bottom:20px;">
-            <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-            alt="{{ $result->warehouse->name }}">
-        </div>
+    <div class="text-center" style="margin-bottom:20px;">
+        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" alt="{{ $result->warehouse->name }}">
+    </div>
     <div class="table-responsive">
         <table class="table table-bordered">
 
             <tbody>
-            <tr>
-                <td width="30%">Date</td>
-                <td width="70%">{{ $result->order_date }}</td>
-            </tr>
-            {{-- <tr>
+                <tr>
+                    <td width="30%">Date</td>
+                    <td width="70%">{{ $result->order_date }}</td>
+                </tr>
+                {{-- <tr>
                 <td>Delivery Reference No</td>
                 <td>{{ $result->reference_no }}</td>
             </tr> --}}
-            <tr>
-                <td>Sale Reference No</td>
-                <td>{{ $result->reference_no }}</td>
-            </tr>
-            <tr>
-                <td>Customer</td>
-                <td>{{ $result->name }}</td>
-            </tr>
-            <tr>
-                <td>Address</td>
-                <td>{{ $result->address }}  Tell:{{ $result->phone }} Email:{{ $result->email }} </td>
-            </tr>
-            <tr>
-                <td>Status</td>
-                <td>{{ $result->status }}</td>
-            </tr>
+                <tr>
+                    <td>Sale Reference No</td>
+                    <td>{{ $result->reference_no }}</td>
+                </tr>
+                <tr>
+                    <td>Customer</td>
+                    <td>{{ $result->name }}</td>
+                </tr>
+                <tr>
+                    <td>Address</td>
+                    <td>{{ $result->address }} Tell:{{ $result->phone }} Email:{{ $result->email }} </td>
+                </tr>
+                <tr>
+                    <td>Status</td>
+                    <td>{{ $result->status }}</td>
+                </tr>
                 {{-- <tr>
                     <td></td>
                     <td></td>
@@ -55,11 +54,11 @@
 
             <tbody>
                 @foreach ($result->order_items as $item)
-                <tr>
-                    <td style="text-align:center; width:40px; vertical-align:middle;">   {{ $loop->iteration }}</td>
-                    <td style="vertical-align:middle;">{{ $item->product_name }}</td>
-                    <td style="width: 150px; text-align:center; vertical-align:middle;">{{ $item->quantity }}</td>
-                </tr>
+                    <tr>
+                        <td style="text-align:center; width:40px; vertical-align:middle;"> {{ $loop->iteration }}</td>
+                        <td style="vertical-align:middle;">{{ $item->product_name }}</td>
+                        <td style="width: 150px; text-align:center; vertical-align:middle;">{{ $item->quantity }}</td>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
@@ -68,13 +67,17 @@
     <div class="clearfix"></div>
     <div class="row">
         <div class="col-xs-3">
-            <p>Prepared by: {{ ucfirst($result->user->name) }}</p>
+            <p>Prepared by: {{ $result->user ? ucfirst($result->user->name) : '' }}</p>
             <p style="height:80px;"> </p>
             <hr>
             <p>Stamp & Signature</p>
         </div>
         <div class="col-xs-3">
-            <p>Delivered by: {{ ucfirst($result->product_delivery->user->name) }}</p>
+            <p>Delivered by:
+                @if ($result->product_delivery)
+                {{ $result->product_delivery->user ? ucfirst($result->product_delivery->user->name) : '' }}
+                @endif
+            </p>
             <p style="height:80px;">&nbsp;</p>
             <hr>
             <p>Stamp & Signature</p>
