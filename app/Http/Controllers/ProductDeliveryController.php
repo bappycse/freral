@@ -155,9 +155,10 @@ class ProductDeliveryController extends Controller
         ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status));
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
-    
-    public function generatePDF(Request $request, $id){
-        
+
+    public function generatePDF(Request $request, $id)
+    {
+
         $result = ProductOrder::with([
             'customer' => function ($query) {
                 $query->with('customer_address');
@@ -169,8 +170,6 @@ class ProductDeliveryController extends Controller
 
         view()->share('result', $result);
         $pdf = PDF::loadView('admin.pages.delivery.myPDF', $result);
-
-        return $pdf->download('Delivery.pdf');
+        return $pdf->download('Delivery_DO' . $result->order_date.'.pdf');
     }
-
 }
