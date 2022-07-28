@@ -13,6 +13,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('delivery.details');
     Route::post('status/{id}', [ProductDeliveryController::class, 'status'])
     ->name('delivery.status');
+    Route::get('generate-pdf/{id}', [ProductDeliveryController::class, 'generatePDF'])
+    ->name('delivery.generatePDF');
 
     Route::resource('delivery_man', DeliveryManController::class);
     Route::get('profile', [DeliveryManController::class, 'profile'])

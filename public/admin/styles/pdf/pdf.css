@@ -76,7 +76,9 @@ footer {
 .title {
     text-transform: uppercase !important;
 }
-
+.container{
+    width: 96% !important;
+}
 .table th {
     background-color: #eee !important;
     text-align: center;

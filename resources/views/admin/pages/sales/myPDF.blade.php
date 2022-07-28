@@ -1,37 +1,38 @@
 <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
 <link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
-<div id="wrap">
+<div class="container">
     <div class="row">
         <div class="col-lg-12">
-                <div class="text-center" style="margin-bottom:20px;">
-                    <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
+            <div class="text-center" style="margin-bottom:20px;">
+                <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
                     alt="{{ $order_detail->warehouse->name }}">
-                </div>
+            </div>
             <div class="clearfix"></div>
             <div class="padding10">
-                   
                 <div class="col-xs-5">
-                    To: 
+                    To:
                     <h2 class="">{{ ucfirst($order_detail->name) }}</h2>
-                    @if($order_detail->area)
-                    {{ $order_detail->area->name }}
+                    @if ($order_detail->area)
+                        {{ $order_detail->area->name }}
                     @endif
                     <br>
-                    @if($order_detail->district)
-                    {{ $order_detail->district->district_name }}
+                    @if ($order_detail->district)
+                        {{ $order_detail->district->district_name }}
                     @endif
                     <br>
-                    @if ($order_detail->country) {{ $order_detail->country->name }} @endif<p></p>Tel: {{ $order_detail->phone }}<br>Email:
+                    @if ($order_detail->country)
+                        {{ $order_detail->country->name }}
+                    @endif
+                    <p></p>Tel: {{ $order_detail->phone }}<br>Email:
                     {{ $order_detail->email }}
                 </div>
 
                 <div class="col-xs-5">
-                    From: 
-                    <h2 class="">{{ Auth::user()->name }}</h2>
-                    New DOHS Mohakhali<br>Dhaka Dhaka <br>
-                    <p></p>Tel: 01800000000 <br>
-                    Email: {{ Auth::user()->email }}
+                    From:
+                    <h2 class="">{{ $order_detail->user->name }}</h2>
+                    {{ $order_detail->user->address }} <br>
+                    <p></p>Tel: {{ $order_detail->user->phone }} <br>
+                    Email: {{ $order_detail->user->email }}
                     <div class="clearfix"></div>
                 </div>
 
@@ -40,30 +41,56 @@
             <div class="padding10">
                 <div class="col-xs-5">
                     @if ($order_detail->warehouse)
-                            <div class="col-xs-10">
-                                <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
-                                {!! $order_detail->warehouse->address !!}
-                                <br>
-                            </div>
-                        @endif
+                        <div class="col-xs-10">
+                            <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
+                            {!! $order_detail->warehouse->address !!}
+                            <br>
+                        </div>
+                    @endif
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-5">
                     <div class="bold">
                         <h2 class="">Reference:{{ $order_detail->reference_no }}</h2>
 
-                        <p style="font-weight:bold;">Date: {{ $order_detail->created_at }}</p>
+                        <p style="font-weight:bold;">Date: {{ $order_detail->order_date }}</p>
 
-                        <p style="font-weight:bold;">Sale Status: {{ $order_detail->sale_status }}</p>
+                        <p style="font-weight:bold;">Sale Status:
+                            @if ($order_detail->order_status == 0)
+                                <span>{{ 'Canceled' }}</span>
+                            @elseif ($order_detail->order_status == 1)
+                                <span>{{ 'Pending' }}</span>
+                            @elseif ($order_detail->order_status == 2)
+                                <span>{{ 'Confirm' }}</span>
+                            @elseif ($order_detail->order_status == 3)
+                                <span>{{ 'Hold' }}</span>
+                            @elseif ($order_detail->order_status == 4)
+                                <span>{{ 'Shipped' }}</span>
+                            @elseif ($order_detail->order_status == 5)
+                                <span>{{ 'Delivered' }}</span>
+                            @elseif ($order_detail->order_status == 6)
+                                <span>{{ 'Partial-Delivered' }}</span>
+                            @endif
+                        </p>
 
-                        <p style="font-weight:bold;">Payment Status : {{ $order_detail->payment_status }}</p>
+                        <p style="font-weight:bold;">Payment Status :
+                            @if ($order_detail->payment_status == 2)
+                                <span>{{ 'Partial' }}</span>
+                            @elseif($order_detail->payment_status == 0)
+                                <span>{{ 'Due' }}</span>
+                            @elseif($order_detail->payment_status == 1)
+                                <span>{{ 'Paid' }}</span>
+                            @endif
+                        </p>
                         <div class="order_barcodes barcode">
                             @php
-                            $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-                        @endphp
+                                $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                            @endphp
 
-                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id, $generator::TYPE_CODE_128) !!}
-                        {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
+                            {!! $generator->getBarcode(
+                                'ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id,
+                                $generator::TYPE_CODE_128, 1, 50) !!}
+                            {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
                         </div>
                     </div>
                     <div class="clearfix"></div>
@@ -72,147 +99,148 @@
 
             <div class="clearfix"></div>
             <div class="col-xs-12" style="margin-top: 15px;">
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover table-striped print-table order-table">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped print-table order-table">
 
-                    <thead>
-
-                        <tr>
-                            <th>No.</th>
-                            <th>Name</th>
-                            <th>Quantity</th>
-                            {{-- <th style="text-align:center; vertical-align:middle;">Serial No</th> --}}
-                            <th style="padding-right:20px;">Unit Price</th>
-                            <th>Subtotal</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-                        @php
-                            $grand_total = null;
-                        @endphp
-                        @foreach ($order_detail->order_items as $details)
+                        <thead>
 
                             <tr>
-                                <td style="text-align:center; width:40px; vertical-align:middle;">
-                                    {{ $loop->iteration }}</td>
-                                <td style="vertical-align:middle;">
-                                    {{ $details->product->name }}
-                                    <br>
-                                    <small> SKU: {{ $details->product->sku }} </small>
+                                <th>No.</th>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                {{-- <th style="text-align:center; vertical-align:middle;">Serial No</th> --}}
+                                <th>Unit Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+                            @php
+                                $grand_total = null;
+                            @endphp
+                            @foreach ($order_detail->order_items as $details)
+                                <tr>
+                                    <td style="text-align:center; vertical-align:middle;">
+                                        {{ $loop->iteration }}</td>
+                                    <td style="vertical-align:middle;">
+                                        {{ $details->product->name }}
+                                        <br>
+                                        <small> SKU: {{ $details->product->sku }} </small>
+                                    </td>
+                                    <td style="text-align:center; vertical-align:middle;">
+                                        {{ $details->quantity }}</td>
+                                    {{-- <td>{{ $details->serial_no }}</td> --}}
+                                    <td style="text-align:right;padding-right:10px;">
+                                        {{ $details->unit_price }} </td>
+                                    <td style="">
+                                        @php
+                                            $sub_total = $details->quantity * $details->unit_price;
+                                            $grand_total += $sub_total;
+                                        @endphp
+                                        {{ $sub_total }}
+                                    </td>
+                                </tr>
+                            @endforeach
+
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" style="text-align:right;">Total (BDT)
                                 </td>
-                                <td style="width: 100px; text-align:center; vertical-align:middle;">
-                                    {{ $details->quantity }}</td>
-                                {{-- <td>{{ $details->serial_no }}</td> --}}
-                                <td style="text-align:right; width:120px; padding-right:10px;">
-                                    {{ $details->unit_price }} </td>
-                                <td style="width:120px;">
+                                <td>{{ $grand_total }}</td>
+                            </tr>
+
+
+                            <tr>
+                                <td colspan="4" style="text-align:right;">Order Discount (BDT)</td>
+                                <td style="text-align:right;">
+                                    <small>({{ $order_detail->order_items[0]->discount }})
+                                    </small>
                                     @php
-                                        $sub_total = $details->quantity * $details->unit_price;
-                                        $grand_total += $sub_total;
+                                        $discount = $order_detail->order_items[0]->discount;
                                     @endphp
-                                    {{ $sub_total }}
+                                    {{ $discount }}
                                 </td>
                             </tr>
-                        @endforeach
+                            <tr>
+                                <td colspan="4" style="text-align:right;">Order Tax (BDT)</td>
+                                <td style="text-align:right;">
+                                    @php
+                                        $tax = $order_detail->order_items[0]->item_tax;
+                                    @endphp
+                                    {{ $tax }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="text-align:right;">Shipping (BDT)</td>
+                                <td style="text-align:right;">
+                                    @php
+                                        $shipping = $order_detail->shipping_value;
+                                    @endphp
+                                    {{ $shipping }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="font-weight:bold; text-align:right;">Total Amount (BDT)
+                                </td>
+                                <td style="font-weight:bold;">
+                                    @php
+                                        $total = $grand_total + $shipping + $tax - $discount;
+                                    @endphp
+                                    {{ $total }}
 
-                    </tbody>
-                    <tfoot>
-                        <tr>
-                            <td colspan="4" style="text-align:right;">Total (BDT)
-                            </td>
-                            <td>{{ $grand_total }}</td>
-                        </tr>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="font-weight:bold; text-align:right;">Paid (BDT)
+                                </td>
+                                <td style="font-weight:bold;">
+                                    @php
+                                        $paid = $order_detail->paid;
+                                    @endphp
+                                    {{ $paid }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="font-weight:bold; text-align:right;">Balance (BDT)
+                                </td>
+                                <td style="font-weight:bold;">{{ $total - $paid }}</td>
+                            </tr>
 
-
-                        <tr>
-                            <td colspan="4" style="text-align:right;">Order Discount (BDT)</td>
-                            <td style="text-align:right;">
-                                <small>({{ $order_detail->order_items[0]->discount }})
-                                </small>
-                                @php
-                                    $discount = $order_detail->order_items[0]->discount;
-                                @endphp
-                                {{ $discount }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="4" style="text-align:right;">Order Tax (BDT)</td>
-                            <td style="text-align:right;">
-                                @php
-                                    $tax = $order_detail->order_items[0]->item_tax;
-                                @endphp
-                                {{ $tax }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="4" style="text-align:right;">Shipping (BDT)</td>
-                            <td style="text-align:right;">
-                                @php
-                                    $shipping = $order_detail->shipping_value;
-                                @endphp
-                                {{ $shipping }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="4" style="font-weight:bold; text-align:right;">Total Amount (BDT)
-                            </td>
-                            <td style="font-weight:bold;">
-                                @php
-                                    $total = $grand_total + $shipping + $tax - $discount;
-                                @endphp
-                                {{ $total }}
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="4" style="font-weight:bold; text-align:right;">Paid (BDT)
-                            </td>
-                            <td style="font-weight:bold;">
-                                @php
-                                    $paid = $order_detail->paid;
-                                @endphp
-                                {{ $paid }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="4" style="font-weight:bold; text-align:right;">Balance (BDT)
-                            </td>
-                            <td style="font-weight:bold;">{{ $total - $paid }}</td>
-                        </tr>
-
-                    </tfoot>
-                </table>
-            </div>
+                        </tfoot>
+                    </table>
+                </div>
             </div>
             <div class="clearfix"></div>
 
-                <div class="col-xs-12">
-                        <div class="well well-sm">
-                            <p class="bold">Note:</p>
+            <div class="col-xs-12">
+                <div class="well well-sm">
+                    <p class="bold">Note:</p>
 
-                            <div>{!! $order_detail->sale_note !!}</div>
-                        </div>
+                    <div>{!! $order_detail->sale_note !!}</div>
                 </div>
-                <div class="clearfix"></div>
-                <div class="row">
-                <div class="col-xs-3 pull-left">
-                    <p style="height: 80px;">Seller: 
-                        {{ Auth::user()->name }} </p>
-                    <hr>
-                    <p>Stamp Sign</p>
-                </div>
-                <div class="col-xs-3 pull-right">
-                    <p style="height: 80px;">Customer: 
-                        {{ ucfirst($order_detail->name) }} </p>
-                    <hr>
-                    <p>Stamp Sign</p>
-                    
-                </div>  
             </div>
-                <div class="clearfix"></div>
-
+            <div class="clearfix"></div>
+            <div class="col-xs-12">
+                <table style="width: 100%;">
+                    <tr>
+                        <td>
+                            <p style="height: 40px;">Seller:
+                                {{ $order_detail->user->name }} </p>
+                            <hr>
+                            <p>Stamp $ Sign</p>
+                        </td>
+                        <td class="pull-right">
+                            <p style="height: 40px;">Customer:
+                                {{ ucfirst($order_detail->name) }} </p>
+                            <hr>
+                            <p>Stamp & Sign</p>
+                        </td>
+                    </tr>
+                </table>
+                {{-- <div class="clearfix"></div> --}}
+            </div>
         </div>
     </div>
 </div>

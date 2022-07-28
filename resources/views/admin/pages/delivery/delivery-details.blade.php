@@ -16,7 +16,7 @@
                             {{ ucfirst($result->name) }}</h2>
                         {{ $result->address }}
                         @if ($result->district)
-                        <br>{{ $result->district->district_name }}
+                            <br>{{ $result->district->district_name }}
                         @endif
                         <p>Tel: {{ $result->phone }}
                             Email:{{ $result->email }}</p>
@@ -196,54 +196,6 @@
             </div>
 
 
-        </div>
-    </div>
-    <div class="buttons">
-        <div class="btn-group btn-group-justified">
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                    title="" data-original-title="View Payments">
-                    <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">View Payments</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                    title="" data-original-title="Add Payment">
-                    <i class="fa fa-money"></i> <span class="hidden-sm hidden-xs">Add Payment</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                    title="" data-original-title="Email">
-                    <i class="fa fa-envelope-o"></i> <span class="hidden-sm hidden-xs">Email</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
-                    <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="" data-toggle="modal" data-target="#myModal" class="tip btn btn-primary tip"
-                    title="" data-original-title="Add Delivery">
-                    <i class="fa fa-truck"></i> <span class="hidden-sm hidden-xs">Add Delivery</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="{{ route('admin.delivery.edit', $result->id) }}" class="tip btn btn-warning tip sledit"
-                    title="" data-original-title="Edit">
-                    <i class="fa fa-edit"></i> <span class="hidden-sm hidden-xs">Edit</span>
-                </a>
-            </div>
-            <div class="btn-group">
-                <a href="#" class="tip btn btn-danger bpo" title=""
-                    data-content="<div style='width:150px;'><p>Are you sure?</p><a class='btn btn-danger' href='http://localhost/azanholesale/admin/sales/delete/6457'>Yes I'm sure</a> <button class='btn bpo-close'>No</button></div>"
-                    data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>"><i
-                        class="fa fa-trash-o"></i>
-                    <span class="hidden-sm hidden-xs">Delete</span>
-                </a>
-            </div>
-            <!--<div class="btn-group"><a href="http://localhost/azanholesale/admin/sales/excel/6457" class="tip btn btn-primary"  title="Download as Excel"><i class="fa fa-download"></i> Excel</a></div>-->
         </div>
     </div>
 </div>

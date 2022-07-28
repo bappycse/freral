@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use PDF;
 
 class ProductDeliveryController extends Controller
 {
@@ -94,8 +95,8 @@ class ProductDeliveryController extends Controller
     {
         $product_orders = [];
         $search_result = $request->term;
-        if ($search_result != ""){
-          $result=  explode('-', $search_result);
+        if ($search_result != "") {
+            $result =  explode('-', $search_result);
         }
         // $search_result = ltrim($search_result,'0'); //it's also working
         $search_result = intval($result[2]);
@@ -151,8 +152,25 @@ class ProductDeliveryController extends Controller
 
     public function status(Request $request, $id)
     {
-
         ProductDelivery::where('id', $id)->update(array('delivery_status' => $request->delivery_status, 'reason_status' => $request->reason_status));
         return redirect()->route('admin.delivery.index')->with('success', 'Delivery Status change successfully!');
     }
+    
+    public function generatePDF(Request $request, $id){
+        
+        $result = ProductOrder::with([
+            'customer' => function ($query) {
+                $query->with('customer_address');
+            }, 'order_items', 'warehouse', 'product_delivery'
+            => function ($query) {
+                $query->with('user');
+            }
+        ])->findOrFail($request->id);
+
+        view()->share('result', $result);
+        $pdf = PDF::loadView('admin.pages.delivery.myPDF', $result);
+
+        return $pdf->download('Delivery.pdf');
+    }
+
 }
