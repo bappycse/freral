@@ -11,7 +11,8 @@ class CustomerPaymentController extends Controller
     public function index()
     {
         $data['customer'] = Customer::orderBy('id', 'DESC')->get();
-        $data['customer_payment'] = CustomerPayment::with('customer')->orderBy('id', 'DESC')->get();
+        $data['customer_payment'] = CustomerPayment::with('customer')
+        ->orderBy('id', 'DESC')->get();
         return view('admin.pages.people.customer-payment.index', compact('data'));
     }
 

@@ -420,8 +420,10 @@ class SaleController extends Controller
                 // return strtotime($product_details->offer_end_date);
                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                     $offer_price = $product_details->offer_price;
+                    $sale_price = $product_details->offer_price;
                 } else {
                     $offer_price = 0;
+                     $sale_price = $product_details->price;
                 }
 
                 $sale_price = $sale_price ? $sale_price : $product_details->price - $offer_price;

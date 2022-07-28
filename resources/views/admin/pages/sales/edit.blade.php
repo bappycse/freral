@@ -1015,7 +1015,7 @@
 
             if (paid == 0) {
                 $("#payment_status").html('<option value="0">Due</option>');
-            } else if (paid > total_due) {
+            } else if (paid >= total_amount) {
                 $("#payment_status").html('<option value="1">Paid</option>');
             } else if (total_due == 0) {
                 $("#payment_status").html('<option value="1">Paid</option>');

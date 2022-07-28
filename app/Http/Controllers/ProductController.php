@@ -732,7 +732,9 @@ class ProductController extends Controller
                 // return strtotime($product_details->offer_end_date);
                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                     $offer_price = $product_details->offer_price;
+                    $sale_price = $product_details->offer_price;
                 } else {
+                    $sale_price = $product_details->price;
                     $offer_price = 0;
                 }
                 $cart_product_list[] = array(
@@ -746,7 +748,7 @@ class ProductController extends Controller
                     "product_type" => $product_details->product_type,
                     "cost_price" => $product_details->cost_price,
                     "price" => $product_details->price,
-                    "sale_price" => $product_details->price,
+                    "sale_price" => $sale_price,
                     "offer_price" => $offer_price,
                     "quantity" => $product_details->quantity,
                     "sale_quantity" => $sale_quantity,
