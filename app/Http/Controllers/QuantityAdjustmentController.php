@@ -92,7 +92,7 @@ class QuantityAdjustmentController extends Controller
             $request->session()->forget('cart_adjustment_list');
             $request->session()->forget('adjustment_warehouse');
 
-            return redirect()->back()->with('danger', 'Plese add minimum one items !!!');
+            return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
     }
 

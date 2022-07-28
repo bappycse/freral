@@ -257,7 +257,7 @@
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
-                                                                    $grand_qty = $item->total_qty;
+                                                                    $grand_qty += $item->total_qty;
                                                                 @endphp
                                                                 <strong>{{ $item->total_qty }}</strong>
                                                             </td>
@@ -309,11 +309,7 @@
                                                 </tbody>
                                                 <tfoot class="">
                                                     <tr class="active">
-                                                        <th></th>
-                                                        <th> </th>
-                                                        <th></th>
-                                                        <th></th>
-                                                        <th>Product (Qty)</th>
+                                                        <th colspan="6">Product (Qty)</th>
                                                         <th>
                                                             <div class="text-right">{{ $grand_qty }}</div>
                                                         </th>
