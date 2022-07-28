@@ -17,7 +17,7 @@ class CreateSupplierPaymentsTable extends Migration
             $table->id();
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
             $table->foreignId('purchase_id')->nullable()->constrained('purchases')->onDelete('cascade');
-            $table->decimal('amount')->default(0);
+            $table->decimal('amount',15,2)->default(0);
             $table->string('reference_no')->nullable();
             $table->date('date')->nullable();
             $table->string('paid_by')->nullable()->enum('Cash','Cheque','Bkash','Nagad','Rocket','Credit Card','Gift Card','Other');

@@ -30,10 +30,10 @@ class CreatePurchasesTable extends Migration
             $table->string('transaction_id')->nullable();
             $table->tinyInteger('payment_status')->default(1)->comment('Due=0, Paid=1, Partial=2');
 
-            $table->integer('total_qty')->nullable();
-            $table->decimal('total_amount',15,2)->nullable();
-            $table->decimal('paid',15,2)->nullable();
-            $table->decimal('due',15,2)->nullable();
+            $table->integer('total_qty')->default(0);
+            $table->decimal('total_amount',15,2)->default(0);
+            $table->decimal('paid',15,2)->default(0);
+            $table->decimal('due',15,2)->default(0);
             $table->date('due_date')->nullable();
             
             $table->integer('process_by')->nullable();

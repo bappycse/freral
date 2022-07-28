@@ -49,6 +49,10 @@ class Purchase extends Model
     {
         return $this->hasOne(PurchaseReturn::class);
     }
+    public function purchase_returns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class);
+    }
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'biller_id');
