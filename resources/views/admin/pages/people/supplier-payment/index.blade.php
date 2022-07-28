@@ -102,7 +102,7 @@
                                             @endif
                                             
                                         </td>
-                                        <td class="">{{ $item->note }}</td>
+                                        <td class="">{!! $item->note !!}</td>
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"

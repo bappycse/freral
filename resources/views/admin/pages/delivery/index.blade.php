@@ -176,7 +176,7 @@
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="#">
+                                                                <a href="{{ route('admin.delivery.generatePDF', $item->product_order_id) }}">
                                                                     <i class="fa fa-file-pdf-o"> </i>
                                                                     Download as PDF
                                                                 </a>

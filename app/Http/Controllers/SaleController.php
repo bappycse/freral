@@ -251,15 +251,15 @@ class SaleController extends Controller
             ];
 
             $checkQty = 1;
-            $sku_list="";
+            $sku_list = "";
             foreach ($product_items as $item) {
                 $result = ProductPrice::where('product_id', $item['product_id'])
                     ->where('warehouse_id', $item['warehouse_id'])->first();
 
                 if ($item['quantity'] > $result->quantity) {
                     $checkQty = 0;
-                    $sku_list.=$item['product_sku'];
-                    $sku_list.=",";
+                    $sku_list .= $item['product_sku'];
+                    $sku_list .= ",";
                 }
             }
 
@@ -268,13 +268,19 @@ class SaleController extends Controller
                 $created_order = ProductOrder::create($product_order);
                 $created_order->order_items()->createMany($product_items);
 
+                $extrastr = $created_order->id;
+                if (strlen($created_order->id) < 6) {
+                    $extrastr = substr('000000', 0, floor(6 - strlen($created_order->id)));
+                }
+                $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
+
                 if ($request->paid > 0) {
                     $customer_payment = [
                         'customer_id' => $request->customer_id,
                         'sales_id' => $created_order->id,
                         'amount' => $request->paid,
                         'paid_by' => $request->payment_term,
-                        'note' => "This payment for Purchase $created_order->id",
+                        'note' => "This payment for Order <strong> $ordId </strong>",
                         'date' => now(),
                         'status' => 1,
                     ];
@@ -414,8 +420,10 @@ class SaleController extends Controller
                 // return strtotime($product_details->offer_end_date);
                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
                     $offer_price = $product_details->offer_price;
+                    $sale_price = $product_details->offer_price;
                 } else {
                     $offer_price = 0;
+                     $sale_price = $product_details->price;
                 }
 
                 $sale_price = $sale_price ? $sale_price : $product_details->price - $offer_price;
@@ -946,7 +954,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     {
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse')->findOrFail($id);
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
 

@@ -418,7 +418,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="number" name="due" id="due" value="{{ $pr }}"
+                                        <input type="number" name="due" id="due" value="{{ $s_total }}"
                                             class="form-control" readonly>
 
                                     </div>
@@ -1083,7 +1083,7 @@
 
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
-            } else if (paid > total_due) {
+            } else if (paid >= total_amount) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
             } else if (total_due == 0) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);

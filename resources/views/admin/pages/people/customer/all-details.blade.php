@@ -23,17 +23,18 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ $data['total_amount'] }}</h3>
+                                <h3>{{ number_format($data['total_amount'],2) }}</h3>
 
                                 <p>Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ $data['paid'] }}</h3>
+                                <h3>{{ number_format($data['total_payment_amount'],2) }}</h3>
 
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ $data['total_amount'] - $data['paid'] }}</h3>
+                                <h3>{{ number_format($data['total_amount'] - $data['total_return_amount'] - $data['total_payment_amount'],2) }}
+                                </h3>
 
                                 <p>Due Amount</p>
                             </div>
@@ -172,15 +173,14 @@
                                                     <div class="form-group">
                                                         <label for="start_date">Start Date</label>
                                                         <input type="date" name="start_date" id="start_date"
-                                                            class="form-control validate" value="{{ date('Y-m-d') }}"
-                                                            required>
+                                                            class="form-control validate" value="" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label for="end_date">End Date</label>
                                                         <input type="date" name="end_date" id="end_date"
-                                                            class="form-control validate" value="">
+                                                            class="form-control validate" value="{{ date('Y-m-d') }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -265,9 +265,9 @@
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
-                                                                    $total += $item->total_amount;
+                                                                    $total += $item->grand_total;
                                                                 @endphp
-                                                                <strong>{{ $item->total_amount }}</strong>
+                                                                <strong>{{ $item->grand_total }}</strong>
                                                             </td>
                                                             <td class="text-right" class="text-center"
                                                                 onClick="saleDetails({{ $item->id }})"
@@ -289,15 +289,18 @@
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 <div class="text-center">
-                                                                    <span class="payment_status label label-success">
-                                                                        @if ($item->payment_status == 2)
-                                                                            {{ 'Partial' }}
-                                                                        @elseif($item->payment_status == 0)
-                                                                            {{ 'Due' }}
-                                                                        @elseif($item->payment_status == 1)
-                                                                            {{ 'Paid' }}
-                                                                        @endif
-                                                                    </span>
+
+                                                                    @if ($item->payment_status == 2)
+                                                                        <span class="label label-warning">
+                                                                            {{ 'Partial' }}</span>
+                                                                    @elseif($item->payment_status == 0)
+                                                                        <span class="label label-danger">
+                                                                            {{ 'Due' }}</span>
+                                                                    @elseif($item->payment_status == 1)
+                                                                        <span class="label label-success">
+                                                                            {{ 'Paid' }}</span>
+                                                                    @endif
+
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -309,7 +312,7 @@
                                                 </tbody>
                                                 <tfoot class="">
                                                     <tr class="active">
-                                                        <th colspan="6">Product (Qty)</th>
+                                                        <th colspan="6" class="text-right">Total :</th>
                                                         <th>
                                                             <div class="text-right">{{ $grand_qty }}</div>
                                                         </th>
@@ -466,7 +469,8 @@
                                                         <td class="text-right"><strong>{{ $item->total_qty }}</strong>
                                                         </td>
                                                         <td class="text-right">
-                                                            <strong>{{ $item->total_amount }}</strong></td>
+                                                            <strong>{{ $item->total_amount }}</strong>
+                                                        </td>
                                                     </tr>
                                                 @empty
                                                     <tr>
@@ -560,70 +564,105 @@
                                                 </div>
                                                 <div class="col-sm-4">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> 
-                                                        <input type="date"
-                                                            name="pay_end_date" value="" class="form-control"
-                                                            id="end_date">
+                                                        <label for="end_date">End Date</label>
+                                                        <input type="date" name="pay_end_date" value=""
+                                                            class="form-control" id="end_date">
                                                     </div>
                                                 </div>
-                                            <div class="col-sm-4">
-                                                <div class="form-group">
-                                                    <label for=""> &nbsp;</label>
-                                                    <div class="controls"> 
-                                                        <input type="submit"
-                                                            name="submit_payment_report" value="Submit"
-                                                            class="btn btn-primary input-xs">
+                                                <div class="col-sm-4">
+                                                    <div class="form-group">
+                                                        <label for=""> &nbsp;</label>
+                                                        <div class="controls">
+                                                            <input type="submit" name="submit_payment_report"
+                                                                value="Submit" class="btn btn-primary input-xs">
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         </form>
                                     </div>
                                     <div class="clearfix"></div>
 
                                     <div class="table-responsive">
-                                        <table id="PayRData"
-                                            class="table table-bordered table-hover table-striped table-condensed reports-table reports-table dataTable"
-                                            style="width: 100%;">
-
+                                        <table
+                                            class="table table-bordered table-hover table-striped table-condensed reports-table reports-table dataTable">
                                             <thead>
-                                                <tr role="row">
+                                                <tr>
                                                     <th>SL</th>
                                                     <th>Date</th>
+                                                    <th>Order ID</th>
+                                                    <th>Sales Amount</th>
+                                                    <th>Return Amount</th>
                                                     <th>Payment Amount</th>
-                                                    <th>Sales Return Total Amount</th>
-                                                    <th>Grand Total</th>
+                                                    <th>Amount Blance</th>
                                                 </tr>
                                             </thead>
                                             @php
-                                                $payment_amount = 0;
-                                                $purchase_amount = 0;
-                                                $grand_total = 0;
+                                                $payment_total_amount = 0;
+                                                $return_total_amount = 0;
+                                                $order_total_amount = 0;
+                                                $total_return_without_order_id = 0;
+                                                $blance_amount = 0;
                                             @endphp
                                             <tbody>
-                                                @forelse ($data['sales'] as $item)
+                                                @forelse ($data['customer_payment'] as $item)
                                                     <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td class="">{{ $item->order_date }}</td>
-                                                        <td class="">
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->date }}</td>
+                                                        <td class="text-center">
                                                             @php
-                                                                $payment_amount += $item->total_amount;
+                                                                $ordId = '';
+                                                                if ($item->order) {
+                                                                    $extrastr = $item->order->id;
+                                                                    if (strlen($item->order->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                    }
+                                                                    $ordId = 'ORD-' . date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id;
+                                                                }
                                                             @endphp
-                                                            {{ $item->total_amount }}
+                                                            {{ $ordId }}
                                                         </td>
-                                                        <td class="">
+                                                        <td class="text-right">
                                                             @php
-                                                                $purchase_return_total = $item->purchase_return ? $item->purchase_return->total_amount : 0;
-                                                                $purchase_amount += $purchase_return_total;
+                                                                if ($item->order) {
+                                                                    $order_amount = $item->order ? $item->order->grand_total : 0;
+                                                                } else {
+                                                                    $order_amount = 0;
+                                                                }
+                                                                $order_total_amount += $order_amount;
                                                             @endphp
-                                                            {{ $purchase_return_total }}
+                                                            {{ number_format($order_amount, 2) }}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                if ($item->order) {
+                                                                    if ($item->order->product_returns) {
+                                                                        $return_total = 0;
+                                                                        foreach ($item->order->product_returns as $return) {
+                                                                            $return_total += $return->total_amount;
+                                                                        }
+                                                                        $return_total_amount += $return_total;
+                                                                    }
+                                                                } else {
+                                                                    $return_total = 0;
+                                                                    $return_total_amount = 0;
+                                                                }
+                                                                $net_order_amount = $order_amount - $return_total;
+                                                            @endphp
+                                                            {{ number_format($return_total, 2) }}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $payment_total_amount += $item->amount;
+                                                            @endphp
+                                                            {{ number_format($item->amount, 2) }}
                                                         </td>
                                                         <td class="">
                                                             <div class="text-right">
                                                                 @php
-                                                                    $grand_total += $item->total_amount - $purchase_return_total;
+                                                                    $blance_amount += $item->amount - $net_order_amount;
                                                                 @endphp
-                                                                {{ $item->total_amount - $purchase_return_total }}
+                                                                {{ number_format($item->amount - $net_order_amount, 2) }}
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -632,18 +671,58 @@
                                                         <td>No Data Found</td>
                                                     </tr>
                                                 @endforelse
+                                                <tr>
+                                                    <th colspan="3"></th>
+                                                    <th class="text-right">{{ number_format($order_total_amount, 2) }}</th>
+                                                    <th class="text-right">{{ number_format($return_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($payment_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
+                                                </tr>
+                                                <tr>
+                                                    <th colspan="7" class="text-center">Following the return value
+                                                        without order </th>
+                                                </tr>
+                                                @forelse ($data['return_without_order_id'] as $item)
+                                                    <tr>
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->return_date }}</td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_return_without_order_id += $item->total_amount;
+                                                            @endphp
+                                                            {{ number_format($item->total_amount, 2) }}
+                                                        </td>
+                                                        <td></td>
+                                                        <td class="text-right">{{ number_format($item->total_amount, 2) }}
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <th class="text-center" colspan="2">TOTAL</th>
-                                                    <th>{{ $payment_amount }}</th>
-                                                    <th>{{ $purchase_amount }}</th>
-                                                    <th class="text-right">{{ $grand_total }}</th>
+                                                    <th class="text-right" colspan="3">Total :</th>
+                                                    <th class="text-right">
+                                                        {{ number_format($order_total_amount, 2) }}</th>
+                                                    <th class="text-right">
+                                                        {{ number_format($return_total_amount + $total_return_without_order_id, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($payment_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">
+                                                        {{ number_format($blance_amount + $total_return_without_order_id, 2) }}
+                                                    </th>
                                                 </tr>
-                                                <tr>
-                                                    <th class="text-right" colspan="4">Balance</th>
-                                                    <th class="text-right">{{ $grand_total }}</th>
-                                                </tr>
+                                                {{-- <tr>
+                                                    <th class="text-right" colspan="6">Balance</th>
+                                                    <th class="text-right">
+                                                        {{ number_format($blance_amount + $total_return_without_order_id,2) }}
+                                                    </th>
+                                                </tr> --}}
                                             </tfoot>
                                         </table>
                                     </div>
