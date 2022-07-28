@@ -576,7 +576,7 @@
                                                     <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
                                                 </tr>
                                                 <tr>
-                                                    <th colspan="7" class="text-center">Following the purchase return value
+                                                    <th colspan="7">Following the purchase return value
                                                         without purchase id </th>
                                                 </tr>
                                                 @forelse ($data['purchase_return_without_purchase_id'] as $item)

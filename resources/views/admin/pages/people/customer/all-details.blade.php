@@ -681,8 +681,8 @@
                                                     <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
                                                 </tr>
                                                 <tr>
-                                                    <th colspan="7" class="text-center">Following the return value
-                                                        without order </th>
+                                                    <th colspan="7">Following the return value
+                                                        without order id</th>
                                                 </tr>
                                                 @forelse ($data['return_without_order_id'] as $item)
                                                     <tr>
