@@ -248,7 +248,7 @@
                                                         <td class="text-center" class="text-center"
                                                             onClick="saleDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">
-                                                            {{ Auth::user()->name }}</td>
+                                                            {{ $item->user ? ucfirst($item->user->name) : '' }}</td>
                                                         <td class="text-center" class="text-center"
                                                             onClick="saleDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">

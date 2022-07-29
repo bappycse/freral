@@ -109,12 +109,7 @@ class SupplierController extends Controller
     public function getAllDetails($id)
     {
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
-        $supplier = Supplier::with(['supplier_payment', 'purchase' => function ($q) {
-            $q->with('purchase_items', 'purchase_return', 'warehouse', 'user');
-        }, 'purchase_return' => function ($q) {
-            $q->with('purchase_return_item', 'purchase', 'warehouse');
-        }])->findOrFail($id);
-
+        $supplier = Supplier::findOrFail($id);
 
         $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
             ->with(['purchase' => function ($q) {
@@ -130,16 +125,18 @@ class SupplierController extends Controller
         $data['total_purchase'] = Purchase::where('supplier_id', $id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $id)->count('supplier_id');
 
-        $data['purchase'] = $supplier->purchase;
-        $data['purchase_return'] = $supplier->purchase_return;
-        // $data['balance'] = $supplier->supplier_payment;
+        $data['purchase'] = Purchase::where('supplier_id', $id)
+            ->with('warehouse', 'user')->get();
+
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id', $id)
+            ->with('purchase', 'warehouse')->get();
 
         return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
     }
     public function purchaseReport(Request $request)
     {
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
-        $supplier = Supplier::with(['supplier_payment'])->findOrFail($request->supplier_id);
+        $supplier = Supplier::findOrFail($request->supplier_id);
 
         $data['supplier_payment'] = SupplierPayment::where('supplier_id', $request->supplier_id)
             ->with(['purchase' => function ($q) {
@@ -155,8 +152,9 @@ class SupplierController extends Controller
         $data['total_purchase'] = Purchase::where('supplier_id', $request->supplier_id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
 
+
         $data['purchase'] = Purchase::where('supplier_id', $request->supplier_id)
-            ->with('purchase_items', 'purchase_return', 'warehouse', 'user')
+            ->with('warehouse', 'user')
             ->WithPurchaseFilters(
                 $request->start_date,
                 $request->end_date,
@@ -164,15 +162,15 @@ class SupplierController extends Controller
             )->get();
 
         $data['purchase_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)
-            ->with('purchase_return_item', 'purchase', 'warehouse','user')
-            ->get();
+            ->with('purchase', 'warehouse')->get();
+
 
         return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
     }
     public function purchaseReturnReport(Request $request)
     {
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
-        $supplier = Supplier::with(['supplier_payment'])->findOrFail($request->supplier_id);
+        $supplier = Supplier::findOrFail($request->supplier_id);
 
         $data['supplier_payment'] = SupplierPayment::where('supplier_id', $request->supplier_id)
             ->with(['purchase' => function ($q) {
@@ -189,11 +187,10 @@ class SupplierController extends Controller
         $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
 
         $data['purchase'] = Purchase::where('supplier_id', $request->supplier_id)
-            ->with('purchase_items', 'purchase_return', 'warehouse', 'user')
-            ->get();
+            ->with('warehouse', 'user')->get();
 
         $data['purchase_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)
-            ->with('purchase_return_item', 'purchase', 'warehouse','user')
+            ->with('purchase', 'warehouse')
             ->WithPurchaseReturnFilters(
                 $request->start_date,
                 $request->end_date,
