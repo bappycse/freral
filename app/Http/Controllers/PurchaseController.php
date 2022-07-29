@@ -836,7 +836,7 @@ class PurchaseController extends Controller
         view()->share('purchase_details', $purchase_details);
         $pdf = PDF::loadView('admin.pages.purchases.myPDF', $purchase_details);
 
-        return $pdf->download('Purchase.pdf');
+        return $pdf->download('Purchase-'.$purchase_details->purchase_date.'-'.$purchase_details->id.'.pdf');
     }
 
     public function paymnent_histroy(Request $request, $id)

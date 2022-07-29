@@ -82,32 +82,39 @@
                                     </div>
                                     <div class="col-xs-10">
                                         @if ($quotation_details->customer_id)
-                                        <h2>
-                                            {{ $quotation_details->customer ? ucfirst($quotation_details->customer->name) : ucfirst($quotation_details->name) }}
-                                        </h2>
-                                        <p>Tel:
-                                            {{ $quotation_details->customer ? $quotation_details->customer->phone : $quotation_details->phone }}
-                                        </p>
-                                        <p> Email:{{ $quotation_details->customer ? $quotation_details->customer->email : $quotation_details->phone }}
-                                        </p>
-                                        <p> Address:{{ $quotation_details->customer ? $quotation_details->customer->customer_address->address : $quotation_details->address }},
-                                            {{ $quotation_details->customer ? $quotation_details->customer->customer_address->area->name : $quotation_details->area->name }}
-                                            ,{{ $quotation_details->customer ? $quotation_details->customer->customer_address->district->district_name : $quotation_details->district->district_name }}
-                                        </p>
+                                            <h2>
+                                                {{ ucfirst($quotation_details->name) }}
+                                            </h2>
+                                            <p>Tel:
+                                                {{ $quotation_details->phone }}
+                                            </p>
+                                            <p> Email:{{ $quotation_details->email }}
+                                            </p>
+                                            <p> Address:
+                                                @if ($quotation_details->address)
+                                                    {{ $quotation_details->address }}
+                                                @endif
+                                                @if ($quotation_details->area)
+                                                , {{ $quotation_details->area->name }}
+                                                @endif
+                                                @if ($quotation_details->district)
+                                                , {{ $quotation_details->district->district_name }}
+                                                @endif
+                                            </p>
                                         @else
-                                        <h2>
-                                            {{  ucfirst($quotation_details->supplier->name)  }}
-                                        </h2>
-                                        <p>Tel:
-                                            {{  $quotation_details->supplier->phone  }}
-                                        </p>
-                                        <p> Email:{{ $quotation_details->supplier->email }}
-                                        </p>
-                                        <p> Address:{{  $quotation_details->supplier ? $quotation_details->supplier->address : '' }},
-                                            {{  $quotation_details->supplier->state  }},
-                                            {{  $quotation_details->supplier->city  }},
-                                            {{  $quotation_details->supplier->country  }}
-                                        </p>
+                                            <h2>
+                                                {{ ucfirst($quotation_details->supplier->name) }}
+                                            </h2>
+                                            <p>Tel:
+                                                {{ $quotation_details->supplier->phone }}
+                                            </p>
+                                            <p> Email:{{ $quotation_details->supplier->email }}
+                                            </p>
+                                            <p> Address:{{ $quotation_details->supplier ? $quotation_details->supplier->address : '' }},
+                                                {{ $quotation_details->supplier->state }},
+                                                {{ $quotation_details->supplier->city }},
+                                                {{ $quotation_details->supplier->country }}
+                                            </p>
                                         @endif
                                     </div>
                                     <div class="clearfix"></div>
@@ -136,11 +143,16 @@
                                         $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                     @endphp
 
-                                    {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($quotation_details->created_at)) . '-' . $quotation_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
-                                    
+                                    {!! $generator->getBarcode(
+                                        'ORD-' . date('Ymd', strtotime($quotation_details->created_at)) . '-' . $quotation_details->id,
+                                        $generator::TYPE_CODE_128,
+                                        1,
+                                        50,
+                                    ) !!}
+
                                 </div>
                                 <div class="col-xs-6 text-right order_barcodes">
-                                    
+
                                     {!! QrCode::size(100)->generate(route('admin.quotations.show', $quotation_details->id)) !!}
                                 </div>
                                 <div class="clearfix"></div>
@@ -266,7 +278,7 @@
 
                             </div>
                             <div class="btn-group">
-                                <a href="" class="tip btn btn-info" title=""
+                                <a href="{{ route('admin.quotation.generatePDF',$quotation_details->id) }}" class="tip btn btn-info" title=""
                                     data-original-title="Download as PDF">
                                     <i class="fa fa-download"></i> <span class="hidden-sm hidden-xs">PDF</span>
                                 </a>

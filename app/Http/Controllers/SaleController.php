@@ -958,7 +958,7 @@ class SaleController extends Controller
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
 
-        return $pdf->download('Order Invoice.pdf');
+        return $pdf->download('Order-'.$data->order_date.'-'.$data->id.'.pdf');
     }
 
     public function salesSearch($id)
