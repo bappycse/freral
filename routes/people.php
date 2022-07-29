@@ -50,7 +50,7 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     ->name('customer.sales_report');
     Route::post('customer/return_report', [CustomerController::class, 'returnReport'])
     ->name('customer.return_report');
-    
+
     Route::get('customer/sales_report_pdf/{id}', [CustomerController::class, 'salesPDF'])
     ->name('customer_sales_report_pdf.salesPDF');
     Route::get('customer/sales_report_xlxs/{id}', [CustomerController::class, 'salesXLXS'])
@@ -61,6 +61,10 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::get('customer/return_report_xlxs/{id}', [CustomerController::class, 'returnXLXS'])
     ->name('customer_return_report_xlxs.returnXLXS');
     
+    Route::get('customer/balance_report_pdf/{id}', [CustomerController::class, 'balancePDF'])
+    ->name('customer_balance_report_pdf.balancePDF');
+    Route::get('customer/balance_report_xlxs/{id}', [CustomerController::class, 'balanceXLXS'])
+    ->name('customer_balance_report_xlxs.balanceXLXS');
 
     Route::get('get-district', [CustomerController::class, 'getDistrict'])
     ->name('people.getDistrict');
