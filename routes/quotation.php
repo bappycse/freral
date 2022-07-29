@@ -31,6 +31,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/quotation-session-destroy', [QuotationController::class, 'quotation_session_destroy'])
         ->name('quotation_session_destroy');
 
-    Route::get('quotation-generate-pdf/{id}', [QuotationController::class, 'generatePDF'])
+    Route::get('/quotation-generate-pdf/{id}', [QuotationController::class, 'generatePDF'])
         ->name('quotation.generatePDF');
 });
