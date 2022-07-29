@@ -57,6 +57,10 @@ class Purchase extends Model
     {
         return $this->belongsTo(User::class, 'biller_id');
     }
+    public function biller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
     public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
     {
         $result = substr($keyword, 0, 4);

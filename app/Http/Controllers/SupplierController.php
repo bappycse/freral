@@ -59,8 +59,8 @@ class SupplierController extends Controller
     public function show(Request $request, $id)
     {
         $result = Supplier::findOrFail($request->id);
-    $view = view('admin.pages.people.supplier.supplier-details', compact('result'))->render();
-    return response()->json(['html' => $view]);
+        $view = view('admin.pages.people.supplier.supplier-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     public function edit(Request $request)
@@ -109,19 +109,19 @@ class SupplierController extends Controller
     {
 
         $supplier = Supplier::with(['supplier_payment', 'purchase' => function ($q) {
-            $q->with('purchase_items', 'purchase_return', 'warehouse');
+            $q->with('purchase_items', 'purchase_return', 'warehouse','user');
         }, 'purchase_return' => function ($q) {
-            $q->with('purchase_return_item');
+            $q->with('purchase_return_item','purchase', 'warehouse');
         }])->findOrFail($id);
 
 
-        $data['supplier_payment'] = SupplierPayment::where('supplier_id',$id)
-        ->with(['purchase'=>function($q){
-            $q->with('purchase_returns');
-        }])->get();
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
 
         $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
-        ->where('purchase_id', NULL)->get();
+            ->where('purchase_id', NULL)->get();
 
         $data['total_amount'] = Purchase::where('supplier_id', $id)->sum('total_amount');
         $data['total_purchase_return_amount'] = PurchaseReturn::where('supplier_id', $id)->sum('total_amount');

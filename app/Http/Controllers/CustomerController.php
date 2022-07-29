@@ -160,7 +160,7 @@ class CustomerController extends Controller
     {
         $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) {
             $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
-                $q->with('product_return_item');
+                $q->with('product_return_item','order');
             }]);
         }])->find($id);
 

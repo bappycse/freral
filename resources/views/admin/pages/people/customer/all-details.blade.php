@@ -23,17 +23,17 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format($data['total_amount'],2) }}</h3>
+                                <h3>{{ number_format($data['total_amount'], 2) }}</h3>
 
                                 <p>Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ number_format($data['total_payment_amount'],2) }}</h3>
+                                <h3>{{ number_format($data['total_payment_amount'], 2) }}</h3>
 
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format($data['total_amount'] - $data['total_return_amount'] - $data['total_payment_amount'],2) }}
+                                <h3>{{ number_format($data['total_amount'] - $data['total_return_amount'] - $data['total_payment_amount'], 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -126,6 +126,12 @@
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="#" id="xls" class="tip" title=""
                                             data-original-title="Download as XLS">
@@ -314,16 +320,16 @@
                                                     <tr class="active">
                                                         <th colspan="6" class="text-right">Total :</th>
                                                         <th>
-                                                            <div class="text-right">{{ $grand_qty }}</div>
+                                                            <div class="text-right">{{ number_format($grand_qty,2) }}</div>
                                                         </th>
                                                         <th>
-                                                            <div class="text-right">{{ $total }}</div>
+                                                            <div class="text-right">{{ number_format($total,2) }}</div>
                                                         </th>
                                                         <th>
-                                                            <div class="text-right">{{ $total_paid }}</div>
+                                                            <div class="text-right">{{ number_format($total_paid,2) }}</div>
                                                         </th>
                                                         <th>
-                                                            <div class="text-right">{{ $total_due }}</div>
+                                                            <div class="text-right">{{ number_format($total_due,2) }}</div>
                                                         </th>
                                                         <th></th>
                                                     </tr>
@@ -374,6 +380,12 @@
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="#" id="xls" class="tip" title=""
                                             data-original-title="Download as XLS">
@@ -440,13 +452,13 @@
                                     </div>
                                     <div class="clearfix"></div>
                                     <div class="table-responsive">
-                                        <table id=""
-                                            class="table table-bordered table-condensed table-hover table-striped">
+                                        <table class="table table-bordered table-condensed table-hover table-striped">
                                             <thead>
-                                                <tr class="primary">
+                                                <tr>
                                                     <th>SL</th>
+                                                    <th>Date</th>
+                                                    <th>Order ID</th>
                                                     <th>Warehouse</th>
-                                                    <th>Return Date</th>
                                                     <th>Note</th>
                                                     <th>Resone for cancelation</th>
                                                     <th>Quantity</th>
@@ -454,22 +466,42 @@
                                                 </tr>
                                             </thead>
 
-                                            <tfoot>
-                                                <tr class="primary">
-                                                </tr>
-                                            </tfoot>
                                             <tbody>
+                                                @php
+                                                    $total_return_qty = 0;
+                                                    $total_return_amnt = 0;
+                                                @endphp
                                                 @forelse ($data['return'] as $item)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
                                                         <td class="text-center">{{ $item->return_date }}</td>
+                                                        <td class="text-center">
+                                                            @php
+                                                                $ordId = '';
+                                                                if ($item->order) {
+                                                                    $extrastr = $item->order->id;
+                                                                    if (strlen($item->order->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                                                    }
+                                                                    $ordId = 'ORD-' . date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id;
+                                                                }
+                                                            @endphp
+                                                            {{ $ordId }}
+                                                        </td>
                                                         <td class="text-center">{{ $item->warehouse->name }}</td>
                                                         <td>{!! $item->return_note !!}</td>
                                                         <td>{!! $item->reson_for_cancellation !!}</td>
-                                                        <td class="text-right"><strong>{{ $item->total_qty }}</strong>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_return_qty += $item->total_qty;
+                                                            @endphp
+                                                            <strong>{{ $item->total_qty }}</strong>
                                                         </td>
                                                         <td class="text-right">
-                                                            <strong>{{ $item->total_amount }}</strong>
+                                                            @php
+                                                                $total_return_amnt += $item->total_amount;
+                                                            @endphp
+                                                            <strong>{{ number_format($item->total_amoun,2) }}</strong>
                                                         </td>
                                                     </tr>
                                                 @empty
@@ -479,6 +511,14 @@
                                                 @endforelse
 
                                             </tbody>
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="6" class="text-right">Total :</th>
+                                                    <th class="text-right">{{ $total_return_qty }}</th>
+                                                    <th class="text-right">{{ number_format($total_return_amnt,2) }}</th>
+                                                </tr>
+                                            </tfoot>
                                         </table>
                                     </div>
                                 </div>
@@ -673,7 +713,8 @@
                                                 @endforelse
                                                 <tr>
                                                     <th colspan="3"></th>
-                                                    <th class="text-right">{{ number_format($order_total_amount, 2) }}</th>
+                                                    <th class="text-right">{{ number_format($order_total_amount, 2) }}
+                                                    </th>
                                                     <th class="text-right">{{ number_format($return_total_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
@@ -681,8 +722,7 @@
                                                     <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
                                                 </tr>
                                                 <tr>
-                                                    <th colspan="7">Following the return value
-                                                        without order id</th>
+                                                    <th colspan="7">Following the return value without order id</th>
                                                 </tr>
                                                 @forelse ($data['return_without_order_id'] as $item)
                                                     <tr>
