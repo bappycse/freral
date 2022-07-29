@@ -53,11 +53,11 @@ class Purchase extends Model
     {
         return $this->hasMany(PurchaseReturn::class);
     }
-    public function user(): BelongsTo
+    public function biller(): BelongsTo
     {
         return $this->belongsTo(User::class, 'biller_id');
     }
-    public function biller(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
@@ -90,4 +90,22 @@ class Purchase extends Model
         }
         
     }
+    public function scopeWithPurchaseFilters($query, $start_date, $end_date, $warehouse_id)
+    {
+        // \Log::info($price);
+
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('purchase_date', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('purchase_date', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            });
+    }
+
 }
