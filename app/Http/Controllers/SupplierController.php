@@ -59,8 +59,8 @@ class SupplierController extends Controller
     public function show(Request $request, $id)
     {
         $result = Supplier::findOrFail($request->id);
-    $view = view('admin.pages.people.supplier.supplier-details', compact('result'))->render();
-    return response()->json(['html' => $view]);
+        $view = view('admin.pages.people.supplier.supplier-details', compact('result'))->render();
+        return response()->json(['html' => $view]);
     }
 
     public function edit(Request $request)
@@ -109,16 +109,23 @@ class SupplierController extends Controller
     {
 
         $supplier = Supplier::with(['supplier_payment', 'purchase' => function ($q) {
-            $q->with('purchase_items', 'purchase_return', 'warehouse');
+            $q->with('purchase_items', 'purchase_return', 'warehouse','user');
         }, 'purchase_return' => function ($q) {
-            $q->with('purchase_return_item');
+            $q->with('purchase_return_item','purchase', 'warehouse');
         }])->findOrFail($id);
 
 
-        $data['supplier_payment'] = $supplier->supplier_payment;
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
+
+        $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->get();
 
         $data['total_amount'] = Purchase::where('supplier_id', $id)->sum('total_amount');
-        $data['paid'] = Purchase::where('supplier_id', $id)->sum('paid');
+        $data['total_purchase_return_amount'] = PurchaseReturn::where('supplier_id', $id)->sum('total_amount');
+        $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $id)->sum('amount');
         $data['total_purchase'] = Purchase::where('supplier_id', $id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $id)->count('supplier_id');
 

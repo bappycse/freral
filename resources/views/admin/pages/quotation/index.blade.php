@@ -140,7 +140,7 @@
                                                             </li>
                                                         @endif
                                                         <li>
-                                                            <a href=""><i class="fa fa-file-pdf-o"></i> Download as
+                                                            <a href="{{ route('admin.quotation.generatePDF',$quote->id) }}"><i class="fa fa-file-pdf-o"></i> Download as
                                                                 PDF</a>
                                                         </li>
                                                         <li>

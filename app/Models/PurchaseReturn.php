@@ -17,6 +17,10 @@ class PurchaseReturn extends Model
     {
         return $this->hasMany(PurchaseReturnItem::class);
     }
+    public function purchase(): BelongsTo
+    {
+        return $this->belongsTo(Purchase::class,'purchase_id');
+    }
     public function order(): BelongsTo
     {
         return $this->belongsTo(ProductOrder::class,'order_id');
@@ -33,10 +37,7 @@ class PurchaseReturn extends Model
     {
         return $this->belongsTo(User::class,'biller_id');
     }
-    public function purchase(): BelongsTo
-    {
-        return $this->belongsTo(Purchase::class,'purchase_id');
-    }
+    
     public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
     {
         $result = substr($keyword, 0, 4);

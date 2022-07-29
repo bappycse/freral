@@ -23,17 +23,18 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ $data['total_amount'] }}</h3>
+                                <h3>{{ number_format($data['total_amount'], 2) }}</h3>
 
                                 <p>Purchase Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ $data['paid'] }}</h3>
+                                <h3>{{ number_format($data['total_payment_amount'], 2) }}</h3>
 
                                 <p>Total Paid</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ $data['total_amount'] - $data['paid'] }}</h3>
+                                <h3>{{ number_format($data['total_amount'] - $data['total_purchase_return_amount'] - $data['total_payment_amount'], 2) }}
+                                </h3>
 
                                 <p>Due Amount</p>
                             </div>
@@ -110,12 +111,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                                        <a href="#" class="toggle_up tip" title=""
+                                            data-original-title="Hide Form">
                                             <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                                        <a href="#" class="toggle_down tip" title=""
+                                            data-original-title="Show Form">
                                             <i class="icon fa fa-toggle-down"></i>
                                         </a>
                                     </li>
@@ -157,8 +160,8 @@
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
                                                         <select name="warehouse" class="form-control select input-xs"
-                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse">
+                                                            id="warehouse" data-placeholder="Select Warehouse"
+                                                            tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
                                                             <option value="6">Azan Wholesale</option>
@@ -178,8 +181,8 @@
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value="" class="form-control datetime input-xs"
-                                                            id="end_date">
+                                                            name="end_date" value=""
+                                                            class="form-control datetime input-xs" id="end_date">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -196,14 +199,13 @@
 
                                     <div class="table-responsive">
                                         <div>
-
                                             <table
                                                 class="table table-bordered table-hover table-striped table-condensed reports-table reports-table ">
                                                 <thead>
-                                                    <tr role="row">
+                                                    <tr>
                                                         <th>SL</th>
                                                         <th>Date</th>
-                                                        <th>Reference No</th>
+                                                        <th>Purchase ID</th>
                                                         <th>Biller</th>
                                                         <th>Quantity</th>
                                                         <th>Grand Total</th>
@@ -213,60 +215,81 @@
                                                     </tr>
                                                 </thead>
 
-                                                {{-- <tfoot class="">
-                                                    <tr class="active">
-                                                        <th></th>
-                                                        <th> </th>
-                                                        <th></th>
-                                                        <th>SL</th>
-                                                        <th>Product (Qty)</th>
-                                                        <th>
-                                                            <div class="text-right">108,320.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">50,000.00</div>
-                                                        </th>
-                                                        <th>
-                                                            <div class="text-right">58,320.00</div>
-                                                        </th>
-                                                        <th></th>
-                                                    </tr>
-                                                </tfoot> --}}
-                                                <tbody role="alert" aria-live="polite" aria-relevant="all">
+                                                <tbody>
+                                                    @php
+                                                        $total_purchase_qty = 0;
+                                                        $total_purchase_amount = 0;
+                                                        $total_purchase_paid = 0;
+                                                        $total_purchase_due = 0;
+                                                    @endphp
                                                     @forelse ($data['purchase'] as $item)
                                                         <tr>
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $loop->iteration }}</td>
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->purchase_date }}</td>
+                                                            <td class="text-center"
+                                                                onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $prsId = '';
+                                                                    if ($item->id) {
+                                                                        $extrastr = $item->id;
+                                                                        if (strlen($item->id) < 6) {
+                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                                        }
+                                                                        $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
+                                                                    }
+                                                                @endphp
+                                                                {{ $prsId }}
+                                                            </td>
                                                             <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                {{ $item->user->name }}</td>
+                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_purchase_qty += $item->total_qty;
+                                                                @endphp
+                                                                {{ $item->total_qty }}</td>
+                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_purchase_amount += $item->total_amount;
+                                                                @endphp
+                                                                {{ $item->total_amount }}</td>
+                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_purchase_paid += $item->paid;
+                                                                @endphp
+                                                                {{ $item->paid }}</td>
+                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                @php
+                                                                    $total_purchase_due += $item->due;
+                                                                @endphp
+                                                                {{ $item->due }}</td>
                                                             <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->order_date }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->reference_no }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{  $item->created_by  }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->total_qty }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->total_amount }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->paid }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">{{ $item->due }}</td>
-                                                            <td onClick="productDetails({{ $item->id }})"
-                                                            data-toggle="modal" data-target="#modalDetails">
-                                                            <div class="text-center">
+                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                <div class="text-center">
 
-                                                                @if ($item->payment_status == 1)
-                                                                    <span
-                                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
-                                                                @elseif($item->payment_status == 2)
-                                                                    <span
-                                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
-                                                                @else
-                                                                    <span
-                                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
-                                                                @endif
-                
-                                                            </div>
+                                                                    @if ($item->payment_status == 1)
+                                                                        <span
+                                                                            class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                                    @elseif($item->payment_status == 2)
+                                                                        <span
+                                                                            class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                                    @else
+                                                                        <span
+                                                                            class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                                    @endif
+
+                                                                </div>
                                                             </td>
                                                         </tr>
                                                     @empty
@@ -275,6 +298,15 @@
                                                         </tr>
                                                     @endforelse
                                                 </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th colspan="4" class="text-right">Total :</th>
+                                                        <th class="text-right">{{ number_format($total_purchase_qty,2) }}</th>
+                                                        <th class="text-right">{{ number_format($total_purchase_amount,2) }}</th>
+                                                        <th class="text-right">{{ number_format($total_purchase_paid,2) }}</th>
+                                                        <th class="text-right">{{ number_format($total_purchase_due,2) }}</th>
+                                                    </tr>
+                                                </tfoot>
                                             </table>
 
                                         </div>
@@ -307,25 +339,27 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                                        <a href="#" class="toggle_up tip" title=""
+                                            data-original-title="Hide Form">
                                             <i class="icon fa fa-toggle-up"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                                        <a href="#" class="toggle_down tip" title=""
+                                            data-original-title="Show Form">
                                             <i class="icon fa fa-toggle-down"></i>
-                                        </a>
-                                    </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
-                                            data-original-title="Download as PDF">
-                                            <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                 </ul>
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="pdf1" class="tip" title=""
+                                            data-original-title="Download as PDF">
+                                            <i class="icon fa fa-file-pdf-o"></i>
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="#" id="xls" class="tip" title=""
                                             data-original-title="Download as XLS">
@@ -354,8 +388,8 @@
                                                     <div class="form-group">
                                                         <label class="control-label" for="warehouse">Warehouse</label>
                                                         <select name="warehouse" class="form-control select input-xs"
-                                                            id="warehouse" data-placeholder="Select Warehouse" tabindex="-1"
-                                                            title="Warehouse">
+                                                            id="warehouse" data-placeholder="Select Warehouse"
+                                                            tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
                                                             <option value="6">Azan Wholesale</option>
@@ -375,8 +409,8 @@
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
                                                         <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value="" class="form-control datetime input-xs"
-                                                            id="end_date">
+                                                            name="end_date" value=""
+                                                            class="form-control datetime input-xs" id="end_date">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -391,40 +425,45 @@
                                     </div>
                                     <div class="clearfix"></div>
                                     <div class="table-responsive">
-                                        <table id=""
-                                            class="table table-bordered table-condensed table-hover table-striped">
+                                        <table class="table table-bordered table-condensed table-hover table-striped">
                                             <thead>
-                                                <tr class="primary">
+                                                <tr>
                                                     <th>SL</th>
+                                                    <th>Date</th>
                                                     <th>Warehouse</th>
-                                                    <th>Return Date</th>
-                                                    <th>Quantity</th>
                                                     <th>Resone for cancelation</th>
                                                     <th>Note</th>
+                                                    <th>Quantity</th>
                                                     <th>Amount</th>
                                                 </tr>
                                             </thead>
 
-                                            <tfoot>
-                                                <tr class="primary">
-                                                </tr>
-                                            </tfoot>
                                             <tbody>
+                                                @php
+                                                    $total_prs_qty = 0;
+                                                    $total_prs_amnt = 0;
+                                                @endphp
                                                 @forelse ($data['purchase_return'] as $item)
                                                     <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td>
-                                                            {{ $item->return_date }}</td>
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">
+                                                            {{ $item->purchase_return_date }}</td>
                                                         <td>
                                                             {{ $item->warehouse->name }}</td>
-                                                        <td>
-                                                            {{ $item->total_qty }}</td>
                                                         <td>
                                                             {{ $item->reson_for_cancellation }}</td>
                                                         <td>
                                                             {{ $item->return_note }}</td>
-                                                        <td>
-                                                            {{ $item->total_amount }}</td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_prs_qty += $item->total_qty;
+                                                            @endphp
+                                                            {{ $item->total_qty }}</td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_prs_amnt += $item->total_amount;
+                                                            @endphp
+                                                            {{ number_format($item->total_amount, 2) }}</td>
                                                     </tr>
                                                 @empty
                                                     <tr>
@@ -432,6 +471,13 @@
                                                     </tr>
                                                 @endforelse
                                             </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="5" class="text-right">Total :</th>
+                                                    <th class="text-right">{{ number_format($total_prs_qty, 2) }}</th>
+                                                    <th class="text-right">{{ number_format($total_prs_amnt, 2) }}</th>
+                                                </tr>
+                                            </tfoot>
                                         </table>
                                     </div>
                                 </div>
@@ -445,10 +491,14 @@
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-money nb"></i>Balance Report
                             </h2>
-
-
                             <div class="box-icon">
                                 <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" id="image1" class="tip" title=""
+                                            data-original-title="Save as Image">
+                                            <i class="icon fa fa-file-picture-o"></i>
+                                        </a>
+                                    </li>
                                     <li class="dropdown">
                                         <a href="#" id="pdf1" class="tip" title=""
                                             data-original-title="Download as PDF">
@@ -461,12 +511,7 @@
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
-                                    <li class="dropdown">
-                                        <a href="#" id="image1" class="tip" title=""
-                                            data-original-title="Save as Image">
-                                            <i class="icon fa fa-file-picture-o"></i>
-                                        </a>
-                                    </li>
+
                                 </ul>
                             </div>
                         </div>
@@ -478,48 +523,86 @@
                                     <div class="clearfix"></div>
 
                                     <div class="table-responsive">
-                                        <table id="PayRData"
-                                            class="table table-bordered table-hover table-striped table-condensed reports-table reports-table dataTable"
-                                            style="width: 100%;">
+                                        <table
+                                            class="table table-bordered table-hover table-striped table-condensed reports-table reports-table">
 
                                             <thead>
-                                                <tr role="row">
+                                                <tr>
                                                     <th>SL</th>
                                                     <th>Date</th>
+                                                    <th>Purchase ID</th>
+                                                    <th>Purchase Amount</th>
+                                                    <th>Purchase Return Amount</th>
                                                     <th>Payment Amount</th>
-                                                    <th>Purchase Return Total Amount</th>
-                                                    <th>Grand Total</th>
+                                                    <th>Amount Blance</th>
                                                 </tr>
                                             </thead>
                                             @php
-                                                $payment_amount = 0;
-                                                $purchase_amount = 0;
-                                                $grand_total = 0;
+                                                $purchase_total_amount = 0;
+                                                $purchase_return_total_amount = 0;
+                                                $total_purchase_return_without_purchase_id = 0;
+                                                $payment_total_amount = 0;
+                                                $blance_amount = 0;
                                             @endphp
                                             <tbody>
-                                                @forelse ($data['purchase'] as $item)
+                                                @forelse ($data['supplier_payment'] as $item)
                                                     <tr>
-                                                        <td>{{ $loop->iteration }}</td>
-                                                        <td class="">{{ $item->purchase_date }}</td>
-                                                        <td class="">
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="">{{ $item->date }}</td>
+                                                        <td class="text-center">
                                                             @php
-                                                                    $payment_amount += $item->total_amount;
+                                                                $prsId = '';
+                                                                if ($item->purchase) {
+                                                                    $extrastr = $item->purchase->id;
+                                                                    if (strlen($item->purchase->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                    }
+                                                                    $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id;
+                                                                }
                                                             @endphp
-                                                            {{ $item->total_amount }}
+                                                            {{ $prsId }}
                                                         </td>
-                                                        <td class="">
+                                                        <td class="text-right">
                                                             @php
-                                                                $purchase_return_total =  $item->purchase_return ? $item->purchase_return->total_amount : 0;
-                                                                $purchase_amount +=$purchase_return_total;
+                                                                if ($item->purchase) {
+                                                                    $purchase_amount = $item->purchase ? $item->purchase->total_amount : 0;
+                                                                } else {
+                                                                    $purchase_amount = 0;
+                                                                }
+                                                                $purchase_total_amount += $purchase_amount;
                                                             @endphp
-                                                            {{ $purchase_return_total}}
+                                                            {{ number_format($purchase_amount, 2) }}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                if ($item->purchase) {
+                                                                    if ($item->purchase->purchase_returns) {
+                                                                        $purchase_return_total = 0;
+                                                                        foreach ($item->purchase->purchase_returns as $return) {
+                                                                            $purchase_return_total += $return->total_amount;
+                                                                        }
+                                                                        $purchase_return_total_amount += $purchase_return_total;
+                                                                    }
+                                                                } else {
+                                                                    $purchase_return_total = 0;
+                                                                    $purchase_return_total_amount = 0;
+                                                                }
+                                                                $net_purchase_amount = $purchase_amount - $purchase_return_total;
+                                                            @endphp
+                                                            {{ number_format($purchase_return_total, 2) }}
+                                                        </td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $payment_total_amount += $item->amount;
+                                                            @endphp
+                                                            {{ number_format($item->amount, 2) }}
                                                         </td>
                                                         <td class="">
                                                             <div class="text-right">
                                                                 @php
-                                                                        $grand_total += $item->total_amount  -  $purchase_return_total;
+                                                                    $blance_amount += $item->amount - $net_purchase_amount;
                                                                 @endphp
-                                                                {{ $item->total_amount  -  $purchase_return_total}}
+                                                                {{ number_format($item->amount - $net_purchase_amount, 2) }}
                                                             </div>
                                                         </td>
                                                     </tr>
@@ -528,17 +611,53 @@
                                                         <td>No Data Found</td>
                                                     </tr>
                                                 @endforelse
+                                                <tr>
+                                                    <th colspan="3"></th>
+                                                    <th class="text-right">{{ number_format($purchase_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">
+                                                        {{ number_format($purchase_return_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($payment_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
+                                                </tr>
+                                                <tr>
+                                                    <th colspan="7">Following the purchase return value
+                                                        without purchase id </th>
+                                                </tr>
+                                                @forelse ($data['purchase_return_without_purchase_id'] as $item)
+                                                    <tr>
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->purchase_return_date }}</td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_purchase_return_without_purchase_id += $item->total_amount;
+                                                            @endphp
+                                                            {{ number_format($item->total_amount, 2) }}
+                                                        </td>
+                                                        <td></td>
+                                                        <td class="text-right">{{ number_format($item->total_amount, 2) }}
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
                                             </tbody>
                                             <tfoot>
                                                 <tr>
-                                                    <th class="text-center" colspan="2">TOTAL</th>
-                                                    <th>{{ $payment_amount }}</th>
-                                                    <th>{{ $purchase_amount }}</th>
-                                                    <th class="text-right">{{ $grand_total }}</th>
-                                                </tr>
-                                                <tr>
-                                                    <th class="text-right" colspan="4">Balance</th>
-                                                    <th class="text-right">{{ $grand_total }}</th>
+                                                    <th class="text-right" colspan="3">Total :</th>
+                                                    <th class="text-right">
+                                                        {{ number_format($purchase_total_amount, 2) }}</th>
+                                                    <th class="text-right">
+                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id, 2) }}
+                                                    </th>
+                                                    <th class="text-right">{{ number_format($payment_total_amount, 2) }}
+                                                    </th>
+                                                    <th class="text-right">
+                                                        {{ number_format($blance_amount + $total_purchase_return_without_purchase_id, 2) }}
+                                                    </th>
                                                 </tr>
                                             </tfoot>
                                         </table>
@@ -605,8 +724,7 @@
                 }
             </script>
 
-            <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}">
-            </script>
+            <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
                     $('#pdf').click(function(event) {
@@ -658,4 +776,3 @@
     </div>
     </div>
 @endsection
-

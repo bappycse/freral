@@ -159,7 +159,7 @@
                                                                 </li>
                                                             @endif
 
-                                                            <li><a href="#"><i class="fa fa-file-pdf-o"></i> Download as
+                                                            <li><a href="{{ route('admin.transfer.generatePDF', $transfer->id) }}"><i class="fa fa-file-pdf-o"></i> Download as
                                                                     PDF</a></li>
                                                             <li><a href="#" data-toggle="modal" data-target="#myModal"><i
                                                                         class="fa fa-envelope"></i> Email Transfer</a></li>

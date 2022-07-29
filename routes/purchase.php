@@ -14,7 +14,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('payment.histroy');
     Route::get('get-payment-histroy/{id}', [PurchaseController::class, 'get_paymnent_histroy'])
     ->name('purchase.get');
-    Route::get('generate-pdf/{id}', [PurchaseController::class, 'generatePDF'])
+    Route::get('purchase-generate-pdf/{id}', [PurchaseController::class, 'generatePDF'])
     ->name('purchase.generatePDF');
     Route::get('purchase-details/{id}', [PurchaseController::class, 'details'])
     ->name('purchase.details');

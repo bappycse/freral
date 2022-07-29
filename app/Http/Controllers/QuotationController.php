@@ -13,7 +13,7 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-
+use PDF;
 class QuotationController extends Controller
 {
     function __construct()
@@ -100,7 +100,7 @@ class QuotationController extends Controller
             'name' => $customer ? $customer->name : NUll,
             'phone' => $customer ? $customer->phone : NUll,
             'email' => $customer ? $customer->email : NUll,
-            'address' => $customer ? $customer->address : NUll,
+            'address' => $customer_details ? $customer_details->address : NUll,
             'company' => 'ABCD',
 
             'billing_name' => $customer_details ? $customer_details->name : NUll,
@@ -832,5 +832,13 @@ class QuotationController extends Controller
         $request->session()->forget('quotation_warehouse_customer_supplier');
         $request->session()->forget('quotation_product_list');
         return back()->with('info', 'Session Clear Successfully!');
+    }
+
+    public function generatePDF($id){
+        $quotation_details = Quotation::with('quotation_items', 'customer', 'warehouse', 'supplier','biller')
+        ->findOrFail($id);
+        view()->share('quotation_details', $quotation_details);
+        $pdf = PDF::loadView('admin.pages.quotation.myPDF', $quotation_details);
+        return $pdf->download('Quotation-' . $quotation_details->quotation_date.'-'. $quotation_details->id.'.pdf');
     }
 }
