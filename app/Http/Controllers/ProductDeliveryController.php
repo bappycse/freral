@@ -170,6 +170,6 @@ class ProductDeliveryController extends Controller
 
         view()->share('result', $result);
         $pdf = PDF::loadView('admin.pages.delivery.myPDF', $result);
-        return $pdf->download('Delivery_DO' . $result->order_date.'.pdf');
+        return $pdf->download('Delivery' . $result->order_date.'-'. $result->id.'.pdf');
     }
 }

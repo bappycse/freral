@@ -39,4 +39,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/update-transfer-session-forget', [TransferController::class, 'update_transfer_session_forget'])
         ->name('update_transfer_session_forget');
+
+    Route::get('transfer-generate-pdf/{id}', [TransferController::class, 'generatePDF'])
+        ->name('transfer.generatePDF');
 });

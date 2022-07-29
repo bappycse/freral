@@ -109,7 +109,7 @@
             </a>
         </div>
         <div class="btn-group">
-            <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+            <a href="{{ route('admin.transfer.generatePDF', $result->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                 <i class="fa fa-download"></i>
                 <span class="hidden-sm hidden-xs">PDF</span>
             </a>

@@ -40,7 +40,7 @@
                         @endphp
                         <div class="row">
 
-                            <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128) !!}</div>
+                            <div class="col-xs-5">{!! $generator->getBarcode($tId, $generator::TYPE_CODE_128,1,50) !!}</div>
                             <div class="col-xs-2"><span>&nbsp;&nbsp;&nbsp;</span></div>
                             <div class="col-xs-5">{!! QrCode::size(100)->generate(route('admin.transfer.show', $transfer_details->id)) !!}</div>
                         </div>
@@ -127,7 +127,7 @@
                         </a>
                     </div>
                     <div class="btn-group">
-                        <a href="" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
+                        <a href="{{ route('admin.transfer.generatePDF', $transfer_details->id) }}" class="tip btn btn-primary" title="" data-original-title="Download as PDF">
                             <i class="fa fa-download"></i>
                             <span class="hidden-sm hidden-xs">PDF</span>
                         </a>
