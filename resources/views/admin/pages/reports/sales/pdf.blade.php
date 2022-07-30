@@ -45,11 +45,11 @@
                 <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
                 <td class="text-center">
                     @if ($item->payment_status == 2)
-                        <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                        <span>{{ 'Partial' }}</span>
                     @elseif($item->payment_status == 0)
-                        <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                        <span>{{ 'Due' }}</span>
                     @elseif($item->payment_status == 1)
-                        <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                        <span>{{ 'Paid' }}</span>
                     @endif
                 </td>
                 <td class="text-right">
