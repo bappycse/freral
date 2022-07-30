@@ -34,13 +34,13 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Form </label>
                                     <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                        value="{{ date('Y-m-d') }}" required>
+                                        value="" required>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="end_date">To </label>
-                                    <input type="date" name="end_date" id="end_date" class="form-control validate" value="">
+                                    <input type="date" name="end_date" id="end_date" class="form-control validate" value="{{ date('Y-m-d') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">

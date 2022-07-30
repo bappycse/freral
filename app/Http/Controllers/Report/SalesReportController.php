@@ -93,7 +93,7 @@ class SalesReportController extends Controller
     public function getSalesReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'warehouse', 'customer')
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer','user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
