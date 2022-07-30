@@ -11,6 +11,7 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class SalesReportController extends Controller
 {
@@ -93,7 +94,7 @@ class SalesReportController extends Controller
     public function getSalesReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'warehouse', 'customer')
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer','user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -110,7 +111,7 @@ class SalesReportController extends Controller
     {
         $data = $request->session()->get('sale_data');
 
-        $exl = Excel::download(new SalesExport($data), 'Sale Report.csv');
+        $exl = Excel::download(new SalesExport($data), 'Sale Report.xlsx');
         ob_end_clean();
         return $exl;
     }
@@ -118,7 +119,10 @@ class SalesReportController extends Controller
     public function pdf(Request $request)
     {
         $data = $request->session()->get('sale_data');
-        return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.pdf', $data);
+        return $pdf->download('Sale Report.pdf');
+        // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
 
     public function getProductReport()

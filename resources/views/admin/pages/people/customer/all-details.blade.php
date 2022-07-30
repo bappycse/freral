@@ -781,18 +781,6 @@
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
-                    $('#pdf').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
                     $('#image').click(function(event) {
                         event.preventDefault();
                         html2canvas($('.sales-table'), {
@@ -801,19 +789,7 @@
                             }
                         });
                         return false;
-                    });
-                    $('#pdf1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
+                    });;
                     $('#image1').click(function(event) {
                         event.preventDefault();
                         html2canvas($('.return-table'), {

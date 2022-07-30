@@ -104,7 +104,7 @@
                         });
                     </script>
 
-                    <div class="box sales-table">
+                    <div class="box purchase-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Purchase Report </h2>
 
@@ -123,7 +123,7 @@
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_purchase_report_pdf.purchasePDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
@@ -132,8 +132,8 @@
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
-                                    <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                    <li class="dropdown"> 
+                                        <a href="{{ route('admin.supplier_purchase_report_xlxs.purchasesXLXS',$supplier->id) }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -344,7 +344,7 @@
                             });
                         });
                     </script>
-                    <div class="box">
+                    <div class="box balance-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Purchase Return Report </h2>
 
@@ -367,19 +367,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_return_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_return_report_xlxs.returnXLXS',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image" class="tip" title=""
+                                        <a href="#" id="image1" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -540,19 +540,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip" title=""
+                                        <a href="#" id="image2" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_balance_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_balance_report_xlxs.balanceXLXS',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -803,42 +803,27 @@
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
-                    $('#pdf').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
                     $('#image').click(function(event) {
                         event.preventDefault();
-                        html2canvas($('.sales-table'), {
+                        html2canvas($('.purchase-table'), {
                             onrendered: function(canvas) {
                                 openImg(canvas.toDataURL());
                             }
                         });
                         return false;
                     });
-                    $('#pdf1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
                     $('#image1').click(function(event) {
                         event.preventDefault();
-                        html2canvas($('.payments-table'), {
+                        html2canvas($('.return-table'), {
+                            onrendered: function(canvas) {
+                                openImg(canvas.toDataURL());
+                            }
+                        });
+                        return false;
+                    });
+                    $('#image2').click(function(event) {
+                        event.preventDefault();
+                        html2canvas($('.balance-table'), {
                             onrendered: function(canvas) {
                                 openImg(canvas.toDataURL());
                             }

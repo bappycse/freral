@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
-                <li class="active">Add Sales Report </li>
+                <li class="active">Sales Report </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -81,22 +81,30 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $sub_total = NULL;
-                                    $quantity = NULL;
-                                    $discounts = NULL;
-                                    $shipping_charge = NULL;
-                                    $tax = NULL;
-                                    $grand_total = NULL;
+                                    $sub_total = null;
+                                    $quantity = null;
+                                    $discounts = null;
+                                    $shipping_charge = null;
+                                    $tax = null;
+                                    $grand_total = null;
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->id }}</td>
                                         <td>{{ $item->order_date }}</td>
-                                        <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
-                                        <td>{{ Auth::user()->name }}</td>
-                                        <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                        <td>{{ $item->payment_status }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
+                                        <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
+                                        <td>
+                                            @if ($item->payment_status == 2)
+                                                <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
                                         <td>
                                             {{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}
                                             @php
@@ -142,12 +150,12 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="7">TOTAL</th>
-                                    <th>{{$quantity}}</th>
-                                    <th>{{$sub_total}}</th>
-                                    <th>{{$discounts}}</th>
-                                    <th>{{$shipping_charge}}</th>
-                                    <th>{{$tax}}</th>
-                                    <th>{{$grand_total}}</th>
+                                    <th>{{ $quantity }}</th>
+                                    <th>{{ $sub_total }}</th>
+                                    <th>{{ $discounts }}</th>
+                                    <th>{{ $shipping_charge }}</th>
+                                    <th>{{ $tax }}</th>
+                                    <th>{{ $grand_total }}</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -161,7 +169,6 @@
         </div>
     </div>
     @push('scripts')
-        <script>
-        </script>
+        <script></script>
     @endpush
 @endsection

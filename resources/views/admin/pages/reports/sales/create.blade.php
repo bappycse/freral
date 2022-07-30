@@ -34,13 +34,13 @@
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Form </label>
                                     <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                        value="{{ date('Y-m-d') }}" required>
+                                        value="">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="end_date">To </label>
-                                    <input type="date" name="end_date" id="end_date" class="form-control validate" value="">
+                                    <input type="date" name="end_date" id="end_date" class="form-control" value="{{ date('Y-m-d') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -49,7 +49,7 @@
                                     <select name="warehouse_id" id="warehouse_id" class="form-control">
                                         <option value="">All</option>
                                         @foreach ($warehouse as $item)
-                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
                                         @endforeach
                                     </select>
                                 </div>

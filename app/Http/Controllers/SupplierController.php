@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SupplierBalanceReportExport;
+use App\Exports\SupplierPurchaseReportExport;
+use App\Exports\SupplierReturnReportExport;
 use App\Models\Purchase;
 use App\Models\PurchaseReturn;
 use App\Models\PurchaseReturnItem;
@@ -9,6 +12,8 @@ use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
 use App\Models\Warehouse;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class SupplierController extends Controller
 {
@@ -262,5 +267,64 @@ class SupplierController extends Controller
         Supplier::where('id', $id)->update($supplierData);
 
         return redirect()->back()->with('info', 'Update Successfully');
+    }
+    public function purchasePDF($id)
+    {
+        $data['purchase'] = Purchase::where('supplier_id', $id)
+            ->with('warehouse', 'user')->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.supplier.purchasePDF', $data);
+        return $pdf->download('Supplier-Purchase-Report.pdf');
+    }
+
+    public function purchaseXLXS($id)
+    {
+        $data['purchase'] = Purchase::where('supplier_id', $id)
+            ->with('warehouse', 'user')->get();
+        $exl = Excel::download(new SupplierPurchaseReportExport($data), 'Supplier-Purchase-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function returnPDF($id)
+    {
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id', $id)
+            ->with('purchase', 'warehouse')->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.supplier.returnPDF', $data);
+        return $pdf->download('Supplier-Return-Report.pdf');
+    }
+    public function returnXLXS($id)
+    {
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id', $id)
+            ->with('purchase', 'warehouse')->get();
+        $exl = Excel::download(new SupplierReturnReportExport($data), 'Supplier-Return-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function balancePDF($id)
+    {
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
+
+        $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.supplier.balancePDF', $data);
+        return $pdf->download('Supplier-Balance-Report.pdf');
+    }
+    public function balanceXLXS($id)
+    {
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
+
+        $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->get();
+        $exl = Excel::download(new SupplierBalanceReportExport($data), 'Supplier-Balance-Report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 }
