@@ -29,10 +29,10 @@
 
                 <div class="col-xs-5">
                     From:
-                    <h2 class="">{{ $order_detail->user->name }}</h2>
-                    {{ $order_detail->user->address }} <br>
-                    <p></p>Tel: {{ $order_detail->user->phone }} <br>
-                    Email: {{ $order_detail->user->email }}
+                    <h2 class="">{{ $order_detail->user ? ucfirst($order_detail->user->name) : '' }}</h2>
+                    {{-- {{ $order_detail->user ? $order_detail->user->address : '' }} <br>
+                    <p></p>Tel: {{ $order_detail->user ? $order_detail->user->phone : '' }} <br> --}}
+                    Email: {{ $order_detail->user ? $order_detail->user->email : '' }}
                     <div class="clearfix"></div>
                 </div>
 
@@ -89,7 +89,10 @@
 
                             {!! $generator->getBarcode(
                                 'ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id,
-                                $generator::TYPE_CODE_128, 1, 50) !!}
+                                $generator::TYPE_CODE_128,
+                                1,
+                                50,
+                            ) !!}
                             {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
                         </div>
                     </div>

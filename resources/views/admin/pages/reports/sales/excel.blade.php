@@ -1,3 +1,4 @@
+<h2 class="text-center">Sales Report</h2>
 <table>
     <thead>
         <tr>
@@ -27,45 +28,60 @@
         @endphp
         @forelse ($data as $item)
             <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->id }}</td>
-                <td>{{ $item->order_date }}</td>
-                <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
-                <td>{{ Auth::user()->name }}</td>
-                <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                <td>{{ $item->payment_status }}</td>
+                <td class="text-center">{{ $loop->iteration }}</td>
                 <td>
-                    {{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}
                     @php
-                        $quantity += $item->order_items[0]['quantity'];
+                        $extrastr = $item->id;
+                        if (strlen($item->id) < 6) {
+                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                    } @endphp
+                    ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                </td>
+                <td class="text-center">{{ $item->order_date }}</td>
+                <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
+                <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
+                <td class="text-center">
+                    @if ($item->payment_status == 2)
+                        <span>{{ 'Partial' }}</span>
+                    @elseif($item->payment_status == 0)
+                        <span>{{ 'Due' }}</span>
+                    @elseif($item->payment_status == 1)
+                        <span>{{ 'Paid' }}</span>
+                    @endif
+                </td>
+                <td class="text-right">
+                    {{ $item->total_qty }}
+                    @php
+                        $quantity += $item->total_qty;
                     @endphp
                 </td>
-                <td>
-                    {{ $item->sub_total }}
+                <td class="text-right">
+                    {{ number_format($item->sub_total, 2) }}
                     @php
                         $sub_total += $item->sub_total;
                     @endphp
                 </td>
-                <td>
-                    {{ $item->discounts }}
+                <td class="text-right">
+                    {{ $item->order_discount }}
                     @php
-                        $discounts += $item->discounts;
+                        $discounts += $item->order_discount;
                     @endphp
                 </td>
-                <td>
+                <td class="text-right">
                     {{ $item->shipping_charge }}
                     @php
                         $shipping_charge += $item->shipping_charge;
                     @endphp
                 </td>
-                <td>
+                <td class="text-right">
                     {{ $item->taxes_value }}
                     @php
                         $tax += $item->taxes_value;
                     @endphp
                 </td>
-                <td>
-                    {{ $item->grand_total }}
+                <td class="text-right">
+                    {{ number_format($item->grand_total, 2) }}
                     @php
                         $grand_total += $item->grand_total;
                     @endphp
@@ -79,12 +95,12 @@
     <tfoot>
         <tr>
             <th colspan="7">TOTAL</th>
-            <th>{{ $quantity }}</th>
-            <th>{{ $sub_total }}</th>
-            <th>{{ $discounts }}</th>
-            <th>{{ $shipping_charge }}</th>
-            <th>{{ $tax }}</th>
-            <th>{{ $grand_total }}</th>
+            <th class="text-right">{{ $quantity }}</th>
+            <th class="text-right">{{ $sub_total }}</th>
+            <th class="text-right">{{ $discounts }}</th>
+            <th class="text-right">{{ $shipping_charge }}</th>
+            <th class="text-right">{{ $tax }}</th>
+            <th class="text-right">{{ $grand_total }}</th>
         </tr>
     </tfoot>
 </table>

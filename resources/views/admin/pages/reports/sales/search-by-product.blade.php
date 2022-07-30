@@ -15,7 +15,7 @@
         </div>
     </div>
     <div class="box">
-        <div class="box-header">
+        {{-- <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report 
             </h2>
             <div class="box-icon">
@@ -36,7 +36,7 @@
                                     Excel file </a>
                             </li>
                             <li>
-                                <a href="#" data-action="export_pdf">
+                                <a href="{{ route('admin.report.report_by_product_pdf') }}" data-action="export_pdf">
                                     <i class="fa fa-file-pdf-o
                                     "></i> Download to Pdf file </a>
                             </li>
@@ -50,12 +50,12 @@
                     </li>
                 </ul>
             </div>
-        </div>
+        </div> --}}
         <div class="box-content">
 
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext">Please use the input fields for query your report as you want </p>
+                    <p class="introtext"> <strong> Please use the input fields for query your report as you want</strong> </p>
                     @include('admin.alert_message')
 
 

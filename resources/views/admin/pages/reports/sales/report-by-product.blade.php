@@ -1,4 +1,41 @@
+<div class="box-header">
+    <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report 
+    </h2>
+    <div class="box-icon">
+        <ul class="btn-tasks">
+            <li class="dropdown">
+                <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                    <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                </a>
+                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+
+                    <li>
+                        <a href="#" data-toggle="modal" data-target="#">
+                            <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.report.report_by_product_excel',$product_id) }}"  data-action="export_excel">
+                            <i class="fa fa-file-excel-o"></i> Export to
+                            Excel file </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.report.report_by_product_pdf',$product_id) }}" data-action="export_pdf">
+                            <i class="fa fa-file-pdf-o
+                            "></i> Download to Pdf file </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="#" id="delete" data-action="delete">
+                            <i class="fa fa-trash-o"></i> Delete
+                            Product Report </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
 <table class="table table-bordered table-hover table-striped reports-table">
+    <input type="hidden" name="product_id" value="{{ $product_id }}">
     <thead>
         <tr>
             <th>SL</th>
