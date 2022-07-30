@@ -8,6 +8,7 @@ use App\Models\PurchaseReturnItem;
 use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
+use App\Models\Warehouse;
 
 class SupplierController extends Controller
 {
@@ -107,11 +108,11 @@ class SupplierController extends Controller
 
     public function getAllDetails($id)
     {
-
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
         $supplier = Supplier::with(['supplier_payment', 'purchase' => function ($q) {
-            $q->with('purchase_items', 'purchase_return', 'warehouse','user');
+            $q->with('purchase_items', 'purchase_return', 'warehouse', 'user');
         }, 'purchase_return' => function ($q) {
-            $q->with('purchase_return_item','purchase', 'warehouse');
+            $q->with('purchase_return_item', 'purchase', 'warehouse');
         }])->findOrFail($id);
 
 
@@ -132,6 +133,72 @@ class SupplierController extends Controller
         $data['purchase'] = $supplier->purchase;
         $data['purchase_return'] = $supplier->purchase_return;
         // $data['balance'] = $supplier->supplier_payment;
+
+        return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
+    }
+    public function purchaseReport(Request $request)
+    {
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
+        $supplier = Supplier::with(['supplier_payment'])->findOrFail($request->supplier_id);
+
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $request->supplier_id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
+
+        $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $request->supplier_id)
+            ->where('purchase_id', NULL)->get();
+
+        $data['total_amount'] = Purchase::where('supplier_id', $request->supplier_id)->sum('total_amount');
+        $data['total_purchase_return_amount'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->sum('total_amount');
+        $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $request->supplier_id)->sum('amount');
+        $data['total_purchase'] = Purchase::where('supplier_id', $request->supplier_id)->count('supplier_id');
+        $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
+
+        $data['purchase'] = Purchase::where('supplier_id', $request->supplier_id)
+            ->with('purchase_items', 'purchase_return', 'warehouse', 'user')
+            ->WithPurchaseFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id
+            )->get();
+
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)
+            ->with('purchase_return_item', 'purchase', 'warehouse','user')
+            ->get();
+
+        return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
+    }
+    public function purchaseReturnReport(Request $request)
+    {
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
+        $supplier = Supplier::with(['supplier_payment'])->findOrFail($request->supplier_id);
+
+        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $request->supplier_id)
+            ->with(['purchase' => function ($q) {
+                $q->with('purchase_returns');
+            }])->get();
+
+        $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $request->supplier_id)
+            ->where('purchase_id', NULL)->get();
+
+        $data['total_amount'] = Purchase::where('supplier_id', $request->supplier_id)->sum('total_amount');
+        $data['total_purchase_return_amount'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->sum('total_amount');
+        $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $request->supplier_id)->sum('amount');
+        $data['total_purchase'] = Purchase::where('supplier_id', $request->supplier_id)->count('supplier_id');
+        $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
+
+        $data['purchase'] = Purchase::where('supplier_id', $request->supplier_id)
+            ->with('purchase_items', 'purchase_return', 'warehouse', 'user')
+            ->get();
+
+        $data['purchase_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)
+            ->with('purchase_return_item', 'purchase', 'warehouse','user')
+            ->WithPurchaseReturnFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id
+            )->get();
 
         return view('admin.pages.people.supplier.all-details', compact('data', 'supplier'));
     }
