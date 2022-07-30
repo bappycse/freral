@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Report;
 use App\Exports\SalesExport;
 use App\Exports\SalesItemExport;
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\Warehouse;
@@ -93,7 +94,7 @@ class SalesReportController extends Controller
     public function getSalesReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'warehouse', 'customer','user')
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -128,9 +129,14 @@ class SalesReportController extends Controller
 
     public function getReportByProduct(Request $request)
     {
-        $product_id = 20;
-        return  $product = ProductOrderItem::with('order')->where('product_id', $product_id)->get();
-        return view('admin.pages.reports.sales.report-by-product');
+        if ($request->ajax()) {
+            $data = ProductOrderItem::with(['order', 'product' => function ($q) {
+                $q->with('brand', 'productPrices', 'productColor');
+            }])->where('product_id', $request->product_id)->get();
+
+            $view = view('admin.pages.reports.sales.report-by-product', compact('data'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 
     public function getItem()
@@ -142,7 +148,9 @@ class SalesReportController extends Controller
     public function getItemReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'warehouse')
+        $data = ProductOrderItem::with(['order', 'warehouse','product'=>function($q){
+            $q->with('brand','productColor','productSize');
+        }])
             ->withFilters(
                 $request->start_date,
                 $request->end_date,

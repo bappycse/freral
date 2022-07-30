@@ -33,10 +33,17 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
     Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
     Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
-    Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
-    Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
-    Route::get('/item-report', [SalesReportController::class, 'getItem'])->name('report.item_report');
-    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])->name('report.get_item');
+
+    Route::get('/report_product', [SalesReportController::class, 'getProductReport'])
+    ->name('report.report_product');
+    Route::get('/report_by_product', [SalesReportController::class, 'getReportByProduct'])
+    ->name('report.report_by_product');
+    
+    Route::get('/item-report', [SalesReportController::class, 'getItem'])
+    ->name('report.item_report');
+    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])
+    ->name('report.get_item');
+
     Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])->name('report.item_excel');
     Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])->name('report.item_pdf');
 

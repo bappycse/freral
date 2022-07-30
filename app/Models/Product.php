@@ -23,19 +23,16 @@ class Product extends Model
 
   protected static function boot()
   {
-      parent::boot();
+    parent::boot();
 
-      static::deleted(function ($product) {
-          $product->productImages()->delete();
-      });
-      static::deleted(function ($product) {
-        $product->brand()->delete();
+    static::deleted(function ($product) {
+      $product->productImages()->delete();
     });
-      static::deleted(function ($product) {
-        $product->productPrices()->delete();
+    static::deleted(function ($product) {
+      $product->productPrices()->delete();
     });
-      static::deleted(function ($product) {
-        $product->wishlistProduct()->delete();
+    static::deleted(function ($product) {
+      $product->wishlistProduct()->delete();
     });
   }
 
@@ -120,8 +117,7 @@ class Product extends Model
   {
     return $query->when($keyword, function ($query) use ($keyword) {
       $query->where('sku', 'LIKE', "%$keyword%")
-      ->orWhere('name', 'LIKE', "%$keyword%");
+        ->orWhere('name', 'LIKE', "%$keyword%");
     });
   }
-  
 }

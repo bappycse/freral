@@ -21,6 +21,11 @@ class ProductOrderItem extends Model
     {
         return $this->belongsTo(Product::class,'product_id');
     }
+    
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {

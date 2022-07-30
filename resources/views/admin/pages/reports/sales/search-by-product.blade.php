@@ -1,14 +1,14 @@
 @extends('admin.layouts.master')
 @section('title')
-    Product Report
+    Sale Report
 @endsection
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Product Report</a></li>
-                <li class="active">Add Product Report </li>
+                <li><a href="#">Sale Report</a></li>
+                <li class="active">Single Product Sale Report </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Product Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report 
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -34,6 +34,11 @@
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#" data-action="export_pdf">
+                                    <i class="fa fa-file-pdf-o
+                                    "></i> Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -55,12 +60,36 @@
 
 
                     <div class="row">
-                        <form action="{{ route('admin.report.report_by_product') }}" method="post" enctype="multipart/form-data">
+                        <form action="{{ route('admin.report.report_by_product') }}" method="post"
+                            enctype="multipart/form-data">
                             @csrf
-                            <div class="col-md-3">
+
+                            <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
+                                <div class="well well-sm">
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <div class="input-group wide-tip">
+                                            <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                                <i class="fa fa-barcode addIcon fa-2x"></i>
+                                            </div>
+                                            <input type="text" name="add_item" value="" onchange="set_null();"
+                                                onclick="set_null();" class="form-control ui-autocomplete-input input-lg"
+                                                id="add_item" placeholder="Enter Product Name or SKU for Search" autocomplete="on">
+                                            <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                                <a href="#" id="addManually" class="tip" title=""
+                                                    data-original-title="Search Product" tabindex="-1"> <i
+                                                        class="fa fa-search addIcon fa-2x" id="addIcon"></i>
+                                                </a>
+                                                {{-- <input type="submit" class="btn btn-info btn-block" value="Search"> --}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            {{-- <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="product_id">Product Name </label>
-                                    <input type="text" name="product_id" id="product_id" class="form-control validate"
+                                    <label data-error="wrong" data-success="right" for="product">Product Name </label>
+                                    <input type="text" name="product" id="product" class="form-control validate"
                                         placeholder="Enter Product Name" value="" required>
                                 </div>
                             </div>
@@ -69,20 +98,76 @@
                                     <label data-error="wrong" data-success="right" for="">&nbsp;&nbsp;&nbsp;</label>
                                     <input type="submit" class="btn btn-info btn-block" value="Search">
                                 </div>
-                            </div>
+                            </div> --}}
 
                         </form>
                     </div>
-                    <br>
+                    <div class="row" id="reportResult">
+
+
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
-
-
-
 @endsection
 @push('scripts')
+    <script>
+        $("#add_item").autocomplete({
 
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.report.report_by_product') }}',
+                    data: {
+                        product_id: product_id,
+                    },
+                    success: function(response) {
+                        console.log(response);
+                        $("#add_item").val('');
+                        $("#reportResult").html(response.html);
+                        
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
+        }
+    </script>
 @endpush
