@@ -190,7 +190,7 @@ class TransferController extends Controller
 
         $product_transfer = [
 
-            // 'biller_id' => Auth::user()->id,
+            'created_by' => Auth::user()->id,
             'warehouse_id' => $request->warehouse_id,
             'to_warehouse_id' => $request->to_warehouse_id,
             'reference_no' => $request->reference_no,
