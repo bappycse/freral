@@ -230,7 +230,7 @@
                     <tr>
                         <td>
                             <p style="height: 40px;">Seller:
-                                {{ $order_detail->user->name }} </p>
+                                {{ $order_detail->user ? ucfirst($order_detail->user->name) : '' }} </p>
                             <hr>
                             <p>Stamp $ Sign</p>
                         </td>
