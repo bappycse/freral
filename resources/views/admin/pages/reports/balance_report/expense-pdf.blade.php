@@ -1,4 +1,9 @@
-<table>
+<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
+{{-- Asset For Black & White PDF  --}}
+<link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
+{{-- Asset For ColorFull PDF  --}}
+{{-- <link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet"> --}}
+<table class="table table-bordered table-hover table-striped">
 
     <thead>
         <tr>

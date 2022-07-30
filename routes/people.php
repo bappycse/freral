@@ -29,6 +29,21 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::post('supplier/purchase-return-report', [SupplierController::class, 'purchaseReturnReport'])
     ->name('supplier.purchase_return_report');
 
+    Route::get('supplier/purchase_report_pdf/{id}', [SupplierController::class, 'purchasePDF'])
+    ->name('supplier_purchase_report_pdf.purchasePDF');
+    Route::get('supplier/purchase_report_xlxs/{id}', [SupplierController::class, 'purchaseXLXS'])
+    ->name('supplier_purchase_report_xlxs.purchasesXLXS');
+
+    Route::get('supplier/return_report_pdf/{id}', [SupplierController::class, 'returnPDF'])
+    ->name('supplier_return_report_pdf.returnPDF');
+    Route::get('supplier/return_report_xlxs/{id}', [SupplierController::class, 'returnXLXS'])
+    ->name('supplier_return_report_xlxs.returnXLXS');
+
+    Route::get('supplier/balance_report_pdf/{id}', [SupplierController::class, 'balancePDF'])
+    ->name('supplier_balance_report_pdf.returnPDF');
+    Route::get('supplier/balance_report_xlxs/{id}', [SupplierController::class, 'balanceXLXS'])
+    ->name('supplier_balance_report_xlxs.balanceXLXS');
+
     Route::resource('customers', CustomerController::class);
     Route::get('store-from-sale', [CustomerController::class, 'storeFromSale'])
         ->name('customer.store_from_sale');

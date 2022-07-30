@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
-                <li class="active">Add Sales Report </li>
+                <li class="active">Sales Report </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -103,13 +103,14 @@
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">{{ $item->order_date }}</td>
-                                        <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            {{ $item->user ? $item->user->name : '' }}
+                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
                                         </td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->customer ? $item->customer->name : '' }}
+                                            data-target="#modalDetails">
+                                            {{ $item->customer ? ucfirst($item->customer->name) : '' }}
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">

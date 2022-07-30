@@ -1,7 +1,7 @@
 <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
 <link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
-<table class="table table-bordered table-hover table-striped">
+<h2 class="text-center">Sales Report</h2>
+<table class="table table-bordered table-hover table-striped" style="font-size: 10px">
     <thead>
         <tr>
             <th>SL</th>
@@ -33,10 +33,18 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $item->id }}</td>
                 <td>{{ $item->order_date }}</td>
-                <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
-                <td>{{ Auth::user()->name }}</td>
-                <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                <td>{{ $item->payment_status }}</td>
+                <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
+                <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
+                <td> 
+                    @if ($item->payment_status == 2)
+                    <span>{{ 'Partial' }}</span>
+                @elseif($item->payment_status == 0)
+                    <span>{{ 'Due' }}</span>
+                @elseif($item->payment_status == 1)
+                    <span>{{ 'Paid' }}</span>
+                @endif
+            </td>
                 <td>
                     {{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}
                     @php

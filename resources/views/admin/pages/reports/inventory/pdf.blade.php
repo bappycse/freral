@@ -1,34 +1,31 @@
+<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
 <link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
-
-<div class="row">
-    <div class="col-lg-12">
-        <div class="table-responsive">
-            <table class="inventory_summary_table" style="font-size: 10px">
+            <table class="table table-bordered table-hover table-striped reports-table">
                 <thead>
                     <tr>
-                        <th colspan="2">
+                        <th colspan="1">
                             @if ($data['warehouse'] != 'All')
-                                Warehouse: {{ ucfirst($data['warehouse']->name) }}
+                                {{ ucfirst($data['warehouse']->name) }}
                             @else
                                 Warehouse: All
                             @endif
                         </th>
-                        <th colspan="5">
-                            Low Inventory
+                        <th colspan="4">
+                            Inventory
                         </th>
-                        <th colspan="3">
+                        <th colspan="2">
                             Date: {{ date('Y-m-d H:m A') }}
                         </th>
                     </tr>
 
                     <tr>
-                        <th  style="padding: 0px">SL</th>
-                        <th  style="padding: 0px">SKU</th>
-                        <th  style="padding: 0px">Name</th>
-                        <th  style="padding: 0px">Sale Price</th>
-                        <th  style="padding: 0px">Cost Price</th>
-                        <th  style="padding: 0px">Quantity</th>
-                        <th  style="padding: 0px">Total Cost</th>
+                        <th>SL</th>
+                        <th>Name & SKU</th>
+                        <th>Brand</th>
+                        <th>Sale Price</th>
+                        <th>Cost Price</th>
+                        <th>Quantity</th>
+                        <th>Total Cost</th>
                     </tr>
                 </thead>
                 @php
@@ -38,18 +35,17 @@
                 <tbody>
                     @foreach ($data['products'] as $item)
                         <tr>
-                            <td style="padding: 0px">{{ $loop->iteration }}</td>
-                            <td style="padding: 0px">{{ $item->product->sku }}</td>
-                            <td style="padding: 0px">
-                                {{ $item->product->name }}
-                                {{ $item->product->brand ? $item->product->brand->brand_name : '' }} <br>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>
+                                {{ $item->product->sku }}-- {{ $item->product->name }} <br>
                                 {{ $item->product->productColor ? $item->product->productColor->name : '' }} <br>
                                 {{ $item->product->productSize ? $item->product->productSize->name : '' }}
                             </td>
-                            <td style="padding: 0px">{{ $item->price }}</td>
-                            <td style="padding: 0px">{{ $item->product->cost_price }}</td>
-                            <td style="padding: 0px">{{ $item->quantity }}</td>
-                            <td style="padding: 0px">{{ $item->product->cost_price * $item->quantity }}</td>
+                            <td> {{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                            <td>{{ $item->price }}</td>
+                            <td>{{ $item->product->cost_price }}</td>
+                            <td>{{ $item->quantity }}</td>
+                            <td>{{ $item->product->cost_price * $item->quantity }}</td>
                         </tr>
 
                         @php
@@ -66,6 +62,3 @@
                     </tr>
                 </tfoot>
             </table>
-        </div>
-    </div>
-</div>

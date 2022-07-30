@@ -12,80 +12,39 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class SalesReportController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
+        //
     }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         return view('admin.pages.reports.sales.create', compact('warehouse'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         //
     }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         //
@@ -94,7 +53,7 @@ class SalesReportController extends Controller
     public function getSalesReport(Request $request)
     {
         $warehouse = $request->warehouse_id;
-        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer','user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
@@ -111,7 +70,7 @@ class SalesReportController extends Controller
     {
         $data = $request->session()->get('sale_data');
 
-        $exl = Excel::download(new SalesExport($data), 'Sale Report.csv');
+        $exl = Excel::download(new SalesExport($data), 'Sale Report.xlsx');
         ob_end_clean();
         return $exl;
     }
@@ -119,7 +78,10 @@ class SalesReportController extends Controller
     public function pdf(Request $request)
     {
         $data = $request->session()->get('sale_data');
-        return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.pdf', $data);
+        return $pdf->download('Sale Report.pdf');
+        // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
 
     public function getProductReport()
