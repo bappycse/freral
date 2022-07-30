@@ -38,4 +38,15 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])->name('customer.sales_report');
     Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
     Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
+
+    Route::get('customer/sales_report_pdf/{id}', [CustomerController::class, 'salesPDF'])
+    ->name('customer_sales_report_pdf.salesPDF');
+    Route::get('customer/sales_report_xlxs/{id}', [CustomerController::class, 'salesXLXS'])
+    ->name('customer_sales_report_xlxs.salesXLXS');
+
+    Route::get('customer/return_report_pdf/{id}', [CustomerController::class, 'returnPDF'])
+    ->name('customer_return_report_pdf.returnPDF');
+
+    Route::get('customer/return_report_xlxs/{id}', [CustomerController::class, 'returnXLXS'])
+    ->name('customer_return_report_xlxs.returnXLXS');
 });

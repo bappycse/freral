@@ -127,13 +127,13 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf" class="tip" title=""
+                                        <a href="{{ route('admin.customer_sales_report_pdf.salesPDF',$customer->id) }}" class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                        <a href="{{ route('admin.customer_sales_report_xlxs.salesXLXS',$customer->id) }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -358,7 +358,7 @@
                             });
                         });
                     </script>
-                    <div class="box">
+                    <div class="box return-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Customer Return Report </h2>
 
@@ -381,19 +381,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf" class="tip" title=""
+                                        <a href="{{ route('admin.customer_return_report_pdf.returnPDF',$customer->id) }}" class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                        <a href="{{ route('admin.customer_return_report_xlxs.returnXLXS',$customer->id) }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image" class="tip" title=""
+                                        <a href="#" id="image1" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -578,7 +578,7 @@
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip" title=""
+                                        <a href="#" id="image2" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -812,6 +812,15 @@
                         return false;
                     });
                     $('#image1').click(function(event) {
+                        event.preventDefault();
+                        html2canvas($('.return-table'), {
+                            onrendered: function(canvas) {
+                                openImg(canvas.toDataURL());
+                            }
+                        });
+                        return false;
+                    });
+                    $('#image2').click(function(event) {
                         event.preventDefault();
                         html2canvas($('.payments-table'), {
                             onrendered: function(canvas) {
