@@ -581,7 +581,7 @@
                                 </li>
                             </ul>
                         </li>
-                        <li id="reports_index">
+                        {{-- <li id="reports_index">
                             <a href="#"> <i class="fa fa-bars"></i><span class="text"> Overview Chart</span>
                             </a>
                         </li>
@@ -601,15 +601,15 @@
                             <a href="admin/reports/quantity_alerts"> <i class="fa fa-bar-chart-o"></i><span
                                     class="text"> Product Quantity
                                     Alerts</span> </a>
-                        </li>
+                        </li> --}}
                         <li id="reports_products">
                             <a href="admin/reports/products"> <i class="fa fa-barcode"></i><span class="text">
                                     Products Report</span> </a>
                         </li>
-                        <li id="reports_adjustments">
+                        {{-- <li id="reports_adjustments">
                             <a href="admin/reports/adjustments"> <i class="fa fa-filter"></i><span
                                     class="text"> Adjustments Report</span> </a>
-                        </li>
+                        </li> --}}
                         <li id="reports_categories">
                             <a href="admin/reports/categories"> <i class="fa fa-folder-open"></i><span
                                     class="text"> Categories Report</span> </a>
@@ -618,7 +618,8 @@
                             <a href="admin/reports/brands"> <i class="fa fa-cubes"></i><span class="text">
                                     Brands Report</span> </a>
                         </li>
-                        <li id="reports_daily_sales">
+
+                        {{-- <li id="reports_daily_sales">
                             <a href="admin/reports/daily_sales"> <i class="fa fa-calendar"></i><span
                                     class="text"> Daily Sales</span> </a>
                         </li>
@@ -629,8 +630,9 @@
                         <li id="reports_sales">
                             <a href="admin/reports/sales"> <i class="fa fa-heart"></i><span class="text">
                                     Sales Report</span> </a>
-                        </li>
-                        <li id="reports_payments">
+                        </li> --}}
+
+                        {{-- <li id="reports_payments">
                             <a href="admin/reports/payments"> <i class="fa fa-money"></i><span class="text">
                                     Payments Report</span> </a>
                         </li>
@@ -641,8 +643,9 @@
                         <li id="reports_profit_loss">
                             <a href="admin/reports/profit_loss"> <i class="fa fa-money"></i><span
                                     class="text"> Profit and/or Loss</span> </a>
-                        </li>
-                        <li id="reports_daily_purchases">
+                        </li> --}}
+
+                        {{-- <li id="reports_daily_purchases">
                             <a href="admin/reports/daily_purchases"> <i class="fa fa-calendar"></i><span
                                     class="text"> Daily Purchases</span> </a>
                         </li>
@@ -653,17 +656,14 @@
                         <li id="reports_purchases">
                             <a href="admin/reports/purchases"> <i class="fa fa-star"></i><span class="text">
                                     Purchases Report</span> </a>
-                        </li>
-                        <li id="reports_expenses">
-                            <a href="admin/reports/expenses"> <i class="fa fa-star"></i><span class="text">
-                                    Expenses Report</span> </a>
-                        </li>
-                        <li id="reports_customer_report">
-                            <a href="admin/reports/customers"> <i class="fa fa-users"></i><span class="text">
+                        </li> --}}
+                        
+                        <li class="{{ request()->is('admin/report/customer-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.customer_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Customers Report</span> </a>
                         </li>
-                        <li id="reports_supplier_report">
-                            <a href="admin/reports/suppliers"> <i class="fa fa-users"></i><span class="text">
+                        <li class="{{ request()->is('admin/report/supplier-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Suppliers Report</span> </a>
                         </li>
                         <li id="reports_staff_report">

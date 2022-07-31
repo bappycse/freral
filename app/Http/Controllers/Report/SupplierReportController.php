@@ -7,5 +7,7 @@ use Illuminate\Http\Request;
 
 class SupplierReportController extends Controller
 {
-    //
+    public function getSupplierReport()
+    {
+    }
 }

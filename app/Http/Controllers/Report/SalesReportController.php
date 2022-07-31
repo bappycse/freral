@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\AllItemExport;
+use App\Exports\AllProductReportExport;
+use App\Exports\AllSalesReportExport;
 use App\Exports\SalesExport;
 use App\Exports\SalesItemExport;
 use App\Exports\SalesReportProductExport;
@@ -24,9 +27,28 @@ class SalesReportController extends Controller
     public function create()
     {
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
-        return view('admin.pages.reports.sales.create', compact('warehouse'));
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->get();
+        return view('admin.pages.reports.sales.create', compact('warehouse', 'data'));
     }
+    public function salesPdf(Request $request)
+    {
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.salesPdf', $data);
+        return $pdf->download('All Sale Report.pdf');
+        // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+    public function salesExcel(Request $request)
+    {
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->get();
 
+        $exl = Excel::download(new AllSalesReportExport($data), 'All Sale Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
     public function store(Request $request)
     {
         //
@@ -87,9 +109,30 @@ class SalesReportController extends Controller
 
     public function getProductReport()
     {
-        return view('admin.pages.reports.sales.search-by-product');
+        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->get();
+        return view('admin.pages.reports.sales.search-by-product', compact('data'));
     }
+    public function getReportAllProductPdf()
+    {
+        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.getReportAllProductPdf', $data);
+        return $pdf->download('Sales Report All Product.pdf');
+    }
+    public function getReportAllProductExcel(Request $request)
+    {
+        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->get();
 
+        $exl = Excel::download(new AllProductReportExport($data), 'Sale All Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
     public function getReportByProduct(Request $request)
     {
         if ($request->ajax()) {
@@ -125,7 +168,10 @@ class SalesReportController extends Controller
     public function getItem()
     {
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-        return view('admin.pages.reports.sales.item-create', compact('warehouses'));
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('brand', 'productColor', 'productSize');
+        }]) ->get();
+        return view('admin.pages.reports.sales.item-create', compact('warehouses','data'));
     }
 
     public function getItemReport(Request $request)
@@ -153,12 +199,33 @@ class SalesReportController extends Controller
         ob_end_clean();
         return $exl;
     }
-
+    
     public function itemPdf(Request $request)
     {
         $data = $request->session()->get('sales_item_data');
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.sales.item-pdf', $data);
         return $pdf->download('Sales Item Report.pdf');
+    }
+
+    public function allItemExcel(Request $request)
+    {
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('brand', 'productColor', 'productSize');
+        }]) ->get();
+
+        $exl = Excel::download(new AllItemExport($data), 'Sales All Item Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function allItemPdf()
+    {
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
+            $q->with('brand', 'productColor', 'productSize');
+        }]) ->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.all-item-pdf', $data);
+        return $pdf->download('Sales All Item Report.pdf');
     }
 }

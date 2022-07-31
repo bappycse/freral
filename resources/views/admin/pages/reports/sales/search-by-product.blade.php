@@ -15,50 +15,13 @@
         </div>
     </div>
     <div class="box">
-        {{-- <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report 
-            </h2>
-            <div class="box-icon">
-                <ul class="btn-tasks">
-                    <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
-                        </a>
-                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#">
-                                    <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
-                            </li>
-                            <li>
-                                <a href="{{ route('admin.report.report_by_product_pdf') }}" data-action="export_pdf">
-                                    <i class="fa fa-file-pdf-o
-                                    "></i> Download to Pdf file </a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Product Report </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div> --}}
         <div class="box-content">
 
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext"> <strong> Please use the input fields for query your report as you want</strong> </p>
+                    <p class="introtext"> <strong> Please use the input fields for query your report as you want</strong>
+                    </p>
                     @include('admin.alert_message')
-
-
                     <div class="row">
                         <form action="{{ route('admin.report.report_by_product') }}" method="post"
                             enctype="multipart/form-data">
@@ -73,7 +36,8 @@
                                             </div>
                                             <input type="text" name="add_item" value="" onchange="set_null();"
                                                 onclick="set_null();" class="form-control ui-autocomplete-input input-lg"
-                                                id="add_item" placeholder="Enter Product Name or SKU for Search" autocomplete="on">
+                                                id="add_item" placeholder="Enter Product Name or SKU for Search"
+                                                autocomplete="on">
                                             <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
                                                 <a href="#" id="addManually" class="tip" title=""
                                                     data-original-title="Search Product" tabindex="-1"> <i
@@ -102,9 +66,99 @@
 
                         </form>
                     </div>
-                    <div class="row" id="reportResult">
+                    <div class="" id="reportResult">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Single Product Sale Report
+                            </h2>
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                                        </a>
+                                        <ul class="dropdown-menu pull-right tasks-menus" role="menu"
+                                            aria-labelledby="dLabel">
 
+                                            <li>
+                                                <a href="#" data-toggle="modal" data-target="#">
+                                                    <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('admin.report.report_all_product_excel') }}" data-action="export_excel">
+                                                    <i class="fa fa-file-excel-o"></i> Export to
+                                                    Excel file </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('admin.report.report_all_product_pdf') }}" data-action="export_pdf">
+                                                    <i
+                                                        class="fa fa-file-pdf-o
+                                                "></i>
+                                                    Download to Pdf file </a>
+                                            </li>
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a href="#" id="delete" data-action="delete">
+                                                    <i class="fa fa-trash-o"></i> Delete
+                                                    Product Report </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <table class="table table-bordered table-hover table-striped reports-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Order Id</th>
+                                    <th>Name & SKU</th>
+                                    <th>Customer Name</th>
+                                    <th>Brand</th>
+                                    <th>Quantity</th>
+                                    <th>Cost Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            @php
+                                $total_quantity = 0;
+                                $total_price = 0;
+                            @endphp
+                            <tbody>
+                                @foreach ($data as $item)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>
+                                            @php
+                                                $extrastr = $item->id;
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                            } @endphp
+                                            ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                        </td>
+                                        <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
+                                        <td>{{ $item->order->name }}</td>
+                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                        </td>
+                                        <td class="text-right">{{ $item->quantity }}</td>
+                                        <td class="text-right">{{ $item->product->cost_price }}</td>
+                                        <td class="text-right">
+                                            {{ number_format($item->product->cost_price * $item->quantity, 2) }}</td>
+                                    </tr>
 
+                                    @php
+                                        $total_quantity += $item->quantity;
+                                        $total_price += $item->quantity * $item->product->cost_price;
+                                    @endphp
+                                @endforeach
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="6" class="text-right">Total:</th>
+                                    <th class="text-right">{{ number_format($total_quantity, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_price, 2) }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -156,7 +210,7 @@
                         console.log(response);
                         $("#add_item").val('');
                         $("#reportResult").html(response.html);
-                        
+
                     },
                     dataType: 'json',
                     maxResults: 10,
