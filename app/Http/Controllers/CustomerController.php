@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CustomerBalanceReportExport;
+use App\Exports\CustomerReturnReportExport;
+use App\Exports\CustomerSalesReportExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
@@ -15,6 +18,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class CustomerController extends Controller
 {
@@ -158,18 +163,14 @@ class CustomerController extends Controller
 
     public function getAllDetails($id)
     {
-        $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) {
-            $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
-                $q->with('product_return_item','order');
-            }]);
-        }])->find($id);
+        $customer = Customer::find($id);
 
-        $data['customer_payment'] = CustomerPayment::where('customer_id',$id)
-        ->with(['order'=>function($q){
-            $q->with('product_returns');
-        }])->get();
+        $data['customer_payment'] = CustomerPayment::where('customer_id', $id)
+            ->with(['order' => function ($q) {
+                $q->with('product_returns');
+            }])->get();
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
-        ->where('order_id', NULL)->get();
+            ->where('order_id', NULL)->get();
         $data['total_amount'] = ProductOrder::where('customer_id', $id)->sum('grand_total');
         $data['total_return_amount'] = ProductReturn::where('customer_id', $id)->sum('total_amount');
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->sum('amount');
@@ -178,11 +179,81 @@ class CustomerController extends Controller
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
-        $data['sales'] = $customer->product_orders;
-        $data['return'] = $customer->product_returns;
+        $data['sales'] =  ProductOrder::where('customer_id', $id)
+        ->with('warehouse','user')->get();
+
+        $data['return'] = ProductReturn::where('customer_id', $id)
+        ->with('order','warehouse')->get();
+        // return  $data;
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
 
+    public function salesReport(Request $request)
+    {
+        $customer = Customer::find($request->customer_id);
+
+        $data['customer_payment'] = CustomerPayment::where('customer_id', $request->customer_id)
+            ->with(['order' => function ($q) {
+                $q->with('product_returns');
+            }])->get();
+
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $request->customer_id)
+            ->where('order_id', NULL)->get();
+        $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
+        $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
+        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
+
+        $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
+
+        $data['sales'] =  ProductOrder::where('customer_id', $request->customer_id)
+        ->with('warehouse','user')
+        ->withFilters(
+            $request->start_date,
+            $request->end_date,
+            $request->warehouse_id,
+            $request->order_status
+        )->get();
+
+        $data['return'] = ProductReturn::where('customer_id', $request->customer_id)
+        ->with('order','warehouse')->get();
+
+        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+    }
+
+    public function returnReport(Request $request)
+    {
+        $customer = Customer::find($request->customer_id);
+
+        $data['customer_payment'] = CustomerPayment::where('customer_id', $request->customer_id)
+            ->with(['order' => function ($q) {
+                $q->with('product_returns');
+            }])->get();
+
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $request->customer_id)
+            ->where('order_id', NULL)->get();
+        $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
+        $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
+        $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
+
+        $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
+
+        $data['sales'] =  ProductOrder::where('customer_id', $request->customer_id)
+        ->with('warehouse','user')->get();
+
+        $data['return'] = ProductReturn::where('customer_id', $request->customer_id)
+            ->with('order','warehouse')
+            ->withReturnFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+            )->get();
+
+        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+    }
     public function getDistrict(Request $request)
     {
         if ($request->ajax()) {
@@ -203,31 +274,6 @@ class CustomerController extends Controller
         }
     }
 
-    public function salesReport(Request $request)
-    {
-
-        $customer = Customer::with(['customer_payment', 'product_orders' => function ($q) use ($request) {
-            $q->with(['order_items', 'warehouse', 'product_returns' => function ($q) {
-                $q->with('product_return_item');
-            }])
-                ->withFilters(
-                    $request->start_date,
-                    $request->end_date,
-                    $request->warehouse_id,
-                    $request->order_status
-                );
-        }])->find($request->customer_id);
-        //    return $customer->product_orders[0]->product_returns[0]->product_return_item[0]->quantity;
-        $data['customer_payment'] = $customer->customer_payment;
-        $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('total_amount');
-        $data['paid'] = ProductOrder::where('customer_id', $request->customer_id)->sum('paid');
-        $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
-        $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
-        $data['sales'] = $customer->product_orders;
-        $data['return'] = $customer->product_returns;
-        return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
-    }
 
     public function storeFromSale(Request $request)
     {
@@ -260,7 +306,7 @@ class CustomerController extends Controller
         // if ($validate) {
         //     return redirect()->back();
         // }else{
-            
+
         // }
         $created_customer = Customer::create($customerData);
         $created_customer->customer_address()->create($customer_details);
@@ -315,5 +361,76 @@ class CustomerController extends Controller
             $customer->customer_address()->create($customer_details);
         }
         return redirect()->route('admin.sales.add')->with('info', 'Customer Updated Successfully!');
+    }
+    public function salesPDF(Request $request, $id)
+    {
+
+        $data['sales'] =  ProductOrder::where('customer_id', $id)
+        ->with('warehouse','user')->get();
+
+        // return $data['sales'][0]->name;
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.customer.salesPDF', $data);
+        return $pdf->download('Customer-Sales-Report.pdf');
+        // return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
+    }
+
+    public function salesXLXS(Request $request, $id)
+    {
+        $data['sales'] =  ProductOrder::where('customer_id', $id)
+        ->with('warehouse','user')->get();
+
+        $exl = Excel::download(new CustomerSalesReportExport($data), 'Customer-Sales-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function returnPDF(Request $request, $id)
+    {
+        $data['return'] = ProductReturn::where('customer_id', $id)
+        ->with('order','warehouse')->get();
+
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.customer.returnPDF', $data);
+        return $pdf->download('Customer-Sales-Report.pdf');
+    }
+
+    public function returnXLXS(Request $request, $id)
+    {
+        $data['return'] = ProductReturn::where('customer_id', $id)
+        ->with('order','warehouse')->get();
+
+        $exl = Excel::download(new CustomerReturnReportExport($data), 'Customer-Return-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function balancePDF(Request $request, $id)
+    {
+        
+
+        $data['customer_payment'] = CustomerPayment::where('customer_id',$id)
+        ->with(['order'=>function($q){
+            $q->with('product_returns');
+        }])->get();
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
+        ->where('order_id', NULL)->get();
+
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.people.customer.balancePDF', $data);
+        return $pdf->download('Customer-Balance-Report.pdf');
+    }
+
+    public function balanceXLXS(Request $request, $id)
+    {
+        $data['customer_payment'] = CustomerPayment::where('customer_id',$id)
+        ->with(['order'=>function($q){
+            $q->with('product_returns');
+        }])->get();
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
+        ->where('order_id', NULL)->get();
+
+        $exl = Excel::download(new CustomerBalanceReportExport($data), 'Customer-Balance-Report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 }

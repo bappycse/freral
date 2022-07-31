@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
-                <li class="active">Add Sales Report </li>
+                <li class="active">Sales Report </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -81,54 +81,85 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $sub_total = NULL;
-                                    $quantity = NULL;
-                                    $discounts = NULL;
-                                    $shipping_charge = NULL;
-                                    $tax = NULL;
-                                    $grand_total = NULL;
+                                    $sub_total = null;
+                                    $quantity = null;
+                                    $discounts = null;
+                                    $shipping_charge = null;
+                                    $tax = null;
+                                    $grand_total = null;
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->id }}</td>
-                                        <td>{{ $item->order_date }}</td>
-                                        <td>{{ $item->warehouse ? $item->warehouse->name : '' }}</td>
-                                        <td>{{ Auth::user()->name }}</td>
-                                        <td>{{ $item->customer ? $item->customer->name : '' }}</td>
-                                        <td>{{ $item->payment_status }}</td>
-                                        <td>
-                                            {{ $item->order_items[0] ? $item->order_items[0]['quantity'] : '' }}
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $quantity += $item->order_items[0]['quantity'];
+                                                $extrastr = $item->id;
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                            } @endphp
+                                            ORD-{{ date('Ymd', strtotime($item->order_date)) . '-' . $extrastr . $item->id }}
+                                        </td>
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->order_date }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
+                                        </td>
+                                        <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->customer ? ucfirst($item->customer->name) : '' }}
+                                        </td>
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @if ($item->payment_status == 2)
+                                                <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->total_qty }}
+                                            @php
+                                                $quantity += $item->total_qty;
                                             @endphp
                                         </td>
-                                        <td>
-                                            {{ $item->sub_total }}
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->sub_total, 2) }}
                                             @php
                                                 $sub_total += $item->sub_total;
                                             @endphp
                                         </td>
-                                        <td>
-                                            {{ $item->discounts }}
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->order_discount }}
                                             @php
-                                                $discounts += $item->discounts;
+                                                $discounts += $item->order_discount;
                                             @endphp
                                         </td>
-                                        <td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $item->shipping_charge }}
                                             @php
                                                 $shipping_charge += $item->shipping_charge;
                                             @endphp
                                         </td>
-                                        <td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $item->taxes_value }}
                                             @php
                                                 $tax += $item->taxes_value;
                                             @endphp
                                         </td>
-                                        <td>
-                                            {{ $item->grand_total }}
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->grand_total, 2) }}
                                             @php
                                                 $grand_total += $item->grand_total;
                                             @endphp
@@ -142,19 +173,25 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="7">TOTAL</th>
-                                    <th>{{$quantity}}</th>
-                                    <th>{{$sub_total}}</th>
-                                    <th>{{$discounts}}</th>
-                                    <th>{{$shipping_charge}}</th>
-                                    <th>{{$tax}}</th>
-                                    <th>{{$grand_total}}</th>
+                                    <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ number_format($sub_total, 2) }}</th>
+                                    <th class="text-right">{{ $discounts }}</th>
+                                    <th class="text-right">{{ $shipping_charge }}</th>
+                                    <th class="text-right">{{ $tax }}</th>
+                                    <th class="text-right">{{ number_format($grand_total, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
-
-                        {{-- {{  $products->links()}} --}}
                     </div>
-                    <br>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+
+                    <span id="details_content"></span>
 
                 </div>
             </div>
@@ -162,6 +199,27 @@
     </div>
     @push('scripts')
         <script>
+            function saleDetails(saletId) {
+                // console.log(saletId);
+                $.ajax({
+                        url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                        type: 'GET',
+                        data: {
+                            id: saletId
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#details_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
         </script>
     @endpush
 @endsection

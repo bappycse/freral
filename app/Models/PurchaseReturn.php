@@ -33,9 +33,13 @@ class PurchaseReturn extends Model
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
+    public function biller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'biller_id');
+    }
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class,'biller_id');
+        return $this->belongsTo(User::class, 'created_by');
     }
     
     public function scopeWithFilters($query, $keyword, $warehouse_id, $supplier_id)
@@ -66,6 +70,23 @@ class PurchaseReturn extends Model
             });
         }
         
+    }
+    public function scopeWithPurchaseReturnFilters($query, $start_date, $end_date, $warehouse_id)
+    {
+        // \Log::info($price);
+
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('purchase_return_date', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('purchase_return_date', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            });
     }
 
 }

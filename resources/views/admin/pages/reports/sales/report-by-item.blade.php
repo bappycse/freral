@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Sales Report</a></li>
-                <li class="active">Add Sales Report </li>
+                <li class="active">Item Sales Report </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Sales Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i> Item Sales Report
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -33,12 +33,13 @@
                             <li>
                                 <a href="{{ route('admin.report.item_excel') }}" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Download to Excel file </a>
-                                    
+
                             </li>
                             <li>
                                 <a href="{{ route('admin.report.item_pdf') }}" data-action="export_excel">
                                     <i class="fa fa-file-pdf-o
-                                    "></i> Download to Pdf file </a>
+                                    "></i> Download to Pdf
+                                    file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -57,14 +58,12 @@
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
 
-
                     <div class="row">
-                        {{-- {{ $data }} --}}
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th>Order Item Id</th>
+                                    <th>Order Item</th>
                                     <th>Date</th>
                                     <th>Product Name</th>
                                     <th>Brand</th>
@@ -80,53 +79,72 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $quantity = NULL;
-                                    $unit_price = NULL;
-                                    $total_discount = NULL;
-                                    $tax = NULL;
-                                    $total_amount = NULL;
+                                    $quantity = null;
+                                    $unit_price = null;
+                                    $total_discount = null;
+                                    $tax = null;
+                                    $total_amount = null;
                                 @endphp
                                 @forelse ($data as $item)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->id }}</td>
-                                    <td>{{ $item->order_items[0]['created_at'] }}</td>
-                                    <td>{{ $item->order_items[0]['product_name'] }}</td>
-                                    <td>{{ $item->order_items[0]['product']->brand->brand_name }}</td>
-                                    <td>{{ $item->warehouse->name }}</td>
-                                    <td>{{ $item->order_items[0]['product']->productColor->name }}</td>
-                                    <td>{{ $item->order_items[0]['product']->productSize->name }}</td>
-                                    <td> 
-                                        {{ $item->order_items[0]['quantity'] }}
-                                        @php
-                                        $quantity += $item->order_items[0]['quantity'];
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->order_items[0]['unit_price'] }}
-                                        @php
-                                        $unit_price += $item->order_items[0]['unit_price'];
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->order_items[0]['total_discount'] }}
-                                        @php
-                                        $total_discount += $item->order_items[0]['total_discount'];
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->order_items[0]['taxes_value'] }}
-                                        @php
-                                        $tax += $item->order_items[0]['taxes_value'];
-                                        @endphp
-                                    </td>
-                                    <td>
-                                        {{ $item->order_items[0]['total_amount'] }}
-                                        @php
-                                        $total_amount += $item->order_items[0]['total_amount'];
-                                        @endphp
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>
+                                            @php
+                                                $extrastr = $item->order->id;
+                                                if (strlen($item->order->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->order->id)));
+                                            } @endphp
+                                            ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
+                                        </td>
+                                        <td>{{ $item->created_at }}</td>
+                                        <td>{{ $item->product_name }}</td>
+                                        <td>
+                                            @if ($item->product)
+                                                {{ $item->product->brand ? $item->product->brand->brand_name : '' }}
+                                            @endif
+                                        </td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td>
+                                            @if ($item->product)
+                                                {{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if ($item->product)
+                                                {{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                                            @endif
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->quantity }}
+                                            @php
+                                                $quantity += $item->quantity;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->unit_price }}
+                                            @php
+                                                $unit_price += $item->unit_price;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->unit_price }}
+                                            @php
+                                                $total_discount += $item->unit_price;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->taxes_value }}
+                                            @php
+                                                $tax += $item->taxes_value;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ number_format($item->total_amount, 2) }}
+                                            @php
+                                                $total_amount += $item->total_amount;
+                                            @endphp
+                                        </td>
+                                    </tr>
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
@@ -135,26 +153,20 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th class="text-center" colspan="8">TOTAL</th>
-                                    <th>{{$quantity}}</th>
-                                    <th>{{$unit_price}}</th>
-                                    <th>{{$total_discount}}</th>
-                                    <th>{{$tax}}</th>
-                                    <th>{{$total_amount}}</th>
+                                    <th colspan="8">TOTAL</th>
+                                    <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ number_format($unit_price, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_discount, 2) }}</th>
+                                    <th class="text-right">{{ number_format($tax, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_amount, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
-                        
-                         {{-- {{  $products->links()}} --}}
                     </div>
-                    <br>
-
                 </div>
             </div>
         </div>
     </div>
     @push('scripts')
-        <script>
-        </script>
     @endpush
 @endsection

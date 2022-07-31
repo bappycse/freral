@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Report\BalanceReportController;
+use App\Http\Controllers\Report\BrandReportController;
 use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
@@ -33,34 +34,29 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
     Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
     Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
-    Route::get('/report_product', [SalesReportController::class, 'getProductReport'])->name('report.report_product');
-    Route::post('/report_by_product', [SalesReportController::class, 'getReportByProduct'])->name('report.report_by_product');
-    Route::get('/item-report', [SalesReportController::class, 'getItem'])->name('report.item_report');
-    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])->name('report.get_item');
-    Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])->name('report.item_excel');
-    Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])->name('report.item_pdf');
 
-    //     Route::resource('reports', ReportController::class);
-    //     Route::get('/report/warehouse_stock', [ReportController::class, 'warehouse_stock'])->name('report.warehouse_stock');
-    //     Route::get('/report/best_sellers', [ReportController::class, 'best_sellers'])->name('report.best_sellers');
-    //     Route::get('/report/register', [ReportController::class, 'register'])->name('report.register');
-    //     Route::get('/report/quantity_alerts', [ReportController::class, 'quantity_alerts'])->name('report.quantity_alerts');
-    //     Route::get('/report/products', [ReportController::class, 'products'])->name('report.products');
-    //     Route::get('/report/adjustments', [ReportController::class, 'adjustments'])->name('report.adjustments');
-    //     Route::get('/report/categories', [ReportController::class, 'categories'])->name('report.categories');
-    //     Route::get('/report/brands', [ReportController::class, 'brands'])->name('report.brands');
-    //     Route::get('/report/daily_sales', [ReportController::class, 'daily_sales'])->name('report.daily_sales');
-    //     Route::get('/report/monthly_sales', [ReportController::class, 'monthly_sales'])->name('report.monthly_sales');
-    //     Route::get('/report/sales', [ReportController::class, 'sales'])->name('report.sales');
-    //     Route::get('/report/payments', [ReportController::class, 'payments'])->name('report.payments');
-    //     Route::get('/report/tax', [ReportController::class, 'tax'])->name('report.tax');
-    //     Route::get('/report/profit_loss', [ReportController::class, 'profit_loss'])->name('report.profit_loss');
-    //     Route::get('/report/daily_purchases', [ReportController::class, 'daily_purchases'])->name('report.daily_purchases');
-    //     Route::get('/report/monthly_purchases', [ReportController::class, 'monthly_purchases'])->name('report.monthly_purchases');
-    //     Route::get('/report/purchases', [ReportController::class, 'purchases'])->name('report.purchases');
-    //     Route::get('/report/expenses', [ReportController::class, 'expenses'])->name('report.expenses');
-    //     Route::get('/report/customers', [ReportController::class, 'customers'])->name('report.customers');
-    //     Route::get('/report/suppliers', [ReportController::class, 'suppliers'])->name('report.suppliers');
-    //     Route::get('/report/users', [ReportController::class, 'users'])->name('report.users');
+    // ---Sales--- Report Routes...
+    Route::get('/report_product', [SalesReportController::class, 'getProductReport'])
+        ->name('report.report_product');
+    Route::get('/report_by_product', [SalesReportController::class, 'getReportByProduct'])
+        ->name('report.report_by_product');
 
+    Route::get('/report_by_product_pdf/{id}', [SalesReportController::class, 'getReportByProductPdf'])
+        ->name('report.report_by_product_pdf');
+    Route::get('/report_by_product_excel/{id}', [SalesReportController::class, 'getReportByProductExcel'])
+        ->name('report.report_by_product_excel');
+
+    Route::get('/item-report', [SalesReportController::class, 'getItem'])
+        ->name('report.item_report');
+    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])
+        ->name('report.get_item');
+
+    Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])
+        ->name('report.item_excel');
+    Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])
+        ->name('report.item_pdf');
+
+    //---Brand--- Report Routes...
+    Route::get('/brand-report', [BrandReportController::class, 'getBrandReport'])
+        ->name('report.brand_report');
 });

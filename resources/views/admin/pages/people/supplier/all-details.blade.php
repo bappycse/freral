@@ -104,7 +104,7 @@
                         });
                     </script>
 
-                    <div class="box sales-table">
+                    <div class="box purchase-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Purchase Report </h2>
 
@@ -123,7 +123,7 @@
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_purchase_report_pdf.purchasePDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
@@ -132,8 +132,8 @@
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
-                                    <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                    <li class="dropdown"> 
+                                        <a href="{{ route('admin.supplier_purchase_report_xlxs.purchasesXLXS',$supplier->id) }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -153,8 +153,10 @@
                                     <p class="introtext">Please customize the report below</p>
 
                                     <div id="form" style="display: none;">
-
-                                        <form action="" method="post">
+                                        <form action="{{ route('admin.supplier.purchase_report') }}" method="post"
+                                            enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="supplier_id" value="{{ $supplier->id }}">
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -164,25 +166,26 @@
                                                             tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
-                                                            <option value="6">Azan Wholesale</option>
-                                                            <option value="7">Eurasia Supplies</option>
-                                                            <option value="8">Shop Eurasia Supplies</option>
-                                                            <option value="9">Eurasia SKS Shop</option>
+                                                            @forelse ($data['warehouse'] as $item)
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}</option>
+                                                            @empty
+                                                            @endforelse
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="start_date" value=""
-                                                            class="form-control datetime input-xs" id="start_date">
+                                                        <label for="start_date">Start Date</label>
+                                                        <input type="date" name="start_date" id="start_date"
+                                                            class="form-control validate" value="" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value=""
-                                                            class="form-control datetime input-xs" id="end_date">
+                                                        <label for="end_date">End Date</label>
+                                                        <input type="date" name="end_date" id="end_date"
+                                                            class="form-control validate" value="{{ date('Y-m-d') }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -249,26 +252,30 @@
                                                             </td>
                                                             <td onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->user->name }}</td>
-                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                                {{ $item->user ? $item->user->name : '' }}</td>
+                                                            <td class="text-right"
+                                                                onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_purchase_qty += $item->total_qty;
                                                                 @endphp
                                                                 {{ $item->total_qty }}</td>
-                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                            <td class="text-right"
+                                                                onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_purchase_amount += $item->total_amount;
                                                                 @endphp
                                                                 {{ $item->total_amount }}</td>
-                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                            <td class="text-right"
+                                                                onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_purchase_paid += $item->paid;
                                                                 @endphp
                                                                 {{ $item->paid }}</td>
-                                                            <td class="text-right" onClick="productDetails({{ $item->id }})"
+                                                            <td class="text-right"
+                                                                onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
                                                                 @php
                                                                     $total_purchase_due += $item->due;
@@ -301,10 +308,15 @@
                                                 <tfoot>
                                                     <tr>
                                                         <th colspan="4" class="text-right">Total :</th>
-                                                        <th class="text-right">{{ number_format($total_purchase_qty,2) }}</th>
-                                                        <th class="text-right">{{ number_format($total_purchase_amount,2) }}</th>
-                                                        <th class="text-right">{{ number_format($total_purchase_paid,2) }}</th>
-                                                        <th class="text-right">{{ number_format($total_purchase_due,2) }}</th>
+                                                        <th class="text-right">{{ number_format($total_purchase_qty, 2) }}
+                                                        </th>
+                                                        <th class="text-right">
+                                                            {{ number_format($total_purchase_amount, 2) }}</th>
+                                                        <th class="text-right">
+                                                            {{ number_format($total_purchase_paid, 2) }}
+                                                        </th>
+                                                        <th class="text-right">{{ number_format($total_purchase_due, 2) }}
+                                                        </th>
                                                     </tr>
                                                 </tfoot>
                                             </table>
@@ -332,7 +344,7 @@
                             });
                         });
                     </script>
-                    <div class="box">
+                    <div class="box return-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>Purchase Return Report </h2>
 
@@ -355,19 +367,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_return_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_return_report_xlxs.returnXLXS',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image" class="tip" title=""
+                                        <a href="#" id="image1" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -382,7 +394,11 @@
 
                                     <div id="return" style="display: none;">
 
-                                        <form action="" method="post">
+                                        <form action="{{ route('admin.supplier.purchase_return_report') }}"
+                                            method="post" enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="supplier_id" value="{{ $supplier->id }}">
+
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
@@ -392,25 +408,26 @@
                                                             tabindex="-1" title="Warehouse">
                                                             <option value="" selected="selected">Select Warehouse
                                                             </option>
-                                                            <option value="6">Azan Wholesale</option>
-                                                            <option value="7">Eurasia Supplies</option>
-                                                            <option value="8">Shop Eurasia Supplies</option>
-                                                            <option value="9">Eurasia SKS Shop</option>
+                                                            @forelse ($data['warehouse'] as $item)
+                                                                <option value="{{ $item->id }}">
+                                                                    {{ ucfirst($item->name) }}</option>
+                                                            @empty
+                                                            @endforelse
                                                         </select>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="start_date">Start Date</label> <input type="text"
-                                                            name="start_date" value=""
-                                                            class="form-control datetime input-xs" id="start_date">
+                                                        <label for="start_date2">Start Date</label>
+                                                        <input type="date" name="start_date" id="start_date2"
+                                                            class="form-control validate" value="" required>
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <div class="form-group">
-                                                        <label for="end_date">End Date</label> <input type="text"
-                                                            name="end_date" value=""
-                                                            class="form-control datetime input-xs" id="end_date">
+                                                        <label for="end_date">End Date</label>
+                                                        <input type="date" name="end_date" id="end_date"
+                                                            class="form-control validate" value="{{ date('Y-m-d') }}">
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
@@ -487,26 +504,55 @@
                 </div>
 
                 <div id="balance-con" class="tab-pane">
-                    <div class="box payments-table">
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('#payform').hide();
+                            $('.paytoggle_down').click(function() {
+                                $("#payform").slideDown();
+                                return false;
+                            });
+                            $('.paytoggle_up').click(function() {
+                                $("#payform").slideUp();
+                                return false;
+                            });
+                        });
+                    </script>
+                    <div class="box balance-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-money nb"></i>Balance Report
                             </h2>
+                            {{-- <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a href="#" class="paytoggle_up tip" title=""
+                                            data-original-title="Hide Form">
+                                            <i class="icon fa fa-toggle-up"></i>
+                                        </a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="#" class="paytoggle_down tip" title=""
+                                            data-original-title="Show Form">
+                                            <i class="icon fa fa-toggle-down"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div> --}}
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip" title=""
+                                        <a href="#" id="image2" class="tip" title=""
                                             data-original-title="Save as Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_balance_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
+                                        <a href="{{ route('admin.supplier_balance_report_xlxs.balanceXLXS',$supplier->id) }}"  class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
@@ -519,7 +565,37 @@
                             <div class="row">
                                 <div class="col-lg-12">
                                     <p class="introtext">Please customize the report below</p>
+                                    <div id="payform" style="display: none;">
 
+                                        <form action="">
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="form-group">
+                                                        <label for="start_date">Start Date</label> <input type="date"
+                                                            name="pay_start_date" value="" class="form-control"
+                                                            id="start_date">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="form-group">
+                                                        <label for="end_date">End Date</label>
+                                                        <input type="date" name="pay_end_date"
+                                                            value="{{ date('Y-m-d') }}" class="form-control"
+                                                            id="end_date">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="form-group">
+                                                        <label for=""> &nbsp;</label>
+                                                        <div class="controls">
+                                                            <input type="submit" name="submit_payment_report"
+                                                                value="Submit" class="btn btn-primary btn-block input-xs">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
                                     <div class="clearfix"></div>
 
                                     <div class="table-responsive">
@@ -548,7 +624,7 @@
                                                 @forelse ($data['supplier_payment'] as $item)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
-                                                        <td class="">{{ $item->date }}</td>
+                                                        <td class="text-center">{{ $item->date }}</td>
                                                         <td class="text-center">
                                                             @php
                                                                 $prsId = '';
@@ -727,42 +803,27 @@
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
-                    $('#pdf').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
                     $('#image').click(function(event) {
                         event.preventDefault();
-                        html2canvas($('.sales-table'), {
+                        html2canvas($('.purchase-table'), {
                             onrendered: function(canvas) {
                                 openImg(canvas.toDataURL());
                             }
                         });
                         return false;
                     });
-                    $('#pdf1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
-                    $('#xls1').click(function(event) {
-                        event.preventDefault();
-                        window.location.href =
-                            "";
-                        return false;
-                    });
                     $('#image1').click(function(event) {
                         event.preventDefault();
-                        html2canvas($('.payments-table'), {
+                        html2canvas($('.return-table'), {
+                            onrendered: function(canvas) {
+                                openImg(canvas.toDataURL());
+                            }
+                        });
+                        return false;
+                    });
+                    $('#image2').click(function(event) {
+                        event.preventDefault();
+                        html2canvas($('.balance-table'), {
                             onrendered: function(canvas) {
                                 openImg(canvas.toDataURL());
                             }

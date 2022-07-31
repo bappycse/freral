@@ -29,39 +29,53 @@
 
                     <div class="row">
                         <form action="{{ route('admin.report.get_item') }}" method="post" enctype="multipart/form-data">
-                            
+
                             @csrf
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Form </label>
                                     <input type="date" name="start_date" id="start_date" class="form-control validate"
-                                        value="{{ date('Y-m-d') }}" required>
+                                        value="" required>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="end_date">To </label>
-                                    <input type="date" name="end_date" id="end_date" class="form-control validate" value="">
+                                    <input type="date" name="end_date" id="end_date" class="form-control validate"
+                                        value="{{ date('Y-m-d') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
-                                    <select name="warehouse_id" id="warehouse_id" class="form-control">
+                                    <select name="warehouse_id" id="warehouse_id" class="form-control select">
                                         <option value="">All</option>
                                         @foreach ($warehouses as $item)
-                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="order_status">Sales Item Type</label>
-                                    <select name="order_status" id="order_status" class="form-control">
-                                        <option value="1">Pending</option>
-                                        <option value="2">Complete</option>
-                                        <option value="0">Cancel</option>
+                                    <label data-error="wrong" data-success="right" for="order_status">Sales Item
+                                        Type</label>
+                                    <select name="order_status" id="order_status" class="form-control select">
+                                        <option value="">Select Type</option>
+                                        <option class="text-info" value="1">Pending
+                                        </option>
+                                        <option class="text-success" value="2">Confirm
+                                        </option>
+                                        <option class="text-warning" value="3">Hold
+                                        </option>
+                                        <option class="text-info" value="4">Shipped
+                                        </option>
+                                        <option class="text-success" value="5">Delivered
+                                        </option>
+                                        <option class="text-warning" value="6">Partial-Delivered
+                                        </option>
+                                        <option class="text-danger" value="0">Canceled
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -87,11 +101,6 @@
             </div>
         </div>
     </div>
-
-
-
-
 @endsection
 @push('scripts')
-
 @endpush
