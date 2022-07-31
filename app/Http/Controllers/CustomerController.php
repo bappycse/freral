@@ -435,12 +435,19 @@ class CustomerController extends Controller
     {
 
 
-        $data['customer_payment'] = CustomerPayment::where('customer_id', $id)
-            ->with(['order' => function ($q) {
-                $q->with('product_returns');
+        $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+            ->with(['product_return' => function ($q) {
+                $q->groupBy('order_id')
+                    ->selectRaw('*, sum(total_amount) as order_return_amount');
+            }, 'customer_payment' => function ($q) {
+                $q->groupBy('sales_id')
+                    ->selectRaw('*, sum(amount) as order_payment_amount');
             }])->get();
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
             ->where('order_id', NULL)->get();
+
+        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)
+            ->where('sales_id', NULL)->get();
 
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.people.customer.balancePDF', $data);
@@ -449,12 +456,19 @@ class CustomerController extends Controller
 
     public function balanceXLXS(Request $request, $id)
     {
-        $data['customer_payment'] = CustomerPayment::where('customer_id', $id)
-            ->with(['order' => function ($q) {
-                $q->with('product_returns');
+        $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+            ->with(['product_return' => function ($q) {
+                $q->groupBy('order_id')
+                    ->selectRaw('*, sum(total_amount) as order_return_amount');
+            }, 'customer_payment' => function ($q) {
+                $q->groupBy('sales_id')
+                    ->selectRaw('*, sum(amount) as order_payment_amount');
             }])->get();
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
             ->where('order_id', NULL)->get();
+
+        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $id)
+            ->where('sales_id', NULL)->get();
 
         $exl = Excel::download(new CustomerBalanceReportExport($data), 'Customer-Balance-Report.xlsx');
         ob_end_clean();

@@ -329,25 +329,40 @@ class SupplierController extends Controller
     }
     public function balancePDF($id)
     {
-        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
-            ->with(['purchase' => function ($q) {
-                $q->with('purchase_returns');
+        $data['supplier_payment'] = Purchase::where('supplier_id', $id)
+            ->with(['purchase_return' => function ($q) {
+                $q->groupBy('purchase_id')
+                    ->selectRaw('*, sum(total_amount) as purchase_return_amount');
+            }, 'supplier_payment' => function ($q) {
+                $q->groupBy('purchase_id')
+                    ->selectRaw('*, sum(amount) as supplier_payment_amount');
             }])->get();
 
         $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
             ->where('purchase_id', NULL)->get();
+
+        $data['payment_without_purchase_id'] = SupplierPayment::where('supplier_id', $id)
+            ->where('purchase_id', NULL)->get();
+
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.people.supplier.balancePDF', $data);
         return $pdf->download('Supplier-Balance-Report.pdf');
     }
     public function balanceXLXS($id)
     {
-        $data['supplier_payment'] = SupplierPayment::where('supplier_id', $id)
-            ->with(['purchase' => function ($q) {
-                $q->with('purchase_returns');
+        $data['supplier_payment'] = Purchase::where('supplier_id', $id)
+            ->with(['purchase_return' => function ($q) {
+                $q->groupBy('purchase_id')
+                    ->selectRaw('*, sum(total_amount) as purchase_return_amount');
+            }, 'supplier_payment' => function ($q) {
+                $q->groupBy('purchase_id')
+                    ->selectRaw('*, sum(amount) as supplier_payment_amount');
             }])->get();
 
         $data['purchase_return_without_purchase_id'] = PurchaseReturn::with('purchase_return_item')->where('supplier_id', $id)
+            ->where('purchase_id', NULL)->get();
+
+        $data['payment_without_purchase_id'] = SupplierPayment::where('supplier_id', $id)
             ->where('purchase_id', NULL)->get();
         $exl = Excel::download(new SupplierBalanceReportExport($data), 'Supplier-Balance-Report.xlsx');
         ob_end_clean();
