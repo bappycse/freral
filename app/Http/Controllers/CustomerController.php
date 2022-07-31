@@ -165,13 +165,13 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($id);
 
-         $data['customer_payment'] = ProductOrder::where('customer_id', $id)
-            ->with(['product_return'=>function($q){
+        $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+            ->with(['product_return' => function ($q) {
                 $q->groupBy('order_id')
-                ->selectRaw('*, sum(total_amount) as order_return_amount');
-            },'customer_payment'=>function($q){
+                    ->selectRaw('*, sum(total_amount) as order_return_amount');
+            }, 'customer_payment' => function ($q) {
                 $q->groupBy('sales_id')
-                ->selectRaw('*, sum(amount) as order_payment_amount');
+                    ->selectRaw('*, sum(amount) as order_payment_amount');
             }])->get();
 
         $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $id)
@@ -201,13 +201,22 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($request->customer_id);
 
-        $data['customer_payment'] = CustomerPayment::where('customer_id', $request->customer_id)
-            ->with(['order' => function ($q) {
-                $q->with('product_returns');
+        $data['customer_payment'] = ProductOrder::where('customer_id', $request->customer_id)
+            ->with(['product_return' => function ($q) {
+                $q->groupBy('order_id')
+                    ->selectRaw('*, sum(total_amount) as order_return_amount');
+            }, 'customer_payment' => function ($q) {
+                $q->groupBy('sales_id')
+                    ->selectRaw('*, sum(amount) as order_payment_amount');
             }])->get();
 
-        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $request->customer_id)
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')
+            ->where('customer_id', $request->customer_id)
             ->where('order_id', NULL)->get();
+
+        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $request->customer_id)
+            ->where('sales_id', NULL)->get();
+
         $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
         $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
@@ -235,13 +244,22 @@ class CustomerController extends Controller
     {
         $customer = Customer::find($request->customer_id);
 
-        $data['customer_payment'] = CustomerPayment::where('customer_id', $request->customer_id)
-            ->with(['order' => function ($q) {
-                $q->with('product_returns');
+        $data['customer_payment'] = ProductOrder::where('customer_id', $request->customer_id)
+            ->with(['product_return' => function ($q) {
+                $q->groupBy('order_id')
+                    ->selectRaw('*, sum(total_amount) as order_return_amount');
+            }, 'customer_payment' => function ($q) {
+                $q->groupBy('sales_id')
+                    ->selectRaw('*, sum(amount) as order_payment_amount');
             }])->get();
 
-        $data['return_without_order_id'] = ProductReturn::with('product_return_item')->where('customer_id', $request->customer_id)
+        $data['return_without_order_id'] = ProductReturn::with('product_return_item')
+            ->where('customer_id', $request->customer_id)
             ->where('order_id', NULL)->get();
+
+        $data['payment_without_order_id'] = CustomerPayment::where('customer_id', $request->customer_id)
+            ->where('sales_id', NULL)->get();
+
         $data['total_amount'] = ProductOrder::where('customer_id', $request->customer_id)->sum('grand_total');
         $data['total_return_amount'] = ProductReturn::where('customer_id', $request->customer_id)->sum('total_amount');
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');

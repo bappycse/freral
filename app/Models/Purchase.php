@@ -49,6 +49,10 @@ class Purchase extends Model
     {
         return $this->hasOne(PurchaseReturn::class);
     }
+    public function supplier_payment(): HasOne
+    {
+        return $this->hasOne(SupplierPayment::class);
+    }
     public function purchase_returns(): HasMany
     {
         return $this->hasMany(PurchaseReturn::class);

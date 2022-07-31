@@ -23,17 +23,18 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format($data['total_amount'], 2) }}</h3>
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_return_amount']), 2) }}
+                                </h3>
 
-                                <p>Sales Amount</p>
+                                <p>Net Sales Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ number_format($data['total_payment_amount'], 2) }}</h3>
+                                <h3>{{ number_format(intval($data['total_payment_amount']), 2) }}</h3>
 
-                                <p>Total Paid</p>
+                                <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format($data['total_amount'] - $data['total_return_amount'] - $data['total_payment_amount'], 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_return_amount']) - intval($data['total_payment_amount']), 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -500,7 +501,7 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td>No data available in table</td>
+                                                        <td colspan="8">No data available in table</td>
                                                     </tr>
                                                 @endforelse
 
@@ -703,7 +704,7 @@
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td colspan="7" class="text-center">No Data Found</td>
+                                                        <td colspan="8" class="text-center">No Data Found</td>
                                                     </tr>
                                                 @endforelse
                                                 <tr>
@@ -721,7 +722,7 @@
                                                 </tr>
 
                                                 <tr>
-                                                    <th colspan="7">Following the return value without order id</th>
+                                                    <th colspan="8">Following the return value without order id</th>
                                                 </tr>
                                                 @forelse ($data['return_without_order_id'] as $item)
                                                     <tr>
@@ -741,10 +742,13 @@
                                                         </td>
                                                     </tr>
                                                 @empty
+                                                    <tr>
+                                                        <td colspan="8"></td>
+                                                    </tr>
                                                 @endforelse
 
                                                 <tr>
-                                                    <th colspan="7">Following the customer payment without order id</th>
+                                                    <th colspan="8">Following the customer payment without order id</th>
                                                 </tr>
                                                 @forelse ($data['payment_without_order_id'] as $item)
                                                     <tr>
@@ -764,6 +768,9 @@
                                                         </td>
                                                     </tr>
                                                 @empty
+                                                    <tr>
+                                                        <td colspan="8"></td>
+                                                    </tr>
                                                 @endforelse
                                             </tbody>
                                             <tfoot>
@@ -773,24 +780,18 @@
                                                         {{ number_format($total_order_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($total_net_order_cost - $total_return_without_order_id, 2) }}
+                                                        {{ number_format($total_return_amount + $total_return_without_order_id, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($total_return_amount + $total_return_without_order_id, 2) }}
+                                                        {{ number_format($total_net_order_cost - $total_return_without_order_id, 2) }}
                                                     </th>
                                                     <th class="text-right">
                                                         {{ number_format($total_payment_amount + $total_payment_without_order_id, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($total_payment_amount + $total_payment_without_order_id + $total_return_without_order_id, 2) }}
+                                                        {{ number_format($total_return_amount + $total_return_without_order_id + $total_payment_amount + $total_payment_without_order_id - $total_order_amount, 2) }}
                                                     </th>
                                                 </tr>
-                                                {{-- <tr>
-                                                    <th class="text-right" colspan="6">Balance</th>
-                                                    <th class="text-right">
-                                                        {{ number_format($blance_amount + $total_return_without_order_id,2) }}
-                                                    </th>
-                                                </tr> --}}
                                             </tfoot>
                                         </table>
                                     </div>

@@ -23,17 +23,18 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <div class="small-box padding1010 col-sm-4 bblue">
-                                <h3>{{ number_format($data['total_amount'], 2) }}</h3>
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_purchase_return_amount']), 2) }}
+                                </h3>
 
-                                <p>Purchase Amount</p>
+                                <p>Net Purchase Amount</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 bdarkGreen">
-                                <h3>{{ number_format($data['total_payment_amount'], 2) }}</h3>
+                                <h3>{{ number_format(intval($data['total_payment_amount']), 2) }}</h3>
 
-                                <p>Total Paid</p>
+                                <p>Total Payment</p>
                             </div>
                             <div class="small-box padding1010 col-sm-4 borange">
-                                <h3>{{ number_format($data['total_amount'] - $data['total_purchase_return_amount'] - $data['total_payment_amount'], 2) }}
+                                <h3>{{ number_format(intval($data['total_amount']) - intval($data['total_purchase_return_amount']) - intval($data['total_payment_amount']), 2) }}
                                 </h3>
 
                                 <p>Due Amount</p>
@@ -123,8 +124,8 @@
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.supplier_purchase_report_pdf.purchasePDF',$supplier->id) }}"  class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.supplier_purchase_report_pdf.purchasePDF', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
@@ -132,9 +133,9 @@
                             </div>
                             <div class="box-icon">
                                 <ul class="btn-tasks">
-                                    <li class="dropdown"> 
-                                        <a href="{{ route('admin.supplier_purchase_report_xlxs.purchasesXLXS',$supplier->id) }}" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                    <li class="dropdown">
+                                        <a href="{{ route('admin.supplier_purchase_report_xlxs.purchasesXLXS', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -301,7 +302,7 @@
                                                         </tr>
                                                     @empty
                                                         <tr>
-                                                            <td>No Data Found</td>
+                                                            <td class="9" class="text-center">No Data Found</td>
                                                         </tr>
                                                     @endforelse
                                                 </tbody>
@@ -312,11 +313,9 @@
                                                         </th>
                                                         <th class="text-right">
                                                             {{ number_format($total_purchase_amount, 2) }}</th>
-                                                        <th class="text-right">
-                                                            {{ number_format($total_purchase_paid, 2) }}
-                                                        </th>
-                                                        <th class="text-right">{{ number_format($total_purchase_due, 2) }}
-                                                        </th>
+                                                        <th class="text-right"></th>
+                                                        <th class="text-right"></th>
+                                                        <th class="text-right"></th>
                                                     </tr>
                                                 </tfoot>
                                             </table>
@@ -367,14 +366,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.supplier_return_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.supplier_return_report_pdf.returnPDF', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.supplier_return_report_xlxs.returnXLXS',$supplier->id) }}"  class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.supplier_return_report_xlxs.returnXLXS', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -546,14 +545,14 @@
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.supplier_balance_report_pdf.returnPDF',$supplier->id) }}"  class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.supplier_balance_report_pdf.returnPDF', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.supplier_balance_report_xlxs.balanceXLXS',$supplier->id) }}"  class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.supplier_balance_report_xlxs.balanceXLXS', $supplier->id) }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -618,73 +617,68 @@
                                                 $purchase_return_total_amount = 0;
                                                 $total_purchase_return_without_purchase_id = 0;
                                                 $payment_total_amount = 0;
-                                                $blance_amount = 0;
+                                                $total_payment_without_purchase_id = 0;
+                                                $balance_amount = 0;
                                             @endphp
                                             <tbody>
                                                 @forelse ($data['supplier_payment'] as $item)
                                                     <tr>
                                                         <td class="text-center">{{ $loop->iteration }}</td>
-                                                        <td class="text-center">{{ $item->date }}</td>
+                                                        <td class="text-center">{{ $item->purchase_date }}</td>
                                                         <td class="text-center">
                                                             @php
                                                                 $prsId = '';
-                                                                if ($item->purchase) {
-                                                                    $extrastr = $item->purchase->id;
-                                                                    if (strlen($item->purchase->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                if ($item->id) {
+                                                                    $extrastr = $item->id;
+                                                                    if (strlen($item->id) < 6) {
+                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
                                                                     }
-                                                                    $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id;
+                                                                    $prsId = 'PRS-' . date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id;
                                                                 }
                                                             @endphp
                                                             {{ $prsId }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                if ($item->purchase) {
-                                                                    $purchase_amount = $item->purchase ? $item->purchase->total_amount : 0;
-                                                                } else {
-                                                                    $purchase_amount = 0;
-                                                                }
-                                                                $purchase_total_amount += $purchase_amount;
+                                                                
+                                                                $purchase_total_amount += $item->total_amount;
                                                             @endphp
-                                                            {{ number_format($purchase_amount, 2) }}
+                                                            {{ number_format($item->total_amount, 2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                if ($item->purchase) {
-                                                                    if ($item->purchase->purchase_returns) {
-                                                                        $purchase_return_total = 0;
-                                                                        foreach ($item->purchase->purchase_returns as $return) {
-                                                                            $purchase_return_total += $return->total_amount;
-                                                                        }
-                                                                        $purchase_return_total_amount += $purchase_return_total;
-                                                                    }
-                                                                } else {
-                                                                    $purchase_return_total = 0;
-                                                                    $purchase_return_total_amount = 0;
+                                                                $purchase_return_total = 0;
+                                                                if ($item->purchase_return) {
+                                                                    $purchase_return_total = $item->purchase_return->purchase_return_amount;
+                                                                    $purchase_return_total_amount += $purchase_return_total;
                                                                 }
-                                                                $net_purchase_amount = $purchase_amount - $purchase_return_total;
+                                                                $net_purchase_amount = intval($item->total_amount) - intval($purchase_return_total);
                                                             @endphp
                                                             {{ number_format($purchase_return_total, 2) }}
                                                         </td>
                                                         <td class="text-right">
                                                             @php
-                                                                $payment_total_amount += $item->amount;
+                                                                $supplier_payment_amount = 0;
+                                                                if ($item->supplier_payment) {
+                                                                    $supplier_payment_amount = $item->supplier_payment->supplier_payment_amount;
+                                                                    $payment_total_amount += $supplier_payment_amount;
+                                                                }
                                                             @endphp
-                                                            {{ number_format($item->amount, 2) }}
+                                                            {{ number_format($supplier_payment_amount, 2) }}
                                                         </td>
                                                         <td class="">
                                                             <div class="text-right">
                                                                 @php
-                                                                    $blance_amount += $item->amount - $net_purchase_amount;
+                                                                    $balance = intval($supplier_payment_amount) - intval($net_purchase_amount);
+                                                                    $balance_amount += $balance;
                                                                 @endphp
-                                                                {{ number_format($item->amount - $net_purchase_amount, 2) }}
+                                                                {{ number_format($balance, 2) }}
                                                             </div>
                                                         </td>
                                                     </tr>
                                                 @empty
                                                     <tr>
-                                                        <td>No Data Found</td>
+                                                        <td colspan="7" class="text-center">No Data Found</td>
                                                     </tr>
                                                 @endforelse
                                                 <tr>
@@ -696,7 +690,7 @@
                                                     </th>
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
                                                     </th>
-                                                    <th class="text-right">{{ number_format($blance_amount, 2) }}</th>
+                                                    <th class="text-right">{{ number_format($balance_amount, 2) }}</th>
                                                 </tr>
                                                 <tr>
                                                     <th colspan="7">Following the purchase return value
@@ -719,6 +713,35 @@
                                                         </td>
                                                     </tr>
                                                 @empty
+                                                    <tr>
+                                                        <td colspan="7"></td>
+                                                    </tr>
+                                                @endforelse
+
+                                                <tr>
+                                                    <th colspan="7">Following the supplier payment without purchase id
+                                                    </th>
+                                                </tr>
+                                                @forelse ($data['payment_without_purchase_id'] as $item)
+                                                    <tr>
+                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                        <td class="text-center">{{ $item->purchase_return_date }}</td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td class="text-right">
+                                                            @php
+                                                                $total_payment_without_purchase_id += $item->amount;
+                                                            @endphp
+                                                            {{ number_format($item->amount, 2) }}
+                                                        </td>
+                                                        <td class="text-right">{{ number_format($item->amount, 2) }}
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="7"></td>
+                                                    </tr>
                                                 @endforelse
                                             </tbody>
                                             <tfoot>
@@ -732,7 +755,7 @@
                                                     <th class="text-right">{{ number_format($payment_total_amount, 2) }}
                                                     </th>
                                                     <th class="text-right">
-                                                        {{ number_format($blance_amount + $total_purchase_return_without_purchase_id, 2) }}
+                                                        {{ number_format($purchase_return_total_amount + $total_purchase_return_without_purchase_id + $payment_total_amount - $purchase_total_amount, 2) }}
                                                     </th>
                                                 </tr>
                                             </tfoot>
