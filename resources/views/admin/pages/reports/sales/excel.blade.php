@@ -1,3 +1,4 @@
+<h2 class="text-center">Sales Report</h2>
 <table>
     <thead>
         <tr>
