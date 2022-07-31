@@ -658,12 +658,12 @@
                                     Purchases Report</span> </a>
                         </li> --}}
                         
-                        <li id="reports_customer_report">
-                            <a href="admin/reports/customers"> <i class="fa fa-users"></i><span class="text">
+                        <li class="{{ request()->is('admin/report/customer-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.customer_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Customers Report</span> </a>
                         </li>
-                        <li id="reports_supplier_report">
-                            <a href="admin/reports/suppliers"> <i class="fa fa-users"></i><span class="text">
+                        <li class="{{ request()->is('admin/report/supplier-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Suppliers Report</span> </a>
                         </li>
                         <li id="reports_staff_report">

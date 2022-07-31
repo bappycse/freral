@@ -66,10 +66,9 @@
                                     <th>Order Item</th>
                                     <th>Date</th>
                                     <th>Product Name</th>
+                                    <th>Customer</th>
                                     <th>Brand</th>
                                     <th>Warehouse</th>
-                                    <th>Color</th>
-                                    <th>Size</th>
                                     <th>Quantity</th>
                                     <th>Unit Price</th>
                                     <th>Discount</th>
@@ -104,16 +103,7 @@
                                             @endif
                                         </td>
                                         <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                        <td>
-                                            @if ($item->product)
-                                                {{ $item->product->productColor ? $item->product->productColor->name : '' }}
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if ($item->product)
-                                                {{ $item->product->productSize ? $item->product->productSize->name : '' }}
-                                            @endif
-                                        </td>
+                                        <td>{{ $item->order->name }}</td>
                                         <td class="text-right">
                                             {{ $item->quantity }}
                                             @php
@@ -153,7 +143,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="8">TOTAL</th>
+                                    <th colspan="7">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
                                     <th class="text-right">{{ number_format($unit_price, 2) }}</th>
                                     <th class="text-right">{{ number_format($total_discount, 2) }}</th>

@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
+use App\Http\Controllers\Report\CustomerReportController;
 use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
+use App\Http\Controllers\Report\SupplierReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -34,6 +36,9 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
     Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
     Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
+    
+    Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])->name('report.salesExcel');
+    Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])->name('report.salesPdf');
 
     // ---Sales--- Report Routes...
     Route::get('/report_product', [SalesReportController::class, 'getProductReport'])
@@ -41,6 +46,11 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/report_by_product', [SalesReportController::class, 'getReportByProduct'])
         ->name('report.report_by_product');
 
+    Route::get('/report_all_product_pdf', [SalesReportController::class, 'getReportAllProductPdf'])
+        ->name('report.report_all_product_pdf');
+    Route::get('/report_all_product_excel', [SalesReportController::class, 'getReportAllProductExcel'])
+        ->name('report.report_all_product_excel');
+        
     Route::get('/report_by_product_pdf/{id}', [SalesReportController::class, 'getReportByProductPdf'])
         ->name('report.report_by_product_pdf');
     Route::get('/report_by_product_excel/{id}', [SalesReportController::class, 'getReportByProductExcel'])
@@ -56,7 +66,20 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])
         ->name('report.item_pdf');
 
+    Route::get('/all-item-excel', [SalesReportController::class, 'allItemExcel'])
+        ->name('report.all-item_excel');
+    Route::get('/all-item-pdf', [SalesReportController::class, 'allItemPdf'])
+        ->name('report.all-item_pdf');
+
     //---Brand--- Report Routes...
     Route::get('/brand-report', [BrandReportController::class, 'getBrandReport'])
         ->name('report.brand_report');
+
+    //---Customer--- Report Routes...
+    Route::get('/customer-report', [CustomerReportController::class, 'getCustomerReport'])
+        ->name('report.customer_report');
+
+    //---Customer--- Report Routes...
+    Route::get('/supplier-report', [SupplierReportController::class, 'getSupplierReport'])
+        ->name('report.supplier_report');
 });
