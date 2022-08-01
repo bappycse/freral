@@ -29,9 +29,21 @@ class ProductOrder extends Model
     {
         return $this->hasMany(ProductOrderItem::class);
     }
+    public function customer_payments(): HasMany
+    {
+        return $this->hasMany(CustomerPayment::class, 'sales_id');
+    }
+    public function customer_payment(): HasOne
+    {
+        return $this->hasOne(CustomerPayment::class, 'sales_id');
+    }
     public function product_returns(): HasMany
     {
         return $this->hasMany(ProductReturn::class, 'order_id');
+    }
+    public function product_return(): HasOne
+    {
+        return $this->hasOne(ProductReturn::class, 'order_id');
     }
 
     public function user(): BelongsTo
@@ -115,13 +127,12 @@ class ProductOrder extends Model
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->where("id", $keyword);
             });
-        }else{
+        } else {
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->orWhere("name", 'LIKE', "%$keyword%");
                 $query->orWhere("phone", 'LIKE', "%$keyword%");
                 $query->orWhere("reference_no", 'LIKE', "%$keyword%");
             });
         }
-        
     }
 }
