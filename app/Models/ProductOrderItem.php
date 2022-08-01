@@ -11,20 +11,24 @@ class ProductOrderItem extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
-    
+
     public function order(): BelongsTo
     {
-        return $this->belongsTo(ProductOrder::class,'product_order_id');
+        return $this->belongsTo(ProductOrder::class, 'product_order_id');
     }
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class,'product_id');
+        return $this->belongsTo(Product::class, 'product_id');
     }
-    
+
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
     }
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
@@ -48,5 +52,4 @@ class ProductOrderItem extends Model
                 $query->where('status', $status);
             });
     }
-
 }

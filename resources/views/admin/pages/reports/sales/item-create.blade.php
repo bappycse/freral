@@ -118,12 +118,12 @@
                                     <i class="fa fa-plus"></i> Add/Update Sales Report by CSV </a>
                             </li>
                             <li>
-                                <a href="{{ route('admin.report.all-item_excel') }}" data-action="export_excel">
+                                <a href="{{ route('admin.report.all_item_excel') }}" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Download to Excel file </a>
 
                             </li>
                             <li>
-                                <a href="{{ route('admin.report.all-item_pdf') }}" data-action="export_excel">
+                                <a href="{{ route('admin.report.all_item_pdf') }}" data-action="export_excel">
                                     <i class="fa fa-file-pdf-o
                                     "></i> Download to Pdf
                                     file </a>
