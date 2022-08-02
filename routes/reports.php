@@ -74,6 +74,14 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/all-item-pdf', [SalesReportController::class, 'allItemPdf'])
         ->name('report.all_item_pdf');
 
+    //---Product--- Report Routes...
+    Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
+        ->name('report.product_report');
+
+    //---Category--- Report Routes...
+    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
+        ->name('report.category_report');
+
     //---Brand--- Report Routes...
     Route::get('/brand-report', [BrandReportController::class, 'getBrandReport'])
         ->name('report.brand_report');
@@ -98,12 +106,6 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/all-supplier-report-pdf', [SupplierReportController::class, 'allSupplierReportPdf'])
         ->name('report.all_supplier_report_pdf');
 
-    //---Category--- Report Routes...
-    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
-        ->name('report.category_report');
-    //---Product--- Report Routes...
-    Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
-        ->name('report.product_report');
     //---Staff--- Report Routes...
     Route::get('/staff-report', [StaffReportController::class, 'getStaffReport'])
         ->name('report.staff_report');
