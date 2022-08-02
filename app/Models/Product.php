@@ -111,6 +111,15 @@ class Product extends Model
   {
     return $this->hasMany(ProductOrderItem::class);
   }
+  // For Product Report
+  public function prs_item(): HasOne
+  {
+    return $this->hasOne(PurchaseItem::class);
+  }
+  public function ord_item(): HasOne
+  {
+    return $this->hasOne(ProductOrderItem::class);
+  }
 
   public function unit(): BelongsTo
   {

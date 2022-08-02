@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box brand-table">
         <div class="box-header">
             <h2 class="blue">
                 <i class="fa-fw fa fa-cubes"></i>Brands Report
@@ -37,9 +37,15 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="#" id="xls" class="tip" title=""
+                        <a href="{{ route('admin.report.brand_report_excel') }}"  class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.brand_report_pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
+                            <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
@@ -187,6 +193,7 @@
         </div>
     </div>
 @endsection
+<script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
 @push('scripts')
     <script type="text/javascript">
         $(document).ready(function() {
@@ -197,6 +204,17 @@
             });
             $('.toggle_up').click(function() {
                 $("#form").slideUp();
+                return false;
+            });
+        });
+        $(document).ready(function() {
+            $('#image').click(function(event) {
+                event.preventDefault();
+                html2canvas($('.brand-table'), {
+                    onrendered: function(canvas) {
+                        openImg(canvas.toDataURL());
+                    }
+                });
                 return false;
             });
         });

@@ -88,6 +88,11 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/brand-report-with-filter', [BrandReportController::class, 'getBrandReportByFilter'])
         ->name('report.brand_report_filter');
 
+    Route::get('/brand-report-excel', [BrandReportController::class, 'brandExcel'])
+        ->name('report.brand_report_excel');
+    Route::get('/brand-report-pdf', [BrandReportController::class, 'brandPdf'])
+        ->name('report.brand_report_pdf');
+
     //---Customer--- Report Routes...
     Route::get('/customer-report', [CustomerReportController::class, 'getCustomerReport'])
         ->name('report.customer_report');
