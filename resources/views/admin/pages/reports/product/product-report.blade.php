@@ -1,0 +1,304 @@
+@extends('admin.layouts.master')
+@section('title')
+    Product Report
+@endsection
+@section('content')
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <ul class="breadcrumb">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Product Report</a></li>
+                <li class="active">Product Report </li>
+                <li class="right_log hidden-xs">
+                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+            </ul>
+        </div>
+    </div>
+    <div class="box">
+        <div class="box-header">
+            <h2 class="blue">
+                <i class="fa-fw fa fa-cubes"></i>Products Report
+            </h2>
+
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                            <i class="icon fa fa-toggle-up"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                            <i class="icon fa fa-toggle-down"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a href="#" id="xls" class="tip" title=""
+                            data-original-title="Download as XLS">
+                            <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" id="image" class="tip" title="" data-original-title="Save as Image">
+                            <i class="icon fa fa-file-picture-o"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="box-content">
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <p class="introtext">Please customize the report below</p>
+
+                    <div id="form" style="display: block;">
+
+                        <form action="{{ route('admin.report.product_report_filter') }}" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="category_id">Product</label>
+                                        <input type="text" class="form-control" name="add_item" value=""
+                                            id="add_item"
+                                            placeholder="Enter Product Name or SKU for Search" autocomplete="on">
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="category_id">Category</label>
+                                        <select name="category_id" class="form-control select input-xs" id="category_id">
+                                            <option value="" selected="selected">Select Category</option>
+                                            @foreach ($categories as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="category_id">Brand</label>
+                                        <select name="category_id" class="form-control select input-xs" id="category_id">
+                                            <option value="" selected="selected">Select Brand</option>
+                                            @foreach ($brand as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->brand_name) }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label class="control-label" for="warehouse_id">Warehouse</label>
+                                        <select name="warehouse_id" class="form-control select input-xs" id="warehouse_id"
+                                            title="Warehouse">
+                                            <option value="" selected="selected">Select Warehouse</option>
+                                            @foreach ($warehouse as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="start_date">Start Date</label>
+                                        <input type="date" name="start_date"value="" class="form-control"
+                                            id="start_date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="end_date">End Date</label>
+                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control" id="end_date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="sub">&nbsp;</label>
+                                        <input type="submit" id="sub" name="submit_report" value="Submit"
+                                            class="form-control btn btn-primary input-xs">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="clearfix"></div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-bordered table-condensed table-hover reports-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Product Name</th>
+                                    <th>Purchased</th>
+                                    <th>Sold</th>
+                                    <th>Profit and/or loss</th>
+                                    <th>Stock(QTY) Amt</th>
+                                </tr>
+                            </thead>
+                            @php
+                                $total_purchases = 0;
+                                $total_purchase_amount = 0;
+                                $total_sales = 0;
+                                $total_sold_amount = 0;
+                                $p_or_l = 0;
+                                $totoal_stk_amount = 0;
+                                $total_stk_quantity = 0;
+                            @endphp
+                            <tbody>
+                                @foreach ($data['product_report'] as $item)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td class="text-center">{{ $item->sku }}--{{ $item->name }}</td>
+                                        <td class="text-center">
+                                            @php
+                                                $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
+                                            @endphp
+                                            ({{ $item->prs_item ? $item->prs_item->total_purchase : 0 }})
+                                            <strong>
+                                                @php
+                                                    $total_purchase = $item->prs_item ? $item->prs_item->total_purchase_amount : 0;
+                                                    $total_purchase_amount += $total_purchase;
+                                                @endphp
+                                                {{ $total_purchase }}
+                                            </strong>
+                                        </td>
+                                        <td class="text-center">
+                                            @php
+                                                $total_sales += $item->prs_item ? $item->ord_item->total_sold : 0;
+                                            @endphp
+                                            ({{ $item->prs_item ? $item->ord_item->total_sold : 0 }})
+                                            <strong>
+                                                @php
+                                                    $total_sold = $item->prs_item ? $item->ord_item->total_sold_amount : 0;
+                                                    $total_sold_amount += $total_sold;
+                                                @endphp
+                                                {{ $total_sold }}
+                                            </strong>
+                                        </td>
+                                        <td class="text-center">
+                                            <strong>
+                                                @php
+                                                    $profit_or_loss = $total_purchase - $total_sold;
+                                                    $p_or_l += $total_purchase - $total_sold;
+                                                @endphp
+                                                {{ $profit_or_loss }}
+                                        </td>
+                                        <td class="text-right">
+                                            @php
+                                                $stk_quantity = $item->productPrice ? $item->productPrice->total_product_quantity : 0;
+                                                $total_stk_quantity += $stk_quantity;
+                                            @endphp
+                                            <strong>
+                                                @php
+                                                    $stk_amount = $item->productPrice ? $item->productPrice->total_prooduct_price : 0;
+                                                    $totoal_stk_amount += $stk_amount;
+                                                @endphp
+                                                ({{ $stk_quantity }}) {{ $stk_amount }}
+                                            </strong>
+
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th class="text-right"></th>
+                                    <th class="text-right"></th>
+                                    <th class="text-right">({{ $total_purchases }})
+                                        <strong>{{ $total_purchase_amount }}</strong>
+                                    </th>
+                                    <th class="text-right">({{ $total_sales }})
+                                        <strong>{{ $total_sold_amount }}</strong>
+                                    </th>
+                                    <th class="text-right">{{ $p_or_l }}</th>
+                                    <th class="text-right">({{ $total_stk_quantity }}) {{ $totoal_stk_amount }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@push('scripts')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#form').hide();
+            $('.toggle_down').click(function() {
+                $("#form").slideDown();
+                return false;
+            });
+            $('.toggle_up').click(function() {
+                $("#form").slideUp();
+                return false;
+            });
+        });
+    </script>
+    <script>
+        $("#add_item").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                // var product_id = ui.item.data;
+                // $.ajax({
+                //     type: "get",
+                //     url: '{{ URL::route('admin.report.report_by_product') }}',
+                //     data: {
+                //         product_id: product_id,
+                //     },
+                //     success: function(response) {
+                //         console.log(response);
+                //         $("#add_item").val('');
+                //         $("#reportResult").html(response.html);
+
+                //     },
+                //     dataType: 'json',
+                //     maxResults: 10,
+                //     delay: 100
+                // });
+
+            }
+        });
+    </script>
+@endpush

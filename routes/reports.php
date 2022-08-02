@@ -78,8 +78,11 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
         ->name('report.product_report');
 
+    Route::post('/product-report-filter', [ProductReportController::class, 'getProductReportFilter'])
+        ->name('report.product_report_filter');
+
     //---Category--- Report Routes...
-    Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])
+    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
         ->name('report.category_report');
     Route::post('/category-report-with-filter', [CategoryReportController::class, 'getCategoryReportFilter'])
         ->name('report.category_report_with_filter');
