@@ -58,51 +58,57 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="" method="post"accept-charset="utf-8">
+                        <form action="" method="post" accept-charset="utf-8">
 
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="brand">Brand</label>
-                                        <select name="brand" class="form-control select input-xs" id="brand">
-                                            <option value="" selected="selected">Select Brand</option>
-                                            @foreach ($brand as $item)
-                                            <option value="{{$item->id}}">{{ucfirst($item->brand_name)}}</option>
+                                        <label for="category_id">Category</label>
+                                        <select name="category_id" class="form-control select input-xs" id="category_id">
+                                            <option value="" selected="selected">Select Category</option>
+                                            @foreach ($categories as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label class="control-label" for="warehouse">Warehouse</label>
-                                        <select name="warehouse" class="form-control select input-xs" id="warehouse"
-                                            title="Warehouse">
-                                            <option value="" selected="selected">Select Warehouse</option>
-                                        @foreach ($warehouse as $item)
-                                        <option value="{{$item->id}}">{{ucfirst($item->name)}}</option>
-                                        @endforeach
-                                        </select>
+                                        <label for="start_date">Start Date</label>
+                                        <input type="date" name="start_date"value="" class="form-control"
+                                            id="start_date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="end_date">End Date</label>
+                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control" id="end_date">
                                     </div>
                                 </div>
 
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="start_date">Start Date</label> 
-                                        <input type="date" name="start_date"value="" class="form-control" id="start_date">
+                                        <label class="control-label" for="warehouse_id">Warehouse</label>
+                                        <select name="warehouse_id" class="form-control select input-xs" id="warehouse_id"
+                                            title="Warehouse">
+                                            <option value="" selected="selected">Select Warehouse</option>
+                                            @foreach ($warehouse as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="end_date">End Date</label> 
-                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}" class="form-control" id="end_date">
+                                        <label for="sub">&nbsp;</label>
+                                        <input type="submit" id="sub" name="submit_report" value="Submit"
+                                                class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="controls"> <input type="submit" name="submit_report" value="Submit"
-                                        class="btn btn-primary input-xs">
-                                </div>
-                            </div>
+
                         </form>
                     </div>
 
@@ -113,7 +119,7 @@
                         <table class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
-                                    <th>Brand</th>
+                                    <th>Category</th>
                                     <th>Purchased</th>
                                     <th>Sold</th>
                                     <th>Purchased Amount</th>

@@ -79,7 +79,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
         ->name('report.product_report');
 
     //---Category--- Report Routes...
-    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
+    Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])
         ->name('report.category_report');
 
     //---Brand--- Report Routes...
