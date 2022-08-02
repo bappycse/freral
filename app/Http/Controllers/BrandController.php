@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\Product;
 
 class BrandController extends Controller
 {
@@ -172,7 +173,14 @@ class BrandController extends Controller
 
     public function destroy($id)
     {
-        Brand::destroy($id);
-        return redirect()->back()->with('error', 'Brand Deleted successfully!');
+        $product = Product::where('brand_id', $id)->first();
+        if ($product) {
+            return redirect()->back()->with('error', 'Brand can not be deleted as it has products attachment, please assign products to different brand then try again.');
+        } else {
+            Brand::destroy($id);
+            return redirect()->back()->with('error', 'Brand Deleted successfully!');
+        }
+        
+        
     }
 }

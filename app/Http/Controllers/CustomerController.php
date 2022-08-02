@@ -153,12 +153,15 @@ class CustomerController extends Controller
 
     public function destroy($id)
     {
-        $customer = Customer::findOrFail($id);
-        // if ($warehouse->logo) {
-        // 	Storage::delete('public/images/brand/' . $warehouse->logo);
-        // }
-        Customer::destroy($id);
-        return redirect()->back()->with('error', 'Customer Deleted successfully!');
+        // $customer = Customer::findOrFail($id);
+        $customer_payment = CustomerPayment::where('customer_id', $id)->first();
+        $sale = ProductOrder::where('customer_id', $id)->first();
+        if ($sale || $customer_payment) {
+            return redirect()->back()->with('error', 'Action failed! customer have sales!');
+        } else {
+            Customer::destroy($id);
+            return redirect()->back()->with('error', 'Customer Deleted successfully!');
+        }
     }
 
     public function getAllDetails($id)
@@ -435,7 +438,7 @@ class CustomerController extends Controller
     {
 
 
-       return $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+        return $data['customer_payment'] = ProductOrder::where('customer_id', $id)
             ->with(['product_return' => function ($q) {
                 $q->groupBy('order_id')
                     ->selectRaw('*, sum(total_amount) as order_return_amount');

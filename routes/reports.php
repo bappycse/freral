@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
+use App\Http\Controllers\Report\CategoryReportController;
 use App\Http\Controllers\Report\CustomerReportController;
 use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
+use App\Http\Controllers\Report\ProductReportController;
 use App\Http\Controllers\Report\StaffReportController;
 use App\Http\Controllers\Report\SupplierReportController;
 use Illuminate\Support\Facades\Route;
@@ -85,7 +87,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/all-customer-report-pdf', [CustomerReportController::class, 'allCustomerReportPdf'])
         ->name('report.all_customer_report_pdf');
 
-    //---Customer--- Report Routes...
+    //---Supplier--- Report Routes...
     Route::get('/supplier-report', [SupplierReportController::class, 'getSupplierReport'])
         ->name('report.supplier_report');
 
@@ -94,7 +96,13 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/all-supplier-report-pdf', [SupplierReportController::class, 'allSupplierReportPdf'])
         ->name('report.all_supplier_report_pdf');
 
-        //---Staff--- Report Routes...
+    //---Category--- Report Routes...
+    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
+        ->name('report.category_report');
+    //---Product--- Report Routes...
+    Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
+        ->name('report.product_report');
+    //---Staff--- Report Routes...
     Route::get('/staff-report', [StaffReportController::class, 'getStaffReport'])
-    ->name('report.staff_report');
+        ->name('report.staff_report');
 });

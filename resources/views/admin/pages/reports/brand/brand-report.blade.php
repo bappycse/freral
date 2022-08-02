@@ -79,7 +79,7 @@
                                             title="Warehouse">
                                             <option value="" selected="selected">Select Warehouse</option>
                                         @foreach ($warehouse as $item)
-                                        <option value="{{$item->id}}">{{$item->name}}</option>
+                                        <option value="{{$item->id}}">{{ucfirst($item->name)}}</option>
                                         @endforeach
                                         </select>
                                     </div>

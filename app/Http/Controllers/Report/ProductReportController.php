@@ -7,5 +7,8 @@ use Illuminate\Http\Request;
 
 class ProductReportController extends Controller
 {
-    //
+    public function getProductReport()
+    {
+        return view('admin.pages.reports.product.product-report')
+    }
 }
