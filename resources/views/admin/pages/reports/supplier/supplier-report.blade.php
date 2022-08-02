@@ -71,42 +71,47 @@
                                 @endphp
                                 <tbody>
                                     @foreach ($data['supplier_report'] as $item)
-                                        <tr>
-                                            <td class="text-center">
-                                                {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}</td>
-                                            <td class="text-center">{{ $item->supplier ? $item->supplier->phone : '' }}</td>
-                                            <td class="text-center">{{ $item->supplier ? $item->supplier->email : '' }}</td>
-                                            <td class="text-center">
-                                                {{ number_format($item->total_purchase, 2) }}
-                                                @php
-                                                    $total_purchase += $item->total_purchase;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->grand_total_amount, 2) }}
-                                                @php
-                                                    $grand_total_amount += $item->grand_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->paid_total_amount, 2) }}
-                                                @php
-                                                    $paid_total_amount += $item->paid_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->grand_total_amount - $item->paid_total_amount, 2) }}
-                                                @php
-                                                    $balance += $item->grand_total_amount - $item->paid_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                <a class="tip" title=""
-                                                    href="{{ route('admin.supplier.details', $item->supplier_id) }}"
-                                                    data-original-title="View Report"><span class="label label-primary">View
-                                                        Report</span></a>
-                                            </td>
-                                        </tr>
+                                        @if ($item->purchas)
+                                            <tr>
+                                                <td class="">
+                                                    {{ $item->name ? ucfirst($item->name) : '' }}</td>
+                                                <td class="text-right">{{ $item->phone ? $item->phone : '' }}
+                                                </td>
+                                                <td class="text-right">{{ $item->email ? $item->email : '' }}
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->purchas->total_sales, 2) }}
+                                                    @php
+                                                        $total_purchase += $item->purchas->total_sales;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->purchas->grand_total_amount, 2) }}
+                                                    @php
+                                                        $grand_total_amount += $item->purchas->grand_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->purchas->paid_total_amount, 2) }}
+                                                    @php
+                                                        $paid_total_amount += $item->purchas->paid_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->purchas->grand_total_amount - $item->purchas->paid_total_amount, 2) }}
+                                                    @php
+                                                        $balance += $item->purchas->grand_total_amount - $item->purchas->paid_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-center">
+                                                    <a class="tip" title=""
+                                                        href="{{ route('admin.supplier.details', $item->id) }}"
+                                                        data-original-title="View Report"><span
+                                                            class="label label-primary">View
+                                                            Report</span></a>
+                                                </td>
+                                            </tr>
+                                        @endif
                                     @endforeach
                                 </tbody>
                                 <tfoot>
