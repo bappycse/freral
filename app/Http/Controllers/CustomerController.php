@@ -437,8 +437,7 @@ class CustomerController extends Controller
     public function balancePDF(Request $request, $id)
     {
 
-
-        return $data['customer_payment'] = ProductOrder::where('customer_id', $id)
+        $data['customer_payment'] = ProductOrder::where('customer_id', $id)
             ->with(['product_return' => function ($q) {
                 $q->groupBy('order_id')
                     ->selectRaw('*, sum(total_amount) as order_return_amount');

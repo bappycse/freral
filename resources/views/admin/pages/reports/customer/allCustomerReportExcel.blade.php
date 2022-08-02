@@ -1,8 +1,9 @@
 <h2 class="text-center">All Customer Report</h2>
-<table class="table table-bordered table-condensed table-hover table-striped reports-table dataTable"
+<table id="" class="table table-bordered table-condensed table-hover table-striped reports-table dataTable"
     aria-describedby="CusData_info">
     <thead>
         <tr class="primary" role="row">
+            <th> SL</th>
             <th> Name</th>
             <th>Phone</th>
             <th>Email Address</th>
@@ -19,56 +20,55 @@
         $balance = 0;
     @endphp
     <tbody>
-        @forelse ($data['customer_report'] as $item)
+        @foreach ($data['customer_report'] as $item)
+        @if ($item->product_order)
             <tr>
-                <td class="text-center">
-                    {{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
-                <td class="text-center">{{ $item->customer ? $item->customer->phone : '' }}</td>
-                <td class="text-center">{{ $item->customer ? $item->customer->email : '' }}</td>
-                <td class="text-center">
-                    {{ number_format($item->total_sales, 2) }}
+                <td>{{ $loop->iteration }}</td>
+                <td class="">
+                    {{ ucfirst($item->name) }}</td>
+                <td class="text-center">{{ $item->phone ? $item->phone : '' }}</td>
+                <td>{{ $item->email ? $item->email : '' }}</td>
+                <td class="text-right">
+                    {{ number_format($item->product_order->total_sales, 2) }}
                     @php
-                        $total_sales += $item->total_sales;
+                        $total_sales += $item->product_order->total_sales;
                     @endphp
                 </td>
-                <td class="text-center">
-                    {{ number_format($item->grand_total_amount, 2) }}
+                <td class="text-right">
+                    {{ number_format($item->product_order->grand_total_amount, 2) }}
                     @php
-                        $grand_total_amount += $item->grand_total_amount;
+                        $grand_total_amount += $item->product_order->grand_total_amount;
                     @endphp
                 </td>
-                <td class="text-center">
-                    {{ number_format($item->paid_total_amount, 2) }}
+                <td class="text-right">
+                    {{ number_format($item->product_order->paid_total_amount, 2) }}
                     @php
-                        $paid_total_amount += $item->paid_total_amount;
+                        $paid_total_amount += $item->product_order->paid_total_amount;
                     @endphp
                 </td>
-                <td class="text-center">
-                    {{ number_format($item->grand_total_amount - $item->paid_total_amount, 2) }}
+                <td class="text-right">
+                    {{ number_format($item->product_order->grand_total_amount - $item->product_order->paid_total_amount, 2) }}
                     @php
-                        $balance += $item->grand_total_amount - $item->paid_total_amount;
+                        $balance += $item->product_order->grand_total_amount - $item->product_order->paid_total_amount;
                     @endphp
                 </td>
             </tr>
-        @empty
-            <tr>
-                <td class="text-center" colspan="7">No Data Found!!!</td>
-            </tr>
-        @endforelse
+            @endif
+        @endforeach
     </tbody>
     <tfoot>
         <tr>
-            <th class="text-right" colspan="3">Total :</th>
-            <th class="text-right"> {{ $total_sales }}
+            <th class="text-right" colspan="4">Total :</th>
+            <th class="text-right"> {{ number_format($total_sales, 2) }}
             </th>
             <th class="text-right">
-                {{ $grand_total_amount }}
+                {{ number_format($grand_total_amount, 2) }}
             </th>
             <th class="text-right">
-                {{ $paid_total_amount }}
+                {{ number_format($paid_total_amount, 2) }}
             </th>
             <th class="text-right">
-                {{ $balance }}
+                {{ number_format($balance, 2) }}
             </th>
         </tr>
     </tfoot>

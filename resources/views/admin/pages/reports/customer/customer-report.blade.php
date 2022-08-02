@@ -53,6 +53,7 @@
                                 aria-describedby="CusData_info">
                                 <thead>
                                     <tr class="primary" role="row">
+                                        <th> SL</th>
                                         <th> Name</th>
                                         <th>Phone</th>
                                         <th>Email Address</th>
@@ -71,57 +72,61 @@
                                 @endphp
                                 <tbody>
                                     @foreach ($data['customer_report'] as $item)
-                                        <tr>
-                                            <td class="text-center">
-                                                {{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
-                                            <td class="text-center">{{ $item->customer ? $item->customer->phone : '' }}</td>
-                                            <td class="text-center">{{ $item->customer ? $item->customer->email : '' }}</td>
-                                            <td class="text-center">
-                                                {{ number_format($item->total_sales, 2) }}
-                                                @php
-                                                    $total_sales += $item->total_sales;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->grand_total_amount, 2) }}
-                                                @php
-                                                    $grand_total_amount += $item->grand_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->paid_total_amount, 2) }}
-                                                @php
-                                                    $paid_total_amount += $item->paid_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                {{ number_format($item->grand_total_amount - $item->paid_total_amount, 2) }}
-                                                @php
-                                                    $balance += $item->grand_total_amount - $item->paid_total_amount;
-                                                @endphp
-                                            </td>
-                                            <td class="text-center">
-                                                <a class="tip" title=""
-                                                    href="{{ route('admin.customer.details', $item->customer_id) }}"
-                                                    data-original-title="View Report"><span class="label label-primary">View
-                                                        Report</span></a>
-                                            </td>
-                                        </tr>
+                                        @if ($item->product_order)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td class="">
+                                                    {{ ucfirst($item->name) }}</td>
+                                                <td class="text-center">{{ $item->phone ? $item->phone : '' }}</td>
+                                                <td>{{ $item->email ? $item->email : '' }}</td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->product_order->total_sales, 2) }}
+                                                    @php
+                                                        $total_sales += $item->product_order->total_sales;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->product_order->grand_total_amount, 2) }}
+                                                    @php
+                                                        $grand_total_amount += $item->product_order->grand_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->product_order->paid_total_amount, 2) }}
+                                                    @php
+                                                        $paid_total_amount += $item->product_order->paid_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-right">
+                                                    {{ number_format($item->product_order->grand_total_amount - $item->product_order->paid_total_amount, 2) }}
+                                                    @php
+                                                        $balance += $item->product_order->grand_total_amount - $item->product_order->paid_total_amount;
+                                                    @endphp
+                                                </td>
+                                                <td class="text-center">
+                                                    <a class="tip" title=""
+                                                        href="{{ route('admin.customer.details', $item->id) }}"
+                                                        data-original-title="View Report"><span
+                                                            class="label label-primary">View
+                                                            Report</span></a>
+                                                </td>
+                                            </tr>
+                                        @endif
                                     @endforeach
                                 </tbody>
                                 <tfoot>
                                     <tr>
                                         <th class="text-right" colspan="3">Total :</th>
-                                        <th class="text-right"> {{ $total_sales }}
+                                        <th class="text-right"> {{ number_format($total_sales, 2) }}
                                         </th>
                                         <th class="text-right">
-                                            {{ $grand_total_amount }}
+                                            {{ number_format($grand_total_amount, 2) }}
                                         </th>
                                         <th class="text-right">
-                                            {{ $paid_total_amount }}
+                                            {{ number_format($paid_total_amount, 2) }}
                                         </th>
                                         <th class="text-right">
-                                            {{ $balance }}
+                                            {{ number_format($balance, 2) }}
                                         </th>
                                     </tr>
                                 </tfoot>
