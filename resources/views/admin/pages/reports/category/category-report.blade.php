@@ -58,8 +58,8 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="" method="post" accept-charset="utf-8">
-
+                        <form action="{{route('admin.report.category_report_with_filter')}}" method="post" accept-charset="utf-8">
+                            @csrf
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -104,7 +104,7 @@
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
                                         <input type="submit" id="sub" name="submit_report" value="Submit"
-                                                class="form-control btn btn-primary input-xs">
+                                            class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
                             </div>
@@ -116,7 +116,8 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-bordered table-condensed table-hover reports-table">
+                        <table id="example"
+                            class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
                                     <th>Category</th>
@@ -128,41 +129,77 @@
                                 </tr>
                             </thead>
                             @php
-                                $total_sales = 0;
+                                $total_sold_qty = 0;
                                 $total_sold_amount = 0;
+                                $total_purchased_qty = 0;
+                                $total_purchased_amount = 0;
                             @endphp
-                            {{-- <tbody>
-                                @foreach ($data['brand_report'] as $item)
-                                    <tr>
-                                        <td class="text-center">{{ $item->brand->brand_name }}</td>
-                                        <td class="text-center"></td>
-                                        <td class="text-center">
-                                            {{ $item->total_sales }}
-                                            @php
-                                                $total_sales += $item->total_sales;
-                                            @endphp
-                                        </td>
-                                        <td class="text-center"></td>
-                                        <td class="text-right">
-                                            <strong> {{ $item->total_sold_amount }}</strong>
-                                            @php
-                                                $total_sold_amount += $item->total_sold_amount;
-                                            @endphp
-                                        </td>
-                                        <td class="text-right"></td>
-                                    </tr>
+                            <tbody>
+                                @foreach ($data as $item)
+                                    @if (isset($item->products))
+                                        @forelse ($item->products as $product)
+                                            @if ($product->prs_item)
+                                                <tr>
+                                                    <td class="">{{ $item->name }}</td>
+                                                    <td class="text-right">
+                                                        @php
+                                                            $purchased_qty = $product->prs_item ? $product->prs_item->total_purchased : 0;
+                                                            $total_purchased_qty += $purchased_qty;
+                                                        @endphp
+                                                        {{ $purchased_qty }}
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @php
+                                                            $sold_qty = $product->ord_item ? $product->ord_item->total_sold : 0;
+                                                            $total_sold_qty += $sold_qty;
+                                                        @endphp
+                                                        {{ $sold_qty }}
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @php
+                                                            $purchased_amount = $product->prs_item ? $product->prs_item->total_purchased_amount : 0;
+                                                            $total_purchased_amount += $purchased_amount;
+                                                        @endphp
+                                                        {{ $purchased_amount }}
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @php
+                                                            $sold_amount = $product->ord_item ? $product->ord_item->total_sold_amount : 0;
+                                                            $total_sold_amount += $sold_amount;
+                                                        @endphp
+                                                        {{ $sold_amount }}
+                                                    </td>
+                                                    <td class="text-right">
+                                                        {{ number_format($sold_amount - $purchased_amount, 2) }}
+                                                    </td>
+                                                </tr>
+                                            @endif
+                                        @empty
+                                        @endforelse
+                                    @endif
                                 @endforeach
+
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th class="text-right"></th>
-                                    <th class="text-right"></th>
-                                    <th class="text-right">{{ $total_sales }}</th>
-                                    <th class="text-right"></th>
-                                    <th class="text-right">{{ $total_sold_amount }}</th>
-                                    <th class="text-right"></th>
+                                    <th class="text-right">
+                                        {{ $total_purchased_qty }}
+                                    </th>
+                                    <th class="text-right">
+                                        {{ $total_sold_qty }}
+                                    </th>
+                                    <th class="text-right">
+                                        {{ number_format($total_purchased_amount, 2) }}
+                                    </th>
+                                    <th class="text-right">
+                                        {{ number_format($total_sold_amount, 2) }}
+                                    </th>
+                                    <th class="text-right">
+                                        {{ number_format($total_sold_amount - $total_purchased_amount, 2) }}
+                                    </th>
                                 </tr>
-                            </tfoot> --}}
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -182,6 +219,14 @@
                 $("#form").slideUp();
                 return false;
             });
+        });
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
         });
     </script>
 @endpush

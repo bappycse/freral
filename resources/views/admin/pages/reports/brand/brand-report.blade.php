@@ -37,7 +37,7 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.brand_report_excel') }}"  class="tip" title=""
+                        <a href="{{ route('admin.report.brand_report_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
@@ -64,7 +64,8 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.brand_report_filter') }}" method="POST" accept-charset="utf-8">
+                        <form action="{{ route('admin.report.brand_report_filter') }}" method="POST"
+                            accept-charset="utf-8">
                             @csrf
                             <div class="row">
                                 <div class="col-sm-4">
@@ -105,10 +106,12 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="controls"> <input type="submit" name="submit_report" value="Submit"
-                                        class="btn btn-primary input-xs">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="sub">&nbsp;</label>
+                                        <input type="submit" id="sub" name="submit_report" value="Submit"
+                                            class="form-control btn btn-primary input-xs">
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -118,7 +121,8 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-bordered table-condensed table-hover reports-table">
+                        <table id="example"
+                            class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
                                     <th>Brand</th>
@@ -217,6 +221,14 @@
                 });
                 return false;
             });
+        });
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
         });
     </script>
 @endpush

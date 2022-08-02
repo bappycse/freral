@@ -15,23 +15,55 @@ class CategoryReportController extends Controller
         $categories = Category::orderby('name', 'ASC')->get();
         $warehouse = Warehouse::orderby('name', 'ASC')->get();
 
-       return $da = Category::with(['products'=>function ($q){
-        $q->get(['id','id']);
-       }])->orderby('name', 'ASC')->get(['id','name']);
+        $data = Category::with(['products' => function ($q) {
+            $q->with([
+                'prs_item' => function ($q) {
+                    $q->groupBy('product_id')
+                        ->selectRaw('product_id,quantity,total_cost, sum(total_cost) as total_purchased_amount, sum(quantity) as total_purchased');
+                }, 'ord_item' => function ($q) {
+                    $q->groupBy('product_id')
+                        ->selectRaw('product_id,quantity,total_amount, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
+                }
+            ]);
+        }])->orderby('name', 'ASC')->get(['id', 'name']);
 
-        $category_ids = $categories->pluck('id')->toArray();
-        return $data['category_report'] = Product::with(['categories'=>function($q) use($category_ids){
-            $q->whereIn('category_id',$category_ids);
-        }])->pluck('id')->toArray();
+        // $result =Category::join('categories', 'products.categories', '=', 'categories.id')
+        // ->leftJoin('category', 'product.category', '=', 'category.id');
 
-        // with(['product_order_item' => function ($q) {
-        //     $q->groupBy('brand_id')
-        //         ->selectRaw('brand_id,quantity,total_amount, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
-        // }, 'product_purchase_item' => function ($q) {
-        //     $q->groupBy('brand_id')
-        //         ->selectRaw('brand_id,quantity,total_cost, sum(total_cost) as total_purchased_amount, sum(quantity) as total_purchased');
-        // }])
-        //     ->get(['id', 'name']);
-        return view('admin.pages.reports.category.category-report', compact('categories', 'warehouse'));
+        return view('admin.pages.reports.category.category-report', compact('categories', 'warehouse', 'data'));
+    }
+
+    public function getCategoryReportFilter(Request $request)
+    {
+        $categories = Category::orderby('name', 'ASC')->get();
+        $warehouse = Warehouse::orderby('name', 'ASC')->get();
+
+        $data = Category::with(['products' => function ($q) use($request) {
+            $q->with([
+                'prs_item' => function ($q) use($request) {
+                    $q->groupBy('product_id')
+                        ->selectRaw('product_id,quantity,total_cost, sum(total_cost) as total_purchased_amount, sum(quantity) as total_purchased')
+                        ->withBrandFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id,
+                            $request->brand_id,
+                        );
+                }, 'ord_item' => function ($q)  use($request) {
+                    $q->groupBy('product_id')
+                        ->selectRaw('product_id,quantity,total_amount, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold')->withBrandFilters(
+                            $request->start_date,
+                            $request->end_date,
+                            $request->warehouse_id,
+                            $request->brand_id,
+                        );
+                }
+            ]);
+        }])->orderby('name', 'ASC')->get(['id', 'name']);
+
+        // $result =Category::join('categories', 'products.categories', '=', 'categories.id')
+        // ->leftJoin('category', 'product.category', '=', 'category.id');
+
+        return view('admin.pages.reports.category.category-report', compact('categories', 'warehouse', 'data'));
     }
 }
