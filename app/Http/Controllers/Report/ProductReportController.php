@@ -9,6 +9,6 @@ class ProductReportController extends Controller
 {
     public function getProductReport()
     {
-        return view('admin.pages.reports.product.product-report')
+        return view('admin.pages.reports.product.product-report');
     }
 }

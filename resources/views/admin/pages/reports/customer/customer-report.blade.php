@@ -53,7 +53,6 @@
                                 aria-describedby="CusData_info">
                                 <thead>
                                     <tr class="primary" role="row">
-                                        <th> SL</th>
                                         <th> Name</th>
                                         <th>Phone</th>
                                         <th>Email Address</th>
@@ -74,7 +73,6 @@
                                     @foreach ($data['customer_report'] as $item)
                                         @if ($item->product_order)
                                             <tr>
-                                                <td>{{ $loop->iteration }}</td>
                                                 <td class="">
                                                     {{ ucfirst($item->name) }}</td>
                                                 <td class="text-center">{{ $item->phone ? $item->phone : '' }}</td>
