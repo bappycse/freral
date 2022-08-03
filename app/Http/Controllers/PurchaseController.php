@@ -151,6 +151,7 @@ class PurchaseController extends Controller
             foreach ($products as $product) {
                 $product_item = [
                     'product_id' => $product['product_id'],
+                    'brand_id' => $product['brand_id'],
                     'warehouse_id' => $request->warehouse_id,
                     'supplier_id' => $request->supplier_id,
                     'purchase_date' => $request->purchase_date,
@@ -372,6 +373,7 @@ class PurchaseController extends Controller
             $purchase_item = [
                 'purchase_id' => $id,
                 'product_id' => $item['product_id'],
+                'brand_id' => $item['brand_id'],
                 'warehouse_id' => $request->warehouse_id,
                 'supplier_id' => $request->supplier_id,
                 'purchase_date' => $request->purchase_date,
@@ -836,7 +838,7 @@ class PurchaseController extends Controller
         view()->share('purchase_details', $purchase_details);
         $pdf = PDF::loadView('admin.pages.purchases.myPDF', $purchase_details);
 
-        return $pdf->download('Purchase-'.$purchase_details->purchase_date.'-'.$purchase_details->id.'.pdf');
+        return $pdf->download('Purchase-' . $purchase_details->purchase_date . '-' . $purchase_details->id . '.pdf');
     }
 
     public function paymnent_histroy(Request $request, $id)

@@ -19,6 +19,7 @@ class CreatePurchaseItemsTable extends Migration
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->foreignId('warehouse_id')->constrained('warehouses')->onDelete('cascade');
             $table->foreignId('supplier_id')->constrained('suppliers')->onDelete('cascade');
+            $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
 
             $table->decimal('previous_average_cost')->default(0);
             $table->decimal('purchase_cost')->default(0);
@@ -29,7 +30,7 @@ class CreatePurchaseItemsTable extends Migration
             $table->date('expire_date')->nullable();
             $table->date('purchase_date')->nullable();
 
-            $table->decimal('total_cost',15,2)->default(0);
+            $table->decimal('total_cost', 15, 2)->default(0);
             $table->string('supplier_part_no')->nullable();
             $table->tinyInteger('status')->default(1)->comment('Return=0, Pending=1, Partial=2, Recived=3');
             $table->integer('created_by')->nullable();
