@@ -181,7 +181,7 @@
 
                             </tbody>
                             <tfoot>
-                                <tr>
+                                {{-- <tr>
                                     <th class="text-right"></th>
                                     <th class="text-right">
                                         {{ $total_purchased_qty }}
@@ -198,7 +198,7 @@
                                     <th class="text-right">
                                         {{ number_format($total_sold_amount - $total_purchased_amount, 2) }}
                                     </th>
-                                </tr>
+                                </tr> --}}
                             </tfoot>
                         </table>
                     </div>

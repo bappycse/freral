@@ -89,11 +89,6 @@ class CategoryReportController extends Controller
                 ->get(['id', 'name']);
         }
 
-
-
-        // $result =Category::join('categories', 'products.categories', '=', 'categories.id')
-        // ->leftJoin('category', 'product.category', '=', 'category.id');
-
         return view('admin.pages.reports.category.category-report', compact('categories', 'warehouse', 'data'));
     }
 }
