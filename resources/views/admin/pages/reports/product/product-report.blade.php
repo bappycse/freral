@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box product-table">
         <div class="box-header">
             <h2 class="blue">
                 <i class="fa-fw fa fa-cubes"></i>Products Report
@@ -37,9 +37,15 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="#" id="xls" class="tip" title=""
+                        <a href="{{ route('admin.report.product_report_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.product_report_pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
+                            <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
@@ -58,15 +64,17 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.product_report_filter') }}" method="post" accept-charset="utf-8" enctype="multipart/form-data">
+                        <form action="{{ route('admin.report.product_report_filter') }}" method="post"
+                            accept-charset="utf-8" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="category_id">Product</label>
                                         <input type="text" class="form-control" name="add_item" value=""
-                                            id="add_item"
-                                            placeholder="Enter Product Name or SKU for Search" autocomplete="on">
+                                            id="add_item" placeholder="Enter Product Name or SKU for Search"
+                                            autocomplete="on">
+                                        <input type="hidden" id="product_id" name="product_id" value="">
 
                                     </div>
                                 </div>
@@ -136,7 +144,8 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-bordered table-condensed table-hover reports-table">
+                        <table id="example"
+                            class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -160,8 +169,8 @@
                                 @foreach ($data['product_report'] as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $item->sku }}--{{ $item->name }}</td>
-                                        <td class="text-center">
+                                        <td>{{ $item->sku }}--{{ $item->name }}</td>
+                                        <td class="text-right">
                                             @php
                                                 $total_purchases += $item->prs_item ? $item->prs_item->total_purchase : 0;
                                             @endphp
@@ -174,7 +183,7 @@
                                                 {{ $total_purchase }}
                                             </strong>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right">
                                             @php
                                                 $total_sales += $item->prs_item ? $item->ord_item->total_sold : 0;
                                             @endphp
@@ -187,7 +196,7 @@
                                                 {{ $total_sold }}
                                             </strong>
                                         </td>
-                                        <td class="text-center">
+                                        <td class="text-right">
                                             <strong>
                                                 @php
                                                     $profit_or_loss = $total_purchase - $total_sold;
@@ -234,6 +243,7 @@
     </div>
 @endsection
 @push('scripts')
+    <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#form').hide();
@@ -280,7 +290,9 @@
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
             },
             select: function(event, ui) {
-                // var product_id = ui.item.data;
+                var product_id = ui.item.data;
+                // console.log(product_id);
+                $("#product_id").val(product_id);
                 // $.ajax({
                 //     type: "get",
                 //     url: '{{ URL::route('admin.report.report_by_product') }}',
@@ -288,8 +300,8 @@
                 //         product_id: product_id,
                 //     },
                 //     success: function(response) {
-                //         console.log(response);
-                //         $("#add_item").val('');
+                //         console.log(response.term);
+                //         // $("#add_item").val('');
                 //         $("#reportResult").html(response.html);
 
                 //     },
@@ -299,6 +311,24 @@
                 // });
 
             }
+        });
+        $(document).ready(function() {
+            $('#image').click(function(event) {
+                event.preventDefault();
+                html2canvas($('.product-table'), {
+                    onrendered: function(canvas) {
+                        openImg(canvas.toDataURL());
+                    }
+                });
+                return false;
+            });
+        });
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
         });
     </script>
 @endpush

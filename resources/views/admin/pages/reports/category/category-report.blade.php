@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box product-table">
         <div class="box-header">
             <h2 class="blue">
                 <i class="fa-fw fa fa-cubes"></i>Categories Report

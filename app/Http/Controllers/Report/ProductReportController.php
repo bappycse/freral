@@ -16,33 +16,50 @@ class ProductReportController extends Controller
         $categories = Category::orderby('name', 'ASC')->get();
         $warehouse = Warehouse::orderby('name', 'ASC')->get();
         $brand = Brand::orderby('brand_name', 'ASC')->get();
-        $data['product_report'] = Product::with(['prs_item' => function ($query){
-            $query->groupBy('product_id')
-            ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase');
-        },'ord_item' => function ($query){
-            $query->groupBy('product_id')
-            ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
-        },'productPrice' => function ($query){
-            $query->groupBy('product_id')
-            ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
-        }])->get(['id','sku','name']);
-            $request->session()->put('brand_report',  $data['product_report']);
-        return view('admin.pages.reports.product.product-report',compact('data','categories','warehouse','brand'));
+        if ($request->category_id) {
+            $data['product_report'] = Product::with(['categories' => function ($query) use ($request) {
+                $query->where('catgory_id', $request->category_id);
+            }, 'prs_item' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase');
+            }, 'ord_item' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])->get(['id', 'sku', 'name']);
+        } else {
+            $data['product_report'] = Product::with(['prs_item' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase');
+            }, 'ord_item' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])->get(['id', 'sku', 'name']);
+        }
+
+
+        $request->session()->put('brand_report',  $data['product_report']);
+        return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
     public function getProductReportFilter(Request $request)
     {
         return $request->all();
-        $data['product_report'] = Product::with(['prs_item' => function ($query){
+        $data['product_report'] = Product::with(['prs_item' => function ($query) {
             $query->groupBy('product_id')
-            ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase');
-        },'ord_item' => function ($query){
+                ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase');
+        }, 'ord_item' => function ($query) {
             $query->groupBy('product_id')
-            ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
-        },'productPrice' => function ($query){
+                ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold');
+        }, 'productPrice' => function ($query) {
             $query->groupBy('product_id')
-            ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
-        }])->get(['id','sku','name']);
-            $request->session()->put('brand_report',  $data['product_report']);
-        return view('admin.pages.reports.product.product-report',compact('data','categories','warehouse','brand'));
+                ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+        }])->get(['id', 'sku', 'name']);
+        $request->session()->put('brand_report',  $data['product_report']);
+        return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
     }
 }
