@@ -64,9 +64,7 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.brand_report_filter') }}" method="POST"
-                            accept-charset="utf-8">
-                            @csrf
+                        <form action="{{ route('admin.report.brand_report') }}" method="GET">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -109,7 +107,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub" name="submit_report" value="Submit"
+                                        <input type="submit" id="sub" value="Submit"
                                             class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
