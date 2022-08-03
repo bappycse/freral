@@ -137,7 +137,7 @@
                             @endphp
                             <tbody>
                                 @foreach ($data['brand_report'] as $item)
-                                    {{-- @if ($item->product_purchase_item) --}}
+                                    @if ($item->product_purchase_item)
                                         <tr>
                                             <td class="">{{ $item->brand_name }}</td>
                                             <td class="text-right">
@@ -172,7 +172,7 @@
                                                 {{ number_format($sold_amount - $purchased_amount, 2) }}
                                             </td>
                                         </tr>
-                                    {{-- @endif --}}
+                                    @endif
                                 @endforeach
                             </tbody>
                             <tfoot>
