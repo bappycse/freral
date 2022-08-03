@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\CategoryReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class CategoryReportController extends Controller
 {
@@ -67,9 +70,24 @@ class CategoryReportController extends Controller
                 ->get(['id', 'name']);
         }
 
-        $request->session()->put('category_report',  $data);
+        $request->session()->put('category_report', $data);
 
         return view('admin.pages.reports.category.category-report', compact('categories', 'warehouse', 'data'));
+    }
+
+    public function categoryExcel(Request $request)
+    {
+        $data = $request->session()->get('category_report');
+        $exl = Excel::download(new CategoryReportExport($data), 'Category-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function categoryPdf(Request $request)
+    {
+        $data = $request->session()->get('category_report');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.category.categoryReportPdf', $data);
+        return $pdf->download('Category-Report.pdf');
     }
 
 }
