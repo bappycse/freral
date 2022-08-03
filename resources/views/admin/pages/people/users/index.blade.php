@@ -64,12 +64,13 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        SL
-                                    </th>
+                                    <th>SL</th>
                                     <th>Name</th>
-                                    <th>Email Address</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
                                     <th>Role</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -81,11 +82,20 @@
                                         </td>
                                         <td class="">{{ $user->name }}</td>
                                         <td class="">{{ $user->email }}</td>
-                                        <td class="">
+                                        <td class="">{{ $user->phone }}</td>
+                                        <td class="">{{ $user->address }}</td>
+                                        <td class="text-center">
                                             @if (!empty($user->getRoleNames()))
                                                 @foreach ($user->getRoleNames() as $v)
-                                                    <label class="badge badge-info">{{ $v }}</label>
+                                                    <span class="label label-info">{{ $v }}</span>
                                                 @endforeach
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($user->status == 0)
+                                                <span class="row_status label label-danger">{{ 'Deactive' }}</span>
+                                            @elseif ($user->status == 1)
+                                                <span class="row_status label label-success">{{ 'Active' }}</span>
                                             @endif
                                         </td>
                                         <td class="">
@@ -132,7 +142,7 @@
                     </button>
                 </div>
                 <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                    <p>Please update the information below. The field labels marked with * are required fields.</p>
                 </div>
                 <form action="{{ route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
@@ -145,8 +155,16 @@
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                            <input type="email" name="email" id="email" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="email">Email</label>
+                            <input type="email" name="email" id="email" class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                            <input type="text" name="phone" id="phone" class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="address">Address</label>
+                            <input type="text" name="address" id="address" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="password">Password</label>
@@ -172,6 +190,13 @@
                                 </select>
                             </span>
                         </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="status">Status</label>
+                            <select name="status" id="status" class="form-control select" required>
+                                <option value="1">Active</option>
+                                <option value="0">Deactive</option>
+                            </select>
+                        </div>
 
                     </div>
 
@@ -196,7 +221,7 @@
                     </button>
                 </div>
                 <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                    <p>Please update the information below. The field labels marked with * are required fields.</p>
                 </div>
                 <div id="UpdateUserFormModal">
 

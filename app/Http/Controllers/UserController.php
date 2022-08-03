@@ -13,15 +13,17 @@ class UserController extends Controller
 {
     function __construct()
     {
-         $this->middleware('permission:user-list|user-create|user-edit|user-delete', ['only' => ['index','show']]);
-         $this->middleware('permission:user-create', ['only' => ['create','store']]);
-         $this->middleware('permission:user-edit', ['only' => ['edit','update']]);
-         $this->middleware('permission:user-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:user-list|user-create|user-edit|user-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:user-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:user-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:user-delete', ['only' => ['destroy']]);
     }
     public function index(Request $request)
     {
         $roles = Role::all();
-        $users = User::orderBy('id', 'DESC')->paginate(5);
+        $users = User::where('is_deleted', 0)
+            ->orderBy('id', 'DESC')
+            ->paginate(5);
         return view('admin.pages.people.users.index', compact('users', 'roles'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
@@ -35,11 +37,13 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        $this->validate($request, [
+        return $this->validate($request, [
             'name' => 'required',
+            'phone' => 'required|unique:users,email',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'role' => 'required'
+            'role' => 'required',
+            'status' => 'required'
         ]);
 
         $input = $request->all();
@@ -78,9 +82,11 @@ class UserController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            // 'email' => 'required|email|unique:users,email,'.$id,
+            'email' => 'required|email|unique:users,email,' . $id,
+            'phone' => 'required|unique:users,phone,' . $id,
             // 'password' => 'same:confirm-password',
-            'role' => 'required'
+            'role' => 'required',
+            'status' => 'required'
         ]);
 
         $input = $request->all();
@@ -102,7 +108,7 @@ class UserController extends Controller
 
     public function destroy($id)
     {
-        User::findOrFail($id)->delete();
+        User::findOrFail($id)->update(array('is_deleted' => '1'));
         return redirect()->route('admin.users.index')
             ->with('error', 'User deleted successfully');
     }
