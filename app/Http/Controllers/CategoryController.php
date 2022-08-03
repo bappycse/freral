@@ -216,8 +216,13 @@ class CategoryController extends Controller
         // if ($cat->cover_photo) {
         // 	Storage::delete('public' . $cat->cover_photo);
         // }
-        Category::destroy($id);
+        $sub_category = Category::where('parent_id',$id)->first();
+        if ($sub_category) {
+            return redirect()->back()->with('error', 'category has subcategory');
+        } else {
+            Category::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
+        }
     }
 
     public function special()

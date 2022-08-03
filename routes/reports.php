@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
+use App\Http\Controllers\Report\CategoryReportController;
 use App\Http\Controllers\Report\CustomerReportController;
 use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
+use App\Http\Controllers\Report\ProductReportController;
+use App\Http\Controllers\Report\StaffReportController;
 use App\Http\Controllers\Report\SupplierReportController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,7 +39,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
     Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
     Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
-    
+
     Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])->name('report.salesExcel');
     Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])->name('report.salesPdf');
 
@@ -50,7 +53,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
         ->name('report.report_all_product_pdf');
     Route::get('/report_all_product_excel', [SalesReportController::class, 'getReportAllProductExcel'])
         ->name('report.report_all_product_excel');
-        
+
     Route::get('/report_by_product_pdf/{id}', [SalesReportController::class, 'getReportByProductPdf'])
         ->name('report.report_by_product_pdf');
     Route::get('/report_by_product_excel/{id}', [SalesReportController::class, 'getReportByProductExcel'])
@@ -67,19 +70,43 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
         ->name('report.item_pdf');
 
     Route::get('/all-item-excel', [SalesReportController::class, 'allItemExcel'])
-        ->name('report.all-item_excel');
+        ->name('report.all_item_excel');
     Route::get('/all-item-pdf', [SalesReportController::class, 'allItemPdf'])
-        ->name('report.all-item_pdf');
+        ->name('report.all_item_pdf');
+
+    //---Product--- Report Routes...
+    Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
+        ->name('report.product_report');
+
+    //---Category--- Report Routes...
+    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
+        ->name('report.category_report');
 
     //---Brand--- Report Routes...
     Route::get('/brand-report', [BrandReportController::class, 'getBrandReport'])
         ->name('report.brand_report');
+    Route::post('/brand-report-with-filter', [BrandReportController::class, 'getBrandReportByFilter'])
+        ->name('report.brand_report_filter');
 
     //---Customer--- Report Routes...
     Route::get('/customer-report', [CustomerReportController::class, 'getCustomerReport'])
         ->name('report.customer_report');
 
-    //---Customer--- Report Routes...
+    Route::get('/all-customer-report-excel', [CustomerReportController::class, 'allCustomerReportExcel'])
+        ->name('report.all_customer_report_excel');
+    Route::get('/all-customer-report-pdf', [CustomerReportController::class, 'allCustomerReportPdf'])
+        ->name('report.all_customer_report_pdf');
+
+    //---Supplier--- Report Routes...
     Route::get('/supplier-report', [SupplierReportController::class, 'getSupplierReport'])
         ->name('report.supplier_report');
+
+    Route::get('/all-supplier-report-excel', [SupplierReportController::class, 'allSupplierReportExcel'])
+        ->name('report.all_supplier_report_excel');
+    Route::get('/all-supplier-report-pdf', [SupplierReportController::class, 'allSupplierReportPdf'])
+        ->name('report.all_supplier_report_pdf');
+
+    //---Staff--- Report Routes...
+    Route::get('/staff-report', [StaffReportController::class, 'getStaffReport'])
+        ->name('report.staff_report');
 });

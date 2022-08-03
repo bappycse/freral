@@ -602,20 +602,20 @@
                                     class="text"> Product Quantity
                                     Alerts</span> </a>
                         </li> --}}
-                        <li id="reports_products">
-                            <a href="admin/reports/products"> <i class="fa fa-barcode"></i><span class="text">
+                        <li class="{{ request()->is('admin/report/product-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i><span class="text">
                                     Products Report</span> </a>
                         </li>
                         {{-- <li id="reports_adjustments">
                             <a href="admin/reports/adjustments"> <i class="fa fa-filter"></i><span
                                     class="text"> Adjustments Report</span> </a>
                         </li> --}}
-                        <li id="reports_categories">
-                            <a href="admin/reports/categories"> <i class="fa fa-folder-open"></i><span
+                        <li class="{{ request()->is('admin/report/category-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.category_report') }}"> <i class="fa fa-folder-open"></i><span
                                     class="text"> Categories Report</span> </a>
                         </li>
-                        <li id="reports_brands">
-                            <a href="admin/reports/brands"> <i class="fa fa-cubes"></i><span class="text">
+                        <li class="{{ request()->is('admin/report/brand-report') ? 'active' : '' }}">
+                            <a href="{{route('admin.report.brand_report')}}"> <i class="fa fa-cubes"></i><span class="text">
                                     Brands Report</span> </a>
                         </li>
 
@@ -666,10 +666,10 @@
                             <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Suppliers Report</span> </a>
                         </li>
-                        <li id="reports_staff_report">
-                            <a href="admin/reports/users"> <i class="fa fa-users"></i><span class="text">
+                        {{-- <li class="{{ request()->is('admin/report/staff-report') ? 'active' : '' }}">
+                            <a href="{{route('admin.report.staff_report')}}"> <i class="fa fa-users"></i><span class="text">
                                     Staff Report</span> </a>
-                        </li>
+                        </li> --}}
 
                     </ul>
                 </li>

@@ -107,8 +107,14 @@ class SupplierController extends Controller
 
     public function destroy($id)
     {
-        Supplier::destroy($id);
-        return redirect()->back()->with('error', 'Delete Successfully');
+        $purchase = Purchase::where('supplier_id', $id)->first();
+        if ($purchase) {
+            return redirect()->back()->with('error', 'Action failed! supplier have purchases');
+        } else {
+            Supplier::destroy($id);
+            return redirect()->back()->with('error', 'Delete Successfully');
+        }
+        
     }
 
     public function getAllDetails($id)

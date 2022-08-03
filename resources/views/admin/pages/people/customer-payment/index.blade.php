@@ -74,66 +74,69 @@
                             </thead>
                             <tbody>
                                 @foreach ($data['customer_payment'] as $item)
-                                    <tr>
-                                        <td class="">
-                                            {{ $loop->iteration }}
-                                        </td>
-                                        <td class="">{{ $item->customer->name }}</td> </a>
-                                        <td class="">{{ $item->amount }}</td>
-                                        <td class="">{{ $item->date }}</td>
-                                        <td class="">
-                                            @if ($item->paid_by == 'CC')
-                                                {{ 'Credit Card' }} <br>
-                                                <small>Card No: {{ $item->pcc_no }}</small><br>
-                                                <small>Holder Name: {{ $item->pcc_holder }}</small><br>
-                                                <small>Phone: {{ $item->phone }}</small><br>
-                                            @elseif($item->paid_by == 'Bkash' || $item->paid_by == 'Nagad' || $item->paid_by == 'Rocket')
-                                                {{ $item->paid_by }} <br>
-                                                <small>({{ $item->mobile_banking }})</small><br>
-                                            @elseif($item->paid_by == 'Cheque')
-                                                {{ $item->paid_by }} <br>
-                                                <small>({{ $item->cheque_no }})</small><br>
-                                            @else
-                                                {{ $item->paid_by }}
-                                            @endif
-                                        </td>
-                                        <td class="">{!! $item->note !!}</td>
-                                        <td class="">
-                                            <div class="btn-group text-left">
-                                                <button type="button"
-                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
-                                                <ul class="dropdown-menu pull-right" role="menu">
-                                                    <li>
-                                                        <a href="{{ route('admin.customer.details', $item->id) }}">
-                                                            <i class="fa fa-file"></i>Customer Details
-                                                        </a>
-                                                    </li>
-                                                    @if(!$item->sales_id)
+                                    @if ($item->customer)
+                                        <tr>
+                                            <td class="">
+                                                {{ $loop->iteration }}
+                                            </td>
+                                            <td class="">{{ $item->customer->name }}</td> </a>
+                                            <td class="">{{ $item->amount }}</td>
+                                            <td class="">{{ $item->date }}</td>
+                                            <td class="">
+                                                @if ($item->paid_by == 'CC')
+                                                    {{ 'Credit Card' }} <br>
+                                                    <small>Card No: {{ $item->pcc_no }}</small><br>
+                                                    <small>Holder Name: {{ $item->pcc_holder }}</small><br>
+                                                    <small>Phone: {{ $item->phone }}</small><br>
+                                                @elseif($item->paid_by == 'Bkash' || $item->paid_by == 'Nagad' || $item->paid_by == 'Rocket')
+                                                    {{ $item->paid_by }} <br>
+                                                    <small>({{ $item->mobile_banking }})</small><br>
+                                                @elseif($item->paid_by == 'Cheque')
+                                                    {{ $item->paid_by }} <br>
+                                                    <small>({{ $item->cheque_no }})</small><br>
+                                                @else
+                                                    {{ $item->paid_by }}
+                                                @endif
+                                            </td>
+                                            <td class="">{!! $item->note !!}</td>
+                                            <td class="">
+                                                <div class="btn-group text-left">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="" onclick="editCustomer({{ $item->id }})"
-                                                                data-toggle="modal" data-target="#modalEditSupplier"
-                                                                class="tip" data-original-title="Edit Supplier"> <i
-                                                                    class="fa fa-edit"> Edit Customer Payment</i></a>
+                                                            <a href="{{ route('admin.customer.details', $item->customer_id) }}">
+                                                                <i class="fa fa-file"></i>Customer Details
+                                                            </a>
                                                         </li>
-                                                    @endif
-                                                    <li>
-                                                        <a class="" href="#" onclick="
+                                                        @if (!$item->sales_id)
+                                                            <li>
+                                                                <a href=""
+                                                                    onclick="editCustomer({{ $item->id }})"
+                                                                    data-toggle="modal" data-target="#modalEditSupplier"
+                                                                    class="tip" data-original-title="Edit Supplier"> <i
+                                                                        class="fa fa-edit"> Edit Customer Payment</i></a>
+                                                            </li>
+                                                        @endif
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $item->id }}').submit(); }">
-                                                            <i class="fa fa-trash-o"> Customer Payment Delete</i>
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $item->id }}"
-                                                            action="{{ route('admin.customers-payment.destroy', [$item->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
+                                                                <i class="fa fa-trash-o"> Customer Payment Delete</i>
+                                                            </a>
+                                                            <form method="POST" id="delete-form-{{ $item->id }}"
+                                                                action="{{ route('admin.customers-payment.destroy', [$item->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
 
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
                                 @endforeach
                             </tbody>
                         </table>
@@ -173,14 +176,16 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="amount">Amount</label>
-                                    <input type="number" name="amount" id="amount" class="form-control validate" required>
+                                    <input type="number" name="amount" id="amount" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="date">Payment Date</label>
                                     <input type="date" name="date" id="date" class="form-control validate">
                                 </div>
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="payment_type">Payment Type</label>
+                                    <label data-error="wrong" data-success="right" for="payment_type">Payment
+                                        Type</label>
                                     <select name="paid_by" id="paid_by" class="form-control" onchange="payingBy()">
                                         <option value="cash">Cash</option>
                                         <option value="Online">Online Payment</option>
@@ -317,7 +322,7 @@
                     alert("server not responding....");
                 })
         }
-        
+
         function payingBy() {
             var paid_by = document.getElementById('paid_by').value;
             // alert(paid_by);
@@ -412,5 +417,4 @@
             });
         });
     </script>
-
 @endpush

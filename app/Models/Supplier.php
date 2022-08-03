@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Supplier extends Model
@@ -25,6 +26,10 @@ class Supplier extends Model
     public function purchase(): HasMany
     {
         return $this->hasMany(Purchase::class);
+    }
+    public function purchas(): HasOne
+    {
+        return $this->hasOne(Purchase::class);
     }
     public function purchase_return(): HasMany
     {

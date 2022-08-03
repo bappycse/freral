@@ -94,6 +94,7 @@
                 <th class="text-center" colspan="13">Data Not Found</th>
             </tr>
         @endforelse
+    </tbody>
     <tfoot>
         <tr>
             <th colspan="7">TOTAL</th>

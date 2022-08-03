@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\belongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Category;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Brand extends Model
 {
@@ -23,4 +24,14 @@ class Brand extends Model
     {
         return $this->hasMany(Product::class);
     }
+    // ---brand report--- //
+    public function product_order_item(): HasOne
+    {
+        return $this->hasOne(ProductOrderItem::class);
+    }
+    public function product_purchase_item(): HasOne
+    {
+        return $this->hasOne(PurchaseItem::class);
+    }
+
 }

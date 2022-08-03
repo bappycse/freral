@@ -144,7 +144,7 @@
             </tr>
         @empty
             <tr>
-                <td colspan="7"></td>
+                <td class="text-center" colspan="7">No Data Found!!!</td>
             </tr>
         @endforelse
     </tbody>

@@ -815,7 +815,7 @@
                             }
                         });
                         return false;
-                    });;
+                    });
                     $('#image1').click(function(event) {
                         event.preventDefault();
                         html2canvas($('.return-table'), {

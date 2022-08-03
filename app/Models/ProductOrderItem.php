@@ -11,20 +11,24 @@ class ProductOrderItem extends Model
 {
     use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
-    
+
     public function order(): BelongsTo
     {
-        return $this->belongsTo(ProductOrder::class,'product_order_id');
+        return $this->belongsTo(ProductOrder::class, 'product_order_id');
     }
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class,'product_id');
+        return $this->belongsTo(Product::class, 'product_id');
     }
-    
+
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
     }
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
@@ -48,5 +52,26 @@ class ProductOrderItem extends Model
                 $query->where('status', $status);
             });
     }
+    // scope for brand report
+    public function scopeWithBrandFilters($query, $start_date, $end_date, $warehouse_id, $brand_id)
+    {
+        // \Log::info($price);
 
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('created_at', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('created_at', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            })
+            ->when($brand_id, function ($query) use ($brand_id) {
+
+                $query->where('brand_id', $brand_id);
+            });
+    }
 }

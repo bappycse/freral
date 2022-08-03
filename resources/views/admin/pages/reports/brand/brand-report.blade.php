@@ -58,45 +58,45 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="" method="post"accept-charset="utf-8">
-
+                        <form action="{{ route('admin.report.brand_report_filter') }}" method="POST" accept-charset="utf-8">
+                            @csrf
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="brand">Brand</label>
-                                        <select name="brand" class="form-control select input-xs" id="brand">
+                                        <label for="brand_id">Brand</label>
+                                        <select name="brand_id" class="form-control select input-xs" id="brand_id">
                                             <option value="" selected="selected">Select Brand</option>
-                                            <option value="1">Garnier</option>
-                                            <option value="2">Cerave</option>
-                                            <option value="4">The Body Shop</option>
-                                            <option value="5">OGX</option>
+                                            @foreach ($brand as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->brand_name) }}
+                                                </option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label class="control-label" for="warehouse">Warehouse</label>
-                                        <select name="warehouse" class="form-control select input-xs" id="warehouse"
+                                        <label for="start_date">Start Date</label>
+                                        <input type="date" name="start_date"value="" class="form-control"
+                                            id="start_date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="end_date">End Date</label>
+                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
+                                            class="form-control" id="end_date">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label class="control-label" for="warehouse_id">Warehouse</label>
+                                        <select name="warehouse_id" class="form-control select input-xs" id="warehouse_id"
                                             title="Warehouse">
                                             <option value="" selected="selected">Select Warehouse</option>
-                                            <option value="6">Azan Wholesale</option>
-                                            <option value="7">Eurasia Supplies</option>
-                                            <option value="8">Shop Eurasia Supplies</option>
-                                            <option value="9">Eurasia SKS Shop</option>
+                                            @foreach ($warehouse as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            @endforeach
                                         </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="start_date">Start Date</label> <input type="text" name="start_date"
-                                            value="" class="form-control datetime input-xs" id="start_date">
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="end_date">End Date</label> <input type="text" name="end_date"
-                                            value="" class="form-control datetime input-xs" id="end_date">
                                     </div>
                                 </div>
                             </div>
@@ -123,33 +123,61 @@
                                     <th>Profit and/or Loss</th>
                                 </tr>
                             </thead>
+                            @php
+                                $total_sold_qty = 0;
+                                $total_sold_amount = 0;
+                                $total_purchased_qty = 0;
+                                $total_purchased_amount = 0;
+                            @endphp
                             <tbody>
-                                <tr>
-                                    <td>3DAMO</td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                </tr>
-                                <tr>
-                                    <td class="">3W Clinic</td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                    <td class=""></td>
-                                </tr>
-
+                                @foreach ($data['brand_report'] as $item)
+                                    {{-- @if ($item->product_purchase_item) --}}
+                                        <tr>
+                                            <td class="">{{ $item->brand_name }}</td>
+                                            <td class="text-right">
+                                                @php
+                                                    $purchased_qty = $item->product_purchase_item ? $item->product_purchase_item->total_purchased : 0;
+                                                    $total_purchased_qty += $purchased_qty;
+                                                @endphp
+                                                {{ $purchased_qty }}
+                                            </td>
+                                            <td class="text-right">
+                                                @php
+                                                    $sold_qty = $item->product_order_item ? $item->product_order_item->total_sold : 0;
+                                                    $total_sold_qty += $sold_qty;
+                                                @endphp
+                                                {{ $sold_qty }}
+                                            </td>
+                                            <td class="text-right">
+                                                @php
+                                                    $purchased_amount = $item->product_purchase_item ? $item->product_purchase_item->total_purchased_amount : 0;
+                                                    $total_purchased_amount += $purchased_amount;
+                                                @endphp
+                                                {{ $purchased_amount }}
+                                            </td>
+                                            <td class="text-right">
+                                                @php
+                                                    $sold_amount = $item->product_order_item ? $item->product_order_item->total_sold_amount : 0;
+                                                    $total_sold_amount += $sold_amount;
+                                                @endphp
+                                                {{ $sold_amount }}
+                                            </td>
+                                            <td class="text-right">
+                                                {{ number_format($sold_amount - $purchased_amount, 2) }}
+                                            </td>
+                                        </tr>
+                                    {{-- @endif --}}
+                                @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
+                                    <th class="text-right"></th>
+                                    <th class="text-right">{{ $total_purchased_qty }}</th>
+                                    <th class="text-right">{{ $total_sold_qty }}</th>
+                                    <th class="text-right">{{ number_format($total_purchased_amount, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_sold_amount, 2) }}</th>
+                                    <th class="text-right">
+                                        {{ number_format($total_sold_amount - $total_purchased_amount, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -160,4 +188,17 @@
     </div>
 @endsection
 @push('scripts')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#form').hide();
+            $('.toggle_down').click(function() {
+                $("#form").slideDown();
+                return false;
+            });
+            $('.toggle_up').click(function() {
+                $("#form").slideUp();
+                return false;
+            });
+        });
+    </script>
 @endpush
