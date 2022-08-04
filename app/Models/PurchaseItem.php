@@ -65,4 +65,22 @@ class PurchaseItem extends Model
                 $query->where('brand_id', $brand_id);
             });
     }
+
+    public function scopeWithReportFilters($query, $start_date, $end_date, $warehouse_id)
+    {
+        // \Log::info($price);
+
+        return $query->when($start_date, function ($query) use ($start_date) {
+
+            $query->where('created_at', '>=', $start_date);
+        })
+            ->when($end_date, function ($query) use ($end_date) {
+
+                $query->where('created_at', '<=', $end_date);
+            })
+            ->when($warehouse_id, function ($query) use ($warehouse_id) {
+
+                $query->where('warehouse_id', $warehouse_id);
+            });
+    }
 }

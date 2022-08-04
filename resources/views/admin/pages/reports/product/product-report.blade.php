@@ -64,14 +64,12 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.product_report_filter') }}" method="post"
-                            accept-charset="utf-8" enctype="multipart/form-data">
-                            @csrf
+                        <form action="{{ route('admin.report.product_report') }}" method="GET" accept-charset="utf-8">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="category_id">Product</label>
-                                        <input type="text" class="form-control" name="add_item" value=""
+                                        <input type="text" class="form-control" name="" value=""
                                             id="add_item" placeholder="Enter Product Name or SKU for Search"
                                             autocomplete="on">
                                         <input type="hidden" id="product_id" name="product_id" value="">
@@ -92,8 +90,8 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label for="category_id">Brand</label>
-                                        <select name="category_id" class="form-control select input-xs" id="category_id">
+                                        <label for="brand_id">Brand</label>
+                                        <select name="brand_id" class="form-control select input-xs" id="brand_id">
                                             <option value="" selected="selected">Select Brand</option>
                                             @foreach ($brand as $item)
                                                 <option value="{{ $item->id }}">{{ ucfirst($item->brand_name) }}
@@ -166,7 +164,7 @@
                                 $total_stk_quantity = 0;
                             @endphp
                             <tbody>
-                                @foreach ($data['product_report'] as $item)
+                                @foreach ($data as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
                                         <td>{{ $item->sku }}--{{ $item->name }}</td>
@@ -185,12 +183,12 @@
                                         </td>
                                         <td class="text-right">
                                             @php
-                                                $total_sales += $item->prs_item ? $item->ord_item->total_sold : 0;
+                                                $total_sales += $item->ord_item ? $item->ord_item->total_sold : 0;
                                             @endphp
-                                            ({{ $item->prs_item ? $item->ord_item->total_sold : 0 }})
+                                            ({{ $item->ord_item ? $item->ord_item->total_sold : 0 }})
                                             <strong>
                                                 @php
-                                                    $total_sold = $item->prs_item ? $item->ord_item->total_sold_amount : 0;
+                                                    $total_sold = $item->ord_item ? $item->ord_item->total_sold_amount : 0;
                                                     $total_sold_amount += $total_sold;
                                                 @endphp
                                                 {{ $total_sold }}
@@ -203,6 +201,7 @@
                                                     $p_or_l += $total_purchase - $total_sold;
                                                 @endphp
                                                 {{ $profit_or_loss }}
+                                            </strong>
                                         </td>
                                         <td class="text-right">
                                             @php
@@ -312,15 +311,26 @@
 
             }
         });
-        $(document).ready(function() {
-            $('#image').click(function(event) {
-                event.preventDefault();
-                html2canvas($('.product-table'), {
-                    onrendered: function(canvas) {
-                        openImg(canvas.toDataURL());
-                    }
-                });
-                return false;
+        // $(document).ready(function() {
+        //     $('#image').click(function(event) {
+        //         event.preventDefault();
+        //         html2canvas($('.product-table'), {
+        //             onrendered: function(canvas) {
+        //                 openImg(canvas.toDataURL());
+        //             }
+        //         });
+        //         return false;
+        //     });
+        // });
+        $('#image').click(function() {
+            html2canvas($('.product-table'), {
+                onrendered: function(canvas) {
+                    var a = document.createElement('a');
+                    // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                    a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                    a.download = 'category-report.jpg';
+                    a.click();
+                }
             });
         });
         $(document).ready(function() {

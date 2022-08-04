@@ -137,4 +137,17 @@ class Product extends Model
         ->orWhere('name', 'LIKE', "%$keyword%");
     });
   }
+  public function scopeWithProductFilters($query,$product_id,$brand_id)
+  {
+      // \Log::info($price);
+
+          return $query->when($product_id, function ($query) use ($product_id) {
+
+              $query->where('id', $product_id);
+          })
+          ->when($brand_id, function ($query) use ($brand_id) {
+
+            $query->where('brand_id', $brand_id);
+        });
+  }
 }

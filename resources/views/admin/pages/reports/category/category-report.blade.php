@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box product-table">
+    <div class="box category-table">
         <div class="box-header">
             <h2 class="blue">
                 <i class="fa-fw fa fa-cubes"></i>Categories Report
@@ -37,9 +37,15 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="#" id="xls" class="tip" title=""
+                        <a href="{{ route('admin.report.category_report_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.category_report_pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
+                            <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
@@ -58,7 +64,7 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{route('admin.report.category_report')}}" method="GET">
+                        <form action="{{ route('admin.report.category_report') }}" method="GET">
                             {{-- @csrf --}}
                             <div class="row">
                                 <div class="col-sm-4">
@@ -103,7 +109,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub"  value="Submit"
+                                        <input type="submit" id="sub" value="Submit"
                                             class="form-control btn btn-primary input-xs">
                                     </div>
                                 </div>
@@ -208,6 +214,8 @@
     </div>
 @endsection
 @push('scripts')
+    <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
+
     <script type="text/javascript">
         $(document).ready(function() {
             $('#form').hide();
@@ -218,6 +226,29 @@
             $('.toggle_up').click(function() {
                 $("#form").slideUp();
                 return false;
+            });
+        });
+
+        // $(document).ready(function() {
+        //     $('#image').click(function(event) {
+        //         event.preventDefault();
+        //         html2canvas($('.category-table'), {
+        //             onrendered: function(canvas) {
+        //                 openImg(canvas.toDataURL());
+        //             }
+        //         });
+        //         return false;
+        //     });
+        // });
+        $('#image').click(function() {
+            html2canvas($('.category-table'), {
+                onrendered: function(canvas) {
+                    var a = document.createElement('a');
+                    // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                    a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                    a.download = 'category-report.jpg';
+                    a.click();
+                }
             });
         });
 
