@@ -93,9 +93,15 @@
                                         </td>
                                         <td class="text-center">
                                             @if ($user->status == 0)
-                                                <span class="row_status label label-danger">{{ 'Deactive' }}</span>
+                                                <span onclick="getStufID({{ $user->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
                                             @elseif ($user->status == 1)
-                                                <span class="row_status label label-success">{{ 'Active' }}</span>
+                                                <span onclick="getStufID({{ $user->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
                                             @endif
                                         </td>
                                         <td class="">
@@ -230,29 +236,91 @@
         </div>
     </div>
     {{-- end edit Modal --}}
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="deactive_user_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the user?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0"> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="active_user_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the user?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1"> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
-    {{-- <script>
-        function editUser(userId) {
-            // console.log(brandId);
-            $.ajax({
-                    url: '{{ URL::route('admin.users.edit', 'userId') }}',
-                    type: 'GET',
-                    data: {
-                        id: userId
-                    },
+    <script>
+        // function editUser(userId) {
+        //     // console.log(brandId);
+        //     $.ajax({
+        //             url: '{{ URL::route('admin.users.edit', 'userId') }}',
+        //             type: 'GET',
+        //             data: {
+        //                 id: userId
+        //             }
+        //         })
+        //         .done(function(data) {
+        //             $("#UpdateUserFormModal").html(data.html);
+        //             // console.log(data);
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
 
-                })
-
-                .done(function(data) {
-
-                    $("#UpdateUserFormModal").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+        function getStufID(userID) {
+            // console.log(userID);
+            $('#deactive_user_id').val(userID);
+            $('#active_user_id').val(userID);
         }
 
         $(document).ready(function() {
@@ -261,5 +329,5 @@
             });
 
         });
-    </script> --}}
+    </script>
 @endpush

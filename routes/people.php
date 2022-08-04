@@ -12,6 +12,9 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::resource('roles', RoleController::class); /// for role 
     Route::resource('users', UserController::class); /// for  user
+    /// for change user status...
+    Route::post('/user-status', [UserController::class, 'activeInactive'])
+    ->name('user.status');
 
     Route::resource('suppliers', SupplierController::class);
     Route::get('store-from-purchase', [SupplierController::class, 'storeFromPurchase'])
@@ -23,26 +26,26 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::resource('supplier-payment', SupplierPaymentController::class);
     Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])
-    ->name('supplier.details');
+        ->name('supplier.details');
     Route::post('supplier/purchase-report', [SupplierController::class, 'purchaseReport'])
-    ->name('supplier.purchase_report');
+        ->name('supplier.purchase_report');
     Route::post('supplier/purchase-return-report', [SupplierController::class, 'purchaseReturnReport'])
-    ->name('supplier.purchase_return_report');
+        ->name('supplier.purchase_return_report');
 
     Route::get('supplier/purchase_report_pdf/{id}', [SupplierController::class, 'purchasePDF'])
-    ->name('supplier_purchase_report_pdf.purchasePDF');
+        ->name('supplier_purchase_report_pdf.purchasePDF');
     Route::get('supplier/purchase_report_xlxs/{id}', [SupplierController::class, 'purchaseXLXS'])
-    ->name('supplier_purchase_report_xlxs.purchasesXLXS');
+        ->name('supplier_purchase_report_xlxs.purchasesXLXS');
 
     Route::get('supplier/return_report_pdf/{id}', [SupplierController::class, 'returnPDF'])
-    ->name('supplier_return_report_pdf.returnPDF');
+        ->name('supplier_return_report_pdf.returnPDF');
     Route::get('supplier/return_report_xlxs/{id}', [SupplierController::class, 'returnXLXS'])
-    ->name('supplier_return_report_xlxs.returnXLXS');
+        ->name('supplier_return_report_xlxs.returnXLXS');
 
     Route::get('supplier/balance_report_pdf/{id}', [SupplierController::class, 'balancePDF'])
-    ->name('supplier_balance_report_pdf.returnPDF');
+        ->name('supplier_balance_report_pdf.returnPDF');
     Route::get('supplier/balance_report_xlxs/{id}', [SupplierController::class, 'balanceXLXS'])
-    ->name('supplier_balance_report_xlxs.balanceXLXS');
+        ->name('supplier_balance_report_xlxs.balanceXLXS');
 
     Route::resource('customers', CustomerController::class);
     Route::get('store-from-sale', [CustomerController::class, 'storeFromSale'])
@@ -54,36 +57,30 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
 
     Route::resource('customers-payment', CustomerPaymentController::class);
-    Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])->name('customer.details');
-    Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])->name('customer.sales_report');
-    Route::get('get-district', [CustomerController::class, 'getDistrict'])->name('people.getDistrict');
-    Route::get('get-area', [CustomerController::class, 'getArea'])->name('people.getArea');
-
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])
-    ->name('customer.details');
+        ->name('customer.details');
     Route::post('customer/sales_report', [CustomerController::class, 'salesReport'])
-    ->name('customer.sales_report');
+        ->name('customer.sales_report');
     Route::post('customer/return_report', [CustomerController::class, 'returnReport'])
-    ->name('customer.return_report');
+        ->name('customer.return_report');
 
     Route::get('customer/sales_report_pdf/{id}', [CustomerController::class, 'salesPDF'])
-    ->name('customer_sales_report_pdf.salesPDF');
+        ->name('customer_sales_report_pdf.salesPDF');
     Route::get('customer/sales_report_xlxs/{id}', [CustomerController::class, 'salesXLXS'])
-    ->name('customer_sales_report_xlxs.salesXLXS');
+        ->name('customer_sales_report_xlxs.salesXLXS');
 
     Route::get('customer/return_report_pdf/{id}', [CustomerController::class, 'returnPDF'])
-    ->name('customer_return_report_pdf.returnPDF');
+        ->name('customer_return_report_pdf.returnPDF');
     Route::get('customer/return_report_xlxs/{id}', [CustomerController::class, 'returnXLXS'])
-    ->name('customer_return_report_xlxs.returnXLXS');
-    
+        ->name('customer_return_report_xlxs.returnXLXS');
+
     Route::get('customer/balance_report_pdf/{id}', [CustomerController::class, 'balancePDF'])
-    ->name('customer_balance_report_pdf.balancePDF');
+        ->name('customer_balance_report_pdf.balancePDF');
     Route::get('customer/balance_report_xlxs/{id}', [CustomerController::class, 'balanceXLXS'])
-    ->name('customer_balance_report_xlxs.balanceXLXS');
+        ->name('customer_balance_report_xlxs.balanceXLXS');
 
     Route::get('get-district', [CustomerController::class, 'getDistrict'])
-    ->name('people.getDistrict');
+        ->name('people.getDistrict');
     Route::get('get-area', [CustomerController::class, 'getArea'])
-    ->name('people.getArea');
-
+        ->name('people.getArea');
 });

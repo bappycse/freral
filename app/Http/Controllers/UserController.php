@@ -15,8 +15,8 @@ class UserController extends Controller
     {
         $this->middleware('permission:user-list|user-create|user-edit|user-delete', ['only' => ['index', 'show']]);
         $this->middleware('permission:user-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:user-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:user-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:user-edit', ['only' => ['edit', 'update','activeInactive']]);
+        $this->middleware('permission:user-delete', ['only' => ['destroy','activeInactive']]);
     }
     public function index(Request $request)
     {
@@ -112,4 +112,12 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')
             ->with('error', 'User deleted successfully');
     }
+    public function activeInactive(Request $request)
+    {
+        // return $request->all();
+        User::findOrFail($request->user_id)->update(array('status' =>$request->status));
+        return redirect()->back()
+            ->with('info', 'User Status change successfully');
+    }
+
 }
