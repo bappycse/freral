@@ -70,11 +70,20 @@
                                 <input type="text" name="name" value="{{ $user->name }}" id="name"
                                     class="form-control validate" required>
                             </div>
-
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                                <input type="email" id="email" value="{{ $user->email }}"
+                                <input type="email" name="email" id="email" value="{{ $user->email }}"
                                     class="form-control validate" readonly required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                                <input type="text" name="phone" id="phone" value="{{ $user->phone }}"
+                                    class="form-control validate" required>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="address">Address</label>
+                                <input type="text" name="address" id="address" value="{{ $user->address }}"
+                                    class="form-control validate">
                             </div>
                             {{-- <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="password">Password</label>
@@ -98,6 +107,13 @@
                                         @endforelse
                                     </select>
                                 </span>
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="status">Status</label>
+                                <select name="status" id="status" class="form-control select" required>
+                                    <option value="1" {{ $user->status == 1 ? 'selected' : '' }}>Active</option>
+                                    <option value="0" {{ $user->status == 0 ? 'selected' : '' }}>Deactive</option>
+                                </select>
                             </div>
                             <div class="md-form mb-4">
                                 <hr>

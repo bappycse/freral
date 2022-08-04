@@ -666,10 +666,10 @@
                             <a href="{{ route('admin.report.supplier_report') }}"> <i class="fa fa-users"></i><span class="text">
                                     Suppliers Report</span> </a>
                         </li>
-                        {{-- <li class="{{ request()->is('admin/report/staff-report') ? 'active' : '' }}">
+                        <li class="{{ request()->is('admin/report/staff-report') ? 'active' : '' }}">
                             <a href="{{route('admin.report.staff_report')}}"> <i class="fa fa-users"></i><span class="text">
                                     Staff Report</span> </a>
-                        </li> --}}
+                        </li>
 
                     </ul>
                 </li>

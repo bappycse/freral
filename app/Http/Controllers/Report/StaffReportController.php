@@ -11,7 +11,7 @@ class StaffReportController extends Controller
 {
     public function getStaffReport()
     {
-        $data['staff'] = User::role('SuperAdmin')->orderby('name', 'ASC')->get();
-       return view('admin.pages.reports.staff.staff-report',compact('data'));
+        $data['staff'] = User::where('is_deleted', 0)->orderby('name', 'ASC')->get();
+        return view('admin.pages.reports.staff.staff-report', compact('data'));
     }
 }

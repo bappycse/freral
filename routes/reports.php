@@ -78,15 +78,30 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/product-report', [ProductReportController::class, 'getProductReport'])
         ->name('report.product_report');
 
+    Route::post('/product-report-filter', [ProductReportController::class, 'getProductReportFilter'])
+        ->name('report.product_report_filter');
+
+    Route::get('/product-report-excel', [ProductReportController::class, 'getProductReportExcel'])
+        ->name('report.product_report_excel');
+    Route::get('/product-report-pdf', [ProductReportController::class, 'getProductReportPdf'])
+        ->name('report.product_report_pdf');
     //---Category--- Report Routes...
-    Route::get('/category-report', [CategoryReportController::class, 'getSupplierReport'])
+    Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])
         ->name('report.category_report');
+
+    Route::get('/category-report-excel', [CategoryReportController::class, 'categoryExcel'])
+        ->name('report.category_report_excel');
+    Route::get('/category-report-pdf', [CategoryReportController::class, 'categoryPdf'])
+        ->name('report.category_report_pdf');
 
     //---Brand--- Report Routes...
     Route::get('/brand-report', [BrandReportController::class, 'getBrandReport'])
         ->name('report.brand_report');
-    Route::post('/brand-report-with-filter', [BrandReportController::class, 'getBrandReportByFilter'])
-        ->name('report.brand_report_filter');
+
+    Route::get('/brand-report-excel', [BrandReportController::class, 'brandExcel'])
+        ->name('report.brand_report_excel');
+    Route::get('/brand-report-pdf', [BrandReportController::class, 'brandPdf'])
+        ->name('report.brand_report_pdf');
 
     //---Customer--- Report Routes...
     Route::get('/customer-report', [CustomerReportController::class, 'getCustomerReport'])

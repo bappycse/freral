@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box brand-table">
         <div class="box-header">
             <h2 class="blue">
                 <i class="fa-fw fa fa-cubes"></i>Brands Report
@@ -37,9 +37,15 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="#" id="xls" class="tip" title=""
+                        <a href="{{ route('admin.report.brand_report_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.brand_report_pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
+                            <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
@@ -58,8 +64,7 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.brand_report_filter') }}" method="POST" accept-charset="utf-8">
-                            @csrf
+                        <form action="{{ route('admin.report.brand_report') }}" method="GET">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
@@ -99,10 +104,12 @@
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="controls"> <input type="submit" name="submit_report" value="Submit"
-                                        class="btn btn-primary input-xs">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="sub">&nbsp;</label>
+                                        <input type="submit" id="sub" value="Submit"
+                                            class="form-control btn btn-primary input-xs">
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -112,7 +119,8 @@
 
                     <div class="table-responsive">
 
-                        <table class="table table-striped table-bordered table-condensed table-hover reports-table">
+                        <table id="example"
+                            class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
                                     <th>Brand</th>
@@ -131,7 +139,7 @@
                             @endphp
                             <tbody>
                                 @foreach ($data['brand_report'] as $item)
-                                    {{-- @if ($item->product_purchase_item) --}}
+                                    @if ($item->product_purchase_item)
                                         <tr>
                                             <td class="">{{ $item->brand_name }}</td>
                                             <td class="text-right">
@@ -166,7 +174,7 @@
                                                 {{ number_format($sold_amount - $purchased_amount, 2) }}
                                             </td>
                                         </tr>
-                                    {{-- @endif --}}
+                                    @endif
                                 @endforeach
                             </tbody>
                             <tfoot>
@@ -187,6 +195,7 @@
         </div>
     </div>
 @endsection
+<script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
 @push('scripts')
     <script type="text/javascript">
         $(document).ready(function() {
@@ -199,6 +208,36 @@
                 $("#form").slideUp();
                 return false;
             });
+        });
+        // $(document).ready(function() {
+        //     $('#image').click(function(event) {
+        //         event.preventDefault();
+        //         html2canvas($('.brand-table'), {
+        //             onrendered: function(canvas) {
+        //                 openImg(canvas.toDataURL());
+        //             }
+        //         });
+        //         return false;
+        //     });
+        // });
+        $('#image').click(function() {
+            html2canvas($('.brand-table'), {
+                onrendered: function(canvas) {
+                    var a = document.createElement('a');
+                    // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                    a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                    a.download = 'brand-report.jpg';
+                    a.click();
+                }
+            });
+        });
+
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
         });
     </script>
 @endpush

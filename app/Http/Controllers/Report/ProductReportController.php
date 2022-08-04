@@ -2,13 +2,97 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\ProductReportExport;
 use App\Http\Controllers\Controller;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class ProductReportController extends Controller
 {
-    public function getProductReport()
+    public function getProductReport(Request $request)
     {
-        return view('admin.pages.reports.product.product-report');
+        $categories = Category::orderby('name', 'ASC')->get();
+        $warehouse = Warehouse::orderby('name', 'ASC')->get();
+        $brand = Brand::orderby('brand_name', 'ASC')->get();
+        // return $request->all();
+        if ($request->category_id) {
+            $data = Product::with(['categories' => function ($query) use ($request) {
+                $query->where('category_id', $request->category_id);
+            }, 'prs_item' => function ($query) use ($request) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $request->start_date,
+                        $request->end_date,
+                        $request->warehouse_id,
+                    );
+            }, 'ord_item' => function ($query) use ($request) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold')
+                    ->withReportFilters(
+                        $request->start_date,
+                        $request->end_date,
+                        $request->warehouse_id,
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $request->product_id,
+                    $request->brand_id
+                )
+                ->get(['id', 'sku', 'name']);
+        } else {
+            $data = Product::with(['prs_item' => function ($query) use ($request) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
+                    ->withReportFilters(
+                        $request->start_date,
+                        $request->end_date,
+                        $request->warehouse_id
+                    );
+            }, 'ord_item' => function ($query) use ($request) {
+                $query->groupBy('product_id')
+                    ->selectRaw('total_amount,product_id,quantity, sum(total_amount) as total_sold_amount, sum(quantity) as total_sold')
+                    ->withReportFilters(
+                        $request->start_date,
+                        $request->end_date,
+                        $request->warehouse_id
+                    );
+            }, 'productPrice' => function ($query) {
+                $query->groupBy('product_id')
+                    ->selectRaw('price,product_id,quantity, sum(price) as total_prooduct_price, sum(quantity) as total_product_quantity');
+            }])
+                ->withProductFilters(
+                    $request->product_id,
+                    $request->brand_id
+                )
+                ->get(['id', 'sku', 'name']);
+        }
+
+
+        $request->session()->put('product_report',  $data);
+        return view('admin.pages.reports.product.product-report', compact('data', 'categories', 'warehouse', 'brand'));
+    }
+
+    public function getProductReportExcel(Request $request)
+    {
+        $data = $request->session()->get('product_report');
+        $exl = Excel::download(new ProductReportExport($data), 'Product-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function getProductReportPdf(Request $request)
+    {
+        $data = $request->session()->get('product_report');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.product.productReportPdf', $data);
+        return $pdf->download('Product-Report.pdf');
     }
 }

@@ -56,6 +56,10 @@ class Product extends Model
   {
     return $this->hasMany(ProductPrice::class);
   }
+  public function productPrice(): HasOne
+  {
+    return $this->hasOne(ProductPrice::class);
+  }
 
 
   public function productColor(): BelongsTo
@@ -111,6 +115,15 @@ class Product extends Model
   {
     return $this->hasMany(ProductOrderItem::class);
   }
+  // For Product Report
+  public function prs_item(): HasOne
+  {
+    return $this->hasOne(PurchaseItem::class);
+  }
+  public function ord_item(): HasOne
+  {
+    return $this->hasOne(ProductOrderItem::class);
+  }
 
   public function unit(): BelongsTo
   {
@@ -123,5 +136,18 @@ class Product extends Model
       $query->where('sku', 'LIKE', "%$keyword%")
         ->orWhere('name', 'LIKE', "%$keyword%");
     });
+  }
+  public function scopeWithProductFilters($query,$product_id,$brand_id)
+  {
+      // \Log::info($price);
+
+          return $query->when($product_id, function ($query) use ($product_id) {
+
+              $query->where('id', $product_id);
+          })
+          ->when($brand_id, function ($query) use ($brand_id) {
+
+            $query->where('brand_id', $brand_id);
+        });
   }
 }
