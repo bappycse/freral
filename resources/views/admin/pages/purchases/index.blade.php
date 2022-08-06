@@ -262,6 +262,8 @@
                                                                 </i> View Payments
                                                             </a>
                                                         </li>
+                                                        @if ($purchase->payment_status == 1 || $purchase->status == 0)
+                                                        @else
                                                         <li>
                                                             <a href="" data-toggle="modal"
                                                                 data-target="#addPaymentForm"
@@ -271,6 +273,7 @@
                                                             </a>
 
                                                         </li>
+                                                        @endif
                                                         @if ($purchase->payment_status == 1 || $purchase->status == 0 || $purchase->status == 2)
                                                         @else
                                                             <li>

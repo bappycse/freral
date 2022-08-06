@@ -292,10 +292,12 @@
                                                                 onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i
                                                                     class="fa fa-money"></i> View Payments</a></li>
-                                                        <li><a href="" data-toggle="modal"
-                                                                data-target="#addPaymentForm"
-                                                                onClick="addPayment({{ $item->id }})"><i
-                                                                    class="fa fa-money"></i> Add Payment</a></li>
+                                                        @if ($item->payment_status == 1 || $item->order_status == 0)
+                                                        @else
+                                                            <li><a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                                    onClick="addPayment({{ $item->id }})"><i class="fa fa-money"></i> Add Payment</a>
+                                                            </li>
+                                                        @endif
                                                         {{-- <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-archive"></i>
                                                                 Packing List</a></li>
@@ -316,7 +318,11 @@
                                                                     <i class="fa fa-angle-double-left"></i> Return Sale</a>
                                                             </li>
                                                         @endif
-                                                        @if ($item->payment_status == 1 || $item->payment_status == 2 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->payment_status == 1 ||
+                                                            $item->payment_status == 2 ||
+                                                            $item->order_status == 4 ||
+                                                            $item->order_status == 5 ||
+                                                            $item->order_status == 6)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#"

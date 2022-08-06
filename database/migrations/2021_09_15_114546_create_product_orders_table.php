@@ -73,7 +73,7 @@ class CreateProductOrdersTable extends Migration
             $table->decimal('paid',15,2)->default(0);
             $table->decimal('due',15,2)->default(0);
             $table->date('due_date')->nullable();
-            $table->string('payment_status')->nullable();
+            $table->tinyInteger('payment_status')->default(0)->comment('Due=0, Paid=1, Partial=2');
 
             $table->string('attachment')->nullable();
             $table->string('payment_term')->nullable();

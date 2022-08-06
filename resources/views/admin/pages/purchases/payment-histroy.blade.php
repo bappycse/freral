@@ -12,10 +12,10 @@
             </thead>
             <tbody>
                 @forelse ($result as $item)
-                    <tr class="">
-                        <td>{{ $item->date }}</td>
+                    <tr>
+                        <td class="text-center">{{ $item->date }}</td>
                         <td>{{ $item->reference_no }}</td>
-                        <td>{{ $item->amount }}</td>
+                        <td class="text-right">{{ $item->amount }}</td>
                         <td>
                             @if ($item->paid_by == 'CC')
                                 {{ 'Credit Card' }}
