@@ -729,6 +729,7 @@
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
+                $("#due").val(0);
             } else {
                 $("#due").val(total_due);
             }
@@ -736,6 +737,8 @@
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
             } else if (total_due == 0) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
+            } else if (paid >= total_amount) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);

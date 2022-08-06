@@ -31,31 +31,46 @@
                                     <tr role="row">
                                         <th>Name</th>
                                         <th>Email</th>
-                                        {{-- <th>Company</th>
-                                        <th>Group</th> --}}
+                                        <th>Phone</th>
+                                        <th>Address</th>
+                                        <th>Role</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
                                     @foreach ($data['staff'] as $item)
-                                    <tr>
-                                        <td class="">{{$item->name}}</td>
-                                        <td class="">{{$item->email}}</td>
-                                        {{-- <td class="">azanwholesale </td>
-                                        <td class="">owner</td> --}}
-                                        <td class="">
-                                            <a href="" data-toggle="modal" data-target="#myModal">
-                                                <span class="label label-success"><i class="fa fa-check">
-                                                    </i> Active</span>
-                                            </a>
-                                        </td>
-                                        <td class="">
-                                            <a class="tip" title="" href=""
-                                                data-original-title="View Report"><span class="label label-primary">View
-                                                    Report</span></a>
-                                        </td>
-                                    </tr> 
+                                        <tr>
+                                            <td class="">{{ $item->name }}</td>
+                                            <td class="">{{ $item->email }}</td>
+                                            <td class="">{{ $item->phone }}</td>
+                                            <td class="">{{ $item->address }}</td>
+                                            <td class="text-center">
+                                                @if (!empty($item->getRoleNames()))
+                                                    @foreach ($item->getRoleNames() as $v)
+                                                        <span class="label label-info">{{ $v }}</span>
+                                                    @endforeach
+                                                @endif
+                                            </td>
+                                            <td class="text-center">
+                                                @if ($item->status == 0)
+                                                    <span onclick="getStufID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#activeModal" class="row_status label label-danger">
+                                                        <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                    </span>
+                                                @elseif ($item->status == 1)
+                                                    <span onclick="getStufID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#deactiveModal" class="row_status label label-success">
+                                                        <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                    </span>
+                                                @endif
+                                            </td>
+                                            <td class="">
+                                                <a class="tip" title="" href=""
+                                                    data-original-title="View Report"><span class="label label-primary">View
+                                                        Report</span></a>
+                                            </td>
+                                        </tr>
                                     @endforeach
                                 </tbody>
                             </table>
@@ -67,7 +82,8 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -77,22 +93,49 @@
                     </button>
                 </div>
                 {{-- Start  Deactive --}}
-                <form action=""
-                    method="post">
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="deactive_user_id" value="">
                     <div class="modal-body">
                         <p>Are you sure to deactivate the user?</p>
-
                         <div class="form-group">
-                            <label class="checkbox" for="confirm">
-                                <div class="icheckbox_square-blue"
-                                    style="position: relative;">
-                                    <input type="checkbox" name="confirm" value="yes">
-                                </div> Yes
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0"> Yes
                             </label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <input type="submit" name="deactivate" value="Deactivate" class="btn btn-primary">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="active_user_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the user?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1"> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
                     </div>
                 </form>
                 {{-- End  Deactive --}}
@@ -102,6 +145,12 @@
 @endsection
 @push('scripts')
     <script>
+        function getStufID(userID) {
+            // console.log(userID);
+            $('#deactive_user_id').val(userID);
+            $('#active_user_id').val(userID);
+        }
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

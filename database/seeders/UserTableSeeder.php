@@ -20,17 +20,26 @@ class UserTableSeeder extends Seeder
         $user = User::create([
             'name' => 'Jahidul Islam',
             'email' => 'jahidiu21111@gmail.com',
-            'password' => Hash::make('12345678')
+            'phone' => '01965914612',
+            'address' => 'Chuadanga, Khulna',
+            'password' => Hash::make('12345678'),
+            'status' => '1'
         ]);
         $user1 = User::create([
             'name' => 'Abul',
             'email' => 'abul@email.com',
-            'password' => Hash::make('abul@email.com')
+            'phone' => '01xxxxxxxxx',
+            'address' => 'Barisal Sador, Barisal',
+            'password' => Hash::make('abul@email.com'),
+            'status' => '1'
         ]);
         $user2 = User::create([
             'name' => 'Mazaharul Islam',
             'email' => 'mazaharul@gmail.com',
-            'password' => Hash::make('12345678')
+            'phone' => '01yyyyyyyyy',
+            'address' => 'Mymensingh Sador, Mymensingh',
+            'password' => Hash::make('12345678'),
+            'status' => '1'
         ]);
 
 
@@ -47,12 +56,18 @@ class UserTableSeeder extends Seeder
         $user4 = User::create([
             'name' => 'Delivery Man-1',
             'email' => 'deliveryman1@gmail.com',
-            'password' => Hash::make('12345678')
+            'phone' => '01aaaaaaaaa',
+            'address' => 'Mymensingh Sador, Mymensingh',
+            'password' => Hash::make('12345678'),
+            'status' => '1'
         ]);
         $user5 = User::create([
             'name' => 'Delivery Man-2',
             'email' => 'deliveryman2@gmail.com',
-            'password' => Hash::make('12345678')
+            'phone' => '01bbbbbbbbb',
+            'address' => 'Mymensingh Sador, Mymensingh',
+            'password' => Hash::make('12345678'),
+            'status' => '1'
         ]);
 
         $delivary_role = Role::create(['name' => 'Delivery-Man']);

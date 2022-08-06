@@ -214,7 +214,7 @@
         <div class="col-xs-5 pull-right">
             <div class="well well-sm">
                 <p>
-                <p>Created by : {{ $result->user->name }} </p>
+                <p>Created by : {{ $result->user ? $result->user->name : '' }} </p>
 
                 <p>Date: {{ $result->created_at }} </p>
             </div>

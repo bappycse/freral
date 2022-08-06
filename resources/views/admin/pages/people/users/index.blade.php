@@ -64,12 +64,13 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                        SL
-                                    </th>
+                                    <th>SL</th>
                                     <th>Name</th>
-                                    <th>Email Address</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
                                     <th>Role</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -81,11 +82,26 @@
                                         </td>
                                         <td class="">{{ $user->name }}</td>
                                         <td class="">{{ $user->email }}</td>
-                                        <td class="">
+                                        <td class="">{{ $user->phone }}</td>
+                                        <td class="">{{ $user->address }}</td>
+                                        <td class="text-center">
                                             @if (!empty($user->getRoleNames()))
                                                 @foreach ($user->getRoleNames() as $v)
-                                                    <label class="badge badge-info">{{ $v }}</label>
+                                                    <span class="label label-info">{{ $v }}</span>
                                                 @endforeach
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($user->status == 0)
+                                                <span onclick="getStufID({{ $user->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($user->status == 1)
+                                                <span onclick="getStufID({{ $user->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
                                             @endif
                                         </td>
                                         <td class="">
@@ -132,7 +148,7 @@
                     </button>
                 </div>
                 <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                    <p>Please update the information below. The field labels marked with * are required fields.</p>
                 </div>
                 <form action="{{ route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
@@ -145,8 +161,16 @@
                         </div>
 
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                            <input type="email" name="email" id="email" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="email">Email</label>
+                            <input type="email" name="email" id="email" class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="phone">Phone</label>
+                            <input type="text" name="phone" id="phone" class="form-control validate" required>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="address">Address</label>
+                            <input type="text" name="address" id="address" class="form-control validate">
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="password">Password</label>
@@ -172,6 +196,13 @@
                                 </select>
                             </span>
                         </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="status">Status</label>
+                            <select name="status" id="status" class="form-control select" required>
+                                <option value="1">Active</option>
+                                <option value="0">Deactive</option>
+                            </select>
+                        </div>
 
                     </div>
 
@@ -196,7 +227,7 @@
                     </button>
                 </div>
                 <div class="modal-body mx-6">
-                    <p>Please update the information below. The field labels marked with * are required input fields.</p>
+                    <p>Please update the information below. The field labels marked with * are required fields.</p>
                 </div>
                 <div id="UpdateUserFormModal">
 
@@ -205,29 +236,91 @@
         </div>
     </div>
     {{-- end edit Modal --}}
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="deactive_user_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the user?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0"> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.user.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="user_id" id="active_user_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the user?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1"> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
-    {{-- <script>
-        function editUser(userId) {
-            // console.log(brandId);
-            $.ajax({
-                    url: '{{ URL::route('admin.users.edit', 'userId') }}',
-                    type: 'GET',
-                    data: {
-                        id: userId
-                    },
+    <script>
+        // function editUser(userId) {
+        //     // console.log(brandId);
+        //     $.ajax({
+        //             url: '{{ URL::route('admin.users.edit', 'userId') }}',
+        //             type: 'GET',
+        //             data: {
+        //                 id: userId
+        //             }
+        //         })
+        //         .done(function(data) {
+        //             $("#UpdateUserFormModal").html(data.html);
+        //             // console.log(data);
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
 
-                })
-
-                .done(function(data) {
-
-                    $("#UpdateUserFormModal").html(data.html);
-                    // console.log(data);
-
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+        function getStufID(userID) {
+            // console.log(userID);
+            $('#deactive_user_id').val(userID);
+            $('#active_user_id').val(userID);
         }
 
         $(document).ready(function() {
@@ -236,5 +329,5 @@
             });
 
         });
-    </script> --}}
+    </script>
 @endpush
