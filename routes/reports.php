@@ -1,5 +1,4 @@
 <?php
-
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
 use App\Http\Controllers\Report\CategoryReportController;
@@ -26,20 +25,24 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     // Inventory Report
     Route::resource('inventory', InventoryController::class);
+    Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
+
     Route::get('/export/{warehouse}', [InventoryController::class, 'export'])->name('report.inventory.export');
     Route::get('/pdf/{warehouse}', [InventoryController::class, 'pdf'])->name('report.inventory.pdf');
-    Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
+
+    Route::get('/all_inventory_excel', [InventoryController::class, 'allInventoryExcel'])->name('report.inventory.all_inventory_excel');
+    Route::get('/all_inventory_pdf', [InventoryController::class, 'allInventoryPdf'])->name('report.inventory.all_inventory_pdf');
     // Low Inventory Report
     Route::get('/low_inventory', [InventoryController::class, 'low_inventory'])->name('report.low.inventory');
     Route::post('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.details');
+
+    Route::get('/low_inventory_excel', [InventoryController::class, 'lowInventoryExcel'])->name('report.inventory.low_inventory_excel');
+    Route::get('/low_inventory_pdf', [InventoryController::class, 'lowInventoryPdf'])->name('report.inventory.low_inventory_pdf');
+
     Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
     Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
     // Sale Report
     Route::resource('sales-report', SalesReportController::class);
-    Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
-    Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
-    Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
-
     Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])->name('report.salesExcel');
     Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])->name('report.salesPdf');
 
@@ -61,8 +64,6 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/item-report', [SalesReportController::class, 'getItem'])
         ->name('report.item_report');
-    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])
-        ->name('report.get_item');
 
     Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])
         ->name('report.item_excel');

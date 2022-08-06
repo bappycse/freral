@@ -164,7 +164,7 @@ class CustomerController extends Controller
         }
     }
 
-    public function getAllDetails($id)
+    public function getAllDetails(Request $request, $id)
     {
         $customer = Customer::find($id);
 
@@ -196,7 +196,6 @@ class CustomerController extends Controller
 
         $data['return'] = ProductReturn::where('customer_id', $id)
             ->with('order', 'warehouse')->get();
-        // return  $data;
         return view('admin.pages.people.customer.all-details', compact('data', 'customer'));
     }
 

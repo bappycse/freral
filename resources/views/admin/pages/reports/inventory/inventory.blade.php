@@ -14,40 +14,56 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box inventory-table">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Inventory Summmery 
+            <h2 class="blue">
+                <i class="fa-fw fa fa-cubes"></i>Inventory Report
             </h2>
+
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
+                            <i class="icon fa fa-toggle-up"></i>
                         </a>
-                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
-                            <li>
-                                <a href="#" data-toggle="modal" data-target="#">
-                                    <i class="fa fa-plus"></i> Add/Update Inventory Report by CSV </a>
-                            </li>
-                            <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Inventory Report </a>
-                            </li>
-                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
+                            <i class="icon fa fa-toggle-down"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.inventory.all_inventory_excel') }}" class="tip" title=""
+                            data-original-title="Download as XLS">
+                            <i class="icon fa fa-file-excel-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="{{ route('admin.report.inventory.all_inventory_pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
+                            <i class="icon fa fa-file-pdf-o"></i>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" id="image" class="tip" title="" data-original-title="Save as Image">
+                            <i class="icon fa fa-file-picture-o"></i>
+                        </a>
                     </li>
                 </ul>
             </div>
         </div>
         <div class="box-content">
-
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext">Please use the input fields for query your report as you want </p>
-                    @include('admin.alert_message')
-                    <div class="row">
+
+                    <p class="introtext">Please customize the report below</p>
+
+                    <div id="form" style="display: block;">
+
                         <form action="{{ route('admin.report.inventory.details') }}" method="POST"
                             enctype="multipart/form-data">
                             @csrf
@@ -73,14 +89,116 @@
 
                         </form>
                     </div>
-                    <br>
 
+                    <div class="clearfix"></div>
+
+                    <div class="table-responsive">
+
+                        <table id="example"
+                            class="table table-striped table-bordered table-condensed table-hover reports-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Product SKU</th>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
+                                    <th>Color</th>
+                                    <th>Size</th>
+                                    <th>Warehouse</th>
+                                    <th>Sale Price</th>
+                                    <th>Cost Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            @php
+                                $total_quantity = 0;
+                                $total_price = 0;
+                            @endphp
+                            <tbody>
+                                @foreach ($products as $item)
+                                    <tr>
+                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                        <td>{{ $item->product->sku }}</td>
+                                        <td>{{ $item->product->name }}</td>
+                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                        <td class="text-center">
+                                            {{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
+                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                        <td class="text-right">{{ $item->price }}</td>
+                                        <td class="text-right">{{ $item->product->cost_price }}</td>
+                                        <td class="text-right">{{ $item->quantity }}</td>
+                                        <td class="text-right">
+                                            {{ number_format($item->product->cost_price * $item->quantity, 2) }}</td>
+                                    </tr>
+
+                                    @php
+                                        $total_quantity += $item->quantity;
+                                        $total_price += $item->quantity * $item->product->cost_price;
+                                    @endphp
+                                @endforeach
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="7" class="text-right">Total:</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th class="text-right">{{ $total_quantity }}</th>
+                                    <th class="text-right">{{ number_format($total_price, 2) }}</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
     @push('scripts')
+        <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
         <script>
+            $(document).ready(function() {
+                $('#form').hide();
+                $('.toggle_down').click(function() {
+                    $("#form").slideDown();
+                    return false;
+                });
+                $('.toggle_up').click(function() {
+                    $("#form").slideUp();
+                    return false;
+                });
+            });
+            // $(document).ready(function() {
+            //     $('#image').click(function(event) {
+            //         event.preventDefault();
+            //         html2canvas($('.brand-table'), {
+            //             onrendered: function(canvas) {
+            //                 openImg(canvas.toDataURL());
+            //             }
+            //         });
+            //         return false;
+            //     });
+            // });
+            $('#image').click(function() {
+                html2canvas($('.inventory-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'inventory-report.jpg';
+                        a.click();
+                    }
+                });
+            });
+            $(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
+
+
+            });
         </script>
     @endpush
 @endsection

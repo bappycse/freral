@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\AllInventoryReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use App\Models\Product;
@@ -10,47 +11,37 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use App\Exports\InventoryExport;
 use App\Exports\LowInventoryExport;
+use App\Exports\LowInventoryReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
 class InventoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $warehouse = Warehouse::all();
-        return view('admin.pages.reports.inventory.inventory', compact('warehouse'));
+        $products = ProductPrice::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize');
+        }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+        $request->session()->put('products',  $products);
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
 
-    public function create()
+    public function allInventoryExcel(Request $request)
     {
-        //
+        $data = $request->session()->get('products');
+        $exl = Excel::download(new AllInventoryReportExport($data), 'All Inventory Report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
-
-    public function store(Request $request)
+    public function allInventoryPdf(Request $request)
     {
-        //
-    }
+        $data = $request->session()->get('products');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.inventory.allInventoryPdf', $data);
 
-    public function show(Inventory $inventory)
-    {
-        //
+        return $pdf->download('All Inventory Report.pdf');
     }
-
-    public function edit(Inventory $inventory)
-    {
-        //
-    }
-
-    public function update(Request $request, Inventory $inventory)
-    {
-        //
-    }
-
-    public function destroy(Inventory $inventory)
-    {
-        //
-    }
-
     public function inventory_details(Request $request)
     {
         $warehouseId = $request->warehoue_id;
@@ -123,12 +114,30 @@ class InventoryController extends Controller
         return $pdf->download('Inventory.pdf');
     }
 
-    public function low_inventory()
+    public function low_inventory(Request $request)
     {
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
-        return view('admin.pages.reports.inventory.low-inventory', compact('warehouse'));
+        $products = ProductPrice::where('quantity', '<=', 5)->with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize');
+        }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+        $request->session()->put('products',  $products);
+        return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products'));
     }
+    public function lowInventoryExcel(Request $request)
+    {
+        $data = $request->session()->get('products');
+        $exl = Excel::download(new LowInventoryReportExport($data), 'Low Inventory Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function lowInventoryPdf(Request $request)
+    {
+        $data = $request->session()->get('products');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.inventory.lowInventoryPdf', $data);
 
+        return $pdf->download('Low Inventory Report.pdf');
+    }
     public function low_inventory_details(Request $request)
     {
         $warehouseId = $request->warehoue_id;

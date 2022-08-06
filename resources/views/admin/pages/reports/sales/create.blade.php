@@ -28,8 +28,7 @@
 
 
                     <div class="row">
-                        <form action="{{ route('admin.report.get_sales') }}" method="post" enctype="multipart/form-data">
-                            @csrf
+                        <form action="{{ route('admin.sales-report.create') }}" method="GET">
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="start_date">Form </label>
