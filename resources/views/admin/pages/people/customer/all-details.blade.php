@@ -807,32 +807,68 @@
             <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
             <script type="text/javascript">
                 $(document).ready(function() {
-                    $('#image').click(function(event) {
-                        event.preventDefault();
+                    // $('#image').click(function(event) {
+                    //     event.preventDefault();
+                    //     html2canvas($('.sales-table'), {
+                    //         onrendered: function(canvas) {
+                    //             openImg(canvas.toDataURL());
+                    //         }
+                    //     });
+                    //     return false;
+                    // });
+                    $('#image').click(function() {
                         html2canvas($('.sales-table'), {
                             onrendered: function(canvas) {
-                                openImg(canvas.toDataURL());
+                                var a = document.createElement('a');
+                                // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                                a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg",
+                                    "image/octet-stream");
+                                a.download = 'sales-report.jpg';
+                                a.click();
                             }
                         });
-                        return false;
                     });
-                    $('#image1').click(function(event) {
-                        event.preventDefault();
+                    // $('#image1').click(function(event) {
+                    //     event.preventDefault();
+                    //     html2canvas($('.return-table'), {
+                    //         onrendered: function(canvas) {
+                    //             openImg(canvas.toDataURL());
+                    //         }
+                    //     });
+                    //     return false;
+                    // });
+                    $('#image1').click(function() {
                         html2canvas($('.return-table'), {
                             onrendered: function(canvas) {
-                                openImg(canvas.toDataURL());
+                                var a = document.createElement('a');
+                                // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                                a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg",
+                                    "image/octet-stream");
+                                a.download = 'return-report.jpg';
+                                a.click();
                             }
                         });
-                        return false;
                     });
-                    $('#image2').click(function(event) {
-                        event.preventDefault();
+                    // $('#image2').click(function(event) {
+                    //     event.preventDefault();
+                    //     html2canvas($('.payments-table'), {
+                    //         onrendered: function(canvas) {
+                    //             openImg(canvas.toDataURL());
+                    //         }
+                    //     });
+                    //     return false;
+                    // });
+                    $('#image2').click(function() {
                         html2canvas($('.payments-table'), {
                             onrendered: function(canvas) {
-                                openImg(canvas.toDataURL());
+                                var a = document.createElement('a');
+                                // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                                a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg",
+                                    "image/octet-stream");
+                                a.download = 'payments-report.jpg';
+                                a.click();
                             }
                         });
-                        return false;
                     });
                 });
             </script>
