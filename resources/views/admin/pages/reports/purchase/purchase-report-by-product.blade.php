@@ -159,7 +159,7 @@
                                         <td>
                                             {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                                         </td>
-                                        <td>
+                                        <td class="text-center">
                                             @if ($item->payment_status == 2)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
                                             @elseif($item->payment_status == 0)
