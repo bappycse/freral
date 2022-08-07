@@ -35,12 +35,13 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as XLS">
+                        <a href="{{ route('admin.report.purchase_item_report.Excel') }}" class="tip" title="" data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as PDF">
+                        <a href="{{ route('admin.report.purchase_item_report.Pdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
                             <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
@@ -101,7 +102,7 @@
                     </div>
                     <div class="clearfix"></div>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -126,7 +127,7 @@
                                     $quantity = 0;
                                     $total_cost = 0;
                                 @endphp
-                                @forelse ($data as $item)
+                                @foreach ($data as $item)
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
 
@@ -139,7 +140,7 @@
                                             } @endphp
                                             PRS-{{ date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
                                         </td>
-                                        <td>{!! $item->product ? '<strong>'.$item->product->sku. '</strong> - '.$item->product->name : '' !!}</td>
+                                        <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong> - ' . $item->product->name : '' !!}</td>
                                         <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
                                         <td>{{ $item->supplier ? ucfirst($item->supplier->name) : '' }}</td>
                                         <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
@@ -173,7 +174,7 @@
                                             @endphp
                                         </td>
                                         <td class="text-right">
-                                            {{$item->purchase_cost}}
+                                            {{ $item->purchase_cost }}
                                         </td>
                                         <td class="text-right">
                                             {{ number_format($item->total_cost, 2) }}
@@ -182,19 +183,19 @@
                                             @endphp
                                         </td>
                                     </tr>
-                                @empty
+                                    {{-- @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
-                                    </tr>
-                                @endforelse
+                                    </tr> --}}
+                                @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <th colspan="8">TOTAL</th>
                                     <th></th>
                                     <th></th>
-                                    <th></th>
                                     <th class="text-right">{{ $quantity }}</th>
+                                    <th></th>
                                     <th class="text-right">{{ number_format($total_cost, 2) }}</th>
                                 </tr>
                             </tfoot>

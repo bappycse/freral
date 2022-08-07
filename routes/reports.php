@@ -48,13 +48,17 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/purchase-report', [PurchaseReportController::class, 'getPurchaseReport'])
         ->name('report.purchase_report');
     Route::get('/purchase-report-pdf', [PurchaseReportController::class, 'purchasePdf'])
-        ->name('report.purchase_report.purchasePdf');
+        ->name('report.purchase_report.Pdf');
     Route::get('/purchase-report-excel', [PurchaseReportController::class, 'purchaseExcel'])
-        ->name('report.purchase_report.purchaseExcel');
+        ->name('report.purchase_report.Excel');
 
     Route::get('/purchase-report-by-item', [PurchaseReportController::class, 'getPurchaseReportByItem'])
         ->name('report.purchase_report_by_item');
-        
+    Route::get('/purchase-item-report-pdf', [PurchaseReportController::class, 'purchaseItemPdf'])
+        ->name('report.purchase_item_report.Pdf');
+    Route::get('/purchase-item-report-excel', [PurchaseReportController::class, 'purchaseItemExcel'])
+        ->name('report.purchase_item_report.Excel');
+
     Route::get('/purchase-report-by-all-product', [PurchaseReportController::class, 'getPurchaseReportByProduct'])
         ->name('report.purchase_report_by_product');
 
