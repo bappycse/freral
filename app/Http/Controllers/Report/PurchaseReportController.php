@@ -59,6 +59,9 @@ class PurchaseReportController extends Controller
     }
     public function getPurchaseReportByProduct()
     {
-        return view('admin.pages.reports.purchase.purchase-report-by-product');
+        $data = PurchaseItem::with(['purchase', 'user', 'product' => function ($q) {
+            $q->with('brand', 'productPrices', 'productColor');
+        }])->get();
+        return view('admin.pages.reports.purchase.purchase-report-by-product',compact('data'));
     }
 }

@@ -15,102 +15,100 @@
         </div>
     </div>
     <div class="box">
-        <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Purchase Report
-            </h2>
-            <div class="box-icon">
-                <ul class="btn-tasks">
-                    <li class="dropdown">
-                        <a href="#" class="toggle_up tip" title="" data-original-title="Hide Form">
-                            <i class="icon fa fa-toggle-up"></i>
-                        </a>
-                    </li>
-                    <li class="dropdown">
-                        <a href="#" class="toggle_down tip" title="" data-original-title="Show Form">
-                            <i class="icon fa fa-toggle-down"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div class="box-icon">
-                <ul class="btn-tasks">
-                    <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as XLS">
-                            <i class="icon fa fa-file-excel-o"></i>
-                        </a>
-                    </li>
-                    <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as PDF">
-                            <i class="icon fa fa-file-pdf-o"></i>
-                        </a>
-                    </li>
-                    <li class="dropdown">
-                        <a href="#" id="image" class="tip" title="" data-original-title="Save as Image">
-                            <i class="icon fa fa-file-picture-o"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
+
         <div class="box-content">
 
             <div class="row">
                 <div class="col-lg-12">
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
+                    <div class="row">
+                        <form action="{{ route('admin.report.report_by_product') }}" method="post"
+                            enctype="multipart/form-data">
+                            @csrf
 
-                    <div id="form" style="display: block;">
-
-                        <form action="{{ route('admin.report.purchase_report') }}" method="GET">
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="start_date">Start Date</label>
-                                        <input type="date" name="start_date"value="" class="form-control"
-                                            id="start_date">
+                            <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
+                                <div class="well well-sm">
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <div class="input-group wide-tip">
+                                            <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                                <i class="fa fa-barcode addIcon fa-2x"></i>
+                                            </div>
+                                            <input type="text" name="add_item" value="" onchange="set_null();"
+                                                onclick="set_null();" class="form-control ui-autocomplete-input input-lg"
+                                                id="add_item" placeholder="Enter Product Name or SKU for Search"
+                                                autocomplete="on">
+                                            <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                                <a href="#" id="addManually" class="tip" title=""
+                                                    data-original-title="Search Product" tabindex="-1"> <i
+                                                        class="fa fa-search addIcon fa-2x" id="addIcon"></i>
+                                                </a>
+                                                {{-- <input type="submit" class="btn btn-info btn-block" value="Search"> --}}
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="end_date">End Date</label>
-                                        <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control" id="end_date">
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="purchase_status">Purchase Type</label>
-                                        <select name="status" id="purchase_status" class="form-control">
-                                            <option value="">All</option>
-                                            <option value="1">Recived</option>
-                                            <option value="2">Partial</option>
-                                            <option value="0">Return</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
-                                        <select name="warehouse_id" id="warehouse_id" class="form-control">
-                                            <option value="">All</option>
-                                            @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="sub">&nbsp;</label>
-                                        <input type="submit" id="sub" value="Submit"
-                                            class="form-control btn btn-primary input-xs">
-                                    </div>
+                                    <div class="clearfix"></div>
                                 </div>
                             </div>
+                            {{-- <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="product">Product Name </label>
+                                    <input type="text" name="product" id="product" class="form-control validate"
+                                        placeholder="Enter Product Name" value="" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="md-form mb-4">
+                                    <label data-error="wrong" data-success="right" for="">&nbsp;&nbsp;&nbsp;</label>
+                                    <input type="submit" class="btn btn-info btn-block" value="Search">
+                                </div>
+                            </div> --}}
+
                         </form>
                     </div>
                     <div class="clearfix"></div>
                     <div class="table-responsive">
+                        <div class="box-header">
+                            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Products Purchase Report
+                            </h2>
+                            <div class="box-icon">
+                                <ul class="btn-tasks">
+                                    <li class="dropdown">
+                                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                                        </a>
+                                        <ul class="dropdown-menu pull-right tasks-menus" role="menu"
+                                            aria-labelledby="dLabel">
+
+                                            <li>
+                                                <a href="#" data-toggle="modal" data-target="#">
+                                                    <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('admin.report.report_all_product_excel') }}"
+                                                    data-action="export_excel">
+                                                    <i class="fa fa-file-excel-o"></i> Export to
+                                                    Excel file </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('admin.report.report_all_product_pdf') }}"
+                                                    data-action="export_pdf">
+                                                    <i
+                                                        class="fa fa-file-pdf-o
+                                                "></i>
+                                                    Download to Pdf file </a>
+                                            </li>
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a href="#" id="delete" data-action="delete">
+                                                    <i class="fa fa-trash-o"></i> Delete
+                                                    Product Report </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                         <table class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -132,54 +130,54 @@
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @php
-                                            $extrastr = $item->id;
-                                            if (strlen($item->id) < 6) {
-                                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                        } @endphp
-                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}</td>
-                                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->user ? ucfirst($item->user->name) : '' }}
-                                    </td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @if ($item->payment_status == 2)
-                                            <span class="label label-warning">{{ 'Partial' }}</span>
-                                        @elseif($item->payment_status == 0)
-                                            <span class="label label-danger">{{ 'Due' }}</span>
-                                        @elseif($item->payment_status == 1)
-                                            <span class="label label-success">{{ 'Paid' }}</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ $item->total_qty }}
-                                        @php
-                                            $quantity += $item->total_qty;
-                                        @endphp
-                                    </td>
-                                    
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ number_format($item->total_amount, 2) }}
-                                        @php
-                                            $total_amount += $item->total_amount;
-                                        @endphp
-                                    </td>
-                                </tr>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @php
+                                                $extrastr = $item->id;
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                            } @endphp
+                                            PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
+                                        </td>
+                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @if ($item->payment_status == 2)
+                                                <span class="label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span class="label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->total_qty }}
+                                            @php
+                                                $quantity += $item->total_qty;
+                                            @endphp
+                                        </td>
+
+                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->total_amount, 2) }}
+                                            @php
+                                                $total_amount += $item->total_amount;
+                                            @endphp
+                                        </td>
+                                    </tr>
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
