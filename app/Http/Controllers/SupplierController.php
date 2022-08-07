@@ -186,7 +186,8 @@ class SupplierController extends Controller
             ->WithPurchaseFilters(
                 $request->start_date,
                 $request->end_date,
-                $request->warehouse_id
+                $request->warehouse_id,
+                $request->status
             )->get();
 
         $data['purchase_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)

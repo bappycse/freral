@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
 use App\Http\Controllers\Report\CategoryReportController;
@@ -7,6 +8,7 @@ use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
 use App\Http\Controllers\Report\ProductReportController;
+use App\Http\Controllers\Report\PurchaseReportController;
 use App\Http\Controllers\Report\StaffReportController;
 use App\Http\Controllers\Report\SupplierReportController;
 use Illuminate\Support\Facades\Route;
@@ -41,12 +43,20 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
     Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
-    // Sale Report
+
+    // ---Purchase--- Report Routes...
+    Route::get('/purchase-report', [PurchaseReportController::class, 'getPurchaseReport'])
+        ->name('report.purchase_report');
+    Route::get('/purchase-report-by-item', [PurchaseReportController::class, 'getPurchaseReportByItem'])
+        ->name('report.purchase_report_by_item');
+    Route::get('/purchase-report-by-product', [PurchaseReportController::class, 'getPurchaseReportByProduct'])
+        ->name('report.purchase_report_by_product');
+
+    // ---Sales--- Report Routes...
     Route::resource('sales-report', SalesReportController::class);
     Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])->name('report.salesExcel');
     Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])->name('report.salesPdf');
 
-    // ---Sales--- Report Routes...
     Route::get('/report_product', [SalesReportController::class, 'getProductReport'])
         ->name('report.report_product');
     Route::get('/report_by_product', [SalesReportController::class, 'getReportByProduct'])
