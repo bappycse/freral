@@ -54,9 +54,21 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/purchase-report-by-item', [PurchaseReportController::class, 'getPurchaseReportByItem'])
         ->name('report.purchase_report_by_item');
-        
+
     Route::get('/purchase-report-by-product', [PurchaseReportController::class, 'getPurchaseReportByProduct'])
         ->name('report.purchase_report_by_product');
+    Route::get('/report-by-search-product', [PurchaseReportController::class, 'getReportBySearchProduct'])
+        ->name('report.report_by_search_product');
+
+    Route::get('/all-purchase-report-excel', [PurchaseReportController::class, 'allPurchaseReportExcel'])
+        ->name('report.all_purchase_report.allPurchaseReportExcel');
+    Route::get('/all-purchase-report-pdf', [PurchaseReportController::class, 'allPurchaseReportPdf'])
+        ->name('report.all_purchase_report.allPurchaseReportPdf');
+
+    Route::get('/purchase-report-excel-by-product/{id}', [PurchaseReportController::class, 'purchaseReportExcelByProduct'])
+        ->name('report.purchase_report_by_product.purchaseReportExcelByProduct');
+    Route::get('/purchase-report-pdf-by-product', [PurchaseReportController::class, 'purchaseReportPdfByProduct'])
+        ->name('report.purchase_report_by_product.purchaseReportPdfByProduct');
 
     // ---Sales--- Report Routes...
     Route::resource('sales-report', SalesReportController::class);

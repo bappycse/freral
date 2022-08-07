@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\AllPurchaseReportByProductExport;
 use App\Exports\PurchaseReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Purchase;
@@ -47,7 +48,7 @@ class PurchaseReportController extends Controller
     public function getPurchaseReportByItem(Request $request)
     {
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
-        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier','product', 'brand')
+        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
             ->withReportFilters(
                 $request->start_date,
                 $request->end_date,
@@ -57,11 +58,38 @@ class PurchaseReportController extends Controller
         $request->session()->put('purchase_item_data',  $data);
         return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
     }
-    public function getPurchaseReportByProduct()
+    public function getPurchaseReportByProduct(Request $request)
     {
-        $data = PurchaseItem::with(['purchase', 'user', 'product' => function ($q) {
+        $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
         }])->get();
-        return view('admin.pages.reports.purchase.purchase-report-by-product',compact('data'));
+        $request->session()->put('purchase_data_by_product',  $data);
+        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data'));
+    }
+    public function allPurchaseReportExcel(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_product');
+        $exl = Excel::download(new AllPurchaseReportByProductExport($data), 'Products Purchase Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function allPurchaseReportPdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_data_by_product');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.purchase.allPurchaseReportPdf', $data);
+        return $pdf->download('Products Purchase Report.pdf');
+    }
+    public function getReportBySearchProduct(Request $request)
+    {
+        if ($request->ajax()) {
+            $product_id = $request->product_id;
+            $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
+                $q->with('brand', 'productPrices', 'productColor');
+            }])->where('product_id', $request->product_id)->get();
+
+            $view = view('admin.pages.reports.purchase.purchase-report-by-search-product', compact('data', 'product_id'))->render();
+            return response()->json(['html' => $view]);
+        }
     }
 }

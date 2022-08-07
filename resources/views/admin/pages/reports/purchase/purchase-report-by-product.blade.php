@@ -23,7 +23,7 @@
                     <p class="introtext">Please use the input fields for query your report as you want </p>
                     @include('admin.alert_message')
                     <div class="row">
-                        <form action="{{ route('admin.report.report_by_product') }}" method="post"
+                        <form action="{{ route('admin.report.report_by_search_product') }}" method="post"
                             enctype="multipart/form-data">
                             @csrf
 
@@ -67,7 +67,7 @@
                         </form>
                     </div>
                     <div class="clearfix"></div>
-                    <div class="table-responsive">
+                    <div class="" id="reportResult">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Products Purchase Report
                             </h2>
@@ -85,13 +85,13 @@
                                                     <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.report.report_all_product_excel') }}"
+                                                <a href="{{ route('admin.report.all_purchase_report.allPurchaseReportExcel') }}"
                                                     data-action="export_excel">
                                                     <i class="fa fa-file-excel-o"></i> Export to
                                                     Excel file </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.report.report_all_product_pdf') }}"
+                                                <a href="{{ route('admin.report.all_purchase_report.allPurchaseReportPdf') }}"
                                                     data-action="export_pdf">
                                                     <i
                                                         class="fa fa-file-pdf-o
@@ -114,26 +114,33 @@
                                 <tr>
                                     <th>SL</th>
                                     <th>Purchase ID</th>
+                                    <th>Product</th>
                                     <th>Date</th>
                                     <th>Warehouse</th>
                                     <th>Purchased By</th>
                                     <th>Purchased To</th>
                                     <th>Payment Type</th>
                                     <th>Quantity</th>
+                                    <th>Return Quantity</th>
+                                    <th>Cost Price</th>
+                                    <th>Purchase Cost</th>
+                                    <th>Received Quantity</th>
                                     <th>Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @php
                                     $quantity = 0;
-                                    $total_amount = 0;
+                                    $total_cost = 0;
+                                    $purchase_cost = 0;
+                                    $cost_price = 0;
+                                    $quantity_received = 0;
+                                    $return_quantity = 0;
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
-                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
-                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>
                                             @php
                                                 $extrastr = $item->id;
                                                 if (strlen($item->id) < 6) {
@@ -141,19 +148,16 @@
                                             } @endphp
                                             PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
                                         </td>
-                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}</td>
+                                        <td>{!! $item->product ? '<strong>'.$item->product->sku.'</strong>'  ."--". ucfirst($item->product->name) : '' !!}</td>
+                                        <td>{{ $item->purchase_date }}</td>
                                         <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td>
                                             {{ $item->user ? ucfirst($item->user->name) : '' }}
                                         </td>
-                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td>
                                             {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                                         </td>
-                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
+                                        <td>
                                             @if ($item->payment_status == 2)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
                                             @elseif($item->payment_status == 0)
@@ -162,19 +166,41 @@
                                                 <span class="label label-success">{{ 'Paid' }}</span>
                                             @endif
                                         </td>
-                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-                                            {{ $item->total_qty }}
+                                        <td class="text-right">
+                                            {{ $item->quantity_received }}
                                             @php
-                                                $quantity += $item->total_qty;
+                                                $quantity_received += $item->quantity_received;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->return_quantity }}
+                                            @php
+                                                $return_quantity += $item->return_quantity;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->product->cost_price }}
+                                            @php
+                                                $cost_price += $item->product->cost_price;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->purchase_cost }}
+                                            @php
+                                                $purchase_cost += $item->purchase_cost;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->quantity }}
+                                            @php
+                                                $quantity += $item->quantity;
                                             @endphp
                                         </td>
 
-                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-                                            {{ number_format($item->total_amount, 2) }}
+                                        <td class="text-right">
+                                            {{ number_format($item->total_cost, 2) }}
                                             @php
-                                                $total_amount += $item->total_amount;
+                                                $total_cost += $item->total_cost;
                                             @endphp
                                         </td>
                                     </tr>
@@ -186,9 +212,13 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7">TOTAL</th>
+                                    <th colspan="8">TOTAL</th>
+                                    <th class="text-right">{{ $return_quantity }}</th>
+                                    <th class="text-right">{{ $quantity_received }}</th>
+                                    <th class="text-right">{{ $cost_price }}</th>
+                                    <th class="text-right">{{ $purchase_cost }}</th>
                                     <th class="text-right">{{ $quantity }}</th>
-                                    <th class="text-right">{{ number_format($total_amount, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_cost, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -272,6 +302,63 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+        $("#add_item").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_for_purchase') }}',
+                    data: {
+                        term: request.term
+                    },
+                    success: response,
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.report.report_by_search_product') }}',
+                    data: {
+                        product_id: product_id,
+                    },
+                    success: function(response) {
+                        console.log(response);
+                        $("#add_item").val('');
+                        $("#reportResult").html(response.html);
+
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function set_null() {
+            document.getElementById("add_item").value = "";
         }
     </script>
 @endpush
