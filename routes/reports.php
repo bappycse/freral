@@ -54,6 +54,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/purchase-report-by-item', [PurchaseReportController::class, 'getPurchaseReportByItem'])
         ->name('report.purchase_report_by_item');
+        
     Route::get('/purchase-report-by-product', [PurchaseReportController::class, 'getPurchaseReportByProduct'])
         ->name('report.purchase_report_by_product');
 

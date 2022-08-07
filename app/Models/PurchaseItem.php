@@ -44,6 +44,10 @@ class PurchaseItem extends Model
         return $this->belongsTo(ProductUnit::class, 'product_unit_id');
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
     public function scopeWithBrandFilters($query, $start_date, $end_date, $warehouse_id, $brand_id)
     {
         // \Log::info($price);
