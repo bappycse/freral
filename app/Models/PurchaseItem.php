@@ -28,6 +28,14 @@ class PurchaseItem extends Model
     {
         return $this->belongsTo(Product::class, 'product_id');
     }
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
+    }
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id');
+    }
 
     public function warehouse(): BelongsTo
     {

@@ -8,15 +8,15 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Purchase Report</a></li>
-                <li class="active">Purchase Report </li>
+                <li class="active">Purchase Report By Item</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box purchase-table">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Purchase Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Purchase Report By Item
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -79,17 +79,6 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="purchase_status">Purchase Type</label>
-                                        <select name="status" id="purchase_status" class="form-control">
-                                            <option value="">All</option>
-                                            <option value="1">Recived</option>
-                                            <option value="2">Partial</option>
-                                            <option value="0">Return</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
                                         <select name="warehouse_id" id="warehouse_id" class="form-control">
                                             <option value="">All</option>
@@ -131,55 +120,47 @@
                                     $total_amount = 0;
                                 @endphp
                                 @forelse ($data as $item)
-                                    <tr>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @php
-                                            $extrastr = $item->id;
-                                            if (strlen($item->id) < 6) {
-                                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                        } @endphp
-                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}</td>
-                                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->user ? ucfirst($item->user->name) : '' }}
-                                    </td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @if ($item->payment_status == 2)
-                                            <span class="label label-warning">{{ 'Partial' }}</span>
-                                        @elseif($item->payment_status == 0)
-                                            <span class="label label-danger">{{ 'Due' }}</span>
-                                        @elseif($item->payment_status == 1)
-                                            <span class="label label-success">{{ 'Paid' }}</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ $item->total_qty }}
-                                        @php
-                                            $quantity += $item->total_qty;
-                                        @endphp
-                                    </td>
-                                    
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ number_format($item->total_amount, 2) }}
-                                        @php
-                                            $total_amount += $item->total_amount;
-                                        @endphp
-                                    </td>
-                                </tr>
+                                    {{-- <tr>
+                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                        <td class="text-center">
+                                            @php
+                                                $extrastr = $item->id;
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                            } @endphp
+                                            PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                        </td>
+                                        <td class="text-center">{{ $item->purchase_date }}</td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td>
+                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
+                                        </td>
+                                        <td>
+                                            {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($item->payment_status == 2)
+                                                <span class="label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span class="label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-right">
+                                            {{ $item->total_qty }}
+                                            @php
+                                                $quantity += $item->total_qty;
+                                            @endphp
+                                        </td>
+
+                                        <td class="text-right">
+                                            {{ number_format($item->total_amount, 2) }}
+                                            @php
+                                                $total_amount += $item->total_amount;
+                                            @endphp
+                                        </td>
+                                    </tr> --}}
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
@@ -199,18 +180,7 @@
             </div>
         </div>
     </div>
-    {{-- modal --}}
-    <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-
-                <span id="details_content"></span>
-
-            </div>
-        </div>
-    </div>
-    {{-- end modal --}}
+   
 @endsection
 @push('scripts')
     <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
@@ -238,12 +208,12 @@
         //     });
         // });
         $('#image').click(function() {
-            html2canvas($('.brand-table'), {
+            html2canvas($('.purchase-table'), {
                 onrendered: function(canvas) {
                     var a = document.createElement('a');
                     // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
                     a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
-                    a.download = 'brand-report.jpg';
+                    a.download = 'purchase-report.jpg';
                     a.click();
                 }
             });
@@ -257,23 +227,5 @@
 
         });
     </script>
-    <script>
-        function purchaseDetails(prsId) {
-            // console.log(prsId);
-            $.ajax({
-                    url: '{{ URL::route('admin.purchase.modal', 'prsId') }}',
-                    type: 'GET',
-                    data: {
-                        id: prsId
-                    },
-                })
-                .done(function(data) {
-                    $("#details_content").html(data.html);
-                    // console.log(data);
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
-        }
-    </script>
+   
 @endpush

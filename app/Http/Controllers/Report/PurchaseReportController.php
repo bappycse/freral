@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Report;
 use App\Exports\PurchaseReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Purchase;
+use App\Models\PurchaseItem;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -43,9 +44,18 @@ class PurchaseReportController extends Controller
         return $exl;
     }
 
-    public function getPurchaseReportByItem()
+    public function getPurchaseReportByItem(Request $request)
     {
-        return view('admin.pages.reports.purchase.purchase-report-by-item');
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $data = PurchaseItem::with('purchase', 'warehouse', 'supplier','product', 'brand')
+            ->withReportFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id
+            )
+            ->get();
+        $request->session()->put('purchase_item_data',  $data);
+        return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
     }
     public function getPurchaseReportByProduct()
     {
