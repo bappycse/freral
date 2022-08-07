@@ -7,8 +7,7 @@
                 <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                     <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                 </a>
-                <ul class="dropdown-menu pull-right tasks-menus" role="menu"
-                    aria-labelledby="dLabel">
+                <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
 
                     <li>
                         <a href="#" data-toggle="modal" data-target="#">
@@ -23,8 +22,7 @@
                     <li>
                         <a href="{{ route('admin.report.purchase_report_by_single_product.Pdf', $product_id) }}"
                             data-action="export_pdf">
-                            <i
-                                class="fa fa-file-pdf-o
+                            <i class="fa fa-file-pdf-o
                         "></i>
                             Download to Pdf file </a>
                     </li>
@@ -71,16 +69,19 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>
-                    @php
-                        $extrastr = $item->id;
-                        if (strlen($item->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                    } @endphp
-                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                    @if ($item->purchase_date)
+                        @php
+                            $extrastr = $item->id;
+                            if (strlen($item->id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                        } @endphp
+                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                    @endif
                 </td>
-                <td>{{ $item->purchase_date }}</td>
+                <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
+                <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                <td>{!! $item->product ? '<strong>'.$item->product->sku.'</strong>'  ."--". ucfirst($item->product->name) : '' !!}</td>
+                <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
                 <td>
                     {{ $item->user ? ucfirst($item->user->name) : '' }}
                 </td>

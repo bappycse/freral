@@ -106,7 +106,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -225,5 +225,10 @@
         function set_null() {
             document.getElementById("add_item").value = "";
         }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+        });
     </script>
 @endpush

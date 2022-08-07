@@ -33,15 +33,17 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>
-                    @php
-                        $extrastr = $item->id;
-                        if (strlen($item->id) < 6) {
-                            $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                    } @endphp
-                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                    @if ($item->purchase_date)
+                        @php
+                            $extrastr = $item->id;
+                            if (strlen($item->id) < 6) {
+                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                        } @endphp
+                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                    @endif
                 </td>
-                <td>{!! $item->product ? '<strong>'.$item->product->sku.'</strong>'  ."--". ucfirst($item->product->name) : '' !!}</td>
-                <td>{{ $item->purchase_date }}</td>
+                <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
+                <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                 <td>
                     {{ $item->user ? ucfirst($item->user->name) : '' }}
