@@ -87,7 +87,7 @@
                 <td>
                     {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                 </td>
-                <td>
+                <td class="text-center">
                     @if ($item->payment_status == 2)
                         <span class="label label-warning">{{ 'Partial' }}</span>
                     @elseif($item->payment_status == 0)
@@ -143,8 +143,8 @@
     <tfoot>
         <tr>
             <th colspan="8">TOTAL</th>
-            <th class="text-right">{{ $return_quantity }}</th>
             <th class="text-right">{{ $quantity_received }}</th>
+            <th class="text-right">{{ $return_quantity }}</th>
             <th class="text-right">{{ $cost_price }}</th>
             <th class="text-right">{{ $purchase_cost }}</th>
             <th class="text-right">{{ $quantity }}</th>
