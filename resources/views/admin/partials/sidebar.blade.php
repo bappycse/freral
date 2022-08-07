@@ -558,14 +558,14 @@
                             <a class="dropmenu" href="#"> <i class="fa fa-star"></i>
                                 <span class="text">Purchase Reports </span> <span class="chevron closed"></span>
                             </a>
-                            <ul style="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-product') ? 'display: block' : 'display: none' }}">
+                            <ul style="{{ request()->is('admin/report/purchase-report') || request()->is('admin/report/purchase-report-by-item') || request()->is('admin/report/purchase-report-by-all-product') ? 'display: block' : 'display: none' }}">
 
                                 <li class="{{ request()->is('admin/report/purchase-report') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.purchase_report') }}"> <i
                                             class="fa fa-star"></i> <span class="text">Report By Purchase</span>
                                     </a>
                                 </li>
-                                <li class="{{ request()->is('admin/report/purchase-report-by-product') ? 'active' : '' }}">
+                                <li class="{{ request()->is('admin/report/purchase-report-by-all-product') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.purchase_report_by_product') }}"> <i
                                             class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span
                                             class="text">Report By Product</span>
@@ -584,20 +584,20 @@
                                 <span class="text">Sales Reports </span> <span class="chevron closed"></span>
                             </a>
                             <ul
-                                style="{{ request()->is('admin/report/sales-report/create') || request()->is('admin/report/report_product') || request()->is('admin/report/item-report') ? 'display: block' : 'display: none' }}">
+                                style="{{ request()->is('admin/report/sales-report/create') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'display: block' : 'display: none' }}">
 
                                 <li class="{{ request()->is('admin/report/sales-report/create') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.sales-report.create') }}"> <i
                                             class="fa fa-heart"></i> <span class="text">Report By Sale</span>
                                     </a>
                                 </li>
-                                <li class="{{ request()->is('admin/report/report_product') ? 'active' : '' }}">
+                                <li class="{{ request()->is('admin/report/sale-report-by-all-product') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.report_product') }}"> <i
                                             class="fa fa-shekel fa-3x fa-fw"></i> <span class="text">Report By
                                             Product</span>
                                     </a>
                                 </li>
-                                <li class="{{ request()->is('admin/report/item-report') ? 'active' : '' }}">
+                                <li class="{{ request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                                     <a class="submenu" href="{{ route('admin.report.item_report') }}"> <i
                                             class="fa fa-asterisk fa-spin fa-3x fa-fw"></i> <span
                                             class="text">Report By Item</span>

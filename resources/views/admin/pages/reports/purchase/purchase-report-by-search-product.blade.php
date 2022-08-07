@@ -15,13 +15,13 @@
                             <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
                     </li>
                     <li>
-                        <a href="{{ route('admin.report.report_all_product_excel') }}"
+                        <a href="{{ route('admin.report.purchase_report_by_single_product.Excel', $product_id) }}"
                             data-action="export_excel">
                             <i class="fa fa-file-excel-o"></i> Export to
                             Excel file </a>
                     </li>
                     <li>
-                        <a href="{{ route('admin.report.report_all_product_pdf') }}"
+                        <a href="{{ route('admin.report.purchase_report_by_single_product.Pdf', $product_id) }}"
                             data-action="export_pdf">
                             <i
                                 class="fa fa-file-pdf-o

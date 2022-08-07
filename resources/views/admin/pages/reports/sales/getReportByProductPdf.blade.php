@@ -9,14 +9,14 @@
             <th>Name SKU</th>
             <th>Customer Name</th>
             <th>Brand</th>
-            <th>Quantity</th>
             <th>Cost Price</th>
+            <th>Quantity</th>
             <th>Total</th>
         </tr>
     </thead>
     @php
         $total_quantity = 0;
-        $total_price = 0;
+        $total_amount = 0;
     @endphp
     <tbody>
         @foreach ($data as $item)
@@ -34,23 +34,23 @@
             <td>{{ $item->order->name }}</td>
             <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
             </td>
-            <td class="text-right">{{ $item->quantity }}</td>
             <td class="text-right">{{ $item->product->cost_price }}</td>
+            <td class="text-right">{{ $item->quantity }}</td>
             <td class="text-right">
-                {{ number_format($item->product->cost_price * $item->quantity, 2) }}</td>
+                {{ number_format($item->total_amount, 2) }}
+                @php
+                    $total_amount += $item->total_amount;
+                    $total_quantity += $item->quantity;
+                @endphp
+            </td>
         </tr>
-
-            @php
-                $total_quantity += $item->quantity;
-                $total_price += $item->quantity * $item->product->cost_price;
-            @endphp
         @endforeach
     </tbody>
     <tfoot>
         <tr>
             <th colspan="6" class="text-right">Total:</th>
             <th class="text-right">{{ number_format($total_quantity, 2) }}</th>
-            <th class="text-right">{{ number_format($total_price, 2) }}</th>
+            <th class="text-right">{{ number_format($total_amount, 2) }}</th>
         </tr>
     </tfoot>
 </table>

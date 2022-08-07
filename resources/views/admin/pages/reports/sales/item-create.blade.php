@@ -148,11 +148,11 @@
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th>Order Item</th>
                                     <th>Date</th>
+                                    <th>Order ID</th>
                                     <th>Product Name</th>
-                                    <th>Customer</th>
                                     <th>Brand</th>
+                                    <th>Customer</th>
                                     <th>Warehouse</th>
                                     <th>Quantity</th>
                                     <th>Unit Price</th>
@@ -172,6 +172,7 @@
                                 @forelse ($data as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->order->order_date }}</td>
                                         <td>
                                             @php
                                                 $extrastr = $item->order->id;
@@ -180,14 +181,13 @@
                                             } @endphp
                                             ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                         </td>
-                                        <td>{{ $item->created_at }}</td>
                                         <td>{{ $item->product_name }}</td>
-                                        <td>{{ $item->order->name }}</td>
                                         <td>
                                             @if ($item->product)
                                                 {{ $item->product->brand ? $item->product->brand->brand_name : '' }}
                                             @endif
                                         </td>
+                                        <td>{{ $item->order->name }}</td>
                                         <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                                         <td class="text-right">
                                             {{ $item->quantity }}

@@ -85,13 +85,13 @@
                                                     <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.report.all_purchase_report.allPurchaseReportExcel') }}"
+                                                <a href="{{ route('admin.report.all_purchase_report.Excel') }}"
                                                     data-action="export_excel">
                                                     <i class="fa fa-file-excel-o"></i> Export to
                                                     Excel file </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.report.all_purchase_report.allPurchaseReportPdf') }}"
+                                                <a href="{{ route('admin.report.all_purchase_report.Pdf') }}"
                                                     data-action="export_pdf">
                                                     <i
                                                         class="fa fa-file-pdf-o
@@ -213,8 +213,8 @@
                             <tfoot>
                                 <tr>
                                     <th colspan="8">TOTAL</th>
-                                    <th class="text-right">{{ $return_quantity }}</th>
                                     <th class="text-right">{{ $quantity_received }}</th>
+                                    <th class="text-right">{{ $return_quantity }}</th>
                                     <th class="text-right">{{ $cost_price }}</th>
                                     <th class="text-right">{{ $purchase_cost }}</th>
                                     <th class="text-right">{{ $quantity }}</th>

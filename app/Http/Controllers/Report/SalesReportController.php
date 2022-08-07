@@ -77,27 +77,24 @@ class SalesReportController extends Controller
         //
     }
 
-    public function getProductReport()
+    public function getProductReport(Request $request)
     {
         $data = ProductOrderItem::with(['order', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
         }])->get();
+        $request->session()->put('get_sale_by_product',  $data);
         return view('admin.pages.reports.sales.search-by-product', compact('data'));
     }
-    public function getReportAllProductPdf()
+    public function getReportAllProductPdf(Request $request)
     {
-        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
-            $q->with('brand', 'productPrices', 'productColor');
-        }])->get();
+        $data = $request->session()->get('get_sale_by_product');
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.sales.getReportAllProductPdf', $data);
         return $pdf->download('Sales Report All Product.pdf');
     }
     public function getReportAllProductExcel(Request $request)
     {
-        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
-            $q->with('brand', 'productPrices', 'productColor');
-        }])->get();
+        $data = $request->session()->get('get_sale_by_product');
 
         $exl = Excel::download(new AllProductReportExport($data), 'Sale All Report.xlsx');
         ob_end_clean();
@@ -110,26 +107,22 @@ class SalesReportController extends Controller
             $data = ProductOrderItem::with(['order', 'product' => function ($q) {
                 $q->with('brand', 'productPrices', 'productColor');
             }])->where('product_id', $request->product_id)->get();
-
+            $request->session()->put('get_sale_by_single_product',  $data);
             $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id'))->render();
             return response()->json(['html' => $view]);
         }
     }
-    public function getReportByProductPdf(Request $request, $id)
+    public function getReportByProductPdf(Request $request)
     {
-        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
-            $q->with('brand', 'productPrices', 'productColor');
-        }])->where('product_id', $id)->get();
+        $data = $request->session()->get('get_sale_by_single_product');
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.sales.getReportByProductPdf', $data);
         return $pdf->download('Sales Report By Product.pdf');
     }
 
-    public function getReportByProductExcel(Request $request, $id)
+    public function getReportByProductExcel(Request $request)
     {
-        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
-            $q->with('brand', 'productPrices', 'productColor');
-        }])->where('product_id', $id)->get();
+        $data = $request->session()->get('get_sale_by_single_product');
 
         $exl = Excel::download(new SalesReportProductExport($data), 'Sales Report By Product.xlsx');
         ob_end_clean();

@@ -35,13 +35,13 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.purchase_report.purchaseExcel') }}" class="tip" title=""
+                        <a href="{{ route('admin.report.purchase_report.Excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.purchase_report.purchasePdf') }}" class="tip" title=""
+                        <a href="{{ route('admin.report.purchase_report.Pdf') }}" class="tip" title=""
                             data-original-title="Download as PDF">
                             <i class="icon fa fa-file-pdf-o"></i>
                         </a>
