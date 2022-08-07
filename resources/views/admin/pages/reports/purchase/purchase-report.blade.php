@@ -14,7 +14,7 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box purchase-table">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Purchase Report
             </h2>
@@ -35,17 +35,19 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as XLS">
+                        <a href="{{ route('admin.report.purchase_report.purchaseExcel') }}" class="tip" title=""
+                            data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="" class="tip" title="" data-original-title="Download as PDF">
+                        <a href="{{ route('admin.report.purchase_report.purchasePdf') }}" class="tip" title=""
+                            data-original-title="Download as PDF">
                             <i class="icon fa fa-file-pdf-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="#" id="image" class="tip" title="" data-original-title="Save as Image">
+                        <a href="" id="image" class="tip" title="" data-original-title="Save as Image">
                             <i class="icon fa fa-file-picture-o"></i>
                         </a>
                     </li>
@@ -233,7 +235,7 @@
         // $(document).ready(function() {
         //     $('#image').click(function(event) {
         //         event.preventDefault();
-        //         html2canvas($('.brand-table'), {
+        //         html2canvas($('.purchase-table'), {
         //             onrendered: function(canvas) {
         //                 openImg(canvas.toDataURL());
         //             }
@@ -242,12 +244,12 @@
         //     });
         // });
         $('#image').click(function() {
-            html2canvas($('.brand-table'), {
+            html2canvas($('.purchase-table'), {
                 onrendered: function(canvas) {
                     var a = document.createElement('a');
                     // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
                     a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
-                    a.download = 'brand-report.jpg';
+                    a.download = 'purchase-report.jpg';
                     a.click();
                 }
             });

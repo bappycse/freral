@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\PurchaseReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Purchase;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class PurchaseReportController extends Controller
 {
@@ -24,6 +27,22 @@ class PurchaseReportController extends Controller
 
         return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
     }
+    public function purchasePdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_data');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
+        return $pdf->download('Purchase Report.pdf');
+        // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+    }
+    public function purchaseExcel(Request $request)
+    {
+        $data = $request->session()->get('purchase_data');
+        $exl = Excel::download(new PurchaseReportExport($data), 'Purchase Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
     public function getPurchaseReportByItem()
     {
         return view('admin.pages.reports.purchase.purchase-report-by-item');
