@@ -35,7 +35,8 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.purchase_item_report.Excel') }}" class="tip" title="" data-original-title="Download as XLS">
+                        <a href="{{ route('admin.report.purchase_item_report.Excel') }}" class="tip" title=""
+                            data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
@@ -131,14 +132,16 @@
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
 
-                                        <td class="text-center">{{ $item->purchase->purchase_date }}</td>
+                                        <td class="text-center">{{ $item->purchase ? $item->purchase->purchase_date : '' }}</td>
                                         <td class="text-center">
-                                            @php
-                                                $extrastr = $item->purchase->id;
-                                                if (strlen($item->purchase->id) < 6) {
-                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
-                                            } @endphp
-                                            PRS-{{ date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                            @if ($item->purchase)
+                                                @php
+                                                    $extrastr = $item->purchase->id;
+                                                    if (strlen($item->purchase->id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                } @endphp
+                                                PRS-{{ date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                            @endif
                                         </td>
                                         <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong> - ' . $item->product->name : '' !!}</td>
                                         <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
