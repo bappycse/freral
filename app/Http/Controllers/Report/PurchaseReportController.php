@@ -16,7 +16,8 @@ class PurchaseReportController extends Controller
             ->withPurchaseFilters(
                 $request->start_date,
                 $request->end_date,
-                $request->warehouse_id
+                $request->warehouse_id,
+                $request->status
             )
             ->get();
         $request->session()->put('purchase_data',  $data);

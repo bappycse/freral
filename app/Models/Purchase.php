@@ -15,7 +15,7 @@ class Purchase extends Model
     use HasFactory;
     protected $guarded = [];
 
-    
+
     public function purchase_items(): HasMany
     {
         return $this->hasMany(PurchaseItem::class);
@@ -82,7 +82,7 @@ class Purchase extends Model
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->where("id", $keyword);
             });
-        }else{
+        } else {
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->orWhere("purchase_date", 'LIKE', "%$keyword%");
                 $query->orWhere("reference_no", 'LIKE', "%$keyword%");
@@ -92,9 +92,8 @@ class Purchase extends Model
                 $query->where("supplier_id", 'LIKE', "%$supplier_id%");
             });
         }
-        
     }
-    public function scopeWithPurchaseFilters($query, $start_date, $end_date, $warehouse_id)
+    public function scopeWithPurchaseFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {
         // \Log::info($price);
 
@@ -109,7 +108,10 @@ class Purchase extends Model
             ->when($warehouse_id, function ($query) use ($warehouse_id) {
 
                 $query->where('warehouse_id', $warehouse_id);
+            })
+            ->when($status, function ($query) use ($status) {
+
+                $query->where('status', $status);
             });
     }
-
 }

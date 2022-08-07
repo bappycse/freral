@@ -138,7 +138,7 @@
             @endhasanyrole
             @hasanyrole('SuperAdmin')
                 <li class="mm_purchases">
-                    <a class="dropmenu" href="#"> <i class="fa fa-registered"></i> <span class="text">
+                    <a class="dropmenu" href="#"> <i class="fa fa-star-o"></i> <span class="text">
                             Transfer </span> <span class="chevron closed"></span> </a>
                     <ul style="{{ request()->is('admin/transfer*') ? 'display: block' : 'display: none' }}">
                         <li id="purchases_index" class="{{ request()->is('admin/transfer') ? 'active' : '' }}">
@@ -310,21 +310,21 @@
             @else
             @endhasanyrole
 
-            @hasanyrole('SuperAdmin')
+            {{-- @hasanyrole('SuperAdmin')
                 <li class="mm_notifications {{ request()->is('admin/notifications') ? 'active' : '' }}">
                     <a class="submenu" href="{{ route('admin.notifications.index') }}"> <i
                             class="fa fa-info-circle"></i><span class="text"> Notifications</span> </a>
                 </li>
             @else
-            @endhasanyrole
+            @endhasanyrole --}}
 
-            @hasanyrole('SuperAdmin')
+            {{-- @hasanyrole('SuperAdmin')
                 <li class="mm_calendar">
                     <a class="submenu" href="#"> <i class="fa fa-calendar"></i><span class="text">
                             Calendar</span> </a>
                 </li>
             @else
-            @endhasanyrole
+            @endhasanyrole --}}
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_system_settings mm_pos">
@@ -357,7 +357,7 @@
                             <a href="#"> <i class="fa fa-plus-circle"></i><span class="text"> Add Printer</span>
                             </a>
                         </li> --}}
-                        <li id="system_settings_change_logo"
+                        {{-- <li id="system_settings_change_logo"
                             class="{{ request()->is('admin/settings/logo') ? 'active' : '' }}">
                             <a href="{{ route('admin.logo.index') }}"> <i class="fa fa-upload"></i><span
                                     class="text"> Change Logo</span> </a>
@@ -371,7 +371,7 @@
                             class="{{ request()->is('admin/settings/customer_groups') ? 'active' : '' }}">
                             <a href="{{ route('admin.customer_groups.index') }}"> <i class="fa fa-chain"></i><span
                                     class="text"> Customer Groups</span> </a>
-                        </li>
+                        </li> --}}
                         {{-- <li id="system_settings_price_groups">
                             <a href="#"> <i class="fa fa-dollar"></i><span class="text"> Price Groups</span>
                             </a>

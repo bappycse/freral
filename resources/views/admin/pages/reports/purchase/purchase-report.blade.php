@@ -65,6 +65,17 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+                                        <select name="warehouse_id" id="warehouse_id" class="form-control">
+                                            <option value="">All</option>
+                                            @foreach ($warehouse as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
                                         <label for="start_date">Start Date</label>
                                         <input type="date" name="start_date"value="" class="form-control"
                                             id="start_date">
@@ -79,26 +90,18 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="purchase_status">Purchase Type</label>
+                                        <label data-error="wrong" data-success="right" for="purchase_status">Purchase
+                                            Type</label>
                                         <select name="status" id="purchase_status" class="form-control">
                                             <option value="">All</option>
-                                            <option value="1">Recived</option>
+                                            <option value="3">Recived</option>
                                             <option value="2">Partial</option>
+                                            <option value="1">Pending</option>
                                             <option value="0">Return</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
-                                        <select name="warehouse_id" id="warehouse_id" class="form-control">
-                                            <option value="">All</option>
-                                            @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
@@ -132,54 +135,55 @@
                                 @endphp
                                 @forelse ($data as $item)
                                     <tr>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @php
-                                            $extrastr = $item->id;
-                                            if (strlen($item->id) < 6) {
-                                                $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
-                                        } @endphp
-                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}</td>
-                                    <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->user ? ucfirst($item->user->name) : '' }}
-                                    </td>
-                                    <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                                        data-target="#modalDetails">
-                                        {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
-                                    </td>
-                                    <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @if ($item->payment_status == 2)
-                                            <span class="label label-warning">{{ 'Partial' }}</span>
-                                        @elseif($item->payment_status == 0)
-                                            <span class="label label-danger">{{ 'Due' }}</span>
-                                        @elseif($item->payment_status == 1)
-                                            <span class="label label-success">{{ 'Paid' }}</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ $item->total_qty }}
-                                        @php
-                                            $quantity += $item->total_qty;
-                                        @endphp
-                                    </td>
-                                    
-                                    <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        {{ number_format($item->total_amount, 2) }}
-                                        @php
-                                            $total_amount += $item->total_amount;
-                                        @endphp
-                                    </td>
-                                </tr>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @php
+                                                $extrastr = $item->id;
+                                                if (strlen($item->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                            } @endphp
+                                            PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}
+                                        </td>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
+                                        </td>
+                                        <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
+                                        </td>
+                                        <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @if ($item->payment_status == 2)
+                                                <span class="label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span class="label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->total_qty }}
+                                            @php
+                                                $quantity += $item->total_qty;
+                                            @endphp
+                                        </td>
+
+                                        <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->total_amount, 2) }}
+                                            @php
+                                                $total_amount += $item->total_amount;
+                                            @endphp
+                                        </td>
+                                    </tr>
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
