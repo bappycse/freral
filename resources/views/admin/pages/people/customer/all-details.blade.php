@@ -258,7 +258,7 @@
                                                         <td class="text-center" class="text-center"
                                                             onClick="saleDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">
-                                                            {{ $item->warehouse->name }}</td>
+                                                            {{ ucfirst($item->warehouse->name) }}</td>
                                                         <td class="text-right" class="text-center"
                                                             onClick="saleDetails({{ $item->id }})"
                                                             data-toggle="modal" data-target="#modalDetails">
@@ -483,7 +483,7 @@
                                                             @endphp
                                                             {{ $ordId }}
                                                         </td>
-                                                        <td class="text-center">{{ $item->warehouse->name }}</td>
+                                                        <td class="text-center">{{ ucfirst($item->warehouse->name) }}</td>
                                                         <td>{!! $item->return_note !!}</td>
                                                         <td>{!! $item->reson_for_cancellation !!}</td>
                                                         <td class="text-right">

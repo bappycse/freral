@@ -253,7 +253,7 @@
                                                             </td>
                                                             <td onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->user ? $item->user->name : '' }}</td>
+                                                                {{ $item->user ? ucfirst($item->user->name) : '' }}</td>
                                                             <td class="text-right"
                                                                 onClick="productDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
@@ -465,7 +465,7 @@
                                                         <td class="text-center">
                                                             {{ $item->purchase_return_date }}</td>
                                                         <td>
-                                                            {{ $item->warehouse->name }}</td>
+                                                            {{ ucfirst($item->warehouse->name) }}</td>
                                                         <td>
                                                             {{ $item->reson_for_cancellation }}</td>
                                                         <td>
