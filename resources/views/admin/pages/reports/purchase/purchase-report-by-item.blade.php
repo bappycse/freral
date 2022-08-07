@@ -61,8 +61,19 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.purchase_report') }}" method="GET">
+                        <form action="{{ route('admin.report.purchase_report_by_item') }}" method="GET">
                             <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+                                        <select name="warehouse_id" id="warehouse_id" class="form-control">
+                                            <option value="">All</option>
+                                            @foreach ($warehouse as $item)
+                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
@@ -77,17 +88,7 @@
                                             class="form-control" id="end_date">
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
-                                        <select name="warehouse_id" id="warehouse_id" class="form-control">
-                                            <option value="">All</option>
-                                            @foreach ($warehouse as $item)
-                                                <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
@@ -104,63 +105,83 @@
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th>Purchase ID</th>
                                     <th>Date</th>
+                                    <th>Purchase ID</th>
+                                    <th>Product</th>
+                                    <th>Brand</th>
+                                    <th>Supplier</th>
                                     <th>Warehouse</th>
-                                    <th>Purchased By</th>
-                                    <th>Purchased To</th>
-                                    <th>Payment Type</th>
+                                    <th>Type</th>
                                     <th>Quantity</th>
+                                    <th>Return Qty</th>
+                                    <th>Recived Qty</th>
+                                    <th>Purchase Cost</th>
                                     <th>Total</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @php
+                                    $quantity_received = 0;
+                                    $return_quantity = 0;
                                     $quantity = 0;
-                                    $total_amount = 0;
+                                    $total_cost = 0;
                                 @endphp
                                 @forelse ($data as $item)
-                                    {{-- <tr>
+                                    <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
+
+                                        <td class="text-center">{{ $item->purchase->purchase_date }}</td>
                                         <td class="text-center">
                                             @php
-                                                $extrastr = $item->id;
-                                                if (strlen($item->id) < 6) {
-                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                $extrastr = $item->purchase->id;
+                                                if (strlen($item->purchase->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
                                             } @endphp
-                                            PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                            PRS-{{ date('Ymd', strtotime($item->purchase->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
                                         </td>
-                                        <td class="text-center">{{ $item->purchase_date }}</td>
+                                        <td>{!! $item->product ? '<strong>'.$item->product->sku. '</strong> - '.$item->product->name : '' !!}</td>
+                                        <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
+                                        <td>{{ $item->supplier ? ucfirst($item->supplier->name) : '' }}</td>
                                         <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                                        <td>
-                                            {{ $item->user ? ucfirst($item->user->name) : '' }}
-                                        </td>
-                                        <td>
-                                            {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
-                                        </td>
                                         <td class="text-center">
-                                            @if ($item->payment_status == 2)
+                                            @if ($item->status == 0)
+                                                <span class="label label-danger">{{ 'Return' }}</span>
+                                            @elseif($item->status == 1)
+                                                <span class="label label-success">{{ 'Pending' }}</span>
+                                            @elseif($item->status == 2)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
-                                            @elseif($item->payment_status == 0)
-                                                <span class="label label-danger">{{ 'Due' }}</span>
-                                            @elseif($item->payment_status == 1)
-                                                <span class="label label-success">{{ 'Paid' }}</span>
+                                            @elseif($item->status == 3)
+                                                <span class="label label-success">{{ 'Recived' }}</span>
                                             @endif
                                         </td>
                                         <td class="text-right">
-                                            {{ $item->total_qty }}
+                                            {{ $item->quantity_received }}
                                             @php
-                                                $quantity += $item->total_qty;
+                                                $quantity_received += $item->quantity_received;
                                             @endphp
                                         </td>
-
                                         <td class="text-right">
-                                            {{ number_format($item->total_amount, 2) }}
+                                            {{ $item->return_quantity }}
                                             @php
-                                                $total_amount += $item->total_amount;
+                                                $return_quantity += $item->return_quantity;
                                             @endphp
                                         </td>
-                                    </tr> --}}
+                                        <td class="text-right">
+                                            {{ $item->quantity }}
+                                            @php
+                                                $quantity += $item->quantity;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right">
+                                            {{$item->purchase_cost}}
+                                        </td>
+                                        <td class="text-right">
+                                            {{ number_format($item->total_cost, 2) }}
+                                            @php
+                                                $total_cost += $item->total_cost;
+                                            @endphp
+                                        </td>
+                                    </tr>
                                 @empty
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
@@ -169,9 +190,12 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7">TOTAL</th>
+                                    <th colspan="8">TOTAL</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
                                     <th class="text-right">{{ $quantity }}</th>
-                                    <th class="text-right">{{ number_format($total_amount, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_cost, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
@@ -180,7 +204,6 @@
             </div>
         </div>
     </div>
-   
 @endsection
 @push('scripts')
     <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
@@ -227,5 +250,4 @@
 
         });
     </script>
-   
 @endpush
