@@ -81,7 +81,6 @@
                 <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
                 <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
                 <td>
                     {{ $item->user ? ucfirst($item->user->name) : '' }}
                 </td>
