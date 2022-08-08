@@ -115,4 +115,14 @@ class BlogController extends Controller
         Blog::destroy($id);
         return redirect()->back()->with('error', 'Blog Deleted successfully!');
     }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' =>'required'
+        ]);
+        Blog::findOrFail($request->blog_id)->update(array('status' =>$request->status));
+        return redirect()->back()
+            ->with('info', 'BLog Status change successfully');
+    }
 }
