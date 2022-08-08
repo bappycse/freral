@@ -111,7 +111,7 @@
             @endhasanyrole
             @hasanyrole('SuperAdmin')
                 <li class="mm_purchases">
-                    <a class="dropmenu" href="#"> <i class="fa fa-registered"></i> <span class="text">
+                    <a class="dropmenu" href="#"> <i class="fa fa-retweet"></i> <span class="text">
                             Purchases Return </span> <span class="chevron closed"></span> </a>
                     <ul style="{{ request()->is('admin/purchase-return*') ? 'display: block' : 'display: none' }}">
                         <li id="purchases_index" class="{{ request()->is('admin/purchase-return') ? 'active' : '' }}">
@@ -702,8 +702,7 @@
 
             @hasanyrole('SuperAdmin')
                 <li class="mm_shop_settings mm_api_settings">
-                    <a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text">
-                            Front End </span> <span class="chevron closed"></span> </a>
+                    <a class="dropmenu" href="#"> <i class="fa fa-shopping-cart"></i><span class="text">Front End </span> <span class="chevron closed"></span> </a>
                     <ul style="{{ request()->is('admin/frontend*') ? 'display: block' : 'display: none' }}">
                         {{-- <li id="shop_settings_index">
                             <a href=""> <i class="fa fa-cog"></i><span class="text"> Shop Settings</span>
@@ -716,12 +715,8 @@
                         </li> --}}
                         <li id="shop_settings_slider"
                             class="{{ request()->is('admin/frontend/sliders') ? 'active' : '' }}">
-                            <a href="{{ route('admin.sliders.index') }}"> <i class="fa fa-file"></i><span
+                            <a href="{{ route('admin.sliders.index') }}"> <i class="fa fa-sliders"></i><span
                                     class="text"> Slider Settings</span> </a>
-                        </li>
-                        <li id="shop_settings_slider">
-                            <a href="#" data-toggle="modal" data-target="#"> <i class="fa fa-file"></i><span
-                                    class="text"> Add Slider</span> </a>
                         </li>
                         <li id="shop_settings_slider"
                             class="{{ request()->is('admin/frontend/blogs') ? 'active' : '' }}">
