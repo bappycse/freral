@@ -8,6 +8,7 @@ use App\Exports\SupplierReturnReportExport;
 use App\Models\Purchase;
 use App\Models\PurchaseReturn;
 use App\Models\PurchaseReturnItem;
+use App\Models\Quotation;
 use Illuminate\Http\Request;
 use App\Models\Supplier;
 use App\Models\SupplierPayment;
@@ -142,6 +143,7 @@ class SupplierController extends Controller
         $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $id)->sum('amount');
 
         $data['total_purchase'] = Purchase::where('supplier_id', $id)->count('supplier_id');
+        $data['total_quotations'] = Quotation::where('supplier_id', $id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $id)->count('supplier_id');
 
         $data['purchase'] = Purchase::where('supplier_id', $id)
@@ -178,6 +180,7 @@ class SupplierController extends Controller
         $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $request->supplier_id)->sum('amount');
 
         $data['total_purchase'] = Purchase::where('supplier_id', $request->supplier_id)->count('supplier_id');
+        $data['total_quotations'] = Quotation::where('supplier_id', $request->supplier_id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
 
 
@@ -222,6 +225,7 @@ class SupplierController extends Controller
         $data['total_payment_amount'] = SupplierPayment::where('supplier_id', $request->supplier_id)->sum('amount');
 
         $data['total_purchase'] = Purchase::where('supplier_id', $request->supplier_id)->count('supplier_id');
+        $data['total_quotations'] = Quotation::where('supplier_id', $request->supplier_id)->count('supplier_id');
         $data['total_return'] = PurchaseReturn::where('supplier_id', $request->supplier_id)->count('supplier_id');
 
         $data['purchase'] = Purchase::where('supplier_id', $request->supplier_id)
