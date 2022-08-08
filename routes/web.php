@@ -202,8 +202,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'frontend'], function () {
 
         Route::resource('sliders', SliderController::class);
+        Route::post('/slider-status', [SliderController::class, 'activeInactive'])
+        ->name('slider.status');
         Route::resource('blogs', BlogController::class);
+        Route::post('/blog-status', [BlogController::class, 'activeInactive'])
+        ->name('blog.status');
         Route::resource('eutube', EuTubeController::class);
+        Route::post('/eutube-status', [EuTubeController::class, 'activeInactive'])
+        ->name('eutube.status');
         Route::resource('social_events', SocialEventController::class);
     });
 

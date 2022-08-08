@@ -114,7 +114,9 @@ class UserController extends Controller
     }
     public function activeInactive(Request $request)
     {
-        // return $request->all();
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
         User::findOrFail($request->user_id)->update(array('status' =>$request->status));
         return redirect()->back()
             ->with('info', 'User Status change successfully');
