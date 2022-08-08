@@ -42,14 +42,14 @@ class SalesReportController extends Controller
     {
         $data = $request->session()->get('sale_data');
         view()->share('data', $data);
-        $pdf = PDF::loadView('admin.pages.reports.sales.salesPdf', $data);
+        $pdf = PDF::loadView('admin.pages.reports.sales.sales-pdf', $data);
         return $pdf->download('All Sale Report.pdf');
         // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
     public function salesExcel(Request $request)
     {
         $data = $request->session()->get('sale_data');
-        $exl = Excel::download(new AllSalesReportExport($data), 'All Sale Report.xlsx');
+        $exl = Excel::download(new SalesExport($data), 'Sales Report.xlsx');
         ob_end_clean();
         return $exl;
     }
@@ -114,28 +114,10 @@ class SalesReportController extends Controller
             $request->start_date,
             $request->end_date,
             $request->warehouse_id,
-            $request->order_status,
+            $request->status,
         )->get();
         $request->session()->put('sales_item_data', $data);
         return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data'));
-    }
-
-
-    public function allItemExcel(Request $request)
-    {
-        $data = $request->session()->get('sales_item_data');
-
-        $exl = Excel::download(new AllItemExport($data), 'Sales All Item Report.xlsx');
-        ob_end_clean();
-        return $exl;
-    }
-
-    public function allItemPdf(Request $request)
-    {
-        $data = $request->session()->get('sales_item_data');
-        view()->share('data', $data);
-        $pdf = PDF::loadView('admin.pages.reports.sales.all-item-pdf', $data);
-        return $pdf->download('Sales All Item Report.pdf');
     }
 
     public function itemExcel(Request $request)

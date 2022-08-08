@@ -5,15 +5,15 @@
     <thead>
         <tr>
             <th>SL</th>
-            <th>Order Item</th>
             <th>Date</th>
+            <th>Order ID</th>
             <th>Product Name</th>
-            <th>Brand</th>
+            <th>Customer</th>
             <th>Warehouse</th>
-            <th>Quantity</th>
+            <th>Status</th>
             <th>Unit Price</th>
-            <th>Discount</th>
-            <th>Tax</th>
+            <th>Sale Price</th>
+            <th>Quantity</th>
             <th>Total</th>
         </tr>
     </thead>
@@ -21,13 +21,13 @@
         @php
             $quantity = null;
             $unit_price = null;
-            $total_discount = null;
-            $tax = null;
+            $sale_price = null;
             $total_amount = null;
         @endphp
         @forelse ($data as $item)
             <tr>
                 <td>{{ $loop->iteration }}</td>
+                <td>{{ $item->created_at }}</td>
                 <td>
                     @php
                         $extrastr = $item->order->id;
@@ -36,20 +36,32 @@
                     } @endphp
                     ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                 </td>
-                <td>{{ $item->created_at }}</td>
                 <td>{{ $item->product_name }}</td>
-                <td>
-                    @if ($item->product)
-                        {{ $item->product->brand ? $item->product->brand->brand_name : '' }}
-                    @endif
-                </td>
+                <td>{{ $item->order->name }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                
-                <td class="text-right">
-                    {{ $item->quantity }}
-                    @php
-                        $quantity += $item->quantity;
-                    @endphp
+
+                <td class="text-center">
+                    @if ($item->status == 0)
+                        <span>{{ 'Returned' }}</span>
+                    @elseif ($item->status == 2)
+                        <span>{{ 'Partial-Returned' }}</span>
+                    @else
+                        @if ($item->order->order_status == 0)
+                            <span>{{ 'Canceled' }}</span>
+                        @elseif ($item->order->order_status == 1)
+                            <span>{{ 'Pending' }}</span>
+                        @elseif ($item->order->order_status == 2)
+                            <span>{{ 'Confirm' }}</span>
+                        @elseif ($item->order->order_status == 3)
+                            <span>{{ 'Hold' }}</span>
+                        @elseif ($item->order->order_status == 4)
+                            <span>{{ 'Shipped' }}</span>
+                        @elseif ($item->order->order_status == 5)
+                            <span>{{ 'Delivered' }}</span>
+                        @elseif ($item->order->order_status == 6)
+                            <span>{{ 'Partial-Delivered' }}</span>
+                        @endif
+                    @endif
                 </td>
                 <td class="text-right">
                     {{ $item->unit_price }}
@@ -58,15 +70,15 @@
                     @endphp
                 </td>
                 <td class="text-right">
-                    {{ $item->unit_price }}
+                    {{ $item->price }}
                     @php
-                        $total_discount += $item->unit_price;
+                        $sale_price += $item->price;
                     @endphp
                 </td>
                 <td class="text-right">
-                    {{ $item->taxes_value }}
+                    {{ $item->quantity }}
                     @php
-                        $tax += $item->taxes_value;
+                        $quantity += $item->quantity;
                     @endphp
                 </td>
                 <td class="text-right">
@@ -84,11 +96,8 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="6">TOTAL</th>
+            <th colspan="9">TOTAL</th>
             <th class="text-right">{{ $quantity }}</th>
-            <th class="text-right">{{ number_format($unit_price, 2) }}</th>
-            <th class="text-right">{{ number_format($total_discount, 2) }}</th>
-            <th class="text-right">{{ number_format($tax, 2) }}</th>
             <th class="text-right">{{ number_format($total_amount, 2) }}</th>
         </tr>
     </tfoot>
