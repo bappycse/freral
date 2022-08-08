@@ -328,7 +328,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid"
+                                        <input type="text" name="paid" id="paid" readonly
                                             value="{{ $product_details->paid }}" class="form-control"
                                             onKeyup="paidAmount()">
 
