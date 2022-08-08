@@ -4,6 +4,7 @@
         <tr>
             <th>SL</th>
             <th>Purchase ID</th>
+            <th>SKU</th>
             <th>Product</th>
             <th>Date</th>
             <th>Warehouse</th>
@@ -40,7 +41,8 @@
                         PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
                     @endif
                 </td>
-                <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
+                <td>{{ $item->product ? $item->product->sku : '' }}</td>
+                <td>{{ $item->product ? ucfirst($item->product->name) : '' }}</td>
                 <td>{{ $item->purchase_date ? $item->purchase_date : '' }}</td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                 <td>
@@ -104,7 +106,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="8">TOTAL</th>
+            <th colspan="9">TOTAL</th>
             <th class="text-right">{{ $quantity_received }}</th>
             <th class="text-right">{{ $return_quantity }}</th>
             <th class="text-right">{{ $cost_price }}</th>
