@@ -24,7 +24,7 @@ class SalesReportController extends Controller
     {
         //
     }
-    public function create(Request $request)
+    public function saleReport(Request $request)
     {
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
@@ -36,7 +36,7 @@ class SalesReportController extends Controller
             )
             ->get();
         $request->session()->put('sale_data',  $data);
-        return view('admin.pages.reports.sales.create', compact('warehouse', 'data'));
+        return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
     }
     public function salesPdf(Request $request)
     {
@@ -52,29 +52,6 @@ class SalesReportController extends Controller
         $exl = Excel::download(new AllSalesReportExport($data), 'All Sale Report.xlsx');
         ob_end_clean();
         return $exl;
-    }
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show($id)
-    {
-        //
-    }
-
-    public function edit($id)
-    {
-        //
-    }
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
     }
 
     public function getProductReport(Request $request)

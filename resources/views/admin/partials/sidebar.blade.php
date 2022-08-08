@@ -584,10 +584,10 @@
                                 <span class="text">Sales Reports </span> <span class="chevron closed"></span>
                             </a>
                             <ul
-                                style="{{ request()->is('admin/report/sales-report/create') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'display: block' : 'display: none' }}">
+                                style="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'display: block' : 'display: none' }}">
 
-                                <li class="{{ request()->is('admin/report/sales-report/create') ? 'active' : '' }}">
-                                    <a class="submenu" href="{{ route('admin.sales-report.create') }}"> <i
+                                <li class="{{ request()->is('admin/report/sales-report') ? 'active' : '' }}">
+                                    <a class="submenu" href="{{ route('admin.report.sale_report') }}"> <i
                                             class="fa fa-heart"></i> <span class="text">Report By Sale</span>
                                     </a>
                                 </li>

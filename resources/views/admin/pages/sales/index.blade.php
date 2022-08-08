@@ -215,21 +215,21 @@
                                                     </select>
                                                 </form>
                                                 @if ($item->order_status == 0)
-                                                    <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                                                    <span class="label label-danger">{{ 'Canceled' }}</span>
                                                 @elseif ($item->order_status == 1)
-                                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                                    <span class="label label-info">{{ 'Pending' }}</span>
                                                 @elseif ($item->order_status == 2)
-                                                    <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                                                    <span class="label label-info">{{ 'Confirm' }}</span>
                                                 @elseif ($item->order_status == 3)
-                                                    <span class="row_status label label-info">{{ 'Hold' }}</span>
+                                                    <span class="label label-info">{{ 'Hold' }}</span>
                                                 @elseif ($item->order_status == 4)
-                                                    <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                                                    <span class="label label-info">{{ 'Shipped' }}</span>
                                                 @elseif ($item->order_status == 5)
                                                     <span
-                                                        class="row_status label label-success">{{ 'Delivered' }}</span>
+                                                        class="label label-success">{{ 'Delivered' }}</span>
                                                 @elseif ($item->order_status == 6)
                                                     <span
-                                                        class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                        class="label label-warning">{{ 'Partial-Delivered' }}</span>
                                                 @endif
 
                                             </div>
