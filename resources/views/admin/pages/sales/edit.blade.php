@@ -80,10 +80,10 @@
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
                                                         <input name="customer_id" id="customer_id" type="hidden"
-                                                            class="form-control"
-                                                            value="{{ $product_orders->customer_id }}">
+                                                            class="form-control" value="{{ $product_orders->customer_id }}">
                                                         <input type="text" name="customer_name" class="form-control"
-                                                            value="{{ $product_orders->customer ? $product_orders->customer->name : $product_orders->name}}" readonly>
+                                                            value="{{ $product_orders->customer ? $product_orders->customer->name : $product_orders->name }}"
+                                                            readonly>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEditForm"
@@ -360,7 +360,7 @@
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
                                         <input type="text" name="paid" value="{{ $product_orders->paid }}"
-                                            class="form-control" id="paid" onKeyup="paidAmount()">
+                                            class="form-control" id="paid" onKeyup="paidAmount()" readonly>
                                     </div>
                                 </div>
                                 <div class="col-md-4">

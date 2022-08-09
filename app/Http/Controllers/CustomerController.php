@@ -13,6 +13,7 @@ use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
 use App\Models\ProductReturn;
+use App\Models\Quotation;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -188,6 +189,7 @@ class CustomerController extends Controller
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $id)->sum('amount');
 
         $data['total_sales'] = ProductOrder::where('customer_id', $id)->count('customer_id');
+        $data['total_quotations'] = Quotation::where('customer_id', $id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
@@ -224,6 +226,7 @@ class CustomerController extends Controller
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
 
         $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['total_quotations'] = Quotation::where('customer_id', $request->customer_id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 
@@ -267,6 +270,7 @@ class CustomerController extends Controller
         $data['total_payment_amount'] = CustomerPayment::where('customer_id', $request->customer_id)->sum('amount');
 
         $data['total_sales'] = ProductOrder::where('customer_id', $request->customer_id)->count('customer_id');
+        $data['total_quotations'] = Quotation::where('customer_id', $request->customer_id)->count('customer_id');
         $data['total_return'] = ProductReturn::where('customer_id', $request->customer_id)->count('customer_id');
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
 

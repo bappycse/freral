@@ -1113,7 +1113,7 @@
                                                 aria-describedby="SlRData_info">
                                                 <thead>
                                                     <tr role="row">
-                                                        <th>SL</th>
+                                                        <th> SL</th>
                                                         <th> Date </th>
                                                         <th> Reference No </th>
                                                         <th> Biller </th>
@@ -1122,7 +1122,7 @@
                                                         <th> Quantity </th>
                                                         <th> Price </th>
                                                         <th> Grand Total </th>
-                                                        <th>Payment Status</th>
+                                                        <th> Status</th>
                                                     </tr>
                                                 </thead>
 
@@ -1169,14 +1169,18 @@
                                                                     {{ $item->order->grand_total }}</div>
                                                             </td>
                                                             <td>
-                                                                @if ($item->order->payment_status == 1)
+                                                                @if ($item->status == 0)
                                                                     <div class="text-center"><span
-                                                                            class="row_status label label-danger">Due</span>
+                                                                            class=" label label-danger">Returned</span>
                                                                     </div>
-                                                                @elseif($item->order->payment_status == 2)
+                                                                @elseif($item->status == 2)
                                                                     <div class="text-center"><span
-                                                                            class="row_status label label-success">Paid</span>
+                                                                            class=" label label-warning">Partial-Returned</span>
                                                                     </div>
+                                                                @else
+                                                                <div class="text-center"><span
+                                                                    class=" label label-success">In Order</span>
+                                                            </div>
                                                                 @endif
                                                             </td>
                                                         </tr>
@@ -1703,7 +1707,8 @@
                                                                 onClick="quotationDetails({{ $item->quotation->id }})"
                                                                 data-toggle="modal"
                                                                 data-target="#quatationModalDetails">
-                                                                {{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}</td>
+                                                                {{ ucfirst($item->quotation->customer ? $item->quotation->customer->name : '') }}
+                                                            </td>
                                                             <td class="text-center"
                                                                 onClick="quotationDetails({{ $item->quotation->id }})"
                                                                 data-toggle="modal"

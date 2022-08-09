@@ -124,7 +124,8 @@
                                             <th>Supplier</th>
                                             <th>Warehouse</th>
                                             <th>Purchase note</th>
-                                            <th>Total</th>
+                                            <th>Total Qty</th>
+                                            <th>Total Amount</th>
                                             <th style="width: 62px; text-align: center;" class="sorting_disabled">Actions
                                             </th>
                                         </tr>
@@ -133,7 +134,7 @@
 
                                         @foreach ($returns_purchases as $return)
                                             <tr>
-                                                <td>
+                                                <td class="text-center">
                                                     {{-- @php
                                                         $i = $returns_purchases->perPage() * ($returns_purchases->currentPage() - 1);
                                                     @endphp --}}
@@ -141,10 +142,10 @@
                                                     {{-- {{ $loop->iteration + $i }} --}}
                                                     {{ $loop->iteration }}
                                                 </td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
                                                     data-target="#modalDetails">
                                                     {{ $return->purchase_return_date }}</td>
-                                                <td onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
                                                     data-target="#modalDetails">
                                                     @if ($return->purchase_id)
                                                         @php
@@ -166,7 +167,7 @@
                                                     onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
                                                     data-target="#modalDetails">
                                                     {{ $return->supplier->name }}</td>
-                                                <td class=""
+                                                <td class="text-center"
                                                     onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     {{ ucfirst($return->warehouse->name) }}</td>
@@ -174,6 +175,9 @@
                                                     onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
+                                                </td>
+                                                <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
+                                                    data-target="#modalDetails"><strong>{{ $return->total_qty }}</strong>
                                                 </td>
                                                 <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
                                                     data-target="#modalDetails"><strong>{{ $return->total_amount }}</strong>

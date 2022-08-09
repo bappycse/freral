@@ -299,8 +299,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control" required>
+                                        <select name="payment_status" id="payment_status" class="form-control" required>
                                             @if ($product_details->payment_status == 0)
                                                 <option value="0">Due</option>
                                             @endif
@@ -328,25 +327,24 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid"
-                                            value="{{ $product_details->paid }}" class="form-control"
-                                            onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid" class="form-control"
+                                            value="{{ $product_details->paid }}" onKeyup="paidAmount()" readonly>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" readonly name="due" id="due"
-                                            value="{{ $product_details->due }}" class="form-control">
+                                        <input type="text" name="due" id="due" class="form-control"
+                                            value="{{ $product_details->due }}" readonly>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due_date">Due Date</label>
-                                        <input type="date" name="due_date" id="due_date"
-                                            value="{{ $product_details->purchase_date }}" class="form-control">
+                                        <input type="date" name="due_date" id="due_date" class="form-control"
+                                            value="{{ $product_details->purchase_date }}">
 
                                     </div>
                                 </div>

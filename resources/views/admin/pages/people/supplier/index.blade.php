@@ -97,7 +97,7 @@
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
                                                         <a href="{{ route('admin.supplier.details', $supplier->id) }}">
-                                                            <i class="fa fa-file"></i>Supplier Details
+                                                            <i class="fa fa-file-text-o"></i>Supplier Details
                                                         </a>
                                                     </li>
 

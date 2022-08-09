@@ -70,7 +70,7 @@
                 <td colspan="2" style="text-align:right; font-weight:bold;">Total: </td>
                 <td></td>
                 <td></td>
-                <td style="text-align:center; font-weight:bold;">{{ $totalItemQuantity }}</td>
+                <td style="text-align:right; font-weight:bold;">{{ $totalItemQuantity }}</td>
                 <td style="text-align:right; font-weight:bold;">{{ $purchase_return_details->total_amount }}</td>
             </tr>
         </tfoot>

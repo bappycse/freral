@@ -57,7 +57,7 @@
                                     <div class="small-box padding1010 blightBlue">
                                         <div class="inner clearfix">
                                             <a>
-                                                <h3>0</h3>
+                                                <h3>{{  $data['total_quotations'] }}</h3>
 
                                                 <p>Total Quotations</p>
                                             </a>
