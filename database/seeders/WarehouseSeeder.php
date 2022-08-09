@@ -15,7 +15,7 @@ class WarehouseSeeder extends Seeder
     public function run()
     {
         DB::table('warehouses')->insert([
-            'name' => 'eurasia',
+            'name' => 'Eurasia',
             'type' => 'retailer',
             'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,
@@ -24,7 +24,7 @@ class WarehouseSeeder extends Seeder
         ]);
 
         DB::table('warehouses')->insert([
-            'name' => 'azan',
+            'name' => 'Azan',
             'type' => 'wholesaler',
             'address' => 'Model Town, Kerarigong, Dhaka',
             'status' => 1,

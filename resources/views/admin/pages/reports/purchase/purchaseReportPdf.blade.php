@@ -23,10 +23,8 @@
         @endphp
         @forelse ($data as $item)
             <tr>
-                <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
-                <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">
+                <td class="text-center">{{ $loop->iteration }}</td>
+                <td class="text-center">
                     @php
                         $extrastr = $item->id;
                         if (strlen($item->id) < 6) {
@@ -34,38 +32,32 @@
                     } @endphp
                     PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
                 </td>
-                <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">{{ $item->purchase_date }}
+                <td class="text-center">{{ $item->purchase_date }}
                 </td>
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
-                <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                    data-target="#modalDetails">
+                <td>
                     {{ $item->user ? ucfirst($item->user->name) : '' }}
                 </td>
-                <td onClick="purchaseDetails({{ $item->id }})" data-toggle="modal"
-                    data-target="#modalDetails">
+                <td>
                     {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                 </td>
-                <td class="text-center" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">
+                <td>
                     @if ($item->payment_status == 2)
-                        <span class="label label-warning">{{ 'Partial' }}</span>
+                        <span>{{ 'Partial' }}</span>
                     @elseif($item->payment_status == 0)
-                        <span class="label label-danger">{{ 'Due' }}</span>
+                        <span>{{ 'Due' }}</span>
                     @elseif($item->payment_status == 1)
-                        <span class="label label-success">{{ 'Paid' }}</span>
+                        <span>{{ 'Paid' }}</span>
                     @endif
                 </td>
-                <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">
+                <td class="text-right">
                     {{ $item->total_qty }}
                     @php
                         $quantity += $item->total_qty;
                     @endphp
                 </td>
 
-                <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
-                    data-toggle="modal" data-target="#modalDetails">
+                <td class="text-right">
                     {{ number_format($item->total_amount, 2) }}
                     @php
                         $total_amount += $item->total_amount;

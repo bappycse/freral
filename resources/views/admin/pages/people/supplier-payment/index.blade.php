@@ -111,8 +111,8 @@
                                                         class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
-                                                        <a href="{{ route('admin.supplier.details', $item->id) }}">
-                                                            <i class="fa fa-file"></i>Supplier Details
+                                                        <a href="{{ route('admin.supplier.details', $item->supplier_id) }}">
+                                                            <i class="fa fa-file-text-o"></i>Supplier Details
                                                         </a>
                                                     </li>
                                                     @if (!$item->purchase_id)

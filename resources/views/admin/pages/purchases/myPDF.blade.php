@@ -17,29 +17,25 @@
                             {{ $purchase_details->purchase_date }}</p>
                         <p>Purchase Status:
                             @if ($purchase_details->status == 0)
-                            <span class="">{{ 'Returned' }}</span>
-                        @elseif($purchase_details->status == 1)
-                            <span class="">{{ 'Pending' }}</span>
-                        @elseif($purchase_details->status == 2)
-                            <span class="">
-                                {{ 'Partial Returned' }}</span>
-                        @elseif($purchase_details->status == 3)
-                            <span
-                                class="">{{ 'Received' }}</span>
-                        @else
-                        @endif
+                                <span class="">{{ 'Returned' }}</span>
+                            @elseif($purchase_details->status == 1)
+                                <span class="">{{ 'Pending' }}</span>
+                            @elseif($purchase_details->status == 2)
+                                <span class="">
+                                    {{ 'Partial Returned' }}</span>
+                            @elseif($purchase_details->status == 3)
+                                <span class="">{{ 'Received' }}</span>
+                            @else
+                            @endif
                         </p>
                         <p>Payment Status:
                             @if ($purchase_details->payment_status == 1)
-                            <span
-                                class="">{{ 'Paid' }}</span>
-                        @elseif($purchase_details->payment_status == 2)
-                            <span
-                                class="">{{ 'Partial' }}</span>
-                        @else
-                            <span
-                                class="">{{ 'Due' }}</span>
-                        @endif
+                                <span class="">{{ 'Paid' }}</span>
+                            @elseif($purchase_details->payment_status == 2)
+                                <span class="">{{ 'Partial' }}</span>
+                            @else
+                                <span class="">{{ 'Due' }}</span>
+                            @endif
                         </p>
                         </p>
                     </div>
@@ -48,7 +44,12 @@
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                         @endphp
 
-                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                        {!! $generator->getBarcode(
+                            'ORD-' . date('Ymd', strtotime($purchase_details->created_at)) . '-' . $purchase_details->id,
+                            $generator::TYPE_CODE_128,
+                            1,
+                            50,
+                        ) !!}
                         {!! QrCode::size(100)->generate(route('admin.purchase.show', $purchase_details->id)) !!}
                     </div>
                     <div class="clearfix"></div>
@@ -161,7 +162,7 @@
 
             </div>
             <div class="col-xs-4 pull-right">
-                <p>Created by : {{ $purchase_details->user->name }} </p>
+                <p>Created by : {{ $purchase_details->user ? $purchase_details->user->name : '' }} </p>
 
                 <p>Date: {{ $purchase_details->purchase_date }} </p>
 
