@@ -1,5 +1,5 @@
 <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
+{{-- <link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet"> --}}
 <h2 class="text-center">Products Purchase Report</h2>
 <table class="table table-bordered table-hover table-striped reports-table" style="font-size: 8px">
     <thead>
