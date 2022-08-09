@@ -98,7 +98,7 @@
                         </li>
                         <li id="" class="{{ request()->is('admin/people/supplier-payment') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.supplier-payment.index') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text">Supplier Payment</span>
+                                    class="fa fa-money"></i> <span class="text">Supplier Payments</span>
                             </a>
                         </li>
                         {{-- <li id="purchases_purchase_by_csv">
@@ -179,7 +179,7 @@
                         <li id="sales_gift_cards"
                             class="{{ request()->is('admin/people/customers-payment') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.customers-payment.index') }}"> <i
-                                    class="fa fa-gift"></i> <span class="text">Customer Payment</span> </a>
+                                    class="fa fa-money"></i> <span class="text">Customer Payments</span> </a>
                         </li>
                         {{-- <li id="pos_sales">
                             <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
