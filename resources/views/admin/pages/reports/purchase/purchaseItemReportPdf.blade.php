@@ -1,4 +1,4 @@
-<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
+{{-- <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet"> --}}
 <link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
 
 <h2 class="text-center">Purchase Item Report</h2>
