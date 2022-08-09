@@ -8,6 +8,7 @@ use App\Http\Controllers\Report\SalesReportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Report\InventoryController;
 use App\Http\Controllers\Report\ProductReportController;
+use App\Http\Controllers\Report\PurchaseReportController;
 use App\Http\Controllers\Report\StaffReportController;
 use App\Http\Controllers\Report\SupplierReportController;
 use Illuminate\Support\Facades\Route;
@@ -26,53 +27,81 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     // Inventory Report
     Route::resource('inventory', InventoryController::class);
+    Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
+
     Route::get('/export/{warehouse}', [InventoryController::class, 'export'])->name('report.inventory.export');
     Route::get('/pdf/{warehouse}', [InventoryController::class, 'pdf'])->name('report.inventory.pdf');
-    Route::post('/inventory_details', [InventoryController::class, 'inventory_details'])->name('report.inventory.details');
+
+    Route::get('/all_inventory_excel', [InventoryController::class, 'allInventoryExcel'])->name('report.inventory.all_inventory_excel');
+    Route::get('/all_inventory_pdf', [InventoryController::class, 'allInventoryPdf'])->name('report.inventory.all_inventory_pdf');
     // Low Inventory Report
     Route::get('/low_inventory', [InventoryController::class, 'low_inventory'])->name('report.low.inventory');
     Route::post('/low_inventory_details', [InventoryController::class, 'low_inventory_details'])->name('report.low.details');
+
+    Route::get('/low_inventory_excel', [InventoryController::class, 'lowInventoryExcel'])->name('report.inventory.low_inventory_excel');
+    Route::get('/low_inventory_pdf', [InventoryController::class, 'lowInventoryPdf'])->name('report.inventory.low_inventory_pdf');
+
     Route::get('/excel/{warehouse}', [InventoryController::class, 'excel'])->name('report.low.excel');
     Route::get('/low_pdf/{warehouse}', [InventoryController::class, 'low_pdf'])->name('report.low.pdf');
-    // Sale Report
-    Route::resource('sales-report', SalesReportController::class);
-    Route::post('/get_sales', [SalesReportController::class, 'getSalesReport'])->name('report.get_sales');
-    Route::get('/excel', [SalesReportController::class, 'excel'])->name('report.excel');
-    Route::get('/pdf', [SalesReportController::class, 'pdf'])->name('report.pdf');
 
-    Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])->name('report.salesExcel');
-    Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])->name('report.salesPdf');
+    // ---Purchase--- Report Routes...
+    Route::get('/purchase-report', [PurchaseReportController::class, 'getPurchaseReport'])
+        ->name('report.purchase_report');
+    Route::get('/purchase-report-pdf', [PurchaseReportController::class, 'purchasePdf'])
+        ->name('report.purchase_report.Pdf');
+    Route::get('/purchase-report-excel', [PurchaseReportController::class, 'purchaseExcel'])
+        ->name('report.purchase_report.Excel');
+
+    Route::get('/purchase-report-by-item', [PurchaseReportController::class, 'getPurchaseReportByItem'])
+        ->name('report.purchase_report_by_item');
+    Route::get('/purchase-item-report-pdf', [PurchaseReportController::class, 'purchaseItemPdf'])
+        ->name('report.purchase_item_report.Pdf');
+    Route::get('/purchase-item-report-excel', [PurchaseReportController::class, 'purchaseItemExcel'])
+        ->name('report.purchase_item_report.Excel');
+
+    Route::get('/purchase-report-by-all-product', [PurchaseReportController::class, 'getPurchaseReportByProduct'])
+        ->name('report.purchase_report_by_product');
+    Route::get('/all-purchase-report-excel', [PurchaseReportController::class, 'allPurchaseReportExcel'])
+        ->name('report.all_purchase_report.Excel');
+    Route::get('/all-purchase-report-pdf', [PurchaseReportController::class, 'allPurchaseReportPdf'])
+        ->name('report.all_purchase_report.Pdf');
+
+    Route::get('/report-by-search-product', [PurchaseReportController::class, 'getReportBySearchProduct'])
+        ->name('report.report_by_search_product');
+    Route::get('/purchase-report-excel-by-product', [PurchaseReportController::class, 'purchaseReportExcelByProduct'])
+        ->name('report.purchase_report_by_single_product.Excel');
+    Route::get('/purchase-report-pdf-by-product', [PurchaseReportController::class, 'purchaseReportPdfByProduct'])
+        ->name('report.purchase_report_by_single_product.Pdf');
 
     // ---Sales--- Report Routes...
-    Route::get('/report_product', [SalesReportController::class, 'getProductReport'])
+    Route::get('/sales-report', [SalesReportController::class, 'saleReport'])
+        ->name('report.sale_report');
+    Route::get('/salesExcel', [SalesReportController::class, 'salesExcel'])
+        ->name('report.salesExcel');
+    Route::get('/salesPdf', [SalesReportController::class, 'salesPdf'])
+        ->name('report.salesPdf');
+
+    Route::get('/sale-report-by-all-product', [SalesReportController::class, 'getProductReport'])
         ->name('report.report_product');
-    Route::get('/report_by_product', [SalesReportController::class, 'getReportByProduct'])
+    Route::get('/sale-report-by-product', [SalesReportController::class, 'getReportByProduct'])
         ->name('report.report_by_product');
 
-    Route::get('/report_all_product_pdf', [SalesReportController::class, 'getReportAllProductPdf'])
+    Route::get('/sale-report-by-all-product-pdf', [SalesReportController::class, 'getReportAllProductPdf'])
         ->name('report.report_all_product_pdf');
-    Route::get('/report_all_product_excel', [SalesReportController::class, 'getReportAllProductExcel'])
+    Route::get('/sale-report-by-all-product-excel', [SalesReportController::class, 'getReportAllProductExcel'])
         ->name('report.report_all_product_excel');
 
-    Route::get('/report_by_product_pdf/{id}', [SalesReportController::class, 'getReportByProductPdf'])
+    Route::get('/sale-report-by-product-pdf', [SalesReportController::class, 'getReportByProductPdf'])
         ->name('report.report_by_product_pdf');
-    Route::get('/report_by_product_excel/{id}', [SalesReportController::class, 'getReportByProductExcel'])
+    Route::get('/sale-report-by-product-excel', [SalesReportController::class, 'getReportByProductExcel'])
         ->name('report.report_by_product_excel');
 
-    Route::get('/item-report', [SalesReportController::class, 'getItem'])
+    Route::get('/sale-item-report', [SalesReportController::class, 'getItem'])
         ->name('report.item_report');
-    Route::post('/get_item', [SalesReportController::class, 'getItemReport'])
-        ->name('report.get_item');
-
-    Route::get('/item-excel', [SalesReportController::class, 'itemExcel'])
+    Route::get('/sale-item-excel', [SalesReportController::class, 'itemExcel'])
         ->name('report.item_excel');
-    Route::get('/item-pdf', [SalesReportController::class, 'itemPdf'])
+    Route::get('/sale-item-pdf', [SalesReportController::class, 'itemPdf'])
         ->name('report.item_pdf');
-
-    Route::get('/all-item-excel', [SalesReportController::class, 'allItemExcel'])
-        ->name('report.all_item_excel');
-    Route::get('/all-item-pdf', [SalesReportController::class, 'allItemPdf'])
-        ->name('report.all_item_pdf');
 
     //---Product--- Report Routes...
     Route::get('/product-report', [ProductReportController::class, 'getProductReport'])

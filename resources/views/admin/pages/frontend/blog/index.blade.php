@@ -60,18 +60,23 @@
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $blog->image }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $blog->image }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $blog->image }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $blog->title }}</td></a>
                                         <td class="">{{ $blog->url }}</td>
                                         <td class="text-center">
-                                            @if ($blog->status == 1)
-                                                <span class="payment_status label label-success">{{ 'Active' }}</span>
-                                            @endif
                                             @if ($blog->status == 0)
-                                                <span class="payment_status label label-warning">{{ 'Inactive' }}</span>
+                                                <span onclick="getStufID({{ $blog->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($blog->status == 1)
+                                                <span onclick="getStufID({{ $blog->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
                                             @endif
                                         </td>
                                         <td class="">
@@ -124,7 +129,8 @@
 
                             <div class="md-form mb-4">
                                 <label for="title">Title </label>
-                                <input type="text" name="title" id="title" class="form-control validate" required>
+                                <input type="text" name="title" id="title" class="form-control validate"
+                                    required>
                             </div>
                             <div class="md-form mb-4">
                                 <label for="image">Image</label>
@@ -179,6 +185,67 @@
             </div>
         </div>
         {{-- End Edit Modal --}}
+
+        <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    {{-- Start  Deactive --}}
+                    <form action="{{ route('admin.blog.status') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="blog_id" id="deactive_blog_id" value="">
+                        <div class="modal-body">
+                            <p>Are you sure to deactivate the blog?</p>
+                            <div class="form-group">
+                                <label class="checkbox" for="status">
+                                    <input type="checkbox" name="status" value="0"  checked> Yes
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <input type="submit" value="Deactivate" class="btn btn-primary">
+                        </div>
+                    </form>
+                    {{-- End  Deactive --}}
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    {{-- Start  Deactive --}}
+                    <form action="{{ route('admin.blog.status') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="blog_id" id="active_blog_id" value="">
+                        <div class="modal-body">
+                            <p>Are you sure to activate the blog?</p>
+                            <div class="form-group">
+                                <label class="checkbox" for="status">
+                                    <input type="checkbox" name="status" value="1"  checked> Yes
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <input type="submit" value="Activate" class="btn btn-primary">
+                        </div>
+                    </form>
+                    {{-- End  Deactive --}}
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -210,8 +277,12 @@
             var table = $('#example').DataTable({
                 responsive: true
             });
-
-            // new $.fn.dataTable.FixedHeader(table);
         });
+
+        function getStufID(blogID) {
+            // console.log(blogID);
+            $('#deactive_blog_id').val(blogID);
+            $('#active_blog_id').val(blogID);
+        }
     </script>
 @endpush

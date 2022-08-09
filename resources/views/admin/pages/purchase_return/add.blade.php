@@ -58,7 +58,9 @@
                                 <div class="clearfix"></div>
                                 <div class="col-md-12">
                                     <div class="panel panel-warning">
-                                        <div class="panel-heading"></div>
+                                        <div class="panel-heading">
+                                            <p>Warehouse & Supplier input field automatic filled when you input Purchase ID</p>
+                                        </div>
                                         <div class="panel-body" style="padding: 5px;">
                                             <div class="col-md-4">
                                                 <div class="form-group">

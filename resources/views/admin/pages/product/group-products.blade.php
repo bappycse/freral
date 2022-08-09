@@ -136,7 +136,7 @@
                                                 @if ($loop->index == 2)
                                                 @break
                                             @endif
-                                            <span class="label label-info">{{ $item->name }}</span>
+                                            <span class="label label-info">{{ $item->name }}</span><br>
                                         @endforeach
                                     </td>
                                     <td class="">

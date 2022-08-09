@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-lg-12">
                     <p class="introtext">Please click view report to check the staff report.</p>
-
+                    @include('admin.alert_message')
                     <div class="table-responsive">
                         <div class="">
                             <table id="example"
@@ -100,7 +100,7 @@
                         <p>Are you sure to deactivate the user?</p>
                         <div class="form-group">
                             <label class="checkbox" for="status">
-                                <input type="checkbox" name="status" value="0"> Yes
+                                <input type="checkbox" name="status" value="0" checked> Yes
                             </label>
                         </div>
                     </div>
@@ -130,7 +130,7 @@
                         <p>Are you sure to activate the user?</p>
                         <div class="form-group">
                             <label class="checkbox" for="status">
-                                <input type="checkbox" name="status" value="1"> Yes
+                                <input type="checkbox" name="status" value="1" checked> Yes
                             </label>
                         </div>
                     </div>

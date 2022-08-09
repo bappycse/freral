@@ -14,13 +14,13 @@
                             <i class="fa fa-plus"></i> Add/Update Product Report by CSV </a>
                     </li>
                     <li>
-                        <a href="{{ route('admin.report.report_by_product_excel', $product_id) }}"
+                        <a href="{{ route('admin.report.report_by_product_excel') }}"
                             data-action="export_excel">
                             <i class="fa fa-file-excel-o"></i> Export to
                             Excel file </a>
                     </li>
                     <li>
-                        <a href="{{ route('admin.report.report_by_product_pdf', $product_id) }}"
+                        <a href="{{ route('admin.report.report_by_product_pdf') }}"
                             data-action="export_pdf">
                             <i class="fa fa-file-pdf-o
                             "></i> Download to Pdf file </a>
@@ -45,8 +45,9 @@
             <th>Name & SKU</th>
             <th>Customer Name</th>
             <th>Brand</th>
-            <th>Quantity</th>
             <th>Cost Price</th>
+            <th>Sale Price</th>
+            <th>Quantity</th>
             <th>Total</th>
         </tr>
     </thead>
@@ -70,22 +71,23 @@
                 <td>{{ $item->order->name }}</td>
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
                 </td>
-                <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">{{ $item->product->cost_price }}</td>
+                <td class="text-right">{{ $item->price }}</td>
+                <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">
-                    {{ number_format($item->product->cost_price * $item->quantity, 2) }}</td>
+                    {{ number_format($item->price * $item->quantity, 2) }}</td>
             </tr>
 
             @php
                 $total_quantity += $item->quantity;
-                $total_price += $item->quantity * $item->product->cost_price;
+                $total_price += $item->quantity * $item->price;
             @endphp
         @endforeach
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="6" class="text-right">Total:</th>
-            <th class="text-right">{{ number_format($total_quantity, 2) }}</th>
+            <th colspan="7" class="text-right">Total:</th>
+            <th class="text-right">{{ $total_quantity }}</th>
             <th class="text-right">{{ number_format($total_price, 2) }}</th>
         </tr>
     </tfoot>

@@ -1,5 +1,7 @@
+<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
+<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
 <h2 class="text-center">Sales Report</h2>
-<table>
+<table class="table table-bordered table-hover table-striped" style="font-size: 10px">
     <thead>
         <tr>
             <th>SL</th>
@@ -8,7 +10,8 @@
             <th>Warehouse</th>
             <th>Sold By</th>
             <th>Sold To</th>
-            <th>Payment Type</th>
+            <th>Order</th>
+            <th>Payment</th>
             <th>Quantity</th>
             <th>Subtotal</th>
             <th>Discount</th>
@@ -41,6 +44,23 @@
                 <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                 <td>{{ $item->user ? ucfirst($item->user->name) : '' }}</td>
                 <td>{{ $item->customer ? ucfirst($item->customer->name) : '' }}</td>
+                <td class="text-center">
+                    @if ($item->order_status == 0)
+                        <span>{{ 'Canceled' }}</span>
+                    @elseif ($item->order_status == 1)
+                        <span>{{ 'Pending' }}</span>
+                    @elseif ($item->order_status == 2)
+                        <span>{{ 'Confirm' }}</span>
+                    @elseif ($item->order_status == 3)
+                        <span>{{ 'Hold' }}</span>
+                    @elseif ($item->order_status == 4)
+                        <span>{{ 'Shipped' }}</span>
+                    @elseif ($item->order_status == 5)
+                        <span>{{ 'Delivered' }}</span>
+                    @elseif ($item->order_status == 6)
+                        <span>{{ 'Partial-Delivered' }}</span>
+                    @endif
+                </td>
                 <td class="text-center">
                     @if ($item->payment_status == 2)
                         <span>{{ 'Partial' }}</span>
@@ -95,13 +115,13 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="7">TOTAL</th>
+            <th colspan="8">TOTAL</th>
             <th class="text-right">{{ $quantity }}</th>
-            <th class="text-right">{{ $sub_total }}</th>
+            <th class="text-right">{{ number_format($sub_total,2) }}</th>
             <th class="text-right">{{ $discounts }}</th>
             <th class="text-right">{{ $shipping_charge }}</th>
             <th class="text-right">{{ $tax }}</th>
-            <th class="text-right">{{ $grand_total }}</th>
+            <th class="text-right">{{ number_format($grand_total,2) }}</th>
         </tr>
     </tfoot>
 </table>

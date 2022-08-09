@@ -40,7 +40,7 @@ class SliderController extends Controller
             // 'url' => 'required',
             // 'phone' => 'required',
         ]);
-        
+
         if ($file = $request->file('photo')) {
             $path = 'slider/s';
             $fileName = $this->file($file, $path, NUll, NUll);
@@ -97,7 +97,6 @@ class SliderController extends Controller
 
             $path = 'slider/s';
             $fileName = $this->file($file, $path, NUll, NUll);
-
         } else {
             $fileName = $request->photo;
         }
@@ -121,5 +120,15 @@ class SliderController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Slider::findOrFail($request->slider_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Slider Status change successfully');
     }
 }

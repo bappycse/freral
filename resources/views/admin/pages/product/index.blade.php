@@ -166,7 +166,7 @@
                                                 @if ($loop->index == 2)
                                                 @break
                                             @endif
-                                            <span class="label label-info">{{ $item->name }}</span>
+                                            <span class="label label-info">{{ $item->name }}</span><br>
                                         @empty
                                         @endforelse
 
@@ -222,7 +222,7 @@
                                                     <li>
                                                         <a
                                                             href="{{ route('admin.sales.sales_search', $product->id) }}">
-                                                            <i class="fa fa-file"></i> Sale Details
+                                                            <i class="fa fa-heart"></i> Sale Details
                                                         </a>
                                                     </li>
                                                     <li>

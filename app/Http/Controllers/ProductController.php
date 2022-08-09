@@ -598,14 +598,20 @@ class ProductController extends Controller
 
     public function destroy($id)
     {
-        $product_model = Product::findOrFail($id);
+        $product_on_purchase_item = PurchaseItem::where('product_id', $id)->first();
+        if ($product_on_purchase_item) {
+            return redirect()->back()->with('error', 'Product can not be deleted as it has purchase attachment.');
+        } else {
 
-        $product_model->delete();
-        $product_model->categories()->detach();
-        $product_model->productPrices()->delete();
-        $product_model->productImages()->delete();
+            $product_model = Product::findOrFail($id);
 
-        return redirect()->back()->with('error', 'Product Deleted successfully!');
+            $product_model->delete();
+            $product_model->categories()->detach();
+            $product_model->productPrices()->delete();
+            $product_model->productImages()->delete();
+
+            return redirect()->back()->with('error', 'Product Deleted successfully!');
+        }
     }
     public function remove_product_image(Request $request)
     {

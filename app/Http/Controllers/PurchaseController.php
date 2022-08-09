@@ -161,6 +161,7 @@ class PurchaseController extends Controller
                     'quantity' => intval($product['quantity']),
                     'quantity_received' => intval($product['quantity']),
                     'total_cost' => ($product['price']) * $product['quantity'],
+                    'created_by' => Auth::user()->id,
                     'status' => 3,
                 ];
                 array_push($purchase_items, $product_item);
@@ -194,6 +195,7 @@ class PurchaseController extends Controller
                 'due' => $request->due,
                 'due_date' => $request->due_date,
                 'process_by' => Auth::user()->id,
+                'created_by' => Auth::user()->id,
 
                 //'product_items' =>$purchase_items 
 
@@ -383,11 +385,13 @@ class PurchaseController extends Controller
                 'quantity' => intval($item['quantity']),
                 'quantity_received' => intval($item['quantity']),
                 'total_cost' => ($item['price']) * $item['quantity'],
+                'created_by' => Auth::user()->id,
             ];
             PurchaseItem::create($purchase_item);
         }
         $purchase = [
             'reference_no' => $request->reference_no,
+            'biller_id' => Auth::user()->id,
 
             'note' => $request->note,
             'attachment' => 1,
@@ -401,6 +405,7 @@ class PurchaseController extends Controller
             'due' => $request->due,
             'due_date' => $request->due_date,
             'process_by' => Auth::user()->id,
+            'created_by' => Auth::user()->id,
             'status' => $request->status,
         ];
         Purchase::where('id', $id)->update($purchase);

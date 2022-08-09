@@ -1077,6 +1077,7 @@
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
+                $("#due").val(0);
             } else {
                 $("#due").val(total_due);
             }

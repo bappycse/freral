@@ -6,7 +6,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
 
-class AllSalesReportExport implements FromView
+class PurchaseReportBySingleProductExport implements FromView
 {
     public function __construct($data)
     {
@@ -14,7 +14,7 @@ class AllSalesReportExport implements FromView
     }
     public function view(): View
     {
-        return view('admin.pages.reports.sales.SaleExcel',[
+        return view('admin.pages.reports.purchase.purchaseReportBySingleProductExcel',[
             'data' => $this->data
         ]);
 

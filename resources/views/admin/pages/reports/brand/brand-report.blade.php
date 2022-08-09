@@ -195,8 +195,8 @@
         </div>
     </div>
 @endsection
-<script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
 @push('scripts')
+<script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
     <script type="text/javascript">
         $(document).ready(function() {
             $('#form').hide();

@@ -215,21 +215,21 @@
                                                     </select>
                                                 </form>
                                                 @if ($item->order_status == 0)
-                                                    <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                                                    <span class="label label-danger">{{ 'Canceled' }}</span>
                                                 @elseif ($item->order_status == 1)
-                                                    <span class="row_status label label-info">{{ 'Pending' }}</span>
+                                                    <span class="label label-info">{{ 'Pending' }}</span>
                                                 @elseif ($item->order_status == 2)
-                                                    <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                                                    <span class="label label-info">{{ 'Confirm' }}</span>
                                                 @elseif ($item->order_status == 3)
-                                                    <span class="row_status label label-info">{{ 'Hold' }}</span>
+                                                    <span class="label label-info">{{ 'Hold' }}</span>
                                                 @elseif ($item->order_status == 4)
-                                                    <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                                                    <span class="label label-info">{{ 'Shipped' }}</span>
                                                 @elseif ($item->order_status == 5)
                                                     <span
-                                                        class="row_status label label-success">{{ 'Delivered' }}</span>
+                                                        class="label label-success">{{ 'Delivered' }}</span>
                                                 @elseif ($item->order_status == 6)
                                                     <span
-                                                        class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                        class="label label-warning">{{ 'Partial-Delivered' }}</span>
                                                 @endif
 
                                             </div>
@@ -292,10 +292,12 @@
                                                                 onClick="paymentDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#payment"><i
                                                                     class="fa fa-money"></i> View Payments</a></li>
-                                                        <li><a href="" data-toggle="modal"
-                                                                data-target="#addPaymentForm"
-                                                                onClick="addPayment({{ $item->id }})"><i
-                                                                    class="fa fa-money"></i> Add Payment</a></li>
+                                                        @if ($item->payment_status == 1 || $item->order_status == 0)
+                                                        @else
+                                                            <li><a href="" data-toggle="modal" data-target="#addPaymentForm"
+                                                                    onClick="addPayment({{ $item->id }})"><i class="fa fa-money"></i> Add Payment</a>
+                                                            </li>
+                                                        @endif
                                                         {{-- <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-archive"></i>
                                                                 Packing List</a></li>
@@ -316,7 +318,11 @@
                                                                     <i class="fa fa-angle-double-left"></i> Return Sale</a>
                                                             </li>
                                                         @endif
-                                                        @if ($item->payment_status == 1 || $item->payment_status == 2 || $item->order_status == 4 || $item->order_status == 5 || $item->order_status == 6)
+                                                        @if ($item->payment_status == 1 ||
+                                                            $item->payment_status == 2 ||
+                                                            $item->order_status == 4 ||
+                                                            $item->order_status == 5 ||
+                                                            $item->order_status == 6)
                                                         @else
                                                             <li>
                                                                 <a class="" href="#"

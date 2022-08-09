@@ -13,7 +13,7 @@ class SalesExport implements  FromView
     }
     public function view(): View
     {
-        return view('admin.pages.reports.sales.excel',[
+        return view('admin.pages.reports.sales.sales-excel',[
             'data' => $this->data
         ]);
 

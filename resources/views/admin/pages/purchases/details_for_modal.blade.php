@@ -261,7 +261,7 @@
 
                             <div class="col-xs-4 col-xs-offset-1">
                                 <div class="well well-sm">
-                                    <p>Created by : {{ Auth::user()->name }} </p>
+                                    <p>Created by : {{ $purchase_details->user ? $purchase_details->user->name : '' }} </p>
 
                                     <p>Date: {{ $purchase_details->created_at }} </p>
                                 </div>

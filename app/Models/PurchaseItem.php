@@ -29,6 +29,16 @@ class PurchaseItem extends Model
         return $this->belongsTo(Product::class, 'product_id');
     }
 
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class, 'supplier_id');
+    }
+
     public function warehouse(): BelongsTo
     {
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
@@ -44,6 +54,11 @@ class PurchaseItem extends Model
         return $this->belongsTo(ProductUnit::class, 'product_unit_id');
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+    
     public function scopeWithBrandFilters($query, $start_date, $end_date, $warehouse_id, $brand_id)
     {
         // \Log::info($price);

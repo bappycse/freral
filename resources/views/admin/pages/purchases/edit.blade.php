@@ -24,8 +24,8 @@
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
-                    <form action="{{ route('admin.purchase.update', $product_details->id) }}"
-                        enctype="multipart/form-data" method="POST" onSubmit="return checkValue()">
+                    <form action="{{ route('admin.purchase.update', $product_details->id) }}" enctype="multipart/form-data"
+                        method="POST" onSubmit="return checkValue()">
                         @csrf
                         @method('PATCH')
                         <div class="row">
@@ -284,14 +284,11 @@
                                         <label for="status">Purchase Status</label>
 
                                         <select name="status" required="required" class="form-control input-tip select">
-                                            <option value="3"
-                                                {{ $product_details->status == 3 ? 'selected' : '' }}>
+                                            <option value="3" {{ $product_details->status == 3 ? 'selected' : '' }}>
                                                 Completed</option>
-                                            <option value="1"
-                                                {{ $product_details->status == 1 ? 'selected' : '' }}>
+                                            <option value="1" {{ $product_details->status == 1 ? 'selected' : '' }}>
                                                 Pending</option>
-                                            <option value="2"
-                                                {{ $product_details->status == 2 ? 'selected' : '' }}>
+                                            <option value="2" {{ $product_details->status == 2 ? 'selected' : '' }}>
                                                 Partial Returned</option>
                                         </select>
                                         <small class="help-block" data-bv-validator="notEmpty" data-bv-for="sale_status"
@@ -302,8 +299,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="payment_status">Payment Status</label>
-                                        <select name="payment_status" id="payment_status"
-                                            class="form-control input-tip select" required>
+                                        <select name="payment_status" id="payment_status" class="form-control" required>
                                             @if ($product_details->payment_status == 0)
                                                 <option value="0">Due</option>
                                             @endif
@@ -314,14 +310,7 @@
                                                 <option value="2">Partial</option>
                                             @endif
 
-
-
                                         </select>
-
-                                        <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="payment_status" data-bv-result="NOT_VALIDATED"
-                                            style="display: none;">Please enter/select a
-                                            value</small>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -338,25 +327,24 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="paid">Paid Amount</label>
-                                        <input type="text" name="paid" id="paid"
-                                            value="{{ $product_details->paid }}" class="form-control"
-                                            onKeyup="paidAmount()">
+                                        <input type="text" name="paid" id="paid" class="form-control"
+                                            value="{{ $product_details->paid }}" onKeyup="paidAmount()" readonly>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due">Due Amount</label>
-                                        <input type="text" readonly name="due" id="due"
-                                            value="{{ $product_details->due }}" class="form-control">
+                                        <input type="text" name="due" id="due" class="form-control"
+                                            value="{{ $product_details->due }}" readonly>
 
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="due_date">Due Date</label>
-                                        <input type="date" name="due_date" id="due_date"
-                                            value="{{ $product_details->purchase_date }}" class="form-control">
+                                        <input type="date" name="due_date" id="due_date" class="form-control"
+                                            value="{{ $product_details->purchase_date }}">
 
                                     </div>
                                 </div>
@@ -669,7 +657,7 @@
                 $("#due").val(total_due);
             } else if (total_amount < paid) {
                 alert('Paid Amount More Than Total Amount');
-                $("#due").val(total_due);
+                $("#due").val(0);
             } else {
                 $("#due").val(total_due);
             }
@@ -677,6 +665,8 @@
             if (paid == 0) {
                 $("#payment_status").html(`<option value="0">Due</option>`);
             } else if (total_due == 0) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
+            } else if (paid >= total_amount) {
                 $("#payment_status").html(`<option value="1">Paid</option>`);
             } else {
                 $("#payment_status").html(`<option value="2">Partial</option>`);
