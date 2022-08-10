@@ -71,9 +71,9 @@
                     @endphp
                 </td>
                 <td class="text-right">
-                    {{ $item->product->cost_price }}
+                    {{ $item->product ? $item->product->cost_price : 0 }}
                     @php
-                        $cost_price += $item->product->cost_price;
+                        $cost_price += $item->product ? $item->product->cost_price : 0;
                     @endphp
                 </td>
                 <td class="text-right">

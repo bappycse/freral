@@ -91,6 +91,7 @@ class ProductReportController extends Controller
     public function getProductReportPdf(Request $request)
     {
         $data = $request->session()->get('product_report');
+        // return view('admin.pages.reports.product.productReportPdf', compact('data'));
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.product.productReportPdf', $data);
         return $pdf->download('Product-Report.pdf');
