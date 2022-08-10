@@ -27,7 +27,7 @@
 </style>
 <div style="margin: 1rem">
     <h2>Purchase Report</h2><br>
-    <table class="table" style="font-size: 12px">
+    <table class="table">
         <thead>
             <tr>
                 <th>SL</th>
@@ -66,7 +66,7 @@
                     <td>
                         {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                     </td>
-                    <td>
+                    <td class="text-center">
                         @if ($item->payment_status == 2)
                             <span>{{ 'Partial' }}</span>
                         @elseif($item->payment_status == 0)
