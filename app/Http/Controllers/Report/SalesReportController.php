@@ -56,7 +56,7 @@ class SalesReportController extends Controller
 
     public function getProductReport(Request $request)
     {
-        $data = ProductOrderItem::with(['order', 'product' => function ($q) {
+        $data = ProductOrderItem::with(['order','brand', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
         }])->get();
         $request->session()->put('get_sale_by_product',  $data);
