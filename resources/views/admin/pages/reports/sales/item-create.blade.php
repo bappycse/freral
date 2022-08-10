@@ -117,7 +117,7 @@
                     </div>
                     <div class="clearfix"></div>
                     <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>

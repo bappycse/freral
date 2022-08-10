@@ -14,9 +14,9 @@
             </ul>
         </div>
     </div>
-    <div class="box">
+    <div class="box sale-item-table">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i> Item Sales Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i> Item Sales Report xxx
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -59,7 +59,7 @@
                     @include('admin.alert_message')
 
                     <div class="row">
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -158,5 +158,49 @@
         </div>
     </div>
     @push('scripts')
+        <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+                $('#form').hide();
+                $('.toggle_down').click(function() {
+                    $("#form").slideDown();
+                    return false;
+                });
+                $('.toggle_up').click(function() {
+                    $("#form").slideUp();
+                    return false;
+                });
+            });
+            // $(document).ready(function() {
+            //     $('#image').click(function(event) {
+            //         event.preventDefault();
+            //         html2canvas($('.sale-item-table'), {
+            //             onrendered: function(canvas) {
+            //                 openImg(canvas.toDataURL());
+            //             }
+            //         });
+            //         return false;
+            //     });
+            // });
+            $('#image').click(function() {
+                html2canvas($('.sale-item-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'sale-item-report.jpg';
+                        a.click();
+                    }
+                });
+            });
+
+            $(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true
+                });
+
+
+            });
+        </script>
     @endpush
 @endsection
