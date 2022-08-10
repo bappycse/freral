@@ -2,6 +2,7 @@
 <style>
     .table {
         border-collapse: collapse;
+        font-size: 14px;
     }
 
     .table td,
@@ -27,7 +28,7 @@
 </style>
 <div style="margin: 1rem">
     <h2 class="text-center">Sales Report by Item</h2><br>
-    <table class="table table-bordered table-hover table-striped reports-table">
+    <table class="table">
         <thead>
             <tr>
                 <th>SL</th>
