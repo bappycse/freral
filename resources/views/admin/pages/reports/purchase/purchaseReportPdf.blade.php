@@ -1,33 +1,8 @@
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<style>
-    .table {
-        border-collapse: collapse;
-    }
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
-    .table td,
-    .table th {
-        padding: 2px;
-    }
-
-    .table tr:nth-child(even) {
-        background-color: #ddd;
-    }
-
-    .text-center {
-        text-align: center;
-    }
-
-    .text-right {
-        text-align: right;
-    }
-
-    h2 {
-        text-align: center;
-    }
-</style>
-<div style="margin: 1rem">
-    <h2>Purchase Report</h2><br>
-    <table class="table">
+<div class="mr">
+    <h2 class="text-center">Purchase Report</h2><br>
+    <table>
         <thead>
             <tr>
                 <th>SL</th>
