@@ -1,11 +1,11 @@
-<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<h2 class="text-center">All Supplier Report</h2>
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
+
+<div class="mr">
+    <h2 class="text-center">All Supplier Report</h2>
 <table id=""
-class="table table-bordered table-condensed table-hover table-striped reports-table dataTable"
-aria-describedby="CusData_info">
+class="table">
 <thead>
-    <tr class="primary" role="row">
+    <tr>
         <th> Name</th>
         <th>Phone</th>
         <th>Email Address</th>

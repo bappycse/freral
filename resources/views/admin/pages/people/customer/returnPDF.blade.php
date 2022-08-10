@@ -1,7 +1,8 @@
-<link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<h2 class="text-center"> Customer Return Report </h2>
-<table class="table table-bordered table-hover table-striped">
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
+
+<div class="mr">
+    <h2 class="text-center"> Customer Return Report </h2>
+<table class="table">
     <thead>
         <tr>
             <th>SL</th>
@@ -108,3 +109,4 @@
         </tr>
     </tfoot>
 </table>
+</div>

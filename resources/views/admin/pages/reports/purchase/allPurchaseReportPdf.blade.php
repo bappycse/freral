@@ -1,33 +1,8 @@
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<style>
-    .table {
-        border-collapse: collapse;
-    }
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
-    .table td,
-    .table th {
-        padding: 2px;
-    }
-
-    .table tr:nth-child(even) {
-        background-color: #ddd;
-    }
-
-    .text-center {
-        text-align: center;
-    }
-
-    .text-right {
-        text-align: right;
-    }
-
-    h2 {
-        text-align: center;
-    }
-</style>
-<div style="margin: 1rem">
-    <h2>Products Purchase Report</h2><br>
-    <table class="table" style="font-size: 12px">
+<div class="mr">
+    <h2 class="text-center">Products Purchase Report</h2><br>
+    <table>
         <thead>
             <tr>
                 <th>SL</th>
@@ -35,14 +10,14 @@
                 <th>Product</th>
                 <th>Date</th>
                 <th>Warehouse</th>
-                <th>Purchased By</th>
-                <th>Purchased To</th>
-                <th>Payment Type</th>
-                <th>Quantity</th>
-                <th>Return Quantity</th>
-                <th>Cost Price</th>
-                <th>Purchase Cost</th>
-                <th>Received Quantity</th>
+                <th>Purchase By</th>
+                <th>Supplier</th>
+                <th>Payment</th>
+                <th>Cost</th>
+                <th>Prs Cost</th>
+                <th>Qty</th>
+                <th>Rtn Qty</th>
+                <th>Recived</th>
                 <th>Total</th>
             </tr>
         </thead>
@@ -57,8 +32,8 @@
             @endphp
             @forelse ($data as $item)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>
+                    <td class="text-center">{{ $loop->iteration }}</td>
+                    <td class="text-center">
                         @if ($item->purchase_date)
                             @php
                                 $extrastr = $item->id;
@@ -77,7 +52,7 @@
                     <td>
                         {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                     </td>
-                    <td>
+                    <td class="text-center">
                         @if ($item->payment_status == 2)
                             <span class="">{{ 'Partial' }}</span>
                         @elseif($item->payment_status == 0)
@@ -85,18 +60,6 @@
                         @elseif($item->payment_status == 1)
                             <span class="">{{ 'Paid' }}</span>
                         @endif
-                    </td>
-                    <td class="text-right">
-                        {{ $item->quantity_received }}
-                        @php
-                            $quantity_received += $item->quantity_received;
-                        @endphp
-                    </td>
-                    <td class="text-right">
-                        {{ $item->return_quantity }}
-                        @php
-                            $return_quantity += $item->return_quantity;
-                        @endphp
                     </td>
                     <td class="text-right">
                         {{ $item->product ? $item->product->cost_price : 0 }}
@@ -108,6 +71,18 @@
                         {{ $item->purchase_cost }}
                         @php
                             $purchase_cost += $item->purchase_cost;
+                        @endphp
+                    </td>
+                    <td class="text-right">
+                        {{ $item->quantity_received }}
+                        @php
+                            $quantity_received += $item->quantity_received;
+                        @endphp
+                    </td>
+                    <td class="text-right">
+                        {{ $item->return_quantity }}
+                        @php
+                            $return_quantity += $item->return_quantity;
                         @endphp
                     </td>
                     <td class="text-right">
@@ -133,10 +108,10 @@
         <tfoot>
             <tr>
                 <th colspan="8">TOTAL</th>
-                <th class="text-right">{{ $quantity_received }}</th>
-                <th class="text-right">{{ $return_quantity }}</th>
                 <th class="text-right">{{ $cost_price }}</th>
                 <th class="text-right">{{ $purchase_cost }}</th>
+                <th class="text-right">{{ $quantity_received }}</th>
+                <th class="text-right">{{ $return_quantity }}</th>
                 <th class="text-right">{{ $quantity }}</th>
                 <th class="text-right">{{ number_format($total_cost, 2) }}</th>
             </tr>

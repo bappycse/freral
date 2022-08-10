@@ -496,7 +496,7 @@
                                                             @php
                                                                 $total_return_amnt += $item->total_amount;
                                                             @endphp
-                                                            <strong>{{ number_format($item->total_amoun, 2) }}</strong>
+                                                            <strong>{{ number_format($item->total_amount, 2) }}</strong>
                                                         </td>
                                                     </tr>
                                                 @empty

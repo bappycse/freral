@@ -1,33 +1,8 @@
-<link href="{{ public_path('admin/styles/style.css') }}" rel="stylesheet">
-<style>
-    .table {
-        border-collapse: collapse;
-    }
+<link href="{{ public_path('admin/styles/pdf/table.css') }}" rel="stylesheet">
 
-    .table td,
-    .table th {
-        padding: 2px;
-    }
-
-    .table tr:nth-child(even) {
-        background-color: #ddd;
-    }
-
-    .text-center {
-        text-align: center;
-    }
-
-    .text-right {
-        text-align: right;
-    }
-
-    h2 {
-        text-align: center;
-    }
-</style>
-<div style="margin: 1rem">
+<div class="mr">
     <h2 class="text-center">Sales Report by Single Product</h2><br>
-    <table class="table table-bordered table-hover table-striped reports-table">
+    <table class="table">
         <thead>
             <tr>
                 <th>SL</th>
@@ -58,7 +33,7 @@
                     </td>
                     <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
                     <td>{{ $item->order->name }}</td>
-                    <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
+                    <td>{{ $item->product ? $item->brand->brand_name : '' }}</td>
                     <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
                     <td class="text-right">{{ $item->quantity }}</td>
                     <td class="text-right">

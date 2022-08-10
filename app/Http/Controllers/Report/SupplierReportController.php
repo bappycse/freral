@@ -28,7 +28,7 @@ class SupplierReportController extends Controller
         }])->get();
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.supplier.allSupplierReportPdf', $data);
-        return $pdf->download('All-Supplier-Report.pdf');
+        return $pdf->download('Suppliers-Report.pdf');
     }
     public function allSupplierReportExcel()
     {
@@ -36,7 +36,7 @@ class SupplierReportController extends Controller
             $query->groupBy('supplier_id')
                 ->selectRaw('total_amount,paid,total_qty,supplier_id, sum(total_amount) as grand_total_amount, sum(paid) as paid_total_amount, sum(total_qty) as total_sales');
         }])->get();
-        $exl = Excel::download(new AllSupplierReportExport($data), 'All-Supplier-Report.xlsx');
+        $exl = Excel::download(new AllSupplierReportExport($data), 'Suppliers-Report.xlsx');
         ob_end_clean();
         return $exl;
     }

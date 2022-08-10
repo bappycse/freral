@@ -29,7 +29,7 @@ class CustomerReportController extends Controller
         }])->get();
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.customer.allCustomerReportPdf', $data);
-        return $pdf->download('All-Customer-Report.pdf');
+        return $pdf->download('Customers-Report.pdf');
     }
 
     public function allCustomerReportExcel()
@@ -39,7 +39,7 @@ class CustomerReportController extends Controller
             ->selectRaw('grand_total,paid,total_qty,customer_id,  sum(grand_total) as grand_total_amount, sum(paid) as paid_total_amount, sum(total_qty) as total_sales');
             
         }])->get();
-        $exl = Excel::download(new AllCustomerReportExport($data), 'All-Customer-Report.xlsx');
+        $exl = Excel::download(new AllCustomerReportExport($data), 'Customers-Report.xlsx');
         ob_end_clean();
         return $exl;
     }

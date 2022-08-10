@@ -141,7 +141,6 @@
                                         <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
                                         <td>{{ $item->order->name }}</td>
                                         <td>{{ $item->product ? $item->brand->brand_name : '' }}</td>
-                                        </td>
                                         <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->quantity }}</td>

@@ -57,7 +57,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th class="text-right"></th>
+            <th>Total</th>
             <th class="text-right">{{ $total_purchased_qty }}</th>
             <th class="text-right">{{ $total_sold_qty }}</th>
             <th class="text-right">{{ number_format($total_purchased_amount, 2) }}</th>
