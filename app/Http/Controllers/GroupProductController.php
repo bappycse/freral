@@ -552,7 +552,7 @@ class GroupProductController extends Controller
 
     public function getSingleProducts(Request $request)
     {
-        $singleProducts = Product::with('brand')
+        $singleProducts = Product::with('brand','productColor','productSize')
             ->orderBy('name', 'ASC')
             ->withFilters($request->keyword)
             ->where('product_type', 1)->get();

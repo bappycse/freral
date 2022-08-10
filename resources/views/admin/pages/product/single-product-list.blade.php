@@ -11,17 +11,17 @@
                 </a>
             </div>
         </td>
-        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-            data-target="#modalDetails" class="tip" data-original-title="Details Product">
+        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal" data-target="#modalDetails"
+            class="tip" data-original-title="Details Product">
             {{ $product->sku }} </td>
-        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-            data-target="#modalDetails" class="tip" data-original-title="Details Product">
+        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal" data-target="#modalDetails"
+            class="tip" data-original-title="Details Product">
             {{ $product->name }}</td>
-        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-            data-target="#modalDetails" class="tip" data-original-title="Details Product">
+        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal" data-target="#modalDetails"
+            class="tip" data-original-title="Details Product">
             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-            data-target="#modalDetails" class="tip" data-original-title="Details Product">
+        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal" data-target="#modalDetails"
+            class="tip" data-original-title="Details Product">
             {{ $product->categories[0]->name }}</td>
         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
             data-target="#modalDetails" class="tip" data-original-title="Details Product">
@@ -45,7 +45,8 @@
         </td>
         <td class="text-center" onClick="productDetails({{ $product->id }})" data-toggle="modal"
             data-target="#modalDetails" class="tip" data-original-title="Details Product">
-            <b>{{ $total_qty }}</b></td>
+            <b>{{ $total_qty }}</b>
+        </td>
 
         {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
         <td>
@@ -70,12 +71,8 @@
                             </a>
                         </li>
                         <li>
-                            <a class="" href="#" onclick="
-                                                            var result = confirm('Are you sure you want to delete this record?');
-                                                            if(result){
-                                                            event.preventDefault();
-                                                            document.getElementById('delete-form-{{ $product->id }}').submit();
-                                                            }">
+                            <a class="" href="#"
+                                onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $product->id }}').submit();}">
                                 <i class="fa fa-trash-o"></i> Delete Product
                             </a>
                             <form method="POST" id="delete-form-{{ $product->id }}"
