@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductSearchController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\QuantityAdjustmentController;
 use Illuminate\Support\Facades\Route;
@@ -108,4 +109,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.search_product_details');
     Route::get('/product/warehouse/{id}', [ProductController::class, 'getDataByWarehouse'])
         ->name('product.by_warehouse');
+
+    // ---testing routes--- for product search api.
+    Route::get('/search-products', [ProductSearchController::class, 'searchProducts'])
+        ->name('search.products');
+    Route::get('/result-search-products', [ProductSearchController::class, 'getDataBySearch'])
+        ->name('result.search.products');
 });
