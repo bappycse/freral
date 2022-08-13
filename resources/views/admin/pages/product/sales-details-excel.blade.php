@@ -8,7 +8,7 @@
         </tr>
     </thead>
     <tbody>
-        @forelse ($data as $item)
+        @forelse ($data['order_item'] as $item)
             <tr>
                 <td>{{ $item->product_name }}</td>
                 <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
@@ -19,7 +19,6 @@
             <tr>
                 <th class="text-center" colspan="4">Product Not Found!</th>
             </tr>
-
         @endforelse
 
     </tbody>
@@ -49,7 +48,7 @@
             $grand_total_cost = null;
             $grand_total_sale = null;
         @endphp
-        @forelse ($data as $item)
+        @forelse ($data['order_item'] as $item)
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $item->created_at }}</td>

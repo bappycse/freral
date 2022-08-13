@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Sales Details Report
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>{{ $data['product']->name }}
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -51,9 +51,9 @@
         <div class="col-xs-12">
             <div class="row">
                 <div class="col-xs-4 col-xs-offset-1">
-                    @if ($data->isNotEmpty())
-                        @if ($data[0]->product->productImages[0]->image)
-                            <img src="{{ @App::make('url')->to('/') . '/storage' . $data[0]->product->productImages[0]->image }}"
+                    @if ($data['product'])
+                        @if ($data['product']->product_images)
+                            <img src="{{ @App::make('url')->to('/') . '/storage' . $data['product']->product_images[0]->image }}"
                                 alt="" style="width:300px; height:300px;">
                         @else
                             <img src="{{ asset('admin/images') }}/female.png" alt=""
@@ -84,14 +84,17 @@
                                 @php
                                     $i = 1;
                                 @endphp
-                                @forelse ($data as $item)
+                                @forelse ($data['order_item'] as $item)
                                     @if ($i == 1)
                                         <tr>
                                             <td>{{ $item->product_name }}</td>
-                                            <td class="text-center">{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
-                                            <td class="text-center">{{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                            <td class="text-center">
+                                                {{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                            <td class="text-center">
+                                                {{ $item->product->productColor ? $item->product->productColor->name : '' }}
                                             </td>
-                                            <td class="text-center">{{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                                            <td class="text-center">
+                                                {{ $item->product->productSize ? $item->product->productSize->name : '' }}
                                             </td>
                                         </tr>
                                         @php
@@ -146,7 +149,7 @@
                                     $grand_total_cost = null;
                                     $grand_total_sale = null;
                                 @endphp
-                                @forelse ($data as $item)
+                                @forelse ($data['order_item'] as $item)
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td class="text-center">{{ $item->created_at }}</td>
@@ -161,7 +164,8 @@
                                                 ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                             @endif
                                         </td>
-                                        <td class="text-center">{{ $item->order->warehouse->name }}</td>
+                                        <td class="text-center">
+                                            {{ $item->order->warehouse ? ucfirst($item->order->warehouse->name) : '' }}</td>
                                         <td class="text-right">
                                             {{ $item->quantity }}
                                             @php
