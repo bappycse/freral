@@ -6,7 +6,9 @@
         </td>
         <td>{{ $product->name }}</td>
         <td>{{ $product->sku }}</td>
-        <td>{{ $product->brand->brand_name }}</td>
+        <td>{{ $product->productColor ? $product->productColor->name : '' }}</td>
+        <td>{{ $product->productSize ? $product->productSize->name : '' }}</td>
+        <td>{{ $product->brand ? $product->brand->brand_name : '' }}</td>
     </tr>
 
 @empty

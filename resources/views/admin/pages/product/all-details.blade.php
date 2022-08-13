@@ -52,7 +52,7 @@
                                                 <a href=""> <i class="fa fa-print"></i> Print Barcode/Label </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('admin.product.sales_pdf', $data['product']->id) }}"> <i
+                                                <a href="{{ route('admin.product.details_pdf', $data['product']->id) }}"> <i
                                                         class="fa fa-download"></i> PDF </a>
                                             </li>
                                             <li class="divider"></li>
@@ -105,8 +105,8 @@
                                                             @php
                                                                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                                             @endphp
-                                                            <td style="width:30%;">
-                                                                {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128) !!} </td>
+                                                            <td style="">
+                                                                {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128, 1, 50) !!} </td>
                                                             <td style="width:70%;">
                                                                 {!! QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id)) !!}
                                                             </td>
@@ -189,12 +189,12 @@
                                                             <tbody>
                                                                 @forelse ($data['product']->productPrices as $item)
                                                                     <tr>
-                                                                        <td>{{ $item->warehouse->name }}</td>
+                                                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
                                                                         <td class="text-center">
                                                                             <strong>{{ $item->quantity }}</strong>
                                                                         </td>
                                                                         <td class="text-center">
-                                                                            <strong>{{ $item->price }}</strong>
+                                                                            <strong>{{ number_format($item->price, 2) }}</strong>
                                                                         </td>
                                                                     </tr>
                                                                 @empty
@@ -223,7 +223,7 @@
                                                 </a>
                                             </div>
                                             <div class="btn-group">
-                                                <a href="{{ route('admin.product.sales_pdf', $data['product']->id) }}"
+                                                <a href="{{ route('admin.product.details_pdf', $data['product']->id) }}"
                                                     class="tip btn btn-primary" title="" data-original-title="PDF">
                                                     <i class="fa fa-download"></i>
                                                     <span class="hidden-sm hidden-xs">PDF</span>
@@ -1072,7 +1072,7 @@
                     </div>
                 </div>
                 <div id="sales" class="tab-pane active">
-                    <div class="box">
+                    <div class="box sales-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart nb"></i>
                                 {{ $data['product']->name }}</h2>
@@ -1080,14 +1080,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf2" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.sales_pdf') }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.sales_excel') }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1139,11 +1139,11 @@
                                                                 {{ $item->order->reference_no }}</td>
                                                             <td onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->user ? $item->order->user->name : '' }}
+                                                                {{ $item->order->user ? ucfirst($item->order->user->name) : '' }}
                                                             </td>
                                                             <td onClick="saleDetails({{ $item->order->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
-                                                                {{ $item->order->customer ? $item->order->customer->name : '' }}
+                                                                {{ $item->order->customer ? ucfirst($item->order->customer->name) : '' }}
                                                             </td>
                                                             <td class="text-center">
                                                                 @php
@@ -1155,6 +1155,7 @@
                                                                     href="{{ route('admin.sales.view', $item->order->id) }}">
                                                                     ORD-{{ date('Ymd', strtotime($item->order->order_date)) . '-' . $extrastr . $item->order->id }}
                                                                 </a>
+                                                            </td>
                                                             <td class="text-center"
                                                                 onClick="saleDetails({{ $item->id }})"
                                                                 data-toggle="modal" data-target="#modalDetails">
@@ -1178,9 +1179,9 @@
                                                                             class=" label label-warning">Partial-Returned</span>
                                                                     </div>
                                                                 @else
-                                                                <div class="text-center"><span
-                                                                    class=" label label-success">In Order</span>
-                                                            </div>
+                                                                    <div class="text-center"><span
+                                                                            class=" label label-success">In Order</span>
+                                                                    </div>
                                                                 @endif
                                                             </td>
                                                         </tr>
@@ -1200,7 +1201,7 @@
                     </div>
                 </div>
                 <div id="return" class="tab-pane">
-                    <div class="box">
+                    <div class="box return-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star nb"></i>{{ $data['product']->name }}
                             </h2>
@@ -1208,19 +1209,20 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf2" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.return_pdf') }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls2" class="tip" title=""
+                                        <a href="{{ route('admin.product.return_excel') }}"
+                                            id="xls2" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image2" class="tip image" title=""
+                                        <a href="#" id="image1" class="tip image" title=""
                                             data-original-title="Save Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -1279,15 +1281,13 @@
                                                             <td class="text-center"
                                                                 onClick="returnProductDetails({{ $item->product_return->id }})"
                                                                 data-toggle="modal" data-target="#returnModalDetails">
-                                                                {{ $item->warehouse->name }}</td>
-                                                            <td class="text-center">
-                                                                <a href="#"
-                                                                    onClick="customerView({{ $item->customer_id }})"
-                                                                    class="external" data-toggle="modal"
-                                                                    data-target="#customerModalView" tabindex="-1">
-                                                                    {{ $item->customer->name }}
-
-                                                                </a>
+                                                                {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
+                                                            </td>
+                                                            <td class="text-center"
+                                                                onClick="customerView({{ $item->customer_id }})"
+                                                                class="external" data-toggle="modal"
+                                                                data-target="#customerModalView" tabindex="-1">
+                                                                {{ $item->customer ? ucfirst($item->customer->name) : '' }}
                                                             </td>
                                                             <td class="text-center"
                                                                 onClick="returnProductDetails({{ $item->product_return->id }})"
@@ -1319,7 +1319,7 @@
                     </div>
                 </div>
                 <div id="purchases" class="tab-pane">
-                    <div class="box">
+                    <div class="box purchase-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
                             </h2>
@@ -1327,14 +1327,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf2" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.purchase_pdf') }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls2" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.purchase_excel') }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1372,41 +1372,46 @@
                                                 <tbody role="alert" aria-live="polite" aria-relevant="all">
 
                                                     @forelse ($data['purchase'] as $item)
-                                                        <tr>
-                                                            <td class="text-center">{{ $loop->iteration }}</td>
-                                                            <td class="text-center"
-                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
-                                                                data-toggle="modal" data-target="#purchaseModalDetails">
-                                                                {{ $item->purchase_date }}</td>
-                                                            <td class="text-center">
-                                                                @php
-                                                                    $extrastr = $item->purchase->id;
-                                                                    if (strlen($item->purchase->id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
-                                                                    }
-                                                                @endphp
-                                                                <a
-                                                                    href="{{ route('admin.purchase.show', $item->purchase->id) }}">
-                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
-                                                                </a>
-                                                            </td>
-                                                            <td class="text-center"
-                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
-                                                                data-toggle="modal" data-target="#purchaseModalDetails">
-                                                                {{ $item->quantity }}</td>
-                                                            <td class="text-center"
-                                                                onClick="purchaseDetails({{ $item->purchase->id }})"
-                                                                data-toggle="modal" data-target="#purchaseModalDetails">
-                                                                {{ $item->purchase_cost }}</td>
-                                                            <td>
-                                                                <div class="text-right"
+                                                        @if ($item->purchase)
+                                                            <tr>
+                                                                <td class="text-center">{{ $loop->iteration }}</td>
+                                                                <td class="text-center"
                                                                     onClick="purchaseDetails({{ $item->purchase->id }})"
                                                                     data-toggle="modal"
                                                                     data-target="#purchaseModalDetails">
-                                                                    {{ $item->total_cost }}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
+                                                                    {{ $item->purchase_date }}</td>
+                                                                <td class="text-center">
+                                                                    @php
+                                                                        $extrastr = $item->purchase->id;
+                                                                        if (strlen($item->purchase->id) < 6) {
+                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase->id)));
+                                                                        }
+                                                                    @endphp
+                                                                    <a
+                                                                        href="{{ route('admin.purchase.show', $item->purchase->id) }}">
+                                                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase->id }}
+                                                                    </a>
+                                                                </td>
+                                                                <td class="text-center"
+                                                                    onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                    data-toggle="modal"
+                                                                    data-target="#purchaseModalDetails">
+                                                                    {{ $item->quantity }}</td>
+                                                                <td class="text-center"
+                                                                    onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                    data-toggle="modal"
+                                                                    data-target="#purchaseModalDetails">
+                                                                    {{ $item->purchase_cost }}</td>
+                                                                <td>
+                                                                    <div class="text-right"
+                                                                        onClick="purchaseDetails({{ $item->purchase->id }})"
+                                                                        data-toggle="modal"
+                                                                        data-target="#purchaseModalDetails">
+                                                                        {{ $item->total_cost }}
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        @endif
                                                     @empty
                                                         <tr>
                                                             <td>No Date Found</td>
@@ -1422,7 +1427,7 @@
                     </div>
                 </div>
                 <div id="purchaseReturn" class="tab-pane">
-                    <div class="box">
+                    <div class="box purchase-return-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star nb"></i> {{ $data['product']->name }}
                             </h2>
@@ -1430,19 +1435,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf2" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.purchase_return_pdf') }}"
+                                            class="tip" title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls2" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.purchase_return_excel') }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image2" class="tip image" title=""
+                                        <a href="#" id="image3" class="tip image" title=""
                                             data-original-title="Save Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -1528,24 +1533,24 @@
                     </div>
                 </div>
                 <div id="transfers" class="tab-pane">
-                    <div class="box">
+                    <div class="box transfer-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-star-o nb"></i>{{ $data['product']->name }}</h2>
 
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf3" class="tip" title=""
-                                            data-original-title="Download as PDF"><i
+                                        <a href="{{ route('admin.product.tranfer_pdf') }}" id="pdf3"
+                                            class="tip" title="" data-original-title="Download as PDF"><i
                                                 class="icon fa fa-file-pdf-o"></i></a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls3" class="tip" title=""
-                                            data-original-title="Download as XLS"><i
+                                        <a href="{{ route('admin.product.tranfer_excel') }}" id="xls3"
+                                            class="tip" title="" data-original-title="Download as XLS"><i
                                                 class="icon fa fa-file-excel-o"></i></a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image3" class="tip image" title=""
+                                        <a href="#" id="image4" class="tip image" title=""
                                             data-original-title="Save Image"><i
                                                 class="icon fa fa-file-picture-o"></i></a>
                                     </li>
@@ -1570,8 +1575,6 @@
                                                     <th>Warehouse (From)</th>
                                                     <th>Warehouse (To)</th>
                                                     <th>Quantity</th>
-                                                    <th>Price</th>
-                                                    <th>Grand Total</th>
                                                 </tr>
                                             </thead>
 
@@ -1580,7 +1583,7 @@
                                                 @forelse ($data['transfer'] as $item)
                                                     <tr class="" id="">
                                                         <td> {{ $loop->iteration }}</td>
-                                                        <td class="text-center" class="text-center"
+                                                        <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->transfer->date }}</td>
@@ -1595,29 +1598,19 @@
                                                                 href="{{ route('admin.transfer.show', $item->transfer->id) }}">
                                                                 TRF-{{ date('Ymd', strtotime($item->transfer->date)) . '-' . $extrastr . $item->transfer->id }}</a>
                                                         </td>
-                                                        <td class="text-center" class="text-center"
+                                                        <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->transfer->warehouse->name }}
+                                                            {{ ucfirst($item->transfer->warehouse->name) }}
                                                         </td>
-                                                        <td class="text-center" class="text-center"
+                                                        <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $item->transfer->toWarehouse->name }}</td>
-                                                        <td class="text-center" class="text-center"
+                                                            {{ ucfirst($item->transfer->toWarehouse->name) }}</td>
+                                                        <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
                                                             {{ $item->unit_quantity }}</td>
-                                                        <td class="text-center" class="text-center"
-                                                            onClick="transferDetails({{ $item->transfer->id }})"
-                                                            data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ $data['product']->cost_price }}
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <div class="text-right">
-                                                                {{ $item->unit_quantity * $data['product']->cost_price }}
-                                                            </div>
-                                                        </td>
                                                     </tr>
                                                 @empty
                                                     <tr>
@@ -1633,7 +1626,7 @@
                     </div>
                 </div>
                 <div id="quotes" class="tab-pane">
-                    <div class="box">
+                    <div class="box quotion-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>{{ $data['product']->name }}
                             </h2>
@@ -1641,19 +1634,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.product.quatation_pdf') }}" class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
+                                        <a href="{{ route('admin.product.quatation_excel') }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip image" title=""
+                                        <a href="#" id="image5" class="tip image" title=""
                                             data-original-title="Save Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -1685,7 +1678,7 @@
                                                 </thead>
 
                                                 <tbody>
-                                                    @forelse ($data['quotations '] as $item)
+                                                    @forelse ($data['quotations'] as $item)
                                                         <tr class="odd">
                                                             <td class="text-center">{{ $loop->iteration }}</td>
                                                             <td class="text-center"
@@ -1747,7 +1740,7 @@
                     </div>
                 </div>
                 <div id="damages" class="tab-pane">
-                    <div class="box">
+                    <div class="box quantity-adjsutment-table">
                         <div class="box-header">
                             <h2 class="blue"><i class="fa-fw fa fa-heart-o nb"></i>{{ $data['product']->name }}
                             </h2>
@@ -1755,19 +1748,19 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="#" id="pdf1" class="tip" title=""
+                                        <a href="{{ route('admin.product.quantity_adjustment_pdf') }}" class="tip" title=""
                                             data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="xls1" class="tip" title=""
+                                        <a href="{{ route('admin.product.quantity_adjustment_excel') }}" class="tip" title=""
                                             data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="#" id="image1" class="tip image" title=""
+                                        <a href="#" id="image6" class="tip image" title=""
                                             data-original-title="Save Image">
                                             <i class="icon fa fa-file-picture-o"></i>
                                         </a>
@@ -1985,89 +1978,95 @@
                 </div>
             </div>
         </div>
+        <script type="text/javascript" src="{{ asset('admin/js/html2canvas.min.js') }}"></script>
         <script type="text/javascript">
-            $(document).ready(function() {
-                $("#pdf").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getSalesReport/pdf/?v=1&product=370";
-                    return false;
+            // $(document).ready(function() {
+            //     $(".image").click(function(event) {
+            //         var box = $(this).closest(".sales-table");
+            //         event.preventDefault();
+            //         html2canvas(box, {
+            //             onrendered: function(canvas) {
+            //                 openImg(canvas.toDataURL());
+            //             },
+            //         });
+            //         return false;
+            //     });
+            // });
+            $('#image').click(function() {
+                html2canvas($('.sales-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-sales-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#xls").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getSalesReport/0/xls/?v=1&product=370";
-                    return false;
+            });
+            $('#image1').click(function() {
+                html2canvas($('.return-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-return-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#pdf1").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getQuotesReport/pdf/?v=1&product=370";
-                    return false;
+            });
+            $('#image2').click(function() {
+                html2canvas($('.purchase-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-purchase-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#xls1").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getQuotesReport/0/xls/?v=1&product=370";
-                    return false;
+            });
+            $('#image3').click(function() {
+                html2canvas($('.purchase-return-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-return-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#pdf2").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getPurchasesReport/pdf/?v=1&product=370";
-                    return false;
+            });
+            $('#image4').click(function() {
+                html2canvas($('.transfer-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-transfer-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#xls2").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getPurchasesReport/0/xls/?v=1&product=370";
-                    return false;
+            });
+            $('#image5').click(function() {
+                html2canvas($('.quotion-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-quotation-report.jpg';
+                        a.click();
+                    }
                 });
-                $("#pdf3").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getTransfersReport/pdf/?v=1&product=370";
-                    return false;
-                });
-                $("#xls3").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getTransfersReport/0/xls/?v=1&product=370";
-                    return false;
-                });
-                $("#pdf4").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/products/getadjustments/pdf/?v=1&product=370";
-                    return false;
-                });
-                $("#xls4").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/products/getadjustments/0/xls/?v=1&product=370";
-                    return false;
-                });
-                $("#pdf5").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getAdjustmentReport/pdf/?v=1view";
-                    return false;
-                });
-                $("#xls5").click(function(event) {
-                    event.preventDefault();
-                    window.location.href =
-                        "http://localhost/azanholesale/admin/reports/getAdjustmentReport/0/xls/?v=1view";
-                    return false;
-                });
-                $(".image").click(function(event) {
-                    var box = $(this).closest(".box");
-                    event.preventDefault();
-                    html2canvas(box, {
-                        onrendered: function(canvas) {
-                            openImg(canvas.toDataURL());
-                        },
-                    });
-                    return false;
+            });
+            $('#image6').click(function() {
+                html2canvas($('.quantity-adjsutment-table'), {
+                    onrendered: function(canvas) {
+                        var a = document.createElement('a');
+                        // toDataURL defaults to png, so we need to request a jpeg, then convert for file download.
+                        a.href = canvas.toDataURL("image/jpeg").replace("image/jpeg", "image/octet-stream");
+                        a.download = 'Product-quantity-adjsutment-report.jpg';
+                        a.click();
+                    }
                 });
             });
         </script>
@@ -2089,7 +2088,7 @@
                 </div>
                 <div class="modal-body">
 
-                    <span id="quantity_details_content"></span>
+                    <span id="customer_details_content"></span>
 
 
                     <script type="text/javascript">
@@ -2104,206 +2103,205 @@
     {{-- End Insert Modal --}}
 @endsection
 
-{{-- @push('select2_scripts')
-    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
-@endpush --}}
-<script>
-    function customerView(customerId) {
-        // console.log(orderId);
-        $.ajax({
+@push('scripts')
+    <script>
+        function customerView(customerId) {
+            // console.log(customerId);
+            $.ajax({
 
-                url: '{{ URL::route('admin.customers.show', 'customerId') }}',
-                type: 'GET',
-                data: {
-                    id: customerId,
-                },
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#customer_details_content").html(data.html);
-                // console.log(data);
+                    $("#customer_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-    // function productDetails(productId) {
-    //     // console.log(productId);
-    //     $.ajax({
-    //             url: '{{ URL::route('admin.products.show', 'productId') }}',
-    //             type: 'GET',
-    //             data: {
-    //                 id: productId
-    //             },
+        // function productDetails(productId) {
+        //     // console.log(productId);
+        //     $.ajax({
+        //             url: '{{ URL::route('admin.products.show', 'productId') }}',
+        //             type: 'GET',
+        //             data: {
+        //                 id: productId
+        //             },
 
-    //         })
+        //         })
 
-    //         .done(function(data) {
+        //         .done(function(data) {
 
-    //             $("#details_content").html(data.html);
-    //             // console.log(data);
+        //             $("#details_content").html(data.html);
+        //             // console.log(data);
 
-    //         })
-    //         .fail(function(jqXHR, ajaxOptions, thrownError) {
-    //             alert("server not responding....");
-    //         })
-    // }
+        //         })
+        //         .fail(function(jqXHR, ajaxOptions, thrownError) {
+        //             alert("server not responding....");
+        //         })
+        // }
 
-    function saleDetails(saletId) {
-        // console.log(saletId);
-        $.ajax({
-                url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
-                type: 'GET',
-                data: {
-                    id: saletId
-                },
+        function saleDetails(saletId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                    type: 'GET',
+                    data: {
+                        id: saletId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#details_content").html(data.html);
-                // console.log(data);
+                    $("#details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-    function quotationDetails(id) {
-        // console.log(saletId);
-        $.ajax({
-                url: '{{ URL::route('admin.quotation.modal.view') }}',
-                type: 'GET',
-                data: {
-                    quotation_id: id
-                },
+        function quotationDetails(id) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.quotation.modal.view') }}',
+                    type: 'GET',
+                    data: {
+                        quotation_id: id
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#quotation_details_content").html(data.html);
-                // console.log(data);
+                    $("#quotation_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-    function quantityAdjustmentDetails(qaId) {
-        // console.log(qaId);
-        $.ajax({
-                url: '{{ URL::route('admin.quantity_adjustments.show', 'qaId') }}',
-                type: 'GET',
-                data: {
-                    id: qaId
-                },
+        function quantityAdjustmentDetails(qaId) {
+            // console.log(qaId);
+            $.ajax({
+                    url: '{{ URL::route('admin.quantity_adjustments.show', 'qaId') }}',
+                    type: 'GET',
+                    data: {
+                        id: qaId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#quantity_details_content").html(data.html);
-                // console.log(data);
+                    $("#quantity_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-    function purchaseDetails(purchasetId) {
-        // console.log(saletId);
-        $.ajax({
-                url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
-                type: 'GET',
-                data: {
-                    id: purchasetId
-                },
+        function purchaseDetails(purchasetId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.purchase.modal', 'purchasetId') }}',
+                    type: 'GET',
+                    data: {
+                        id: purchasetId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#purchase_details_content").html(data.html);
-                // console.log(data);
+                    $("#purchase_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    }
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
 
-    function PurchaseReturnDetails(pReturntId) {
-        // console.log(pReturntId);
-        $.ajax({
-                url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
-                type: 'GET',
-                data: {
-                    id: pReturntId
-                },
+        function PurchaseReturnDetails(pReturntId) {
+            // console.log(pReturntId);
+            $.ajax({
+                    url: '{{ URL::route('admin.purchasereturn.modal', 'pReturntId') }}',
+                    type: 'GET',
+                    data: {
+                        id: pReturntId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#purchase_return_details_content").html(data.html);
-                // console.log(data);
+                    $("#purchase_return_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    };
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
 
-    function returnProductDetails(rProductId) {
-        // console.log(rProductId);
-        $.ajax({
-                url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
-                type: 'GET',
-                data: {
-                    id: rProductId
-                },
+        function returnProductDetails(rProductId) {
+            // console.log(rProductId);
+            $.ajax({
+                    url: '{{ URL::route('admin.return.modal', 'rProductId') }}',
+                    type: 'GET',
+                    data: {
+                        id: rProductId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#return_details_content").html(data.html);
-                // console.log(data);
+                    $("#return_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    };
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
 
-    function transferDetails(transferId) {
-        // console.log(transferId);
-        $.ajax({
-                url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
-                type: 'GET',
-                data: {
-                    id: transferId
-                },
+        function transferDetails(transferId) {
+            // console.log(transferId);
+            $.ajax({
+                    url: '{{ URL::route('admin.transfer.modal', 'transferId') }}',
+                    type: 'GET',
+                    data: {
+                        id: transferId
+                    },
 
-            })
+                })
 
-            .done(function(data) {
+                .done(function(data) {
 
-                $("#transfer_details_content").html(data.html);
-                // console.log(data);
+                    $("#transfer_details_content").html(data.html);
+                    // console.log(data);
 
-            })
-            .fail(function(jqXHR, ajaxOptions, thrownError) {
-                alert("server not responding....");
-            })
-    };
-</script>
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        };
+    </script>
+@endpush

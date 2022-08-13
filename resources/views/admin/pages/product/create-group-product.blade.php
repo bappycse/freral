@@ -6,7 +6,7 @@
 @push('styles')
     <link href="image.css" rel="stylesheet" type="text/css" />
     <!-- CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/css/smart_wizard_all.min.css" rel="stylesheet"
+    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet"
         type="text/css" />
     <style>
         /* product details scroll style */
@@ -47,7 +47,7 @@
             color: black;
         }
     </style>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.min.js"></script>
 @endpush
 @section('content')
     <div class="box-header">
@@ -436,7 +436,7 @@
 
 @push('scripts')
     <!-- Include SmartWizard JavaScript source -->
-    <script src="https://cdn.jsdelivr.net/npm/smartwizard@5/dist/js/jquery.smartWizard.min.js" type="text/javascript">
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript">
     </script>
 
     <script type="text/javascript">

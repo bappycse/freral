@@ -2,6 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ProductPurchaseReportExport;
+use App\Exports\ProductPurchaseReturnReportExport;
+use App\Exports\ProductQuantityAdjustmentReportExport;
+use App\Exports\ProductQuatationReportExport;
+use App\Exports\ProductReturnReportExport;
+use App\Exports\ProductSalesReportExport;
+use App\Exports\ProductTransferReportExport;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Brand;
@@ -30,6 +37,7 @@ use App\Models\QuantityAdjustment;
 use App\Models\QuantityAdjustmentItem;
 use App\Models\QuotationItem;
 use App\Models\TransferItem;
+use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
 class ProductController extends Controller
@@ -1057,7 +1065,7 @@ class ProductController extends Controller
         }
     }
 
-    public function all_details($id)
+    public function all_details(Request $request, $id)
     {
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
@@ -1070,42 +1078,156 @@ class ProductController extends Controller
         } else {
             $data['product']->avg_cost = $data['product']->cost_price;
         }
+        $request->session()->put('sales',  $data['product']);
 
         $data['sales'] = ProductOrderItem::orderBy('id', 'DESC')
             ->with(['order' => function ($query) {
                 $query->with(['warehouse', 'customer', 'user']);
             }])
             ->where('product_id', $id)->get();
+        $request->session()->put('sales',  $data['sales']);
 
         $data['purchase'] = PurchaseItem::with('purchase', 'warehouse')->where('product_id', $id)->get();
+        $request->session()->put('purchase',  $data['purchase']);
+
         $data['purchase_return'] = PurchaseReturnItem::with('purchase_return', 'warehouse')->where('product_id', $id)->get();
+        $request->session()->put('purchase_return',  $data['purchase_return']);
 
         $data['return'] = ProductReturnItem::with('product_return', 'customer', 'biller')->where('product_id', $id)->get();
+        $request->session()->put('return',  $data['return']);
 
         $data['transfer'] = TransferItem::with(['transfer' => function ($q) {
             $q->with(['warehouse', 'toWarehouse']);
         }])->where('product_id', $id)->get();
+        $request->session()->put('transfer',  $data['transfer']);
 
-        $data['quotations '] = QuotationItem::with(['quotation' => function ($query) {
+        $data['quotations'] = QuotationItem::with(['quotation' => function ($query) {
             $query->with('biller', 'customer');
         }])->where('product_id', $id)->get();
+        $request->session()->put('quotations',  $data['quotations']);
 
         $data['quantity_adjustment'] = QuantityAdjustmentItem::with(['product', 'quantity_adjustment' => function ($query) {
             $query->with('user', 'warehouse');
         }])->where('product_id', $id)->get();
+        $request->session()->put('quantity_adjustment',  $data['quantity_adjustment']);
+
         return view('admin.pages.product.all-details', compact('data'));
     }
 
-    public function sales_pdf_by_product($id)
+    public function product_details_pdf($id)
     {
-        $data =  $product = Product::with(['brand', 'unit', 'categories' => function ($query) {
+        $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
             $query->with('warehouse');
-        }])->findOrFail($id);
-        view()->share('product', $data);
-        $pdf = PDF::loadView('admin.pages.product.product-sales-pdf', $data);
+        }, 'purchase_item'])->find($id);
 
-        return $pdf->download('sales_detail.pdf');
+        if ($data['product']->purchase_item->sum('quantity') > 0) {
+            $data['product']->avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+        } else {
+            $data['product']->avg_cost = $data['product']->cost_price;
+        }
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-details-pdf', $data);
+        return $pdf->download($data['product']->sku . '.pdf');
+    }
+
+    public function product_sales_pdf(Request $request)
+    {
+        $data = $request->session()->get('sales');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-sales-pdf', $data);
+        return $pdf->download('Product-Sale-Report.pdf');
+    }
+    public function product_sales_excel(Request $request)
+    {
+        $data = $request->session()->get('sales');
+        $exl = Excel::download(new ProductSalesReportExport($data), 'Product-Sales-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_return_pdf(Request $request)
+    {
+        $data = $request->session()->get('return');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-return-pdf', $data);
+        return $pdf->download('Product-Return-Report.pdf');
+    }
+    public function product_return_excel(Request $request)
+    {
+        $data = $request->session()->get('return');
+        $exl = Excel::download(new ProductReturnReportExport($data), 'Product-Return-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_purchase_pdf(Request $request)
+    {
+        $data = $request->session()->get('purchase');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-purchase-pdf', $data);
+        return $pdf->download('Product-Purchase-Report.pdf');
+    }
+    public function product_purchase_excel(Request $request)
+    {
+        $data = $request->session()->get('purchase');
+        $exl = Excel::download(new ProductPurchaseReportExport($data), 'Product-Purchase-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_purchase_return_pdf(Request $request)
+    {
+        $data = $request->session()->get('purchase_return');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-purchase-return-pdf', $data);
+        return $pdf->download('Product-Purchase-Return-Report.pdf');
+    }
+    public function product_purchase_return_excel(Request $request)
+    {
+        $data = $request->session()->get('purchase_return');
+        $exl = Excel::download(new ProductPurchaseReturnReportExport($data), 'Product-Purchase-Return-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_tranfer_pdf(Request $request)
+    {
+        $data = $request->session()->get('transfer');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-transfer-pdf', $data);
+        return $pdf->download('Product-Transfer-Report.pdf');
+    }
+    public function product_tranfer_excel(Request $request)
+    {
+        $data = $request->session()->get('transfer');
+        $exl = Excel::download(new ProductTransferReportExport($data), 'Product-Transfer-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_quatation_pdf(Request $request)
+    {
+        $data = $request->session()->get('quotations');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-quotation-pdf', $data);
+        return $pdf->download('Product-Quotation-Report.pdf');
+    }
+    public function product_quatation_excel(Request $request)
+    {
+        $data = $request->session()->get('quotations');
+        $exl = Excel::download(new ProductQuatationReportExport($data), 'Product-Quotation-Report.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function product_quantity_adjustment_pdf(Request $request)
+    {
+        $data = $request->session()->get('quantity_adjustment');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.product-quantity-adjustment-pdf', $data);
+        return $pdf->download('Product-Quantity-Adjustment-Report.pdf');
+    }
+    public function product_quantity_adjustment_excel(Request $request)
+    {
+        $data = $request->session()->get('quantity_adjustment');
+        $exl = Excel::download(new ProductQuantityAdjustmentReportExport($data), 'Product-Quantity-Adjustment-Report.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 }
