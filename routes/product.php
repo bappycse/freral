@@ -49,7 +49,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.purchase_pdf');
     Route::get('/product-purchase-excel', [ProductController::class, 'product_purchase_excel'])
         ->name('product.purchase_excel');
-        
+
     Route::get('/product-purchase-return-pdf', [ProductController::class, 'product_purchase_return_pdf'])
         ->name('product.purchase_return_pdf');
     Route::get('/product-purchase-return-excel', [ProductController::class, 'product_purchase_return_excel'])
@@ -110,6 +110,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::get('/product/warehouse/{id}', [ProductController::class, 'getDataByWarehouse'])
         ->name('product.by_warehouse');
 
+    // product search history list route
+    Route::get('/search-history', [ProductSearchController::class, 'searchHistory'])
+        ->name('search.history');
+    Route::get('/search-history-pdf', [ProductSearchController::class, 'searchHistoryPdf'])
+        ->name('search_history.pdf');
+    Route::get('/search-history-excel', [ProductSearchController::class, 'searchHistoryExcel'])
+        ->name('search_history.excel');
     // ---testing routes--- for product search api.
     Route::get('/search-products', [ProductSearchController::class, 'searchProducts'])
         ->name('search.products');

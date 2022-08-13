@@ -2,12 +2,36 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SearchHistoryExport;
 use App\Models\Brand;
 use App\Models\Product;
+use App\Models\SearchHistory;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use PDF;
 
 class ProductSearchController extends Controller
 {
+    public function searchHistory()
+    {
+        $data = SearchHistory::latest()->get();
+        return view('admin.pages.product.search-history',compact('data'));
+    }
+
+    public function  searchHistoryPdf(Request $request)
+    {
+        $data = SearchHistory::latest()->get();
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.search-history-pdf', $data);
+        return $pdf->download('Search-history.pdf');
+    }
+    public function searchHistoryExcel(Request $request)
+    {
+        $data = SearchHistory::latest()->get();
+        $exl = Excel::download(new SearchHistoryExport($data), 'Search-history.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
     public function searchProducts()
     {
         return view('admin.pages.product.search-products');
