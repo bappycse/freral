@@ -40,6 +40,11 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::get('sales-search/{id}', [SaleController::class, 'salesSearch'])
         ->name('sales.sales_search');
+    Route::get('sales-search-excel', [SaleController::class, 'salesSearchExcel'])
+        ->name('sales.sales_search_excel');
+    Route::get('sales-search-pdf', [SaleController::class, 'salesSerachPdf'])
+        ->name('sales.sales-search_pdf');
+
     Route::post('sales-details', [SaleController::class, 'saleDetails'])
         ->name('sales.sales_details');
     Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])

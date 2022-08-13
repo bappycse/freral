@@ -15,9 +15,10 @@ class CreateSearchHistoriesTable extends Migration
     {
         Schema::create('search_histories', function (Blueprint $table) {
             $table->id();
-            $table->string('word');
+            $table->string('search_word');
             $table->string('ip_address');
-            $table->string('browser');
+            $table->string('country_name');
+            $table->string('browser_name');
             $table->timestamps();
             $table->softDeletes();
         });
