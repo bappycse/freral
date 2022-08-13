@@ -1,7 +1,7 @@
 <link href="{{ public_path('admin/styles/pdf/bootstrap.min.css') }}" rel="stylesheet">
 <link href="{{ public_path('admin/styles/pdf/pdf.css') }}" rel="stylesheet">
 <style>
-    *{
+    * {
         margin: 0;
         padding: 0;
     }
@@ -26,9 +26,10 @@
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                         @endphp
                         <td style="">
-                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128,1.5,50) !!} </td>
+                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128, 1.5, 50) !!} </td>
                         <td style="width:70%;">
-                            <img src="data:image/png;base64, {{ base64_encode(QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id))) }} ">
+                            <img
+                                src="data:image/png;base64, {{ base64_encode(QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id))) }} ">
                         </td>
                     </tr>
                     <tr>
@@ -37,7 +38,7 @@
                     </tr>
                     <tr>
                         <td>Name</td>
-                        <td>{{ $data['product']->name }}</td> 
+                        <td>{{ $data['product']->name }}</td>
                     </tr>
                     <tr>
                         <td>SKU</td>
@@ -107,15 +108,17 @@
                         </thead>
                         <tbody>
                             @forelse ($data['product']->productPrices as $item)
-                                <tr>
-                                    <td>{{ ucfirst($item->warehouse->name) }}</td>
-                                    <td class="text-center">
-                                        <strong>{{ $item->quantity }}</strong>
-                                    </td>
-                                    <td class="text-center">
-                                        <strong>{{ number_format($item->price, 2) }}</strong>
-                                    </td>
-                                </tr>
+                                @if ($item->warehouse)
+                                    <tr>
+                                        <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td class="text-center">
+                                            <strong>{{ $item->quantity }}</strong>
+                                        </td>
+                                        <td class="text-center">
+                                            <strong>{{ number_format($item->price, 2) }}</strong>
+                                        </td>
+                                    </tr>
+                                @endif
                             @empty
                                 Product Price Not Found!
                             @endforelse

@@ -165,7 +165,10 @@
                                             @endif
                                         </td>
                                         <td class="text-center">
-                                            {{ $item->order->warehouse ? ucfirst($item->order->warehouse->name) : '' }}</td>
+                                            @if ($item->order)
+                                                {{ $item->order->warehouse ? ucfirst($item->order->warehouse->name) : '' }}
+                                            @endif
+                                        </td>
                                         <td class="text-right">
                                             {{ $item->quantity }}
                                             @php
