@@ -26,7 +26,7 @@
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                         @endphp
                         <td style="">
-                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128) !!} </td>
+                            {!! $generator->getBarcode($data['product']->sku, $generator::TYPE_CODE_128,1.5,50) !!} </td>
                         <td style="width:70%;">
                             <img src="data:image/png;base64, {{ base64_encode(QrCode::size(100)->generate(route('admin.product.all_details', $data['product']->id))) }} ">
                         </td>
