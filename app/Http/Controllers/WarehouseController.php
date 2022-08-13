@@ -128,8 +128,8 @@ class WarehouseController extends Controller
         $return_item = ProductReturnItem::where('warehouse_id', $id)->first('warehouse_id');
         $purchase_return_item = PurchaseReturnItem::where('warehouse_id', $id)->first('warehouse_id');
 
-       
-        if ($purchase_item && $sales_item && $return_item && $purchase_return_item) {
+
+        if ($purchase_item || $sales_item || $return_item || $purchase_return_item) {
             return redirect()->back()->with('error', 'Warehouse can not be deleted as it has purchase item, sales item, return item, purchase return item attachment.');
         } else {
             Warehouse::destroy($id);
