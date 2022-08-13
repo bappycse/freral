@@ -114,11 +114,13 @@
                         </thead>
                         <tbody>
                             @forelse ($result->productPrices as $item)
-                                <tr>
-                                    <td>{{ ucfirst($item->warehouse->name) }}</td>
-                                    <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
-                                    <td class="text-center"><strong>{{ $item->price }}</strong></td>
-                                </tr>
+                                @if ($item->warehouse)
+                                    <tr>
+                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                        <td class="text-center"><strong>{{ $item->quantity }}</strong></td>
+                                        <td class="text-center"><strong>{{ $item->price }}</strong></td>
+                                    </tr>
+                                @endif
                             @empty
                                 Product Price Not Found!
                             @endforelse

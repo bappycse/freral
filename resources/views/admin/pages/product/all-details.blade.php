@@ -188,15 +188,18 @@
                                                             </thead>
                                                             <tbody>
                                                                 @forelse ($data['product']->productPrices as $item)
-                                                                    <tr>
-                                                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
-                                                                        <td class="text-center">
-                                                                            <strong>{{ $item->quantity }}</strong>
-                                                                        </td>
-                                                                        <td class="text-center">
-                                                                            <strong>{{ number_format($item->price, 2) }}</strong>
-                                                                        </td>
-                                                                    </tr>
+                                                                    @if ($item->warehouse)
+                                                                        <tr>
+                                                                            <td>{{ ucfirst($item->warehouse->name) }}
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong>{{ $item->quantity }}</strong>
+                                                                            </td>
+                                                                            <td class="text-center">
+                                                                                <strong>{{ number_format($item->price, 2) }}</strong>
+                                                                            </td>
+                                                                        </tr>
+                                                                    @endif
                                                                 @empty
                                                                     Product Price Not Found!
                                                                 @endforelse
@@ -1080,14 +1083,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.sales_pdf') }}"
-                                            class="tip" title="" data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.sales_pdf') }}" class="tip" title=""
+                                            data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.sales_excel') }}"
-                                            class="tip" title="" data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.sales_excel') }}" class="tip" title=""
+                                            data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1209,15 +1212,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.return_pdf') }}"
-                                            class="tip" title="" data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.return_pdf') }}" class="tip" title=""
+                                            data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.return_excel') }}"
-                                            id="xls2" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.return_excel') }}" id="xls2"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1327,14 +1329,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.purchase_pdf') }}"
-                                            class="tip" title="" data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.purchase_pdf') }}" class="tip"
+                                            title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.purchase_excel') }}"
-                                            class="tip" title="" data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.purchase_excel') }}" class="tip"
+                                            title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1435,14 +1437,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.purchase_return_pdf') }}"
-                                            class="tip" title="" data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.purchase_return_pdf') }}" class="tip"
+                                            title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.purchase_return_excel') }}"
-                                            class="tip" title="" data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.purchase_return_excel') }}" class="tip"
+                                            title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1601,12 +1603,13 @@
                                                         <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ ucfirst($item->transfer->warehouse->name) }}
+                                                            {{ $item->transfer->warehouse ? ucfirst($item->transfer->warehouse->name) : '' }}
                                                         </td>
                                                         <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
-                                                            {{ ucfirst($item->transfer->toWarehouse->name) }}</td>
+                                                            {{ $item->transfer->toWarehouse ? ucfirst($item->transfer->toWarehouse->name) : '' }}
+                                                        </td>
                                                         <td class="text-center"
                                                             onClick="transferDetails({{ $item->transfer->id }})"
                                                             data-toggle="modal" data-target="#transferModalDetails">
@@ -1634,14 +1637,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.quatation_pdf') }}" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.quatation_pdf') }}" class="tip"
+                                            title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.quatation_excel') }}" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.quatation_excel') }}" class="tip"
+                                            title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>
@@ -1748,14 +1751,14 @@
                             <div class="box-icon">
                                 <ul class="btn-tasks">
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.quantity_adjustment_pdf') }}" class="tip" title=""
-                                            data-original-title="Download as PDF">
+                                        <a href="{{ route('admin.product.quantity_adjustment_pdf') }}" class="tip"
+                                            title="" data-original-title="Download as PDF">
                                             <i class="icon fa fa-file-pdf-o"></i>
                                         </a>
                                     </li>
                                     <li class="dropdown">
-                                        <a href="{{ route('admin.product.quantity_adjustment_excel') }}" class="tip" title=""
-                                            data-original-title="Download as XLS">
+                                        <a href="{{ route('admin.product.quantity_adjustment_excel') }}"
+                                            class="tip" title="" data-original-title="Download as XLS">
                                             <i class="icon fa fa-file-excel-o"></i>
                                         </a>
                                     </li>

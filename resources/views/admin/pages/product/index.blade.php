@@ -149,11 +149,11 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="tip"
                                             data-original-title="Details Product"> {{ $product->sku }} </td>
-                                        <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
+                                        <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="tip"
                                             data-original-title="Details Product">{{ $product->name }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails" class="tip"
@@ -182,9 +182,12 @@
                                             $total_qty = 0;
                                         @endphp
                                         @forelse ($product->productPrices as $item)
-                                            <span>{{ ucfirst($item->warehouse->name) }}
-                                            </span>: <b>{{ $item->quantity }}
-                                            </b><br>
+                                            @if ($item->warehouse)
+                                                <span>{{ ucfirst($item->warehouse->name) }}
+                                                </span>: <b>{{ $item->quantity }}
+                                                </b><br>
+                                            @endif
+
                                             @php
                                                 $total_qty += $item->quantity;
                                             @endphp

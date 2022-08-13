@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\SalesDetailsExport;
+use App\Exports\SaleSearchReportExport;
 use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
@@ -423,7 +424,7 @@ class SaleController extends Controller
                     $sale_price = $product_details->offer_price;
                 } else {
                     $offer_price = 0;
-                     $sale_price = $product_details->price;
+                    $sale_price = $product_details->price;
                 }
 
                 $sale_price = $sale_price ? $sale_price : $product_details->price - $offer_price;
@@ -958,22 +959,44 @@ class SaleController extends Controller
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
 
-        return $pdf->download('Order-'.$data->order_date.'-'.$data->id.'.pdf');
+        return $pdf->download('Order-' . $data->order_date . '-' . $data->id . '.pdf');
     }
 
-    public function salesSearch($id)
+    public function salesSearch(Request $request, $id)
     {
         $warehouse = Warehouse::orderBy('id', 'ASC')->get();
-        return view('admin.pages.product.sales-search', compact('warehouse', 'id'));
+        $data['product'] = Product::where('id',$id)->first(['name','sku']);
+        $data['order_item'] = ProductOrderItem::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize', 'productImages');
+        }, 'order'])->where('product_id', $id)
+            ->get();
+        $request->session()->put('product_sales_data',  $data);
+
+        return view('admin.pages.product.sales-search', compact('warehouse', 'id', 'data'));
+    }
+
+    public function salesSearchExcel(Request $request)
+    {
+        $data = $request->session()->get('product_sales_data');
+        $exl = Excel::download(new SaleSearchReportExport($data), $data['product']->sku.'.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+    public function salesSerachPdf(Request $request)
+    {
+        $data = $request->session()->get('product_sales_data');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.sales-search-pdf', $data);
+        return $pdf->download($data['product']->sku.'.pdf');
     }
 
     public function saleDetails(Request $request)
     {
 
         $product_id = $request->product_id;
-
-        $data = ProductOrderItem::with(['product' => function ($query) {
-            $query->with('brand', 'productColor', 'productSize', 'productImages');
+        $data['product'] = Product::with('productImages')->where('id',$product_id)->first(['name','sku']);
+        $data['order_item'] = ProductOrderItem::with(['product' => function ($query) {
+            $query->with('brand', 'productColor', 'productSize');
         }, 'order'])->where('product_id', $product_id)
             ->withFilters(
                 $request->start_date,
@@ -991,13 +1014,17 @@ class SaleController extends Controller
     public function salesDetailsExcel(Request $request)
     {
         $data = $request->session()->get('sales_details_data');
-        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.xlsx');
+        $exl = Excel::download(new SalesDetailsExport($data), $data['product']->sku.'.xlsx');
+        ob_end_clean();
+        return $exl;
     }
 
     public function salesDetailsPdf(Request $request)
     {
         $data = $request->session()->get('sales_details_data');
-        return Excel::download(new SalesDetailsExport($data), 'SalesDetails Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.product.sales-details-pdf', $data);
+        return $pdf->download($data['product']->sku.'.pdf');
     }
 
     public function customerUpdate(Request $request, $id)

@@ -6,6 +6,10 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\ProductOrderItem;
+use App\Models\ProductReturnItem;
+use App\Models\PurchaseItem;
+use App\Models\PurchaseReturnItem;
 
 class WarehouseController extends Controller
 {
@@ -41,7 +45,7 @@ class WarehouseController extends Controller
         if ($file = $request->file('photo')) {
             $path = 'warehouse/w';
             $fileName = $this->file($file, $path, 200, 95);
-        }else{
+        } else {
             $fileName = '';
         }
 
@@ -50,8 +54,8 @@ class WarehouseController extends Controller
             'code' => $request->code,
             'name' => $request->name,
             'type' => $request->type,
-            'phone' => $request->phone, 
-            'email' => $request->email, 
+            'phone' => $request->phone,
+            'email' => $request->email,
             'address' => $request->address,
         ];
 
@@ -105,8 +109,8 @@ class WarehouseController extends Controller
             'code' => $request->code,
             'name' => $request->name,
             'type' => $request->type,
-            'phone' => $request->phone, 
-            'email' => $request->email, 
+            'phone' => $request->phone,
+            'email' => $request->email,
             'address' => $request->address,
         ];
 
@@ -119,11 +123,17 @@ class WarehouseController extends Controller
 
     public function destroy($id)
     {
-        // $warehouse = Warehouse::findOrFail($id);
-        // if ($warehouse->logo) {
-        // 	Storage::delete('public/images/brand/' . $warehouse->logo);
-        // }
-        Warehouse::destroy($id);
-        return redirect()->back()->with('error', 'Warehouse Deleted successfully!');
+        $purchase_item = PurchaseItem::where('warehouse_id', $id)->first('warehouse_id');
+        $sales_item = ProductOrderItem::where('warehouse_id', $id)->first('warehouse_id');
+        $return_item = ProductReturnItem::where('warehouse_id', $id)->first('warehouse_id');
+        $purchase_return_item = PurchaseReturnItem::where('warehouse_id', $id)->first('warehouse_id');
+
+       
+        if ($purchase_item && $sales_item && $return_item && $purchase_return_item) {
+            return redirect()->back()->with('error', 'Warehouse can not be deleted as it has purchase item, sales item, return item, purchase return item attachment.');
+        } else {
+            Warehouse::destroy($id);
+            return redirect()->back()->with('error', 'Warehouse Deleted successfully!');
+        }
     }
 }
