@@ -26,7 +26,7 @@
                 $grand_total_cost = null;
                 $grand_total_sale = null;
             @endphp
-            @foreach ($data as $item)
+            @foreach ($data['order_item'] as $item)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $item->created_at }}</td>
