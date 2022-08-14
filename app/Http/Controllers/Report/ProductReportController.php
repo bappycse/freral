@@ -96,4 +96,11 @@ class ProductReportController extends Controller
         $pdf = PDF::loadView('admin.pages.reports.product.productReportPdf', $data);
         return $pdf->download('Product-Report.pdf');
     }
+
+    public function getProductQuantityAlerts(Request $request,Product $product)
+    {
+        $warehouse =Warehouse::all();
+       return $data = $product->all();
+        return view('admin.pages.reports.product.quantity-alerts',compact('data','warehouse'));
+    }
 }
