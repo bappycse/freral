@@ -30,11 +30,14 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel"
                             style="display: none;">
                             <li>
-                                <a href="">
+                                <a href="{{ route('admin.report.product_quantity_alerts') }}">
                                     <i class="fa fa-building-o"></i>All Warehouses </a>
                             </li>
                             <li class="divider"></li>
-                            <li><a href=""><i class="fa fa-building"></i>Azan Wholesale</a></li>
+                            @foreach ($warehouse as $item)
+                                <li><a href="{{ route('admin.report.product_quantity_alerts_by_warehouse', $item->id) }}"><i
+                                            class="fa fa-building"></i>{{ ucfirst($item->name) }}</a></li>
+                            @endforeach
                         </ul>
                     </li>
                 </ul>
@@ -42,13 +45,13 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.product_report_excel') }}" class="tip" title=""
+                        <a href="{{ route('admin.report.product_quantity_alerts_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="{{ route('admin.report.product_report_pdf') }}" class="tip" title=""
+                        <a href="{{ route('admin.report.product_quantity_alerts_pdf') }}" class="tip" title=""
                             data-original-title="Download as PDF">
                             <i class="icon fa fa-file-pdf-o"></i>
                         </a>
@@ -71,17 +74,73 @@
                             class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
-                                    <th>SL</th>
+                                    <th>Sl</th>
+                                    <th>Image</th>
+                                    <th>Product Sku</th>
                                     <th>Product Name</th>
-                                    <th>Purchased</th>
-                                    <th>Sold</th>
-                                    <th>Profit and/or loss</th>
-                                    <th>Stock(QTY) Amt</th>
+                                    <th>Quantity</th>
+                                    <th>Alert Qty</th>
                                 </tr>
                             </thead>
 
                             <tbody>
+                                @foreach ($data as $item)
+                                    <tr>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $loop->iteration }}</td>
+                                        <td>
+                                            <div class="text-center">
+                                                @if ($item->productImages->isNotEmpty())
+                                                    <a href="{{ @App::make('url')->to('/') . $item->productImages[0]->image }}"
+                                                        data-toggle="lightbox">
+                                                        <img src="{{ @App::make('url')->to('/') . $item->productImages[0]->image }}"
+                                                            alt="" style="width:30px; height:30px;">
+                                                        {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
+                                                    </a>
+                                                @endif
+                                            </div>
+                                        </td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->sku }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" style="width: 30%">{{ $item->name }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="col-md-12">
+                                                @php
+                                                    $total_qty = 0;
+                                                @endphp
+                                                @forelse ($item->productPrices as $p)
+                                                    @if ($p->warehouse)
+                                                        @if ($item->stock_aleart >= $p->quantity)
+                                                            <div class="col-md-3 text-danger">
+                                                                <span>{{ ucfirst($p->warehouse->name) }}
+                                                                </span><br>
+                                                                <b>{{ $p->quantity }}</b>
+                                                            </div>
+                                                        @else
+                                                            <div class="col-md-3">
+                                                                <span>{{ ucfirst($p->warehouse->name) }}
+                                                                </span><br>
+                                                                <b>{{ $p->quantity }}</b>
+                                                            </div>
+                                                        @endif
+                                                    @endif
 
+                                                    @php
+                                                        $total_qty += $p->quantity;
+                                                    @endphp
+                                                @empty
+                                                    <span>Data Not Found!</span>
+                                                @endforelse
+                                            </div>
+                                        </td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="text-center">
+                                            {{ $item->stock_aleart }}
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>

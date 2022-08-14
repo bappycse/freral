@@ -7,8 +7,10 @@
             onclick="window.print();">
             <i class="fa fa-print"></i> Print </button>
         <div class="text-center" style="margin-bottom:20px;">
-            <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-                alt="{{ $result->warehouse->name }}">
+            @if ($result->warehouse)
+                <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+                    alt="{{ $result->warehouse->name }}">
+            @endif
         </div>
         <div class="well well-sm">
             <div class="row bold">
@@ -28,7 +30,12 @@
                     @endphp
                     <div class="row" style="display: flex; align-items: center;">
                         <div class="col-xs-5">
-                            {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                            {!! $generator->getBarcode(
+                                'ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id,
+                                $generator::TYPE_CODE_128,
+                                1,
+                                50,
+                            ) !!}
                         </div>
                         <div class="col-xs-5">
                             {!! QrCode::size(100)->generate(route('admin.quantity_adjustments.show', $result->id)) !!}
@@ -60,16 +67,17 @@
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td style="vertical-align:middle;">
-                                {{ $item->product->sku . '-' . $item->product->name }} </td>
-                                <td>
-                                    @php
-                                        $product_quantity = \App\Models\ProductPrice::where('product_id', $item->product_id)
-                                            ->where('warehouse_id', $item->warehouse_id)
-                                            ->pluck('quantity')
-                                            ->first();
-                                    @endphp
-                                    {{ $product_quantity }}
-                                </td>
+                                {{ $item->product ? $item->product->sku : ''  }}-{{ $item->product ? $item->product->name : '' }}
+                            </td>
+                            <td>
+                                @php
+                                    $product_quantity = \App\Models\ProductPrice::where('product_id', $item->product_id)
+                                        ->where('warehouse_id', $item->warehouse_id)
+                                        ->pluck('quantity')
+                                        ->first();
+                                @endphp
+                                {{ $product_quantity }}
+                            </td>
                             <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->type }}</td>
                             <td style="width: 80px; text-align:center; vertical-align:middle;">{{ $item->quantity }}
                             </td>

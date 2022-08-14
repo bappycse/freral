@@ -1,0 +1,32 @@
+<table>
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Date</th>
+            <th>Reference No</th>
+            <th>Warehouse</th>
+            <th>Created By</th>
+            <th>Note</th>
+            <th>Products</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($data['adjustment'] as $item)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $item->date }}</td>
+                <td>{{ $item->reference_no }}</td>
+                <td>
+                    {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                <td>{{ $item->user ? $item->user->name : '' }}</td>
+                <td>{{ $item->note }}</td>
+                <td>
+                    @foreach ($item->adjustment_items as $p)
+                        <span> {{ $p->product ? $p->product->name : '' }} (<strong>
+                                {{ $p->quantity }}</strong>) </span>
+                    @endforeach
+                </td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>

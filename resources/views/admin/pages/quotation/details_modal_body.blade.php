@@ -19,8 +19,10 @@
 </div>
 <div class="modal-body">
     <div class="text-center" style="margin-bottom:20px;">
+        @if ($quotation_details->warehouse)
         <img src="{{ @App::make('url')->to('/') . $quotation_details->warehouse->photo }}"
-            alt="{{ $quotation_details->warehouse->name }}">
+        alt="{{ $quotation_details->warehouse->name }}">
+        @endif
     </div>
     <div class="well well-sm">
         <div class="col-xs-6 border-right">
@@ -74,10 +76,12 @@
             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i>
             </div>
             <div class="col-xs-10">
+                @if ($quotation_details->warehouse)
                 <h2 class="">{{ ucfirst($quotation_details->warehouse->name) }}</h2>
                 {{ $quotation_details->warehouse->address }}<br>
                 <p></p>Tel: {{ $quotation_details->warehouse->phone }}<br>Email:
-                {{ $quotation_details->warehouse->email }}
+                {{ $quotation_details->warehouse->email }} 
+                @endif
             </div>
             <div class="clearfix"></div>
 
