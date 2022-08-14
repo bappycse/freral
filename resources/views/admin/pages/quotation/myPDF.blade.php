@@ -5,8 +5,11 @@
         <div class="col-lg-12">
 
             <div class="text-center" style="margin-bottom:20px;">
+                @if ($quotation_details->warehouse)
                 <img src="{{ @App::make('url')->to('/') . $quotation_details->warehouse->photo }}"
-                    alt="{{ $quotation_details->warehouse->name }}">
+                alt="{{ $quotation_details->warehouse->name }}">
+                @endif
+                
             </div>
             <div class="clearfix"></div>
             <div class="padding10">
@@ -43,15 +46,19 @@
             <div class="clearfix"></div>
             <div class="padding10">
                 <div class="col-xs-5">
+                    @if ($quotation_details->warehouse)
                     <h2 class=""> {{ ucfirst($quotation_details->warehouse->name) }}</h2>
                     {{ $quotation_details->warehouse->address }} <br>
                     {{ $quotation_details->warehouse->phone }} <br> {{ $quotation_details->warehouse->email }} 
+                    @endif
                     <div class="clearfix"></div>
                 </div>
                 <div class="col-xs-6">
                     <div class="bold">
+                        @if ($quotation_details->warehouse)
                         {{ $quotation_details->warehouse->quotation_date }} <br>
                         {{ $quotation_details->warehouse->reference_no }}
+                        @endif
                         <div class="order_barcodes">
                             @php
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();

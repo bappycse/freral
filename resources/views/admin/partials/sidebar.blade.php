@@ -645,10 +645,10 @@
                             <a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
                                 <span class="text">Products Report</span> </a>
                         </li>
-                        {{-- <li id="reports_adjustments">
-                            <a href="admin/reports/adjustments"> <i class="fa fa-filter"></i><span
+                        <li class="{{ request()->is('admin/report/adjustment-report') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.adjustment_report') }}"> <i class="fa fa-filter"></i><span
                                     class="text"> Adjustments Report</span> </a>
-                        </li> --}}
+                        </li>
                         <li class="{{ request()->is('admin/report/category-report') ? 'active' : '' }}">
                             <a href="{{ route('admin.report.category_report') }}"> <i class="fa fa-folder-open"></i>
                                 <span class="text">Categories Report</span> </a>

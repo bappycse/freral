@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdjustmentReportController;
 use App\Http\Controllers\Report\BalanceReportController;
 use App\Http\Controllers\Report\BrandReportController;
 use App\Http\Controllers\Report\CategoryReportController;
@@ -117,6 +118,14 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/product-quantity-alerts', [ProductReportController::class, 'getProductQuantityAlerts'])
         ->name('report.product_quantity_alerts');
+
+        // Adjustments Report
+        Route::get('/adjustment-report', [AdjustmentReportController::class, 'getAdjustmentReport'])
+        ->name('report.adjustment_report');
+        Route::get('/adjustment-report-excel', [AdjustmentReportController::class, 'getAdjustmentReportExcel'])
+        ->name('report.adjustment_report_excel');
+        Route::get('/adjustment-report_pdf', [AdjustmentReportController::class, 'getAdjustmentReportPdf'])
+        ->name('report.adjustment_report_pdf');
 
     //---Category--- Report Routes...
     Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])

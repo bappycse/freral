@@ -101,7 +101,7 @@
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ ucfirst($quote->warehouse->name) }}
+                                            {{ $quote->warehouse ? ucfirst($quote->warehouse->name) : '' }}
                                         </td>
                                         <td class="text-center" onClick="quotationDetails({{ $quote->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -118,7 +118,8 @@
                                                         data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
                                                         <li>
-                                                            <a href="{{ route('admin.quotations.show',$quote->id) }}"><i class="fa fa-file-text-o"></i> Quotation
+                                                            <a href="{{ route('admin.quotations.show', $quote->id) }}"><i
+                                                                    class="fa fa-file-text-o"></i> Quotation
                                                                 Details</a>
                                                         </li>
                                                         <li>
@@ -140,12 +141,15 @@
                                                             </li>
                                                         @endif
                                                         <li>
-                                                            <a href="{{ route('admin.quotation.generatePDF',$quote->id) }}"><i class="fa fa-file-pdf-o"></i> Download as
+                                                            <a
+                                                                href="{{ route('admin.quotation.generatePDF', $quote->id) }}"><i
+                                                                    class="fa fa-file-pdf-o"></i> Download as
                                                                 PDF</a>
                                                         </li>
                                                         <li>
-                                                            <a href="" data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-envelope"></i> Email Quotation</a>
+                                                            <a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-envelope"></i>
+                                                                Email Quotation</a>
                                                         </li>
                                                         <li>
                                                             <a class="" href="#" class="po"
