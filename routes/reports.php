@@ -117,6 +117,8 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('/product-quantity-alerts', [ProductReportController::class, 'getProductQuantityAlerts'])
         ->name('report.product_quantity_alerts');
+    Route::get('/product-quantity-alerts/warehouse/{id}', [ProductReportController::class, 'getProductQuantityAlertsByWarehouse'])
+        ->name('report.product_quantity_alerts_by_warehouse');
 
     //---Category--- Report Routes...
     Route::get('/category-report', [CategoryReportController::class, 'getCategoryReport'])
