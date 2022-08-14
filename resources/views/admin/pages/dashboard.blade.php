@@ -404,7 +404,8 @@
                                                             <tbody>
                                                                 @forelse ($transfers as $item)
                                                                     <tr>
-                                                                        <td class="text-center">{{ $loop->iteration }}</td>
+                                                                        <td class="text-center">{{ $loop->iteration }}
+                                                                        </td>
                                                                         <td class="text-center">{{ $item->date }}</td>
                                                                         <td class="text-center">
                                                                             @php
@@ -415,8 +416,10 @@
                                                                             @endphp
                                                                             TRF-{{ date('Ymd', strtotime($item->date)) . '-' . $extrastr . $item->id }}
                                                                         </td>
-                                                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
-                                                                        <td>{{ ucfirst($item->toWarehouse->name) }}</td>
+                                                                        <td>{{ ucfirst($item->warehouse ? ucfirst($item->warehouse->name) : '') }}
+                                                                        </td>
+                                                                        <td>{{ ucfirst($item->toWarehouse ? ucfirst($item->toWarehouse->name) : '') }}
+                                                                        </td>
                                                                         <td>
                                                                             <div class="text-center">
                                                                                 @if ($item->transfer_status == '0')

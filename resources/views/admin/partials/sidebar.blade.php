@@ -636,12 +636,11 @@
                         <li id="reports_register">
                             <a href="admin/reports/register"> <i class="fa fa-th-large"></i><span class="text">
                                     Register Report</span> </a>
-                        </li>
-                        <li id="reports_quantity_alerts">
-                            <a href="admin/reports/quantity_alerts"> <i class="fa fa-bar-chart-o"></i><span
-                                    class="text"> Product Quantity
-                                    Alerts</span> </a>
-                        </li> --}}
+                        </li>--}}
+                        {{-- <li class="{{ request()->is('admin/report/product-quantity-alerts') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.product_quantity_alerts') }}"> <i class="fa fa-bar-chart-o"></i>
+                                <span class="text">Product Quantity Alerts</span></a>
+                        </li>  --}}
                         <li class="{{ request()->is('admin/report/product-report') ? 'active' : '' }}">
                             <a href="{{ route('admin.report.product_report') }}"> <i class="fa fa-barcode"></i>
                                 <span class="text">Products Report</span> </a>
