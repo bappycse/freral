@@ -45,13 +45,13 @@
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
-                        <a href="" class="tip" title=""
+                        <a href="{{ route('admin.report.product_quantity_alerts_excel') }}" class="tip" title=""
                             data-original-title="Download as XLS">
                             <i class="icon fa fa-file-excel-o"></i>
                         </a>
                     </li>
                     <li class="dropdown">
-                        <a href="" class="tip" title=""
+                        <a href="{{ route('admin.report.product_quantity_alerts_pdf') }}" class="tip" title=""
                             data-original-title="Download as PDF">
                             <i class="icon fa fa-file-pdf-o"></i>
                         </a>
@@ -86,7 +86,8 @@
                             <tbody>
                                 @foreach ($data as $item)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $loop->iteration }}</td>
                                         <td>
                                             <div class="text-center">
                                                 @if ($item->productImages->isNotEmpty())
@@ -99,9 +100,12 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td>{{ $item->sku }}</td>
-                                        <td style="width: 30%">{{ $item->name }}</td>
-                                        <td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->sku }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" style="width: 30%">{{ $item->name }}</td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
                                             <div class="col-md-12">
                                                 @php
                                                     $total_qty = 0;
@@ -131,7 +135,8 @@
                                                 @endforelse
                                             </div>
                                         </td>
-                                        <td>
+                                        <td onClick="productDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails" class="text-center">
                                             {{ $item->stock_aleart }}
                                         </td>
                                     </tr>

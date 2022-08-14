@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Report;
 
+use App\Exports\ProductQuantityAlertExport;
 use App\Exports\ProductReportExport;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
@@ -104,6 +105,9 @@ class ProductReportController extends Controller
         $data = Product::with(['productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])->get();
+
+        $request->session()->put('product_quantity_alert', $data);
+
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
     }
     public function getProductQuantityAlertsByWarehouse(Request $request, $warehouse_id)
@@ -120,6 +124,25 @@ class ProductReportController extends Controller
             ->whereIn('id', $result)
             ->orderBy('id', 'DESC')
             ->get();
+
+        $request->session()->put('product_quantity_alert', $data);
+
         return view('admin.pages.reports.product.quantity-alerts', compact('data', 'warehouse'));
+    }
+
+    public function getProductQuantityAlertsExcel(Request $request)
+    {
+        $data = $request->session()->get('product_quantity_alert');
+        $exl = Excel::download(new ProductQuantityAlertExport($data), 'Product-quantity-alert.xlsx');
+        ob_end_clean();
+        return $exl;
+    }
+
+    public function getProductQuantityAlertsPdf(Request $request)
+    {
+        $data = $request->session()->get('product_quantity_alert');
+        view()->share('data', $data);
+        $pdf = PDF::loadView('admin.pages.reports.product.quantity-alert-Pdf', $data);
+        return $pdf->download('Product-Report.pdf');
     }
 }
