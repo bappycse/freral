@@ -57,7 +57,11 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $item->created_at }}</td>
                     <td>{{ $item->id }}</td>
-                    <td>{{ $item->order->warehouse->name }}</td>
+                    <td>
+                        @if ($item->order)
+                            {{ $item->order->warehouse ? ucfirst($item->order->warehouse->name) : '' }}
+                        @endif
+                    </td>
                     <td>
                         {{ $item->quantity }}
                         @php
