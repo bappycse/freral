@@ -607,7 +607,8 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product_on_purchase_item = PurchaseItem::where('product_id', $id)->first();
-        if ($product_on_purchase_item) {
+        $product_on_adjustment_item = QuantityAdjustmentItem::where('product_id', $id)->first();
+        if ($product_on_purchase_item ||  $product_on_adjustment_item) {
             return redirect()->back()->with('error', 'Product can not be deleted as it has purchase attachment.');
         } else {
 
