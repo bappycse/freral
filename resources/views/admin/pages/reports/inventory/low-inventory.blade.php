@@ -64,8 +64,7 @@
 
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.low.details') }}" method="POST"
-                            enctype="multipart/form-data">
+                        <form action="{{ route('admin.report.low.details') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
@@ -127,7 +126,7 @@
                                         </td>
                                         <td class="text-center">
                                             {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                        <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->product->cost_price }}</td>
                                         <td class="text-right">{{ $item->quantity }}</td>

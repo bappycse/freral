@@ -47,6 +47,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
 
     Route::post('sales-details', [SaleController::class, 'saleDetails'])
         ->name('sales.sales_details');
+        
     Route::get('/sales-get-total-amount-quantity', [SaleController::class, 'sales_get_total_amount_quantity'])
         ->name('sales_get_total_amount_quantity');
     Route::get('/update-sales-get-total-amount-quantity', [SaleController::class, 'update_sales_get_total_amount_quantity'])

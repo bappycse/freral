@@ -33,7 +33,10 @@ class ProductOrderItem extends Model
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {
-        // \Log::info($price);
+        // \Log::info($start_date);
+        // \Log::info($end_date);
+        // \Log::info($warehouse_id);
+        // \Log::info($status);
 
         return $query->when($start_date, function ($query) use ($start_date) {
 

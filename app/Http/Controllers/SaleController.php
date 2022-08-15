@@ -964,8 +964,8 @@ class SaleController extends Controller
 
     public function salesSearch(Request $request, $id)
     {
-        $warehouse = Warehouse::orderBy('id', 'ASC')->get();
-        $data['product'] = Product::where('id',$id)->first(['name','sku']);
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $data['product'] = Product::where('id', $id)->first(['name', 'sku']);
         $data['order_item'] = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize', 'productImages');
         }, 'order'])->where('product_id', $id)
@@ -978,7 +978,7 @@ class SaleController extends Controller
     public function salesSearchExcel(Request $request)
     {
         $data = $request->session()->get('product_sales_data');
-        $exl = Excel::download(new SaleSearchReportExport($data), $data['product']->sku.'.xlsx');
+        $exl = Excel::download(new SaleSearchReportExport($data), $data['product']->sku . '.xlsx');
         ob_end_clean();
         return $exl;
     }
@@ -987,22 +987,34 @@ class SaleController extends Controller
         $data = $request->session()->get('product_sales_data');
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.product.sales-search-pdf', $data);
-        return $pdf->download($data['product']->sku.'.pdf');
+        return $pdf->download($data['product']->sku . '.pdf');
     }
 
     public function saleDetails(Request $request)
     {
+        if ($request->start_date) {
+            $start_date = $request->start_date . ' 00:00:01';
+        }else{
+            $start_date = NULL;
+        }
+        if ($request->end_date) {
+            $end_date = $request->end_date . ' 23:59:59';
+        }else{
+            $end_date = NULL;
+        }
 
         $product_id = $request->product_id;
-        $data['product'] = Product::with('productImages')->where('id',$product_id)->first(['name','sku']);
+        $data['product'] = Product::with('productImages')->where('id', $product_id)->first(['name', 'sku']);
+
         $data['order_item'] = ProductOrderItem::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize');
-        }, 'order'])->where('product_id', $product_id)
+        }, 'order'])
+            ->where('product_id', $product_id)
             ->withFilters(
-                $request->start_date,
-                $request->end_date,
+                $start_date,
+                $end_date,
                 $request->warehouse_id,
-                $request->status,
+                $request->status
             )
             ->get();
 
@@ -1014,7 +1026,7 @@ class SaleController extends Controller
     public function salesDetailsExcel(Request $request)
     {
         $data = $request->session()->get('sales_details_data');
-        $exl = Excel::download(new SalesDetailsExport($data), $data['product']->sku.'.xlsx');
+        $exl = Excel::download(new SalesDetailsExport($data), $data['product']->sku . '.xlsx');
         ob_end_clean();
         return $exl;
     }
@@ -1024,7 +1036,7 @@ class SaleController extends Controller
         $data = $request->session()->get('sales_details_data');
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.product.sales-details-pdf', $data);
-        return $pdf->download($data['product']->sku.'.pdf');
+        return $pdf->download($data['product']->sku . '.pdf');
     }
 
     public function customerUpdate(Request $request, $id)

@@ -96,11 +96,11 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="status">Sales Details Type</label>
+                                    <label data-error="wrong" data-success="right" for="status">Order Status</label>
                                     <select name="status" id="status" class="form-control">
-                                        <option value="1">Pending</option>
-                                        <option value="2">Complete</option>
-                                        <option value="0">Cancel</option>
+                                        <option value="1">In Order</option>
+                                        <option value="2">Partial</option>
+                                        <option value="0">Return</option>
                                     </select>
                                 </div>
                             </div>
@@ -169,7 +169,7 @@
                                         </td>
                                         <td class="text-center">
                                             @if ($item->order)
-                                                {{ $item->order->warehouse ? ucfirst($item->order->warehouse->name) : '' }}
+                                                {{ $item->warehouse ? ucfirst($item->order->warehouse->name) : '' }}
                                             @endif
                                         </td>
                                         <td class="text-right">

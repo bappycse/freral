@@ -89,12 +89,18 @@
                                         <tr>
                                             <td>{{ $item->product_name }}</td>
                                             <td class="text-center">
+                                                @if ($item->product)
                                                 {{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                                @endif
                                             <td class="text-center">
+                                                @if ($item->product)
                                                 {{ $item->product->productColor ? $item->product->productColor->name : '' }}
+                                                @endif
                                             </td>
                                             <td class="text-center">
+                                                @if ($item->product)
                                                 {{ $item->product->productSize ? $item->product->productSize->name : '' }}
+                                                @endif
                                             </td>
                                         </tr>
                                         @php
