@@ -6,7 +6,7 @@
             <th>Order Id</th>
             <th>Name SKU</th>
             <th>Customer Name</th>
-            <th>Brand</th>
+            <th>Warehouse</th>
             <th>Quantity</th>
             <th>Cost Price</th>
             <th>Total</th>
@@ -30,7 +30,7 @@
                 </td>
                 <td>{{ $item->product_sku }}--{{ $item->product_name }}</td>
                 <td>{{ $item->order->name }}</td>
-                <td>{{ $item->product ? $item->brand->brand_name : '' }}</td>
+                <td>{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                 <td class="text-right">{{ $item->quantity }}</td>
                 <td class="text-right">{{ $item->product ? $item->product->cost_price : 0 }}</td>
                 <td class="text-right">

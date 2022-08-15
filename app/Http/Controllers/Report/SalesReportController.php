@@ -57,8 +57,8 @@ class SalesReportController extends Controller
 
     public function getProductReport(Request $request)
     {
-        $data = ProductOrderItem::with(['order','brand', 'product' => function ($q) {
-            $q->with('brand', 'productPrices', 'productColor');
+        $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
+            $q->with('productPrices');
         }])->get();
         $request->session()->put('get_sale_by_product',  $data);
         return view('admin.pages.reports.sales.search-by-product', compact('data'));
@@ -82,8 +82,8 @@ class SalesReportController extends Controller
     {
         if ($request->ajax()) {
             $product_id = $request->product_id;
-            $data = ProductOrderItem::with(['order', 'product' => function ($q) {
-                $q->with('brand', 'productPrices', 'productColor');
+            $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
+                $q->with('productPrices');
             }])->where('product_id', $request->product_id)->get();
             $request->session()->put('get_sale_by_single_product',  $data);
             $view = view('admin.pages.reports.sales.report-by-product', compact('data', 'product_id'))->render();
