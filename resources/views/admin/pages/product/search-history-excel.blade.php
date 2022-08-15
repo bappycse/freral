@@ -7,6 +7,7 @@
             <th>IP Address</th>
             <th>Country Name</th>
             <th>Browser Name</th>
+            <th>Date & Time</th>
         </tr>
     </thead>
     <tbody>
@@ -17,6 +18,7 @@
                 <td class="text-center">{{ $item->ip_address }}</td>
                 <td class="text-center">{{ $item->country_name }}</td>
                 <td class="text-center">{{ $item->browser_name }}</td>
+                <td class="text-center">{{ $item->created_at }}</td>
             </tr>
         @endforeach
     </tbody>
