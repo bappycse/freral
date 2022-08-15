@@ -6,8 +6,7 @@
 @push('styles')
     <link href="image.css" rel="stylesheet" type="text/css" />
     <!-- CSS -->
-    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet" type="text/css" />
     <style>
         /* product details scroll style */
         .descripDiv {
@@ -220,16 +219,17 @@
                     <input type="hidden" name="step" value="step_2">
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered table-hover table-striped reports-table">
+                            <table id="example" class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
                                     <tr>
                                         <th></th>
-                                        <th>
-                                            <input type="text" name="product_id" id="keyword"
-                                                onKeyup="getProductList()" class="form-control"
-                                                placeholder="Search products by SKU or Name">
-                                        </th>
                                         <th>SKU</th>
+                                        <th>
+                                            Name
+                                            {{-- <input type="text" name="product_id" id="keyword"
+                                                onKeyup="getProductList()" class="form-control"
+                                                placeholder="Search products by SKU or Name"> --}}
+                                        </th>
                                         <th>Color</th>
                                         <th>Size</th>
                                         <th>Brand</th>
@@ -242,10 +242,12 @@
                                                 <input type="checkbox" name="product_id[]" id="product"
                                                     value="{{ $product->id }}">
                                             </td>
-                                            <td>{{ $product->name }}</td>
                                             <td>{{ $product->sku }}</td>
-                                            <td>{{ ucfirst($product->productColor ? $product->productColor->name : '') }}</td>
-                                            <td>{{ ucfirst($product->productSize ? $product->productSize->name : '')}}</td>
+                                            <td>{{ $product->name }}</td>
+                                            <td>{{ ucfirst($product->productColor ? $product->productColor->name : '') }}
+                                            </td>
+                                            <td>{{ ucfirst($product->productSize ? $product->productSize->name : '') }}
+                                            </td>
                                             <td>{{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         </tr>
 
@@ -436,8 +438,7 @@
 
 @push('scripts')
     <!-- Include SmartWizard JavaScript source -->
-    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript">
-    </script>
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         $(document).ready(function() {
@@ -787,6 +788,13 @@
                     alert("server not responding....");
                 })
         }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
     </script>
 
     <script>

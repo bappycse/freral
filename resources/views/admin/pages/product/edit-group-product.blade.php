@@ -6,8 +6,7 @@
 @push('styles')
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
-    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet" type="text/css" />
     <style>
         /* product details scroll style */
         .descripDiv {
@@ -117,8 +116,8 @@
                                 @empty
                                 @endforelse
                             </select> --}}
-                            
-                            {{--<label for="product_color">Product Color</label>
+
+                            {{-- <label for="product_color">Product Color</label>
                             <select class="form-control" name="product_color_id" id="product_color">
                                 <option value="" disabled> -----Select One----- </option>
                                 @forelse ($colors as $color)
@@ -202,8 +201,7 @@
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
-                                <option value="flat rate"
-                                    {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
+                                <option value="flat rate" {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
                                     flat rate</option>
                                 <option value="free shipping"
                                     {{ $product->shipping_type == 'free shipping' ? 'selected' : '' }}>free shipping
@@ -258,18 +256,23 @@
                     <input type="hidden" name="step" value="step_2">
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered table-hover table-striped reports-table">
+                            <table id="example" class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
                                     <tr>
                                         <th></th>
-                                        <th>Name</th>
                                         <th>SKU</th>
+                                        <th>
+                                            Name
+                                            {{-- <input type="text" name="product_id" id="keyword"
+                                                onKeyup="getProductList()" class="form-control"
+                                                placeholder="Search products by SKU or Name"> --}}
+                                        </th>
                                         <th>Color</th>
                                         <th>Size</th>
                                         <th>Brand</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="single_products">
                                     @forelse ($singleProducts as $item)
                                         <tr>
                                             <td>
@@ -294,8 +297,8 @@
 
                                             </td>
 
-                                            <td>{{ $item->name }}</td>
                                             <td>{{ $item->sku }}</td>
+                                            <td>{{ $item->name }}</td>
                                             <td>{{ ucfirst($item->productColor ? $item->productColor->name : '') }}</td>
                                             <td>{{ ucfirst($item->productSize ? $item->productSize->name : '') }}</td>
                                             <td>{{ $item->brand ? $item->brand->brand_name : '' }}</td>
@@ -497,8 +500,7 @@
                                     $i++;
                                 @endphp
                             @empty
-                                <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png"
-                                    alt="">
+                                <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png" alt="">
                             @endforelse
                             <input type="hidden" id="total_image" name="total_image" value="{{ $i }}">
                         </div>
@@ -527,8 +529,7 @@
 
 @push('scripts')
     <!-- Include SmartWizard JavaScript source -->
-    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript">
-    </script>
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         $(document).ready(function() {
@@ -719,7 +720,37 @@
 
         });
     </script>
+    <script>
+        function getProductList() {
+            var keyword = $('#keyword').val();
+            // console.log(product_id);
+            $.ajax({
+                    url: '{{ URL::route('admin.single.products') }}',
+                    type: 'GET',
+                    data: {
+                        keyword: keyword
+                    },
 
+                })
+
+                .done(function(data) {
+
+                    $("#single_products").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true
+            });
+
+
+        });
+    </script>
     <script>
         $("#category_id").select2();
 
