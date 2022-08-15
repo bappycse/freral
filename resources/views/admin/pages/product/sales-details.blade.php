@@ -56,7 +56,7 @@
                             <img src="{{ @App::make('url')->to('/') . '/storage' . $data['product']->product_images[0]->image }}"
                                 alt="" style="width:300px; height:300px;">
                         @else
-                            <img src="{{ asset('admin/images') }}/female.png" alt=""
+                            <img src="{{ asset('admin/images') }}/product-img.jpg" alt=""
                                 style="width:300px; height:300px;">
                         @endif
                     @else
