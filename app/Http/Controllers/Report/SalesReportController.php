@@ -26,6 +26,7 @@ class SalesReportController extends Controller
     }
     public function saleReport(Request $request)
     {
+        
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(

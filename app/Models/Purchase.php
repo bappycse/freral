@@ -96,6 +96,14 @@ class Purchase extends Model
     public function scopeWithPurchaseFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {
         // \Log::info($price);
+        /*
+        when status 0 then not run status Query for when filter
+        thats why change status value
+        */
+
+        if ($status == 0 && $status != null) {
+            $status = -1;
+        }
 
         return $query->when($start_date, function ($query) use ($start_date) {
 
@@ -111,7 +119,11 @@ class Purchase extends Model
             })
             ->when($status, function ($query) use ($status) {
 
-                $query->where('status', $status);
+                if ($status == -1) {
+                    $query->where('status', 0);
+                } else {
+                    $query->where('status', $status);
+                }
             });
     }
 }

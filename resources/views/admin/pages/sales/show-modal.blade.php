@@ -21,8 +21,10 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-            alt="{{ $result->warehouse->name }}">
+        @if ($result->warehouse)
+            <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+                alt="{{ $result->warehouse->name }}">
+        @endif
     </div>
     <div class="well well-sm">
         <div class="row bold">
@@ -66,7 +68,12 @@
                 @endphp
                 <div class="row" style="display: flex; align-items: center;">
                     <div class="col-xs-5">
-                        {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                        {!! $generator->getBarcode(
+                            'ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id,
+                            $generator::TYPE_CODE_128,
+                            1,
+                            50,
+                        ) !!}
                     </div>
                     <div class="col-xs-5">
                         {!! QrCode::size(100)->generate(route('admin.sales.view', $result->id)) !!}
@@ -103,13 +110,15 @@
 
         <div class="col-xs-6">
             From:
-            <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+            @if ($result->warehouse)
+                <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
 
-            Email: {{ $result->warehouse->email }}
-            <br>
-            Tel: {{ $result->warehouse->phone }}
-            <br>
-            Address: {{ $result->warehouse->address }}
+                Email: {{ $result->warehouse->email }}
+                <br>
+                Tel: {{ $result->warehouse->phone }}
+                <br>
+                Address: {{ $result->warehouse->address }}
+            @endif
         </div>
 
     </div>
@@ -305,7 +314,7 @@
 
         <div class="col-xs-5 pull-right">
             <div class="well well-sm">
-                <p>Created by: {{ $result->user ? $result->user->name : ''  }} </p> <br>
+                <p>Created by: {{ $result->user ? $result->user->name : '' }} </p> <br>
                 <p>Date: {{ $result->created_at }}</p>
             </div>
         </div>
@@ -340,7 +349,10 @@
                     <span class="hidden-sm hidden-xs">PDF</span>
                 </a>
             </div>
-            @if ($result->order_status == 0 || $result->order_status == 4 || $result->order_status == 5 || $result->order_status == 6)
+            @if ($result->order_status == 0 ||
+                $result->order_status == 4 ||
+                $result->order_status == 5 ||
+                $result->order_status == 6)
             @else
                 <div class="btn-group">
                     <a href="{{ route('admin.sales.edit', $result->id) }}" class="tip btn btn-warning sledit"
@@ -351,7 +363,11 @@
                 </div>
             @endif
 
-            @if ($result->payment_status == 1 || $result->payment_status == 2 || $result->order_status == 4 || $result->order_status == 5 || $result->order_status == 6)
+            @if ($result->payment_status == 1 ||
+                $result->payment_status == 2 ||
+                $result->order_status == 4 ||
+                $result->order_status == 5 ||
+                $result->order_status == 6)
             @else
                 <div class="btn-group">
                     <a href="#" class="tip btn btn-danger bpo" title=""

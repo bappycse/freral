@@ -90,7 +90,12 @@ class ProductOrder extends Model
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
     {
-        // \Log::info($price);
+        /*when status 0 then not run starus Query for when filter
+        thats why change status value
+        */
+        if ($order_status == 0 && $order_status!= null) {
+            $order_status = -1;
+        }
 
         return $query->when($start_date, function ($query) use ($start_date) {
 
@@ -105,8 +110,11 @@ class ProductOrder extends Model
                 $query->where('warehouse_id', $warehouse_id);
             })
             ->when($order_status, function ($query) use ($order_status) {
-
-                $query->where('order_status', $order_status);
+                if ($order_status == -1) {
+                    $query->where('order_status', 0);
+                } else {
+                    $query->where('order_status', $order_status);
+                }
             });
     }
 
