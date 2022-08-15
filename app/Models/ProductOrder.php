@@ -90,12 +90,10 @@ class ProductOrder extends Model
 
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $order_status)
     {
-        /*
-        when status ==0 then not run status Query for when filter
+        /*when status 0 then not run starus Query for when filter
         thats why change status value
         */
-
-        if ($order_status == 0) {
+        if ($order_status == 0 && $order_status!= null) {
             $order_status = -1;
         }
 

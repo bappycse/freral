@@ -110,14 +110,14 @@
                                     <div class="form-group">
                                         <label for="start_date">Start Date</label>
                                         <input type="date" name="start_date"value="" class="form-control"
-                                            id="start_date">
+                                            >
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="end_date">End Date</label>
                                         <input type="date" name="end_date" value="{{ date('Y-m-d') }}"
-                                            class="form-control" id="end_date">
+                                            class="form-control" >
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
@@ -308,5 +308,6 @@
             });
 
         });
+        
     </script>
 @endpush

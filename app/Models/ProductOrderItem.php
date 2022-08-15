@@ -35,11 +35,11 @@ class ProductOrderItem extends Model
     {
         // \Log::info($price);
         /*
-        when status ==0 then not run status Query for when filter
+        when status 0 then not run status Query for when filter
         thats why change status value
         */
 
-        if ($status == 0) {
+        if ($status == 0 && $status!= null) {
             $status = -1;
         }
 

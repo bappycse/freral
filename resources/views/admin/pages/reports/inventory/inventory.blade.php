@@ -127,7 +127,7 @@
                                         </td>
                                         <td class="text-center">
                                             {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
-                                        <td>{{ ucfirst($item->warehouse->name) }}</td>
+                                        <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->product->cost_price }}</td>
                                         <td class="text-right">{{ $item->quantity }}</td>
