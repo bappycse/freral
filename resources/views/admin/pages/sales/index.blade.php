@@ -208,6 +208,7 @@
                                                             </option>
                                                             <option class="text-warning" value="6">Partial-Delivered
                                                             </option>
+                                                            <option class="text-danger" value="0">Canceled</option>
                                                         @else
                                                             <option class="text-danger" value="0">Canceled</option>
                                                         @endif
@@ -225,11 +226,9 @@
                                                 @elseif ($item->order_status == 4)
                                                     <span class="label label-info">{{ 'Shipped' }}</span>
                                                 @elseif ($item->order_status == 5)
-                                                    <span
-                                                        class="label label-success">{{ 'Delivered' }}</span>
+                                                    <span class="label label-success">{{ 'Delivered' }}</span>
                                                 @elseif ($item->order_status == 6)
-                                                    <span
-                                                        class="label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                    <span class="label label-warning">{{ 'Partial-Delivered' }}</span>
                                                 @endif
 
                                             </div>
@@ -294,8 +293,10 @@
                                                                     class="fa fa-money"></i> View Payments</a></li>
                                                         @if ($item->payment_status == 1 || $item->order_status == 0)
                                                         @else
-                                                            <li><a href="" data-toggle="modal" data-target="#addPaymentForm"
-                                                                    onClick="addPayment({{ $item->id }})"><i class="fa fa-money"></i> Add Payment</a>
+                                                            <li><a href="" data-toggle="modal"
+                                                                    data-target="#addPaymentForm"
+                                                                    onClick="addPayment({{ $item->id }})"><i
+                                                                        class="fa fa-money"></i> Add Payment</a>
                                                             </li>
                                                         @endif
                                                         {{-- <li><a href="" data-toggle="modal"

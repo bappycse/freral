@@ -34,6 +34,14 @@ class ProductOrderItem extends Model
     public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
     {
         // \Log::info($price);
+        /*
+        when status ==0 then not run status Query for when filter
+        thats why change status value
+        */
+
+        if ($status == 0) {
+            $status = -1;
+        }
 
         return $query->when($start_date, function ($query) use ($start_date) {
 
@@ -48,8 +56,11 @@ class ProductOrderItem extends Model
                 $query->where('warehouse_id', $warehouse_id);
             })
             ->when($status, function ($query) use ($status) {
-
-                $query->where('status', $status);
+                if ($status == -1) {
+                    $query->where('status', 0);
+                } else {
+                    $query->where('status', $status);
+                }
             });
     }
     // scope for brand report
