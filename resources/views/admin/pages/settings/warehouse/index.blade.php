@@ -88,7 +88,7 @@
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#" onclick="
+                                                {{-- <a class="" href="#" onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){
                                                 event.preventDefault();
@@ -100,7 +100,7 @@
                                                 action="{{ route('admin.warehouses.destroy', [$warehouse->id]) }}">
                                                 {{ csrf_field() }}
                                                 <input type="hidden" name="_method" value="DELETE">
-                                             </form>
+                                             </form> --}}
                                             </div>
                                         </td>
                                     </tr>
@@ -214,18 +214,14 @@
                     data: {
                         id: warehouseId
                     },
-
                 })
-
                 .done(function(data) {
-
                     // $("#slug").val(data.slug);
                     // $("#show_image").html(
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
                     $("#UpdateWareHouseModalForm").html(data.html);
                     // console.log(data);
-
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
