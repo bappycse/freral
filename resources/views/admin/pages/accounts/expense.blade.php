@@ -162,9 +162,9 @@
                                                     Transaction</a></td>
                                             <td><a href="" onClick="getPreviewData()" data-toggle="modal"
                                                     data-target="#modalExpensePreview"
-                                                    class="btn btn-info btn-block">Preview</a></td>
+                                                    class="btn btn-success btn-block">Preview</a></td>
                                             <td><a href="{{ route('admin.expense.index') }}"
-                                                    class="btn btn-info btn-block">Reset</a></td>
+                                                    class="btn btn-danger btn-block">Reset</a></td>
                                         </tr>
                                     </tfoot>
                                 </table>
