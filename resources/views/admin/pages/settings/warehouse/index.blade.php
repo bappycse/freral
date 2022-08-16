@@ -54,8 +54,8 @@
                         <table id="datatable" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
+                                    <th>Sl</th>
                                     <th>Image</th>
-                                    <th>Code</th>
                                     <th>Name</th>
                                     <th>Price Group</th>
                                     <th>Phone</th>
