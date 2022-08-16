@@ -206,7 +206,7 @@
                                         </td>
                                         <td class="text-right">
                                             @php
-                                                $total_sale_price = ($item->unit_price - $item->total_discount) * $item->quantity;
+                                                $total_sale_price = $item->total_amount;
                                                 $grand_total_sale += $total_sale_price;
                                             @endphp
                                             {{ number_format($total_sale_price, 2) }}
