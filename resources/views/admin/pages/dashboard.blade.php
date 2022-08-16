@@ -15,10 +15,8 @@
     </div>
     <div class="row">
         <div class="col-lg-12">
-            <div class="alert alert-success">
-                <button data-dismiss="alert" class="close" type="button">×</button>
-                <p>You are successfully logged in.</p>
-            </div>
+            @include('admin.alert_message')
+
             <div class="alerts-con"></div>
             <div class="box" style="margin-bottom: 15px;">
                 <div class="box-header">
