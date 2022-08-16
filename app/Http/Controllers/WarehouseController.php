@@ -6,7 +6,9 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Models\Product;
 use App\Models\ProductOrderItem;
+use App\Models\ProductPrice;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturnItem;
@@ -59,7 +61,27 @@ class WarehouseController extends Controller
             'address' => $request->address,
         ];
 
-        Warehouse::create($warehouseData);
+        $warehouse = Warehouse::create($warehouseData);
+        $products = Product::all('id');
+        foreach ($products as $product) {
+            ProductPrice::create([
+                'product_id' => $product->id,
+                'warehouse_id' => $warehouse->id,
+                'price' => 0,
+                'quantity' => 0,
+                'offer_price' => 0,
+                'offer_start_date' => 0,
+                'offer_end_date' => 0,
+                'tier_price_one' => 0,
+                'tier_quantity_one' => 0,
+                'tier_price_two' => 0,
+                'tier_quantity_two' => 0,
+                'tier_price_three' => 0,
+                'tier_quantity_three' => 0,
+                'status' => 1,
+            ]);
+        }
+
         return redirect()->route('admin.warehouses.index')->with('success', 'Warehouse Created successfully!');
     }
 
