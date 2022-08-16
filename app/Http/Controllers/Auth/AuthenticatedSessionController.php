@@ -32,7 +32,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('admin/dashboard');
+        return redirect('admin/dashboard')->with('success','You are successfully logged in.');
     }
 
     /**

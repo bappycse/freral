@@ -18,7 +18,7 @@
                 <td class="text-center">{{ $item->ip_address }}</td>
                 <td class="text-center">{{ $item->country_name }}</td>
                 <td class="text-center">{{ $item->browser_name }}</td>
-                <td class="text-center">{{ $item->created_at }}</td>
+                <td class="text-center">{{ date('d/m/Y H:i a ', strtotime($item->created_at)) }}</td>
             </tr>
         @endforeach
     </tbody>
