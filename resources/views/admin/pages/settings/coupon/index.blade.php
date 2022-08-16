@@ -64,33 +64,33 @@
                             <thead>
                                 <tr>
                                     <th>SL</th>
-                                    <th> Customer Name </th>
+                                    <th>Customer Name </th>
                                     <th>Coupon Code</th>
                                     <th>Start Date</th>
                                     <th>Expired Date</th>
                                     <th>Coupon Type</th>
                                     <th>Value</th>
                                     <th>Max Use</th>
-                                    <th>Number of time use</th>
+                                    <th>Number of time used</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($coupons as $coupon)
                                     <tr>
-                                        <td>{{ $loop->iteration }}</td>
+                                        <td class="text-center">{{ $loop->iteration }}</td>
                                         @if ($coupon->customer)
                                             <td>{{ $coupon->customer->name }}</td>
                                         @else
                                             <td></td>
                                         @endif
-                                        <td class=" sorting_1">{{ $coupon->cupon_number }}</td>
-                                        <td class="">{{ $coupon->start_date }}</td>
-                                        <td class="">{{ $coupon->expired_date }}</td>
-                                        <td class="">{{ $coupon->cupon_type }}</td>
-                                        <td class="">{{ $coupon->value }}</td>
-                                        <td class="">{{ $coupon->max_use }}</td>
-                                        <td class="">{{ $coupon->number_of_time_used }}</td>
+                                        <td class="text-center">{{ $coupon->cupon_number }}</td>
+                                        <td class="text-center">{{ $coupon->start_date }}</td>
+                                        <td class="text-center">{{ $coupon->expired_date }}</td>
+                                        <td class="text-center">{{ $coupon->cupon_type }}</td>
+                                        <td class="text-center">{{ $coupon->value }}</td>
+                                        <td class="text-center">{{ $coupon->max_use }}</td>
+                                        <td class="text-center">{{ $coupon->number_of_time_used }}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" title="" class="tip"
