@@ -58,6 +58,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
+                        
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -81,14 +82,22 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">{{ $supplier->company }}</td> </a>
-                                        <td class="">{{ $supplier->name }}</td>
-                                        <td class="">{{ $supplier->email }}</td>
-                                        <td class="">{{ $supplier->phone }}</td>
-                                        <td class="">{{ $supplier->city }}</td>
-                                        <td class="">{{ $supplier->country }}</td>
-                                        <td class="">{{ $supplier->vat }}</td>
-                                        <td class="">{{ $supplier->gst }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->company }}</td> </a>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->name }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->email }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->phone }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->city }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->country }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->vat }}</td>
+                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->gst }}</td>
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"
@@ -168,7 +177,7 @@
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         required>
-                                        <span id="email_error"></span>
+                                    <span id="email_error"></span>
                                     @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -177,7 +186,7 @@
                                     <label data-error="wrong" data-success="right" for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         required>
-                                        <span id="phone_error"></span>
+                                    <span id="phone_error"></span>
                                     @error('phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -265,6 +274,24 @@
     @endif
 
     {{-- End Edit Supplier Modal --}}
+
+    {{-- Start Show Modal --}}
+    <div class="modal fade" id="supplierModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <span id="supplier_details_content"></span>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- End Show Modal --}}
 @endsection
 @push('scripts')
     <script>
@@ -287,6 +314,29 @@
                     //     `<img src="admin/images/brand/${data.image}" width="100" class="img-fluid img-thumbnail">`);
 
                     $("#UpdateSupplierFormModal").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function showSupplierModal(supplierId) {
+            //console.log(supplierId);
+            $.ajax({
+                    url: '{{ URL::route('admin.suppliers.show', 'supplierId') }}',
+                    type: 'GET',
+                    data: {
+                        id: supplierId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#supplier_details_content").html(data.html);
                     // console.log(data);
 
                 })

@@ -115,6 +115,7 @@ class CustomerController extends Controller
 
     public function update(Request $request, $id)
     {
+        // return $request->all();
         // $this->validate($request, [
         //     'name' => 'required',
         //     'phone' => 'required|unique:customers',

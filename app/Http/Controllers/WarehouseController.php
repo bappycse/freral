@@ -158,4 +158,13 @@ class WarehouseController extends Controller
             return redirect()->back()->with('error', 'Warehouse Deleted successfully!');
         }
     }
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Warehouse::findOrFail($request->warehouse_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Warehouse Status change successfully');
+    }
 }
