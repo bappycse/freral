@@ -101,7 +101,8 @@
                             <tbody>
                                 @foreach ($products as $product)
                                     <tr>
-                                        <td class="">
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{-- @php
                                                 $i = $products->perPage() * ($products->currentPage() - 1);
                                             @endphp --}}
@@ -121,13 +122,13 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->sku }} </td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->name }}</td>
-                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
@@ -139,7 +140,8 @@
                                             <span class="label label-info">{{ $item->name }}</span><br>
                                         @endforeach
                                     </td>
-                                    <td class="">
+                                    <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
+                                        data-toggle="modal" data-target="#modalDetails">
                                         @php
                                             $group_product_id = \App\Models\GroupProduct::where('group_product_id', $product->id)
                                                 ->pluck('product_id')

@@ -30,7 +30,7 @@
                             $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                         @endphp
                         <td style="width:30%;">
-                            {!! $generator->getBarcode($result->sku, $generator::TYPE_CODE_128) !!}
+                            {!! $generator->getBarcode($result->sku, $generator::TYPE_CODE_128, 1, 50) !!}
                         </td>
                         <td style="width:70%;">
                             {!! QrCode::size(100)->generate(route('admin.product.all_details', $result->id)) !!}

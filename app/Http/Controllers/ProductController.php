@@ -411,7 +411,7 @@ class ProductController extends Controller
         }
 
 
-        $view = view('admin.pages.product.product-details', compact('result'))->render();
+        $view = view('admin.pages.product.product_details_modal_body', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
