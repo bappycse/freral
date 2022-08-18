@@ -31,9 +31,9 @@
                                     @php
                                         $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                                     @endphp
-                                    <td style="max-width:30px">
+                                    <td style="width:40px">
                                         {!! $generator->getBarcode($data['product_details']->sku, $generator::TYPE_CODE_128, 1, 50) !!} </td>
-                                    <td style="width:70%;">
+                                    <td style="width:60%;">
                                         {!! QrCode::size(100)->generate(route('admin.group-products.show', $data['product_details']->id)) !!}
                                     </td>
                                 </tr>
@@ -103,30 +103,30 @@
                     <div class="row">
                         <div class="col-xs-12">
 
-                            <h3 class="bold">Warehouse Quantity</h3>
+                            <h3 class="bold">Under Group Product list</h3>
                             <div class="table-responsive">
                                 <table class="table table-bordered table-striped table-condensed">
                                     <thead>
                                         <tr>
                                             <th>SL</th>
-                                            <th>Product Name</th>
                                             <th>SKU</th>
+                                            <th>Product Name</th>
                                             <th>Brand</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @forelse ($data['product_details']->groupProducts as $item)
                                             <tr>
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td onclick="productDetails({{ $item->product->id }})"
-                                                    data-toggle="modal" data-target="#modalDetails"
-                                                    data-original-title="Details Product">
-                                                    {{ $item->product->name }}</td>
-                                                <td onclick="productDetails({{ $item->product->id }})"
+                                                <td class="text-center">{{ $loop->iteration }}</td>
+                                                <td class="text-center" onclick="productDetails({{ $item->product->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
                                                     data-original-title="Details Product">{{ $item->product->sku }}
                                                 </td>
                                                 <td onclick="productDetails({{ $item->product->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails"
+                                                    data-original-title="Details Product">
+                                                    {{ $item->product->name }}</td>
+                                                <td class="text-center" onclick="productDetails({{ $item->product->id }})"
                                                     data-toggle="modal" data-target="#modalDetails"
                                                     data-original-title="Details Product">
                                                     {{ $item->product->brand ? $item->product->brand->brand_name : 'No Brand Found!' }}

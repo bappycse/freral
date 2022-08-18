@@ -148,7 +148,8 @@
                                                                 tabindex="-1"> <i class="fa fa-plus-circle"
                                                                     id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                    </div> @error('supplier_id')
+                                                    </div> 
+                                                    @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <small class="help-block" data-bv-validator="notEmpty"
@@ -556,20 +557,8 @@
             aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                            style="margin-right:15px;" onclick="window.print();">
-                            <i class="fa fa-print"></i> Print </button>
-                        <h4 class="modal-title" id="myModalLabel">Supplier Details</h4>
-                    </div>
                     <div class="modal-body">
-
                         <span id="supplier_details_content"></span>
-
-
                         <script type="text/javascript">
                             $(document).ready(function() {
                                 $('.tip').tooltip();

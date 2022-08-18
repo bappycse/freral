@@ -599,8 +599,8 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="district">District *</label>
-                                <select class="form-control validate" name="district" id="district_id" onChange="getArea()"
-                                    required>
+                                <select class="form-control validate" name="district" id="district_id"
+                                    onChange="getArea()" required>
                                     <option value="">Select District</option>
                                     @foreach ($districts as $item)
                                         <option value="{{ $item->id }}">{{ $item->district_name }}</option>
@@ -666,31 +666,18 @@
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                                style="margin-right:15px;" onclick="window.print();">
-                                <i class="fa fa-print"></i> Print </button>
-                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
-                        </div>
-                        <div class="modal-body">
-
-                            <span id="customer_details_content"></span>
-
-
-                            <script type="text/javascript">
-                                $(document).ready(function() {
-                                    $('.tip').tooltip();
-                                });
-                            </script>
-                        </div>
+                        <span id="customer_details_content"></span>
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
                     </div>
                 </div>
             </div>
-            {{-- End Show Modal --}}
         </div>
+        {{-- End Show Modal --}}
+    </div>
     </div>
     @include('admin.pages.product.product_details_modal');
     @if (count($errors) > 0)
@@ -1158,44 +1145,48 @@
         function getCustomer() {
             var customerId = $("#customer_id").children("option:selected").val();
             // alert(customerId);
-            $.ajax({
-                    url: '{{ URL::route('admin.customer.edit_store_from_sale', 'customerId') }}',
-                    type: 'GET',
-                    data: {
-                        id: customerId
-                    },
+            if (customerId == '' || customerId == null) {
+                alert('Select Any Customer');
+            } else {
+                $.ajax({
+                        url: '{{ URL::route('admin.customer.edit_store_from_sale', 'customerId') }}',
+                        type: 'GET',
+                        data: {
+                            id: customerId
+                        },
 
-                })
+                    })
 
-                .done(function(data) {
+                    .done(function(data) {
 
-                    $("#UpdateCustomerFormModal").html(data.html);
-                    // console.log(data);
+                        $("#UpdateCustomerFormModal").html(data.html);
+                        // console.log(data);
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
 
-            $.ajax({
-                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
-                    type: 'GET',
-                    data: {
-                        id: customerId,
+                $.ajax({
+                        url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                        type: 'GET',
+                        data: {
+                            id: customerId,
 
-                    },
+                        },
 
-                })
+                    })
 
-                .done(function(data) {
+                    .done(function(data) {
 
-                    $("#customer_details_content").html(data.html);
-                    // console.log(data);
+                        $("#customer_details_content").html(data.html);
+                        // console.log(data);
 
-                })
-                .fail(function(jqXHR, ajaxOptions, thrownError) {
-                    alert("server not responding....");
-                })
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
         }
 
         // function getDistrict() {
@@ -1423,7 +1414,7 @@
                     $('#modalCustomerADD').modal('hide');
                     $('#customer_section').html('');
                     $('#replace_customer_section').html(response.html);
-                    
+
                     document.getElementById('name').value = '';
                     document.getElementById('email').value = '';
                     document.getElementById('phone').value = '';
@@ -1435,6 +1426,5 @@
                 }
             });
         }
-        
     </script>
 @endpush

@@ -82,9 +82,13 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">{{ $customer->name }}</td>
-                                        <td class="">{{ $customer->email }}</td>
-                                        <td class="">{{ $customer->phone }}</td>
+                                        <td  onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
+                                            data-target="#customerModalView" tabindex="-1">
+                                            {{ $customer->name }}</td>
+                                        <td onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
+                                            data-target="#customerModalView" tabindex="-1">{{ $customer->email }}</td>
+                                        <td onClick="showCustomerModal({{ $customer->id }})" data-toggle="modal"
+                                            data-target="#customerModalView" tabindex="-1">{{ $customer->phone }}</td>
                                         {{-- <td class="">Retailer</td>
                                         <td class="">Gold</td>
                                         <td class="">12345</td>
@@ -95,8 +99,7 @@
                                             <div class="btn-group text-left">
                                                 <button type="button"
                                                     class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
+                                                    data-toggle="dropdown">Actions <span class="caret"></span></button>
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
                                                         <a href="{{ route('admin.customer.details', $customer->id) }}">
@@ -112,7 +115,8 @@
                                                     </li>
 
                                                     <li>
-                                                        <a class="" href="#" onclick="
+                                                        <a class="" href="#"
+                                                            onclick="
                                                                 var result = confirm('Are you sure you want to delete this record?');
                                                                 if(result){
                                                                 event.preventDefault();
@@ -164,17 +168,17 @@
                                     <label for="name">Name</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         placeholder="Name" required>
-                                        @error('name')
+                                    @error('name')
                                         <div class="alert alert-danger">{{ $message }}</div>
-                                        @enderror
+                                    @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
                                         placeholder="Email" required>
-                                        <span id="email_error"></span>
-                                        @error('email')
+                                    <span id="email_error"></span>
+                                    @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -182,8 +186,8 @@
                                     <label for="phone">Phone</label>
                                     <input type="text" name="phone" id="phone" class="form-control validate"
                                         placeholder="Phone" required>
-                                        <span id="phone_error"></span>
-                                        @error('phone')
+                                    <span id="phone_error"></span>
+                                    @error('phone')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
@@ -200,22 +204,22 @@
                                     <label for="address">Address</label>
                                     <input type="text" name="address" id="address" Class="form-control validate"
                                         placeholder="Address" required>
-                                        @error('address')
+                                    @error('address')
                                         <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                 </div>
                                 <div class="md-form mb-4">
                                     <label for="district_id">District</label>
-                                    <select class="form-control" name="district_id" id="district_id" onChange="getArea()"
-                                        required>
+                                    <select class="form-control" name="district_id" id="district_id"
+                                        onChange="getArea()" required>
                                         <option value="">Select District</option>
                                         @foreach ($districts as $item)
                                             <option value="{{ $item->id }}">{{ $item->district_name }}</option>
                                         @endforeach
                                     </select>
                                     @error('district_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
@@ -227,13 +231,14 @@
                                     </span>
                                     <span id="area"></span>
                                     @error('area_name')
-                                    <div class="alert alert-danger">{{ $message }}</div>
-                                @enderror
+                                        <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="md-form mb-4">
                                     <label for="zip">Postal Code</label>
-                                    <input type="text" name="zip" class="form-control validate" placeholder="Zip Code">
+                                    <input type="text" name="zip" class="form-control validate"
+                                        placeholder="Zip Code">
                                 </div>
 
                             </div>
@@ -275,6 +280,22 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
+    {{-- Start Show Modal --}}
+    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <span id="customer_details_content"></span>
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+    </div>
+    {{-- End Show Modal --}}
 @endsection
 @push('scripts')
     <script>
@@ -298,7 +319,31 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+
         }
+
+        function showCustomerModal(customerId) {
+            $.ajax({
+                    url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                    type: 'GET',
+                    data: {
+                        id: customerId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#customer_details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

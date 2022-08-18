@@ -170,6 +170,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::put('home_update/{id}', [CategoryController::class, 'home_update'])->name('home_update');
 
         Route::resource('warehouses', WarehouseController::class);
+        Route::post('/slider-status', [WarehouseController::class, 'activeInactive'])
+        ->name('warehouse.status');
 
         Route::resource('sitesettings', SiteSettingDetailsController::class);
         Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class, 'sitesettingsDetails'])->name('site-settings.details');

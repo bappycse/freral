@@ -63,7 +63,7 @@
                                 <div class="clearfix"></div>
                                 <div class="col-md-12">
                                     <div class="panel panel-warning">
-                                        <div class="panel-heading">Please select these before adding any product</div>
+                                        <div class="panel-heading">Note: Warehouse & Customer not changeble</div>
                                         <div class="panel-body" style="padding: 5px;">
                                             <div class="col-md-4">
                                                 <div class="form-group">
@@ -84,7 +84,7 @@
                                                         <input type="text" name="customer_name" class="form-control"
                                                             value="{{ $product_orders->customer ? $product_orders->customer->name : $product_orders->name }}"
                                                             readonly>
-                                                        <div class="input-group-addon no-print" style="padding: 2px 8px;">
+                                                        {{-- <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" id="add-customer" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEditForm"
                                                                 tabindex="-1">
@@ -92,7 +92,7 @@
                                                                     style="font-size: 1.2em;">
                                                                 </i>
                                                             </a>
-                                                        </div>
+                                                        </div> --}}
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#"
@@ -549,10 +549,10 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="{{ route('admin.customer.update', $product_orders->id) }}" method="POST"
+                        <form action="{{ route('admin.customers.update', $product_orders->customer_id) }}" method="POST"
                             enctype="multipart/form-data">
                             @csrf
-                            @method('put')
+                            @method('PUT')
 
                             <div class="modal-body mx-3 col-md-6">
 
@@ -634,25 +634,12 @@
                 aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                            <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                                style="margin-right:15px;" onclick="window.print();">
-                                <i class="fa fa-print"></i> Print </button>
-                            <h4 class="modal-title" id="myModalLabel">Customer Details</h4>
-                        </div>
-                        <div class="modal-body">
-
-                            <span id="customer_details_content"></span>
-
-                            <script type="text/javascript">
-                                $(document).ready(function() {
-                                    $('.tip').tooltip();
-                                });
-                            </script>
-                        </div>
+                        <span id="customer_details_content"></span>
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
                     </div>
                 </div>
             </div>
