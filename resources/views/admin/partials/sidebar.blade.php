@@ -399,12 +399,11 @@
                             <a href="{{ route('admin.home') }}"> <i class="fa fa-folder-open"></i><span
                                     class="text">Home View Categories</span> </a>
                         </li>
-                        <li id=""
-                            class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
+                        {{-- <li class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
                             <a href="{{ route('admin.expense_categories.index') }}"> <i
                                     class="fa fa-folder-open"></i><span class="text">Expense Categories</span>
                             </a>
-                        </li>
+                        </li> --}}
                         <li id="" class="{{ request()->is('admin/settings/units') ? 'active' : '' }}">
                             <a href="{{ route('admin.units.index') }}"> <i class="fa fa-wrench"></i><span
                                     class="text">Product Units</span> </a>
@@ -577,7 +576,8 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
+                        <li
+                            class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
                                 <span class="text">Sales Reports </span> <span class="chevron closed"></span>
                             </a>
