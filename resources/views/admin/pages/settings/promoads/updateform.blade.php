@@ -3,7 +3,7 @@
     @method('PATCH')
     <div class="modal-body mx-3">
         <div class="md-form mb-5">
-            <label data-error="wrong" data-success="right" for="name">name</label>
+            <label data-error="wrong" data-success="right" for="name">Name or Title</label>
             <input type="text" id="name" name="name" class="form-control validate" value="{{ $promoads->name }}">
         </div>
 

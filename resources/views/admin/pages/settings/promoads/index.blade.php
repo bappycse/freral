@@ -35,11 +35,11 @@
                                         SL
                                     </th>
                                     <th style="min-width:40px; width: 40px; text-align: center;">
-                                        image
+                                        Image
                                     </th>
-                                    <th>Name</th>
+                                    <th>Name or Title</th>
                                     <th>Short Description</th>
-                                    <th>url</th>
+                                    <th>Url</th>
                                     <th>Title Image</th>
                                     <th>Position</th>
                                     <th style="width:100px;">Actions</th>
@@ -51,7 +51,7 @@
                                 @endphp
                                 @foreach ($promoads as $promoad)
                                     <tr>
-                                        <td class="">
+                                        <td class="text-center">
                                             {{ $loop->iteration }}
                                         </td>
                                         <td class="">
@@ -62,7 +62,7 @@
                                                         style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
-                                        <td class=" sorting_1">{{ $promoad->name }}</td>
+                                        <td class="">{{ $promoad->name }}</td>
                                         <td class="">{{ $promoad->short_description }}</td>
                                         <td class="">{{ $promoad->url }}</td>
                                         <td class="">
@@ -75,8 +75,8 @@
                                                 </div>
                                             @endif
                                         </td>
-                                        <td>{{ $promoad->position_in_column }}</td>
-                                        <td class="">
+                                        <td class="text-center">{{ $promoad->position_in_column }}</td>
+                                        <td class="text-center">
                                             <a href="" onclick="editPromoAdsModal({{ $promoad->id }})" data-toggle="modal"
                                                 data-target="#modalEditForm" class="tip"
                                                 data-original-title="Edit Promo Ads"><i class="fa fa-edit"></i>
