@@ -214,7 +214,7 @@
 @endsection
 @push('scripts')
     <script>
-        // $("#customer_id").select2();
+        $("#customer_id").select2();
 
         $("#add_item").autocomplete({
 

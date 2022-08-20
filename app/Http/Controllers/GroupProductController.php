@@ -581,7 +581,7 @@ class GroupProductController extends Controller
             ->min('price');
         $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
             ->max('price');
-        $view = view('admin.pages.product.show-modal', compact('data'))->render();
+        $view = view('admin.pages.product.group-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }
 }

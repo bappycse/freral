@@ -18,6 +18,37 @@
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Categories
             </h2>
+            <div class="box-icon">
+                <ul class="btn-tasks">
+                    <li class="dropdown">
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
+                            <li>
+                                <a href="#" data-toggle="modal" data-target="#modalAddCategoryForm">
+                                    <i class="fa fa-plus"></i> Add Category </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel">
+                                    <i class="fa fa-file-excel-o"></i> Export to
+                                    Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#" id="pdf">
+                                    <i class="fa fa-file-pdf-o"></i> Download to
+                                    Pdf file </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <a href="#" id="delete" data-action="delete">
+                                    <i class="fa fa-trash-o"></i> Delete
+                                    Category </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
         <div class="box-content">
             <div class="row">
@@ -42,7 +73,7 @@
                                     <tr>
                                         <div class="odd">
                                             <td class="text-center">
-                                            {{$loop->iteration}}
+                                                {{ $loop->iteration }}
                                             </td>
                                             {{-- <td class="">
                                                 <div class="text-center">
@@ -61,12 +92,8 @@
 
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="" title="" class="tip"
-                                                        data-original-title="Print Barcodes"><i
-                                                            class="fa fa-print"></i></a>
                                                     <a href="" onclick="editSpCatModal({{ $item->id }})"
-                                                        data-toggle="modal" data-target="#modalEditForm"
-                                                        class="tip"
+                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                         data-original-title="Edit Special Category"><i
                                                             class="fa fa-edit"></i></a>
 
@@ -75,7 +102,6 @@
                                             </td>
                                         </div>
                                     </tr>
-
                                 @endforeach
                             </tbody>
                         </table>
@@ -109,12 +135,12 @@
             </div>
         </div>
     </div>
-
     {{-- End Edit Modal --}}
 
+    {{-- Add Category Modal --}}
+    @include('admin.pages.settings.category.category-add-modal');
 @endsection
 @push('scripts')
-
     <script>
         function editSpCatModal(homeId) {
             // console.log(homeId);

@@ -35,20 +35,15 @@
                                     <i class="fa fa-plus-circle"></i> Add Sale </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
+                                <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
                             </li>
                             <li>
-                                <a href="#" id="combine" data-action="combine">
-                                    <i class="fa fa-file-pdf-o"></i> Combine to pdf </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" class="bpo" title="<b>Delete Sales</b>"
-                                    data-content="<p>Are you sure?</p><button type='button' class='btn btn-danger' id='delete' data-action='delete'>Yes I'm sure</a> <button class='btn bpo-close'>No</button>"
-                                    data-html="true" data-placement="left">
-                                    <i class="fa fa-trash-o"></i> Delete Sales </a>
-                            </li>
+                           
                         </ul>
                     </li>
                     <li class="dropdown">

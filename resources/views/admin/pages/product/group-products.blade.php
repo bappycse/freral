@@ -31,22 +31,17 @@
                                     <i class="fa fa-plus"></i> Add Products </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Product
-                                </a>
-                            </li>
-                            <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
-                            <li class="divider"></li>
                             <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Products </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
+                            <li class="divider"></li>
+                            
                         </ul>
                     </li>
                 </ul>
@@ -101,7 +96,8 @@
                             <tbody>
                                 @foreach ($products as $product)
                                     <tr>
-                                        <td class="">
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{-- @php
                                                 $i = $products->perPage() * ($products->currentPage() - 1);
                                             @endphp --}}
@@ -121,13 +117,13 @@
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->sku }} </td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->name }}</td>
-                                        <td class="" onClick="groupProductDetails({{ $product->id }})"
+                                        <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="groupProductDetails({{ $product->id }})"
@@ -139,7 +135,8 @@
                                             <span class="label label-info">{{ $item->name }}</span><br>
                                         @endforeach
                                     </td>
-                                    <td class="">
+                                    <td class="text-center" onClick="groupProductDetails({{ $product->id }})"
+                                        data-toggle="modal" data-target="#modalDetails">
                                         @php
                                             $group_product_id = \App\Models\GroupProduct::where('group_product_id', $product->id)
                                                 ->pluck('product_id')

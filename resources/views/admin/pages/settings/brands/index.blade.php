@@ -30,15 +30,14 @@
                                     <i class="fa fa-plus"></i> Add Brands </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Brands
-                                </a>
-                            </li>
-                            <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#" id="excel" data-action="export_excel">
+                                    <i class="fa fa-file-pdf-o"></i> Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
@@ -89,8 +88,8 @@
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $brand->logo }}"
                                                     data-toggle="lightbox"><img
-                                                        src="{{ @App::make('url')->to('/') . $brand->logo }}"
-                                                        alt="" style="width:30px; height:30px;"></a>
+                                                        src="{{ @App::make('url')->to('/') . $brand->logo }}" alt=""
+                                                        style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">
@@ -107,20 +106,12 @@
                                         <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" title="" class="tip"
-                                                    data-original-title="Print Barcodes"><i class="fa fa-print"></i>
-                                                </a>
                                                 <a href="" onclick="editBrandModal({{ $brand->id }})"
                                                     data-toggle="modal" data-target="#modalEditBrandForm" class="tip"
                                                     data-original-title="Edit Brand"><i class="fa fa-edit"></i>
                                                 </a>
                                                 <a class="" href="#"
-                                                    onclick="
-                                            var result = confirm('Are you sure you want to delete this record?');
-                                            if(result){
-                                            event.preventDefault();
-                                            document.getElementById('delete-form-{{ $brand->id }}').submit();
-                                            }">
+                                                    onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $brand->id }}').submit();}">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $brand->id }}"
