@@ -32,18 +32,16 @@
                                     <i class="fa fa-plus"></i> Add Quotation </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to Excel file </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_pdf">
-                                    <i class="fa fa-file-pdf-o"></i> Combine to Pdf </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete Quotation </a>
-                            </li>
+
                         </ul>
                     </li>
                 </ul>
@@ -147,8 +145,8 @@
                                                                 PDF</a>
                                                         </li>
                                                         <li>
-                                                            <a href="" data-toggle="modal"
-                                                                data-target="#myModal"><i class="fa fa-envelope"></i>
+                                                            <a href="" data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-envelope"></i>
                                                                 Email Quotation</a>
                                                         </li>
                                                         <li>

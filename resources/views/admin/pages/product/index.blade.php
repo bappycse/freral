@@ -28,25 +28,20 @@
 
                             <li>
                                 <a href="{{ route('admin.products.create') }}">
-                                    <i class="fa fa-plus"></i> Add Products </a>
+                                    <i class="fa fa-plus"></i>Add Products </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Product
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to
                                     Excel file </a>
                             </li>
-                            <li class="divider"></li>
                             <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Products </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
+                            <li class="divider"></li>
+                            
                         </ul>
                     </li>
                     <li class="dropdown">

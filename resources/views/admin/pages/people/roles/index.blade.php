@@ -30,20 +30,16 @@
                                     <i class="fa fa-plus"></i> Add Roles </a>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#">
-                                    <i class="fa fa-plus"></i> Add/Update Roles by CSV </a>
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
+                                </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
+                                </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Roles </a>
-                            </li>
                         </ul>
                     </li>
                 </ul>

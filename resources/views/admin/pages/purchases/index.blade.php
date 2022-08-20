@@ -30,18 +30,17 @@
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i
+                            <li><a href="#"><i
                                         class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i
-                                        class="fa fa-file-excel-o"></i> Combine
-                                    to pdf </a>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            <li><a href="#" id="delete" data-action="delete"><i class="fa fa-trash-o"></i>Delete
-                                    Purchases</a>
-                            </li>
+                           
                         </ul>
                     </li>
                     <li class="dropdown">

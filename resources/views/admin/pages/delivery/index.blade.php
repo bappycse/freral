@@ -30,32 +30,30 @@
                 <ul class="btn-tasks">
                     <li class="dropdown">
                         <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <i class="icon fa fa-tasks tip" data-placement="left" title="" data-original-title="Actions">
+                            <i class="icon fa fa-tasks tip" data-placement="left" title=""
+                                data-original-title="Actions">
                             </i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="{{ route('admin.delivery.create') }}">
-                                    <i class="fa fa-file-excel-o">
+                                    <i class="fa fa-plus-circle">
                                     </i> Add Delivery
                                 </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o">
-                                    </i> Export to Excel file
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i> Export to Excel file
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
                                 </a>
                             </li>
                             <li class="divider">
                             </li>
-                            <li>
-                                <a href="#" class="bpo" title="<b>Delete Deliveries</b>"
-                                    data-content="<p>Are you sure?</p><button type='button' class='btn btn-danger' id='delete' data-action='delete'>Yes I'm sure</a> <button class='btn bpo-close'>No</button>"
-                                    data-html="true" data-placement="left">
-                                    <i class="fa fa-trash-o">
-                                    </i> Delete Deliveries
-                                </a>
-                            </li>
+
                         </ul>
                     </li>
                 </ul>
@@ -69,7 +67,8 @@
                     </p>
                     @include('admin.alert_message')
                     <div id="DOData_wrapper" class="dataTables_wrapper form-inline" role="grid">
-                        <table id="example" class="table table-bordered table-hover table-striped table-condensed dataTable"
+                        <table id="example"
+                            class="table table-bordered table-hover table-striped table-condensed dataTable"
                             aria-describedby="DOData_info">
                             <thead>
                                 <tr>
@@ -90,17 +89,15 @@
                                     @if ($item->product_order)
                                         <tr>
                                             <td>
-                                                {{ $loop->iteration  }}
+                                                {{ $loop->iteration }}
                                             </td>
-                                            <td class="text-center"
-                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                            <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
                                                 data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 @if ($item->product_order)
                                                     {{ $item->product_order->order_date }}
                                                 @endif
                                             </td>
-                                            <td class="text-center"
-                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                            <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
                                                 data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 @if ($item->product_order)
                                                     @php
@@ -112,8 +109,7 @@
                                                     ORD-{{ date('Ymd', strtotime($item->product_order->order_date)) . '-' . $extrastr . $item->product_order_id }}
                                                 @endif
                                             </td>
-                                            <td class=""
-                                                onclick="deliveryDetails({{ $item->product_order_id }})"
+                                            <td class="" onclick="deliveryDetails({{ $item->product_order_id }})"
                                                 data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 {{ $item->user->name }}</td>
 
@@ -139,7 +135,8 @@
                                                     @endif
                                                 </div>
                                             </td>
-                                            <td class="text-center" onclick="deliveryDetails({{ $item->product_order_id }})"
+                                            <td class="text-center"
+                                                onclick="deliveryDetails({{ $item->product_order_id }})"
                                                 data-toggle="modal" data-target="#modalDeliveryDetails">
                                                 @if ($item->delivery_status == 3 || $item->delivery_status == 0)
                                                     {{ $item->reason_status }}
@@ -163,26 +160,28 @@
                                                                 <a href="#"
                                                                     onclick="deliveryDetails({{ $item->product_order_id }})"
                                                                     data-toggle="modal" data-target="#modalDeliveryDetails"
-                                                                    class="tip"
-                                                                    data-original-title="Delivery Details">
+                                                                    class="tip" data-original-title="Delivery Details">
                                                                     <i class="fa fa-file-text-o"> </i>
                                                                     Delivery Details
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="#" data-toggle="modal" data-target="#myModal">
+                                                                <a href="#" data-toggle="modal"
+                                                                    data-target="#myModal">
                                                                     <i class="fa fa-edit"> </i>
                                                                     Edit Delivery
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a href="{{ route('admin.delivery.generatePDF', $item->product_order_id) }}">
+                                                                <a
+                                                                    href="{{ route('admin.delivery.generatePDF', $item->product_order_id) }}">
                                                                     <i class="fa fa-file-pdf-o"> </i>
                                                                     Download as PDF
                                                                 </a>
                                                             </li>
                                                             <li>
-                                                                <a class="" href="#" onclick="
+                                                                <a class="" href="#"
+                                                                    onclick="
                                                                     var result = confirm('Are you sure you want to delete this record?');
                                                                     if(result){
                                                                     event.preventDefault();
