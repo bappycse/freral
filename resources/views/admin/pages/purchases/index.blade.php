@@ -40,7 +40,6 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                           
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -138,6 +137,7 @@
                                     <th> Warehouse </th>
                                     <th> Supplier </th>
                                     <th> Purchase Status </th>
+                                    <th>Quantity</th>
                                     <th> Grand Total </th>
                                     <th> Paid </th>
                                     <th> Due </th>
@@ -201,6 +201,12 @@
                                                         class="row_status label label-success">{{ 'Received' }}</span>
                                                 @else
                                                 @endif
+                                            </div>
+                                        </td>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->total_qty }}</strong>
                                             </div>
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"

@@ -205,12 +205,12 @@
                                 <small> SKU: {{ $item->product->sku }} </small>
 
                             </td>
-                            <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
+                            <td class="text-right">
                                 {{ $item->quantity }}
                             </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                            <td class="text-right">
                                 {{ $item->price }} </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                            <td class="text-right">
 
                                 -{{ number_format($item->total_amount, 2) }}
                             </td>
