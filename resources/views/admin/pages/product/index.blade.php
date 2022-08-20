@@ -150,18 +150,14 @@
                                             </div>
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-                                            data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product"> {{ $product->sku }} </td>
+                                            data-target="#modalDetails"> {{ $product->sku }} </td>
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-                                            data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">{{ $product->name }}</td>
+                                            data-target="#modalDetails">{{ $product->name }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @forelse ($product->categories as $item)
                                                 @if ($loop->index == 2)
                                                 @break
@@ -172,12 +168,10 @@
 
                                     </td>
                                     <td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product">{{ $product->cost_price }}</td>
+                                        data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
                                     <td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product">
+                                        data-toggle="modal" data-target="#modalDetails">
                                         @php
                                             $total_qty = 0;
                                         @endphp
@@ -196,8 +190,8 @@
                                         @endforelse
                                     </td>
                                     <td class="text-center" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
+                                        data-toggle="modal" data-target="#modalDetails"><b>{{ $total_qty }}</b>
+                                    </td>
 
                                     {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                     <td>
