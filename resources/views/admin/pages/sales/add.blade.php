@@ -20,6 +20,32 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
+                    <div class="col-md-12" id="sticker" style=" z-index: 2; top: 270px;position:absolute;">
+                        <div class="well well-sm">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <div class="input-group wide-tip">
+                                    <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;"> <i
+                                            class="fa fa-barcode addIcon fa-2x"></i> </div>
+                                    <input type="text" name="add_item" value="" onclick="set_null();"
+                                        id="add_item" class="form-control ui-autocomplete-input input-lg"
+                                        placeholder="Please add products to order list" autocomplete="on">
+                                    <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                        <a href="#" id="addManually" class="tip" title=""
+                                            data-original-title="Add Product Manually" tabindex="-1"> <i
+                                                class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                        </a>
+                                    </div>
+                                    <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                        <a href="#" id="sellGiftCard" class="tip" title=""
+                                            data-original-title="Sell Gift Card" tabindex="-1"> <i
+                                                class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
@@ -57,7 +83,7 @@
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
-                                <div class="col-md-12">
+                                <div class="col-md-12" style="margin-bottom:90px;">
                                     <div class="panel panel-warning">
                                         <div class="panel-heading">Please select these before adding any product</div>
                                         <div class="panel-body" style="padding: 5px;">
@@ -160,36 +186,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
-                                    <div class="well well-sm">
-                                        <div class="form-group" style="margin-bottom:0;">
-                                            <div class="input-group wide-tip">
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;"> <i
-                                                        class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value=""
-                                                    onclick="set_null();" id="add_item"
-                                                    class="form-control ui-autocomplete-input input-lg"
-                                                    placeholder="Please add products to order list" autocomplete="on">
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="addManually" class="tip" title=""
-                                                        data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
-                                                    </a>
-                                                </div>
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="sellGiftCard" class="tip" title=""
-                                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="clearfix"></div>
-                                    </div>
-                                </div>
+
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
                                         <label class="table-label">Order Items </label>
@@ -730,7 +727,94 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#titem').val());
+                    // console.log(titems);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
 
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">${unit_price}</td>
+                                    <td>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+
+                                    sales_get_total_amount_quantity();
+                                }
+                            }
+                            sales_get_total_amount_quantity();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -1292,11 +1376,11 @@
             });
         }
         // barcode scanner double enter preventDefault
-        $(":input").keypress(function(event) {
-            if (event.which == '13') {
-                event.preventDefault();
-            }
-        });
+        // $(":input").keypress(function(event) {
+        //     if (event.which == '13') {
+        //         event.preventDefault();
+        //     }
+        // });
 
         function paid_null() {
             document.getElementById("paid").value = "";

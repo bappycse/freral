@@ -678,7 +678,96 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#titem').val());
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.update_search_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                var tax_rate = response.tax_rate;
 
+                                console.log(response.tax_rate);
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price + tax_value;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price + tax_value;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    update_sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" 
+                                        value="${response.product_id}">
+                                    </th>
+                                    <th class="text-center">${unit_price}</th>
+                                    <th class="text-right">
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" class="form-control"
+                                        value="${sale_price}" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
+                                        onchange="salePriceCheck(${ response.product_id },${response.warehouse_id})" >
+                                    </th>
+                                    <th class="text-right">
+                                        <input type="number" name="sale_quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"  
+                                        max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                        onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </th>
+                                    <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;"> 
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${response.product_id})"><i>
+                                    </th>
+                                </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+                                }
+                            }
+                            update_sales_get_total_amount_quantity();
+                            calculateTaxShippingDiscount();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
