@@ -86,14 +86,23 @@
                             @php
                                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                             @endphp
+                            <table>
+                                <tr>
+                                    <td>{!! $generator->getBarcode(
+                                        'ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id,
+                                        $generator::TYPE_CODE_128,
+                                        1,
+                                        50,
+                                    ) !!}</td>
 
-                            {!! $generator->getBarcode(
-                                'ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id,
-                                $generator::TYPE_CODE_128,
-                                1,
-                                50,
-                            ) !!}
-                            {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
+                                    <td>
+                                        <div style="text-align: right; margin-left: 10px;">
+                                            <img src="data:image/png;base64, {!! base64_encode(QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id))) !!} "></td>
+                                        </div>
+                                </tr>
+                            </table>
+                            
+                            
                         </div>
                     </div>
                     <div class="clearfix"></div>
@@ -131,12 +140,12 @@
                                         <br>
                                         <small> SKU: {{ $details->product->sku }} </small>
                                     </td>
-                                    <td style="text-align:center; vertical-align:middle;">
+                                    <td class="text-right">
                                         {{ $details->quantity }}</td>
                                     {{-- <td>{{ $details->serial_no }}</td> --}}
-                                    <td style="text-align:right;padding-right:10px;">
+                                    <td class="text-right">
                                         {{ $details->unit_price }} </td>
-                                    <td style="">
+                                    <td class="text-right">
                                         @php
                                             $sub_total = $details->quantity * $details->unit_price;
                                             $grand_total += $sub_total;

@@ -114,12 +114,12 @@
                                 {{ $item->product->name }}<br>
                                 <small> SKU: {{ $item->product->sku }} </small>
                             </td>
-                            <td style="width: 120px; text-align:center; vertical-align:middle;">
+                            <td class="text-right">
                                 {{ $item->quantity }}
                             </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;">
+                            <td class="text-right">
                                 {{ $item->purchase_cost }} </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;">
+                            <td class="text-right">
                                 @php
                                     $grand_total += $item->total_cost;
                                 @endphp

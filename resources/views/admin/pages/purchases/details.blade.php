@@ -153,8 +153,8 @@
                                             <th>Product Name & sku</th>
                                             <th>Brand Name</th>
                                             <th>Quantity</th>
-                                            <th style="padding-right:20px;">Purchase Cost</th>
-                                            <th style="padding-right:20px;">Subtotal</th>
+                                            <th>Purchase Cost</th>
+                                            <th>Subtotal</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -173,12 +173,12 @@
 
                                                     </td>
                                                     <td>{{ $item->product->brand->brand_name }}</td>
-                                                    <td style="width: 120px; text-align:center; vertical-align:middle;">
+                                                    <td class="text-right">
                                                         {{ $item->quantity }}
                                                     </td>
-                                                    <td style="text-align:right; width:120px; padding-right:10px;">
+                                                    <td class="text-right">
                                                         {{ $item->purchase_cost }} </td>
-                                                    <td style="text-align:right; width:120px; padding-right:10px;">
+                                                    <td class="text-right">
                                                         @php
                                                             $grand_total += $item->total_cost;
                                                         @endphp

@@ -97,7 +97,7 @@
                                                     <label for="">Suppliers </label>
                                                     <div class="input-group">
                                                         <select name="supplier_id" id="supplier_id"
-                                                            class="form-control select" required>
+                                                            onchange="getSupplier();"  class="form-control select" required>
                                                             @if (Session::has('purchase_warehouse_supplier'))
                                                                 @php
                                                                     $warehouse_supplier = Session::get('purchase_warehouse_supplier');
@@ -121,18 +121,19 @@
                                                                 @endforeach
                                                             @endif
                                                         </select>
+                                                        <input type="hidden" id="getSupplierId" value="">
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
-                                                            <a href="#" id="view-customer" class="external"
-                                                                data-toggle="modal" data-target="#myModal" tabindex="-1">
+                                                            <a href="#" onClick="" class="external"
+                                                                data-toggle="modal" data-target="#supplierModalView"
+                                                                tabindex="-1">
                                                                 <i class="fa fa-eye" id="addIcon"
-                                                                    style="font-size: 1.2em;"></i>
-                                                            </a>
+                                                                    style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div> @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
-                                                    
+
                                                 </div>
                                             </div>
                                         </div>
@@ -148,7 +149,8 @@
                                                 <input type="text" name="add_item" value=""
                                                     onclick="set_null();"
                                                     class="form-control ui-autocomplete-input input-lg" id="add_item"
-                                                    placeholder="Please add products to Purchase Return list" autocomplete="on">
+                                                    placeholder="Please add products to Purchase Return list"
+                                                    autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -227,8 +229,7 @@
                                                                 <th>
                                                                     <input type="number"
                                                                         id="net_price_{{ $product_id }}"
-                                                                        name="net_price[]"
-                                                                        value="{{ $purchase_price }}"
+                                                                        name="net_price[]" value="{{ $purchase_price }}"
                                                                         onKeyup="count_purchase_total({{ $product_id }})"
                                                                         onchange="count_purchase_total({{ $product_id }})"
                                                                         class="form-control">
@@ -296,7 +297,7 @@
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
                                         <div>
-                                            <textarea name="note" cols="20" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                                            <textarea name="note" cols="20" rows="10" class="form-control ckeditor" id="note" dir="ltr"></textarea>
                                         </div>
 
                                     </div>
@@ -317,12 +318,29 @@
                 </div>
             </div>
         </div>
+        {{-- Start Show Modal --}}
+        <div class="modal fade" id="supplierModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <span id="supplier_details_content"></span>
+                        <script type="text/javascript">
+                            $(document).ready(function() {
+                                $('.tip').tooltip();
+                            });
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{-- End Show Modal --}}
     </div>
     @include('admin.pages.product.product_details_modal');
 @endsection
 @push('scripts')
     <script>
-        $("#supplier_id").select2();
+        $(".select").select2();
 
         $("#add_item").autocomplete({
 
@@ -561,5 +579,29 @@
                 event.preventDefault();
             }
         });
+
+        function getSupplier() {
+            var supplierId = $("#supplier_id").children("option:selected").val();
+            alert(supplierId);
+            $.ajax({
+                    url: '{{ URL::route('admin.suppliers.show', 'supplierId') }}',
+                    type: 'GET',
+                    data: {
+                        id: supplierId,
+
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#supplier_details_content").html(data.html);
+                    console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
     </script>
 @endpush
