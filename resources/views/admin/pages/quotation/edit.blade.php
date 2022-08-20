@@ -164,8 +164,8 @@
                                                 <div class="form-group">
                                                     <label for="">Customer </label>
                                                     <div class="input-group">
-                                                        <select name="customer_id" id="customer_id" onchange="getCustomer();"
-                                                            class="form-control select">
+                                                        <select name="customer_id" id="customer_id"
+                                                            onchange="getCustomer();" class="form-control select">
                                                             <option value="">Select Customer</option>
                                                             @foreach ($customers as $item)
                                                                 <option value="{{ $item->id }}"
@@ -174,7 +174,8 @@
                                                                 </option>
                                                             @endforeach
                                                         </select>
-                                                        <input type="hidden" id="getCustomerId" value="{{ $quotation_details->customer_id }}">
+                                                        <input type="hidden" id="getCustomerId"
+                                                            value="{{ $quotation_details->customer_id }}">
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                             <a href="" onclick="getCustomer();" class="external"
                                                                 data-toggle="modal" data-target="#modalCustomerEdit"
@@ -192,9 +193,9 @@
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                         <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                            <a href="" class="external"
-                                                                data-toggle="modal" data-target="#modalCustomerADD"
-                                                                tabindex="-1"> <i class="fa fa-plus-circle" id="addIcon"
+                                                            <a href="" class="external" data-toggle="modal"
+                                                                data-target="#modalCustomerADD" tabindex="-1"> <i
+                                                                    class="fa fa-plus-circle" id="addIcon"
                                                                     style="font-size: 1.2em;"></i> </a>
                                                         </div>
                                                     </div>
@@ -214,7 +215,8 @@
                                                 <input type="text" name="add_item" value=""
                                                     onclick="set_null();"
                                                     class="form-control input-lg ui-autocomplete-input" id="add_item"
-                                                    placeholder="Please add products to Quotation list" autocomplete="off">
+                                                    placeholder="Please add products to Quotation list"
+                                                    autocomplete="off">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
@@ -236,8 +238,8 @@
                                                 class="table items table-striped table-bordered table-condensed table-hover">
                                                 <thead>
                                                     <tr>
-                                                        <th>Product (Code - Name)</th>
-                                                        <th>Net Unit Price</th>
+                                                        <th style="width: 50%">Product (Code - Name)</th>
+                                                        <th>Unit&nbsp;Price</th>
                                                         <th>Sale Price</th>
                                                         <th>Quantity</th>
                                                         <th>Subtotal (<span class="currency">BDT</span>)
@@ -400,7 +402,7 @@
                                             <div class="form-group">
                                                 <label for="note">Note</label>
                                                 <div>
-                                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note">{{ $quotation_details->note }}</textarea>
+                                                    <textarea name="note" cols="5" rows="5" class="form-control" id="note">{{ $quotation_details->note }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -503,8 +505,6 @@
                             <input type="text" name="" class="form-control validate">
                         </div>
 
-
-
                     </div>
                     <div class="modal-footer">
 
@@ -576,8 +576,9 @@
 @endsection
 @push('scripts')
     <script>
-        $("#add_item").autocomplete({
+        $("#supplier_id").select2();
 
+        $("#add_item").autocomplete({
             minLength: 2,
             source: function(request, response) {
                 var warehouse_id = $('#warehouse_id').val();
@@ -614,7 +615,100 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var supplier_id = $('#supplier_id').val();
+                    var titems = parseInt($('#titem').val());
+                    // console.log(titems);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.quotation.update_search_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            customer_id: customer_id,
+                            supplier_id: supplier_id,
+                            sale_quantity: 1,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
 
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    quotation_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">${unit_price}</td>
+                                    <td>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control" 
+                                        onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
+                                        onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="sale_quantity" id="quantity_${response.product_id}" value="1" min="0" max=""  class="form-control" 
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                        onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" 
+                                        onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+
+                                }
+                            }
+                            quotation_get_total_amount_quantity();
+                            calculateTaxShippingDiscount();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -705,7 +799,7 @@
                             }
                         }
                         quotation_get_total_amount_quantity();
-                        calculateTaxShippingDiscount()
+                        calculateTaxShippingDiscount();
                     },
                     dataType: 'json',
                     maxResults: 10,

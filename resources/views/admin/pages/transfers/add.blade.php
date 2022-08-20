@@ -43,8 +43,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -54,12 +54,10 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="transfer_status">Status</label>
-                                        <select name="transfer_status" id="transfer_status" class="form-control">
+                                        <select name="transfer_status" id="transfer_status" class="form-control select">
                                             <option value="1">Pending</option>
                                             <option value="2">Completed</option>
-                                        </select> <small class="help-block" data-bv-validator="notEmpty"
-                                            data-bv-for="status" data-bv-result="NOT_VALIDATED">Please enter/select a
-                                            value</small>
+                                        </select>
                                     </div>
                                 </div>
 
@@ -71,8 +69,8 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label for="warehouse_id">From Warehouse</label>
-                                                    <select name="warehouse_id" id="warehouse_id" class="form-control select"
-                                                        onChange="getWarehouse()" required>
+                                                    <select name="warehouse_id" id="warehouse_id"
+                                                        class="form-control select" onChange="getWarehouse()" required>
                                                         @if (Session::has('from_warehouse_id'))
                                                             @foreach (Session::get('from_warehouse_id') as $key => $value)
                                                                 @php
@@ -203,7 +201,7 @@
                                                             @endphp
                                                             <tr>
                                                                 <th onClick="productDetails({{ $product_id }})"
-                                                                data-toggle="modal" data-target="#modalDetails">
+                                                                    data-toggle="modal" data-target="#modalDetails">
                                                                     {{ $sku }} - {{ $product_name }}
                                                                     <input type="hidden" value="{{ $product_id }}"
                                                                         id="checkDuplicate_{{ $product_id }}"
@@ -258,15 +256,15 @@
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label for="note">Note</label>
                                                 <div>
-                                                    <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                                                    <textarea name="note" class="form-control" id="note" dir="ltr"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -274,8 +272,8 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
-                                        <input type="submit" name="add_sale" value="Submit" id="" class="btn btn-primary"
-                                            style="padding: 6px 15px; margin:15px 0;">
+                                        <input type="submit" name="add_sale" value="Submit" id=""
+                                            class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
                                         <a href="{{ route('admin.transfer_session_forget') }}" class="btn btn-danger"
                                             id="reset" tabindex="-1">Reset</a>
                                     </div>
@@ -292,8 +290,6 @@
 @endsection
 @push('scripts')
     <script>
-        $("#supplier_id").select2();
-
         $("#add_item").autocomplete({
 
             minLength: 2,
@@ -331,7 +327,71 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var to_warehouse_id = $('#to_warehouse_id').val();
 
+                    if (product_id) {
+                        $.ajax({
+                            type: "get",
+                            url: '{{ URL::route('admin.transfer.details') }}',
+                            data: {
+                                product_id: product_id,
+                                warehouse_id: warehouse_id,
+                                to_warehouse_id: to_warehouse_id,
+                                unit_quantity: 1,
+                                type: 1
+                            },
+                            success: function(response) {
+                                // console.log(response);
+                                $("#add_item").val('');
+                                if (response.data == 0) {
+                                    alert(response.msg);
+                                } else {
+                                    $('#cart_quantity').val(1);
+                                    // var quantity = response.quantity;
+
+                                    var ckdup = $('#checkDuplicate_' + response.product_id + '')
+                                        .val();
+                                    // alert(ckdup);
+                                    if (ckdup) {
+                                        var oldQty = $('#quantity_' + response.product_id + '')
+                                        .val();
+                                        oldQty++;
+                                        $('#quantity_' + response.product_id + '').val(oldQty);
+                                        // count_purchase_total(response.id);
+                                        // alert(response.id);
+                                    } else {
+                                        $('.ui-sortable').prepend(`<tr>
+                                            <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                                ${response.sku} - ${response.name} 
+                                                <input type="hidden" id="checkDuplicate_${response.product_id}" 
+                                                value="${response.product_id}">
+                                            </th>
+                                            <th class="text-center">${response.quantity}</th>
+                                            <th>
+                                                <input type="number" name="unit_quantity" id="quantity_${response.product_id}" 
+                                                onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                                onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                                value="1" min="0" max="${response.quantity}"  class="form-control" >
+                                            </th>
+                                            <th style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" onclick="delete_transfer_items(${response.product_id})"
+                                            style="opacity:0.5; filter:alpha(opacity=50);"></i>
+                                            </th>
+                                        </tr>`);
+                                    }
+                                    get_cart_total_quantity();
+                                }
+                                $(event.target).autocomplete("close");
+                            },
+                            dataType: 'json',
+                            maxResults: 10,
+                            delay: 100
+                        });
+                    }
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -545,4 +605,3 @@
         }
     </script>
 @endpush
-

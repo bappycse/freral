@@ -297,7 +297,7 @@
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
                                         <div>
-                                            <textarea name="note" cols="20" rows="10" class="form-control ckeditor" id="note" dir="ltr"></textarea>
+                                            <textarea name="note" cols="5" rows="5" class="form-control ckeditor" id="note" dir="ltr"></textarea>
                                         </div>
 
                                     </div>
@@ -379,7 +379,68 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var supplier_id = $('#supplier_id').val();
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.purchase_product_return_details') }}',
+                    data: {
+                        product_id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        supplier_id: supplier_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+                            $('#cart_quantity').val(1);
+                            var price = response.cost_price;
+                            var quantity = 1;
+                            var sub_total = price * quantity;
 
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                            // alert(ckdup);
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.product_id + '').val();
+                                oldQty++;
+                                $('#quantity_' + response.product_id + '').val(oldQty);
+                                count_purchase_total(response.id);
+                            } else {
+                                $('.ui-sortable').prepend(`<tr>
+                                    <th onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="product_id" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </th>
+                                    <th class="text-center">${price}</th>
+                                    <th>
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${price}" class="form-control" 
+                                        onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})">
+                                    </th>
+                                    <th>
+                                        <input type="number" name="quantity" value="1" min="0"id="quantity_${response.product_id}" class="form-control" 
+                                        onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})">
+                                    </th>
+                                    <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>
+                                    <th style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);"  onclick="delete_purech_items(${response.product_id})"></i>
+                                    </th>
+                                </tr>`);
+                            }
+                        }
+                        get_cart_total_amount_quantity();
+                        $(event.target).autocomplete("close");
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -582,7 +643,7 @@
 
         function getSupplier() {
             var supplierId = $("#supplier_id").children("option:selected").val();
-            alert(supplierId);
+            // alert(supplierId);
             $.ajax({
                     url: '{{ URL::route('admin.suppliers.show', 'supplierId') }}',
                     type: 'GET',
