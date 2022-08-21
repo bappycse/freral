@@ -7,8 +7,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Promo Adds</a></li>
-                <li class="active">Promo Adds List</li>
+                <li><a href="#">Setting</a></li>
+                <li class="active">Promo Ads </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,15 +16,14 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Promo Ads
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Promo Ads List
             </h2>
         </div>
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
                     <p class="introtext">Please use the table below to navigate
-                        or filter the results. You can download the table as
-                        excel and pdf.
+                        or filter the results. You can only update the table row data.
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
@@ -81,7 +80,7 @@
                                                 data-target="#modalEditForm" class="tip"
                                                 data-original-title="Edit Promo Ads"><i class="fa fa-edit"></i>
                                             </a>
-                                            <a class="" href="#" onclick="
+                                            {{-- <a class="" href="#" onclick="
                                                  var result = confirm('Are you sure you want to delete this record?');
                                                  if(result){
                                                  event.preventDefault();
@@ -93,7 +92,7 @@
                                                 action="{{ route('admin.brands.destroy', [$promoad->id]) }}">
                                                 {{ csrf_field() }}
                                                 <input type="hidden" name="_method" value="DELETE">
-                                            </form>
+                                            </form> --}}
                                         </td>
                                     </tr>
                                 @endforeach
