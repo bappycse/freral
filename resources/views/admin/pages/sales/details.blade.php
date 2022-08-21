@@ -109,10 +109,10 @@
 
                             <div class="col-xs-2"><i class="fa fa-3x fa-building padding010 text-muted"></i></div>
                             <div class="col-xs-10">
-                                <h2 class="">{{ $order_detail->user ? $order_detail->user->name : ''   }}</h2>
+                                <h2 class="">{{ $order_detail->user ? $order_detail->user->name : '' }}</h2>
                                 {{-- {{ $order_detail->user ? $order_detail->user->address : ''   }}<br> --}}
                                 {{-- <p></p>Tel: {{ $order_detail->user ? $order_detail->user->phone }}<br> --}}
-                                Email: {{ $order_detail->user ? $order_detail->user->email : ''   }}
+                                Email: {{ $order_detail->user ? $order_detail->user->email : '' }}
                             </div>
                             <div class="clearfix"></div>
 
@@ -142,7 +142,12 @@
                                 $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
                             @endphp
 
-                            {!! $generator->getBarcode('ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id, $generator::TYPE_CODE_128, 1, 50) !!}
+                            {!! $generator->getBarcode(
+                                'ORD-' . date('Ymd', strtotime($order_detail->created_at)) . '-' . $order_detail->id,
+                                $generator::TYPE_CODE_128,
+                                1,
+                                50,
+                            ) !!}
                             {!! QrCode::size(100)->generate(route('admin.sales.view', $order_detail->id)) !!}
                         </div>
                         <div class="clearfix"></div>
@@ -400,13 +405,23 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-xs-6">
-
+                        <div class="col-xs-4">
+                            <div class="well well-sm">
+                                <p><strong> Sale Note: </strong></p>
+                                <p>{!! $order_detail->sale_note !!}</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <div class="well well-sm">
+                                <p><strong> Staff Note: </strong></p>
+                                <p>{!! $order_detail->sale_note !!}</p>
+                            </div>
                         </div>
 
-                        <div class="col-xs-6">
+                        <div class="col-xs-4">
                             <div class="well well-sm">
-                                <p>Created by: {{ $order_detail->user ? $order_detail->user->name : ''  }} </p> <br>
+                                <p>Created by: {{ $order_detail->user ? ucfirst($order_detail->user->name) : '' }} </p>
+                                <br>
                                 <p>Date: {{ $order_detail->created_at }}</p>
                             </div>
                         </div>

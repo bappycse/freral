@@ -83,30 +83,6 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
-
-                            <table class="table">
-                                <tr>
-                                    <th style="width: 255px">
-                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
-                                            id="per_page">
-                                            <option value="">Per Page</option>
-                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
-                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
-                                        </select>
-                                    </th>
-                                    <th></th>
-                                    <th style="width: 300px">
-                                        <input type="text" name="keyword" value="" onclick="set_null();"
-                                            onkeyup="getProductsByFilter()" id="keyword" class="form-control"
-                                            placeholder="Search">
-                                    </th>
-                                </tr>
-                            </table>
-
-                        </form> --}}
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
@@ -127,11 +103,6 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            {{-- @php
-                                                $i = $products->perPage() * ($products->currentPage() - 1);
-                                            @endphp --}}
-                                            {{-- {{ $i }} --}}
-                                            {{-- {{ $loop->iteration + $i }} --}}
                                             {{ $loop->iteration }}
                                         </td>
                                         <td class="">
@@ -141,7 +112,6 @@
                                                         data-toggle="lightbox">
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
-                                                        {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     </a>
                                                 @endif
                                             </div>
@@ -189,8 +159,6 @@
                                     <td class="text-center" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails"><b>{{ $total_qty }}</b>
                                     </td>
-
-                                    {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                     <td>
                                         @if ($product->status == 1)
                                             <span class="label label-info">Published</span>
@@ -262,7 +230,6 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{-- {{ $products->links() }} --}}
                 </div>
             </div>
         </div>

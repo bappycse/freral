@@ -43,7 +43,6 @@
                                     <i class="fa fa-file-pdf-o"></i>Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                           
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -303,6 +302,9 @@
 
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
+                                                        </li>
+                                                        <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}" target="_blank"><i
+                                                                    class="fa fa-print"></i> Print invoice</a>
                                                         </li>
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>
