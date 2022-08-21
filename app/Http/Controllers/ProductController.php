@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Imports\ImportProduct;
 use App\Models\ProductImage;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
@@ -48,9 +49,9 @@ class ProductController extends Controller
     function __construct()
     {
         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:products-create', ['only' => ['create', 'store', 'importProduct']]);
         $this->middleware('permission:products-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:products-delete', ['only' => ['destroy',]]);
     }
     public function index(Request $request)
     {
@@ -1255,5 +1256,18 @@ class ProductController extends Controller
         $exl = Excel::download(new ProductQuantityAdjustmentReportExport($data), 'Product-Quantity-Adjustment-Report.xlsx');
         ob_end_clean();
         return $exl;
+    }
+
+    public function importView(Request $request)
+    {
+        return view('admin.pages.product.importFile');
+    }
+
+    public function importProduct(Request $request)
+    {
+        // return $request->file('product_file');
+        Excel::import(new ImportProduct, $request->file('product_file')->store('files'));
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product Imported Successfully!');
     }
 }

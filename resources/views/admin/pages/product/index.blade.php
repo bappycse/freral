@@ -25,7 +25,6 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
                             <li>
                                 <a href="{{ route('admin.products.create') }}">
                                     <i class="fa fa-plus"></i>Add Products </a>
@@ -41,7 +40,10 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            
+                            <li>
+                                <a href="{{ route('admin.product.create_csv') }}">
+                                    <i class="fa fa-plus"></i>Add Products by CSV </a>
+                            </li>
                         </ul>
                     </li>
                     <li class="dropdown">

@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('products', ProductController::class);
+    
+    Route::get('/product/create/csv', [ProductController::class, 'importView'])
+    ->name('product.create_csv');
+    Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
+    ->name('product.store_csv');
+
     Route::resource('group-products', GroupProductController::class);
     Route::get('group-products-modal/{id}', [GroupProductController::class, 'group_products_modal'])
         ->name('group.modal');
