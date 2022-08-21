@@ -7,23 +7,23 @@
             <div class="col-md-6">
                 <div class="md-form mb-4">
                     <label for="name">Name</label>
-                    <input type="text" name="edit_name" id="edit_name" value="{{ $customer->name }}"
+                    <input type="text" name="name" id="edit_name" value="{{ $customer->name }}"
                         class="form-control validate" required>
                 </div>
                 <div class="md-form mb-4">
                     <label for="email_">Email</label>
-                    <input type="email" name="edit_email" id="edit_email_" value="{{ $customer->email }}"
-                        class="form-control validate">
+                    <input type="email" name="email" id="edit_email" value="{{ $customer->email }}"
+                        class="form-control validate" required>
                     <span id="email_error"></span>
                 </div>
                 <div class="md-form mb-4">
                     <label for="phone">Phone</label>
-                    <input type="text" name="edit_phone" id="edit_phone" value="{{ $customer->phone }}"
+                    <input type="text" name="phone" id="edit_phone" value="{{ $customer->phone }}"
                         class="form-control validate" required>
                 </div>
                 <div class="md-form mb-4">
                     <label for="edit_password">Password</label>
-                    <input type="password" name="edit_password" id="edit_password" class="form-control validate"
+                    <input type="password" name="password" id="edit_password" class="form-control validate"
                         value="" placeholder="Password">
                 </div>
 
@@ -32,14 +32,14 @@
 
                 <div class="md-form mb-4">
                     <label for="address">Address</label>
-                    <input type="text" name="edit_address" id="edit_address"
+                    <input type="text" name="address" id="edit_address"
                         value="{{ $customer->customer_address ? $customer->customer_address->address : '' }}"
                         Class="form-control" required>
                 </div>
 
                 <div class="md-form mb-4">
                     <label for="district">District</label>
-                    <select class="form-control" name="edit_district_id" id="edit_district_id"
+                    <select class="form-control" name="district_id" id="edit_district_id"
                         onChange="getAreaModal()">
                         {{-- <option
                             value="{{ $customer->customer_address ? $customer->customer_address->district_id : '' }}">
@@ -63,7 +63,7 @@
                 <div class="md-form mb-4">
                     <label for="state">Area</label>
                     <span id="ar_modal">
-                        <select class="form-control" name="edit_area_id">
+                        <select class="form-control" name="area_id">
                             @if ($customer->customer_address)
                                 <option value="{{ $customer->customer_address->area_id }}">
                                     {{ $customer->customer_address->area ? $customer->customer_address->area->name : '' }}

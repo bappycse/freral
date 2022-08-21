@@ -282,7 +282,7 @@
                                             @php
                                                 $save_amout = ($item->unit_price* $item->quantity) - ($item->total_amount);
                                             @endphp
-                                            <b style="font-size:12px;position:relative;top:40px;">You saved {{ $save_amout }} ৳ with this order!; </b>
+                                            <b style="font-size:12px;position:relative;top:40px; color: red">You saved {{ $save_amout }} ৳ with this order!; </b>
                                         </div>
                                     </td>
                                 </tr>
