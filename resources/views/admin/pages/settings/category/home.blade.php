@@ -7,8 +7,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Special Category</a></li>
-                <li class="active">Special Category List</li>
+                <li><a href="#">Settings</a></li>
+                <li class="active">Home Categories </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Categories
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Home Category List
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -40,11 +40,7 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Category </a>
-                            </li>
+                            
                         </ul>
                     </li>
                 </ul>

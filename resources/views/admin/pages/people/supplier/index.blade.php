@@ -7,8 +7,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Supplier</a></li>
-                <li class="active">Suppliers List</li>
+                <li><a href="#">People</a></li>
+                <li class="active">Suppliers</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Supplier
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Supplier List
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
