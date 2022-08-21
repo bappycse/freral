@@ -308,13 +308,18 @@
         </table>
     </div>
     <div class="row">
-        <div class="col-xs-12">
+        <div class="col-xs-12 pull-left">
         </div>
 
-
-        <div class="col-xs-5 pull-right">
+        <div class="col-xs-8 pull-left">
             <div class="well well-sm">
-                <p>Created by: {{ $result->user ? $result->user->name : '' }} </p> <br>
+                <p> <strong> Note:</strong> </p>
+                <p>{!! $result->sale_note !!}</p>
+            </div>
+        </div>
+        <div class="col-xs-4 pull-right">
+            <div class="well well-sm">
+                <p>Created by: {{ $result->user ? ucfirst($result->user->name) : '' }} </p> <br>
                 <p>Date: {{ $result->created_at }}</p>
             </div>
         </div>
