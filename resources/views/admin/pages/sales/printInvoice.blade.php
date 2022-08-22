@@ -10,6 +10,7 @@
         text-align: center;
 
     }
+
     .note_div {
 
         box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
@@ -45,8 +46,10 @@
                         <td align="left">
                             <h1 style="margin-top: 10px;margin-left: 20px;">
                                 <a href="" class="ComName">
-                                    <img src="{{ @App::make('url')->to('/') . $data->warehouse ? $data->warehouse->photo : '' }}"
-                                        alt="{{ $data->warehouse ? $data->warehouse->name : '' }}">
+                                    @if ($data->warehouse)
+                                        <img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+                                            alt="{{ $data->warehouse->name }}">
+                                    @endif
                                 </a>
                             </h1>
                         </td>
@@ -280,9 +283,10 @@
                                     <td align="right" valign="middle" colspan="4">
                                         <div class="discount_div">
                                             @php
-                                                $save_amout = ($item->unit_price* $item->quantity) - ($item->total_amount);
+                                                $save_amout = $item->unit_price * $item->quantity - $item->total_amount;
                                             @endphp
-                                            <b style="font-size:12px;position:relative;top:40px; color: red">You saved {{ $save_amout }} ৳ with this order!; </b>
+                                            <b style="font-size:12px;position:relative;top:40px; color: red">You saved
+                                                {{ $save_amout }} ৳ with this order!; </b>
                                         </div>
                                     </td>
                                 </tr>
