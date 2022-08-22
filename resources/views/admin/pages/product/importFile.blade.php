@@ -30,7 +30,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="well well-small">
-                                            <a href="" class="btn btn-primary pull-right">
+                                            <a href="{{ route('admin.product.download_csv') }}" class="btn btn-primary pull-right">
                                                 <i class="fa fa-download"></i> Download Sample File
                                             </a>
                                             <p>
