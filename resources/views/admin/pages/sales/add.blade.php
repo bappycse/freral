@@ -20,6 +20,36 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
+					<div class="col-md-12" id="sticker" style="z-index: 2;top: 270px;position: absolute;">
+						<div class="well well-sm">
+							<div class="form-group" style="margin-bottom:0;">
+								<div class="input-group wide-tip">
+									<div class="input-group-addon"
+										style="padding-left: 10px; padding-right: 10px;"> <i
+											class="fa fa-barcode addIcon fa-2x"></i> </div>
+									<input type="text" name="add_item" value=""
+										onclick="set_null();" id="add_item"
+										class="form-control ui-autocomplete-input input-lg"
+										placeholder="Please add products to order list" autocomplete="on">
+									<div class="input-group-addon"
+										style="padding-left: 10px; padding-right: 10px;">
+										<a href="#" id="addManually" class="tip" title=""
+											data-original-title="Add Product Manually" tabindex="-1"> <i
+												class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+										</a>
+									</div>
+									<div class="input-group-addon"
+										style="padding-left: 10px; padding-right: 10px;">
+										<a href="#" id="sellGiftCard" class="tip" title=""
+											data-original-title="Sell Gift Card" tabindex="-1"> <i
+												class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+										</a>
+									</div>
+								</div>
+							</div>
+							<div class="clearfix"></div>
+						</div>
+					</div>
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
                     @include('admin.alert_message')
@@ -57,7 +87,7 @@
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
-                                <div class="col-md-12">
+                                <div class="col-md-12" style="margin-bottom:90px;">
                                     <div class="panel panel-warning">
                                         <div class="panel-heading">Please select these before adding any product</div>
                                         <div class="panel-body" style="padding: 5px;">
@@ -160,36 +190,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12" id="sticker" style="width: 1197px; z-index: 2; top: 0px;">
-                                    <div class="well well-sm">
-                                        <div class="form-group" style="margin-bottom:0;">
-                                            <div class="input-group wide-tip">
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;"> <i
-                                                        class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value=""
-                                                    onclick="set_null();" id="add_item"
-                                                    class="form-control ui-autocomplete-input input-lg"
-                                                    placeholder="Please add products to order list" autocomplete="on">
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="addManually" class="tip" title=""
-                                                        data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
-                                                    </a>
-                                                </div>
-                                                <div class="input-group-addon"
-                                                    style="padding-left: 10px; padding-right: 10px;">
-                                                    <a href="#" id="sellGiftCard" class="tip" title=""
-                                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="clearfix"></div>
-                                    </div>
-                                </div>
+                                
                                 <div class="col-md-12">
                                     <div class="control-group table-group">
                                         <label class="table-label">Order Items </label>
