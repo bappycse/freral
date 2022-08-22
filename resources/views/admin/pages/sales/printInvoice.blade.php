@@ -1,0 +1,315 @@
+<style type="text/css">
+    .discount_div {
+
+        background: url("{{ asset('admin') }}/images/pdf/discount-background.png");
+
+        width: 421px;
+
+        height: 95px;
+
+        text-align: center;
+
+    }
+    .note_div {
+
+        box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+    }
+</style>
+<?php
+
+?>
+
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>{{ 'Print Sales Invoice' }}</title>
+    <link rel="shortcut icon" href="{{ asset('admin') }}/images/pdf/favicon.ico" />
+    <style type="text/css">
+        .addressHead {
+            text-align: right !important;
+        }
+    </style>
+</head>
+
+<body onload="window.print();">
+    <link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
+    <table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0" cellpadding="5">
+        <tr>
+            <td align="center">
+                <table class="bodyTable" cellpadding="0" cellspacing="0" width="100%">
+                    <tr style="background:#CBCBCB;">
+                        <td align="left">
+                            <h1 style="margin-top: 10px;margin-left: 20px;">
+                                <a href="" class="ComName">
+                                    <img src="{{ @App::make('url')->to('/') . $data->warehouse ? $data->warehouse->photo : '' }}"
+                                        alt="{{ $data->warehouse ? $data->warehouse->name : '' }}">
+                                </a>
+                            </h1>
+                        </td>
+                        <td align="right" style="padding-right:10px">
+                            <h3 class="addressHead"><b
+                                    style="font-size:18px;font-weight:800;">{{ $data->warehouse ? $data->warehouse->name : '' }}</b><br />
+                            </h3>
+                            <h3 class="addressHead" style="line-height:16px;">
+                                <br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
+                                <br />{{ $data->warehouse ? $data->warehouse->email : '' }}
+                            </h3>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><br /><br /></td>
+                    </tr>
+                    <tr>
+                        <td align="left" valign="top" width="50%">
+                            <table width="95%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
+                                </tr>
+                                <tr>
+                                    <td class="borderLt borderRb padding15x10"><br />
+                                        {{ ucfirst($data->billing_name) }} <br />
+                                        {{ $data->billing_address }}<br />
+                                        {{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
+                                        {{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
+                                        <br /> <br />
+                                        {{ $data->billing_phone }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td align="right" valign="top" width="50%">
+                            <table width="95%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td class="borderLt borderR padding15x10 tableHead">Shipping Address</td>
+                                </tr>
+                                <tr>
+                                    <td class="borderLt borderRb padding15x10"><br />
+                                        {{ ucfirst($data->name) }} <br />
+                                        {{ $data->address }}<br />
+                                        {{ $data->area ? ucfirst($data->area->name) : '' }}<br />
+                                        {{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
+                                        <br />
+                                        {{ $data->phone }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="left" valign="top" width="50%">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0"
+                                style="margin-top:20px;">
+                                <tr>
+                                    <td colspan="2" class="borderLt borderRb padding15x10"><b>Order ID:
+                                            @php
+                                                $extrastr = $data->id;
+                                                if (strlen($data->id) < 6) {
+                                                    $extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
+                                                }
+                                            @endphp
+                                            {{ 'ORD-' . date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
+                                        </b></td>
+                                </tr>
+                                <tr>
+                                    <td class="borderLt borderRb padding15x10" align="left" valign="top"
+                                        width="50%">
+                                        <table>
+                                            <tr>
+                                                <td>Order Date:</td>
+                                                <td>{{ $data->order_date }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Expected Delivery:</td>
+                                                <?php
+                                                $date = $data->order_date;
+                                                ?>
+                                                <td>
+                                                    {{ date('Y-m-d', strtotime($date . ' + 3 days')) }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                {{-- <td>Shipping Carrier:</td> --}}
+                                                <td>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                    </td>
+
+                                    <td class="borderLt borderRb padding15x10" align="left" valign="top"
+                                        width="50%">
+                                        <table>
+                                            <tr>
+                                                {{-- <td>Shipping Service:</td> --}}
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Payment By:</td>
+                                                <td>{{ $data->payment_term }} </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Payment Info:</td>
+                                                <td>
+                                                    @if ($data->payment_status == 0)
+                                                        <b>
+                                                            {{ 'Due' }}
+                                                        </b>
+                                                    @elseif($data->payment_status == 1)
+                                                        <b>
+                                                            {{ 'Paid' }}
+                                                        </b>
+                                                    @else
+                                                        <b>
+                                                            {{ 'Partial' }}
+                                                        </b>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">&nbsp;</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0" id="list_table">
+                                <tr>
+                                    <td width="8%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">SKU</td>
+                                    <td width="35%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">Item</td>
+                                    {{-- <td width="10%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">Packaging</td> --}}
+                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">Unit Price</td>
+                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">Sell Price</td>
+                                    <td width="8%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt padding15x10 tableText">Quantity</td>
+                                    <td width="13%" style="font-weight:bold;text-align:center;"
+                                        class="borderLt borderR padding15x10 tableText">Total Price</td>
+                                </tr>
+                                @php
+                                    $sub_total = 0;
+                                @endphp
+                                @forelse ($data->order_items as $item)
+                                    <tr>
+                                        <td style='text-align:center;' width="10%" class="borderLt padding15x10">
+                                            {{ $item->product_sku }}</td>
+                                        <td style='text-align:center;' class="borderLt padding15x10"> <span
+                                                style="float:left;">{{ $item->product_name }}</span></td>
+                                        {{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
+                                        <td style='text-align:center;' class="borderLt padding15x10" valign="middle">
+                                            {{ $item->unit_price }}৳</td>
+                                        <td style='text-align:center;' class="borderLt padding15x10" valign="middle">
+                                            {{ $item->price }}৳</td>
+                                        <td style='text-align:center;' class="borderLt padding15x10" valign="middle">
+                                            {{ $item->quantity }}</td>
+                                        <td style='text-align:center;' class="borderLt borderR padding15x10">
+                                            {{ $item->total_amount }}৳</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="7" class=red18bold>There are currently no Product Order found
+                                        </td>
+                                    </tr>
+                                @endforelse
+                                <tr>
+                                    <td colspan="4" class="borderLt  padding15x10" style="border-left:none;">
+                                        &nbsp;</td>
+                                    <td colspan="1" class="borderLt padding15x10 tableText">Sub Total</td>
+                                    @php
+                                        $sub_total += $data->total_amount;
+                                    @endphp
+                                    <td class="borderLt borderR padding15x10 tableText" style="text-align:center;">
+                                        {{ $sub_total }} ৳</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="borderLt  padding15x10" style="border-left:none;">
+                                        &nbsp;</td>
+                                    <td colspan="1" class="borderLt padding15x10 tableText">Coupon Discount</td>
+
+                                    <td class="borderLt borderR padding15x10 tableText" style="text-align:center;">
+                                        {{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        This order is PROUDLY processed by
+                                    </td>
+                                    <td colspan="1" class="borderLt padding15x10 tableText">Shipping & Handling
+                                    </td>
+                                    <td class="borderLt borderR padding15x10" style="text-align:center;">
+                                        {{ $data->shipping_charge ? $data->shipping_charge : 0 }} ৳
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"> </td>
+                                    <td colspan="1" class="borderLt padding15x10 tableText">Tax</td>
+                                    <td class="borderLt borderR padding15x10" style="text-align:center;">
+                                        {{ $data->taxes_value ? $data->taxes_value : 0 }} ৳
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <b>-----------------------------------</b>
+                                    </td>
+                                    <td colspan="1" class="borderLt borderB padding15x10 tableText"><b
+                                            style="text-size:16px;">ORDER TOTAL</b></td>
+                                    <td class="borderLt borderRb padding15x10" style="text-align:center;">
+                                        <b style="text-size:16px;">{{ $data->grand_total }} ৳</b>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="7"></td>
+                                </tr>
+                                <tr style="text-align:center;">
+                                    <td align="left" valign="middle" colspan="3">
+                                        <label for="">Note:</label>
+                                        <div class="note_div">
+                                            <b style="font-size:12px;position:relative;">{!! $data->sale_note !!} </b>
+                                        </div>
+                                    </td>
+                                    <td align="right" valign="middle" colspan="4">
+                                        <div class="discount_div">
+                                            @php
+                                                $save_amout = ($item->unit_price* $item->quantity) - ($item->total_amount);
+                                            @endphp
+                                            <b style="font-size:12px;position:relative;top:40px; color: red">You saved {{ $save_amout }} ৳ with this order!; </b>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <b>Do you want to return your item?</b><br />
+                            Please read our return policy.<a
+                                href="https://eurasiasupplies.com/terms-and-conditions/#answer4">
+                                <b>https://eurasiasupplies.com/terms-and-conditions/#answer4</b>
+                            </a>
+                            <br />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h4>Thank you for buying from <a href="https://eurasiasupplies.com">EurasiaSupplies</a>.
+                            </h4> <br />
+                        </td>
+                        <td> </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

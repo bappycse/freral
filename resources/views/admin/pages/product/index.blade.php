@@ -25,27 +25,24 @@
                             <i class="icon fa fa-tasks tip" data-placement="left" title="Actions"></i>
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-
                             <li>
                                 <a href="{{ route('admin.products.create') }}">
-                                    <i class="fa fa-plus"></i> Add Products </a>
+                                    <i class="fa fa-plus"></i>Add Products </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Product
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to
                                     Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
                             <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Products </a>
+                                <a href="{{ route('admin.product.create_csv') }}">
+                                    <i class="fa fa-plus"></i>Add Products by CSV </a>
                             </li>
                         </ul>
                     </li>
@@ -86,30 +83,6 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
-
-                            <table class="table">
-                                <tr>
-                                    <th style="width: 255px">
-                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
-                                            id="per_page">
-                                            <option value="">Per Page</option>
-                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
-                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
-                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
-                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
-                                        </select>
-                                    </th>
-                                    <th></th>
-                                    <th style="width: 300px">
-                                        <input type="text" name="keyword" value="" onclick="set_null();"
-                                            onkeyup="getProductsByFilter()" id="keyword" class="form-control"
-                                            placeholder="Search">
-                                    </th>
-                                </tr>
-                            </table>
-
-                        </form> --}}
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
@@ -130,11 +103,6 @@
                                 @foreach ($products as $product)
                                     <tr>
                                         <td class="">
-                                            {{-- @php
-                                                $i = $products->perPage() * ($products->currentPage() - 1);
-                                            @endphp --}}
-                                            {{-- {{ $i }} --}}
-                                            {{-- {{ $loop->iteration + $i }} --}}
                                             {{ $loop->iteration }}
                                         </td>
                                         <td class="">
@@ -144,24 +112,19 @@
                                                         data-toggle="lightbox">
                                                         <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
                                                             alt="" style="width:30px; height:30px;">
-                                                        {{-- {{ asset('storage/images/brand') }}/{{ $brand->logo }} --}}
                                                     </a>
                                                 @endif
                                             </div>
                                         </td>
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-                                            data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product"> {{ $product->sku }} </td>
+                                            data-target="#modalDetails"> {{ $product->sku }} </td>
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
-                                            data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">{{ $product->name }}</td>
+                                            data-target="#modalDetails">{{ $product->name }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">
+                                            data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails" class="tip"
-                                            data-original-title="Details Product">
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @forelse ($product->categories as $item)
                                                 @if ($loop->index == 2)
                                                 @break
@@ -172,12 +135,10 @@
 
                                     </td>
                                     <td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product">{{ $product->cost_price }}</td>
+                                        data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
                                     <td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product">
+                                        data-toggle="modal" data-target="#modalDetails">
                                         @php
                                             $total_qty = 0;
                                         @endphp
@@ -196,10 +157,8 @@
                                         @endforelse
                                     </td>
                                     <td class="text-center" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails" class="tip"
-                                        data-original-title="Details Product"><b>{{ $total_qty }}</b></td>
-
-                                    {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
+                                        data-toggle="modal" data-target="#modalDetails"><b>{{ $total_qty }}</b>
+                                    </td>
                                     <td>
                                         @if ($product->status == 1)
                                             <span class="label label-info">Published</span>
@@ -271,7 +230,6 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{-- {{ $products->links() }} --}}
                 </div>
             </div>
         </div>

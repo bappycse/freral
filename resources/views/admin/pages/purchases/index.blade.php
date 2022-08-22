@@ -30,18 +30,16 @@
                             <li><a href="{{ route('admin.purchase.create') }}"><i class="fa fa-plus"></i>Add
                                     Purchase</a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i
+                            <li><a href="#"><i
                                         class="fa fa-file-excel-o"></i> Export
                                     to Excel file </a>
                             </li>
-                            <li><a href="#" id="excel" data-action="export_excel"><i
-                                        class="fa fa-file-excel-o"></i> Combine
-                                    to pdf </a>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            <li><a href="#" id="delete" data-action="delete"><i class="fa fa-trash-o"></i>Delete
-                                    Purchases</a>
-                            </li>
                         </ul>
                     </li>
                     <li class="dropdown">
@@ -139,6 +137,7 @@
                                     <th> Warehouse </th>
                                     <th> Supplier </th>
                                     <th> Purchase Status </th>
+                                    <th>Quantity</th>
                                     <th> Grand Total </th>
                                     <th> Paid </th>
                                     <th> Due </th>
@@ -202,6 +201,12 @@
                                                         class="row_status label label-success">{{ 'Received' }}</span>
                                                 @else
                                                 @endif
+                                            </div>
+                                        </td>
+                                        <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-right">
+                                                <strong>{{ $purchase->total_qty }}</strong>
                                             </div>
                                         </td>
                                         <td class="" onClick="purchaseDetails({{ $purchase->id }})" data-toggle="modal"

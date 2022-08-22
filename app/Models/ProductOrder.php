@@ -70,6 +70,14 @@ class ProductOrder extends Model
     {
         return $this->belongsTo(District::class, 'district_id');
     }
+    public function billing_area(): BelongsTo
+    {
+        return $this->belongsTo(Area::class, 'area_id');
+    }
+    public function billing_district(): BelongsTo
+    {
+        return $this->belongsTo(District::class, 'district_id');
+    }
     public function division(): BelongsTo
     {
         return $this->belongsTo(Division::class, 'division_id');

@@ -32,23 +32,30 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i> Export to Excel file
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to
+                                    Pdf file </a>
                             </li>
                             <li class="divider"></li>
 
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-building-o tip"
-                                data-placement="left" title="" data-original-title="Warehouses"></i></a>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
+                                class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li><a href="{{ route('admin.returns.index') }}"><i class="fa fa-building-o"></i> All
                                     Warehouses</a></li>
                             <li class="divider"></li>
                             @foreach ($warehouses as $item)
-                            <li><a href="{{ route('admin.return.by_warehouse',$item->id) }}"><i class="fa fa-building">
-                            </i>{{ ucfirst($item->name) }}</a>
+                                <li><a href="{{ route('admin.return.by_warehouse', $item->id) }}"><i class="fa fa-building">
+                                        </i>{{ ucfirst($item->name) }}</a>
                             @endforeach
                         </ul>
                     </li>
@@ -104,28 +111,25 @@
                                                             ORD-{{ date('Ymd', strtotime($return->order->order_date)) . '-' . $extrastr . $return->order_id }}
                                                         @endif
                                                     </td>
-                                                    <td class=""
-                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                    <td class="" onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         @if ($return->user)
                                                             {{ ucfirst($return->user->name) }}
                                                         @endif
                                                     </td>
-                                                    <td class=""
-                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                    <td class="" onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
-                                                        {{ ucfirst($return->customer ? $return->customer->name : '') }}</td>
-                                                    <td class=""
-                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                        {{ ucfirst($return->customer ? $return->customer->name : '') }}
+                                                    </td>
+                                                    <td class="" onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
-                                                        {{ ucfirst($return->warehouse ? $return->warehouse->name : '') }}</td>
-                                                    <td class=""
-                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                        {{ ucfirst($return->warehouse ? $return->warehouse->name : '') }}
+                                                    </td>
+                                                    <td class="" onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         <div class="text-right">{!! $return->return_note !!}</div>
                                                     </td>
-                                                    <td class=""
-                                                        onClick="returnProductDetails({{ $return->id }})"
+                                                    <td class="" onClick="returnProductDetails({{ $return->id }})"
                                                         data-toggle="modal" data-target="#modalDetails">
                                                         {!! $return->reson_for_cancellation !!}</td>
                                                     <td class="text-right"
@@ -173,8 +177,8 @@
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                            onclick="window.print();">
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
                             <i class="fa fa-print"></i> Print </button>
                         <h4 class="modal-title" id="myModalLabel">Return Product Details</h4>
                     </div>

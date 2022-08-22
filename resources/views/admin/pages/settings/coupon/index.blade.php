@@ -7,8 +7,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Coupon</a></li>
-                <li class="active">Coupon List</li>
+                <li><a href="#">Setting</a></li>
+                <li class="active">Coupon</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -16,7 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Coupon
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Coupon List
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -27,25 +27,20 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
                                 <a href="#" data-toggle="modal" data-target="#addCouponModalForm">
-                                    <i class="fa fa-plus"></i> Add Coupon </a>
+                                    <i class="fa fa-plus"></i>Add Coupon </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Coupon
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to Excel file 
                                 </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file 
+                                </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Coupon </a>
-                            </li>
+                            
                         </ul>
                     </li>
                 </ul>

@@ -205,12 +205,12 @@
                                 <small> SKU: {{ $item->product->sku }} </small>
 
                             </td>
-                            <td style="width: 120px; text-align:center; vertical-align:middle;background: #f0ad4e30">
+                            <td class="text-right">
                                 {{ $item->quantity }}
                             </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                            <td class="text-right">
                                 {{ $item->price }} </td>
-                            <td style="text-align:right; width:120px; padding-right:10px;background: #f0ad4e30">
+                            <td class="text-right">
 
                                 -{{ number_format($item->total_amount, 2) }}
                             </td>
@@ -308,13 +308,28 @@
         </table>
     </div>
     <div class="row">
-        <div class="col-xs-12">
+        <div class="col-xs-12 pull-left">
         </div>
 
-
-        <div class="col-xs-5 pull-right">
+        <div class="col-xs-4 pull-left">
+            @if ($result->sale_note)
             <div class="well well-sm">
-                <p>Created by: {{ $result->user ? $result->user->name : '' }} </p> <br>
+                <p> <strong>Sale Note:</strong> </p>
+                <p>{!! $result->sale_note !!}</p>
+            </div>
+            @endif
+        </div>
+        <div class="col-xs-4 pull-left">
+            @if ($result->staff_note)
+            <div class="well well-sm">
+                <p> <strong>Staff Note:</strong> </p>
+                <p>{!! $result->staff_note !!}</p>
+            </div>
+            @endif
+        </div>
+        <div class="col-xs-4 pull-right">
+            <div class="well well-sm">
+                <p>Created by: {{ $result->user ? ucfirst($result->user->name) : '' }} </p> <br>
                 <p>Date: {{ $result->created_at }}</p>
             </div>
         </div>

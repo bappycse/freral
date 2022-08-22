@@ -41,8 +41,8 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="reference_no">Reference No</label>
-                                        <input type="text" name="reference_no" value="" class="form-control input-tip"
-                                            id="reference_no">
+                                        <input type="text" name="reference_no" value=""
+                                            class="form-control input-tip" id="reference_no">
                                         @error('reference_no')
                                             <div class="alert alert-danger">{{ $message }}</div>
                                         @enderror
@@ -107,7 +107,8 @@
                                                                     @foreach ($customers as $item)
                                                                         @if ($customer_id == $item->id)
                                                                             <option value="{{ $customer_id }}">
-                                                                                {{ $item->name }} - {{ $item->phone }}</option>
+                                                                                {{ $item->name }} - {{ $item->phone }}
+                                                                            </option>
                                                                         @endif
                                                                     @endforeach
                                                                 @endforeach
@@ -122,7 +123,7 @@
                                                             @endif
                                                         </select>
                                                         <input type="hidden" id="getCustomerId" value="">
-                                                        
+
                                                         <div class="input-group-addon no-print"
                                                             style="padding: 2px 7px; border-left: 0;">
                                                             <a href="#" onClick="" class="external"
@@ -148,20 +149,23 @@
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;"> <i
                                                         class="fa fa-barcode addIcon fa-2x"></i> </div>
-                                                <input type="text" name="add_item" value="" onclick="set_null();"
-                                                    id="add_item" class="form-control ui-autocomplete-input input-lg"
+                                                <input type="text" name="add_item" value=""
+                                                    onclick="set_null();" id="add_item"
+                                                    class="form-control ui-autocomplete-input input-lg"
                                                     placeholder="Please add products to Return list" autocomplete="on">
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="addManually" class="tip" title=""
                                                         data-original-title="Add Product Manually" tabindex="-1"> <i
-                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                                 <div class="input-group-addon"
                                                     style="padding-left: 10px; padding-right: 10px;">
                                                     <a href="#" id="sellGiftCard" class="tip" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1"> <i
-                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i> </a>
+                                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                                    </a>
                                                 </div>
                                             </div>
                                         </div>
@@ -244,7 +248,8 @@
                                                                         value="{{ $product_price }}">
                                                                 </td>
                                                                 <td>
-                                                                    <input type="number" id="net_price_{{ $product_id }}"
+                                                                    <input type="number"
+                                                                        id="net_price_{{ $product_id }}"
                                                                         onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         name="net_price[]" value="{{ $sale_price }}"
@@ -260,8 +265,7 @@
                                                                         class="form-control">
                                                                 </td>
 
-                                                                <td class="text-right"
-                                                                    id="subTotal_{{ $product_id }}">
+                                                                <td class="text-right" id="subTotal_{{ $product_id }}">
                                                                     {{ $sub_total }}
                                                                     <input type="hidden" name="sub_total"
                                                                         value="{{ $sub_total }}">
@@ -317,9 +321,8 @@
 
                                 <div class="clearfix"></div>
 
-
-                                <input type="hidden" name="total_items" value="" id="total_items" required="required"
-                                    data-bv-field="total_items">
+                                <input type="hidden" name="total_items" value="" id="total_items"
+                                    required="required" data-bv-field="total_items">
 
                                 <div class="row" id="bt">
                                     <div class="col-md-12">
@@ -327,25 +330,20 @@
                                             <div class="form-group">
                                                 <label for="return_note">Return Note</label>
                                                 <div>
-                                                    <textarea name="return_note" cols="40" rows="10" class="form-control" id="return_note" dir="ltr"></textarea>
+                                                    <textarea name="return_note" cols="5" rows="5" class="form-control" id="return_note" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label for="reson_for_cancellation">Reson for Cancellation</label>
                                                 <div>
-                                                    <textarea name="reson_for_cancellation" cols="40" rows="10" class="form-control" id="reson_for_cancellation"
-                                                        dir="ltr"></textarea>
+                                                    <textarea name="reson_for_cancellation" cols="5" rows="5" class="form-control"
+                                                        id="reson_for_cancellation" dir="ltr"></textarea>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
-
                                 </div>
                                 <div class="col-md-12">
                                     <div class="fprom-group">
@@ -355,12 +353,10 @@
                                             class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
+                    </form>
                 </div>
-
-                </form>
             </div>
             {{-- Start Insert Modal --}}
             <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -377,7 +373,8 @@
                             <p>Please update the information below. The field labels marked with * are required input
                                 fields.</p>
                         </div>
-                        <form action="{{ route('admin.customers.store') }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.customers.store') }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
 
                             <div class="modal-body mx-3 ">
@@ -387,7 +384,8 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="name">Name</label>
-                                    <input type="text" name="name" id="name" class="form-control validate" required>
+                                    <input type="text" name="name" id="name" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="email">Email Address</label>
@@ -395,7 +393,8 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="phone">Phone</label>
-                                    <input type="text" name="phone" id="phone" class="form-control validate" required>
+                                    <input type="text" name="phone" id="phone" class="form-control validate"
+                                        required>
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="password">Password</label>
@@ -404,15 +403,14 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="address">Address</label>
-                                    <input type="text" name="address" id="address" Class="form-control validate" required>
+                                    <input type="text" name="address" id="address" Class="form-control validate"
+                                        required>
                                 </div>
 
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="">Postal Code</label>
                                     <input type="text" name="" class="form-control validate">
                                 </div>
-
-
 
                             </div>
                             <div class="modal-footer">
@@ -486,9 +484,9 @@
 
 @endsection
 
-
 @push('scripts')
     <script>
+        $("#supplier_id").select2();
 
         $("#add_item").autocomplete({
 
@@ -526,7 +524,98 @@
             open: function(event) {},
             close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#titem').val());
+                    // console.log(titems);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.search_order_item_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
 
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                        </td>
+                                        <td class="text-right">${unit_price}</td>
+                                        <td>
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${response.price}" 
+                                            class="form-control" onKeyup="salePriceCheck(${ response.product_id },${response.warehouse_id})" 
+                                            onChange="salePriceCheck(${ response.product_id },${response.warehouse_id})">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"
+                                            max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                            onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                        </td>
+                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                        <td style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                        </td>
+                                    </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+
+                                    sales_get_total_amount_quantity();
+                                }
+
+                            }
+                            sales_get_total_amount_quantity();
+
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             },
             open: function() {
                 //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
@@ -1011,4 +1100,3 @@
 
     </script>
 @endpush
-

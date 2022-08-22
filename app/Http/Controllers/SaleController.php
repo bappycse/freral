@@ -956,10 +956,16 @@ class SaleController extends Controller
     public function generatePDF($id)
     {
         $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        // return view('admin.pages.sales.myPDF',compact('data'));
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
 
         return $pdf->download('Order-' . $data->order_date . '-' . $data->id . '.pdf');
+    }
+    public function printInvoice($id)
+    {
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        return view('admin.pages.sales.printInvoice',compact('data'));
     }
 
     public function salesSearch(Request $request, $id)

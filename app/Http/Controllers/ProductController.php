@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use App\Imports\ImportProduct;
 use App\Models\ProductImage;
 use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
@@ -48,9 +49,9 @@ class ProductController extends Controller
     function __construct()
     {
         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:products-create', ['only' => ['create', 'store', 'importProduct']]);
         $this->middleware('permission:products-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:products-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:products-delete', ['only' => ['destroy',]]);
     }
     public function index(Request $request)
     {
@@ -411,7 +412,7 @@ class ProductController extends Controller
         }
 
 
-        $view = view('admin.pages.product.product-details', compact('result'))->render();
+        $view = view('admin.pages.product.product_details_modal_body', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -657,29 +658,41 @@ class ProductController extends Controller
         $products = [];
         $search_result = $request->term;
 
-        $products = Product::select("id", "name")
+        $product = Product::select("id", "name")
             ->where('status', 1)
             ->where('product_type', 1)
-            ->where('name', 'LIKE', "%$search_result%")
-            ->get();
+            ->where('sku', $search_result)
+            ->first();
 
-        if ($products->isEmpty()) {
+        if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
                 ->where('product_type', 1)
-                ->where('sku', 'LIKE', "%$search_result%")
+                ->where('name', 'LIKE', "%$search_result%")
                 ->get();
+
+            if ($products->isEmpty()) {
+                $products = Product::select("id", "name")
+                    ->where('status', 1)
+                    ->where('product_type', 1)
+                    ->where('sku', 'LIKE', "%$search_result%")
+                    ->get();
+            }
         }
         // return ($products);
 
-        if (!$products->isEmpty()) {
+        if ($product) {
+            $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
+            return  response()->json($results);
+        } elseif (!$products->isEmpty()) {
+            $total_items = count($products);
             foreach ($products as $product) {
-                $results[] = array('value' => $product->name, 'data' => $product->id);
+                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
             }
             return  response()->json($results);
         } else {
             $msg = "Product Not Found!";
-            $results[] = array('value' =>  $msg, 'data' => 0);
+            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
             return response()->json($results);
         }
     }
@@ -688,28 +701,41 @@ class ProductController extends Controller
         $products = [];
         $search_result = $request->term;
 
-        $products = Product::select("id", "name")
+        $product = Product::select("id", "name")
             ->where('status', 1)
             ->where('product_type', 1)
-            ->where('name', 'LIKE', "%$search_result%")
-            ->get();
+            ->where('sku', $search_result)
+            ->first();
 
-        if ($products->isEmpty()) {
+        if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
                 ->where('product_type', 1)
                 ->where('sku', 'LIKE', "%$search_result%")
                 ->get();
+
+            if ($products->isEmpty()) {
+                $products = Product::select("id", "name")
+                    ->where('status', 1)
+                    ->where('product_type', 1)
+                    ->where('name', 'LIKE', "%$search_result%")
+                    ->get();
+            }
         }
+
         // return ($products);
-        if (!$products->isEmpty()) {
+        if ($product) {
+            $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
+            return  response()->json($results);
+        } elseif (!$products->isEmpty()) {
+            $total_items = count($products);
             foreach ($products as $product) {
-                $results[] = array('value' => $product->name, 'data' => $product->id);
+                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
             }
             return  response()->json($results);
         } else {
             $msg = "Product Not Found!";
-            $results[] = array('value' =>  $msg, 'data' => 0);
+            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
             return response()->json($results);
         }
     }
@@ -1230,5 +1256,18 @@ class ProductController extends Controller
         $exl = Excel::download(new ProductQuantityAdjustmentReportExport($data), 'Product-Quantity-Adjustment-Report.xlsx');
         ob_end_clean();
         return $exl;
+    }
+
+    public function importView(Request $request)
+    {
+        return view('admin.pages.product.importFile');
+    }
+
+    public function importProduct(Request $request)
+    {
+        // return $request->file('product_file');
+        Excel::import(new ImportProduct, $request->file('product_file')->store('files'));
+        return redirect()->route('admin.products.index')
+            ->with('success', 'Product Imported Successfully!');
     }
 }

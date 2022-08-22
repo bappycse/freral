@@ -8,8 +8,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Category</a></li>
-                <li class="active">Category List</li>
+                <li><a href="#">Setting</a></li>
+                <li class="active">Categories </li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -17,7 +17,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Categories
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Category List
             </h2>
 
             <div class="box-icon">
@@ -32,22 +32,17 @@
                                     <i class="fa fa-plus"></i> Add Category </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Category
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" id="excel" data-action="export_excel">
+                                <a href="#" id="excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
-                            <li class="divider"></li>
                             <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Category </a>
+                                <a href="#" id="pdf">
+                                    <i class="fa fa-file-pdf-o"></i> Download to
+                                    Pdf file </a>
                             </li>
+                            <li class="divider"></li>
+                            
                         </ul>
                     </li>
                 </ul>
@@ -113,8 +108,6 @@
 
                                             <td class="">
                                                 <div class="text-center">
-                                                    <a href="" title="" class="tip"
-                                                        data-original-title="Print Barcodes"><i class="fa fa-print"></i></a>
                                                     <a href="" onclick="editCatModal({{ $category->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                         data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
@@ -143,10 +136,10 @@
         </div>
     </div>
 
-    <div style="display: none;">
+    {{-- <div style="display: none;">
         <input type="hidden" name="form_action" value="" id="form_action" />
         <input type="submit" name="submit" value="submit" id="action-form-submit" />
-    </div>
+    </div> --}}
 
 
     <div class="modal fade" id="modalAddCategoryForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -189,45 +182,12 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_title">Meta Title </label>
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    <input type="text"  name="meta_title" id="meta_title" class="form-control validate" >
-=======
-                                    <input type="text" name="meta_title" id="meta_title" class="form-control validate">
->>>>>>> b5db433b8dab7b37d733c96deaee31ac2d8a07b3
-=======
-                                    <input type="text" name="meta_title" id="meta_title"
-                                        class="form-control validate">
->>>>>>> ff1b34c88fb14c76d2c2c37a85444e0b7cb35b9f
-                                    @error('meta_title')
-                                        <div class="alert alert-danger">{{ $message }}</div>
-                                    @enderror
-=======
                                     <input type="text" name="meta_title" id="meta_title" class="form-control">
->>>>>>> d15ec5c17c778b469559139a7082096e0bbb5ec9
                                 </div>
                                 <div class="md-form mb-4">
-<<<<<<< HEAD
-                                    <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword </label>
-<<<<<<< HEAD
-                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate" >
-=======
-                                    <input type="text" name="meta_keyword" id="meta_keyword" class="form-control validate">
->>>>>>> b5db433b8dab7b37d733c96deaee31ac2d8a07b3
-=======
                                     <label data-error="wrong" data-success="right" for="meta_keyword">Meta Keyword
                                     </label>
-<<<<<<< HEAD
-                                    <input type="text" name="meta_keyword" id="meta_keyword"
-                                        class="form-control validate">
->>>>>>> ff1b34c88fb14c76d2c2c37a85444e0b7cb35b9f
-                                    @error('meta_keyword')
-                                        <div class="alert alert-danger">{{ $message }}</div>
-                                    @enderror
-=======
                                     <input type="text" name="meta_keyword" id="meta_keyword" class="form-control">
->>>>>>> d15ec5c17c778b469559139a7082096e0bbb5ec9
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="meta_description">Meta
@@ -362,7 +322,6 @@
     </div>
 
     {{-- End Edit Modal --}}
-
 @endsection
 @push('scripts')
     <script>

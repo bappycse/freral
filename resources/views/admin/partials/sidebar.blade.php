@@ -12,39 +12,44 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'active' : '' }}">
                     <a class="dropmenu" href="#"> <i class="fa fa-barcode"></i> <span class="text">Products
                         </span> <span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') ? 'display: block' : 'display: none' }}">
-                        <li id="products_index" class="{{ request()->is('admin/products') ? 'active' : '' }}">
+                        style="{{ request()->is('admin/products*') || request()->is('admin/group-products*') || request()->is('admin/product/quantity_adjustments') || request()->is('admin/product/quantity_adjustments/create') || request()->is('admin/product/count_stock') || request()->is('admin/product/stock_counts') || request()->is('admin/group-products') || request()->is('admin/product/stock-notify') ? 'display: block' : 'display: none' }}">
+                        <li id="" class="{{ request()->is('admin/products') ? 'active' : '' }}">
                             <a class="submenu " href="{{ route('admin.products.index') }}"> <i class="fa fa-list"></i> <span
                                     class="text">List Products</span> </a>
                         </li>
-                        <li id="products_add" class="{{ request()->is('admin/products/create') ? 'active' : '' }}">
+                        <li id="" class="{{ request()->is('admin/products/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.products.create') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text">Add Product</span> </a>
                         </li>
-                        <li id="group_index" class="{{ request()->is('admin/group-products') ? 'active' : '' }}">
+                        <li id="" class="{{ request()->is('admin/group-products') ? 'active' : '' }}">
                             <a class="submenu " href="{{ route('admin.group-products.index') }}"> <i class="fa fa-list"></i>
                                 <span class="text">List Group Products</span>
                             </a>
                         </li>
-                        <li id="group_add" class="{{ request()->is('admin/group-products/create') ? 'active' : '' }}">
+                        <li id="" class="{{ request()->is('admin/group-products/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.group-products.create') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text">Add Group Product</span>
                             </a>
                         </li>
-                        <li id="group_add"
+                        <li id=""
                             class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i
-                                    class="fa fa-plus-circle"></i> <span class="text">Quantity Adjustments</span>
+                                    class="fa fa-list"></i> <span class="text">Quantity Adjustments</span>
                             </a>
                         </li>
-                        <li id="group_add"
+                        <li id=""
                             class="{{ request()->is('admin/product/quantity_adjustments/create') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.quantity_adjustments.create') }}"> <i
                                     class="fa fa-plus-circle"></i> <span class="text">Add Adjustment</span>
+                            </a>
+                        </li>
+                        <li id="" class="{{ request()->is('admin/product/stock-notify') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.product.stock_notify') }}"> <i
+                                    class="fa fa-list"></i> <span class="text">Stock Notified Products</span>
                             </a>
                         </li>
 
@@ -56,19 +61,7 @@
                             <a class="submenu" href="#"> <i class="fa fa-tags"></i> <span class="text">
                                     Print Barcode/Label</span> </a>
                         </li> --}}
-
-                        {{-- <li id="products_quantity_adjustments"
-                            class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i
-                                    class="fa fa-filter"></i> <span class="text"> Quantity Adjustments</span>
-                            </a>
-                        </li>
-                        <li id="products_add_adjustment"
-                            class="{{ request()->is('admin/product/add_adjustment') ? 'active' : '' }}">
-                            <a class="submenu" href="{{ route('admin.quantity_adjustments.create') }}"> <i
-                                    class="fa fa-filter"></i> <span class="text"> Add Adjustment</span> </a>
-                        </li>
-                        <li id="products_stock_counts"
+                        {{-- <li id="products_stock_counts"
                             class="{{ request()->is('admin/product/stock_counts') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.product.stock_counts') }}"> <i
                                     class="fa fa-list-ol"></i> <span class="text"> Stock Counts</span> </a>
@@ -399,12 +392,11 @@
                             <a href="{{ route('admin.home') }}"> <i class="fa fa-folder-open"></i><span
                                     class="text">Home View Categories</span> </a>
                         </li>
-                        <li id=""
-                            class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
+                        {{-- <li class="{{ request()->is('admin/settings/expense_categories') ? 'active' : '' }}">
                             <a href="{{ route('admin.expense_categories.index') }}"> <i
                                     class="fa fa-folder-open"></i><span class="text">Expense Categories</span>
                             </a>
-                        </li>
+                        </li> --}}
                         <li id="" class="{{ request()->is('admin/settings/units') ? 'active' : '' }}">
                             <a href="{{ route('admin.units.index') }}"> <i class="fa fa-wrench"></i><span
                                     class="text">Product Units</span> </a>
@@ -577,7 +569,8 @@
                                 </li>
                             </ul>
                         </li>
-                        <li class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
+                        <li
+                            class="{{ request()->is('admin/report/sales-report') || request()->is('admin/report/sale-report-by-all-product') || request()->is('admin/report/sale-item-report') ? 'active' : '' }}">
                             <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
                                 <span class="text">Sales Reports </span> <span class="chevron closed"></span>
                             </a>

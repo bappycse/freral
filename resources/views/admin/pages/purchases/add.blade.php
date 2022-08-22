@@ -148,7 +148,7 @@
                                                                 tabindex="-1"> <i class="fa fa-plus-circle"
                                                                     id="addIcon" style="font-size: 1.2em;"></i> </a>
                                                         </div>
-                                                    </div> 
+                                                    </div>
                                                     @error('supplier_id')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -249,8 +249,7 @@
                                                                 <th>
                                                                     <input type="number"
                                                                         id="net_price_{{ $product_id }}"
-                                                                        name="net_price[]"
-                                                                        value="{{ $purchase_price }}"
+                                                                        name="net_price[]" value="{{ $purchase_price }}"
                                                                         onKeyup="count_purchase_total({{ $product_id }})"
                                                                         onchange="count_purchase_total({{ $product_id }})"
                                                                         class="form-control">
@@ -376,20 +375,14 @@
 
                                 <input type="hidden" name="total_items" value="" id="total_items"
                                     required="required" data-bv-field="total_items">
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="payment_term">Payment Term</label>
-                                        <input type="text" name="payment_term" value=""
-                                            class="form-control tip">
 
-                                    </div>
-                                </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="note">Payment Gateway</label>
                                         <div>
                                             <select name="payment_gateway" id="payment_gateway" class="form-control"
-                                                onChange="paymentGateway('payment_gateway','transation_id')">
+                                                onChange="paymentGateway('payment_gateway','transation_id')" required>
+                                                <option value=""> == Select One ==</option>
                                                 <option value="cash">Cash</option>
                                                 <option value="check">Check</option>
                                                 <option value="bkash">Bkash</option>
@@ -404,17 +397,20 @@
                                     <span id="transation_id">
                                     </span>
                                 </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="payment_term">Payment Term</label>
+                                        <input type="text" name="payment_term" value=""
+                                            class="form-control tip">
+
+                                    </div>
+                                </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
                                         <label for="note">Purchase Note</label>
-                                        <div>
-                                            <textarea name="note" cols="20" rows="10" class="form-control" id="note" dir="ltr"></textarea>
-                                        </div>
-
+                                        <textarea name="note" cols="5" rows="5" class="form-control" id="note" dir="ltr"></textarea>
                                     </div>
-
                                 </div>
-
                             </div>
                             <div class="col-md-12">
                                 <div class="fprom-group">
@@ -424,10 +420,6 @@
                                         class="btn btn-danger">Reset</a>
                                 </div>
                             </div>
-                            <small class="help-block" data-bv-validator="notEmpty" data-bv-for="total_items"
-                                data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a
-                                value
-                            </small>
                         </div>
                     </form>
                 </div>
@@ -574,6 +566,8 @@
 @endsection
 @push('scripts')
     <script>
+        $("#supplier_id").select2();
+
         $("#add_item").autocomplete({
 
             minLength: 2,
@@ -609,14 +603,75 @@
             //minLength: 2,
             autoFocus: true,
             open: function(event) {},
-            close: function() {},
             focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var supplier_id = $('#supplier_id').val();
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.purchase_product_details') }}',
+                        data: {
+                            product_id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            supplier_id: supplier_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // alert(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var price = response.cost_price;
+                                var quantity = 1;
+                                var sub_total = price * quantity;
+
+                                var ckdup = $('#checkDuplicate_' + response.id + '').val();
+                                // alert(ckdup);
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.id + '').val();
+                                    oldQty++;
+                                    $('#quantity_' + response.id + '').val(oldQty);
+                                    count_purchase_total(response.id);
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr>
+                                        <th onClick="productDetails(${response.id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="product_id" id="checkDuplicate_${response.id}" value="${response.id}">
+                                        </th>
+                                        <th class="text-center">${price}</th>
+                                        <th>
+                                            <input type="number" id="net_price_${response.id}" name="net_price" onKeyup="count_purchase_total(${response.id})" 
+                                            onchange="count_purchase_total(${response.id})"  value="${price}" class="form-control">
+                                        </th>
+                                        <th>
+                                            <input type="number" name="quantity" value="1" min="0" onKeyup="count_purchase_total(${response.id})" 
+                                            onchange="count_purchase_total(${response.id})" id="quantity_${response.id}" class="form-control">
+                                        </th>
+                                        <th class="text-right" id="subTotal_${response.id}">${sub_total}</th>
+                                        <th style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="delete_purech_items(${response.id})"></i>
+                                        </th>
+                                    </tr>`);
+                                }
+                            }
+                            get_cart_total_amount_quantity();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100,
+
+                    });
+                }
 
             },
-            open: function() {
-                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
-            },
+            close: function(event, ui) {},
             select: function(event, ui) {
+
                 var product_id = ui.item.data;
                 var warehouse_id = $('#warehouse_id').val();
                 var supplier_id = $('#supplier_id').val();

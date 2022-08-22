@@ -9,8 +9,8 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Users</a></li>
-                <li class="active">Users List</li>
+                <li><a href="#">People</a></li>
+                <li class="active">Users</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -18,7 +18,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Users
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>User List
             </h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
@@ -28,25 +28,20 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-
                                 <a href="#" data-toggle="modal" data-target="#modalAddUserForm">
                                     <i class="fa fa-plus"></i> Add Users </a>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" data-target="#">
-                                    <i class="fa fa-plus"></i> Add/Update Users by CSV </a>
+                                <a href="#">
+                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
+                                </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
-                                    <i class="fa fa-file-excel-o"></i> Export to
-                                    Excel file </a>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
+                                </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Users </a>
-                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -110,7 +105,7 @@
                                                     data-original-title="Edit Warehouse"><i class="fa fa-edit"></i>
                                                 </a>
 
-                                                <a class="" href="#"
+                                                {{-- <a class="" href="#"
                                                     onclick="
                                                          var result = confirm('Are you sure you want to delete this record?');
                                                          if(result){
@@ -123,7 +118,7 @@
                                                     action="{{ route('admin.users.destroy', [$user->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>

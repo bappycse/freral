@@ -3,6 +3,7 @@
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSearchController;
+use App\Http\Controllers\ProductStockNotifyController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\QuantityAdjustmentController;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,12 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('products', ProductController::class);
+    
+    Route::get('/product/create/csv', [ProductController::class, 'importView'])
+    ->name('product.create_csv');
+    Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
+    ->name('product.store_csv');
+
     Route::resource('group-products', GroupProductController::class);
     Route::get('group-products-modal/{id}', [GroupProductController::class, 'group_products_modal'])
         ->name('group.modal');
@@ -99,6 +106,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.stock_counts');
     Route::get('/product/count_stock', [StockCountController::class, 'create'])
         ->name('product.count_stock');
+    Route::get('/product/stock-notify', [ProductStockNotifyController::class, 'index'])
+        ->name('product.stock_notify');
 
     Route::get('/product/search', [ProductController::class, 'search_product'])
         ->name('product.search_product');

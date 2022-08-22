@@ -228,7 +228,9 @@ class CategoryController extends Controller
     public function special()
     {
         $specials = Category::where('special', 1)->get();
-        return view('admin.pages.settings.category.special', compact('specials'));
+        $parent_categories = Category::whereNull('parent_id')->get();
+
+        return view('admin.pages.settings.category.special', compact('specials','parent_categories'));
     }
 
     public function special_edit(Request $request)
@@ -272,7 +274,8 @@ class CategoryController extends Controller
 
     public function home(){
         $home = Category::where('home_view', 1)->get();
-        return view('admin.pages.settings.category.home', compact('home'));
+        $parent_categories = Category::whereNull('parent_id')->get();
+        return view('admin.pages.settings.category.home', compact('home','parent_categories'));
     }
 
     public function home_edit(Request $request)

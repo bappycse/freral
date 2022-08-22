@@ -116,28 +116,28 @@ class CustomerController extends Controller
     public function update(Request $request, $id)
     {
         // return $request->all();
-        // $this->validate($request, [
-        //     'name' => 'required',
-        //     'phone' => 'required|unique:customers',
-        //     'email' => 'required|email|unique:customers,email,'. $id,
-        //     'address' => 'required',
-        //     'district_id' => 'required',
-        // ]);
+        $this->validate($request, [
+            'name' => 'required',
+            'phone' => 'required|unique:customers,phone,'.$id,
+            'email' => 'required|email|unique:customers,email,'. $id,
+            'address' => 'required',
+            'district_id' => 'required',
+        ]);
         $customer_details = [
-            'name' => $request->edit_name,
-            'phone' => $request->edit_phone,
-            'email' => $request->edit_email,
-            'address' => $request->edit_address,
-            'district_id' => $request->edit_district_id,
-            'area_id' => $request->edit_area_id,
-            'zip' => $request->edit_zip,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'address' => $request->address,
+            'district_id' => $request->district_id,
+            'area_id' => $request->area_id,
+            'zip' => $request->zip,
         ];
 
         $customerData = [
-            'name' => $request->edit_name,
-            'phone' => $request->edit_phone,
-            'email' => $request->edit_email,
-            'password' => Hash::make($request->edit_password),
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
         ];
 
         // $customer->save();

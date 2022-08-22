@@ -32,16 +32,21 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="#" id="excel" data-action="export_excel">
+                                <a href="#">
                                     <i class="fa fa-file-excel-o"></i> Export to Excel file </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file </a>
                             </li>
                             <li class="divider"></li>
 
                         </ul>
                     </li>
                     <li class="dropdown">
-                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i class="icon fa fa-building-o tip"
-                                data-placement="left" title="" data-original-title="Warehouses"></i></a>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#"><i
+                                class="icon fa fa-building-o tip" data-placement="left" title=""
+                                data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li><a href="#"><i class="fa fa-building-o"></i> All
                                     Warehouses</a></li>
@@ -142,11 +147,11 @@
                                                     {{-- {{ $loop->iteration + $i }} --}}
                                                     {{ $loop->iteration }}
                                                 </td>
-                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails">
+                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     {{ $return->purchase_return_date }}</td>
-                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails">
+                                                <td class="text-center" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     @if ($return->purchase_id)
                                                         @php
                                                             $extrastr = $return->purchase_id;
@@ -156,31 +161,30 @@
                                                         PRS-{{ date('Ymd', strtotime($return->purchase_id)) . '-' . $extrastr . $return->purchase_id }}
                                                     @endif
                                                 </td>
-                                                <td class=""
-                                                    onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails">
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     @if ($return->user)
                                                         {{ $return->user->name }}
                                                     @endif
                                                 </td>
-                                                <td class=""
-                                                    onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails">
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
                                                     {{ $return->supplier->name }}</td>
                                                 <td class="text-center"
                                                     onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     {{ ucfirst($return->warehouse->name) }}</td>
-                                                <td class=""
-                                                    onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                <td class="" onClick="PurchaseReturnDetails({{ $return->id }})"
                                                     data-toggle="modal" data-target="#modalDetails">
                                                     <div class="text-right">{!! $return->purchase_return_note !!}</div>
                                                 </td>
-                                                <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails"><strong>{{ $return->total_qty }}</strong>
+                                                <td class="text-right" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    <strong>{{ $return->total_qty }}</strong>
                                                 </td>
-                                                <td class="text-right"  onClick="PurchaseReturnDetails({{ $return->id }})" data-toggle="modal"
-                                                    data-target="#modalDetails"><strong>{{ $return->total_amount }}</strong>
+                                                <td class="text-right" onClick="PurchaseReturnDetails({{ $return->id }})"
+                                                    data-toggle="modal" data-target="#modalDetails">
+                                                    <strong>{{ $return->total_amount }}</strong>
                                                 </td>
                                                 <td class="">
                                                     <div class="text-center">
@@ -223,8 +227,8 @@
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                        <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                            onclick="window.print();">
+                        <button type="button" class="btn btn-xs btn-default no-print pull-right"
+                            style="margin-right:15px;" onclick="window.print();">
                             <i class="fa fa-print"></i> Print </button>
                         <h4 class="modal-title" id="myModalLabel">Purchase Return Details</h4>
                     </div>
