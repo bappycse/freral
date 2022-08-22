@@ -406,16 +406,20 @@
 
                     <div class="row">
                         <div class="col-xs-4">
-                            <div class="well well-sm">
-                                <p><strong> Sale Note: </strong></p>
-                                <p>{!! $order_detail->sale_note !!}</p>
-                            </div>
+                            @if ($order_detail->sale_note)
+                                <div class="well well-sm">
+                                    <p><strong> Sale Note: </strong></p>
+                                    <p>{!! $order_detail->sale_note !!}</p>
+                                </div>
+                            @endif
                         </div>
                         <div class="col-xs-4">
-                            <div class="well well-sm">
-                                <p><strong> Staff Note: </strong></p>
-                                <p>{!! $order_detail->sale_note !!}</p>
-                            </div>
+                            @if ($order_detail->staff_note)
+                                <div class="well well-sm">
+                                    <p><strong> Staff Note: </strong></p>
+                                    <p>{!! $order_detail->staff_note !!}</p>
+                                </div>
+                            @endif
                         </div>
 
                         <div class="col-xs-4">

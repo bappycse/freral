@@ -226,20 +226,22 @@
             </div>
         </div>
         <div class="clearfix"></div>
-        <div  class="row">
+        <div class="row">
             <div class="col-xs-6">
-                <div class="well well-sm">
-                    <p class="bold">Sale Note:</p>
-
-                    <div>{!! $order_detail->sale_note !!}</div>
-                </div>
+                @if ($order_detail->sale_note)
+                    <div class="well well-sm">
+                        <p class="bold">Sale Note:</p>
+                        <div>{!! $order_detail->sale_note !!}</div>
+                    </div>
+                @endif
             </div>
             <div class="col-xs-5">
+                @if ($order_detail->staff_note)
                 <div class="well well-sm">
                     <p class="bold">Staff Note:</p>
-
                     <div>{!! $order_detail->staff_note !!}</div>
                 </div>
+                @endif
             </div>
         </div>
         <div class="clearfix"></div>

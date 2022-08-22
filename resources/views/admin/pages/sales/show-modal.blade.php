@@ -311,11 +311,21 @@
         <div class="col-xs-12 pull-left">
         </div>
 
-        <div class="col-xs-8 pull-left">
+        <div class="col-xs-4 pull-left">
+            @if ($result->sale_note)
             <div class="well well-sm">
-                <p> <strong> Note:</strong> </p>
+                <p> <strong>Sale Note:</strong> </p>
                 <p>{!! $result->sale_note !!}</p>
             </div>
+            @endif
+        </div>
+        <div class="col-xs-4 pull-left">
+            @if ($result->staff_note)
+            <div class="well well-sm">
+                <p> <strong>Staff Note:</strong> </p>
+                <p>{!! $result->staff_note !!}</p>
+            </div>
+            @endif
         </div>
         <div class="col-xs-4 pull-right">
             <div class="well well-sm">
