@@ -1,4 +1,4 @@
-<h2 class="text-center">Search History</h2>
+<h2>Search History</h2>
 <table>
     <thead>
         <tr>
@@ -7,18 +7,18 @@
             <th>IP Address</th>
             <th>Country Name</th>
             <th>Browser Name</th>
-            <th>Date & Time</th>
+            <th>Date and Time</th>
         </tr>
     </thead>
     <tbody>
         @foreach ($data as $item)
             <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>{{ $item->search_word }}</td>
-                <td class="text-center">{{ $item->ip_address }}</td>
-                <td class="text-center">{{ $item->country_name }}</td>
-                <td class="text-center">{{ $item->browser_name }}</td>
-                <td class="text-center">{{ date('d/m/Y H:i a ', strtotime($item->created_at)) }}</td>
+                <td>{{ $item->ip_address }}</td>
+                <td>{{ $item->country_name }}</td>
+                <td>{{ $item->browser_name }}</td>
+                <td>{{ date('d/m/Y H:i a ', strtotime($item->created_at)) }}</td>
             </tr>
         @endforeach
     </tbody>
