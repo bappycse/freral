@@ -24,6 +24,7 @@
                 <div class="box-content">
                     <div class="row">
                         <div class="col-lg-12">
+                            @include('admin.alert_message')
 
                             <form action="{{ route('admin.product.store_csv') }}" class="form-horizontal" enctype="multipart/form-data" method="post">
                                 @csrf

@@ -15,8 +15,9 @@ use Maatwebsite\Excel\Concerns\WithStartRow;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Validator;
 
-class ImportProduct implements ToCollection, WithStartRow
+class ImportProduct implements ToCollection, WithStartRow, WithHeadingRow
 {
     /**
      * @param array $row
@@ -38,9 +39,19 @@ class ImportProduct implements ToCollection, WithStartRow
 
     // }
 
+
     public function collection(Collection $rows)
     {
         $warehouses = Warehouse::all();
+
+        Validator::make($rows->toArray(), [
+            '*.sku' => 'required',
+            '*.name' => 'required',
+            '*.product_type' => 'required',
+            '*.cost_price' => 'required',
+            '*.brand' => 'required',
+            '*.category' => 'required',
+        ])->validate();
 
         foreach ($rows as $row) {
 
