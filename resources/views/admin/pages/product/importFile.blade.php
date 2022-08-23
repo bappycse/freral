@@ -39,7 +39,7 @@
                                                     remain as it is. Please do not change the order of
                                                     columns.</span>
                                                 <br>The correct column order is
-                                                <span class="text-info">(Name, Code, Barcode Symbology, Brand, Category
+                                                <span class="text-info">(Name, Code, Brand, Category
                                                     Code,Unit Code, Sale Unit Code, Purchase Unit Code, Cost, Price, Alert
                                                     Quantity, Tax, Tax Method, Image, Sub category Code, Product Variants
                                                     separated by vertical bar <strong>|</strong> , HSN Code, Secondary
@@ -47,9 +47,6 @@
                                                 </span> &amp;you must follow this.<br>
                                                 Please make sure the csv file is UTF-8 encoded and not saved with byte order
                                                 mark (BOM).
-                                            </p>
-                                            <p>The images should be uploaded in <strong>assets/uploads/</strong> folder and
-                                                thumbnails with same name as csv to <strong>assets/uploads/thumbs/</strong>
                                             </p>
                                             <span class="text-primary">System will check if the code belong to any product
                                                 then will update that product otherwise will add new product.</span>
