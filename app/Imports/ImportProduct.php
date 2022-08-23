@@ -2,14 +2,19 @@
 
 namespace App\Imports;
 
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\ManufactureCountry;
 use App\Models\Product;
 use App\Models\ProductPrice;
+use App\Models\ProductSize;
 use App\Models\Warehouse;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\WithStartRow;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\ToCollection;
+use Illuminate\Support\Str;
 
 class ImportProduct implements ToCollection, WithStartRow
 {
@@ -28,35 +33,7 @@ class ImportProduct implements ToCollection, WithStartRow
     // {
     //     return new Product([
     //         'sku' => $row[0],
-    //         'name' => $row[1],
-    //         'product_type' => $row[2],
-    //         'cost_price' => $row[3],
-    //         'stock_aleart' => $row[4],
-    //         'publish' => $row[6],
-    //         'stock_avilability' => $row[5],
-    //         'brand_id' => $row[7],
-    //         'product_size_id' => $row[8],
-    //         'product_color_id' => $row[9],
-    //         'product_unit_id' => $row[10],
-
-    //         'weight' => $row[11],
-    //         'length' => $row[12],
-    //         'width' => $row[13],
-    //         'height' => $row[14],
-
-    //         'product_created_date' => date('Y-m-d', strtotime($row[15])),
-    //         'product_exp_date' => date('Y-m-d', strtotime($row[16])),
-    //         'packaging' => $row[17],
-    //         'mfr_part_number' => $row[18],
-
-    //         'description' => $row[19],
-    //         'short_description' => $row[20],
-    //         'specifications' => $row[21],
-    //         'warning' => $row[22],
-
-    //         'meta_title' => $row[23],
-    //         'meta_keyword' => $row[24],
-    //         'meta_description' => $row[25],
+    //         'name' => $row[1]
     //     ]);
 
     // }
@@ -66,38 +43,101 @@ class ImportProduct implements ToCollection, WithStartRow
         $warehouses = Warehouse::all();
 
         foreach ($rows as $row) {
+
+            $brand = Brand::where('brand_name', 'like', '%' . $row[7] . '%')->first();
+            $category = Category::where('name', 'like', '%' . $row[8] . '%')->first();
+
+            if ($row[9]) {
+                $product_size = ProductSize::where('name', 'like', '%' . $row[9] . '%')->first();
+                $product_size_id = $product_size->id;
+            } else {
+                $product_size_id = null;
+            }
+            if ($row[10]) {
+                $product_color = Category::where('name', 'like', '%' . $row[10] . '%')->first();
+                $product_color_id = $product_color->id;
+            } else {
+                $product_color_id = null;
+            }
+            if ($row[11]) {
+                $product_unit = Category::where('name', 'like', '%' . $row[11] . '%')->first();
+                $product_unit_id = $product_unit->id;
+            } else {
+                $product_unit_id = 1;
+            }
+            if ($row[12]) {
+                $manufacture_country = ManufactureCountry::where('name', 'like', '%' . $row[12] . '%')->first();
+                $manufacture_country_id = $manufacture_country->id;
+            } else {
+                $manufacture_country_id = 1;
+            }
+
+            $slug = Str::slug($row[1]);
+
+            if ($row[2] == 'Single') {
+                $product_type = 1;
+            } else {
+                $product_type = 2;
+            }
+
+            if ($row[5] == 'No') {
+                $top_selling = 0;
+            } else {
+                $top_selling = 1;
+            }
+
+            if ($row[6] == 'Single') {
+                $group_display_type = 0;
+            } else {
+                $group_display_type = 1;
+            }
+
+
             $product = Product::create([
                 'sku' => $row[0],
                 'name' => $row[1],
-                'product_type' => $row[2],
+                'slug' => $slug,
+                'product_type' => $product_type,
                 'cost_price' => $row[3],
                 'stock_aleart' => $row[4],
-                'publish' => $row[6],
-                'stock_avilability' => $row[5],
-                'brand_id' => $row[7],
-                'product_size_id' => $row[8],
-                'product_color_id' => $row[9],
-                'product_unit_id' => $row[10],
 
-                'weight' => $row[11],
-                'length' => $row[12],
-                'width' => $row[13],
-                'height' => $row[14],
+                'stock_avilability' => 1,
+                'top_selling' => $top_selling,
+                'group_display_type' => $group_display_type,
+                'product_availability_id' => 1,
+                'shipping_type' => 'flat rate',
+                'flat_rate_value' => 0,
 
-                'product_created_date' =>date('Y-m-d', strtotime($row[15])),
-                'product_exp_date' => date('Y-m-d', strtotime($row[16])),
-                'packaging' => $row[17],
-                'mfr_part_number' => $row[18],
+                'brand_id' => $brand->id,
+                'product_size_id' => $product_size_id,
+                'product_color_id' => $product_color_id,
+                'product_unit_id' => $product_unit_id,
+                'manufacture_country_id' => $manufacture_country_id,
 
-                'description' => $row[19],
-                'short_description' => $row[20],
-                'specifications' => $row[21],
-                'warning' => $row[22],
+                'product_created_date' => date('Y-m-d', strtotime($row[13])),
+                'product_exp_date' => date('Y-m-d', strtotime($row[14])),
 
-                'meta_title' => $row[23],
-                'meta_keyword' => $row[24],
-                'meta_description' => $row[25],
+                'packaging' => $row[15],
+                'mfr_part_number' => $row[16],
+
+                'description' => $row[17],
+                'short_description' => $row[18],
+                'specifications' => $row[19],
+                'warning' => $row[20],
+
+                'meta_title' => $row[21],
+                'meta_keyword' => $row[22],
+                'meta_description' => $row[23],
+
+                'visibility' => 'CatalogSearch',
+                'hide_shop' => 0,
+                'hide_pos' => 0,
+                'publish' => 0,
+                'status' => 0,
+
             ]);
+
+            $product->categories()->attach($category->id);
 
             foreach ($warehouses as $item) {
                 ProductPrice::create([
