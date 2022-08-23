@@ -129,20 +129,22 @@
                                             data-target="#modalDetails">{{ $item->user ? $item->user->name : '' }}</td>
                                         <td onClick="saleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            <strong>Name:&nbsp;</strong>{{ $item->name }}&nbsp;&nbsp;
-                                            <strong>Phone:&nbsp;</strong>{{ $item->phone }}
-                                            <br>
-                                            <strong>Addr:&nbsp;</strong>
-                                            {{-- {{ $item->address }} --}}
-                                            @if ($item->address)
-                                                {{ $item->address }},
+                                            {{ ucfirst($item->name) }} <br>
+                                           {{ $item->phone }} <br>
+                                            @if ($item->email)
+                                                {{ $item->email }},<br>
                                             @endif
-                                            @if ($item->area)
-                                                {{ $item->area->name }},
-                                            @endif
-                                            @if ($item->district)
-                                                {{ $item->district->district_name }}
-                                            @endif
+                                            <p>
+                                                @if ($item->address)
+                                                    {{ $item->address }},
+                                                @endif
+                                                @if ($item->area)
+                                                    {{ $item->area->name }},
+                                                @endif
+                                                @if ($item->district)
+                                                    {{ $item->district->district_name }}
+                                                @endif
+                                            </p>
 
                                         </td>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
@@ -303,8 +305,9 @@
                                                         <li><a href="{{ route('admin.sales.generatePDF', $item->id) }}"><i
                                                                     class="fa fa-file-pdf-o"></i> Download as PDF</a>
                                                         </li>
-                                                        <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}" target="_blank"><i
-                                                                    class="fa fa-print"></i> Print invoice</a>
+                                                        <li><a href="{{ route('admin.sales.printInvoice', $item->id) }}"
+                                                                target="_blank"><i class="fa fa-print"></i> Print
+                                                                invoice</a>
                                                         </li>
                                                         <li><a href="" data-toggle="modal"
                                                                 data-target="#myModal"><i class="fa fa-envelope"></i>

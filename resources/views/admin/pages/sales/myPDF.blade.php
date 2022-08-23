@@ -4,8 +4,10 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="text-center" style="margin-bottom:20px;">
-                <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse ? $order_detail->warehouse->photo : '' }}"
-                    alt="{{ $order_detail->warehouse ? $order_detail->warehouse->name : '' }}">
+                @if ( $order_detail->warehouse)
+                <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
+                alt="{{ $order_detail->warehouse->name }}">
+                @endif
             </div>
             <div class="clearfix"></div>
             <div class="padding10">
@@ -237,10 +239,10 @@
             </div>
             <div class="col-xs-5">
                 @if ($order_detail->staff_note)
-                <div class="well well-sm">
-                    <p class="bold">Staff Note:</p>
-                    <div>{!! $order_detail->staff_note !!}</div>
-                </div>
+                    <div class="well well-sm">
+                        <p class="bold">Staff Note:</p>
+                        <div>{!! $order_detail->staff_note !!}</div>
+                    </div>
                 @endif
             </div>
         </div>
