@@ -39,6 +39,7 @@ use App\Models\QuantityAdjustmentItem;
 use App\Models\QuotationItem;
 use App\Models\TransferItem;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Response;
 use PDF;
 
 class ProductController extends Controller
@@ -1269,5 +1270,10 @@ class ProductController extends Controller
         Excel::import(new ImportProduct, $request->file('product_file')->store('files'));
         return redirect()->route('admin.products.index')
             ->with('success', 'Product Imported Successfully!');
+    }
+    public function downloadCsv()
+    {
+        // echo public_path();
+        return response()->download(public_path('csv/sample_product.csv'));
     }
 }

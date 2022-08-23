@@ -16,6 +16,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('product.create_csv');
     Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
     ->name('product.store_csv');
+    Route::get('/product/download/csv', [ProductController::class, 'downloadCsv'])
+    ->name('product.download_csv');
 
     Route::resource('group-products', GroupProductController::class);
     Route::get('group-products-modal/{id}', [GroupProductController::class, 'group_products_modal'])
