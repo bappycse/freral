@@ -489,7 +489,7 @@
                                         onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})">
                                     </th>
                                     <th>
-                                        <input type="number" name="quantity" value="1" min="0"id="quantity_${response.product_id}" class="form-control" 
+                                        <input type="number" name="quantity" value="1" min="0" id="quantity_${response.product_id}" class="form-control" 
                                         onKeyup="count_purchase_total(${response.product_id})" onchange="count_purchase_total(${response.product_id})">
                                     </th>
                                     <th class="text-right" id="subTotal_${response.product_id}">${sub_total}</th>
