@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Product List
+    Add Product by CSV
 @endsection
 @section('content')
     <div class="row">
@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Products</a></li>
-                <li class="active">List Products</li>
+                <li class="active"> Add Product by CSV</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -23,14 +23,14 @@
             <div class="row">
                 <div class="col-lg-12">
                     @include('admin.alert_message')
-
                     <form action="{{ route('admin.product.store_csv') }}" class="form-horizontal"
                         enctype="multipart/form-data" method="post">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="well well-small">
-                                    <a href="{{ route('admin.product.download_csv') }}" class="btn btn-primary pull-right">
+                                    <a href="{{ asset('csv') }}/sample_product.csv" download="sample_product.csv"
+                                        class="btn btn-primary pull-right">
                                         <i class="fa fa-download"></i> Download Sample File
                                     </a>
                                     <p>

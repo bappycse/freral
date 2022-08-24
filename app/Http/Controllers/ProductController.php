@@ -1274,6 +1274,9 @@ class ProductController extends Controller
     public function downloadCsv()
     {
         // echo public_path();
-        return response()->download(public_path('csv/sample_product.csv'));
+        // return response()->download(public_path('csv/sample_product.csv'));
+        // $path = public_path('csv/sample_product.csv');
+        // $fileName = 'sample_product.csv';
+        // return Response::download($path, $fileName, ['Content-Type: application/csv']);
     }
 }

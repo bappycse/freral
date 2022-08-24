@@ -66,7 +66,7 @@ class PurchaseReturnController extends Controller
 
         $billers = Auth::user();
 
-        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
 
         return view('admin.pages.purchase_return.add_single_product', compact('warehouses', 'suppliers', 'billers'));

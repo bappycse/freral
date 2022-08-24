@@ -32,7 +32,7 @@ class TransferController extends Controller
         $request->session()->forget('to_warehouse_id');
 
         $billers = Auth::user();
-        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
         return view('admin.pages.transfers.add', compact('warehouses', 'billers'));
     }
 
@@ -534,7 +534,7 @@ class TransferController extends Controller
     public function transfer_towarehouse(Request $request)
     {
         // return $request->warehouse_id;
-        $data['warehouse']  = Warehouse::where('id', '!=', $request->warehouse_id)->get();
+        $data['warehouse']  = Warehouse::where('id', '!=', $request->warehouse_id)->where('status',1)->get();
         return response()->json($data);
     }
 
