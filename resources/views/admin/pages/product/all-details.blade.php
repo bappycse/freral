@@ -1490,16 +1490,18 @@
                                                                 data-target="#purchaseReturnModalDetails">
                                                                 {{ $item->purchase_date }}</td>
                                                             <td class="text-center">
-                                                                @php
-                                                                    $extrastr = $item->purchase_return->purchase_id;
-                                                                    if (strlen($item->purchase_return->purchase_id) < 6) {
-                                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_return->purchase_id)));
-                                                                    }
-                                                                @endphp
-                                                                <a
-                                                                    href="{{ route('admin.purchase.show', $item->purchase_return->purchase_id) }}">
-                                                                    PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return->purchase_id }}
-                                                                </a>
+                                                                @if ($item->purchase_return->purchase_id)
+                                                                    @php
+                                                                        $extrastr = $item->purchase_return->purchase_id;
+                                                                        if (strlen($item->purchase_return->purchase_id) < 6) {
+                                                                            $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_return->purchase_id)));
+                                                                        }
+                                                                    @endphp
+                                                                    <a
+                                                                        href="{{ route('admin.purchase.show', $item->purchase_return->purchase_id) }}">
+                                                                        PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_return->purchase_id }}
+                                                                    </a>
+                                                                @endif
                                                             </td>
                                                             <td class="text-center"
                                                                 onClick="PurchaseReturnDetails({{ $item->purchase_return->id }})"

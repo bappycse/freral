@@ -31,7 +31,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="well well-small">
-                                            <a href="{{ route('admin.product.download_csv') }}" class="btn btn-primary pull-right">
+                                            <a href="{{ asset('csv') }}/sample_product.csv" download="sample_product.csv" class="btn btn-primary pull-right" id="csv">
                                                 <i class="fa fa-download"></i> Download Sample File
                                             </a>
                                             <p>
@@ -76,4 +76,5 @@
     </div>
 @endsection
 @push('scripts')
+
 @endpush
