@@ -13,7 +13,7 @@
             </div>
             <div class="modal-body">
 
-                <span id="details_content"></span>
+                <span id="product_details_content"></span>
 
 
                 <script type="text/javascript">
@@ -39,7 +39,7 @@
 
             .done(function(data) {
 
-                $("#details_content").html(data.html);
+                $("#product_details_content").html(data.html);
                 // console.log(data);
 
             })

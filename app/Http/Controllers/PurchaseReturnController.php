@@ -345,7 +345,7 @@ class PurchaseReturnController extends Controller
         }
         // $search_result = ltrim($search_result,'0'); //it's also working
         $search_result = intval($result[2]);
-        
+
         $product_return = PurchaseReturn::where('purchase_id', $search_result)->first();
 
         if ($product_return) {
@@ -387,6 +387,14 @@ class PurchaseReturnController extends Controller
 
             foreach ($purchase_details->purchase_items as $item) {
 
+                $productPrice = ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)->first();
+
+                if ($productPrice->quantity < $item->quantity) {
+                    $max_qty = $productPrice->quantity;
+                } else {
+                    $max_qty = $item->quantity;
+                }
 
                 $return_item_list[] = array(
                     "purchase_id" => $purchase_details->id,
@@ -403,6 +411,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $item->expire_date,
                     "purchase_date" => $item->purchase_date,
 
+                    "max_qty" => $max_qty,
                     "old_qty" => $item->quantity,
                     "quantity" => $item->quantity,
                     "total_cost" => $item->total_cost,
@@ -450,6 +459,16 @@ class PurchaseReturnController extends Controller
 
         $cart_return_lists = [];
         foreach ($purchase_details as $key => $returnItem) {
+
+            $productPrice = ProductPrice::where('product_id', $returnItem->product_id)
+                ->where('warehouse_id', $returnItem->warehouse_id)->first();
+
+            if ($productPrice->quantity < $returnItem->quantity) {
+                $max_qty = $productPrice->quantity;
+            } else {
+                $max_qty = $returnItem->quantity;
+            }
+
             if ($returnItem['product_id'] == $product_id) {
                 $return_total_amount = $quantity * $returnItem['purchase_cost'];
                 $cart_return_list = array(
@@ -468,6 +487,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $returnItem['expire_date'],
                     "purchase_date" => $returnItem['purchase_date'],
 
+                    "max_qty" => $max_qty,
                     "old_qty" => $returnItem['old_qty'],
                     "quantity" =>  $quantity,
                     "total_cost" => $return_total_amount
@@ -489,6 +509,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $returnItem['expire_date'],
                     "purchase_date" => $returnItem['purchase_date'],
 
+                    "max_qty" => $max_qty,
                     "old_qty" => $returnItem['old_qty'],
                     "quantity" => $returnItem['quantity'],
                     "total_cost" => $returnItem['total_cost']
@@ -517,6 +538,16 @@ class PurchaseReturnController extends Controller
         $purchase_details =  $request->session()->get('return_purchase_data');
 
         foreach ($purchase_details as $key => $returnItem) {
+
+            $productPrice = ProductPrice::where('product_id', $returnItem->product_id)
+                ->where('warehouse_id', $returnItem->warehouse_id)->first();
+
+            if ($productPrice->quantity < $returnItem->quantity) {
+                $max_qty = $productPrice->quantity;
+            } else {
+                $max_qty = $returnItem->quantity;
+            }
+
             if ($returnItem['product_id'] == $product_id) {
             } else {
                 $cart_return_list = array(
@@ -535,6 +566,7 @@ class PurchaseReturnController extends Controller
                     "expire_date" => $returnItem['expire_date'],
                     "purchase_date" => $returnItem['purchase_date'],
 
+                    "max_qty" => $max_qty,
                     "old_qty" => $returnItem['old_qty'],
                     "quantity" => $returnItem['quantity'],
                     "total_cost" => $returnItem['total_cost']
@@ -603,13 +635,14 @@ class PurchaseReturnController extends Controller
                     "product_exp_date" => $product_details->product_exp_date,
                     "ave_cost_price" => $product_details->cost_price,
                     "price" => $product_details->cost_price,
+                    "stock_quantity" => $product_details->quantity,
                     "quantity" => 1
                 );
                 $request->session()->put('purchase_product_return_list', $cart_purchase_list);
             } else {
 
                 $product_has = 0;
-                $cart_purchase_list_pp = Session::get('purchase_product_return_list');
+                
                 foreach ($cart_list as $key => $value) {
 
                     if ($value['product_id'] == $product_id) {
@@ -630,6 +663,7 @@ class PurchaseReturnController extends Controller
                             "product_exp_date" => $product_details->product_exp_date,
                             "ave_cost_price" => $product_details->cost_price,
                             "price" => $purchase_price,
+                            "stock_quantity" => $product_details->quantity,
                             "quantity" => $purchase_quantity
                         );
                         $product_has = 1;
@@ -646,6 +680,7 @@ class PurchaseReturnController extends Controller
                             "product_exp_date" => $value['product_exp_date'],
                             "price" => $value['price'],
                             "ave_cost_price" => $value['ave_cost_price'],
+                            "stock_quantity" => $value['stock_quantity'],
                             "quantity" => $value['quantity']
                         );
                     }
@@ -668,6 +703,7 @@ class PurchaseReturnController extends Controller
                         "product_color_id" => $product_details->product_color_id,
                         "ave_cost_price" => $product_details->cost_price,
                         "price" => $product_details->cost_price,
+                        "stock_quantity" => $product_details->quantity,
                         "quantity" => 1
                     );
                     $request->session()->push('purchase_product_return_list', $cart_purchase_list);
@@ -731,6 +767,7 @@ class PurchaseReturnController extends Controller
                         "name" => $cart_purchase_list_pp[$key]['name'],
                         "price" => $cart_purchase_list_pp[$key]['price'],
                         "ave_cost_price" => $cart_purchase_list_pp[$key]['ave_cost_price'],
+                        "stock_quantity" => $cart_purchase_list_pp[$key]['stock_quantity'],
                         "quantity" => $cart_purchase_list_pp[$key]['quantity']
                     );
                     $cart_purchase_list[] = $cart_purchase_list_ar;
