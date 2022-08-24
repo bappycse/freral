@@ -258,7 +258,6 @@
                                                                 <td>
                                                                     <input type="number" name="quantity"
                                                                         value="{{ $quantity }}" min="0"
-                                                                        max="{{ $old_quantity }}"
                                                                         onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
                                                                         id="quantity_{{ $product_id }}"
@@ -482,6 +481,7 @@
     </div>
     @include('admin.pages.product.product_details_modal');
 
+
 @endsection
 
 @push('scripts')
@@ -591,7 +591,7 @@
                                         </td>
                                         <td>
                                             <input type="number" name="quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"
-                                            max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
                                             onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
                                         </td>
                                         <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
@@ -687,7 +687,7 @@
                                     </td>
                                     <td>
                                         <input type="number" name="quantity" class="form-control" id="quantity_${response.product_id}" value="1" min="0"
-                                         max="${response.quantity}" onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
+                                         onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" 
                                          onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
                                     </td>
                                     <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
@@ -863,8 +863,7 @@
                                     <input type="number" id="net_price_${value.product_id}" name="net_price" value="${value.price}" class="form-control">
                                 </td>
                                 <td>
-                                    <input type="number" name="quantity" id="quantity_${value.product_id}"  min="1" max="${value.old_quantity}" 
-                                    value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})"
+                                    <input type="number" name="quantity" id="quantity_${value.product_id}"  min="1" value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})"
                                      onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" class="form-control">
                                 </td>
                                 <td class="text-right" id="subTotal_${value.product_id}">${value.price*value.quantity}</td>

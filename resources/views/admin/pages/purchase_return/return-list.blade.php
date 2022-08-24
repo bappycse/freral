@@ -28,7 +28,7 @@
             </th>
             <th class="text-center">
                 <input type="number" name="quantity[]" id="quantity_{{ $item['product_id'] }}" class="form-control"
-                    min="1" max="{{ $item['quantity'] }}" onKeyup="count_return_total({{ $item['product_id'] }})"
+                    min="1" max="{{ $item['max_qty'] }}" onKeyup="count_return_total({{ $item['product_id'] }})"
                     onChange="count_return_total({{ $item['product_id'] }})" value="{{ $item['quantity'] }}">
             </th>
             <th class="text-right" id="subTotal_{{ $item['product_id'] }}">
