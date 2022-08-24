@@ -33,7 +33,7 @@ class QuotationController extends Controller
     {
         $biller = Auth::user();
         $customers = Customer::orderBy('name', 'ASC')->get();
-        $warehouses = Warehouse::all();
+        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
         $suppliers = Supplier::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
         return view(

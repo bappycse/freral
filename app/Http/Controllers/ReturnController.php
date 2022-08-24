@@ -78,7 +78,7 @@ class ReturnController extends Controller
         // $request->session()->forget('return_product_order_data');
 
         $billers = Auth::user();
-        $warehouses = Warehouse::all();
+        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
