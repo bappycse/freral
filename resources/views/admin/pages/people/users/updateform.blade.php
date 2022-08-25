@@ -11,8 +11,8 @@
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="email">Email Address</label>
-            <input type="email" name="email" id="email" value="{{ $user->email }}" class="form-control validate" readonly
-                required>
+            <input type="email" name="email" id="email" value="{{ $user->email }}"
+                class="form-control validate" readonly required>
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="phone">Phone</label>
@@ -50,6 +50,18 @@
                     @endforelse
                 </select>
             </span>
+        </div>
+        <div class="md-form mb-4">
+            <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+            <select name="warehouse_id" id="warehouse_id" class="form-control select">
+                <option value="">Select Warehouse</option>
+                @forelse ($warehouse as $item)
+                    <option value="{{ $item->id }}" {{ $user->warehouse_id == $item->id ? 'selected' : '' }}>
+                        {{ ucfirst($item->name) }}</option>
+                @empty
+                    <option value="">Data not fund</option>
+                @endforelse
+            </select>
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="status">Status</label>
