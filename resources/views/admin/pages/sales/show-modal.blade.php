@@ -2,9 +2,9 @@
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
     </button>
-    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-        onclick="window.print();">
-        <i class="fa fa-print"></i> Print </button>
+    <a href="{{ route('admin.sales.printInvoice', $result->id) }}" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+        >
+        <i class="fa fa-print"></i> Print </a>
     <h4 class="modal-title" id="myModalLabel">
         @if ($result)
             @php
