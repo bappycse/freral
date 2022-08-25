@@ -126,23 +126,28 @@ require __DIR__ . '/reports.php';
 //Sales
 require __DIR__ . '/sales.php';
 
+//Pose Sale
+require __DIR__ . '/posSale.php';
+
 //Quotation
 require __DIR__ . '/quotation.php';
 
 //People
 require __DIR__ . '/people.php';
 
-//People
+//Delivery
 require __DIR__ . '/delivery.php';
+
+
 
 // TestRoute
 Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
 
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
-    
+
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-    
+
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
     Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
@@ -160,7 +165,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::resource('tax', TaxRateController::class);
         Route::resource('brands', BrandController::class);
         Route::resource('categories', CategoryController::class);
-        
+
         Route::get('special', [CategoryController::class, 'special'])->name('special');
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
@@ -171,7 +176,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('warehouses', WarehouseController::class);
         Route::post('/slider-status', [WarehouseController::class, 'activeInactive'])
-        ->name('warehouse.status');
+            ->name('warehouse.status');
 
         Route::resource('sitesettings', SiteSettingDetailsController::class);
         Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class, 'sitesettingsDetails'])->name('site-settings.details');
@@ -205,13 +210,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('sliders', SliderController::class);
         Route::post('/slider-status', [SliderController::class, 'activeInactive'])
-        ->name('slider.status');
+            ->name('slider.status');
         Route::resource('blogs', BlogController::class);
         Route::post('/blog-status', [BlogController::class, 'activeInactive'])
-        ->name('blog.status');
+            ->name('blog.status');
         Route::resource('eutube', EuTubeController::class);
         Route::post('/eutube-status', [EuTubeController::class, 'activeInactive'])
-        ->name('eutube.status');
+            ->name('eutube.status');
         Route::resource('social_events', SocialEventController::class);
     });
 

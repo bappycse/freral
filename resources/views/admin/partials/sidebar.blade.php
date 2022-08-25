@@ -157,11 +157,11 @@
 
             @hasanyrole('SuperAdmin')
                 <li
-                    class="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') ? 'active' : '' }}">
+                    class="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') ? 'active' : '' || request()->is('admin/pos/sale*') ? 'active' : '' }} " >
                     <a class="dropmenu" href="#"> <i class="fa fa-heart"></i>
                         <span class="text">Sales</span><span class="chevron closed"></span> </a>
                     <ul
-                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') ? 'display: block' : 'display: none' }}">
+                        style="{{ request()->is('admin/sales/list') || request()->is('admin/sales/add') || request()->is('admin/people/customers-payment') || request()->is('admin/pos/sale*') ? 'display: block' : 'display: none' }}">
                         <li id=""
                             class="{{ request()->is('admin/sales/list') || request()->is('admin/sales/view/' . Request::segment(4)) ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.sales.index') }}"> <i class="fa fa-list"></i> <span
@@ -175,10 +175,10 @@
                             <a class="submenu" href="{{ route('admin.customers-payment.index') }}"> <i
                                     class="fa fa-money"></i> <span class="text">Customer Payments</span> </a>
                         </li>
-                        {{-- <li id="pos_sales">
-                            <a class="submenu" href="#"> <i class="fa fa-heart"></i> <span class="text">
+                        <li class="{{ request()->is('admin/pos/sale') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.pos.sale.index') }}"> <i class="fa fa-heart"></i> <span class="text">
                                     POS Sales</span> </a>
-                        </li> --}}
+                        </li>
 
                         {{-- <li id="sales_sale_by_csv">
                             <a class="submenu" href="#"> <i class="fa fa-plus-circle"></i> <span
