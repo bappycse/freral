@@ -278,7 +278,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control set_null" type="number" min="1"
+                                        <input class="form-control" type="number" min="1"
                                             name="quantity[]" id="quantity_{{ $item->id }}"
                                             value="{{ $product->productPrices[$loop->index]['quantity'] }}" readonly>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>

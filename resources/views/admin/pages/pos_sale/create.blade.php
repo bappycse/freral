@@ -25,32 +25,15 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="input-group" style="z-index:1;">
-                                            <div class="select2-container form-control pos-input-tip" id="s2id_poscustomer"
-                                                style="width:100%;"><a href="javascript:void(0)" class="select2-choice"
-                                                    tabindex="-1"> <span class="select2-chosen" id="select2-chosen-1">Walk
-                                                        in
-                                                        Customer </span><abbr class="select2-search-choice-close"></abbr>
-                                                    <span class="select2-arrow" role="presentation"><b
-                                                            role="presentation"></b></span></a><label for="s2id_autogen1"
-                                                    class="select2-offscreen"></label><input
-                                                    class="select2-focusser select2-offscreen" type="text"
-                                                    aria-haspopup="true" role="button" aria-labelledby="select2-chosen-1"
-                                                    id="s2id_autogen1">
-                                                <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                    <div class="select2-search"> <label for="s2id_autogen1_search"
-                                                            class="select2-offscreen"></label> <input type="text"
-                                                            autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                            spellcheck="false" class="select2-input" role="combobox"
-                                                            aria-expanded="true" aria-autocomplete="list"
-                                                            aria-owns="select2-results-1" id="s2id_autogen1_search"
-                                                            placeholder="">
-                                                    </div>
-                                                    <ul class="select2-results" role="listbox" id="select2-results-1"> </ul>
-                                                </div>
-                                            </div><input type="text" name="customer" value="" id="poscustomer"
-                                                data-placeholder="Select Customer" required="required"
-                                                class="form-control pos-input-tip" style="width: 100%; display: none;"
-                                                tabindex="-1" title="">
+                                            <select class="form-control pos-input-tip" name="customer_id" id="customer_id">
+                                                <option value="">Select Customer
+                                                </option>
+                                                @foreach ($data['customers'] as $item)
+                                                    <option value="{{ $item->id }}">
+                                                        {{ ucfirst($item->name) }} - {{ $item->phone }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
                                             <div class="input-group-addon no-print"
                                                 style="padding: 2px 8px; border-left: 0;">
                                                 <a href="#" id="toogle-customer-read-attr" class="external"
@@ -78,46 +61,30 @@
                                     </div>
                                     <div class="no-print">
                                         <div class="form-group">
-                                            <div class="select2-container form-control pos-input-tip"
-                                                id="s2id_poswarehouse" style="width:100%;"><a href="javascript:void(0)"
-                                                    class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                                                        id="select2-chosen-2">Eurasia
-                                                        Supplies</span><abbr class="select2-search-choice-close"></abbr>
-                                                    <span class="select2-arrow" role="presentation"><b
-                                                            role="presentation"></b></span></a><label for="s2id_autogen2"
-                                                    class="select2-offscreen"></label><input
-                                                    class="select2-focusser select2-offscreen" type="text"
-                                                    aria-haspopup="true" role="button"
-                                                    aria-labelledby="select2-chosen-2" id="s2id_autogen2">
-                                                <div class="select2-drop select2-display-none select2-with-searchbox">
-                                                    <div class="select2-search"> <label for="s2id_autogen2_search"
-                                                            class="select2-offscreen"></label> <input type="text"
-                                                            autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                            spellcheck="false" class="select2-input" role="combobox"
-                                                            aria-expanded="true" aria-autocomplete="list"
-                                                            aria-owns="select2-results-2" id="s2id_autogen2_search"
-                                                            placeholder=""> </div>
-                                                    <ul class="select2-results" role="listbox" id="select2-results-2">
-                                                    </ul>
-                                                </div>
-                                            </div><select name="warehouse" id="poswarehouse"
-                                                class="form-control pos-input-tip" data-placeholder="Select Warehouse"
-                                                required="required" style="width: 100%; display: none;" tabindex="-1"
-                                                title="">
-                                                <option value=""></option>
-                                                <option value="7" selected="selected">Eurasia Supplies</option>
-                                                <option value="8">Shop Eurasia Supplies</option>
-                                                <option value="9">Eurasia SKS Shop</option>
+                                            <select name="warehouse_id" id="warehouse_id" class="form-control pos-input-tip"
+                                                data-placeholder="Select Warehouse" required="required"
+                                                style="width: 100%;">
+                                                @php
+                                                    if (Auth::user()->warehouse_id) {
+                                                        $warehouse_id = Auth::user()->warehouse_id;
+                                                    } else {
+                                                        $warehouse_id = 1;
+                                                    }
+                                                @endphp
+                                                @foreach ($data['warehouses'] as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        selected="{{ $item->id == $warehouse_id ? 'selected' : '' }}">
+                                                        {{ ucfirst($item->name) }}</option>
+                                                @endforeach
                                             </select>
                                         </div>
                                         <div class="form-group" id="ui">
                                             <div class="input-group">
                                                 <input type="text" name="add_item" value=""
                                                     class="form-control pos-tip ui-autocomplete-input" id="add_item"
-                                                    data-placement="top" data-trigger="focus"
-                                                    placeholder="Scan/Search product by name/code" title=""
-                                                    autocomplete="off"
-                                                    data-original-title="Please start typing code/name for suggestions or just scan barcode">
+                                                    placeholder="Scan/Search product by name/code"
+                                                    data-original-title="Please start typing code/name for suggestions or just scan barcode"
+                                                    onclick="set_null();">
                                                 <div class="input-group-addon" style="padding: 2px 8px;">
                                                     <a href="#" id="addManually" tabindex="-1">
                                                         <i class="fa fa-plus-circle" id="addIcon"
@@ -183,7 +150,7 @@
                                                     <td style="padding: 5px 10px;border-top: 1px solid #DDD;">Items</td>
                                                     <td class="text-right"
                                                         style="padding: 5px 10px;font-size: 14px; font-weight:bold;border-top: 1px solid #DDD;">
-                                                        <span id="titems">0</span>
+                                                        <span id="total_sales_qty"></span>
                                                     </td>
                                                     <td style="padding: 5px 10px;border-top: 1px solid #DDD;">Total</td>
                                                     <td class="text-right"
@@ -758,9 +725,9 @@
                                     type="button" class="btn btn-lg btn-warning quick-cash"
                                     tabindex="-1">500</button><button type="button"
                                     class="btn btn-lg btn-warning quick-cash" tabindex="-1">1000</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash"
-                                    tabindex="-1">5000</button> <button type="button" class="btn btn-lg btn-danger"
-                                    id="clear-cash-notes" tabindex="-1">Clear</button>
+                                    type="button" class="btn btn-lg btn-warning quick-cash" tabindex="-1">5000</button>
+                                <button type="button" class="btn btn-lg btn-danger" id="clear-cash-notes"
+                                    tabindex="-1">Clear</button>
                             </div>
                         </div>
                     </div>
@@ -776,8 +743,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                            aria-hidden="true">
+                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span aria-hidden="true">
                             <i class="fa fa-2x">×</i></span>
                         <span class="sr-only">Close</span>
                     </button>
@@ -1268,38 +1234,21 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                        tabindex="-1"><i class="fa fa-2x">×</i></button>
+                        tabindex="-1"><i class="fa fa-2x">×</i>
+                    </button>
                     <h4 class="modal-title" id="txModalLabel">Edit Order Tax</h4>
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="order_tax_input">Order Tax</label>
-                        <div class="select2-container form-control pos-input-tip" id="s2id_order_tax_input"
-                            style="width:100%;"><a href="javascript:void(0)" class="select2-choice select2-default"
-                                tabindex="-1"> <span class="select2-chosen" id="select2-chosen-9"></span><abbr
-                                    class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                    role="presentation"><b role="presentation"></b></span></a><label
-                                for="s2id_autogen9" class="select2-offscreen">Order Tax</label><input
-                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                role="button" aria-labelledby="select2-chosen-9" id="s2id_autogen9">
-                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                <div class="select2-search"> <label for="s2id_autogen9_search"
-                                        class="select2-offscreen">Order Tax</label> <input type="text"
-                                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                                        class="select2-input" role="combobox" aria-expanded="true"
-                                        aria-autocomplete="list" aria-owns="select2-results-9"
-                                        id="s2id_autogen9_search" placeholder=""> </div>
-                                <ul class="select2-results" role="listbox" id="select2-results-9"> </ul>
-                            </div>
-                        </div><select name="order_tax_input" id="order_tax_input" class="form-control pos-input-tip"
-                            style="width: 100%; display: none;" tabindex="-1" title="Order Tax">
-                            <option value="" selected="selected"></option>
+                        <label for="tax_rate">Order Tax</label>
+                        <select name="tax_rate" id="tax_rate" class="form-control pos-input-tip"
+                            style="width: 100%;" title="Order Tax" onChange="calculateTaxShippingDiscount()">
                             <option value="1">No Tax</option>
-                            <option value="2">VAT @10%</option>
-                            <option value="3">GST @6%</option>
-                            <option value="4">VAT @20%</option>
-                            <option value="5">VAT@2</option>
+                            @foreach ($data['taxes'] as $item)
+                                <option value="{{ $item->rate }}">{{'VAT @' .$item->rate .'%'}}</option>
+                            @endforeach
                         </select>
+                        <input type="hidden" name="taxes_value" id="tax_value" value="">
                     </div>
 
                 </div>
@@ -1357,8 +1306,10 @@
 
 @push('scripts')
     <script>
+        $("#customer_id").select2();
+
         function productByChange(id, type) {
-            console.log(id);
+            // console.log(id);
             $.ajax({
                     url: '{{ URL::route('admin.pos.get_pos_product') }}',
                     type: 'GET',
@@ -1379,6 +1330,410 @@
                     alert("server not responding....");
                 })
 
+        }
+        $("#add_item").autocomplete({
+
+            minLength: 2,
+            source: function(request, response) {
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                if (warehouse_id == '') {
+
+                    alert('Please Select Warehouse');
+
+                } else if (customer_id == '') {
+
+                    alert('Please Select Customer');
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product') }}',
+                        data: {
+                            term: request.term
+                        },
+                        success: response,
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#add_item').val());
+                    // console.log(titems);
+                    // console.log(product_id);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
+
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(sale_price);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                        <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                            ${response.sku} - ${response.name}
+                                            <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                        </td>
+                                        <td>
+                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                        </td>
+                                        <td>
+                                            <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                            onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                        </td>
+                                        <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                        <td style="width: 30px !important; text-align: center;">
+                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                        </td>
+                                    </tr>`);
+                                    var ntitems = titems + 1;
+                                    $('#add_item').html(ntitems);
+                                    $('#add_item').val(ntitems);
+
+                                    sales_get_total_amount_quantity();
+                                }
+                            }
+                            sales_get_total_amount_quantity();
+                            $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                var titems = parseInt($('#add_item').val());
+                // console.log(titems);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        customer_id: customer_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+                            $('#cart_quantity').val(1);
+                            var unit_price = response.price;
+                            var offer_price = response.offer_price;
+                            var quantity = response.quantity;
+                            // var tax_rate = response.tax_rate;
+
+                            var offer_start_date = Date.parse(response.offer_start_date);
+                            var offer_end_date = Date.parse(response.offer_end_date);
+
+                            if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                offer_end_date >= Date.now()) {
+                                var discount = unit_price - offer_price;
+                                var sale_price = offer_price;
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            } else {
+                                var sale_price = unit_price;
+                                var discount = 0;
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            }
+                            // console.log(response.id);
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.product_id + '').val();
+                                oldQty++;
+                                var total_amount = sale_price * oldQty;
+                                // alert(total_amount);
+                                $('#subTotal_' + response.product_id + '').html(total_amount);
+                                $('#quantity_' + response.product_id + '').val(oldQty);
+                                sales_get_total_amount_quantity();
+                            } else {
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td>
+                                        <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+                                var ntitems = titems + 1;
+                                $('#add_item').html(ntitems);
+                                $('#add_item').val(ntitems);
+
+                                sales_get_total_amount_quantity();
+                            }
+
+                        }
+                        sales_get_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function maxMumQuentityCheck(id, warehouse_id) {
+
+            var max = parseInt($("#quantity_" + id + "").attr('max'));
+            var min = parseInt($("#quantity_" + id + "").attr('min'));
+
+            if ($("#quantity_" + id + "").val() > max) {
+                $("#quantity_" + id + "").val(max);
+                alert('Maximun Value is ' + max + '');
+            } else if ($("#quantity_" + id + "").val() < min) {
+                $("#quantity_" + id + "").val(min);
+
+            }
+            var quantity = $("#quantity_" + id + "").val();
+            var sale_price = $("#net_price_" + id + "").val();
+            // alert(sale_price);
+            setTimeout(() => {
+
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    data: {
+                        id: id,
+                        warehouse_id: warehouse_id,
+                        sale_price: sale_price,
+                        sale_quantity: quantity,
+                        type: 2
+                    },
+                    success: function(result) {
+                        //alert('here');
+                        var tier_quantity_three = result.tier_quantity_three;
+                        var tier_quantity_two = result.tier_quantity_two;
+                        var tier_quantity_one = result.tier_quantity_one;
+                        var tax_rate = result.tax_rate;
+
+                        var offer_start_date = Date.parse(result.offer_start_date);
+                        var offer_end_date = Date.parse(result.offer_end_date);
+
+                        if (quantity >= tier_quantity_three && tier_quantity_three > 0) {
+                            var sale_price = result.tier_price_three;
+
+                        } else if (quantity >= tier_quantity_two && tier_quantity_two > 0) {
+                            var sale_price = result.tier_price_two;
+
+                        } else if (quantity >= tier_quantity_one && tier_quantity_one > 0) {
+                            var sale_price = result.tier_price_one;
+
+                        } else {
+                            // if (result.offer_price > 0 && offer_start_date <= Date.now() &&
+                            //     offer_end_date >= Date.now()) {
+                            //     var sale_price = result.offer_price;
+                            // } else {
+                            //     var sale_price = result.price;
+                            // }
+                            var sale_price = $("#net_price_" + id + "").val();
+
+                        }
+                        // alert(sale_price);
+
+                        var unit_price = result.price;
+                        var discount_price = (quantity * unit_price) - (sale_price * quantity);
+                        var total_product_price = sale_price * quantity;
+                        // var tax_value = Math.ceil((total_product_price / 100) * tax_rate);
+                        var sub_total = total_product_price;
+                        // alert(discount_price);
+                        $("#net_price_" + id + "").val(sale_price);
+                        $("#discount_" + id + "").html(discount_price);
+                        $("#subTotal_" + id + "").html(sub_total);
+                        // $("#tax_" + id + "").html(tax_value + '(' + tax_rate + ')');
+                        sales_get_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }, 1000);
+        }
+
+        function sales_get_total_amount_quantity() {
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.sales_get_total_amount_quantity') }}',
+                data: {
+
+                },
+                success: function(result) {
+
+                    // alert(result.sale_quantity);
+                    $("#total_sales_qty").html(result.sale_quantity);
+                    $("#sales_total_qty").val(result.sale_quantity);
+                    // alert(result.sale_amount);
+                    $("#total_sales_price").html(result.sale_amount);
+                    $("#sub_total_amount").val(result.sale_amount);
+
+                    // $("#total_price").val(result.unit_price);
+                    // $("#total_price").html(result.unit_price);
+
+                    // $("#offer_pr").val(result.offer_price);
+                    // $("#offer_pr").html(result.offer_price);
+
+                    // $("#discounts_amount").val(result.discount);
+                    // $("#discounts").html(result.discount);
+
+                    // $("#paid").val(result.sale_amount);
+                    $("#total").html(result.sale_amount);
+                    $("#gtotal").html(result.sale_amount);
+
+
+                    grandTotal();
+                    paidAmount();
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+        function grandTotal() {
+            var shipping_charge = $("#shipping_charge").val() ? $("#shipping_charge").val() : 0;
+            var order_discount = $("#order_discount").val() ? $("#order_discount").val() : 0;
+            var tax_value = $("#tax_value").val() ? $("#tax_value").val() : 0;
+            var sub_total_amount = $('#sub_total_amount').val();
+            var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
+                order_discount);
+            $("#gtotal").html(grand_total);
+            // $("#gtotal").html(sub_total_amount);
+            // console.log('shipping_charge ' + shipping_charge);
+            // console.log('order_discount ' + order_discount);
+
+        }
+
+        function paidAmount() {
+            var paid = parseInt($('#paid').val());
+            if ($('#paid').val().length === 0) {
+                paid = 0;
+            }
+            var total_amount = parseInt($('#gtotal').html());
+            // console.log(total_amount);
+            var total_due = parseInt(total_amount - paid);
+
+            if (paid <= total_amount) {
+                $("#due").val(total_due);
+            } else if (total_amount < paid) {
+                alert('Paid Amount More Than Total Amount');
+                $("#due").val(0);
+            } else {
+                $("#due").val(total_due);
+            }
+
+            if (paid == 0) {
+                $("#payment_status").html(`<option value="0">Due</option>`);
+            } else if (paid >= total_amount) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
+            } else if (total_due == 0) {
+                $("#payment_status").html(`<option value="1">Paid</option>`);
+            } else {
+                $("#payment_status").html(`<option value="2">Partial</option>`);
+            }
+        }
+        function calculateTaxShippingDiscount() {
+            var tax = $("#taxes_id option:selected").text();
+            if (tax == "No Tax") {
+                tax_rate = parseInt(0);
+            } else {
+                tax_rate = parseInt(tax);
+            }
+            // console.log(tax_rate);
+            var sale_amount = $("#sub_total_amount").val();
+            // console.log(sale_amount);
+            var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
+            $("#ttax2").html(total_tax);
+            $("#tax_value").val(total_tax);
+
+            var shipping_charge = $("#shipping_charge").val();
+            // console.log(shipping_charge);
+            $("#tship").html(shipping_charge);
+
+            var order_discount = $("#order_discount").val();
+            // console.log(order_discount);
+            $("#tds").html(order_discount);
+
+            grandTotal();
+            paidAmount();
+
+        }
+        function set_null() {
+            document.getElementById("add_item").value = "";
         }
     </script>
 @endpush

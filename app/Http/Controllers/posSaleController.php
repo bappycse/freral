@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Customer;
 use App\Models\Product;
 use App\Models\ProductPrice;
+use App\Models\TaxRate;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,6 +22,9 @@ class posSaleController extends Controller
 
     public function create()
     {
+        $data['taxes'] = TaxRate::where('status', 1)->orderBy('name','ASC')->get();
+        $data['customers'] = Customer::where('status', 1)->orderBy('name','ASC')->get();
+        $data['warehouses'] = Warehouse::where('status', 1)->orderBy('name','ASC')->get();
         $data['brands'] = Brand::where('status', 1)->latest()->get();
         $data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->get();
         $data['sub_catgories'] = Category::where('status', 1)->whereNotNull('parent_id')->latest()->get();
