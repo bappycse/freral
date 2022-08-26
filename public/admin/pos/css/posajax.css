@@ -293,7 +293,7 @@ body:after {
 .btn-prni {
     border: 1px solid #eee;
     cursor: pointer;
-    height: 165px;
+    height: 200px;
     margin: 0 0 3px 2px;
     padding: 2px;
     width: 12.5%;
@@ -307,12 +307,12 @@ body:after {
     border: 1px solid #e5e5e5;
 }*/
 .btn-prni span {
-    display: table-cell;
+    display: list-item;
     height: 45px;
     line-height: 15px;
     vertical-align: middle;
     text-transform: uppercase;
-    width: 10.5%;
+    /* width: 10.5%; */
     min-width: 94px;
     overflow: hidden;
 }
@@ -320,7 +320,8 @@ body:after {
     background: #eee;
 }*/
 .btn-prni img {
-    max-height: 60px !important;
+    /*max-height: 60px !important;*/
+    width: 100%;
 }
 .btn-prni.active {
     background: #eee;

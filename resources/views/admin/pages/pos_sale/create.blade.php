@@ -25,7 +25,7 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="input-group" style="z-index:1;">
-                                            <select class="form-control pos-input-tip" name="customer_id" id="customer_id">
+                                            {{-- <select class="form-control pos-input-tip" name="customer_id" id="customer_id">
                                                 <option value="">Select Customer
                                                 </option>
                                                 @foreach ($data['customers'] as $item)
@@ -33,7 +33,38 @@
                                                         {{ ucfirst($item->name) }} - {{ $item->phone }}
                                                     </option>
                                                 @endforeach
-                                            </select>
+                                            </select> --}}
+                                            <span id="replace_customer_section"></span>
+                                            <span id="customer_section">
+                                                <select name="customer_id" id="customer_id" onchange="getCustomer();"
+                                                    class="form-control pos-input-tip" required>
+                                                    @if (Session::has('pos_warehouse_customer'))
+                                                        @foreach (Session::get('pos_warehouse_customer') as $key => $value)
+                                                            @php
+                                                                $customer = Session::get('pos_warehouse_customer');
+                                                                $customer_id = $customer['customer_id'];
+                                                            @endphp
+                                                            @foreach ($data['customers'] as $item)
+                                                                @if ($customer_id == $item->id)
+                                                                    <option value="{{ $customer_id }}">
+                                                                        {{ ucfirst($item->name) }} -
+                                                                        {{ $item->phone }}
+                                                                    </option>
+                                                                @endif
+                                                            @endforeach
+                                                        @endforeach
+                                                    @else
+                                                        <option value="">Select Customer
+                                                        </option>
+                                                        @foreach ($data['customers'] as $item)
+                                                            <option value="{{ $item->id }}">
+                                                                {{ ucfirst($item->name) }} - {{ $item->phone }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </span>
+                                            <input type="hidden" id="getCustomerId" value="">
                                             <div class="input-group-addon no-print"
                                                 style="padding: 2px 8px; border-left: 0;">
                                                 <a href="#" id="toogle-customer-read-attr" class="external"
@@ -49,8 +80,7 @@
                                                 </a>
                                             </div>
                                             <div class="input-group-addon no-print" style="padding: 2px 8px;">
-                                                <a href="http://localhost/azanholesale/admin/customers/add"
-                                                    id="add-customer" class="external" data-toggle="modal"
+                                                <a href="" id="add-customer" class="external" data-toggle="modal"
                                                     data-target="#myModal" tabindex="-1">
                                                     <i class="fa fa-plus-circle" id="addIcon"
                                                         style="font-size: 1.5em;"></i>
@@ -61,7 +91,7 @@
                                     </div>
                                     <div class="no-print">
                                         <div class="form-group">
-                                            <select name="warehouse_id" id="warehouse_id" class="form-control pos-input-tip"
+                                            {{-- <select name="warehouse_id" id="warehouse_id" class="form-control pos-input-tip"
                                                 data-placeholder="Select Warehouse" required="required"
                                                 style="width: 100%;">
                                                 @php
@@ -76,15 +106,46 @@
                                                         selected="{{ $item->id == $warehouse_id ? 'selected' : '' }}">
                                                         {{ ucfirst($item->name) }}</option>
                                                 @endforeach
+                                            </select> --}}
+                                            <select name="warehouse_id" id="warehouse_id" required="required"
+                                                class="form-control pos-input-tip">
+                                                @if (Session::has('pos_warehouse_customer'))
+                                                    @foreach (Session::get('pos_warehouse_customer') as $key => $value)
+                                                        @php
+                                                            $warehouse = Session::get('pos_warehouse_customer');
+                                                            $warehouse_id = $warehouse['warehouse_id'];
+                                                        @endphp
+                                                        @foreach ($data['warehouses'] as $item)
+                                                            @if ($warehouse_id == $item->id)
+                                                                <option value="{{ $warehouse_id }}">
+                                                                    {{ ucfirst($item->name) }}</option>
+                                                            @endif
+                                                        @endforeach
+                                                    @endforeach
+                                                @else
+                                                    @php
+                                                        if (Auth::user()->warehouse_id) {
+                                                            $warehouse_id = Auth::user()->warehouse_id;
+                                                        } else {
+                                                            $warehouse_id = 1;
+                                                        }
+                                                    @endphp
+                                                    <option value="">Select Warehouse
+                                                    </option>
+                                                    @foreach ($data['warehouses'] as $item)
+                                                        <option value="{{ $item->id }}"
+                                                            selected="{{ $item->id == $warehouse_id ? 'selected' : '' }}">
+                                                            {{ ucfirst($item->name) }}
+                                                        </option>
+                                                    @endforeach
+                                                @endif
                                             </select>
                                         </div>
                                         <div class="form-group" id="ui">
                                             <div class="input-group">
                                                 <input type="text" name="add_item" value=""
                                                     class="form-control pos-tip ui-autocomplete-input" id="add_item"
-                                                    placeholder="Scan/Search product by name/code"
-                                                    data-original-title="Please start typing code/name for suggestions or just scan barcode"
-                                                    onclick="set_null();">
+                                                    placeholder="Scan/Search product by name/code" onclick="set_null();">
                                                 <div class="input-group-addon" style="padding: 2px 8px;">
                                                     <a href="#" id="addManually" tabindex="-1">
                                                         <i class="fa fa-plus-circle" id="addIcon"
@@ -128,6 +189,114 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="ui-sortable">
+                                                    @php
+                                                        
+                                                        $pr = 0;
+                                                        $offer_pr = 0;
+                                                        $qty = 0;
+                                                        // $disc = 0;
+                                                        // $total_tax = 0;
+                                                        $s_total = 0;
+                                                    @endphp
+                                                    @if (Session::has('pos_product_list'))
+                                                        @php
+                                                            $pos_quantity = 1;
+                                                            $s_total = 0;
+                                                            $totalItem = 0;
+                                                        @endphp
+
+                                                        @foreach (Session::get('pos_product_list') as $key => $value)
+                                                            @php
+                                                                $totalItem += 1;
+                                                                // $pos_product_list = Session::get('pos_product_list');
+                                                                $product_name = $value['name'];
+                                                                $product_sku = $value['sku'];
+                                                                $product_price = $value['price'];
+                                                                // $product_tax_rate = $value['tax_rate'];
+                                                                $product_id = $value['product_id'];
+                                                                $warehouse_id = $value['warehouse_id'];
+                                                                $quantity = $value['quantity'];
+                                                                $sale_quantity = $value['sale_quantity'];
+                                                                
+                                                                if ($value['offer_price'] > 0) {
+                                                                    // $discount = ($value['price'] - $value['offer_price']) * $value['sale_quantity'];
+                                                                    // $tax_value = ceil(($value['offer_price'] / 100) * $value['tax_rate'] * $value['sale_quantity']);
+                                                                    $total_sale = $value['offer_price'] * $value['sale_quantity'];
+                                                                    $sub_total = $total_sale;
+                                                                    $sale_price = $value['offer_price'];
+                                                                
+                                                                    $pr += $value['price'];
+                                                                    $offer_pr += $value['offer_price'];
+                                                                    $qty += $value['sale_quantity'];
+                                                                    // $disc += $discount;
+                                                                    $s_total += $sub_total;
+                                                                    // $total_tax += $tax_value;
+                                                                } else {
+                                                                    // $discount = 0;
+                                                                    // $tax_value = ceil(($value['price'] / 100) * $pos_product_list[0]['tax_rate'] * $value['sale_quantity']);
+                                                                    $total_sale = $value['price'] * $value['sale_quantity'];
+                                                                    $sub_total = $total_sale;
+                                                                    $sale_price = $value['price'];
+                                                                
+                                                                    $pr += $value['price'];
+                                                                    $offer_pr += $value['offer_price'];
+                                                                    $qty += $value['sale_quantity'];
+                                                                    // $disc += $discount;
+                                                                    $s_total += $sub_total;
+                                                                    // $total_tax += $tax_value;
+                                                                }
+                                                            @endphp
+                                                            <tr>
+                                                                <td onClick="productDetails({{ $product_id }})"
+                                                                    data-toggle="modal" data-target="#modalDetails">
+                                                                    {{ $product_sku }} - {{ $product_name }}
+                                                                    <input type="hidden" value="{{ $product_id }}"
+                                                                        id="checkDuplicate_{{ $product_id }}"
+                                                                        name="product_id[]">
+                                                                </td>
+                                                                {{-- <td class="text-center">
+                                                                    {{ $product_price }}
+                                                                    <input type="hidden" name="unit_price[]"
+                                                                        value="{{ $product_price }}">
+                                                                </td> --}}
+                                                                <td>
+                                                                    {{ $sale_price }}
+                                                                    <input type="hidden"
+                                                                        id="net_price_{{ $product_id }}"
+                                                                        onKeyup="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                        onChange="salePriceCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                        name="net_price[]" value="{{ $sale_price }}"
+                                                                        class="form-control">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number" name="quantity" min="0"
+                                                                        max="{{ $quantity }}"
+                                                                        value="{{ $sale_quantity }}"
+                                                                        onKeyup="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                        onChange="maxMumQuentityCheck({{ $product_id }},{{ $warehouse_id }})"
+                                                                        id="quantity_{{ $product_id }}"
+                                                                        class="form-control">
+                                                                </td>
+                                                                <td class="text-right" id="subTotal_{{ $product_id }}">
+                                                                    {{ $sub_total }}
+                                                                    <input type="hidden" name="sub_total"
+                                                                        value="{{ $sub_total }}">
+                                                                </td>
+                                                                <td style="width: 30px !important; text-align: center;">
+                                                                    <i class="fa fa-trash-o"
+                                                                        style="opacity:0.5; filter:alpha(opacity=50);"
+                                                                        onClick="removeRow({{ $product_id }})"></i>
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    @else
+                                                        @php
+                                                            
+                                                            $qty = 0;
+                                                            // $disc = 0;
+                                                            $s_total = 0;
+                                                        @endphp
+                                                    @endif
                                                 </tbody>
                                             </table>
                                             <div style="clear:both;"></div>
@@ -150,12 +319,22 @@
                                                     <td style="padding: 5px 10px;border-top: 1px solid #DDD;">Items</td>
                                                     <td class="text-right"
                                                         style="padding: 5px 10px;font-size: 14px; font-weight:bold;border-top: 1px solid #DDD;">
-                                                        <span id="total_sales_qty"></span>
+                                                        <span id="total_sales_qty">
+                                                            <strong id="total_sales_qty"> {{ $qty }} </strong>
+                                                        </span>
+
+                                                        <input type="hidden" name="quantity1" id="sales_total_qty"
+                                                            value="{{ $qty }}">
                                                     </td>
                                                     <td style="padding: 5px 10px;border-top: 1px solid #DDD;">Total</td>
                                                     <td class="text-right"
                                                         style="padding: 5px 10px;font-size: 14px; font-weight:bold;border-top: 1px solid #DDD;">
-                                                        <span id="total">0.00</span>
+                                                        <span id="total">
+                                                            <strong id="total_sales_price">{{ $s_total }}</strong>
+                                                        </span>
+
+                                                        <input type="hidden" name="sub_total_amount"
+                                                            id="sub_total_amount" value="{{ $s_total }}">
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -203,9 +382,9 @@
                                                         <button type="button" class="btn btn-warning btn-block btn-flat"
                                                             id="suspend" tabindex="-1">
                                                             Suspend </button>
-                                                        <button type="button" class="btn btn-danger btn-block btn-flat"
+                                                        <a href="{{ route('admin.pos.session_destroy') }}" class="btn btn-danger btn-block btn-flat"
                                                             id="reset" tabindex="-1">
-                                                            Cancel </button>
+                                                            Cancel </a>
                                                     </div>
 
                                                 </div>
@@ -345,9 +524,8 @@
                                             <div id="item-list" style="overflow: scroll; height: 90vh;">
                                                 <div id="product-content">
                                                     @foreach ($data['products'] as $item)
-                                                        <button id="product-1672645" type="button" value=""
-                                                            title="" class="btn-prni btn-default product pos-tip"
-                                                            data-container="body" data-original-title=""tabindex="-1">
+                                                        <button id="" type="button" value=""
+                                                            title="" class="btn-prni btn-default product pos-tip">
                                                             <img src="{{ $item->productImage->image }}"
                                                                 alt="product-image" class="img-rounded">
                                                             <span>{{ $item->name }}</span>
@@ -725,7 +903,8 @@
                                     type="button" class="btn btn-lg btn-warning quick-cash"
                                     tabindex="-1">500</button><button type="button"
                                     class="btn btn-lg btn-warning quick-cash" tabindex="-1">1000</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash" tabindex="-1">5000</button>
+                                    type="button" class="btn btn-lg btn-warning quick-cash"
+                                    tabindex="-1">5000</button>
                                 <button type="button" class="btn btn-lg btn-danger" id="clear-cash-notes"
                                     tabindex="-1">Clear</button>
                             </div>
@@ -743,7 +922,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span aria-hidden="true">
+                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
+                            aria-hidden="true">
                             <i class="fa fa-2x">×</i></span>
                         <span class="sr-only">Close</span>
                     </button>
@@ -1245,7 +1425,7 @@
                             style="width: 100%;" title="Order Tax" onChange="calculateTaxShippingDiscount()">
                             <option value="1">No Tax</option>
                             @foreach ($data['taxes'] as $item)
-                                <option value="{{ $item->rate }}">{{'VAT @' .$item->rate .'%'}}</option>
+                                <option value="{{ $item->rate }}">{{ 'VAT @' . $item->rate . '%' }}</option>
                             @endforeach
                         </select>
                         <input type="hidden" name="taxes_value" id="tax_value" value="">
@@ -1317,9 +1497,7 @@
                         id: id,
                         type: type
                     },
-
                 })
-
                 .done(function(data) {
 
                     $("#product-content").html(data.html);
@@ -1376,7 +1554,7 @@
                     // console.log(product_id);
                     $.ajax({
                         type: "get",
-                        url: '{{ URL::route('admin.product.search_product_details') }}',
+                        url: '{{ URL::route('admin.pos.search_product_details') }}',
                         data: {
                             id: product_id,
                             warehouse_id: warehouse_id,
@@ -1466,7 +1644,7 @@
                 // console.log(titems);
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    url: '{{ URL::route('admin.pos.search_product_details') }}',
                     data: {
                         id: product_id,
                         warehouse_id: warehouse_id,
@@ -1518,7 +1696,7 @@
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
                                     <td>
-                                        <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
                                     </td>
                                     <td>
                                         <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1547,6 +1725,78 @@
             }
         });
 
+        function removeRow(id) {
+            console.log(id);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.pos.pos_product_delete') }}',
+                data: {
+                    product_id: id,
+                },
+                success: function(response) {
+                    $('.ui-sortable').html('');
+                    var total_qty = 0;
+                    var total_sales_price = 0;
+                    if (response == 0) {
+                        // alert('ok');
+                    } else {
+
+                        // console.log(response);
+                        $.each(response, function(key, value) {
+                            $('#cart_quantity').val(1);
+                            var unit_price = value.price;
+                            var offer_price = value.offer_price;
+                            var quantity = value.quantity;
+                            var tax_rate = value.tax_rate;
+
+                            var offer_start_date = Date.parse(value.offer_start_date);
+                            var offer_end_date = Date.parse(value.offer_end_date);
+
+                            if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                offer_end_date >=
+                                Date.now()) {
+                                var discount = unit_price - offer_price;
+                                var sale_price = offer_price;
+                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            } else {
+                                var sale_price = unit_price;
+                                var discount = 0;
+                                var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            }
+                            // console.log(value.id);
+                            $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
+                                <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+                                <td>
+                                    <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                </td>
+                                <td>
+                                    <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
+                                    onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
+                                </td>
+                                <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
+                                <td style="width: 30px !important; text-align: center;">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
+                                </td>
+                            </tr>`);
+                            // alert(value.sale_price);
+                            total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
+                            total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
+                        });
+                        $("#total_sales_qty").html(total_qty);
+                        $("#total_sales_price").html(total_sales_price);
+                        sales_get_total_amount_quantity();
+                    }
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        }
+
+
         function maxMumQuentityCheck(id, warehouse_id) {
 
             var max = parseInt($("#quantity_" + id + "").attr('max'));
@@ -1566,7 +1816,7 @@
 
                 $.ajax({
                     type: "get",
-                    url: '{{ URL::route('admin.product.search_product_details') }}',
+                    url: '{{ URL::route('admin.pos.search_product_details') }}',
                     data: {
                         id: id,
                         warehouse_id: warehouse_id,
@@ -1627,12 +1877,9 @@
         function sales_get_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.sales_get_total_amount_quantity') }}',
-                data: {
-
-                },
+                url: '{{ URL::route('admin.pos.pos_get_total_amount_quantity') }}',
+                data: {},
                 success: function(result) {
-
                     // alert(result.sale_quantity);
                     $("#total_sales_qty").html(result.sale_quantity);
                     $("#sales_total_qty").val(result.sale_quantity);
@@ -1640,19 +1887,8 @@
                     $("#total_sales_price").html(result.sale_amount);
                     $("#sub_total_amount").val(result.sale_amount);
 
-                    // $("#total_price").val(result.unit_price);
-                    // $("#total_price").html(result.unit_price);
-
-                    // $("#offer_pr").val(result.offer_price);
-                    // $("#offer_pr").html(result.offer_price);
-
-                    // $("#discounts_amount").val(result.discount);
-                    // $("#discounts").html(result.discount);
-
-                    // $("#paid").val(result.sale_amount);
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
-
 
                     grandTotal();
                     paidAmount();
@@ -1696,16 +1932,8 @@
                 $("#due").val(total_due);
             }
 
-            if (paid == 0) {
-                $("#payment_status").html(`<option value="0">Due</option>`);
-            } else if (paid >= total_amount) {
-                $("#payment_status").html(`<option value="1">Paid</option>`);
-            } else if (total_due == 0) {
-                $("#payment_status").html(`<option value="1">Paid</option>`);
-            } else {
-                $("#payment_status").html(`<option value="2">Partial</option>`);
-            }
         }
+
         function calculateTaxShippingDiscount() {
             var tax = $("#taxes_id option:selected").text();
             if (tax == "No Tax") {
@@ -1732,6 +1960,7 @@
             paidAmount();
 
         }
+
         function set_null() {
             document.getElementById("add_item").value = "";
         }
