@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['auth']], function () {
 
-    Route::get('/index', [PosController::class, 'index'])
+    Route::get('/list', [PosController::class, 'index'])
         ->name('index');
     Route::get('/create', [PosController::class, 'create'])
         ->name('create');
