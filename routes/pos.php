@@ -3,28 +3,42 @@
 use App\Http\Controllers\PosController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
+Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['auth']], function () {
 
-    Route::resource('pos', PosController::class);
+    Route::get('/index', [PosController::class, 'index'])
+        ->name('index');
+    Route::get('/create', [PosController::class, 'create'])
+        ->name('create');
+    Route::post('/store', [PosController::class, 'store'])
+        ->name('store');
+    Route::get('/show/{id}', [PosController::class, 'show'])
+        ->name('show');
+    Route::get('/edit/{id}', [PosController::class, 'edit'])
+        ->name('edit');
+    Route::put('/update/{id}', [PosController::class, 'update'])
+        ->name('update');
+    Route::delete('/edit/{id}', [PosController::class, 'edit'])
+        ->name('edit');
 
-    Route::get('/pos-search-product-details', [PosController::class, 'search_product_details'])
-        ->name('pos.search_product_details');
 
-    Route::get('/pos-product-delete', [PosController::class, 'product_delete'])
-        ->name('pos.product_delete');
+    Route::get('/pos/search-product-details', [PosController::class, 'search_product_details'])
+        ->name('search_product_details');
 
-    Route::get('/pos-get-total-amount-quantity', [PosController::class, 'get_total_amount_quantity'])
-        ->name('pos.get_total_amount_quantity');
+    Route::get('/pos/product-delete', [PosController::class, 'product_delete'])
+        ->name('product_delete');
 
-    Route::get('/pos-session-destroy', [PosController::class, 'pos_session_destroy'])
-        ->name('pos.session_destroy');
+    Route::get('/pos/get-total-amount-quantity', [PosController::class, 'get_total_amount_quantity'])
+        ->name('get_total_amount_quantity');
 
-    Route::get('/get-pos-product', [PosController::class, 'getPosProduct'])
-        ->name('pos.get_pos_product');
+    Route::get('/pos/session-destroy', [PosController::class, 'pos_session_destroy'])
+        ->name('session_destroy');
+
+    Route::get('/pos/get-products', [PosController::class, 'getPosProduct'])
+        ->name('get_products');
 
     Route::get('/warehouse/{id}', [PosController::class, 'getDataByWarehouse'])
-        ->name('pos.by_warehouse');
+        ->name('by_warehouse');
 
-    Route::get('/pos-print-invoice/{id}', [PosController::class, 'printInvoice'])
-        ->name('pos.printReciept');
+    Route::get('/pos/print-invoice/{id}', [PosController::class, 'printInvoice'])
+        ->name('printReciept');
 });

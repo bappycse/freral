@@ -18,13 +18,13 @@ use Illuminate\Support\Facades\Session;
 
 class PosController extends Controller
 {
-    // function __construct()
-    // {
-    //     $this->middleware('permission:pos-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
-    //     $this->middleware('permission:pos-create', ['only' => ['create', 'store']]);
-    //     $this->middleware('permission:pos-edit', ['only' => ['edit', 'update']]);
-    //     $this->middleware('permission:pos-delete', ['only' => ['destroy']]);
-    // }
+    function __construct()
+    {
+        $this->middleware('permission:pos-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:pos-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:pos-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:pos-delete', ['only' => ['destroy']]);
+    }
 
 
     public function index()
@@ -229,7 +229,7 @@ class PosController extends Controller
                 return redirect()->route('admin.sales.index')
                     ->with('success', 'Product Sale Successfully!!!');
             } else {
-                return redirect()->route('admin.sales.add')->with("error", "sku $sku_list Out of Stock recently!!!");
+                return redirect()->route('admin.pos.create')->with("error", "sku $sku_list Out of Stock recently!!!");
             }
         } else {
             $request->session()->forget('pos_product_list');
@@ -314,7 +314,7 @@ class PosController extends Controller
                 $data = $products_by_category->products;
             }
             // return $data;
-            $view = view('admin.pages.pos_sale.pos-sale-product', compact('data'))->render();
+            $view = view('admin.pages.pos.pos-sale-product', compact('data'))->render();
             return response()->json(['html' => $view]);
         }
     }

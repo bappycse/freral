@@ -10,7 +10,7 @@
                 <div class="pos">
                     <div id="pos">
                         <form action="{{ route('admin.pos.store') }}" enctype="multipart/form-data"
-                            data-toggle="validator" role="form" id="pos-sale-form" method="post" accept-charset="utf-8"
+                            data-toggle="validator" role="form" id="pos-sale-form" method="POST" accept-charset="utf-8"
                             onSubmit="return checkValue()">
                             @csrf
                             <div id="leftdiv">
@@ -1300,7 +1300,7 @@
         function productByChange(id, type) {
             // console.log(id);
             $.ajax({
-                    url: '{{ URL::route('admin.pos.get_pos_product') }}',
+                    url: '{{ URL::route('admin.pos.get_products') }}',
                     type: 'GET',
                     data: {
                         id: id,
