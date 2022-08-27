@@ -26,15 +26,6 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="input-group" style="z-index:1;">
-                                            {{-- <select class="form-control pos-input-tip" name="customer_id" id="customer_id">
-                                                <option value="">Select Customer
-                                                </option>
-                                                @foreach ($data['customers'] as $item)
-                                                    <option value="{{ $item->id }}">
-                                                        {{ ucfirst($item->name) }} - {{ $item->phone }}
-                                                    </option>
-                                                @endforeach
-                                            </select> --}}
                                             <span id="replace_customer_section"></span>
                                             <span id="customer_section">
                                                 <select name="customer_id" id="customer_id" onchange="getCustomer();"
@@ -92,22 +83,6 @@
                                     </div>
                                     <div class="no-print">
                                         <div class="form-group">
-                                            {{-- <select name="warehouse_id" id="warehouse_id" class="form-control pos-input-tip"
-                                                data-placeholder="Select Warehouse" required="required"
-                                                style="width: 100%;">
-                                                @php
-                                                    if (Auth::user()->warehouse_id) {
-                                                        $warehouse_id = Auth::user()->warehouse_id;
-                                                    } else {
-                                                        $warehouse_id = 1;
-                                                    }
-                                                @endphp
-                                                @foreach ($data['warehouses'] as $item)
-                                                    <option value="{{ $item->id }}"
-                                                        selected="{{ $item->id == $warehouse_id ? 'selected' : '' }}">
-                                                        {{ ucfirst($item->name) }}</option>
-                                                @endforeach
-                                            </select> --}}
                                             <select name="warehouse_id" id="warehouse_id" required="required"
                                                 class="form-control pos-input-tip">
                                                 @php
@@ -275,7 +250,7 @@
                                                                         value="{{ $sub_total }}">
                                                                 </td>
                                                                 <td style="width: 30px !important; text-align: center;">
-                                                                    <i class="fa fa-trash-o"
+                                                                    <i class="fa fa-times"
                                                                         style="opacity:0.5; filter:alpha(opacity=50);"
                                                                         onClick="removeRow({{ $product_id }})"></i>
                                                                 </td>
@@ -287,6 +262,7 @@
                                                             $qty = 0;
                                                             // $disc = 0;
                                                             $s_total = 0;
+                                                            $pos_quantity = 0;
                                                         @endphp
                                                     @endif
                                                 </tbody>
@@ -328,6 +304,9 @@
 
                                                         <input type="hidden" name="sub_total_amount"
                                                             id="sub_total_amount" value="{{ $s_total }}">
+
+                                                        <input type="hidden" id="cart_quantity"
+                                                            value="{{ $pos_quantity }}" name="cart_quantity">
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -395,7 +374,8 @@
                                                 </div>
                                                 <div class="col-xs-4" style="padding: 0;">
                                                     <button type="button" class="btn btn-success btn-block"
-                                                        id="payment" data-toggle="modal" data-target="#paymentModal" style="height:67px;" tabindex="-1">
+                                                        onclick="return checkValue()" id="payment" data-toggle="modal"
+                                                        data-target="#paymentModal" style="height:67px;" tabindex="-1">
                                                         <i class="fa fa-money" style="margin-right: 5px;"></i>Payment
                                                     </button>
                                                 </div>
@@ -519,7 +499,8 @@
                                                 <div id="product-content">
                                                     @foreach ($data['products'] as $item)
                                                         <button id="" type="button" value=""
-                                                            title="" class="btn-prni btn-default product pos-tip">
+                                                            onclick="addProduct({{ $item->id }})" title=""
+                                                            class="btn-prni btn-default product pos-tip">
                                                             <img src="{{ $item->productImage->image }}"
                                                                 alt="product-image" class="img-rounded">
                                                             <span>{{ $item->name }}</span>
@@ -665,7 +646,7 @@
                                         <div class="row">
                                             <div class="col-sm-5">
                                                 <div class="form-group">
-                                                    <label for="amount_1">Amount</label> 
+                                                    <label for="amount_1">Amount</label>
                                                     <input name="amount[]" type="text" id="amount_1"
                                                         class="pa form-control kb-pad1 amount ui-keyboard-input ui-widget-content ui-corner-all"
                                                         aria-haspopup="true" role="textbox">
@@ -688,8 +669,9 @@
                                         <div class="row">
                                             <div class="col-sm-11">
                                                 <div class="form-group gc_1" style="display: none;">
-                                                    <label for="gift_card_no_1">Gift Card No</label> 
-                                                    <input name="paying_gift_card_no[]" type="text" id="gift_card_no_1"
+                                                    <label for="gift_card_no_1">Gift Card No</label>
+                                                    <input name="paying_gift_card_no[]" type="text"
+                                                        id="gift_card_no_1"
                                                         class="pa form-control kb-pad gift_card_no ui-keyboard-input ui-widget-content ui-corner-all"
                                                         aria-haspopup="true" role="textbox">
 
@@ -778,7 +760,8 @@
                                             <td width="25%" class="text-right"><span id="item_count">0.00</span>
                                             </td>
                                             <td width="25%">Total Payable</td>
-                                            <td width="25%" class="text-right"><span id="twt">{{ $s_total }}</span>
+                                            <td width="25%" class="text-right"><span
+                                                    id="twt">{{ $s_total }}</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -808,8 +791,7 @@
                                     type="button" class="btn btn-lg btn-warning quick-cash"
                                     tabindex="-1">500</button><button type="button"
                                     class="btn btn-lg btn-warning quick-cash" tabindex="-1">1000</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash"
-                                    tabindex="-1">5000</button>
+                                    type="button" class="btn btn-lg btn-warning quick-cash" tabindex="-1">5000</button>
                                 <button type="button" class="btn btn-lg btn-danger" id="clear-cash-notes"
                                     tabindex="-1">Clear</button>
                             </div>
@@ -827,8 +809,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                            aria-hidden="true">
+                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span aria-hidden="true">
                             <i class="fa fa-2x">×</i></span>
                         <span class="sr-only">Close</span>
                     </button>
@@ -837,30 +818,10 @@
                 <div class="modal-body" id="pr_popover_content">
                     <div class="form-group">
                         <label for="icomment">Comment</label>
-                        <textarea name="comment" cols="40" rows="10" class="form-control" id="icomment"
-                            style="height:80px;"></textarea>
+                        <textarea name="comment" cols="40" rows="10" class="form-control" id="icomment" style="height:80px;"></textarea>
                     </div>
                     <div class="form-group">
-                        <label for="iordered">Ordered</label>
-                        <div class="select2-container form-control" id="s2id_iordered" style="width:100%;"><a
-                                href="javascript:void(0)" class="select2-choice" tabindex="-1"> <span
-                                    class="select2-chosen" id="select2-chosen-6">No</span><abbr
-                                    class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                    role="presentation"><b role="presentation"></b></span></a><label
-                                for="s2id_autogen6" class="select2-offscreen">Ordered</label><input
-                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                role="button" aria-labelledby="select2-chosen-6" id="s2id_autogen6">
-                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                <div class="select2-search"> <label for="s2id_autogen6_search"
-                                        class="select2-offscreen">Ordered</label> <input type="text"
-                                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                                        class="select2-input" role="combobox" aria-expanded="true"
-                                        aria-autocomplete="list" aria-owns="select2-results-6"
-                                        id="s2id_autogen6_search" placeholder=""> </div>
-                                <ul class="select2-results" role="listbox" id="select2-results-6"> </ul>
-                            </div>
-                        </div><select name="ordered" class="form-control" id="iordered"
-                            style="width: 100%; display: none;" tabindex="-1" title="Ordered">
+                        <label for="iordered">Ordered</label><select name="ordered" class="form-control" id="iordered">
                             <option value="0">No</option>
                             <option value="1">Yes</option>
                         </select>
@@ -888,27 +849,7 @@
                         <div class="form-group">
                             <label class="col-sm-4 control-label">Product Tax</label>
                             <div class="col-sm-8">
-                                <div class="select2-container form-control pos-input-tip" id="s2id_ptax"
-                                    style="width:100%;"><a href="javascript:void(0)"
-                                        class="select2-choice select2-default" tabindex="-1"> <span
-                                            class="select2-chosen" id="select2-chosen-7"></span><abbr
-                                            class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                            role="presentation"><b role="presentation"></b></span></a><label
-                                        for="s2id_autogen7" class="select2-offscreen"></label><input
-                                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                        role="button" aria-labelledby="select2-chosen-7" id="s2id_autogen7">
-                                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                                        <div class="select2-search"> <label for="s2id_autogen7_search"
-                                                class="select2-offscreen"></label> <input type="text"
-                                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                spellcheck="false" class="select2-input" role="combobox"
-                                                aria-expanded="true" aria-autocomplete="list"
-                                                aria-owns="select2-results-7" id="s2id_autogen7_search"
-                                                placeholder=""> </div>
-                                        <ul class="select2-results" role="listbox" id="select2-results-7"> </ul>
-                                    </div>
-                                </div><select name="ptax" id="ptax" class="form-control pos-input-tip"
-                                    style="width: 100%; display: none;" tabindex="-1" title="">
+                                <select name="ptax" id="ptax" class="form-control pos-input-tip">
                                     <option value="" selected="selected"></option>
                                     <option value="1">No Tax</option>
                                     <option value="2">VAT @10%</option>
@@ -1037,24 +978,7 @@
                     </div>
                     <div class="form-group">
                         <label for="gccustomer">Customer</label>
-                        <div class="select2-container form-control" id="s2id_gccustomer"><a href="javascript:void(0)"
-                                class="select2-choice" tabindex="-1"> <span class="select2-chosen"
-                                    id="select2-chosen-10">&nbsp;</span><abbr
-                                    class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                    role="presentation"><b role="presentation"></b></span></a><label
-                                for="s2id_autogen10" class="select2-offscreen">Customer</label><input
-                                class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                role="button" aria-labelledby="select2-chosen-10" id="s2id_autogen10">
-                            <div class="select2-drop select2-display-none select2-with-searchbox">
-                                <div class="select2-search"> <label for="s2id_autogen10_search"
-                                        class="select2-offscreen">Customer</label> <input type="text"
-                                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                                        class="select2-input" role="combobox" aria-expanded="true"
-                                        aria-autocomplete="list" aria-owns="select2-results-10"
-                                        id="s2id_autogen10_search" placeholder=""> </div>
-                                <ul class="select2-results" role="listbox" id="select2-results-10"> </ul>
-                            </div>
-                        </div><input type="text" name="gccustomer" value="" class="form-control"
+                        <input type="text" name="gccustomer" value="" class="form-control"
                             id="gccustomer" tabindex="-1" title="Customer" style="display: none;">
                     </div>
                     <div class="form-group">
@@ -1104,27 +1028,7 @@
                             <label for="mtax" class="col-sm-4 control-label">Product Tax *</label>
 
                             <div class="col-sm-8">
-                                <div class="select2-container form-control pos-input-tip" id="s2id_mtax"
-                                    style="width:100%;"><a href="javascript:void(0)"
-                                        class="select2-choice select2-default" tabindex="-1"> <span
-                                            class="select2-chosen" id="select2-chosen-8"></span><abbr
-                                            class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                            role="presentation"><b role="presentation"></b></span></a><label
-                                        for="s2id_autogen8" class="select2-offscreen">Product Tax *</label><input
-                                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                        role="button" aria-labelledby="select2-chosen-8" id="s2id_autogen8">
-                                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                                        <div class="select2-search"> <label for="s2id_autogen8_search"
-                                                class="select2-offscreen">Product Tax *</label> <input type="text"
-                                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                spellcheck="false" class="select2-input" role="combobox"
-                                                aria-expanded="true" aria-autocomplete="list"
-                                                aria-owns="select2-results-8" id="s2id_autogen8_search"
-                                                placeholder=""> </div>
-                                        <ul class="select2-results" role="listbox" id="select2-results-8"> </ul>
-                                    </div>
-                                </div><select name="mtax" id="mtax" class="form-control pos-input-tip"
-                                    style="width: 100%; display: none;" tabindex="-1" title="Product Tax *">
+                                <select name="mtax" id="mtax" class="form-control pos-input-tip">
                                     <option value="" selected="selected"></option>
                                     <option value="1">No Tax</option>
                                     <option value="2">VAT @10%</option>
@@ -1520,7 +1424,7 @@
                                         </td>
                                         <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
                                         <td style="width: 30px !important; text-align: center;">
-                                            <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                            <i class="fa fa-times" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                         </td>
                                     </tr>`);
                                     var ntitems = titems + 1;
@@ -1611,7 +1515,7 @@
                                     </td>
                                     <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
                                     <td style="width: 30px !important; text-align: center;">
-                                        <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                        <i class="fa fa-times" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                     </td>
                                 </tr>`);
                                 var ntitems = titems + 1;
@@ -1631,6 +1535,96 @@
 
             }
         });
+
+        function addProduct(productId) {
+            var product_id = productId;
+            var warehouse_id = $('#warehouse_id').val();
+            var customer_id = $('#customer_id').val();
+            var titems = parseInt($('#titem').val());
+            // console.log(titems);
+            if (warehouse_id && customer_id) {
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.pos.search_product_details') }}',
+                    data: {
+                        id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        customer_id: customer_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+                            $('#cart_quantity').val(1);
+                            var unit_price = response.price;
+                            var offer_price = response.offer_price;
+                            var quantity = response.quantity;
+                            // var tax_rate = response.tax_rate;
+
+                            var offer_start_date = Date.parse(response.offer_start_date);
+                            var offer_end_date = Date.parse(response.offer_end_date);
+
+                            if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                offer_end_date >= Date.now()) {
+                                var discount = unit_price - offer_price;
+                                var sale_price = offer_price;
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            } else {
+                                var sale_price = unit_price;
+                                var discount = 0;
+                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                var sub_total = sale_price;
+                            }
+                            // console.log(response.id);
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                            if (ckdup) {
+                                var oldQty = $('#quantity_' + response.product_id + '').val();
+                                oldQty++;
+                                var total_amount = sale_price * oldQty;
+                                // alert(total_amount);
+                                $('#subTotal_' + response.product_id + '').html(total_amount);
+                                $('#quantity_' + response.product_id + '').val(oldQty);
+                                sales_get_total_amount_quantity();
+                            } else {
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                    <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                        ${response.sku} - ${response.name}
+                                        <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                    </td>
+                                    <td class="text-center">
+                                        ${sale_price}
+                                        <input type="hidden" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
+                                        onKeyup="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})" onChange="maxMumQuentityCheck(${response.product_id},${response.warehouse_id})">
+                                    </td>
+                                    <td class="text-right" id="subTotal_${response.product_id}">${sub_total}</td>
+                                    <td style="width: 30px !important; text-align: center;">
+                                        <i class="fa fa-times" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                    </td>
+                                </tr>`);
+                                var ntitems = titems + 1;
+                                $('#titems').html(ntitems);
+                                $('#titem').val(ntitems);
+
+                                sales_get_total_amount_quantity();
+                            }
+
+                        }
+                        sales_get_total_amount_quantity();
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+            }
+        }
 
         function removeRow(id) {
             // console.log(id);
@@ -1687,7 +1681,7 @@
                                 </td>
                                 <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
                                 <td style="width: 30px !important; text-align: center;">
-                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
+                                    <i class="fa fa-times" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
                                 </td>
                             </tr>`);
 
@@ -1880,6 +1874,14 @@
             grandTotal();
             paidAmount();
 
+        }
+
+        function checkValue() {
+            var cart_quantity = $('#cart_quantity').val();
+            if (cart_quantity == 0) {
+                alert('Select Mimimum One Product!');
+                return false;
+            }
         }
 
         function shippingNull() {
