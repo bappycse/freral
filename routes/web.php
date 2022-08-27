@@ -8,9 +8,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckDataController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
-use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
-use App\Http\Controllers\CustomerPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
@@ -20,23 +18,15 @@ use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductUnitController;
-use App\Http\Controllers\ReturnController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
-use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
-use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TaxRateController;
-use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
-use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
-use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,57 +38,26 @@ Route::get('/', function () {
 
 // Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
-Route::get('/pos-sales', function () {
-    return view('admin.pages.pos.pos_sales');
-});
 
-Route::get('/pos-sale-details-view', function () {
-    return view('admin.pages.pos.pos_sale_view');
-});
+// Route::get('/customer-group', function () {
+//     return view('admin.pages.settings.customer_group.index');
+// });
 
-Route::get('/pos-sale-modal-view', function () {
-    return view('admin.pages.pos.sale_modal_view');
-});
+// Route::get('/price-group', function () {
+//     return view('admin.pages.settings.price_group.index');
+// });
 
-Route::get('/view-receipt', function () {
-    return view('admin.pages.pos.view_receipt');
-});
+// Route::get('/shop-settings', function () {
+//     return view('admin.pages.frontend.shop_settings.index');
+// });
 
-Route::get('/system-settings', function () {
-    return view('admin.pages.settings.system_settings.index');
-});
+// Route::get('/list-page', function () {
+//     return view('admin.pages.frontend.pages.list_page');
+// });
 
-Route::get('/pos-settings', function () {
-    return view('admin.pages.pos.pos_settings');
-});
-
-Route::get('/list-printers', function () {
-    return view('admin.pages.pos.list_printers');
-});
-
-Route::get('/add-printers', function () {
-    return view('admin.pages.pos.add_printers');
-});
-
-Route::get('/customer-group', function () {
-    return view('admin.pages.settings.customer_group.index');
-});
-
-Route::get('/price-group', function () {
-    return view('admin.pages.settings.price_group.index');
-});
-
-Route::get('/shop-settings', function () {
-    return view('admin.pages.frontend.shop_settings.index');
-});
-
-Route::get('/list-page', function () {
-    return view('admin.pages.frontend.pages.list_page');
-});
-
-Route::get('/add-page', function () {
-    return view('admin.pages.frontend.pages.add_page');
-});
+// Route::get('/add-page', function () {
+//     return view('admin.pages.frontend.pages.add_page');
+// });
 
 require __DIR__ . '/auth.php';
 
@@ -127,7 +86,7 @@ require __DIR__ . '/reports.php';
 require __DIR__ . '/sales.php';
 
 //Pose Sale
-require __DIR__ . '/posSale.php';
+require __DIR__ . '/pos.php';
 
 //Quotation
 require __DIR__ . '/quotation.php';

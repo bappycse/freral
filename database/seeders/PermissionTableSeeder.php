@@ -317,14 +317,14 @@ class PermissionTableSeeder extends Seeder
                     'social_events-delete'
                 ]
             ],
-            //poses 
+            //pos
             [
-                'group_name' => 'poses',
+                'group_name' => 'pos',
                 'permissions' => [
-                    'poses-list',
-                    'poses-create',
-                    'poses-edit',
-                    'poses-delete'
+                    'pos-list',
+                    'pos-create',
+                    'pos-edit',
+                    'pos-delete'
                 ]
             ],
             //notifications 

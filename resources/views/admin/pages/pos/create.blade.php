@@ -9,7 +9,7 @@
             <div class="c1">
                 <div class="pos">
                     <div id="pos">
-                        <form action="{{ route('admin.pos.sale.store') }}" enctype="multipart/form-data"
+                        <form action="{{ route('admin.pos.store') }}" enctype="multipart/form-data"
                             data-toggle="validator" role="form" id="pos-sale-form" method="post" accept-charset="utf-8"
                             onSubmit="return checkValue()">
                             @csrf
@@ -1631,7 +1631,7 @@
             var titems = parseInt(0);
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.pos.pos_product_delete') }}',
+                url: '{{ URL::route('admin.pos.product_delete') }}',
                 data: {
                     product_id: id,
                 },
@@ -1787,7 +1787,7 @@
         function sales_get_total_amount_quantity() {
             $.ajax({
                 type: "get",
-                url: '{{ URL::route('admin.pos.pos_get_total_amount_quantity') }}',
+                url: '{{ URL::route('admin.pos.get_total_amount_quantity') }}',
                 data: {},
                 success: function(result) {
                     // alert(result.sale_quantity);
