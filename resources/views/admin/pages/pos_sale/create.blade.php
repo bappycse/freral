@@ -395,7 +395,7 @@
                                                 </div>
                                                 <div class="col-xs-4" style="padding: 0;">
                                                     <button type="button" class="btn btn-success btn-block"
-                                                        id="payment" style="height:67px;" tabindex="-1">
+                                                        id="payment" data-toggle="modal" data-target="#paymentModal" style="height:67px;" tabindex="-1">
                                                         <i class="fa fa-money" style="margin-right: 5px;"></i>Payment
                                                     </button>
                                                 </div>
@@ -640,38 +640,8 @@
                         <div class="col-md-10 col-sm-9">
                             <div class="form-group">
                                 <label for="biller">Biller</label>
-                                <div class="select2-container form-control" id="s2id_posbiller"><a
-                                        href="javascript:void(0)" class="select2-choice" tabindex="-1"> <span
-                                            class="select2-chosen" id="select2-chosen-3">Rasel Mahmud- Azan</span><abbr
-                                            class="select2-search-choice-close"></abbr> <span class="select2-arrow"
-                                            role="presentation"><b role="presentation"></b></span></a><label
-                                        for="s2id_autogen3" class="select2-offscreen"></label><input
-                                        class="select2-focusser select2-offscreen" type="text" aria-haspopup="true"
-                                        role="button" aria-labelledby="select2-chosen-3" id="s2id_autogen3">
-                                    <div class="select2-drop select2-display-none select2-with-searchbox">
-                                        <div class="select2-search"> <label for="s2id_autogen3_search"
-                                                class="select2-offscreen"></label> <input type="text"
-                                                autocomplete="off" autocorrect="off" autocapitalize="off"
-                                                spellcheck="false" class="select2-input" role="combobox"
-                                                aria-expanded="true" aria-autocomplete="list"
-                                                aria-owns="select2-results-3" id="s2id_autogen3_search" placeholder="">
-                                        </div>
-                                        <ul class="select2-results" role="listbox" id="select2-results-3"> </ul>
-                                    </div>
-                                </div><select name="biller" class="form-control" id="posbiller" required="required"
-                                    tabindex="-1" title="" style="display: none;">
+                                <select name="biller" class="form-control" id="posbiller" required="required">
                                     <option value="24" selected="selected">Rasel Mahmud- Azan</option>
-                                    <option value="142">Rasel Mahmud- ES</option>
-                                    <option value="143">Nazmul Hasan- Azan</option>
-                                    <option value="144">Bristy - ES</option>
-                                    <option value="145">Nazmul Hasan- ES</option>
-                                    <option value="146">Jehad - ES</option>
-                                    <option value="149">Bristy- Azan</option>
-                                    <option value="333">Eshrafil ES</option>
-                                    <option value="577">Rubina- ES</option>
-                                    <option value="592">Kanta - ES</option>
-                                    <option value="739">Euraisa Supplies</option>
-                                    <option value="742">Zakir- ES</option>
                                 </select>
                             </div>
                             <div class="form-group">
@@ -682,7 +652,7 @@
                                             placeholder="Sale Note" maxlength="250" aria-haspopup="true" role="textbox"></textarea>
                                     </div>
                                     <div class="col-sm-6">
-                                        <textarea name="staffnote" cols="40" rows="10" id="staffnote"
+                                        <textarea name="staff_note" cols="40" rows="10" id="staffnote"
                                             class="form-control kb-text skip ui-keyboard-input ui-widget-content ui-corner-all" style="height: 100px;"
                                             placeholder="Staff Note" maxlength="250" aria-haspopup="true" role="textbox"></textarea>
                                     </div>
@@ -695,8 +665,8 @@
                                         <div class="row">
                                             <div class="col-sm-5">
                                                 <div class="form-group">
-                                                    <label for="amount_1">Amount</label> <input name="amount[]"
-                                                        type="text" id="amount_1"
+                                                    <label for="amount_1">Amount</label> 
+                                                    <input name="amount[]" type="text" id="amount_1"
                                                         class="pa form-control kb-pad1 amount ui-keyboard-input ui-widget-content ui-corner-all"
                                                         aria-haspopup="true" role="textbox">
                                                 </div>
@@ -704,35 +674,7 @@
                                             <div class="col-sm-5 col-sm-offset-1">
                                                 <div class="form-group">
                                                     <label for="paid_by_1">Paying by</label>
-                                                    <div class="select2-container form-control paid_by"
-                                                        id="s2id_paid_by_1"><a href="javascript:void(0)"
-                                                            class="select2-choice" tabindex="-1"> <span
-                                                                class="select2-chosen"
-                                                                id="select2-chosen-4">Cash</span><abbr
-                                                                class="select2-search-choice-close"></abbr> <span
-                                                                class="select2-arrow" role="presentation"><b
-                                                                    role="presentation"></b></span></a><label
-                                                            for="s2id_autogen4" class="select2-offscreen">Paying
-                                                            by</label><input class="select2-focusser select2-offscreen"
-                                                            type="text" aria-haspopup="true" role="button"
-                                                            aria-labelledby="select2-chosen-4" id="s2id_autogen4">
-                                                        <div
-                                                            class="select2-drop select2-display-none select2-with-searchbox">
-                                                            <div class="select2-search"> <label for="s2id_autogen4_search"
-                                                                    class="select2-offscreen">Paying by</label> <input
-                                                                    type="text" autocomplete="off" autocorrect="off"
-                                                                    autocapitalize="off" spellcheck="false"
-                                                                    class="select2-input" role="combobox"
-                                                                    aria-expanded="true" aria-autocomplete="list"
-                                                                    aria-owns="select2-results-4"
-                                                                    id="s2id_autogen4_search" placeholder=""> </div>
-                                                            <ul class="select2-results" role="listbox"
-                                                                id="select2-results-4"> </ul>
-                                                        </div>
-                                                    </div><select name="paid_by[]" id="paid_by_1"
-                                                        class="form-control paid_by" tabindex="-1" title="Paying by"
-                                                        style="display: none;">
-
+                                                    <select name="paid_by[]" id="paid_by_1" class="form-control paid_by">
                                                         <option value="cash">Cash</option>
                                                         <option value="gift_card">Gift Card</option>
                                                         <option value="CC">Credit Card</option>
@@ -746,8 +688,8 @@
                                         <div class="row">
                                             <div class="col-sm-11">
                                                 <div class="form-group gc_1" style="display: none;">
-                                                    <label for="gift_card_no_1">Gift Card No</label> <input
-                                                        name="paying_gift_card_no[]" type="text" id="gift_card_no_1"
+                                                    <label for="gift_card_no_1">Gift Card No</label> 
+                                                    <input name="paying_gift_card_no[]" type="text" id="gift_card_no_1"
                                                         class="pa form-control kb-pad gift_card_no ui-keyboard-input ui-widget-content ui-corner-all"
                                                         aria-haspopup="true" role="textbox">
 
@@ -774,39 +716,8 @@
                                                         </div>
                                                         <div class="col-md-3">
                                                             <div class="form-group">
-                                                                <div class="select2-container form-control pcc_type"
-                                                                    id="s2id_pcc_type_1"><a href="javascript:void(0)"
-                                                                        class="select2-choice" tabindex="-1"> <span
-                                                                            class="select2-chosen"
-                                                                            id="select2-chosen-5">Visa</span><abbr
-                                                                            class="select2-search-choice-close"></abbr>
-                                                                        <span class="select2-arrow" role="presentation"><b
-                                                                                role="presentation"></b></span></a><label
-                                                                        for="s2id_autogen5"
-                                                                        class="select2-offscreen"></label><input
-                                                                        class="select2-focusser select2-offscreen"
-                                                                        type="text" aria-haspopup="true"
-                                                                        role="button" aria-labelledby="select2-chosen-5"
-                                                                        id="s2id_autogen5">
-                                                                    <div
-                                                                        class="select2-drop select2-display-none select2-with-searchbox">
-                                                                        <div class="select2-search"> <label
-                                                                                for="s2id_autogen5_search"
-                                                                                class="select2-offscreen"></label> <input
-                                                                                type="text" autocomplete="off"
-                                                                                autocorrect="off" autocapitalize="off"
-                                                                                spellcheck="false" class="select2-input"
-                                                                                role="combobox" aria-expanded="true"
-                                                                                aria-autocomplete="list"
-                                                                                aria-owns="select2-results-5"
-                                                                                id="s2id_autogen5_search" placeholder="">
-                                                                        </div>
-                                                                        <ul class="select2-results" role="listbox"
-                                                                            id="select2-results-5"> </ul>
-                                                                    </div>
-                                                                </div><select name="cc_type[]" id="pcc_type_1"
-                                                                    class="form-control pcc_type" placeholder="Card Type"
-                                                                    tabindex="-1" title="" style="display: none;">
+                                                                <select name="cc_type[]" id="pcc_type_1"
+                                                                    class="form-control pcc_type" placeholder="Card Type">
                                                                     <option value="Visa">Visa</option>
                                                                     <option value="MasterCard">MasterCard</option>
                                                                     <option value="Amex">Amex</option>
@@ -845,7 +756,7 @@
                                                 </div>
                                                 <div class="form-group">
                                                     <label for="payment_note">Payment Note</label>
-                                                    <textarea name="payment_note[]" id="payment_note_1"
+                                                    <textarea name="note[]" id="payment_note_1"
                                                         class="pa form-control kb-text payment_note ui-keyboard-input ui-widget-content ui-corner-all"
                                                         aria-haspopup="true" role="textbox"></textarea>
                                                 </div>
@@ -867,7 +778,7 @@
                                             <td width="25%" class="text-right"><span id="item_count">0.00</span>
                                             </td>
                                             <td width="25%">Total Payable</td>
-                                            <td width="25%" class="text-right"><span id="twt">0.00</span>
+                                            <td width="25%" class="text-right"><span id="twt">{{ $s_total }}</span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -1789,6 +1700,9 @@
                         });
                         $("#total_sales_qty").html(total_qty);
                         $("#total_sales_price").html(total_sales_price);
+
+                        $("#item_count").html(total_qty);
+
                         sales_get_total_amount_quantity();
                     }
                 },
@@ -1891,7 +1805,10 @@
 
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
-                    
+
+                    $("#item_count").html(result.sale_quantity);
+                    $("#twt").html(result.sale_amount);
+
                     calculateTaxShippingDiscount();
                     grandTotal();
                     paidAmount();
@@ -1911,6 +1828,7 @@
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
             $("#gtotal").html(grand_total);
+            $("#twt").html(grand_total);
             // $("#gtotal").html(sub_total_amount);
             // console.log('shipping_charge ' + shipping_charge);
             // console.log('order_discount ' + order_discount);
