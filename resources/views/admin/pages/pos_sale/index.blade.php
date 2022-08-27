@@ -41,15 +41,15 @@
                                 class="icon fa fa-building-o tip" data-placement="left" title=""
                                 data-original-title="Warehouses"></i></a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
-                            <li><a href=""><i class="fa fa-building-o"></i> All
+                            <li><a href="{{ route('admin.pos.sale.index') }}"><i class="fa fa-building-o"></i> All
                                     Warehouses</a></li>
                             <li class="divider"></li>
-                            <li><a href=""><i
-                                        class="fa fa-building"></i>Eurasia Supplies</a></li>
-                            <li><a href=""><i class="fa fa-building"></i>Shop
-                                    Eurasia Supplies</a></li>
-                            <li><a href=""><i
-                                        class="fa fa-building"></i>Eurasia SKS Shop</a></li>
+                            @foreach ($warehouses as $item)
+                                <li><a href="{{ route('admin.pos.by_warehouse', $item->id) }}">
+                                        <i class="fa fa-building"></i>{{ ucfirst($item->name) }}</a>
+                                </li>
+                            @endforeach
+
                         </ul>
                     </li>
                 </ul>
@@ -64,7 +64,8 @@
 
                         <table id="example" class="table table-bordered table-hover table-striped dataTable">
                             <thead>
-                                <tr role="row">
+                                <tr>
+                                    <th>SL</th>
                                     <th>Date</th>
                                     <th> Reference No</th>
                                     <th> Biller</th>
@@ -77,8 +78,150 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="tbody">
+                            @php
+                                $grand_total = 0;
+                                $paid = 0;
+                                $balance = 0;
+                            @endphp
+                            <tbody>
+                                @foreach ($pos_orders as $item)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails"> @php
+                                            $date = \Carbon\Carbon::parse($item->order_date);
+                                        @endphp
+                                            {{ $date->format('Y-m-d') }}</td>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->reference_no }}</td>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">{{ ucfirst($item->name) }}</td>
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            @php
+                                                $grand_total += $item->grand_total;
+                                            @endphp
+                                            {{ $item->grand_total }}
+                                        </td>
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            @php
+                                                $paid += $item->paid;
+                                            @endphp
+                                            {{ $item->paid }}
+                                        </td>
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            @php
+                                                $balance += $item->due;
+                                            @endphp
+                                            {{ $item->due }}</td>
+                                        <td  onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-center">
+
+                                                @if ($item->payment_status == 2)
+                                                    <span
+                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                @elseif($item->payment_status == 0)
+                                                    <span
+                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                @elseif($item->payment_status == 1)
+                                                    <span
+                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
+                                                @endif
+
+                                            </div>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-center">
+                                                @if ($item->order_status == 0)
+                                                    <span class="label label-danger">{{ 'Canceled' }}</span>
+                                                @elseif ($item->order_status == 1)
+                                                    <span class="label label-info">{{ 'Pending' }}</span>
+                                                @elseif ($item->order_status == 2)
+                                                    <span class="label label-info">{{ 'Confirm' }}</span>
+                                                @elseif ($item->order_status == 3)
+                                                    <span class="label label-info">{{ 'Hold' }}</span>
+                                                @elseif ($item->order_status == 4)
+                                                    <span class="label label-info">{{ 'Shipped' }}</span>
+                                                @elseif ($item->order_status == 5)
+                                                    <span class="label label-success">{{ 'Delivered' }}</span>
+                                                @elseif ($item->order_status == 6)
+                                                    <span class="label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                @endif
+
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <div class="btn-group text-left"><button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li><a href="http://localhost/azanholesale/admin/pos/?duplicate=2277"
+                                                                class="duplicate_pos"><i class="fa fa-plus-square"></i>
+                                                                Duplicate Sale</a></li>
+                                                        <li><a href="{{ route('admin.pos.printReciept', $item->id) }}"><i
+                                                                    class="fa fa-file-text-o"></i> View Receipt</a></li>
+                                                        <li><a href="" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                                            data-target="#modalDetails"><i
+                                                                    class="fa fa-file-text-o"></i> Sale Details Modal</a>
+                                                        </li>
+                                                        <li><a href="http://localhost/azanholesale/admin/sales/view/2277"><i
+                                                                    class="fa fa-file-text-o"></i> Sale Details</a></li>
+                                                        <li><a href="http://localhost/azanholesale/admin/sales/payments/2277"
+                                                                data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-money"></i> View Payments</a></li>
+                                                        <li><a href="http://localhost/azanholesale/admin/pos/add_payment/2277"
+                                                                data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-money"></i> Add Payment</a></li>
+                                                        <li><a href="http://localhost/azanholesale/admin/sales/packaging/2277"
+                                                                data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-archive"></i> Packing List</a></li>
+                                                        <li><a href="http://localhost/azanholesale/admin/sales/add_delivery/2277"
+                                                                data-toggle="modal" data-target="#myModal"><i
+                                                                    class="fa fa-truck"></i> Add Delivery</a></li>
+                                                        <li><a href="http://localhost/azanholesale/admin/sales/edit/2277"
+                                                                class="sledit"><i class="fa fa-edit"></i> Edit Sale</a>
+                                                        </li>
+                                                        <li><a href="http://localhost/azanholesale/admin/#"
+                                                                class="email_receipt" data-id="2277"
+                                                                data-email-address=""><i class="fa fa-envelope"></i> Email
+                                                                Sale</a></li>
+                                                        <li><a
+                                                                href="http://localhost/azanholesale/admin/sales/return_sale/2277"><i
+                                                                    class="fa fa-angle-double-left"></i> Return Sale</a>
+                                                        </li>
+                                                        <li><a href="#" class="po" title="<b>Delete Sale</b>"
+                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/sales/delete/2277'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
+                                                                rel="popover"><i class="fa fa-trash-o"></i> Delete
+                                                                Sale</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Total</th>
+                                    <th rowspan="1" colspan="5">
+                                        <div class="text-right">
+                                            {{ number_format($grand_total, 2) }}
+                                        </div>
+                                    </th>
+                                    <th rowspan="1" colspan="1">
+                                        <div class="text-right">{{ number_format($paid, 2) }}</div>
+                                    </th>
+                                    <th rowspan="1" colspan="1">
+                                        <div class="text-right">{{ number_format($balance, 2) }}</div>
+                                    </th>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -88,7 +231,7 @@
 
     <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog" role="document">
             <div class="modal-content">
 
                 <span id="details_content"></span>
@@ -101,16 +244,11 @@
 
 @push('scripts')
     <script>
-        function getProductsByFilter() {
-            setTimeout(() => {
-                $('#filter-form').submit();
-            }, 2000);
-        }
-
-        function saleDetails(saletId) {
+        
+        function posSaleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
-                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                    url: '{{ URL::route('admin.pos.sale.show', 'saletId') }}',
                     type: 'GET',
                     data: {
                         id: saletId

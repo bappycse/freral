@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Product;
+use App\Models\ProductOrder;
 use App\Models\ProductPrice;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
@@ -17,14 +18,28 @@ class posSaleController extends Controller
 
     public function index()
     {
-        return view('admin.pages.pos_sale.index');
+        $warehouses = Warehouse::all();
+        $pos_orders =  ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'user', 'customer'])
+            ->where('pos', 1)
+            ->get();
+        return view('admin.pages.pos_sale.index', compact('pos_orders', 'warehouses'));
     }
-
+    public function getDataByWarehouse($warehouse_id)
+    {
+        $warehouses = Warehouse::all();
+        $pos_orders = ProductOrder::orderBy('id', 'DESC')
+            ->with(['order_items', 'user', 'customer'])
+            ->where('pos', 1)
+            ->where('warehouse_id', $warehouse_id)
+            ->get();
+        return view('admin.pages.pos_sale.index', compact('pos_orders', 'warehouses'));
+    }
     public function create()
     {
-        $data['taxes'] = TaxRate::where('status', 1)->orderBy('name','ASC')->get();
-        $data['customers'] = Customer::where('status', 1)->orderBy('name','ASC')->get();
-        $data['warehouses'] = Warehouse::where('status', 1)->orderBy('name','ASC')->get();
+        $data['taxes'] = TaxRate::where('status', 1)->orderBy('name', 'ASC')->get();
+        $data['customers'] = Customer::where('status', 1)->orderBy('name', 'ASC')->get();
+        $data['warehouses'] = Warehouse::where('status', 1)->orderBy('name', 'ASC')->get();
         $data['brands'] = Brand::where('status', 1)->latest()->get();
         $data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->get();
         $data['sub_catgories'] = Category::where('status', 1)->whereNotNull('parent_id')->latest()->get();
@@ -47,11 +62,33 @@ class posSaleController extends Controller
     }
 
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
-    }
+        $result = ProductOrder::with(['order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'user', 'area', 'district', 'warehouse', 'customer'])
+            ->where('pos', 1)
+            ->findOrFail($request->id);
 
+
+        // $sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
+        //     $q->with(['product' => function ($q) {
+        //         $q->with('brand');
+        //     }]);
+        // }])->where('order_id', $request->id)->get();
+
+        $view = view('admin.pages.pos_sale.show', compact('result'))->render();
+        return response()->json(['html' => $view]);
+    }
+    public function printInvoice(Request $request, $id)
+    {
+        $result = ProductOrder::with(['order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'user', 'area', 'district', 'warehouse', 'customer'])
+            ->where('pos', 1)
+            ->findOrFail($request->id);
+            return view('admin.pages.pos_sale.printInvoice', compact('result'));
+    }
 
     public function edit($id)
     {
