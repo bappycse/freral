@@ -866,6 +866,7 @@
 
         function removeRow(id) {
             // console.log(id);
+            var titems = parseInt(0);
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.update_sales_cart_product_delete') }}',
@@ -908,6 +909,9 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"><i>
                                 </th>
                             </tr>`);
+                            var ntitems = titems + 1;
+                            $('#titems').html(ntitems);
+                            $('#titem').val(ntitems);
                             // total_qty = total_qty + value.sale_quantity;
                             // total_sales_price = total_sales_price + value.price;
                         });

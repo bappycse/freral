@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Customer;
+use App\Models\CustomerAddress;
+use App\Models\CustomerPayment;
 use App\Models\Product;
+use App\Models\ProductOrder;
 use App\Models\ProductPrice;
 use App\Models\TaxRate;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 
 class posSaleController extends Controller
 {
@@ -22,9 +26,9 @@ class posSaleController extends Controller
 
     public function create()
     {
-        $data['taxes'] = TaxRate::where('status', 1)->orderBy('name','ASC')->get();
-        $data['customers'] = Customer::where('status', 1)->orderBy('name','ASC')->get();
-        $data['warehouses'] = Warehouse::where('status', 1)->orderBy('name','ASC')->get();
+        $data['taxes'] = TaxRate::where('status', 1)->orderBy('name', 'ASC')->get();
+        $data['customers'] = Customer::where('status', 1)->orderBy('name', 'ASC')->get();
+        $data['warehouses'] = Warehouse::where('status', 1)->get();
         $data['brands'] = Brand::where('status', 1)->latest()->get();
         $data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->get();
         $data['sub_catgories'] = Category::where('status', 1)->whereNotNull('parent_id')->latest()->get();
@@ -43,7 +47,173 @@ class posSaleController extends Controller
 
     public function store(Request $request)
     {
-        //
+        // return $request->all();
+        $total_qty = $request->quantity1;
+        $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
+        $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
+        $total = $request->sub_total_amount + $taxes_value + $shipping;
+        $order_discount = $request->order_discount ? $request->order_discount : 0;
+        // $tax_id = $request->taxes_id;
+        // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
+        $grand_total = $total - $order_discount;
+        // $taxes_value = ceil(($total * $tax) / 100);
+        // $grand_total_2 = ceil(($grand_total) / 100 + $grand_total) + $shipping;
+
+        $customer_id = $request->customer_id;
+        $customer = Customer::findOrFail($customer_id);
+        $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
+
+        if (Session::has('pos_product_list')) {
+            $products = Session::get('pos_product_list');
+            // return $products;
+            $product_items = [];
+            foreach ($products as $product) {
+
+                $product_item = [
+                    'product_id' => $product['product_id'],
+                    'warehouse_id' => intval($product['warehouse_id']),
+                    'customer_id' => $request->customer_id,
+                    'brand_id' => $product['brand_id'],
+                    'product_name' => $product['name'],
+                    'product_sku' => $product['sku'],
+                    'cost_price' => $product['cost_price'],
+                    'product_size_id' => $product['product_size_id'],
+                    'product_color_id' => $product['product_color_id'],
+                    'unit_price' => $product['price'],
+                    // 'unit_discount' => $product['price'] - $product['offer_price'],
+                    'price' => $product['sale_price'],
+                    'quantity' => $product['sale_quantity'],
+                    'sale_quantity' => $product['sale_quantity'],
+                    // 'total_discount' => $request->discounts,
+                    // 'tax_rate_id' => $request->tax_rate_id,
+                    // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
+                    'total_amount' => $product['sale_price'] * $product['sale_quantity'],
+                    'product_type' => $product['product_type'],
+                ];
+                array_push($product_items, $product_item);
+            }
+
+            // if ($request->hasfile('attachment')) {
+            //     $attachment = $request->file('attachment');
+            //     $folder = 'files';
+            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
+            // }
+
+            $product_order = [
+                'customer_id' => $request->customer_id,
+                'biller_id' => Auth::user()->id,
+                'warehouse_id' => $request->warehouse_id,
+
+                'division_id' => $customer_details ? $customer_details->division_id : NUll,
+                'district_id' => $customer_details ? $customer_details->district_id : NUll,
+                'area_id' => $customer_details ? $customer_details->area_id : NUll,
+
+                'billing_division_id' => $customer_details ? $customer_details->division_id : NUll,
+                'billing_district_id' => $customer_details ? $customer_details->district_id : NUll,
+                'billing_area_id' => $customer_details ? $customer_details->area_id : NUll,
+
+                'customer_type' => 'register',
+                'pos' => 1,
+
+                'name' => $customer->name,
+                'phone' => $customer->phone,
+                'email' => $customer->email,
+                'address' => $customer_details ? $customer_details->address : NUll,
+
+                'company' => 'ABCD',
+
+                'billing_name' => $customer_details ? $customer_details->name : NUll,
+                'billing_phone' => $customer_details ? $customer_details->phone : NUll,
+                'billing_email' => $customer_details ? $customer_details->email : NUll,
+                'billing_address' => $customer_details ? $customer_details->address : NUll,
+                'billing_company' => 'ABCD',
+
+                'tax_rate_id' => $request->taxes_id,
+                'taxes_value' => $request->taxes_value,
+
+                'reference_no' => $request->reference_no,
+                'total_qty' => $total_qty,
+
+                'total_amount' => $request->sub_total_amount,
+                'shipping_charge' => $shipping,
+                'sub_total' => $total,
+                'order_discount' => $order_discount,
+                'grand_total' => $grand_total,
+
+                'paid' => $grand_total ? $grand_total : 0,
+                'due' => $request->due ? $request->due : 0,
+
+                'order_status' => 5,
+                'payment_term' => 'Cash',
+                'payment_status' => 1,
+                // 'attachment' => $attachment,
+
+                'order_date' => date('Y-m-d'),
+                'sale_note' => null,
+                'staff_note' => null,
+
+                // 'product_items' => $product_items
+
+
+            ];
+
+            $checkQty = 1;
+            $sku_list = "";
+            foreach ($product_items as $item) {
+                $result = ProductPrice::where('product_id', $item['product_id'])
+                    ->where('warehouse_id', $item['warehouse_id'])->first();
+
+                if ($item['quantity'] > $result->quantity) {
+                    $checkQty = 0;
+                    $sku_list .= $item['product_sku'];
+                    $sku_list .= ",";
+                }
+            }
+
+            if ($checkQty == 1) {
+
+                $created_order = ProductOrder::create($product_order);
+                $created_order->order_items()->createMany($product_items);
+
+                $extrastr = $created_order->id;
+                if (strlen($created_order->id) < 6) {
+                    $extrastr = substr('000000', 0, floor(6 - strlen($created_order->id)));
+                }
+                $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
+
+                if ($request->paid > 0) {
+                    $customer_payment = [
+                        'customer_id' => $request->customer_id,
+                        'sales_id' => $created_order->id,
+                        'amount' => $request->paid,
+                        'paid_by' => $request->payment_term,
+                        'note' => "This payment for Order <strong> $ordId </strong>",
+                        'date' => now(),
+                        'status' => 1,
+                    ];
+                    CustomerPayment::create($customer_payment);
+                }
+
+                foreach ($product_items as $item) {
+                    // return  $item['product_id'];
+                    ProductPrice::where('product_id', $item['product_id'])
+                        ->where('warehouse_id', $item['warehouse_id'])
+                        ->decrement('quantity', $item['quantity']);
+                }
+
+                $request->session()->forget('pos_product_list');
+                $request->session()->forget('pos_warehouse_customer');
+                return redirect()->route('admin.sales.index')
+                    ->with('success', 'Product Sale Successfully!!!');
+            } else {
+                return redirect()->route('admin.sales.add')->with("error", "sku $sku_list Out of Stock recently!!!");
+            }
+        } else {
+            $request->session()->forget('pos_product_list');
+            $request->session()->forget('pos_warehouse_customer');
+
+            return redirect()->back()->with('error', 'Plese add minimum one items !!!');
+        }
     }
 
 
@@ -284,7 +454,7 @@ class posSaleController extends Controller
 
             return response()->json($product_details);
         } else {
-            // $request->session()->forget('order_warehouse_customer');
+            // $request->session()->forget('pos_warehouse_customer');
             // $request->session()->forget('pos_product_list');
 
             $msg = ['msg' => "Quantity not found!", 'data' => 0];
@@ -372,6 +542,4 @@ class posSaleController extends Controller
         $request->session()->forget('pos_product_list');
         return back()->with('info', 'Session Clear Successfully!');
     }
-
-
 }

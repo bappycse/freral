@@ -198,7 +198,7 @@
                 </li>
                 <li class="dropdown hidden-xs">
                     <a class="btn bdarkGreen tip" title="POS" data-placement="bottom"
-                        href="{{ route('admin.poses.index') }}">
+                        href="{{ route('admin.pos.sale.create') }}">
                         <i class="fa fa-th-large"></i> <span class="padding05">POS</span>
                     </a>
                 </li>

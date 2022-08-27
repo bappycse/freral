@@ -9,9 +9,10 @@
             <div class="c1">
                 <div class="pos">
                     <div id="pos">
-                        <form action="" data-toggle="validator" role="form" id="pos-sale-form" method="post"
-                            accept-charset="utf-8">
-                            <input type="hidden" name="token" value="">
+                        <form action="{{ route('admin.pos.sale.store') }}" enctype="multipart/form-data"
+                            data-toggle="validator" role="form" id="pos-sale-form" method="post" accept-charset="utf-8"
+                            onSubmit="return checkValue()">
+                            @csrf
                             <div id="leftdiv">
                                 <div id="printhead">
                                     <h4 style="text-transform:uppercase;">Azan Wholesale</h4>
@@ -109,6 +110,14 @@
                                             </select> --}}
                                             <select name="warehouse_id" id="warehouse_id" required="required"
                                                 class="form-control pos-input-tip">
+                                                @php
+                                                    if (Auth::user()->warehouse_id) {
+                                                        $authWarehouse_id = Auth::user()->warehouse_id;
+                                                    } else {
+                                                        $authWarehouse_id = intval(1);
+                                                    }
+                                                @endphp
+
                                                 @if (Session::has('pos_warehouse_customer'))
                                                     @foreach (Session::get('pos_warehouse_customer') as $key => $value)
                                                         @php
@@ -117,24 +126,18 @@
                                                         @endphp
                                                         @foreach ($data['warehouses'] as $item)
                                                             @if ($warehouse_id == $item->id)
-                                                                <option value="{{ $warehouse_id }}">
+                                                                <option value="{{ $warehouse_id }}"
+                                                                    {{ $item->id == $authWarehouse_id ? 'selected' : '' }}>
                                                                     {{ ucfirst($item->name) }}</option>
                                                             @endif
                                                         @endforeach
                                                     @endforeach
                                                 @else
-                                                    @php
-                                                        if (Auth::user()->warehouse_id) {
-                                                            $warehouse_id = Auth::user()->warehouse_id;
-                                                        } else {
-                                                            $warehouse_id = 1;
-                                                        }
-                                                    @endphp
                                                     <option value="">Select Warehouse
                                                     </option>
                                                     @foreach ($data['warehouses'] as $item)
                                                         <option value="{{ $item->id }}"
-                                                            selected="{{ $item->id == $warehouse_id ? 'selected' : '' }}">
+                                                            {{ $item->id == $authWarehouse_id ? 'selected' : '' }}>
                                                             {{ ucfirst($item->name) }}
                                                         </option>
                                                     @endforeach
@@ -143,9 +146,9 @@
                                         </div>
                                         <div class="form-group" id="ui">
                                             <div class="input-group">
-                                                <input type="text" name="add_item" value=""
-                                                    class="form-control pos-tip ui-autocomplete-input" id="add_item"
-                                                    placeholder="Scan/Search product by name/code" onclick="set_null();">
+                                                <input type="text" name="add_item" id="add_item" onclick="set_null();"
+                                                    class="form-control pos-tip ui-autocomplete-input"
+                                                    placeholder="Scan/Search product by name/code">
                                                 <div class="input-group-addon" style="padding: 2px 8px;">
                                                     <a href="#" id="addManually" tabindex="-1">
                                                         <i class="fa fa-plus-circle" id="addIcon"
@@ -176,18 +179,6 @@
                                                         </th>
                                                     </tr>
                                                 </thead>
-                                                <thead class="tableFloatingHeader" style="display: none; opacity: 0;">
-                                                    <tr>
-                                                        <th width="40%">Product</th>
-                                                        <th width="15%">Price</th>
-                                                        <th width="15%">Qty</th>
-                                                        <th width="20%">Subtotal</th>
-                                                        <th style="width: 5%; text-align: center;">
-                                                            <i class="fa fa-trash-o"
-                                                                style="opacity:0.5; filter:alpha(opacity=50);"></i>
-                                                        </th>
-                                                    </tr>
-                                                </thead>
                                                 <tbody class="ui-sortable">
                                                     @php
                                                         
@@ -196,6 +187,7 @@
                                                         $qty = 0;
                                                         // $disc = 0;
                                                         // $total_tax = 0;
+                                                        $totalItem = 0;
                                                         $s_total = 0;
                                                     @endphp
                                                     @if (Session::has('pos_product_list'))
@@ -259,7 +251,7 @@
                                                                     <input type="hidden" name="unit_price[]"
                                                                         value="{{ $product_price }}">
                                                                 </td> --}}
-                                                                <td>
+                                                                <td class="text-center">
                                                                     {{ $sale_price }}
                                                                     <input type="hidden"
                                                                         id="net_price_{{ $product_id }}"
@@ -318,11 +310,12 @@
                                                 <tr>
                                                     <td style="padding: 5px 10px;border-top: 1px solid #DDD;">Items</td>
                                                     <td class="text-right"
-                                                        style="padding: 5px 10px;font-size: 14px; font-weight:bold;border-top: 1px solid #DDD;">
-                                                        <span id="total_sales_qty">
-                                                            <strong id="total_sales_qty"> {{ $qty }} </strong>
-                                                        </span>
+                                                        style="padding: 5px 10px;font-size: 14px; border-top: 1px solid #DDD;">
+                                                        <span id="titems">{{ $totalItem }}</span>
+                                                        <input type="hidden" name="" id="titem"
+                                                            value="{{ $totalItem }}">
 
+                                                        (<strong id="total_sales_qty"> {{ $qty }} </strong>)
                                                         <input type="hidden" name="quantity1" id="sales_total_qty"
                                                             value="{{ $qty }}">
                                                     </td>
@@ -367,7 +360,7 @@
                                                     <td class="text-right"
                                                         style="padding:5px 10px 5px 10px; font-size: 14px;border-top: 1px solid #666; border-bottom: 1px solid #333; font-weight:bold; background:#333; color:#FFF;"
                                                         colspan="2">
-                                                        <span id="gtotal">0.00</span>
+                                                        <span id="gtotal">{{ $s_total }}</span>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -382,15 +375,16 @@
                                                         <button type="button" class="btn btn-warning btn-block btn-flat"
                                                             id="suspend" tabindex="-1">
                                                             Suspend </button>
-                                                        <a href="{{ route('admin.pos.session_destroy') }}" class="btn btn-danger btn-block btn-flat"
-                                                            id="reset" tabindex="-1">
+                                                        <a href="{{ route('admin.pos.session_destroy') }}"
+                                                            class="btn btn-danger btn-block btn-flat" id="reset"
+                                                            tabindex="-1">
                                                             Cancel </a>
                                                     </div>
 
                                                 </div>
                                                 <div class="col-xs-4" style="padding: 0;">
                                                     <div class="btn-group-vertical btn-block">
-                                                        <button type="button" class="btn btn-info btn-block"
+                                                        <button type="submit" class="btn btn-info btn-block"
                                                             id="print_order" tabindex="-1">
                                                             Order </button>
 
@@ -1369,16 +1363,16 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="order_discount_input">Order Discount</label> <input type="text"
-                            name="order_discount_input" value=""
+                        <label for="order_discount">Order Discount</label>
+                        <input type="text" name="order_discount" value="0" min="0"
                             class="form-control kb-pad ui-keyboard-input ui-widget-content ui-corner-all"
-                            id="order_discount_input" aria-haspopup="true" role="textbox">
+                            id="order_discount" onclick="orderDiscountNull()">
                     </div>
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="updateOrderDiscount" class="btn btn-primary"
-                        tabindex="-1">Update</button>
+                    <button type="button" id="updateOrderDiscount" onClick="calculateTaxShippingDiscount()"
+                        class="btn btn-primary" tabindex="-1">Update</button>
                 </div>
             </div>
         </div>
@@ -1395,15 +1389,16 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="shipping_input">Shipping</label> <input type="text" name="shipping_input"
-                            value="" class="form-control kb-pad ui-keyboard-input ui-widget-content ui-corner-all"
-                            id="shipping_input" aria-haspopup="true" role="textbox">
+                        <label for="shipping_input">Shipping</label>
+                        <input type="text" name="shipping_charge" value="0"
+                            class="form-control kb-pad ui-keyboard-input ui-widget-content ui-corner-all"
+                            id="shipping_charge" onclick="shippingNull()">
                     </div>
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="updateShipping" class="btn btn-primary"
-                        tabindex="-1">Update</button>
+                    <button type="button" id="updateShipping" onclick="calculateTaxShippingDiscount()"
+                        class="btn btn-primary" tabindex="-1">Update</button>
                 </div>
             </div>
         </div>
@@ -1420,12 +1415,11 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="tax_rate">Order Tax</label>
-                        <select name="tax_rate" id="tax_rate" class="form-control pos-input-tip"
-                            style="width: 100%;" title="Order Tax" onChange="calculateTaxShippingDiscount()">
-                            <option value="1">No Tax</option>
+                        <label for="taxes_id">Order Tax</label>
+                        <select name="taxes_id" id="taxes_id" class="form-control pos-input-tip">
+                            <option value="">No Tax</option>
                             @foreach ($data['taxes'] as $item)
-                                <option value="{{ $item->rate }}">{{ 'VAT @' . $item->rate . '%' }}</option>
+                                <option value="{{ $item->id }}">{{ $item->rate }}</option>
                             @endforeach
                         </select>
                         <input type="hidden" name="taxes_value" id="tax_value" value="">
@@ -1433,8 +1427,8 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="updateOrderTax" class="btn btn-primary"
-                        tabindex="-1">Update</button>
+                    <button type="button" id="updateOrderTax" onClick="calculateTaxShippingDiscount()"
+                        class="btn btn-primary" tabindex="-1">Update</button>
                 </div>
             </div>
         </div>
@@ -1549,7 +1543,7 @@
                     var product_id = ui.item.data;
                     var warehouse_id = $('#warehouse_id').val();
                     var customer_id = $('#customer_id').val();
-                    var titems = parseInt($('#add_item').val());
+                    var titems = parseInt($('#titem').val());
                     // console.log(titems);
                     // console.log(product_id);
                     $.ajax({
@@ -1605,8 +1599,9 @@
                                             ${response.sku} - ${response.name}
                                             <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                         </td>
-                                        <td>
-                                            <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                        <td class="text-center">
+                                            ${sale_price}
+                                            <input type="hidden" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
                                         </td>
                                         <td>
                                             <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1618,8 +1613,8 @@
                                         </td>
                                     </tr>`);
                                     var ntitems = titems + 1;
-                                    $('#add_item').html(ntitems);
-                                    $('#add_item').val(ntitems);
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
 
                                     sales_get_total_amount_quantity();
                                 }
@@ -1640,7 +1635,7 @@
                 var product_id = ui.item.data;
                 var warehouse_id = $('#warehouse_id').val();
                 var customer_id = $('#customer_id').val();
-                var titems = parseInt($('#add_item').val());
+                var titems = parseInt($('#titem').val());
                 // console.log(titems);
                 $.ajax({
                     type: "get",
@@ -1695,8 +1690,9 @@
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
                                     </td>
-                                    <td>
-                                        <input type="number" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                    <td class="text-center">
+                                        ${sale_price}
+                                        <input type="hidden" id="net_price_${response.product_id}" name="net_price" value="${sale_price}" class="form-control">
                                     </td>
                                     <td>
                                         <input type="number" name="quantity" id="quantity_${response.product_id}" value="1" min="0" max="${response.quantity}"  class="form-control"
@@ -1708,8 +1704,8 @@
                                     </td>
                                 </tr>`);
                                 var ntitems = titems + 1;
-                                $('#add_item').html(ntitems);
-                                $('#add_item').val(ntitems);
+                                $('#titems').html(ntitems);
+                                $('#titem').val(ntitems);
 
                                 sales_get_total_amount_quantity();
                             }
@@ -1726,7 +1722,8 @@
         });
 
         function removeRow(id) {
-            console.log(id);
+            // console.log(id);
+            var titems = parseInt(0);
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.pos.pos_product_delete') }}',
@@ -1769,8 +1766,9 @@
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
                                 <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
-                                <td>
-                                    <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+                                <td class="text-center">
+                                    ${sale_price}
+                                    <input type="hidden" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
                                 </td>
                                 <td>
                                     <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
@@ -1781,6 +1779,10 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
                                 </td>
                             </tr>`);
+
+                            var ntitems = titems + 1;
+                            $('#titems').html(ntitems);
+                            $('#titem').val(ntitems);
                             // alert(value.sale_price);
                             total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
                             total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
@@ -1941,24 +1943,32 @@
             } else {
                 tax_rate = parseInt(tax);
             }
-            // console.log(tax_rate);
+            // alert(tax_rate);
             var sale_amount = $("#sub_total_amount").val();
             // console.log(sale_amount);
             var total_tax = Math.ceil((sale_amount * tax_rate) / 100);
             $("#ttax2").html(total_tax);
             $("#tax_value").val(total_tax);
 
-            var shipping_charge = $("#shipping_charge").val();
+            var shipping_charge = parseInt($("#shipping_charge").val());
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
 
-            var order_discount = $("#order_discount").val();
+            var order_discount = parseInt($("#order_discount").val());
             // console.log(order_discount);
             $("#tds").html(order_discount);
 
             grandTotal();
             paidAmount();
 
+        }
+
+        function shippingNull() {
+            document.getElementById("shipping_charge").value = "";
+        }
+
+        function orderDiscountNull() {
+            document.getElementById("order_discount").value = "";
         }
 
         function set_null() {

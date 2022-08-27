@@ -211,6 +211,7 @@
                                                         $qty = 0;
                                                         // $disc = 0;
                                                         // $total_tax = 0;
+                                                        $totalItem = 0;
                                                         $s_total = 0;
                                                     @endphp
                                                     @if (Session::has('cart_product_list'))
@@ -911,7 +912,8 @@
         });
 
         function removeRow(id) {
-            console.log(id);
+            // console.log(id);
+            var titems = parseInt(0);
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.sales_cart_product_delete') }}',
@@ -967,6 +969,9 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
                                 </td>
                             </tr>`);
+                            var ntitems = titems + 1;
+                            $('#titems').html(ntitems);
+                            $('#titem').val(ntitems);
                             // alert(value.sale_price);
                             total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
                             total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
