@@ -1129,7 +1129,7 @@
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
 
-
+                    calculateTaxShippingDiscount();
                     grandTotal();
                     paidAmount();
 
