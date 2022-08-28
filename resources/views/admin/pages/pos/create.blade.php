@@ -9,8 +9,8 @@
             <div class="c1">
                 <div class="pos">
                     <div id="pos">
-                        <form action="{{ route('admin.pos.store') }}" enctype="multipart/form-data"
-                            data-toggle="validator" role="form" id="pos-sale-form" method="POST" accept-charset="utf-8"
+                        <form action="{{ route('admin.pos.store') }}" enctype="multipart/form-data" data-toggle="validator"
+                            role="form" id="pos-sale-form" method="POST" accept-charset="utf-8"
                             onSubmit="return checkValue()">
                             @csrf
                             <div id="leftdiv">
@@ -167,7 +167,7 @@
                                                     @endphp
                                                     @if (Session::has('pos_product_list'))
                                                         @php
-                                                            $pos_quantity = 1;
+                                                            $cart_quantity = 1;
                                                             $s_total = 0;
                                                             $totalItem = 0;
                                                         @endphp
@@ -262,7 +262,7 @@
                                                             $qty = 0;
                                                             // $disc = 0;
                                                             $s_total = 0;
-                                                            $pos_quantity = 0;
+                                                            $cart_quantity = 0;
                                                         @endphp
                                                     @endif
                                                 </tbody>
@@ -306,7 +306,7 @@
                                                             id="sub_total_amount" value="{{ $s_total }}">
 
                                                         <input type="hidden" id="cart_quantity"
-                                                            value="{{ $pos_quantity }}" name="cart_quantity">
+                                                            value="{{ $cart_quantity }}" name="cart_quantity">
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -341,6 +341,10 @@
                                                         colspan="2">
                                                         <span id="gtotal">{{ $s_total }}</span>
                                                     </td>
+                                                    <input type="hidden" name="g_total" id="g_total"
+                                                        value="{{ $s_total }}">
+                                                    <input type="hidden" name="total_payment" id="total_payment"
+                                                        value="0">
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -386,107 +390,174 @@
                                             <div id="icon"></div>
                                         </div>
                                         <span id="hidesuspend"></span>
-                                        <input type="hidden" name="pos_note" value="" id="pos_note">
-                                        <input type="hidden" name="staff_note" value="" id="staff_note">
 
-                                        <div id="payment-con">
-                                            <input type="hidden" name="amount[]" id="amount_val_1" value="">
-                                            <input type="hidden" name="balance_amount[]" id="balance_amount_1"
-                                                value="">
-                                            <input type="hidden" name="paid_by[]" id="paid_by_val_1" value="cash">
-                                            <input type="hidden" name="cc_no[]" id="cc_no_val_1" value="">
-                                            <input type="hidden" name="paying_gift_card_no[]"
-                                                id="paying_gift_card_no_val_1" value="">
-                                            <input type="hidden" name="cc_holder[]" id="cc_holder_val_1"
-                                                value="">
-                                            <input type="hidden" name="cheque_no[]" id="cheque_no_val_1"
-                                                value="">
-                                            <input type="hidden" name="cc_month[]" id="cc_month_val_1" value="">
-                                            <input type="hidden" name="cc_year[]" id="cc_year_val_1" value="">
-                                            <input type="hidden" name="cc_type[]" id="cc_type_val_1" value="">
-                                            <input type="hidden" name="cc_cvv2[]" id="cc_cvv2_val_1" value="">
-                                            <input type="hidden" name="payment_note[]" id="payment_note_val_1"
-                                                value="">
-                                            <input type="hidden" name="amount[]" id="amount_val_2" value="">
-                                            <input type="hidden" name="balance_amount[]" id="balance_amount_2"
-                                                value="">
-                                            <input type="hidden" name="paid_by[]" id="paid_by_val_2" value="cash">
-                                            <input type="hidden" name="cc_no[]" id="cc_no_val_2" value="">
-                                            <input type="hidden" name="paying_gift_card_no[]"
-                                                id="paying_gift_card_no_val_2" value="">
-                                            <input type="hidden" name="cc_holder[]" id="cc_holder_val_2"
-                                                value="">
-                                            <input type="hidden" name="cheque_no[]" id="cheque_no_val_2"
-                                                value="">
-                                            <input type="hidden" name="cc_month[]" id="cc_month_val_2" value="">
-                                            <input type="hidden" name="cc_year[]" id="cc_year_val_2" value="">
-                                            <input type="hidden" name="cc_type[]" id="cc_type_val_2" value="">
-                                            <input type="hidden" name="cc_cvv2[]" id="cc_cvv2_val_2" value="">
-                                            <input type="hidden" name="payment_note[]" id="payment_note_val_2"
-                                                value="">
-                                            <input type="hidden" name="amount[]" id="amount_val_3" value="">
-                                            <input type="hidden" name="balance_amount[]" id="balance_amount_3"
-                                                value="">
-                                            <input type="hidden" name="paid_by[]" id="paid_by_val_3" value="cash">
-                                            <input type="hidden" name="cc_no[]" id="cc_no_val_3" value="">
-                                            <input type="hidden" name="paying_gift_card_no[]"
-                                                id="paying_gift_card_no_val_3" value="">
-                                            <input type="hidden" name="cc_holder[]" id="cc_holder_val_3"
-                                                value="">
-                                            <input type="hidden" name="cheque_no[]" id="cheque_no_val_3"
-                                                value="">
-                                            <input type="hidden" name="cc_month[]" id="cc_month_val_3" value="">
-                                            <input type="hidden" name="cc_year[]" id="cc_year_val_3" value="">
-                                            <input type="hidden" name="cc_type[]" id="cc_type_val_3" value="">
-                                            <input type="hidden" name="cc_cvv2[]" id="cc_cvv2_val_3" value="">
-                                            <input type="hidden" name="payment_note[]" id="payment_note_val_3"
-                                                value="">
-                                            <input type="hidden" name="amount[]" id="amount_val_4" value="">
-                                            <input type="hidden" name="balance_amount[]" id="balance_amount_4"
-                                                value="">
-                                            <input type="hidden" name="paid_by[]" id="paid_by_val_4" value="cash">
-                                            <input type="hidden" name="cc_no[]" id="cc_no_val_4" value="">
-                                            <input type="hidden" name="paying_gift_card_no[]"
-                                                id="paying_gift_card_no_val_4" value="">
-                                            <input type="hidden" name="cc_holder[]" id="cc_holder_val_4"
-                                                value="">
-                                            <input type="hidden" name="cheque_no[]" id="cheque_no_val_4"
-                                                value="">
-                                            <input type="hidden" name="cc_month[]" id="cc_month_val_4" value="">
-                                            <input type="hidden" name="cc_year[]" id="cc_year_val_4" value="">
-                                            <input type="hidden" name="cc_type[]" id="cc_type_val_4" value="">
-                                            <input type="hidden" name="cc_cvv2[]" id="cc_cvv2_val_4" value="">
-                                            <input type="hidden" name="payment_note[]" id="payment_note_val_4"
-                                                value="">
-                                            <input type="hidden" name="amount[]" id="amount_val_5" value="">
-                                            <input type="hidden" name="balance_amount[]" id="balance_amount_5"
-                                                value="">
-                                            <input type="hidden" name="paid_by[]" id="paid_by_val_5" value="cash">
-                                            <input type="hidden" name="cc_no[]" id="cc_no_val_5" value="">
-                                            <input type="hidden" name="paying_gift_card_no[]"
-                                                id="paying_gift_card_no_val_5" value="">
-                                            <input type="hidden" name="cc_holder[]" id="cc_holder_val_5"
-                                                value="">
-                                            <input type="hidden" name="cheque_no[]" id="cheque_no_val_5"
-                                                value="">
-                                            <input type="hidden" name="cc_month[]" id="cc_month_val_5" value="">
-                                            <input type="hidden" name="cc_year[]" id="cc_year_val_5" value="">
-                                            <input type="hidden" name="cc_type[]" id="cc_type_val_5" value="">
-                                            <input type="hidden" name="cc_cvv2[]" id="cc_cvv2_val_5" value="">
-                                            <input type="hidden" name="payment_note[]" id="payment_note_val_5"
-                                                value="">
-                                        </div>
-                                        <input name="order_tax" type="hidden" value="1" id="postax2">
-                                        <input name="discount" type="hidden" value="" id="posdiscount">
-                                        <input name="shipping" type="hidden" value="0" id="posshipping">
-                                        <input type="hidden" name="rpaidby" id="rpaidby" value="cash"
-                                            style="display: none;">
-                                        <input type="hidden" name="total_items" id="total_items" value="0"
-                                            style="display: none;">
-                                        <input type="submit" id="submit_sale" value="Submit Sale"
-                                            style="display: none;">
                                     </div>
                                 </div>
+
+                            </div>
+                            <div class="modal fade in" id="paymentModal" tabindex="-1" role="dialog"
+                                aria-labelledby="payModalLabel" aria-hidden="true">
+                                <span id="paymentModalContent">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    tabindex="-1"><span aria-hidden="true"><i
+                                                            class="fa fa-2x">×</i></span><span
+                                                        class="sr-only">Close</span></button>
+                                                <h4 class="modal-title" id="payModalLabel">Finalize Sale</h4>
+                                            </div>
+                                            <div class="modal-body" id="payment_content">
+                                                <div class="row">
+                                                    <div class="col-md-10 col-sm-9">
+                                                        <div class="form-group">
+                                                            <label for="biller">Biller</label>
+                                                            <select name="biller" class="form-control" id="posbiller"
+                                                                required="required">
+                                                                @foreach ($data['users'] as $user)
+                                                                    <option value="{{ $user->id }}"
+                                                                        {{ Auth::user()->id == $user->id ? 'selected' : '' }}>
+                                                                        {{ $user->name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <div class="row">
+                                                                <div class="col-sm-6">
+                                                                    <textarea name="sale_note" id="sale_note" class="form-control" style="height: 100px;" placeholder="Sale Note"
+                                                                        maxlength="250"></textarea>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <textarea name="staff_note" id="staff_note" class="form-control" style="height: 100px;" placeholder="Staff Note"
+                                                                        maxlength="250"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="clearfir"></div>
+                                                        <div id="payments">
+                                                            <div class="well well-sm well_1">
+                                                                <div class="payment">
+                                                                    <input type="hidden" id="increment_1"
+                                                                        name="increment" value="1">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-5">
+                                                                            <div class="form-group">
+                                                                                <label for="amount_1">Amount *</label>
+                                                                                <input name="amount[]" type="number"
+                                                                                    id="amount_1" value=""
+                                                                                    onkeyup="paymentCalculation(1)"
+                                                                                    class="pa form-control" required>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-sm-5 col-sm-offset-1">
+                                                                            <div class="form-group">
+                                                                                <label for="paid_by_1">Paying by</label>
+                                                                                <select name="paid_by[]" id="paid_by_1"
+                                                                                    class="form-control paid_by"
+                                                                                    onchange="payingBy(1)">
+                                                                                    <option value="Cash">Cash</option>
+                                                                                    <option value="Bkash">Bkash</option>
+                                                                                    <option value="Nagad">Nagad</option>
+                                                                                    <option value="Rocket">Rocket</option>
+                                                                                    <option value="Gift Card">Gift Card
+                                                                                    </option>
+                                                                                    <option value="Credit Card">Credit Card
+                                                                                    </option>
+                                                                                    <option value="Cheque">Cheque</option>
+                                                                                    <option value="Other">Other</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-sm-11">
+                                                                            <span id="changable-field_1"></span>
+                                                                            <div class="form-group">
+                                                                                <label for="payment_note">Payment
+                                                                                    Note</label>
+                                                                                <textarea name="note[]" id="payment_note_1"
+                                                                                    class="pa form-control kb-text payment_note ui-keyboard-input ui-widget-content ui-corner-all"
+                                                                                    aria-haspopup="true" role="textbox"></textarea>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="multi-payment"></div>
+                                                        <button type="button" class="btn btn-primary col-md-12 addButton"
+                                                            onclick="addMorePayment()"><i class="fa fa-plus"></i> Add More
+                                                            Payments</button>
+                                                        <div style="clear:both; height:15px;"></div>
+                                                        <div class="font16">
+                                                            <table
+                                                                class="table table-bordered table-condensed table-striped"
+                                                                style="margin-bottom: 0;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td width="25%">Total Items</td>
+                                                                        <td width="25%" class="text-right">
+                                                                            <span
+                                                                                id="item_count">{{ $qty }}</span>
+                                                                        </td>
+                                                                        <td width="25%">Total Payable</td>
+                                                                        <td width="25%" class="text-right">
+                                                                            <span
+                                                                                id="twt">{{ $s_total }}</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Total Paying</td>
+                                                                        <td class="text-right">
+                                                                            <span id="total_paying">0.00</span>
+                                                                        </td>
+                                                                        <td>Balance</td>
+                                                                        <td class="text-right">
+                                                                            <span id="balance">0.00</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <div class="clearfix"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-3 text-center">
+                                                        <span style="font-size: 1.2em; font-weight: bold;">Quick
+                                                            Cash</span>
+
+                                                        <div class="btn-group btn-group-vertical">
+                                                            <button type="button" class="btn btn-lg btn-info quick-cash"
+                                                                id="quick-payable" tabindex="-1">0.00
+                                                            </button>
+                                                            <button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">10</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">20</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">50</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">100</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">500</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">1000</button><button type="button"
+                                                                class="btn btn-lg btn-warning quick-cash"
+                                                                tabindex="-1">5000</button>
+                                                            <button type="button" class="btn btn-lg btn-danger"
+                                                                id="clear-cash-notes" tabindex="-1">Clear</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button class="btn btn-block btn-lg btn-primary" id="submit-sale"
+                                                    tabindex="-1">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
 
                             </div>
                         </form>
@@ -606,204 +677,8 @@
             </div>
         </div>
     </div>
-    <div class="modal fade in" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="payModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                            aria-hidden="true"><i class="fa fa-2x">×</i></span><span
-                            class="sr-only">Close</span></button>
-                    <h4 class="modal-title" id="payModalLabel">Finalize Sale</h4>
-                </div>
-                <div class="modal-body" id="payment_content">
-                    <div class="row">
-                        <div class="col-md-10 col-sm-9">
-                            <div class="form-group">
-                                <label for="biller">Biller</label>
-                                <select name="biller" class="form-control" id="posbiller" required="required">
-                                    <option value="24" selected="selected">Rasel Mahmud- Azan</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-sm-6">
-                                        <textarea name="sale_note" cols="40" rows="10" id="sale_note"
-                                            class="form-control kb-text skip ui-keyboard-input ui-widget-content ui-corner-all" style="height: 100px;"
-                                            placeholder="Sale Note" maxlength="250" aria-haspopup="true" role="textbox"></textarea>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <textarea name="staff_note" cols="40" rows="10" id="staffnote"
-                                            class="form-control kb-text skip ui-keyboard-input ui-widget-content ui-corner-all" style="height: 100px;"
-                                            placeholder="Staff Note" maxlength="250" aria-haspopup="true" role="textbox"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="clearfir"></div>
-                            <div id="payments">
-                                <div class="well well-sm well_1">
-                                    <div class="payment">
-                                        <div class="row">
-                                            <div class="col-sm-5">
-                                                <div class="form-group">
-                                                    <label for="amount_1">Amount</label>
-                                                    <input name="amount[]" type="text" id="amount_1"
-                                                        class="pa form-control kb-pad1 amount ui-keyboard-input ui-widget-content ui-corner-all"
-                                                        aria-haspopup="true" role="textbox">
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-5 col-sm-offset-1">
-                                                <div class="form-group">
-                                                    <label for="paid_by_1">Paying by</label>
-                                                    <select name="paid_by[]" id="paid_by_1" class="form-control paid_by">
-                                                        <option value="cash">Cash</option>
-                                                        <option value="gift_card">Gift Card</option>
-                                                        <option value="CC">Credit Card</option>
-                                                        <option value="Cheque">Cheque</option>
-                                                        <option value="other">Other</option>
-                                                        <option value="deposit">Deposit</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-11">
-                                                <div class="form-group gc_1" style="display: none;">
-                                                    <label for="gift_card_no_1">Gift Card No</label>
-                                                    <input name="paying_gift_card_no[]" type="text"
-                                                        id="gift_card_no_1"
-                                                        class="pa form-control kb-pad gift_card_no ui-keyboard-input ui-widget-content ui-corner-all"
-                                                        aria-haspopup="true" role="textbox">
 
-                                                    <div id="gc_details_1"></div>
-                                                </div>
-                                                <div class="pcc_1" style="display:none;">
-                                                    <div class="form-group">
-                                                        <input type="text" id="swipe_1" class="form-control swipe"
-                                                            placeholder="Swipe">
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-md-6">
-                                                            <div class="form-group">
-                                                                <input name="cc_no[]" type="text" id="pcc_no_1"
-                                                                    class="form-control" placeholder="Credit Card No">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-6">
-                                                            <div class="form-group">
 
-                                                                <input name="cc_holer[]" type="text" id="pcc_holder_1"
-                                                                    class="form-control" placeholder="Holder Name">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group">
-                                                                <select name="cc_type[]" id="pcc_type_1"
-                                                                    class="form-control pcc_type" placeholder="Card Type">
-                                                                    <option value="Visa">Visa</option>
-                                                                    <option value="MasterCard">MasterCard</option>
-                                                                    <option value="Amex">Amex</option>
-                                                                    <option value="Discover">Discover</option>
-                                                                </select>
-                                                                <!-- <input type="text" id="pcc_type_1" class="form-control" placeholder="Card Type" />-->
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group">
-                                                                <input name="cc_month[]" type="text" id="pcc_month_1"
-                                                                    class="form-control" placeholder="Month">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group">
-
-                                                                <input name="cc_year" type="text" id="pcc_year_1"
-                                                                    class="form-control" placeholder="Year">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <div class="form-group">
-
-                                                                <input name="cc_cvv2" type="text" id="pcc_cvv2_1"
-                                                                    class="form-control" placeholder="Security Code">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="pcheque_1" style="display:none;">
-                                                    <div class="form-group"><label for="cheque_no_1">Cheque No</label>
-                                                        <input name="cheque_no[]" type="text" id="cheque_no_1"
-                                                            class="form-control cheque_no">
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="payment_note">Payment Note</label>
-                                                    <textarea name="note[]" id="payment_note_1"
-                                                        class="pa form-control kb-text payment_note ui-keyboard-input ui-widget-content ui-corner-all"
-                                                        aria-haspopup="true" role="textbox"></textarea>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div id="multi-payment"></div>
-                            <button type="button" class="btn btn-primary col-md-12 addButton" tabindex="-1"><i
-                                    class="fa fa-plus"></i> Add More Payments</button>
-                            <div style="clear:both; height:15px;"></div>
-                            <div class="font16">
-                                <table class="table table-bordered table-condensed table-striped"
-                                    style="margin-bottom: 0;">
-                                    <tbody>
-                                        <tr>
-                                            <td width="25%">Total Items</td>
-                                            <td width="25%" class="text-right"><span id="item_count">0.00</span>
-                                            </td>
-                                            <td width="25%">Total Payable</td>
-                                            <td width="25%" class="text-right"><span
-                                                    id="twt">{{ $s_total }}</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>Total Paying</td>
-                                            <td class="text-right"><span id="total_paying">0.00</span></td>
-                                            <td>Balance</td>
-                                            <td class="text-right"><span id="balance">0.00</span></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <div class="clearfix"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-2 col-sm-3 text-center">
-                            <span style="font-size: 1.2em; font-weight: bold;">Quick Cash</span>
-
-                            <div class="btn-group btn-group-vertical">
-                                <button type="button" class="btn btn-lg btn-info quick-cash" id="quick-payable"
-                                    tabindex="-1">0.00
-                                </button>
-                                <button type="button" class="btn btn-lg btn-warning quick-cash"
-                                    tabindex="-1">10</button><button type="button"
-                                    class="btn btn-lg btn-warning quick-cash" tabindex="-1">20</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash"
-                                    tabindex="-1">50</button><button type="button"
-                                    class="btn btn-lg btn-warning quick-cash" tabindex="-1">100</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash"
-                                    tabindex="-1">500</button><button type="button"
-                                    class="btn btn-lg btn-warning quick-cash" tabindex="-1">1000</button><button
-                                    type="button" class="btn btn-lg btn-warning quick-cash" tabindex="-1">5000</button>
-                                <button type="button" class="btn btn-lg btn-danger" id="clear-cash-notes"
-                                    tabindex="-1">Clear</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-block btn-lg btn-primary" id="submit-sale" tabindex="-1">Submit</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="modal" id="cmModal" tabindex="-1" role="dialog" aria-labelledby="cmModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
@@ -945,8 +820,8 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                        tabindex="-1"><i class="fa fa-2x">×</i></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" tabindex="-1"><i
+                            class="fa fa-2x">×</i></button>
                     <h4 class="modal-title" id="myModalLabel">Sell Gift Card</h4>
                 </div>
                 <div class="modal-body">
@@ -959,8 +834,7 @@
                     <div class="form-group">
                         <label for="gccard_no">Card No</label> *
                         <div class="input-group">
-                            <input type="text" name="gccard_no" value="" class="form-control"
-                                id="gccard_no">
+                            <input type="text" name="gccard_no" value="" class="form-control" id="gccard_no">
                             <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
                                 <a href="#" id="genNo" tabindex="-1"><i class="fa fa-cogs"></i></a>
                             </div>
@@ -978,8 +852,8 @@
                     </div>
                     <div class="form-group">
                         <label for="gccustomer">Customer</label>
-                        <input type="text" name="gccustomer" value="" class="form-control"
-                            id="gccustomer" tabindex="-1" title="Customer" style="display: none;">
+                        <input type="text" name="gccustomer" value="" class="form-control" id="gccustomer"
+                            tabindex="-1" title="Customer" style="display: none;">
                     </div>
                     <div class="form-group">
                         <label for="gcexpiry">Expiry Date</label> <input type="text" name="gcexpiry"
@@ -1078,8 +952,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" id="addItemManually"
-                        tabindex="-1">Submit</button>
+                    <button type="button" class="btn btn-primary" id="addItemManually" tabindex="-1">Submit</button>
                 </div>
             </div>
         </div>
@@ -1089,12 +962,11 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span
-                            aria-hidden="true">
+                    <button type="button" class="close" data-dismiss="modal" tabindex="-1"><span aria-hidden="true">
                             <i class="fa fa-2x">×</i></span><span class="sr-only">Close</span>
                     </button>
-                    <button type="button" class="btn btn-xs btn-default no-print pull-right"
-                        style="margin-right:15px;" onclick="window.print();" tabindex="-1">
+                    <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+                        onclick="window.print();" tabindex="-1">
                         <i class="fa fa-print"></i> Print </button>
                     <h4 class="modal-title" id="mModalLabel">Shortcut Keys</h4>
                 </div>
@@ -1223,8 +1095,8 @@
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
-                        tabindex="-1"><i class="fa fa-2x">×</i>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" tabindex="-1"><i
+                            class="fa fa-2x">×</i>
                     </button>
                     <h4 class="modal-title" id="txModalLabel">Edit Order Tax</h4>
                 </div>
@@ -1799,6 +1671,7 @@
 
                     $("#total").html(result.sale_amount);
                     $("#gtotal").html(result.sale_amount);
+                    $("#g_total").val(result.sale_amount);
 
                     $("#item_count").html(result.sale_quantity);
                     $("#twt").html(result.sale_amount);
@@ -1822,6 +1695,7 @@
             var grand_total = (parseInt(sub_total_amount) + parseInt(shipping_charge) + parseInt(tax_value)) - parseInt(
                 order_discount);
             $("#gtotal").html(grand_total);
+            $("#g_total").val(grand_total);
             $("#twt").html(grand_total);
             // $("#gtotal").html(sub_total_amount);
             // console.log('shipping_charge ' + shipping_charge);
@@ -1879,9 +1753,174 @@
         function checkValue() {
             var cart_quantity = $('#cart_quantity').val();
             if (cart_quantity == 0) {
-                alert('Select Mimimum One Product!');
+                // alert('Select Mimimum One Product!');
+                $('#paymentModalContent').html(
+                    `<div class="modal-dialog modal-sm">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <button type="button" class="bootbox-close-button close" data-dismiss="modal"
+                                    aria-hidden="true">
+                                    <i class="fa fa-2x">×</i>
+                                </button>
+                                <div class="bootbox-body">Please add product before payment. Thank you!</div>
+                            </div>
+                            <div class="modal-footer">
+                                <button data-bb-handler="ok" type="button" data-dismiss="modal"
+                                    class="btn btn-primary">OK</button>
+                            </div>
+                        </div>
+                    </div>`
+                );
                 return false;
             }
+        }
+
+
+        function removePaymentSection(i) {
+
+            var currentPayment = parseInt($('#total_payment').val());
+            var minusPayment = parseInt($('#amount_' + i).val());
+
+            netPayment = currentPayment - minusPayment;
+
+            $('#total_payment').val(netPayment);
+            $('#total_paying').html(netPayment);
+
+            var grand_total = parseInt($('#g_total').val());
+            var balance = 0;
+            balance = grand_total - netPayment;
+            $('#balance').html(balance);
+
+            $('.well_' + i).remove();
+            $('#close_' + i).remove();
+        }
+
+        var inc = 1;
+
+        function addMorePayment() {
+            inc++;
+            // alert(inc);
+            $('#multi-payment').append(
+                `<button type="button"  id="close_${inc}" onClick="removePaymentSection(${inc})" class="close close-payment" style="margin: -10px 0px 0 0;">
+                        <i class="fa fa-2x">×</i>
+                </button>
+                <div class="well well-sm well_${inc}">
+                    <div class="payment">
+                        <input type="hidden" id="increment_${inc}" name="increment" value="${inc}">
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <div class="form-group">
+                                    <label for="amount_${inc}">Amount *</label>
+                                    <input name="amount[]" type="number" id="amount_${inc}" onkeyup="paymentCalculation(${inc})"
+                                        class="pa form-control"  value="" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-5 col-sm-offset-1">
+                                <div class="form-group">
+                                    <label for="paid_by_${inc}">Paying by</label>
+                                    <select name="paid_by[]" id="paid_by_${inc}" onchange="payingBy(${inc})"
+                                        class="form-control paid_by">
+                                        <option value="Cash">Cash</option>
+                                        <option value="Bkash">Bkash</option>
+                                        <option value="Nagad">Nagad</option>
+                                        <option value="Rocket">Rocket</option>
+                                        <option value="Gift Card">Gift Card</option>
+                                        <option value="Credit Card">Credit Card</option>
+                                        <option value="Cheque">Cheque</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-11">
+                                <div class="form-group">
+                                    <span id="changable-field_${inc}"></span>
+
+                                    <label for="payment_note">Payment Note</label>
+                                    <textarea name="note[]" id="payment_note_${inc}"
+                                        class="pa form-control kb-text payment_note ui-keyboard-input ui-widget-content ui-corner-all"
+                                        aria-haspopup="true" role="textbox"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`
+            );
+        }
+
+        function payingBy(inc) {
+            var paid_by = document.getElementById('paid_by_' + inc).value;
+            // alert(paid_by);
+            var ht = '';
+            if (paid_by == 'Credit Card') {
+                ht = `<div class="pcc_${inc}">
+                        <div class="form-group">
+                            <input name="pcc_no[]" type="text" id="pcc_no_${inc}" class="form-control" placeholder="Credit Card No" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input name="pcc_holer[]" type="text" id="pcc_holder_${inc}" class="form-control" placeholder="Holder Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="phone[]" id="phone_${inc}" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                $("#changable-field_" + inc).html(ht);
+            } else if (paid_by == 'Cheque') {
+                ht = `<div class="pcheque_${inc}">
+                        <div class="form-group">
+                            <label for="cheque_no_${inc}">Cheque No *</label>
+                            <input name="cheque_no[]" type="text" id="cheque_no_${inc}" class="form-control cheque_no" required>
+                        </div>
+                    </div>`;
+                $("#changable-field_" + inc).html(ht);
+            } else if (paid_by == 'Gift Card') {
+                ht = `<div class="form-group gc_${inc}">
+                            <label for="gift_card_no_${inc}">Gift Card No *</label>
+                            <input name="gift_card_no[]" type="text" id="gift_card_no_${inc}"
+                                class="pa form-control" required>
+                            <div id="gc_details_${inc}"></div>
+                        </div>`;
+                $("#changable-field_" + inc).html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
+                ht = `<div class="form-group">
+                        <label for="mobile_banking__${inc}">Transaction No *</label>   
+                        <input name="mobile_banking[]" type="number" id="mobile_banking_${inc}" class="form-control" placeholder="Enter Transaction Number" required>
+                    </div>`;
+                $("#changable-field_" + inc).html(ht);
+            } else {
+                ht = '';
+                $("#changable-field_" + inc).html(ht);
+            }
+        }
+
+
+        function paymentCalculation(i) {
+            setTimeout(() => {
+                var totalPayment = 0;
+                // $("input[class *= 'pa']").each(function() {
+                //     totalPayment += +$(this).val();
+                // });
+                $(".pa").each(function() {
+                    totalPayment += +$(this).val();
+                });
+                $('#total_payment').val(totalPayment);
+                $('#total_paying').html(totalPayment);
+
+                var grand_total = parseInt($('#g_total').val());
+                var balance = 0;
+                balance = grand_total - totalPayment;
+
+                $('#balance').html(balance);
+
+            }, 1000);
+
         }
 
         function shippingNull() {

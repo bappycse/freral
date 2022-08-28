@@ -11,6 +11,7 @@ use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductPrice;
 use App\Models\TaxRate;
+use App\Models\User;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,6 +52,7 @@ class PosController extends Controller
         $data['taxes'] = TaxRate::where('status', 1)->orderBy('name', 'ASC')->get();
         $data['customers'] = Customer::where('status', 1)->orderBy('name', 'ASC')->get();
 
+        $data['users'] = User::where('status', 1)->get();
         $data['warehouses'] = Warehouse::where('status', 1)->get();
         $data['brands'] = Brand::where('status', 1)->latest()->get();
         $data['catgories'] = Category::where('status', 1)->where('parent_id', NULL)->latest()->get();
@@ -102,25 +104,16 @@ class PosController extends Controller
                     'cost_price' => $product['cost_price'],
                     'product_size_id' => $product['product_size_id'],
                     'product_color_id' => $product['product_color_id'],
+
                     'unit_price' => $product['price'],
-                    // 'unit_discount' => $product['price'] - $product['offer_price'],
                     'price' => $product['sale_price'],
                     'quantity' => $product['sale_quantity'],
                     'sale_quantity' => $product['sale_quantity'],
-                    // 'total_discount' => $request->discounts,
-                    // 'tax_rate_id' => $request->tax_rate_id,
-                    // 'taxes_value' => ceil(($product['offer_price'] / 100) * $product['tax_rate']),
                     'total_amount' => $product['sale_price'] * $product['sale_quantity'],
                     'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
             }
-
-            // if ($request->hasfile('attachment')) {
-            //     $attachment = $request->file('attachment');
-            //     $folder = 'files';
-            //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
-            // }
 
             $product_order = [
                 'customer_id' => $request->customer_id,
@@ -172,8 +165,8 @@ class PosController extends Controller
                 // 'attachment' => $attachment,
 
                 'order_date' => date('Y-m-d'),
-                'sale_note' => null,
-                'staff_note' => null,
+                'sale_note' => $request->sale_note,
+                'staff_note' => $request->staff_note,
 
                 // 'product_items' => $product_items
 
@@ -204,18 +197,30 @@ class PosController extends Controller
                 }
                 $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
 
-                if ($request->paid > 0) {
+                // if ($request->paid > 0) {
+                $customer_payments = [];
+                foreach ($request->amount as $key => $value) {
                     $customer_payment = [
                         'customer_id' => $request->customer_id,
                         'sales_id' => $created_order->id,
-                        'amount' => $request->paid,
-                        'paid_by' => $request->payment_term,
-                        'note' => "This payment for Order <strong> $ordId </strong>",
+                        'amount' => $request->amount[$key],
                         'date' => now(),
+                        'paid_by' => $request->paid_by[$key],
+                        'pcc_no' => $request->pcc_no[$key] ? $request->pcc_no[$key] : NULL,
+                        'pcc_holder' => $request->pcc_holer[$key] ? $request->pcc_holer[$key] : NULL,
+                        'phone' => $request->phone[$key] ? $request->phone[$key] : NULL,
+                        'cheque_no' => $request->cheque_no[$key] ? $request->cheque_no[$key] : NULL,
+                        'gift_card_no' => $request->gift_card_no[$key] ? $request->gift_card_no[$key] : NULL,
+                        'mobile_banking' => $request->mobile_banking[$key] ? $request->mobile_banking[$key] : NULL,
+                        'note' => $request->note[$key],
                         'status' => 1,
                     ];
-                    CustomerPayment::create($customer_payment);
+                    array_push($customer_payments,  $customer_payment);
                 }
+                CustomerPayment::create($customer_payments);
+
+
+                // }
 
                 foreach ($product_items as $item) {
                     // return  $item['product_id'];

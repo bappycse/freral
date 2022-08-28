@@ -25,6 +25,7 @@ class CreateCustomerPaymentsTable extends Migration
             $table->string('pcc_holder')->nullable();
             $table->string('phone')->nullable();
             $table->string('cheque_no')->nullable();
+            $table->string('gift_card_no')->nullable();
             $table->string('mobile_banking')->nullable();
             $table->string('attachment')->nullable();
             $table->string('note')->nullable();
