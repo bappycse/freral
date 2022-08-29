@@ -13,6 +13,7 @@
             </ul>
         </div>
     </div>
+    @include('admin.alert_message')
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Sale</h2>
@@ -48,7 +49,6 @@
                     </div>
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    @include('admin.alert_message')
                     <form action="{{ route('admin.sales.store') }}" enctype="multipart/form-data" method="post"
                         onSubmit="return checkValue()">
                         @csrf
@@ -147,7 +147,8 @@
                                                                     </option>
                                                                     @foreach ($customers as $item)
                                                                         <option value="{{ $item->id }}">
-                                                                            {{ ucfirst($item->name) }} - {{ $item->phone }}
+                                                                            {{ ucfirst($item->name) }} -
+                                                                            {{ $item->phone }}
                                                                         </option>
                                                                     @endforeach
                                                                 @endif
@@ -612,7 +613,7 @@
                             <div class="md-form mb-4">
                                 <label for="state">Area *</label>
                                 <span id="ar">
-                                    <select class="form-control" name="n_area_id" id="n_area_id">
+                                    <select class="form-control" name="area_id">
                                         <option value="">Select Area</option>
                                     </select>
                                 </span>
@@ -651,7 +652,9 @@
 
                         {{-- Start Update Modal --}}
                         <div id="UpdateCustomerFormModal"> </div>
-
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button class="btn btn-primary" onclick="updateCustomer()">Update Customer</button>
+                        </div>
                         {{-- End Update Modal --}}
 
                     </div>
@@ -1233,6 +1236,7 @@
 
         function getCustomer() {
             var customerId = $("#customer_id").children("option:selected").val();
+            $("#getCustomerId").val(customerId);
             // alert(customerId);
             if (customerId == '' || customerId == null) {
                 alert('Select Any Customer');
@@ -1306,7 +1310,7 @@
 
         function getArea() {
             var district_id = $('#district_id').val();
-            console.log(district_id);
+            // console.log(district_id);
             $.ajax({
                 type: "get",
                 url: "{{ route('admin.people.getArea') }}",
@@ -1316,10 +1320,10 @@
                 dataType: "json",
                 success: function(response) {
                     console.log(response.area);
-                    var ht = `<select class="form-control" name="area_id" >`;
+                    var ht = `<select class="form-control" name="area_id" id="area_id" >`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
-                        console.log(value);
+                        // console.log(value);
                     });
                     ht += `</select>`;
                     $('#ar').hide();
@@ -1329,33 +1333,8 @@
             });
         }
 
-        function getDistrictModal() {
-            var division_id = $('#divison_id_modal').val();
-            // console.log(division_id_modal); 
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.people.getDistrict') }}",
-                data: {
-                    division_id
-                },
-                dataType: "json",
-                success: function(response) {
-                    console.log(response.districts);
-                    var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
-                        <option value="">Selecet District</option>`;
-                    $.each(response.districts, function(key, value) {
-                        ht += `<option value="${value.id}">${value.district_name}</option>`;
-                        // console.log(value);
-                    });
-                    ht += `</select>`;
-                    $('#dist_modal').hide();
-                    $('#district_modal').html(ht);
 
-                }
-            });
-        }
-
-        function getAreaModal() {
+        function getAreaEdit() {
             var district_id = $('#edit_district_id').val();
             // console.log(district_id_modal);
             $.ajax({
@@ -1367,11 +1346,11 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.area);
-                    var ht = `<select class="form-control" name="edit_area_id" required>
+                    var ht = `<select class="form-control" name="area_id" id="edit_area_id" required>
                     <option value="">Selecet Area</option>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
-                        console.log(value);
+                        // console.log(value);
                     });
                     ht += `</select>`;
                     $('#ar_modal').hide();
@@ -1512,6 +1491,45 @@
                     document.getElementById('district_id').value = '';
                     document.getElementById('area_id').value = '';
                     document.getElementById('postal').value = '';
+                }
+            });
+        }
+
+        function updateCustomer() {
+            // $('#saleCuatomerForm').submit();
+            var name = $('#edit_name').val();
+            var email = $('#edit_email').val();
+            var phone = $('#edit_phone').val();
+            var password = $('#edit_password').val();
+            var address = $('#edit_address').val();
+            var district_id = $('#edit_district_id option:selected').val();
+            var area_id = $('#edit_area_id option:selected').val();
+            var zip = $('#edit_postal').val();
+            var customer_id = $('#getCustomerId').val();
+            // alert(area_id);
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.customer.update_store_from_sale') }}",
+                data: {
+                    id: customer_id,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    password: password,
+                    address: address,
+                    district_id: district_id,
+                    area_id: area_id,
+                    zip: zip
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(response) {
+                    // console.log(response);
+                    $('#modalCustomerEdit').modal('hide');
+                    $('#customer_section').html('');
+                    $('#replace_customer_section').html(response.html);
                 }
             });
         }

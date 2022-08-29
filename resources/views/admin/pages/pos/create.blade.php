@@ -59,21 +59,21 @@
                                             <input type="hidden" id="getCustomerId" value="">
                                             <div class="input-group-addon no-print"
                                                 style="padding: 2px 8px; border-left: 0;">
-                                                <a href="#" id="toogle-customer-read-attr" class="external"
-                                                    tabindex="-1">
+                                                <a href="#" id="add-customer" class="external" data-toggle="modal"
+                                                    data-target="#modalCustomerEdit" tabindex="-1">
                                                     <i class="fa fa-pencil" id="addIcon" style="font-size: 1.2em;"></i>
                                                 </a>
                                             </div>
                                             <div class="input-group-addon no-print"
                                                 style="padding: 2px 7px; border-left: 0;">
                                                 <a href="#" id="view-customer" class="external" data-toggle="modal"
-                                                    data-target="#myModal" tabindex="-1">
+                                                    data-target="#customerModalView" tabindex="-1">
                                                     <i class="fa fa-eye" id="addIcon" style="font-size: 1.2em;"></i>
                                                 </a>
                                             </div>
                                             <div class="input-group-addon no-print" style="padding: 2px 8px;">
                                                 <a href="" id="add-customer" class="external" data-toggle="modal"
-                                                    data-target="#myModal" tabindex="-1">
+                                                    data-target="#modalCustomerADD" tabindex="-1">
                                                     <i class="fa fa-plus-circle" id="addIcon"
                                                         style="font-size: 1.5em;"></i>
                                                 </a>
@@ -1191,6 +1191,111 @@
         <div class="blackbg"></div>
         <div class="loader"></div>
     </div>
+
+    {{-- Start Customer Modal --}}
+    <div class="modal fade" id="modalCustomerADD" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Customer</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input
+                        fields.</p>
+                </div>
+                {{-- <form action="" method="get" enctype="multipart/form-data" id="saleCuatomerForm"> --}}
+                {{-- @csrf --}}
+
+                <div class="modal-body mx-3 ">
+                    <div class="md-form mb-4">
+                        <label for="name">Name *</label>
+                        <input type="text" name="name" id="name" class="form-control validate" required>
+                        @error('name')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="md-form mb-4">
+                        <label for="phone">Phone *</label>
+                        <input type="text" name="phone" id="phone" class="form-control validate" required>
+                        <span id="phone_error"></span>
+                        @error('phone')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="md-form mb-4">
+                        <label for="email">Email Address</label>
+                        <input type="email" name="email" id="email" class="form-control validate">
+                        <span id="email_error"></span>
+                        @error('email')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="md-form mb-4">
+                        <label for="address">Address</label>
+                        <input type="text" name="address" id="address" Class="form-control validate">
+                        @error('address')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
+                    </div>
+                </div>
+                {{-- </form> --}}
+            </div>
+        </div>
+    </div>
+    {{-- End Insert Modal --}}
+
+    {{-- Start Edit Modal --}}
+    <div class="modal fade" id="modalCustomerEdit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Update Customer Information</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body mx-6">
+                    <p>Please update the information below. The field labels marked with * are required input
+                        fields.</p>
+                </div>
+
+                {{-- Start Update Modal --}}
+                <div id="UpdateCustomerFormModal"> </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-primary" onclick="updateCustomer()">Update Customer</button>
+                </div>
+                {{-- End Update Modal --}}
+
+            </div>
+        </div>
+    </div>
+    {{-- End Edit Modal --}}
+
+    {{-- Start Show Modal --}}
+    <div class="modal fade" id="customerModalView" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <span id="customer_details_content"></span>
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('.tip').tooltip();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+    </div>
+    {{-- End Show Modal --}}
 @endsection
 
 
@@ -1979,6 +2084,180 @@
 
         function set_null() {
             document.getElementById("add_item").value = "";
+        }
+
+        // For customer
+        $("#phone").keyup(function() {
+            var phone = $(this).val();
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.check.data') }}",
+                data: {
+                    table_name: 'customers',
+                    colum_name: 'phone',
+                    colum_value: phone
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(res) {
+                    // console.log(res);
+                    if (res == 0) {
+                        $("#phone_error").html(' ');
+                    } else {
+                        $("#phone_error").html('<b style="color:red;">' + 'It has already been used!' +
+                            '</b><br/>');
+                    }
+
+                }
+            });
+
+        });
+
+        function saveCustomer() {
+            // $('#saleCuatomerForm').submit();
+            var name = $('#name').val();
+            var email = $('#email').val();
+            var phone = $('#phone').val();
+            var address = $('#address').val();
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.customer.store_from_pos') }}",
+                data: {
+                    name,
+                    email,
+                    phone,
+                    address,
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response);
+                    // window.location.reload();
+                    // $("#cform")[0].reset();
+                    $('#modalCustomerADD').modal('hide');
+                    $('#customer_section').html('');
+                    $('#replace_customer_section').html(response.html);
+
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('phone').value = '';
+                    document.getElementById('address').value = '';
+                }
+            });
+        }
+
+        function getCustomer() {
+            var customerId = $("#customer_id").children("option:selected").val();
+            $("#getCustomerId").val(customerId);
+            // alert(customerId);
+            if (customerId == '' || customerId == null) {
+                alert('Select Any Customer');
+            } else {
+                $.ajax({
+                        url: '{{ URL::route('admin.customer.edit_store_from_pos', 'customerId') }}',
+                        type: 'GET',
+                        data: {
+                            id: customerId
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#UpdateCustomerFormModal").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+
+                $.ajax({
+                        url: '{{ URL::route('admin.customers.show', 'customerId') }}',
+                        type: 'GET',
+                        data: {
+                            id: customerId,
+
+                        },
+
+                    })
+
+                    .done(function(data) {
+
+                        $("#customer_details_content").html(data.html);
+                        // console.log(data);
+
+                    })
+                    .fail(function(jqXHR, ajaxOptions, thrownError) {
+                        alert("server not responding....");
+                    })
+            }
+        }
+
+        function updateCustomer() {
+            // $('#saleCuatomerForm').submit();
+            var name = $('#edit_name').val();
+            var email = $('#edit_email').val();
+            var phone = $('#edit_phone').val();
+            var password = $('#edit_password').val();
+            var address = $('#edit_address').val();
+            var district_id = $('#edit_district_id option:selected').val();
+            var area_id = $('#edit_area_id option:selected').val();
+            var zip = $('#edit_postal').val();
+            var customer_id = $('#getCustomerId').val();
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.customer.update_store_from_sale') }}",
+                data: {
+                    id: customer_id,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    password: password,
+                    address: address,
+                    district_id: district_id,
+                    area_id: area_id,
+                    zip: zip
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(response) {
+                    // console.log(response);
+                    $('#modalCustomerEdit').modal('hide');
+                    $('#customer_section').html('');
+                    $('#replace_customer_section').html(response.html);
+                }
+            });
+        }
+
+
+        function getAreaEdit() {
+            var district_id = $('#edit_district_id').val();
+            // console.log(district_id_modal);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" id="edit_area_id" required>
+                    <option value="">Selecet Area</option>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        // console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#ar_modal').hide();
+                    $('#area_modal').html(ht);
+
+                }
+            });
         }
     </script>
 @endpush

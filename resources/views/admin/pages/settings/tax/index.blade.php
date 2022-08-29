@@ -30,22 +30,11 @@
                                     <i class="fa fa-plus"></i> Add Tax </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Tax
-                                </a>
-                            </li>
-                            <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Tax </a>
-                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -97,14 +86,14 @@
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" title="" class="tip"
+                                                {{-- <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
-                                                </a>
+                                                </a> --}}
                                                 <a href="" onclick="editTaxdModal({{ $tax->id }})"
                                                     data-toggle="modal" data-target="#modalEditTaxdForm" class="tip"
                                                     data-original-title="Edit Tax"><i class="fa fa-edit"></i>
                                                 </a>
-                                                <a class="" href="#"
+                                                {{-- <a class="" href="#"
                                                     onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){
@@ -117,7 +106,7 @@
                                                     action="{{ route('admin.tax.destroy', [$tax->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>
