@@ -1,6 +1,6 @@
- <select name="customer_id" id="customer_id"  class="form-control select">
+ <select name="customer_id" id="customer_id" class="form-control select">
      @foreach ($customers as $item)
-         <option value="{{ $item->id }}">
+         <option value="{{ $item->id }}" {{ $item->id == $customer_id ? 'selected' : '' }}>
              {{ $item->name }} - {{ $item->phone }}
          </option>
      @endforeach
