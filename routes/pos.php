@@ -17,8 +17,8 @@ Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['a
         ->name('edit');
     Route::put('/update/{id}', [PosController::class, 'update'])
         ->name('update');
-    Route::delete('/edit/{id}', [PosController::class, 'edit'])
-        ->name('edit');
+    Route::delete('/delete/{id}', [PosController::class, 'destroy'])
+        ->name('delete');
 
 
     Route::get('/pos/search-product-details', [PosController::class, 'search_product_details'])
