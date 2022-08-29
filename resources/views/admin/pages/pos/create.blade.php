@@ -484,8 +484,7 @@
                                                                                 name="cheque_no[]" value="">
                                                                             <input type="hidden" id="gift_card_no_1"
                                                                                 name="gift_card_no[]" value="">
-                                                                            <input type="hidden"
-                                                                                id="mobile_banking_1"
+                                                                            <input type="hidden" id="mobile_banking_1"
                                                                                 name="mobile_banking[]" value="">
 
                                                                             <div class="form-group">
@@ -605,7 +604,8 @@
                                                 </div>
                                                 <div class="btn-group">
                                                     <button style="z-index:10003;" class="btn btn-primary pos-tip"
-                                                        type="button" id="sellGiftCard" title=""
+                                                        type="button" id="sellGiftCard" data-toggle="modal"
+                                                        data-target="#gcModal" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1">
                                                         <i class="fa fa-credit-card" id="addIcon"></i> Sell Gift Card
                                                     </button>
@@ -644,7 +644,11 @@
             @foreach ($data['brands'] as $item)
                 <button id="brand" type="button" value="" class="btn-prni brand" tabindex="-1"
                     onclick="productByChange({{ $item->id }},2)">
-                    <img src="{{ @App::make('url')->to('/') . $item->logo }}" class="img-rounded img-thumbnail">
+                    @if ($item->logo)
+                        <img src="{{ @App::make('url')->to('/') . $item->logo }}" class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->brand_name }}</span>
                 </button>
             @endforeach
@@ -662,7 +666,12 @@
             @foreach ($data['catgories'] as $item)
                 <button id="category" type="button" value="" class="btn-prni category active" tabindex="-1"
                     onclick="productByChange({{ $item->id }},3)">
-                    <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}" class="img-rounded img-thumbnail">
+                    @if ($item->cover_photo)
+                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
+                            class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->name }}</span>
                 </button>
             @endforeach
@@ -680,7 +689,12 @@
             @foreach ($data['sub_catgories'] as $item)
                 <button id="subcategory" type="button" value="" class="btn-prni subcategory" tabindex="-1"
                     onclick="productByChange({{ $item->id }},3)">
-                    <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}" class="img-rounded img-thumbnail">
+                    @if ($item->cover_photo)
+                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
+                            class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->name }}</span>
                 </button>
             @endforeach

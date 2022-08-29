@@ -302,6 +302,18 @@ body:after {
     display: inline-block;
     font-size: 13px;
 }
+.btn-prni-cb {
+    border: 1px solid #eee;
+    cursor: pointer;
+    height: 128px;
+    margin: 0 0 3px 2px;
+    padding: 2px;
+    width: 12.5%;
+    min-width: 100px;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 13px;
+}
 /*.btn-prni:hover {
     background: #eee;
     border: 1px solid #e5e5e5;
@@ -405,6 +417,7 @@ body:after {
     border: 1px solid #d8d8d8;
     background: #fff;
     padding: 10px 10px;
+    overflow-y: scroll;
 }
 #category-list,
 #subcategory-list,
