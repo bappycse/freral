@@ -101,6 +101,7 @@ class PosController extends Controller
                     'brand_id' => $product['brand_id'],
                     'product_name' => $product['name'],
                     'product_sku' => $product['sku'],
+                    'product_type' => $product['product_type'],
                     'cost_price' => $product['cost_price'],
                     'product_size_id' => $product['product_size_id'],
                     'product_color_id' => $product['product_color_id'],
@@ -110,7 +111,6 @@ class PosController extends Controller
                     'quantity' => $product['sale_quantity'],
                     'sale_quantity' => $product['sale_quantity'],
                     'total_amount' => $product['sale_price'] * $product['sale_quantity'],
-                    'product_type' => $product['product_type'],
                 ];
                 array_push($product_items, $product_item);
             }
@@ -135,14 +135,13 @@ class PosController extends Controller
                 'phone' => $customer->phone,
                 'email' => $customer->email,
                 'address' => $customer_details ? $customer_details->address : NUll,
-
-                'company' => 'ABCD',
+                'company' => NUll,
 
                 'billing_name' => $customer_details ? $customer_details->name : NUll,
                 'billing_phone' => $customer_details ? $customer_details->phone : NUll,
                 'billing_email' => $customer_details ? $customer_details->email : NUll,
                 'billing_address' => $customer_details ? $customer_details->address : NUll,
-                'billing_company' => 'ABCD',
+                'billing_company' => NUll,
 
                 'tax_rate_id' => $request->taxes_id,
                 'taxes_value' => $request->taxes_value,
@@ -157,17 +156,16 @@ class PosController extends Controller
                 'grand_total' => $grand_total,
 
                 'paid' => $grand_total ? $grand_total : 0,
-                'due' => $request->due ? $request->due : 0,
+                'due' => 0,
 
                 'order_status' => 5,
                 'payment_term' => 'Cash',
                 'payment_status' => 1,
-                // 'attachment' => $attachment,
 
                 'order_date' => date('Y-m-d'),
                 'sale_note' => $request->sale_note,
                 'staff_note' => $request->staff_note,
-
+                'created_by' => Auth::user()->id,
                 // 'product_items' => $product_items
 
 
@@ -191,13 +189,12 @@ class PosController extends Controller
                 $created_order = ProductOrder::create($product_order);
                 $created_order->order_items()->createMany($product_items);
 
-                $extrastr = $created_order->id;
-                if (strlen($created_order->id) < 6) {
-                    $extrastr = substr('000000', 0, floor(6 - strlen($created_order->id)));
-                }
-                $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
+                // $extrastr = $created_order->id;
+                // if (strlen($created_order->id) < 6) {
+                //     $extrastr = substr('000000', 0, floor(6 - strlen($created_order->id)));
+                // }
+                // $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
 
-                
                 foreach ($request->amount as $key => $value) {
                     $customer_payment = [
                         'customer_id' => $request->customer_id,
@@ -216,7 +213,6 @@ class PosController extends Controller
                     ];
                     CustomerPayment::create($customer_payment);
                 }
-
 
                 foreach ($product_items as $item) {
                     // return  $item['product_id'];

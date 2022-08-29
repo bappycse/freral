@@ -367,7 +367,7 @@
                                                 </div>
                                                 <div class="col-xs-4" style="padding: 0;">
                                                     <div class="btn-group-vertical btn-block">
-                                                        <button type="submit" class="btn btn-info btn-block"
+                                                        <button type="button" class="btn btn-info btn-block"
                                                             id="print_order" tabindex="-1">
                                                             Order </button>
 
