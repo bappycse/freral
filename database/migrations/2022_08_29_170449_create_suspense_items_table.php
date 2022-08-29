@@ -15,7 +15,7 @@ class CreateSuspenseItemsTable extends Migration
     {
         Schema::create('suspense_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_order_id')->constrained('product_orders')->onDelete('cascade');
+            $table->foreignId('suspense_id')->constrained('suspenses')->onDelete('cascade');
             $table->foreignId('customer_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
@@ -26,9 +26,6 @@ class CreateSuspenseItemsTable extends Migration
             $table->string('product_name');
             $table->string('product_type');
             $table->string('product_sku');
-            $table->string('product_color')->nullable();
-            $table->string('product_image_thumb')->nullable();
-            $table->text('short_description')->nullable();
 
             $table->decimal('cost_price');
             $table->decimal('unit_price');
@@ -37,15 +34,10 @@ class CreateSuspenseItemsTable extends Migration
             $table->integer('quantity')->default(0);
             $table->integer('sale_quantity')->default(0);
             $table->integer('return_quantity')->default(0);
-
-            $table->decimal('total_discount')->default(0);
-            $table->foreignId('tax_rate_id')->nullable()->constrained('tax_rates')->onDelete('cascade');
-            $table->decimal('taxes_value')->default(0);
             $table->decimal('total_amount',19,2)->default(0);
             
-            $table->tinyInteger('status')->default(1)->comment('Cancel=0, Pending=1, Partial=2');
+            $table->tinyInteger('status')->default(1);
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 
