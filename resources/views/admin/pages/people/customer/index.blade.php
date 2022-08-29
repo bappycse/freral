@@ -473,7 +473,7 @@
             });
         }
 
-        // function getDistrictModal() {
+        // function getDistrictEdit() {
         //     var division_id = $('#divison_id_modal').val();
         //     // console.log(division_id_modal); 
         //     $.ajax({
@@ -485,7 +485,7 @@
         //         dataType: "json",
         //         success: function(response) {
         //             console.log(response.districts);
-        //             var ht = `<select class="form-control" id="district_id_modal" name="district_id" onChange="getAreaModal()">
+        //             var ht = `<select class="form-control" id="edit_district_id" name="district_id" onChange="getAreaEdit()">
     //                 <option value="">Selecet District</option>`;
         //             $.each(response.districts, function(key, value) {
         //                 ht += `<option value="${value.id}">${value.district_name}</option>`;
@@ -500,7 +500,7 @@
         // }
 
 
-        function getAreaModal() {
+        function getAreaEdit() {
             var district_id = $('#edit_district_id').val();
             // console.log(district_id_modal);
             $.ajax({
@@ -512,11 +512,11 @@
                 dataType: "json",
                 success: function(response) {
                     // console.log(response.area);
-                    var ht = `<select class="form-control" name="edit_area_id" required>
+                    var ht = `<select class="form-control" name="area_id" id="edit_area_id" required>
                     <option value="">Selecet Area</option>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
-                        console.log(value);
+                        // console.log(value);
                     });
                     ht += `</select>`;
                     $('#ar_modal').hide();
