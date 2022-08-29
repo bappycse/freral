@@ -133,7 +133,12 @@
             @endphp
             <div class="row" style="">
                 <div class="col-xs-5">
-                    {!! QrCode::size(100)->generate(route('admin.sales.view', $result->id)) !!}
+                    {!! $generator->getBarcode(
+                        'ORD-' . date('Ymd', strtotime($result->created_at)) . '-' . $extrastr . $result->id,
+                        $generator::TYPE_CODE_128,
+                        1,
+                        50,
+                    ) !!}
                 </div>
                 <div class="col-xs-5 text-right">
                     {!! QrCode::size(100)->generate(route('admin.sales.view', $result->id)) !!}

@@ -70,6 +70,7 @@
                                     <th>GST Number</th>
                                     <th>Deposit</th>
                                     <th>Award Points</th> --}}
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -92,6 +93,19 @@
                                         <td class="">54321</td>
                                         <td class="">1 Cr</td>
                                         <td class="">500 points</td> --}}
+                                        <td class="text-center">
+                                            @if ($customer->status == 0)
+                                                <span onclick="getCustomerID({{ $customer->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($customer->status == 1)
+                                                <span onclick="getCustomerID({{ $customer->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"
@@ -110,7 +124,6 @@
                                                             <i class="fa fa-edit"></i>Edit Customer
                                                         </a>
                                                     </li>
-
                                                     <li>
                                                         <a class="" href="#"
                                                             onclick="
@@ -291,7 +304,68 @@
             </div>
         </div>
     </div>
+    
     </div>
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.customer.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="customer_id" id="deactive_customer_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to deactivate the customer?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="0"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Deactivate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.customer.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="customer_id" id="active_customer_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to activate the customer?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="1"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Activate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
     {{-- End Show Modal --}}
 @endsection
 @push('scripts')
@@ -532,5 +606,10 @@
         //     });
 
         // });
+        function getCustomerID(customerID) {
+            // console.log(customerID);
+            $('#deactive_customer_id').val(customerID);
+            $('#active_customer_id').val(customerID);
+        }
     </script>
 @endpush

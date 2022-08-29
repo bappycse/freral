@@ -175,7 +175,7 @@
                             <a class="submenu" href="{{ route('admin.customers-payment.index') }}"> <i
                                     class="fa fa-money"></i> <span class="text">Customer Payments</span> </a>
                         </li>
-                        <li class="{{ request()->is('admin/pos') ? 'active' : '' }}">
+                        <li class="{{ request()->is('admin/pos/list') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.pos.index') }}"> <i class="fa fa-heart"></i> <span class="text">
                                     POS Sales</span> </a>
                         </li>

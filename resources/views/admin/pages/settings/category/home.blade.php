@@ -60,7 +60,7 @@
                                     <th>SL</th>
                                     {{-- <th>Image </th> --}}
                                     <th>Name</th>
-                                    {{-- <th>Status</th> --}}
+                                    <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -82,9 +82,20 @@
                                             <td class="">
                                                 {{ $item->name }}
                                             </td>
-                                            {{-- <td class="">
-                                                {{ $item->status }}
-                                            </td> --}}
+                                            <td>
+                                                @if ($item->status == 0)
+                                                    <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#activeModal" class="row_status label label-danger">
+                                                        <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                    </span>
+                                                @elseif ($item->status == 1)
+                                                    <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
+                                                        data-target="#deactiveModal" class="row_status label label-success">
+                                                        <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                    </span>
+                                                @endif
+                                            </td>
+
 
                                             <td class="">
                                                 <div class="text-center">
@@ -132,7 +143,66 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
-
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.home.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="home_id" id="deactive_home_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to deactivate the home Category?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="0"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Deactivate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.home.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="home_id" id="active_home_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to activate the home Category?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="1"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Activate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
     {{-- Add Category Modal --}}
     @include('admin.pages.settings.category.category-add-modal');
 @endsection
@@ -163,7 +233,11 @@
                     alert("server not responding....");
                 })
         }
-
+        function getHomeID(homeID) {
+            // console.log(homeID);
+            $('#deactive_home_id').val(homeID);
+            $('#active_home_id').val(homeID);
+        }
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

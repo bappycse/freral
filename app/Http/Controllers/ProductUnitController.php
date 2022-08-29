@@ -86,4 +86,14 @@ class ProductUnitController extends Controller
         ProductUnit::destroy($id);
         return redirect()->back()->with('error','Unit Deleted successfully!');
     }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        ProductUnit::findOrFail($request->unit_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'ProductUnit Status change successfully');
+    }
 }

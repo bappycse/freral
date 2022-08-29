@@ -31,16 +31,16 @@
                             </li>
                             <li>
                                 <a href="#">
-                                    <i class="fa fa-file-excel-o"></i>Export to Excel file 
+                                    <i class="fa fa-file-excel-o"></i>Export to Excel file
                                 </a>
                             </li>
                             <li>
                                 <a href="#">
-                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file 
+                                    <i class="fa fa-file-pdf-o"></i>Download to Pdf file
                                 </a>
                             </li>
                             <li class="divider"></li>
-                            
+
                         </ul>
                     </li>
                 </ul>
@@ -67,6 +67,7 @@
                                     <th>Value</th>
                                     <th>Max Use</th>
                                     <th>Number of time used</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -79,15 +80,34 @@
                                         @else
                                             <td></td>
                                         @endif
-                                        <td class="text-center">{{ $coupon->cupon_number }}</td>
+                                        <td class="text-center">{{ $coupon->coupon_code }}</td>
                                         <td class="text-center">{{ $coupon->start_date }}</td>
                                         <td class="text-center">{{ $coupon->expired_date }}</td>
-                                        <td class="text-center">{{ $coupon->cupon_type }}</td>
+                                        <td class="text-center">{{ ucfirst($coupon->coupon_type) }}</td>
                                         <td class="text-center">{{ $coupon->value }}</td>
                                         <td class="text-center">{{ $coupon->max_use }}</td>
                                         <td class="text-center">{{ $coupon->number_of_time_used }}</td>
+                                        <td class="text-center">
+
+                                            @if ($coupon->status == 1)
+                                                <strong class="text-success">Active</strong>
+                                            @else
+                                                <strong class="text-warning">InActive</strong>
+                                            @endif
+
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
+                                                @if ($coupon->status == 1)
+                                                    <a href="{{ route('admin.coupon.status', $coupon->id) }}">
+                                                        <i class="fa fa-unlock"></i>
+                                                    </a>
+                                                @else
+                                                    <a href="{{ route('admin.coupon.status', $coupon->id) }}">
+                                                        <i class="fa fa-lock"></i>
+                                                    </a>
+                                                @endif
+                                                {{-- <span> &nbsp; &nbsp; &nbsp; </span> --}}
                                                 <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
                                                 </a>
@@ -97,11 +117,11 @@
                                                 </a>
                                                 <a class="" href="#"
                                                     onclick="
-                                 var result = confirm('Are you sure you want to delete this record?');
-                                 if(result){
-                                 event.preventDefault();
-                                 document.getElementById('delete-form-{{ $coupon->id }}').submit();
-                                 }">
+                                                var result = confirm('Are you sure you want to delete this record?');
+                                                if(result){
+                                                event.preventDefault();
+                                                document.getElementById('delete-form-{{ $coupon->id }}').submit();
+                                                }">
                                                     <i class="fa fa-trash-o"></i>
                                                 </a>
                                                 <form method="POST" id="delete-form-{{ $coupon->id }}"
@@ -167,8 +187,8 @@
                                 required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="cupon_type">Coupon Type</label>
-                            <select name="cupon_type" id="" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="coupon_type">Coupon Type</label>
+                            <select name="coupon_type" id="" class="form-control validate">
                                 <option value="flate">Flate</option>
                                 <option value="percentage">Percentage</option>
                             </select>

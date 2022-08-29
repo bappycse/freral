@@ -54,7 +54,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
-                        
+
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -67,8 +67,7 @@
                                     <th>Phone</th>
                                     <th>City</th>
                                     <th>Country</th>
-                                    <th>Vat Number</th>
-                                    <th>GST Number</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -79,7 +78,8 @@
                                             {{ $loop->iteration }}
                                         </td>
                                         <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
-                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->company }}</td> </a>
+                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->company }}</td>
+                                        </a>
                                         <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
                                             data-target="#supplierModalView" tabindex="-1">{{ $supplier->name }}</td>
                                         <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
@@ -90,10 +90,19 @@
                                             data-target="#supplierModalView" tabindex="-1">{{ $supplier->city }}</td>
                                         <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
                                             data-target="#supplierModalView" tabindex="-1">{{ $supplier->country }}</td>
-                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
-                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->vat }}</td>
-                                        <td onClick="showSupplierModal({{ $supplier->id }})" data-toggle="modal"
-                                            data-target="#supplierModalView" tabindex="-1">{{ $supplier->gst }}</td>
+                                        <td class="text-center">
+                                            @if ($supplier->status == 0)
+                                                <span onclick="getSupplierID({{ $supplier->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($supplier->status == 1)
+                                                <span onclick="getSupplierID({{ $supplier->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="btn-group text-left">
                                                 <button type="button"
@@ -288,6 +297,66 @@
         </div>
     </div>
     {{-- End Show Modal --}}
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.supplier.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="supplier_id" id="deactive_supplier_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the supplier?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.supplier.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="supplier_id" id="active_supplier_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the supplier?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
     <script>
@@ -400,5 +469,11 @@
             });
 
         });
+
+        function getSupplierID(supplierID) {
+            // console.log(supplierID);
+            $('#deactive_supplier_id').val(supplierID);
+            $('#active_supplier_id').val(supplierID);
+        }
     </script>
 @endpush
