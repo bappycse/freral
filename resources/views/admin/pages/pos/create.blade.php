@@ -1207,8 +1207,6 @@
                     <p>Please update the information below. The field labels marked with * are required input
                         fields.</p>
                 </div>
-                {{-- <form action="" method="get" enctype="multipart/form-data" id="saleCuatomerForm"> --}}
-                {{-- @csrf --}}
 
                 <div class="modal-body mx-3 ">
                     <div class="md-form mb-4">
@@ -1242,12 +1240,10 @@
                         @enderror
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
-                    </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
                 </div>
-                {{-- </form> --}}
+               
             </div>
         </div>
     </div>
