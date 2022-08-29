@@ -197,8 +197,7 @@ class PosController extends Controller
                 }
                 $ordId = 'ORD-' . date('Ymd', strtotime($request->order_date)) . '-' . $extrastr . $created_order->id;
 
-                // if ($request->paid > 0) {
-                $customer_payments = [];
+                
                 foreach ($request->amount as $key => $value) {
                     $customer_payment = [
                         'customer_id' => $request->customer_id,
@@ -206,21 +205,18 @@ class PosController extends Controller
                         'amount' => $request->amount[$key],
                         'date' => now(),
                         'paid_by' => $request->paid_by[$key],
-                        'pcc_no' => $request->pcc_no[$key] ? $request->pcc_no[$key] : NULL,
-                        'pcc_holder' => $request->pcc_holer[$key] ? $request->pcc_holer[$key] : NULL,
-                        'phone' => $request->phone[$key] ? $request->phone[$key] : NULL,
-                        'cheque_no' => $request->cheque_no[$key] ? $request->cheque_no[$key] : NULL,
-                        'gift_card_no' => $request->gift_card_no[$key] ? $request->gift_card_no[$key] : NULL,
-                        'mobile_banking' => $request->mobile_banking[$key] ? $request->mobile_banking[$key] : NULL,
+                        'pcc_no' => $request->pcc_no[$key],
+                        'pcc_holder' => $request->pcc_holder[$key],
+                        'phone' => $request->phone[$key],
+                        'cheque_no' => $request->cheque_no[$key],
+                        'gift_card_no' => $request->gift_card_no[$key],
+                        'mobile_banking' => $request->mobile_banking[$key],
                         'note' => $request->note[$key],
                         'status' => 1,
                     ];
-                    array_push($customer_payments,  $customer_payment);
+                    CustomerPayment::create($customer_payment);
                 }
-                CustomerPayment::create($customer_payments);
 
-
-                // }
 
                 foreach ($product_items as $item) {
                     // return  $item['product_id'];

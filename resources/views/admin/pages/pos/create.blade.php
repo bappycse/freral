@@ -473,6 +473,21 @@
                                                                     <div class="row">
                                                                         <div class="col-sm-11">
                                                                             <span id="changable-field_1"></span>
+
+                                                                            <input type="hidden" id="pcc_no_1"
+                                                                                name="pcc_no[]" value="">
+                                                                            <input type="hidden" id="pcc_holder_1"
+                                                                                name="pcc_holder[]" value="">
+                                                                            <input type="hidden" id="phone_1"
+                                                                                name="phone[]" value="">
+                                                                            <input type="hidden" id="cheque_no_1"
+                                                                                name="cheque_no[]" value="">
+                                                                            <input type="hidden" id="gift_card_no_1"
+                                                                                name="gift_card_no[]" value="">
+                                                                            <input type="hidden"
+                                                                                id="mobile_banking_1"
+                                                                                name="mobile_banking[]" value="">
+
                                                                             <div class="form-group">
                                                                                 <label for="payment_note">Payment
                                                                                     Note</label>
@@ -1095,8 +1110,8 @@
         <div class="modal-dialog modal-sm">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true" tabindex="-1"><i
-                            class="fa fa-2x">×</i>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"
+                        tabindex="-1"><i class="fa fa-2x">×</i>
                     </button>
                     <h4 class="modal-title" id="txModalLabel">Edit Order Tax</h4>
                 </div>
@@ -1861,7 +1876,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input name="pcc_holer[]" type="text" id="pcc_holder_${inc}" class="form-control" placeholder="Holder Name" required>
+                                    <input name="pcc_holder[]" type="text" id="pcc_holder_${inc}" class="form-control" placeholder="Holder Name" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -1870,6 +1885,9 @@
                                 </div>
                             </div>
                         </div>
+                        <input type="hidden" id="cheque_no_${inc}" name="cheque_no[]" value="">
+                        <input type="hidden" id="gift_card_no_${inc}" name="gift_card_no[]" value="">
+                        <input type="hidden" id="mobile_banking_${inc}" name="mobile_banking[]" value="">
                     </div>`;
                 $("#changable-field_" + inc).html(ht);
             } else if (paid_by == 'Cheque') {
@@ -1878,6 +1896,11 @@
                             <label for="cheque_no_${inc}">Cheque No *</label>
                             <input name="cheque_no[]" type="text" id="cheque_no_${inc}" class="form-control cheque_no" required>
                         </div>
+                        <input type="hidden" id="pcc_no_${inc}" name="pcc_no[]" value="">
+                        <input type="hidden" id="pcc_holder_${inc}" name="pcc_holder[]" value="">
+                        <input type="hidden" id="phone_${inc}" name="phone[]" value="">
+                        <input type="hidden" id="gift_card_no_${inc}" name="gift_card_no[]" value="">
+                        <input type="hidden" id="mobile_banking_${inc}" name="mobile_banking[]" value="">
                     </div>`;
                 $("#changable-field_" + inc).html(ht);
             } else if (paid_by == 'Gift Card') {
@@ -1885,17 +1908,26 @@
                             <label for="gift_card_no_${inc}">Gift Card No *</label>
                             <input name="gift_card_no[]" type="text" id="gift_card_no_${inc}"
                                 class="pa form-control" required>
-                            <div id="gc_details_${inc}"></div>
+                            <input type="hidden" id="pcc_no_${inc}" name="pcc_no[]" value="">
+                            <input type="hidden" id="pcc_holder_${inc}" name="pcc_holder[]" value="">
+                            <input type="hidden" id="phone_${inc}" name="phone[]" value="">
+                            <input type="hidden" id="cheque_no_${inc}" name="cheque_no[]" value="">
+                            <input type="hidden" id="mobile_banking_${inc}" name="mobile_banking[]" value="">
                         </div>`;
                 $("#changable-field_" + inc).html(ht);
             } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
                 ht = `<div class="form-group">
                         <label for="mobile_banking__${inc}">Transaction No *</label>   
                         <input name="mobile_banking[]" type="number" id="mobile_banking_${inc}" class="form-control" placeholder="Enter Transaction Number" required>
+                        <input type="hidden" id="pcc_no_${inc}" name="pcc_no[]" value="">
+                        <input type="hidden" id="pcc_holder_${inc}" name="pcc_holder[]" value="">
+                        <input type="hidden" id="phone_${inc}" name="phone[]" value="">
+                        <input type="hidden" id="cheque_no_${inc}" name="cheque_no[]" value="">
+                        <input type="hidden" id="gift_card_no_${inc}" name="gift_card_no[]" value="">
                     </div>`;
                 $("#changable-field_" + inc).html(ht);
             } else {
-                ht = '';
+                ht = ``;
                 $("#changable-field_" + inc).html(ht);
             }
         }
@@ -1903,7 +1935,7 @@
 
         function paymentCalculation(i) {
             setTimeout(() => {
-                var totalPayment = 0;
+                var totalPayment = parseInt(0);
                 // $("input[class *= 'pa']").each(function() {
                 //     totalPayment += +$(this).val();
                 // });
@@ -1914,12 +1946,12 @@
                 $('#total_paying').html(totalPayment);
 
                 var grand_total = parseInt($('#g_total').val());
-                var balance = 0;
+                var balance = parseInt(0);
                 balance = grand_total - totalPayment;
 
                 $('#balance').html(balance);
 
-            }, 1000);
+            }, 500);
 
         }
 
