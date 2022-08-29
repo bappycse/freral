@@ -89,7 +89,7 @@ class CategoryController extends Controller
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
             'parent_id' => $request->parent_id,
-            
+
             'special_category_image' => $specialPhoto,
             'special' => $request->special_category,
             'home_view' => $request->home_view_category,
@@ -216,21 +216,30 @@ class CategoryController extends Controller
         // if ($cat->cover_photo) {
         // 	Storage::delete('public' . $cat->cover_photo);
         // }
-        $sub_category = Category::where('parent_id',$id)->first();
+        $sub_category = Category::where('parent_id', $id)->first();
         if ($sub_category) {
             return redirect()->back()->with('error', 'category has subcategory');
         } else {
             Category::destroy($id);
-        return redirect()->back()->with('error', 'Delete Successfully');
+            return redirect()->back()->with('error', 'Delete Successfully');
         }
     }
-
+    public function status($id)
+    {
+        $color = Category::find($id);
+        if ($color->status == 0) {
+            Category::where('id', $id)->update(['status' => 1]);
+        } else {
+            Category::where('id', $id)->update(['status' => 0]);
+        }
+        return redirect()->route('admin.categories.index')->with('success', 'Category Update successfully!');
+    }
     public function special()
     {
         $specials = Category::where('special', 1)->get();
         $parent_categories = Category::whereNull('parent_id')->get();
 
-        return view('admin.pages.settings.category.special', compact('specials','parent_categories'));
+        return view('admin.pages.settings.category.special', compact('specials', 'parent_categories'));
     }
 
     public function special_edit(Request $request)
@@ -271,11 +280,20 @@ class CategoryController extends Controller
 
         return redirect(route('admin.special'))->with('info', 'Special Category Update Successfully');
     }
-
-    public function home(){
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Category::findOrFail($request->special_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Special Category Status change successfully');
+    }
+    public function home()
+    {
         $home = Category::where('home_view', 1)->get();
         $parent_categories = Category::whereNull('parent_id')->get();
-        return view('admin.pages.settings.category.home', compact('home','parent_categories'));
+        return view('admin.pages.settings.category.home', compact('home', 'parent_categories'));
     }
 
     public function home_edit(Request $request)
@@ -315,5 +333,14 @@ class CategoryController extends Controller
         Category::where('id', $id)->update($catData);
 
         return redirect(route('admin.home'))->with('info', 'Home Category Update Successfully');
+    }
+    public function homeActiveInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Category::findOrFail($request->home_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Home Category Status change successfully');
     }
 }

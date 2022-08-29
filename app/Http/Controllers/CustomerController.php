@@ -118,8 +118,8 @@ class CustomerController extends Controller
         // return $request->all();
         $this->validate($request, [
             'name' => 'required',
-            'phone' => 'required|unique:customers,phone,'.$id,
-            'email' => 'required|email|unique:customers,email,'. $id,
+            'phone' => 'required|unique:customers,phone,' . $id,
+            'email' => 'required|email|unique:customers,email,' . $id,
             'address' => 'required',
             'district_id' => 'required',
         ]);
@@ -165,7 +165,15 @@ class CustomerController extends Controller
             return redirect()->back()->with('error', 'Customer Deleted successfully!');
         }
     }
-
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Customer::findOrFail($request->customer_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Customer Status change successfully');
+    }
     public function getAllDetails(Request $request, $id)
     {
         $customer = Customer::find($id);

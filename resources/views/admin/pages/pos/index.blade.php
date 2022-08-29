@@ -89,36 +89,37 @@
                                         <td>{{ $loop->iteration }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails"> @php
-                                            $date = \Carbon\Carbon::parse($item->order_date);
-                                        @endphp
+                                                $date = \Carbon\Carbon::parse($item->order_date);
+                                            @endphp
                                             {{ $date->format('Y-m-d') }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
+                                            data-target="#modalDetails">
+                                            {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">{{ ucfirst($item->name) }}</td>
-                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $grand_total += $item->grand_total;
                                             @endphp
                                             {{ $item->grand_total }}
                                         </td>
-                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $paid += $item->paid;
                                             @endphp
                                             {{ $item->paid }}
                                         </td>
-                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
+                                        <td class="text-right" onClick="posSaleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $balance += $item->due;
                                             @endphp
                                             {{ $item->due }}</td>
-                                        <td  onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             <div class="text-center">
 
@@ -159,44 +160,48 @@
                                             <div class="text-center">
                                                 <div class="btn-group text-left"><button type="button"
                                                         class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                        data-toggle="dropdown">Actions <span
+                                                            class="caret"></span></button>
                                                     <ul class="dropdown-menu pull-right" role="menu">
-                                                        <li><a href="http://localhost/azanholesale/admin/pos/?duplicate=2277"
-                                                                class="duplicate_pos"><i class="fa fa-plus-square"></i>
+                                                        <li><a href="" class="duplicate_pos"><i
+                                                                    class="fa fa-plus-square"></i>
                                                                 Duplicate Sale</a></li>
                                                         <li><a href="{{ route('admin.pos.printReciept', $item->id) }}"><i
                                                                     class="fa fa-file-text-o"></i> View Receipt</a></li>
-                                                        <li><a href="" onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                                            data-target="#modalDetails"><i
+                                                        <li><a href="" onClick="saleDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#saleDetails"><i
                                                                     class="fa fa-file-text-o"></i> Sale Details Modal</a>
                                                         </li>
-                                                        <li><a href="http://localhost/azanholesale/admin/sales/view/2277"><i
-                                                                    class="fa fa-file-text-o"></i> Sale Details</a></li>
-                                                        <li><a href="http://localhost/azanholesale/admin/sales/payments/2277"
-                                                                data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-money"></i> View Payments</a></li>
-                                                        <li><a href="http://localhost/azanholesale/admin/pos/add_payment/2277"
-                                                                data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-money"></i> Add Payment</a></li>
-                                                        <li><a href="http://localhost/azanholesale/admin/sales/packaging/2277"
-                                                                data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-archive"></i> Packing List</a></li>
-                                                        <li><a href="http://localhost/azanholesale/admin/sales/add_delivery/2277"
-                                                                data-toggle="modal" data-target="#myModal"><i
-                                                                    class="fa fa-truck"></i> Add Delivery</a></li>
-                                                        <li><a href="http://localhost/azanholesale/admin/sales/edit/2277"
-                                                                class="sledit"><i class="fa fa-edit"></i> Edit Sale</a>
+                                                        <li><a href="{{ route('admin.sales.view', $item->id) }}"><i
+                                                                    class="fa fa-file-text-o"></i> Sale
+                                                                Details</a></li>
+                                                        <li><a href=""
+                                                                onClick="paymentDetails({{ $item->id }})"
+                                                                data-toggle="modal" data-target="#payment"><i
+                                                                    class="fa fa-money"></i> View
+                                                                Payments</a></li>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#addPaymentForm"
+                                                                onClick="addPayment({{ $item->id }})">
+                                                                <i class="fa fa-money"></i>
+                                                                Add Payment</a></li>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-archive"></i>
+                                                                Packing List</a></li>
+                                                        <li><a href="" data-toggle="modal"
+                                                                data-target="#myModal"><i class="fa fa-truck"></i> Add
+                                                                Delivery</a></li>
+                                                        <li><a href="" class="sledit"><i class="fa fa-edit"></i>
+                                                                Edit Sale</a>
                                                         </li>
-                                                        <li><a href="http://localhost/azanholesale/admin/#"
-                                                                class="email_receipt" data-id="2277"
+                                                        <li><a href="" class="email_receipt" data-id="2277"
                                                                 data-email-address=""><i class="fa fa-envelope"></i> Email
                                                                 Sale</a></li>
-                                                        <li><a
-                                                                href="http://localhost/azanholesale/admin/sales/return_sale/2277"><i
-                                                                    class="fa fa-angle-double-left"></i> Return Sale</a>
+                                                        <li><a href=""><i class="fa fa-angle-double-left"></i>
+                                                                Return Sale</a>
                                                         </li>
                                                         <li><a href="#" class="po" title="<b>Delete Sale</b>"
-                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href='http://localhost/azanholesale/admin/sales/delete/2277'>Yes I'm sure</a> <button class='btn po-close'>No</button>"
+                                                                data-content="<p>Are you sure?</p><a class='btn btn-danger po-delete' href=''>Yes I'm sure</a> <button class='btn po-close'>No</button>"
                                                                 rel="popover"><i class="fa fa-trash-o"></i> Delete
                                                                 Sale</a></li>
                                                     </ul>
@@ -239,12 +244,155 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="saleDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+
+                <span id="sale_details_content"></span>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="payment" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Payment Details</h4>
+                </div>
+                <div class="modal-body">
+
+                    <span id="payment_content"></span>
+
+
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('.tip').tooltip();
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addPaymentForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Add Payment</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="{{ route('admin.sales.payment') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body">
+                        <p>Please fill in the information below. The field labels marked with * are required input fields.
+                        </p>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group has-feedback">
+                                    <label for="date">Date *</label>
+                                    <input type="date" name="date" value="{{ date('Y-m-d') }}"
+                                        class="form-control" id="date">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="reference_no">Reference No</label>
+                                    <input type="text" name="reference_no" value="" class="form-control"
+                                        id="reference_no">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                        <div id="payments">
+
+                            <div class="well well-sm well_1">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="payment">
+                                                <div class="form-group has-feedback">
+                                                    <label for="amount">Amount *</label>
+                                                    <input name="amount" type="number" id="amount" value=""
+                                                        class="form-control" onClick="amount_null()"
+                                                        onkeyup="maxValue()">
+                                                    <input type="hidden" id="old_due_amount" name="old_due_amount"
+                                                        value="">
+                                                    <input type="hidden" id="paid_amount" name="paid_amount"
+                                                        value="">
+                                                    <input type="hidden" id="total_amount" name="total_amount"
+                                                        value="">
+                                                    <input type="hidden" id="customerId" name="customer_id"
+                                                        value="">
+                                                    <input type="hidden" id="sId" name="sales_id" value="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group has-feedback">
+                                                <label for="paid_by">Paying by *</label>
+                                                <select name="paid_by" id="paid_by" class="form-control"
+                                                    onchange="payingBy()">
+                                                    <option value="cash">Cash</option>
+                                                    <option value="Bkash">Bkash</option>
+                                                    <option value="Nagad">Nagad</option>
+                                                    <option value="Rocket">Rocket</option>
+                                                    <option value="gift_card">Gift Card</option>
+                                                    <option value="CC">Credit Card</option>
+                                                    <option value="Cheque">Cheque</option>
+                                                    <option value="other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <span id="credit_card"></span>
+
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="attachment">Attachment</label>
+                            <span class="file-input file-input-new">
+                                <div class="input-group ">
+                                    <div class="input-group-btn">
+                                        <input id="attachment" type="file" data-browse-label="Browse ..."
+                                            name="userfile" data-show-upload="false" data-show-preview="false"
+                                            class="form-control file">
+                                    </div>
+                                </div>
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">Note</label>
+                            <div class="">
+                                <textarea name="note" cols="40" rows="10" class="form-control" id="note" dir="ltr"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Add Payment" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End Add Payment --}}
+            </div>
+        </div>
+    </div>
 @endsection
 
 
 @push('scripts')
     <script>
-        
         function posSaleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
@@ -267,6 +415,115 @@
                 })
         }
 
+        function saleDetails(saletId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.modal', 'saletId') }}',
+                    type: 'GET',
+                    data: {
+                        id: saletId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#sale_details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        function paymentDetails(salesId) {
+            // console.log(salesId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.histroy', 'salesId') }}',
+                    type: 'GET',
+                    data: {
+                        id: salesId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#payment_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+        function addPayment(paymentId) {
+            // console.log(paymentId);
+            var paid_by = document.getElementById('paid_by').value;
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.get', 'paymentId') }}',
+                    type: 'GET',
+                    data: {
+                        id: paymentId
+                    },
+
+                })
+
+                .done(function(data) {
+                    $("#amount").val(data.due);
+                    $("#old_due_amount").val(data.due);
+                    $("#paid_amount").val(data.paid);
+                    $("#total_amount").val(data.total_amount);
+                    $("#customerId").val(data.customer_id);
+                    $("#sId").val(data.id);
+                    // console.log(data.id);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+
+        function payingBy() {
+            var paid_by = document.getElementById('paid_by').value;
+            // alert(paid_by);
+            var ht = '';
+            if (paid_by == 'CC') {
+                ht = `<div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input name="pcc_no" type="number" id="pcc_no_1" class="form-control" placeholder="Credit Card No" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="pcc_holder" type="text" id="pcc_holder_1" class="form-control" placeholder="Holder Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <input name="phone" type="number" id="phone" class="form-control" placeholder="Phone Number" required>
+                                </div>
+                            </div>
+                        </div>`;
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Cheque') {
+                ht = `<div class="form-group"><label for="cheque_no_1">Cheque No</label>   
+                <input name="cheque_no" type="number" id="cheque_no" class="form-control cheque_no" required placeholder="Enter Cheque Number">
+                            </div>`;
+                $("#credit_card").html(ht);
+            } else if (paid_by == 'Bkash' || paid_by == 'Nagad' || paid_by == 'Rocket') {
+                ht = `<div class="form-group"><label for="mobile_banking">Transaction No</label>   
+                <input name="mobile_banking" type="number" id="mobile_banking" class="form-control" required placeholder="Enter Transaction Number">
+                            </div>`;
+                $("#credit_card").html(ht);
+            } else {
+                ht = '';
+                $("#credit_card").html(ht);
+            }
+        }
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

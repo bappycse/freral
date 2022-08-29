@@ -122,19 +122,30 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'settings'], function () {
 
         Route::resource('tax', TaxRateController::class);
+        Route::post('/tax-status', [TaxRateController::class, 'activeInactive'])
+        ->name('tax.status');
+
         Route::resource('brands', BrandController::class);
+        Route::post('/brand-status', [BrandController::class, 'activeInactive'])
+            ->name('brand.status');
+
         Route::resource('categories', CategoryController::class);
+        Route::get('category-status/{id}', [CategoryController::class, 'status'])->name('category.status');
 
         Route::get('special', [CategoryController::class, 'special'])->name('special');
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
+        Route::post('/special-status', [CategoryController::class, 'activeInactive'])
+            ->name('special.status');
 
         Route::get('home', [CategoryController::class, 'home'])->name('home');
         Route::get('home_edit/{id}', [CategoryController::class, 'home_edit'])->name('home_edit');
         Route::put('home_update/{id}', [CategoryController::class, 'home_update'])->name('home_update');
+        Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])
+            ->name('home.status');
 
         Route::resource('warehouses', WarehouseController::class);
-        Route::post('/slider-status', [WarehouseController::class, 'activeInactive'])
+        Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])
             ->name('warehouse.status');
 
         Route::resource('sitesettings', SiteSettingDetailsController::class);
@@ -144,13 +155,21 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('logo', LogoController::class);
         Route::resource('promo', PromoadsController::class);
+        Route::post('/promo-status', [PromoadsController::class, 'activeInactive'])
+            ->name('promo.status');
+
         Route::resource('expense_categories', ExpenseCategoryController::class);
+
         Route::resource('units', ProductUnitController::class);
+        Route::post('/unit-status', [ProductUnitController::class, 'activeInactive'])
+            ->name('unit.status');
 
         Route::resource('currencies', CurrencyController::class);
         Route::resource('customer_groups', CustomerGroupController::class);
 
         Route::resource('coupon', CouponController::class);
+        Route::get('coupon-status/{id}', [CouponController::class, 'status'])->name('coupon.status');
+
         Route::resource('divisions', DivisionController::class);
         Route::resource('districts', DistrictController::class);
         Route::resource('areas', AreaController::class);

@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Expense Category List
+    Unit List
 @endsection
 @section('content')
     <div class="row">
@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">System Settings</a></li>
-                <li class="active">List Expense Category</li>
+                <li class="active">List Unit</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
                 </li>
@@ -18,7 +18,7 @@
 
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Expense Category
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Unit
             </h2>
 
             <div class="box-icon">
@@ -58,15 +58,14 @@
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
-                                    <th style="min-width:30px; width: 30px; text-align: center;">
-                                       SL
-                                    </th>
+                                    <th>SL</th>
                                     <th>Unit Code</th>
                                     <th>Unit Name</th>
                                     <th>Base Unit</th>
                                     <th>Unit Value</th>
                                     <th>Operator</th>
                                     <th>Operation Value</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -83,6 +82,20 @@
                                             <td class="">{{ $unit->operator }}</td>
                                             <td class="">{{ $unit->unit_value }}</td>
                                             <td class="">{{ $unit->operation_value }}</td>
+                                            <td>
+                                                @if ($unit->status == 0)
+                                                    <span onclick="getUnitID({{ $unit->id }})" data-toggle="modal"
+                                                        data-target="#activeModal" class="row_status label label-danger">
+                                                        <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                    </span>
+                                                @elseif ($unit->status == 1)
+                                                    <span onclick="getUnitID({{ $unit->id }})" data-toggle="modal"
+                                                        data-target="#deactiveModal" class="row_status label label-success">
+                                                        <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                    </span>
+                                                @endif
+                                            </td>
+
                                             <td class="">
                                                 <div class="text-center">
                                                     <a href="#"
@@ -93,7 +106,7 @@
                                                     <a href="" onclick="editUnitModal({{ $unit->id }})"
                                                         data-toggle="modal" data-target="#editUnitsModalFOrm"
                                                         class="tip"
-                                                        data-original-title="Edit Expense Category"><i
+                                                        data-original-title="Edit Unit"><i
                                                             class="fa fa-edit"></i></a>
 
                                                     <a class="" href="#" onclick="
@@ -175,7 +188,7 @@
 
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary">Add Expense Category</button>
+                        <button class="btn btn-primary">Add Unit</button>
                     </div>
                 </form>
             </div>
@@ -190,7 +203,7 @@
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h4 class="modal-title w-100 font-weight-bold">Add Expense Category</h4>
+                    <h4 class="modal-title w-100 font-weight-bold">Add Unit</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -209,7 +222,66 @@
 
     {{-- End Edit Modal --}}
 
-
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.unit.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="unit_id" id="deactive_unit_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to deactivate the unit?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="0"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Deactivate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.unit.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="unit_id" id="active_unit_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to activate the unit?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="1"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Activate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
 @endsection
 @push('scripts')
 
@@ -235,7 +307,11 @@
                     alert("server not responding....");
                 })
         }
-
+        function getUnitID(unitID) {
+            // console.log(unitID);
+            $('#deactive_unit_id').val(unitID);
+            $('#active_unit_id').val(unitID);
+        }
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true

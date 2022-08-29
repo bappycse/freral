@@ -117,7 +117,15 @@ class SupplierController extends Controller
         }
         
     }
-
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Supplier::findOrFail($request->supplier_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Supplier Status change successfully');
+    }
     public function getAllDetails($id)
     {
         $data['warehouse'] = Warehouse::orderBy('id', "DESC")->get();
