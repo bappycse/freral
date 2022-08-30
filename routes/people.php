@@ -21,8 +21,9 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('supplier.store_from_purchase');
     Route::get('edit-store-from-purchase/{id}', [SupplierController::class, 'editStoreFromPurchase'])
         ->name('purchase.edit_store_from_purchase');
-    Route::patch('update-store-from-purchase/{id}', [SupplierController::class, 'updateStoreFromPurchase'])
+    Route::post('update-store-from-purchase', [SupplierController::class, 'updateStoreFromPurchase'])
         ->name('purchase.update_store_from_purchase');
+
     Route::post('/supplier-status', [SupplierController::class, 'activeInactive'])
         ->name('supplier.status');
 

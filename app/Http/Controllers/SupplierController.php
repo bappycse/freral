@@ -287,12 +287,12 @@ class SupplierController extends Controller
         }
     }
 
-    public function updateStoreFromPurchase(Request $request, $id)
+    public function updateStoreFromPurchase(Request $request)
     {
 
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required|email|unique:suppliers,email,' . $id,
+            'email' => 'required|email|unique:suppliers,email,' . $request->id,
             'phone' => 'required',
         ]);
         $supplierData = [
@@ -309,9 +309,11 @@ class SupplierController extends Controller
             'postal' => $request->postal,
             'status' => 1,
         ];
-        Supplier::where('id', $id)->update($supplierData);
-
-        return redirect()->back()->with('info', 'Update Successfully');
+        Supplier::where('id', $request->id)->update($supplierData);
+        $suppliers = Supplier::where('status', 1)->get();
+        $supplier_id = $request->id;
+        $view = view('admin.pages.people.supplier.updatelist', compact('suppliers','supplier_id'))->render();
+        return response()->json(['html' => $view]);
     }
     public function purchasePDF($id)
     {
