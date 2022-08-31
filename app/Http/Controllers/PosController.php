@@ -10,6 +10,7 @@ use App\Models\CustomerPayment;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductPrice;
+use App\Models\Suspense;
 use App\Models\TaxRate;
 use App\Models\User;
 use App\Models\Warehouse;
@@ -235,6 +236,8 @@ class PosController extends Controller
             return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
     }
+
+
 
     public function show(Request $request, $id)
     {

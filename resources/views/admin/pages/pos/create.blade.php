@@ -4,7 +4,7 @@
 @endsection
 @section('content')
     <div id="wrapper">
-        @include('admin.partials.header')
+        @include('admin.partials.pos-header')
         <div id="content">
             <div class="c1">
                 <div class="pos">
@@ -134,6 +134,7 @@
                                             <div style="clear:both;"></div>
                                         </div>
                                     </div>
+                                    <span id="response_message"></span>
                                 </div>
                                 <div id="print">
                                     <div id="left-middle" style="height: 53vh; min-height: 278px;">
@@ -356,7 +357,9 @@
                                                 <div class="col-xs-4" style="padding: 0;">
                                                     <div class="btn-group-vertical btn-block">
                                                         <button type="button" class="btn btn-warning btn-block btn-flat"
-                                                            id="suspend" tabindex="-1">
+                                                            id="suspend" data-toggle="modal"
+                                                            data-target="#suspendModal"
+                                                            onclick="return checkSuspendValue()" tabindex="-1">
                                                             Suspend </button>
                                                         <a href="{{ route('admin.pos.session_destroy') }}"
                                                             class="btn btn-danger btn-block btn-flat" id="reset"
@@ -393,6 +396,34 @@
 
                                     </div>
                                 </div>
+
+                            </div>
+                            <div class="modal fade in" id="suspendModal" tabindex="-1" role="dialog"
+                                aria-labelledby="payModalLabel" aria-hidden="true">
+                                <span id="suspendModalContent">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <button type="button" class="close" data-dismiss="modal"
+                                                    aria-hidden="true" tabindex="-1"><i class="fa fa-2x">×</i></button>
+                                                <h4 class="modal-title" id="susModalLabel">Suspend Sale</h4>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Please type reference note and submit to suspend this sale</p>
+
+                                                <div class="form-group">
+                                                    <label for="reference_note">Reference Note</label>
+                                                    <input type="text" name="reference_note" value="" class="form-control" id="reference_note">
+                                                </div>
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-primary"
+                                                    tabindex="-1" onclick="saveSuspend()">Submit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </span>
 
                             </div>
                             <div class="modal fade in" id="paymentModal" tabindex="-1" role="dialog"
@@ -447,7 +478,7 @@
                                                                                 <input name="amount[]" type="number"
                                                                                     id="amount_1" value=""
                                                                                     onkeyup="paymentCalculation(1)"
-                                                                                    class="pa form-control" required>
+                                                                                    class="form-control" required>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-sm-5 col-sm-offset-1">
@@ -604,7 +635,8 @@
                                                 </div>
                                                 <div class="btn-group">
                                                     <button style="z-index:10003;" class="btn btn-primary pos-tip"
-                                                        type="button" id="sellGiftCard" title=""
+                                                        type="button" id="sellGiftCard" data-toggle="modal"
+                                                        data-target="#gcModal" title=""
                                                         data-original-title="Sell Gift Card" tabindex="-1">
                                                         <i class="fa fa-credit-card" id="addIcon"></i> Sell Gift Card
                                                     </button>
@@ -643,7 +675,11 @@
             @foreach ($data['brands'] as $item)
                 <button id="brand" type="button" value="" class="btn-prni brand" tabindex="-1"
                     onclick="productByChange({{ $item->id }},2)">
-                    <img src="{{ @App::make('url')->to('/') . $item->logo }}" class="img-rounded img-thumbnail">
+                    @if ($item->logo)
+                        <img src="{{ @App::make('url')->to('/') . $item->logo }}" class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->brand_name }}</span>
                 </button>
             @endforeach
@@ -661,7 +697,12 @@
             @foreach ($data['catgories'] as $item)
                 <button id="category" type="button" value="" class="btn-prni category active" tabindex="-1"
                     onclick="productByChange({{ $item->id }},3)">
-                    <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}" class="img-rounded img-thumbnail">
+                    @if ($item->cover_photo)
+                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
+                            class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->name }}</span>
                 </button>
             @endforeach
@@ -679,7 +720,12 @@
             @foreach ($data['sub_catgories'] as $item)
                 <button id="subcategory" type="button" value="" class="btn-prni subcategory" tabindex="-1"
                     onclick="productByChange({{ $item->id }},3)">
-                    <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}" class="img-rounded img-thumbnail">
+                    @if ($item->cover_photo)
+                        <img src="{{ @App::make('url')->to('/') . $item->cover_photo }}"
+                            class="img-rounded img-thumbnail">
+                    @else
+                        <img src="{{ asset('admin/images') }}/no_image.png" class="img-rounded img-thumbnail">
+                    @endif
                     <span>{{ $item->name }}</span>
                 </button>
             @endforeach
@@ -1155,7 +1201,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" id="suspend_sale" class="btn btn-primary" tabindex="-1">Submit</button>
+                    <button type="button" class="btn btn-primary" tabindex="-1">Submit</button>
                 </div>
             </div>
         </div>
@@ -1192,8 +1238,6 @@
                     <p>Please update the information below. The field labels marked with * are required input
                         fields.</p>
                 </div>
-                {{-- <form action="" method="get" enctype="multipart/form-data" id="saleCuatomerForm"> --}}
-                {{-- @csrf --}}
 
                 <div class="modal-body mx-3 ">
                     <div class="md-form mb-4">
@@ -1227,12 +1271,10 @@
                         @enderror
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
-                    </div>
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
                 </div>
-                {{-- </form> --}}
+
             </div>
         </div>
     </div>
@@ -1894,6 +1936,57 @@
             }
         }
 
+        function checkSuspendValue() {
+            var cart_quantity = $('#cart_quantity').val();
+            if (cart_quantity == 0) {
+                // alert('Select Mimimum One Product!');
+                $('#suspendModalContent').html(
+                    `<div class="modal-dialog modal-sm">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <button type="button" class="bootbox-close-button close" data-dismiss="modal"
+                                    aria-hidden="true">
+                                    <i class="fa fa-2x">×</i>
+                                </button>
+                                <div class="bootbox-body">Please add product before payment. Thank you!</div>
+                            </div>
+                            <div class="modal-footer">
+                                <button data-bb-handler="ok" type="button" data-dismiss="modal"
+                                    class="btn btn-primary">OK</button>
+                            </div>
+                        </div>
+                    </div>`
+                );
+                return false;
+            }
+        }
+
+        function saveSuspend() {
+            var reference_note = $('#reference_note').val();
+            var customer_id = $('#customer_id').val();
+            var warehouse_id = $('#warehouse_id').val();
+            var sales_total_qty = $('#sales_total_qty').val();
+            var g_total = $('#g_total').val();
+            // console.log(reference_note);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.pos.suspend_store') }}",
+                data: {
+                    reference_note,
+                    customer_id,
+                    warehouse_id,
+                    sales_total_qty,
+                    g_total,
+                },
+                dataType: "json",
+                success: function(response) {
+                    console.log(response.html);
+                    $('#suspendModal').modal('hide');
+                    $('#response_message').html(response.html);
+                    window.location.reload();
+                }
+            });
+        }
 
         function removePaymentSection(i) {
 
@@ -1931,7 +2024,7 @@
                                 <div class="form-group">
                                     <label for="amount_${inc}">Amount *</label>
                                     <input name="amount[]" type="number" id="amount_${inc}" onkeyup="paymentCalculation(${inc})"
-                                        class="pa form-control"  value="" required>
+                                        class="form-control"  value="" required>
                                 </div>
                             </div>
                             <div class="col-sm-5 col-sm-offset-1">

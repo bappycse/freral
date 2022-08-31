@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PosController;
+use App\Http\Controllers\SuspendPosController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['auth']], function () {
@@ -20,6 +21,10 @@ Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['a
     Route::delete('/delete/{id}', [PosController::class, 'destroy'])
         ->name('delete');
 
+    Route::get('/suspend-store/', [SuspendPosController::class, 'store'])
+        ->name('suspend_store');
+    Route::get('/suspend-show/', [SuspendPosController::class, 'show'])
+        ->name('suspend_show');
 
     Route::get('/pos/search-product-details', [PosController::class, 'search_product_details'])
         ->name('search_product_details');
