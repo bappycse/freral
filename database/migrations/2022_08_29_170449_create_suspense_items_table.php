@@ -38,7 +38,7 @@ class CreateSuspenseItemsTable extends Migration
             
             $table->tinyInteger('status')->default(1);
             $table->timestamps();
-            // $table->softDeletes();
+            $table->softDeletes();
         });
     }
 

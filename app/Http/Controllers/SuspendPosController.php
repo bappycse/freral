@@ -12,11 +12,10 @@ class SuspendPosController extends Controller
 {
     public function store(Request $request)
     {
-    
+
 
         if (Session::has('pos_product_list')) {
             $products = Session::get('pos_product_list');
-            // return $products;
             $product_items = [];
             foreach ($products as $product) {
 
@@ -69,13 +68,13 @@ class SuspendPosController extends Controller
 
             // if ($checkQty == 1) {
 
-                $created_order = Suspense::create($product_order);
-                $created_order->suspense_items()->createMany($product_items);
+            $created_order = Suspense::create($product_order);
+            $created_order->suspense_items()->createMany($product_items);
 
 
-                $request->session()->forget('pos_product_list');
-                $request->session()->forget('pos_warehouse_customer');
-                return response()->json(['html' =>'Suspense Created Successfully!!']);
+            $request->session()->forget('pos_product_list');
+            $request->session()->forget('pos_warehouse_customer');
+            return response()->json(['html' => 'Suspense Created Successfully!!']);
             // } else {
 
             // }
@@ -85,13 +84,23 @@ class SuspendPosController extends Controller
 
             return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
-        
     }
     public function show()
     {
-        $result = Suspense::with('customer','suspense_items')->where('warehouse_id',Auth::user()->warehouse_id)->latest()->get();
+        $result = Suspense::with('customer', 'suspense_items')
+        ->where('warehouse_id', Auth::user()->warehouse_id)
+        ->latest()
+        ->get();
 
         $view = view('admin.pages.pos.suspendShow', compact('result'))->render();
         return response()->json(['html' => $view]);
+    }
+
+    public function edit($id)
+    {
+       return $result = Suspense::with('customer', 'suspense_items')
+        ->where('id', $id)
+        ->first();
+
     }
 }

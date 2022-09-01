@@ -48,7 +48,7 @@ class CreateSuspensesTable extends Migration
             // $table->integer('updated_by')->nullable();
             $table->boolean('status')->default(1);
             $table->timestamps();
-            // $table->softDeletes();
+            $table->softDeletes();
         });
     }
 

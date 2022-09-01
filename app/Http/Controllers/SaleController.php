@@ -63,7 +63,7 @@ class SaleController extends Controller
     public function create()
     {
         $billers = Auth::user();
-        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
+        $warehouses = Warehouse::where('status', 1)->orderBy('id', 'ASC')->get();
         $customers = Customer::orderBy('name', 'ASC')->get();
         $products = Product::orderBy('name', 'ASC')->get();
         $taxes = TaxRate::orderBy('name', 'ASC')->get();
@@ -393,7 +393,7 @@ class SaleController extends Controller
 
             $request->session()->put('update_cart_product_list', $update_cart_product_list);
         }
-        // return session()->get('update_cart_product_list'
+        // return session()->get('update_cart_product_list');
 
         return view('admin.pages.sales.edit', compact('product_orders', 'taxes', 'district', 'order_district_area'));
     }
@@ -955,7 +955,7 @@ class SaleController extends Controller
 
     public function generatePDF($id)
     {
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user', 'tax_rate')->findOrFail($id);
         // return view('admin.pages.sales.myPDF',compact('data'));
         view()->share('order_detail', $data);
         $pdf = PDF::loadView('admin.pages.sales.myPDF', $data);
@@ -965,7 +965,7 @@ class SaleController extends Controller
     public function printInvoice($id)
     {
         $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
-        return view('admin.pages.sales.printInvoice',compact('data'));
+        return view('admin.pages.sales.printInvoice', compact('data'));
     }
 
     public function salesSearch(Request $request, $id)
@@ -1000,12 +1000,12 @@ class SaleController extends Controller
     {
         if ($request->start_date) {
             $start_date = $request->start_date . ' 00:00:01';
-        }else{
+        } else {
             $start_date = NULL;
         }
         if ($request->end_date) {
             $end_date = $request->end_date . ' 23:59:59';
-        }else{
+        } else {
             $end_date = NULL;
         }
 

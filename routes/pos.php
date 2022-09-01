@@ -25,6 +25,8 @@ Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['a
         ->name('suspend_store');
     Route::get('/suspend-show/', [SuspendPosController::class, 'show'])
         ->name('suspend_show');
+    Route::get('/suspend-edit/{id}', [SuspendPosController::class, 'edit'])
+        ->name('suspend_edit');
 
     Route::get('/pos/search-product-details', [PosController::class, 'search_product_details'])
         ->name('search_product_details');
