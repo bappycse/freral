@@ -22,10 +22,10 @@ class PosController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:pos-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:pos-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:pos-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:pos-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:poses-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:poses-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:poses-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:poses-delete', ['only' => ['destroy']]);
     }
 
 
