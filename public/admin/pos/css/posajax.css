@@ -293,7 +293,7 @@ body:after {
 .btn-prni {
     border: 1px solid #eee;
     cursor: pointer;
-    height: 200px;
+    /* height: 200px; */
     margin: 0 0 3px 2px;
     padding: 2px;
     width: 12.5%;
@@ -319,7 +319,7 @@ body:after {
     border: 1px solid #e5e5e5;
 }*/
 .btn-prni span {
-    display: list-item;
+    display: flex;
     height: 45px;
     line-height: 15px;
     vertical-align: middle;
@@ -423,7 +423,7 @@ body:after {
 #subcategory-list,
 #brands-list {
     max-height: 585px;
-    overflow: hidden;
+    overflow: scroll ;
     position: absolute;
 }
 .font16 {
