@@ -617,8 +617,8 @@
                                                         <button id="" type="button" value=""
                                                             onclick="addProduct({{ $item->id }})" title=""
                                                             class="btn-prni btn-default product pos-tip">
-                                                            <img src="{{ $item->productImage->image }}"
-                                                                alt="product-image" class="img-rounded">
+                                                            <img src="{{ @App::make('url')->to('/') . $item->productImage->image }}"
+                                                                alt="{{ $item->name }}" class="img-rounded">
                                                             <span>{{ $item->name }}</span>
                                                         </button>
                                                     @endforeach
