@@ -30,22 +30,11 @@
                                     <i class="fa fa-plus"></i> Add Tax </a>
                             </li>
                             <li>
-                                <a href="admin/system_settings/import_categories" data-toggle="modal"
-                                    data-target="#myModal">
-                                    <i class="fa fa-plus"></i> Import Tax
-                                </a>
-                            </li>
-                            <li>
                                 <a href="#" id="excel" data-action="export_excel">
                                     <i class="fa fa-file-excel-o"></i> Export to
                                     Excel file </a>
                             </li>
                             <li class="divider"></li>
-                            <li>
-                                <a href="#" id="delete" data-action="delete">
-                                    <i class="fa fa-trash-o"></i> Delete
-                                    Tax </a>
-                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -82,17 +71,30 @@
                                         <td class=" sorting_1">{{ $tax->name }}</td>
                                         <td class="">{{ $tax->code }}</td>
                                         <td class="">{{ $tax->rate }}</td>
-                                        <td class="">{{ $tax->status }}</td>
+                                        <td class="">
+                                            @if ($tax->status == 0)
+                                                <span onclick="getTaxID({{ $tax->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($tax->status == 1)
+                                                <span onclick="getTaxID({{ $tax->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" title="" class="tip"
+                                                {{-- <a href="" title="" class="tip"
                                                     data-original-title="Print Barcodes"><i class="fa fa-print"></i>
-                                                </a>
-                                                <a href="" onclick="editTaxdModal({{ $tax->id }})" data-toggle="modal"
-                                                    data-target="#modalEditTaxdForm" class="tip"
+                                                </a> --}}
+                                                <a href="" onclick="editTaxdModal({{ $tax->id }})"
+                                                    data-toggle="modal" data-target="#modalEditTaxdForm" class="tip"
                                                     data-original-title="Edit Tax"><i class="fa fa-edit"></i>
                                                 </a>
-                                                <a class="" href="#" onclick="
+                                                {{-- <a class="" href="#"
+                                                    onclick="
                                                 var result = confirm('Are you sure you want to delete this record?');
                                                 if(result){
                                                 event.preventDefault();
@@ -104,12 +106,12 @@
                                                     action="{{ route('admin.tax.destroy', [$tax->id]) }}">
                                                     {{ csrf_field() }}
                                                     <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                </form> --}}
                                             </div>
                                         </td>
                                     </tr>
                                 @endforeach
-                                
+
                             </tbody>
                         </table>
                         {{-- {{ $brands->links() }} --}}
@@ -147,7 +149,8 @@
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="rate">Rate </label>
-                            <input type="number" min="0" name="rate" id="rate" class="form-control validate" required>
+                            <input type="number" min="0" name="rate" id="rate"
+                                class="form-control validate" required>
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
@@ -183,6 +186,66 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.tax.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="tax_id" id="deactive_tax_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to deactivate the tax?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="0"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Deactivate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {{-- Start  Deactive --}}
+            <form action="{{ route('admin.tax.status') }}" method="post">
+                @csrf
+                <input type="hidden" name="tax_id" id="active_tax_id" value="">
+                <div class="modal-body">
+                    <p>Are you sure to activate the tax?</p>
+                    <div class="form-group">
+                        <label class="checkbox" for="status">
+                            <input type="checkbox" name="status" value="1"  checked> Yes
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" value="Activate" class="btn btn-primary">
+                </div>
+            </form>
+            {{-- End  Deactive --}}
+        </div>
+    </div>
+</div>
 @endsection
 @push('scripts')
     <script>
@@ -210,6 +273,11 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+        function getTaxID(taxID) {
+            // console.log(taxID);
+            $('#deactive_tax_id').val(taxID);
+            $('#active_tax_id').val(taxID);
         }
         $(document).ready(function() {
             var table = $('#example').DataTable({

@@ -40,7 +40,7 @@
                 <div class="md-form mb-4">
                     <label for="district">District</label>
                     <select class="form-control" name="district_id" id="edit_district_id"
-                        onChange="getAreaModal()">
+                        onChange="getAreaEdit()">
                         {{-- <option
                             value="{{ $customer->customer_address ? $customer->customer_address->district_id : '' }}">
                             {{ $customer->customer_address ? $customer->customer_address->district->district_name : '' }}
@@ -80,7 +80,7 @@
 
                 <div class="md-form mb-4">
                     <label for="zip">Postal Code</label>
-                    <input type="text" name="edit_zip" class="form-control"
+                    <input type="text" name="zip" class="form-control"
                         value="{{ $customer->customer_address ? $customer->customer_address->zip : '' }}">
                 </div>
             </div>

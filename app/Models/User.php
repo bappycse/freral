@@ -28,6 +28,7 @@ class User extends Authenticatable
         'phone',
         'address',
         'password',
+        'warehouse_id',
         'status',
     ];
 

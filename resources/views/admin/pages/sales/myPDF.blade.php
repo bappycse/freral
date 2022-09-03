@@ -150,7 +150,7 @@
                                     {{ $details->unit_price }} </td>
                                 <td class="text-right">
                                     @php
-                                        $sub_total = $details->quantity * $details->unit_price;
+                                        $sub_total = $details->total_amount;
                                         $grand_total += $sub_total;
                                     @endphp
                                     {{ $sub_total }}
@@ -163,17 +163,16 @@
                         <tr>
                             <td colspan="4" style="text-align:right;">Total (BDT)
                             </td>
-                            <td>{{ $grand_total }}</td>
+                            <td class="text-right">{{ $grand_total }}</td>
                         </tr>
 
 
                         <tr>
                             <td colspan="4" style="text-align:right;">Order Discount (BDT)</td>
                             <td style="text-align:right;">
-                                <small>({{ $order_detail->order_items[0]->discount }})
-                                </small>
+                                
                                 @php
-                                    $discount = $order_detail->order_items[0]->discount;
+                                    $discount = $order_detail->order_discount;
                                 @endphp
                                 {{ $discount }}
                             </td>
@@ -181,8 +180,10 @@
                         <tr>
                             <td colspan="4" style="text-align:right;">Order Tax (BDT)</td>
                             <td style="text-align:right;">
+                                <small>({{ $order_detail->tax_rate->rate }})
+                                </small>
                                 @php
-                                    $tax = $order_detail->order_items[0]->item_tax;
+                                    $tax = $order_detail->taxes_value;
                                 @endphp
                                 {{ $tax }}
                             </td>
@@ -191,7 +192,7 @@
                             <td colspan="4" style="text-align:right;">Shipping (BDT)</td>
                             <td style="text-align:right;">
                                 @php
-                                    $shipping = $order_detail->shipping_value;
+                                    $shipping = $order_detail->shipping_charge;
                                 @endphp
                                 {{ $shipping }}
                             </td>

@@ -8,9 +8,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckDataController;
 use App\Http\Controllers\CouponController;
 use App\Http\Controllers\CurrencyController;
-use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerGroupController;
-use App\Http\Controllers\CustomerPaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\DivisionController;
@@ -20,23 +18,15 @@ use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductUnitController;
-use App\Http\Controllers\ReturnController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\SiteSettingDetailsController;
 use App\Http\Controllers\SliderController;
 use App\Http\Controllers\SocialEventController;
-use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PromoadsController;
-use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TaxRateController;
-use App\Http\Controllers\DeliveryManController;
 use App\Http\Controllers\ProductColorController;
-use App\Http\Controllers\ProductDeliveryController;
 use App\Http\Controllers\ProductSizeController;
-use App\Http\Controllers\SupplierPaymentController;
 use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,57 +38,26 @@ Route::get('/', function () {
 
 // Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
 
-Route::get('/pos-sales', function () {
-    return view('admin.pages.pos.pos_sales');
-});
 
-Route::get('/pos-sale-details-view', function () {
-    return view('admin.pages.pos.pos_sale_view');
-});
+// Route::get('/customer-group', function () {
+//     return view('admin.pages.settings.customer_group.index');
+// });
 
-Route::get('/pos-sale-modal-view', function () {
-    return view('admin.pages.pos.sale_modal_view');
-});
+// Route::get('/price-group', function () {
+//     return view('admin.pages.settings.price_group.index');
+// });
 
-Route::get('/view-receipt', function () {
-    return view('admin.pages.pos.view_receipt');
-});
+// Route::get('/shop-settings', function () {
+//     return view('admin.pages.frontend.shop_settings.index');
+// });
 
-Route::get('/system-settings', function () {
-    return view('admin.pages.settings.system_settings.index');
-});
+// Route::get('/list-page', function () {
+//     return view('admin.pages.frontend.pages.list_page');
+// });
 
-Route::get('/pos-settings', function () {
-    return view('admin.pages.pos.pos_settings');
-});
-
-Route::get('/list-printers', function () {
-    return view('admin.pages.pos.list_printers');
-});
-
-Route::get('/add-printers', function () {
-    return view('admin.pages.pos.add_printers');
-});
-
-Route::get('/customer-group', function () {
-    return view('admin.pages.settings.customer_group.index');
-});
-
-Route::get('/price-group', function () {
-    return view('admin.pages.settings.price_group.index');
-});
-
-Route::get('/shop-settings', function () {
-    return view('admin.pages.frontend.shop_settings.index');
-});
-
-Route::get('/list-page', function () {
-    return view('admin.pages.frontend.pages.list_page');
-});
-
-Route::get('/add-page', function () {
-    return view('admin.pages.frontend.pages.add_page');
-});
+// Route::get('/add-page', function () {
+//     return view('admin.pages.frontend.pages.add_page');
+// });
 
 require __DIR__ . '/auth.php';
 
@@ -126,23 +85,28 @@ require __DIR__ . '/reports.php';
 //Sales
 require __DIR__ . '/sales.php';
 
+//Pose Sale
+require __DIR__ . '/pos.php';
+
 //Quotation
 require __DIR__ . '/quotation.php';
 
 //People
 require __DIR__ . '/people.php';
 
-//People
+//Delivery
 require __DIR__ . '/delivery.php';
+
+
 
 // TestRoute
 Route::post('/getData', [TestController::class, 'getData'])->name('get.data');
 
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
-    
+
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
-    
+
     // check data for any table and colum
     Route::post('/check-data', [CheckDataController::class, 'checkData'])->name('check.data');
     Route::post('/check-brand-name', [CheckDataController::class, 'checkBrandName'])->name('check.brand_name');
@@ -158,20 +122,31 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     Route::group(['prefix' => 'settings'], function () {
 
         Route::resource('tax', TaxRateController::class);
+        Route::post('/tax-status', [TaxRateController::class, 'activeInactive'])
+        ->name('tax.status');
+
         Route::resource('brands', BrandController::class);
+        Route::post('/brand-status', [BrandController::class, 'activeInactive'])
+            ->name('brand.status');
+
         Route::resource('categories', CategoryController::class);
-        
+        Route::get('category-status/{id}', [CategoryController::class, 'status'])->name('category.status');
+
         Route::get('special', [CategoryController::class, 'special'])->name('special');
         Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
         Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
+        Route::post('/special-status', [CategoryController::class, 'activeInactive'])
+            ->name('special.status');
 
         Route::get('home', [CategoryController::class, 'home'])->name('home');
         Route::get('home_edit/{id}', [CategoryController::class, 'home_edit'])->name('home_edit');
         Route::put('home_update/{id}', [CategoryController::class, 'home_update'])->name('home_update');
+        Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])
+            ->name('home.status');
 
         Route::resource('warehouses', WarehouseController::class);
-        Route::post('/slider-status', [WarehouseController::class, 'activeInactive'])
-        ->name('warehouse.status');
+        Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])
+            ->name('warehouse.status');
 
         Route::resource('sitesettings', SiteSettingDetailsController::class);
         Route::get('sitesettings_details/{id}', [SiteSettingDetailsController::class, 'sitesettingsDetails'])->name('site-settings.details');
@@ -180,13 +155,21 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('logo', LogoController::class);
         Route::resource('promo', PromoadsController::class);
+        Route::post('/promo-status', [PromoadsController::class, 'activeInactive'])
+            ->name('promo.status');
+
         Route::resource('expense_categories', ExpenseCategoryController::class);
+
         Route::resource('units', ProductUnitController::class);
+        Route::post('/unit-status', [ProductUnitController::class, 'activeInactive'])
+            ->name('unit.status');
 
         Route::resource('currencies', CurrencyController::class);
         Route::resource('customer_groups', CustomerGroupController::class);
 
         Route::resource('coupon', CouponController::class);
+        Route::get('coupon-status/{id}', [CouponController::class, 'status'])->name('coupon.status');
+
         Route::resource('divisions', DivisionController::class);
         Route::resource('districts', DistrictController::class);
         Route::resource('areas', AreaController::class);
@@ -205,13 +188,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('sliders', SliderController::class);
         Route::post('/slider-status', [SliderController::class, 'activeInactive'])
-        ->name('slider.status');
+            ->name('slider.status');
         Route::resource('blogs', BlogController::class);
         Route::post('/blog-status', [BlogController::class, 'activeInactive'])
-        ->name('blog.status');
+            ->name('blog.status');
         Route::resource('eutube', EuTubeController::class);
         Route::post('/eutube-status', [EuTubeController::class, 'activeInactive'])
-        ->name('eutube.status');
+            ->name('eutube.status');
         Route::resource('social_events', SocialEventController::class);
     });
 

@@ -75,6 +75,7 @@
                                     <th>Slug</th>
                                     <th>Code</th>
                                     <th>Description</th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -104,6 +105,19 @@
                                         <td class="">{{ $brand->slug }}</td>
                                         <td class="">{{ $brand->code }}</td>
                                         <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
+                                        <td class="text-center">
+                                            @if ($brand->status == 0)
+                                                <span onclick="getBrandID({{ $brand->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($brand->status == 1)
+                                                <span onclick="getBrandID({{ $brand->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
+                                            @endif
+                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editBrandModal({{ $brand->id }})"
@@ -242,6 +256,66 @@
         </div>
     </div>
     {{-- End Edit Modal --}}
+    <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.brand.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="brand_id" id="deactive_brand_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the brand?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.brand.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="brand_id" id="active_brand_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the brand?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
+        </div>
+    </div>
 @endsection
 @push('scripts')
     <script>
@@ -395,6 +469,12 @@
                     }
                 });
             }, 2000);
+        }
+
+        function getBrandID(brandID) {
+            // console.log(brandID);
+            $('#deactive_brand_id').val(brandID);
+            $('#active_brand_id').val(brandID);
         }
         $(document).ready(function() {
             var table = $('#example').DataTable({

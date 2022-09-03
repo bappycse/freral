@@ -293,10 +293,22 @@ body:after {
 .btn-prni {
     border: 1px solid #eee;
     cursor: pointer;
-    height: 115px;
+    height: 200px;
     margin: 0 0 3px 2px;
     padding: 2px;
-    width: 10.5%;
+    width: 12.5%;
+    min-width: 100px;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 13px;
+}
+.btn-prni-cb {
+    border: 1px solid #eee;
+    cursor: pointer;
+    height: 128px;
+    margin: 0 0 3px 2px;
+    padding: 2px;
+    width: 12.5%;
     min-width: 100px;
     overflow: hidden;
     display: inline-block;
@@ -307,12 +319,12 @@ body:after {
     border: 1px solid #e5e5e5;
 }*/
 .btn-prni span {
-    display: table-cell;
+    display: list-item;
     height: 45px;
     line-height: 15px;
     vertical-align: middle;
     text-transform: uppercase;
-    width: 10.5%;
+    /* width: 10.5%; */
     min-width: 94px;
     overflow: hidden;
 }
@@ -320,7 +332,8 @@ body:after {
     background: #eee;
 }*/
 .btn-prni img {
-    max-height: 60px !important;
+    /*max-height: 60px !important;*/
+    width: 100%;
 }
 .btn-prni.active {
     background: #eee;
@@ -404,6 +417,7 @@ body:after {
     border: 1px solid #d8d8d8;
     background: #fff;
     padding: 10px 10px;
+    overflow-y: scroll;
 }
 #category-list,
 #subcategory-list,

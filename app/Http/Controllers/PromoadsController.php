@@ -111,4 +111,14 @@ class PromoadsController extends Controller
     {
         //
     }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        PromoAd::findOrFail($request->promoad_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'PromoAd Status change successfully');
+    }
 }

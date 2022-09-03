@@ -537,7 +537,9 @@
 
                     {{-- Start Update Modal --}}
                     <div id="UpdateSupplierFormModal"> </div>
-
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button class="btn btn-primary" onclick="updateSupplier()">Update</button>
+                    </div>
                     {{-- End Update Modal --}}
 
                 </div>
@@ -907,57 +909,6 @@
             }
         }
 
-        function saveSupplier() {
-            // $('#saleCuatomerForm').submit();
-            var company = $('#company').val();
-            var name = $('#name').val();
-            var vat = $('#vat').val();
-            var gst = $('#gst').val();
-            var email = $('#email').val();
-            var phone = $('#phone').val();
-            var address = $('#address').val();
-            var city = $('#city').val();
-            var state = $('#state').val();
-            var postal = $('#postal').val();
-            var country = $('#country').val();
-            $.ajax({
-                type: "get",
-                url: "{{ route('admin.supplier.store_from_purchase') }}",
-                data: {
-                    company,
-                    name,
-                    vat,
-                    gst,
-                    email,
-                    phone,
-                    address,
-                    city,
-                    state,
-                    postal,
-                    country,
-                },
-                dataType: "json",
-                success: function(response) {
-                    // console.log(response.html);
-                    $('#addSupllierModalForm').modal('hide');
-                    $('#supplier_section').html('');
-                    $('#replace_supplier_section').html(response.html);
-
-                    document.getElementById('company').value = '';
-                    document.getElementById('name').value = '';
-                    document.getElementById('vat').value = '';
-                    document.getElementById('gst').value = '';
-                    document.getElementById('email').value = '';
-                    document.getElementById('phone').value = '';
-                    document.getElementById('address').value = '';
-                    document.getElementById('city').value = '';
-                    document.getElementById('state').value = '';
-                    document.getElementById('postal').value = '';
-                    document.getElementById('country').value = '';
-                }
-            });
-        }
-
         $("#email").keyup(function() {
             var email = $(this).val();
 
@@ -1013,8 +964,60 @@
 
         });
 
+        function saveSupplier() {
+            // $('#saleCuatomerForm').submit();
+            var company = $('#company').val();
+            var name = $('#name').val();
+            var vat = $('#vat').val();
+            var gst = $('#gst').val();
+            var email = $('#email').val();
+            var phone = $('#phone').val();
+            var address = $('#address').val();
+            var city = $('#city').val();
+            var state = $('#state').val();
+            var postal = $('#postal').val();
+            var country = $('#country').val();
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.supplier.store_from_purchase') }}",
+                data: {
+                    company,
+                    name,
+                    vat,
+                    gst,
+                    email,
+                    phone,
+                    address,
+                    city,
+                    state,
+                    postal,
+                    country,
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.html);
+                    $('#addSupllierModalForm').modal('hide');
+                    $('#supplier_section').html('');
+                    $('#replace_supplier_section').html(response.html);
+
+                    document.getElementById('company').value = '';
+                    document.getElementById('name').value = '';
+                    document.getElementById('vat').value = '';
+                    document.getElementById('gst').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('phone').value = '';
+                    document.getElementById('address').value = '';
+                    document.getElementById('city').value = '';
+                    document.getElementById('state').value = '';
+                    document.getElementById('postal').value = '';
+                    document.getElementById('country').value = '';
+                }
+            });
+        }
+
         function getSupplier() {
             var supplierId = $("#supplier_id").children("option:selected").val();
+            $("#getSupplierId").val(supplierId);
             // alert(customerId);
             $.ajax({
                     url: '{{ URL::route('admin.purchase.edit_store_from_purchase', 'supplierId') }}',
@@ -1054,6 +1057,49 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+        function updateSupplier() {
+            // $('#saleCuatomerForm').submit();
+            var company = $('#edit_company').val();
+            var name = $('#edit_name').val();
+            var vat = $('#edit_vat').val();
+            var gst = $('#edit_gst').val();
+            var email = $('#edit_email').val();
+            var phone = $('#edit_phone').val();
+            var address = $('#edit_address').val();
+            var city = $('#edit_city').val();
+            var state = $('#edit_state').val();
+            var postal = $('#edit_postal').val();
+            var country = $('#edit_country').val();
+            var supplier_id = $('#getSupplierId').val();
+            $.ajax({
+                type: "POST",
+                url: "{{ route('admin.purchase.update_store_from_purchase') }}",
+                data: {
+                    id: supplier_id,
+                    company: company,
+                    name: name,
+                    vat: vat,
+                    gst: gst,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    city: city,
+                    state: state,
+                    postal: postal,
+                    country: country,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log(response.html);
+                    $('#modalSupplierEdit').modal('hide');
+                    $('#supplier_section').html('');
+                    $('#replace_supplier_section').html(response.html);
+                }
+            });
         }
         // barcode scanner double enter preventDefault
         $(":input").keypress(function(event) {

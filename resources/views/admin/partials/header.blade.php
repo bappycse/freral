@@ -124,64 +124,6 @@
                                 <img src="{{ asset('admin') }}/assets/images/english.png" class="language-img">
                                 &nbsp;&nbsp;English </a>
                         </li>
-                        <li>
-                            <a href="admin/welcome/language/french">
-                                <img src="{{ asset('admin') }}/assets/images/french.png" class="language-img">
-                                &nbsp;&nbsp;French </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/german">
-                                <img src="{{ asset('admin') }}/assets/images/german.png" class="language-img">
-                                &nbsp;&nbsp;German </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/indonesian">
-                                <img src="{{ asset('admin') }}/assets/images/indonesian.png" class="language-img">
-                                &nbsp;&nbsp;Indonesian </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/italian">
-                                <img src="{{ asset('admin') }}/assets/images/italian.png" class="language-img">
-                                &nbsp;&nbsp;Italian </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/portuguese-brazilian">
-                                <img src="{{ asset('admin') }}/assets/images/portuguese-brazilian.png"
-                                    class="language-img">
-                                &nbsp;&nbsp;Portuguese-brazilian </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/simplified-chinese">
-                                <img src="{{ asset('admin') }}/assets/images/simplified-chinese.png"
-                                    class="language-img">
-                                &nbsp;&nbsp;Simplified-chinese </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/spanish">
-                                <img src="{{ asset('admin') }}/assets/images/spanish.png" class="language-img">
-                                &nbsp;&nbsp;Spanish </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/thai">
-                                <img src="{{ asset('admin') }}/assets/images/thai.png" class="language-img">
-                                &nbsp;&nbsp;Thai </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/traditional-chinese">
-                                <img src="{{ asset('admin') }}/assets/images/traditional-chinese.png"
-                                    class="language-img">
-                                &nbsp;&nbsp;Traditional-chinese </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/turkish">
-                                <img src="{{ asset('admin') }}/assets/images/turkish.png" class="language-img">
-                                &nbsp;&nbsp;Turkish </a>
-                        </li>
-                        <li>
-                            <a href="admin/welcome/language/vietnamese">
-                                <img src="{{ asset('admin') }}/assets/images/vietnamese.png" class="language-img">
-                                &nbsp;&nbsp;Vietnamese </a>
-                        </li>
                         <li class="divider"></li>
                         <li>
                             <a href="admin/welcome/toggle_rtl">
@@ -196,9 +138,10 @@
                         <i class="fa fa-exclamation-triangle"></i>
                     </a>
                 </li>
+                
                 <li class="dropdown hidden-xs">
                     <a class="btn bdarkGreen tip" title="POS" data-placement="bottom"
-                        href="{{ route('admin.poses.index') }}">
+                        href="{{ route('admin.pos.create') }}">
                         <i class="fa fa-th-large"></i> <span class="padding05">POS</span>
                     </a>
                 </li>

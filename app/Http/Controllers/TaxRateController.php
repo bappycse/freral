@@ -72,4 +72,14 @@ class TaxRateController extends Controller
         TaxRate::destroy($id);
         return redirect()->back()->with('error', 'Tax Rate Deleted successfully!');
     }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        TaxRate::findOrFail($request->tax_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'TaxRate Status change successfully');
+    }
 }

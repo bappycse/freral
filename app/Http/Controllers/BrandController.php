@@ -50,27 +50,27 @@ class BrandController extends Controller
         if ($file = $request->file('logo')) {
             $path = 'brand/b';
             $fileName = $this->file($file, $path, 200, 95);
-        }else{
+        } else {
             $fileName = '';
         }
 
         if ($file = $request->file('banner')) {
             $path = 'brand/b';
             $bannerName = $this->file($file, $path, 1550, 400);
-        }else{
+        } else {
             $bannerName = '';
         }
 
-        if($request->meta_title!=''){
-            $meta_title=$request->meta_title;
-        }else{
-            $meta_title=$request->brand_name;
+        if ($request->meta_title != '') {
+            $meta_title = $request->meta_title;
+        } else {
+            $meta_title = $request->brand_name;
         }
 
-        if($request->meta_keyword!=''){
-            $meta_keyword=$request->meta_keyword;
-        }else{
-            $meta_keyword=$request->brand_name;
+        if ($request->meta_keyword != '') {
+            $meta_keyword = $request->meta_keyword;
+        } else {
+            $meta_keyword = $request->brand_name;
         }
 
         $brandData = [
@@ -149,7 +149,7 @@ class BrandController extends Controller
         } else {
             $bannerName = $oldData->banner;
         }
- 
+
 
 
         $brandData = [
@@ -180,7 +180,15 @@ class BrandController extends Controller
             Brand::destroy($id);
             return redirect()->back()->with('error', 'Brand Deleted successfully!');
         }
-        
-        
+    }
+
+    public function activeInactive(Request $request)
+    {
+        $this->validate($request, [
+            'status' => 'required'
+        ]);
+        Brand::findOrFail($request->brand_id)->update(array('status' => $request->status));
+        return redirect()->back()
+            ->with('info', 'Brand Status change successfully');
     }
 }

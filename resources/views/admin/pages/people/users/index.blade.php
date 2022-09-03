@@ -179,10 +179,10 @@
                                 class="form-control validate" required>
                         </div>
                         <div class="md-form mb-4">
-                            <label data-error="wrong" data-success="right" for="">User Roles</label>
+                            <label data-error="wrong" data-success="right" for="role">User Roles</label>
 
                             <span id="selectRole">
-                                <select name="role[]" id="" class="form-control select" multiple="">
+                                <select name="role[]" id="role" class="form-control select" multiple="">
                                     @forelse ($roles as $role)
                                         <option value="{{ $role->id }}">{{ $role->name }}</option>
                                     @empty
@@ -190,6 +190,17 @@
                                     @endforelse
                                 </select>
                             </span>
+                        </div>
+                        <div class="md-form mb-4">
+                            <label data-error="wrong" data-success="right" for="warehouse_id">Warehouse</label>
+                            <select name="warehouse_id" id="warehouse_id" class="form-control select">
+                                <option value="">Select Warehouse</option>
+                                @forelse ($warehouse as $item)
+                                    <option value="{{ $item->id }}">{{ ucfirst($item->name) }}</option>
+                                @empty
+                                    <option value="">Data not fund</option>
+                                @endforelse
+                            </select>
                         </div>
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="status">Status</label>

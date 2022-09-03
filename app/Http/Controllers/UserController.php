@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,8 @@ class UserController extends Controller
         $users = User::where('is_deleted', 0)
             ->orderBy('id', 'DESC')
             ->paginate(5);
-        return view('admin.pages.people.users.index', compact('users', 'roles'))
+        $warehouse = Warehouse::where('status',1)->get();
+        return view('admin.pages.people.users.index', compact('users', 'roles','warehouse'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -67,7 +69,8 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $roles = Role::all();
         $userRole = $user->roles->all();
-        return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole'));
+        $warehouse = Warehouse::where('status',1)->get();
+        return view('admin.pages.people.users.edit', compact('user', 'roles', 'userRole','warehouse'));
 
         // if ($request->ajax()) {
         //     $id = $request->id;

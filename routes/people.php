@@ -14,15 +14,18 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
     Route::resource('users', UserController::class); /// for  user
     /// for change user status...
     Route::post('/user-status', [UserController::class, 'activeInactive'])
-    ->name('user.status');
+        ->name('user.status');
 
     Route::resource('suppliers', SupplierController::class);
     Route::get('store-from-purchase', [SupplierController::class, 'storeFromPurchase'])
         ->name('supplier.store_from_purchase');
     Route::get('edit-store-from-purchase/{id}', [SupplierController::class, 'editStoreFromPurchase'])
         ->name('purchase.edit_store_from_purchase');
-    Route::patch('update-store-from-purchase/{id}', [SupplierController::class, 'updateStoreFromPurchase'])
+    Route::post('update-store-from-purchase', [SupplierController::class, 'updateStoreFromPurchase'])
         ->name('purchase.update_store_from_purchase');
+
+    Route::post('/supplier-status', [SupplierController::class, 'activeInactive'])
+        ->name('supplier.status');
 
     Route::resource('supplier-payment', SupplierPaymentController::class);
     Route::get('supplier/all-details/{id}', [SupplierController::class, 'getAllDetails'])
@@ -48,13 +51,20 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('supplier_balance_report_xlxs.balanceXLXS');
 
     Route::resource('customers', CustomerController::class);
+    Route::post('/customer-status', [CustomerController::class, 'activeInactive'])
+        ->name('customer.status');
+
     Route::get('store-from-sale', [CustomerController::class, 'storeFromSale'])
         ->name('customer.store_from_sale');
     Route::get('edit-store-from-sale/{id}', [CustomerController::class, 'editStoreFromSale'])
         ->name('customer.edit_store_from_sale');
-    Route::patch('update-store-from-sale/{id}', [CustomerController::class, 'updateStoreFromSale'])
+    Route::post('update-store-from-sale', [CustomerController::class, 'updateStoreFromSale'])
         ->name('customer.update_store_from_sale');
 
+    Route::get('store-from-pos', [CustomerController::class, 'storeFromPos'])
+        ->name('customer.store_from_pos');
+    Route::get('edit-store-from-pos/{id}', [CustomerController::class, 'editStoreFromPos'])
+        ->name('customer.edit_store_from_pos');
 
     Route::resource('customers-payment', CustomerPaymentController::class);
     Route::get('customer/all-details/{id}', [CustomerController::class, 'getAllDetails'])

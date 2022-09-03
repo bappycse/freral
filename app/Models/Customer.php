@@ -34,6 +34,7 @@ class Customer extends Authenticatable
         'social_id',
         'social_type',
         'password',
+        'status',
     ];
 
     /**

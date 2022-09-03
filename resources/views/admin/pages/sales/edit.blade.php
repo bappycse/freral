@@ -15,6 +15,7 @@
             </ul>
         </div>
     </div>
+    @include('admin.alert_message')
     <div class="box">
         <div class="box-header">
             <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Edit Sale</h2>
@@ -24,7 +25,6 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    @include('admin.alert_message')
                     <form action="{{ route('admin.sales.update', $product_orders->id) }}" enctype="multipart/form-data"
                         method="POST" onSubmit="return checkValue()">
                         @csrf
@@ -866,6 +866,7 @@
 
         function removeRow(id) {
             // console.log(id);
+            var titems = parseInt(0);
             $.ajax({
                 type: "get",
                 url: '{{ URL::route('admin.update_sales_cart_product_delete') }}',
@@ -908,6 +909,9 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onclick="removeRow(${value.product_id})"><i>
                                 </th>
                             </tr>`);
+                            var ntitems = titems + 1;
+                            $('#titems').html(ntitems);
+                            $('#titem').val(ntitems);
                             // total_qty = total_qty + value.sale_quantity;
                             // total_sales_price = total_sales_price + value.price;
                         });
