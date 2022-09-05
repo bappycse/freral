@@ -44,8 +44,8 @@ class CreateSuspensesTable extends Migration
 
             $table->string('reference_note')->nullable();
 
-            // $table->integer('created_by')->nullable();
-            // $table->integer('updated_by')->nullable();
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->boolean('status')->default(1);
             $table->timestamps();
             $table->softDeletes();

@@ -37,6 +37,9 @@ class CreateSuspenseItemsTable extends Migration
             $table->decimal('total_amount',19,2)->default(0);
             
             $table->tinyInteger('status')->default(1);
+            
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

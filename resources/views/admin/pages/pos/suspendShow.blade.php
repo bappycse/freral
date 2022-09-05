@@ -10,7 +10,8 @@
             <ul class="">
                 <li class="text-center">
                     @forelse ($result as $item)
-                        <a href="{{ route('admin.pos.suspend_edit',$item->id) }}" class="btn btn-info sus_sale" id="1">
+                    {{-- {{ route('admin.pos.suspend_edit',$item->id) }} --}}
+                        <a href="" class="btn btn-info sus_sale" id="1">
                             <p>{{ $item->reference_note }}</p>
                             <strong>{{ ucfirst($item->customer->name) }}</strong>
                             <br>Date: {{ $item->created_at }}
