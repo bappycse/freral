@@ -137,8 +137,8 @@
                                     <span id="response_message"></span>
                                 </div>
                                 <div id="print">
-                                    <div id="left-middle" style="height: 53vh; min-height: 278px;">
-                                        <div id="product-list" style="height: 0px; min-height: 278px;"
+                                    <div id="left-middle" style="height: 53vh; min-height: 400px;">
+                                        <div id="product-list" style="height: 0px; min-height: 400px;"
                                             class="ps-container">
                                             <table
                                                 class="table items table-striped table-bordered table-condensed table-hover sortable_table"
@@ -319,6 +319,7 @@
                                                     <td class="text-right"
                                                         style="padding: 5px 10px;font-size: 14px; font-weight:bold;">
                                                         <span id="ttax2">0.00</span>
+                                                        <input type="hidden" name="taxes_value" id="tax_value" value="0">
                                                     </td>
                                                     <td style="padding: 5px 10px;">Discount <a href="#"
                                                             id="ppdiscount" tabindex="-1">
@@ -327,20 +328,22 @@
                                                     </td>
                                                     <td class="text-right" style="padding: 5px 10px;font-weight:bold;">
                                                         <span id="tds">0.00</span>
+                                                        <input type="hidden" name="ord_discount" id="ord_discount" value="0">
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td style="padding: 5px 10px; border-top: 1px solid #666; border-bottom: 1px solid #333; font-weight:bold; background:#333; color:#FFF;"
                                                         colspan="2">
-                                                        Total Payable <a href="#" id="pshipping" tabindex="-1">
+                                                        Shipping Charge <a href="#" id="pshipping" tabindex="-1">
                                                             <i class="fa fa-plus-square"></i>
                                                         </a>
                                                         <span id="tship"></span>
+                                                        <input type="hidden" name="shipping" id="shipping" value="0">
                                                     </td>
                                                     <td class="text-right"
                                                         style="padding:5px 10px 5px 10px; font-size: 14px;border-top: 1px solid #666; border-bottom: 1px solid #333; font-weight:bold; background:#333; color:#FFF;"
                                                         colspan="2">
-                                                        <span id="gtotal">{{ $s_total }}</span>
+                                                        Total Payable: <span id="gtotal">{{ $s_total }}</span>
                                                     </td>
                                                     <input type="hidden" name="g_total" id="g_total"
                                                         value="{{ $s_total }}">
@@ -413,13 +416,14 @@
 
                                                 <div class="form-group">
                                                     <label for="reference_note">Reference Note</label>
-                                                    <input type="text" name="reference_note" value="" class="form-control" id="reference_note">
+                                                    <input type="text" name="reference_note" value=""
+                                                        class="form-control" id="reference_note">
                                                 </div>
 
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-primary"
-                                                    tabindex="-1" onclick="saveSuspend()">Submit</button>
+                                                <button type="button" class="btn btn-primary" tabindex="-1"
+                                                    onclick="saveSuspend()">Submit</button>
                                             </div>
                                         </div>
                                     </div>
@@ -478,6 +482,7 @@
                                                                                 <input name="amount[]" type="number"
                                                                                     id="amount_1" value=""
                                                                                     onkeyup="paymentCalculation(1)"
+                                                                                    onclick="paymentCalculation(1)"
                                                                                     class="form-control" required>
                                                                             </div>
                                                                         </div>
@@ -531,6 +536,8 @@
                                                             </div>
                                                         </div>
                                                         <div id="multi-payment"></div>
+                                                        <input type="hidden" name="total_payment_number"
+                                                            id="total_payment_number" value="1">
                                                         <button type="button" class="btn btn-primary col-md-12 addButton"
                                                             onclick="addMorePayment()"><i class="fa fa-plus"></i> Add More
                                                             Payments</button>
@@ -553,11 +560,11 @@
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td>Total Paying</td>
+                                                                        <td>Paid</td>
                                                                         <td class="text-right">
                                                                             <span id="total_paying">0.00</span>
                                                                         </td>
-                                                                        <td>Balance</td>
+                                                                        <td>Due</td>
                                                                         <td class="text-right">
                                                                             <span id="balance">0.00</span>
                                                                         </td>
@@ -617,8 +624,8 @@
                                                         <button id="" type="button" value=""
                                                             onclick="addProduct({{ $item->id }})" title=""
                                                             class="btn-prni btn-default product pos-tip">
-                                                            <img src="{{ $item->productImage->image }}"
-                                                                alt="product-image" class="img-rounded">
+                                                            <img src="{{ @App::make('url')->to('/') . $item->productImage->image }}"
+                                                                alt="{{ $item->name }}" class="img-rounded">
                                                             <span>{{ $item->name }}</span>
                                                         </button>
                                                     @endforeach
@@ -1169,7 +1176,7 @@
                                 <option value="{{ $item->id }}">{{ $item->rate }}</option>
                             @endforeach
                         </select>
-                        <input type="hidden" name="taxes_value" id="tax_value" value="">
+                        
                     </div>
 
                 </div>
@@ -1575,56 +1582,64 @@
             var customer_id = $('#customer_id').val();
             var titems = parseInt($('#titem').val());
             // console.log(titems);
-            if (warehouse_id && customer_id) {
-                $.ajax({
-                    type: "get",
-                    url: '{{ URL::route('admin.pos.search_product_details') }}',
-                    data: {
-                        id: product_id,
-                        warehouse_id: warehouse_id,
-                        sale_quantity: 1,
-                        customer_id: customer_id,
-                        type: 1
-                    },
-                    success: function(response) {
-                        // console.log(response);
-                        $("#add_item").val('');
-                        if (response.data == 0) {
-                            alert(response.msg);
-                        } else {
-                            $('#cart_quantity').val(1);
-                            var unit_price = response.price;
-                            var offer_price = response.offer_price;
-                            var quantity = response.quantity;
-                            // var tax_rate = response.tax_rate;
+            if (warehouse_id == '') {
 
-                            var offer_start_date = Date.parse(response.offer_start_date);
-                            var offer_end_date = Date.parse(response.offer_end_date);
+                alert('Please Select Warehouse');
 
-                            if (offer_price > 0 && offer_start_date <= Date.now() &&
-                                offer_end_date >= Date.now()) {
-                                var discount = unit_price - offer_price;
-                                var sale_price = offer_price;
-                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                var sub_total = sale_price;
+            } else if (customer_id == '') {
+
+                alert('Please Select Customer');
+            } else {
+                if (warehouse_id && customer_id) {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.pos.search_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
                             } else {
-                                var sale_price = unit_price;
-                                var discount = 0;
-                                // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
-                                var sub_total = sale_price;
-                            }
-                            // console.log(response.id);
-                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
-                            if (ckdup) {
-                                var oldQty = $('#quantity_' + response.product_id + '').val();
-                                oldQty++;
-                                var total_amount = sale_price * oldQty;
-                                // alert(total_amount);
-                                $('#subTotal_' + response.product_id + '').html(total_amount);
-                                $('#quantity_' + response.product_id + '').val(oldQty);
-                                sales_get_total_amount_quantity();
-                            } else {
-                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                $('#cart_quantity').val(1);
+                                var unit_price = response.price;
+                                var offer_price = response.offer_price;
+                                var quantity = response.quantity;
+                                // var tax_rate = response.tax_rate;
+
+                                var offer_start_date = Date.parse(response.offer_start_date);
+                                var offer_end_date = Date.parse(response.offer_end_date);
+
+                                if (offer_price > 0 && offer_start_date <= Date.now() &&
+                                    offer_end_date >= Date.now()) {
+                                    var discount = unit_price - offer_price;
+                                    var sale_price = offer_price;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                } else {
+                                    var sale_price = unit_price;
+                                    var discount = 0;
+                                    // var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+                                    var sub_total = sale_price;
+                                }
+                                // console.log(response.id);
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    var oldQty = $('#quantity_' + response.product_id + '').val();
+                                    oldQty++;
+                                    var total_amount = sale_price * oldQty;
+                                    // alert(total_amount);
+                                    $('#subTotal_' + response.product_id + '').html(total_amount);
+                                    $('#quantity_' + response.product_id + '').val(oldQty);
+                                    sales_get_total_amount_quantity();
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
                                     <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                         ${response.sku} - ${response.name}
                                         <input type="hidden" name="checkDuplicate" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -1642,20 +1657,21 @@
                                         <i class="fa fa-times" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                     </td>
                                 </tr>`);
-                                var ntitems = titems + 1;
-                                $('#titems').html(ntitems);
-                                $('#titem').val(ntitems);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
 
-                                sales_get_total_amount_quantity();
+                                    sales_get_total_amount_quantity();
+                                }
+
                             }
-
-                        }
-                        sales_get_total_amount_quantity();
-                    },
-                    dataType: 'json',
-                    maxResults: 10,
-                    delay: 100
-                });
+                            sales_get_total_amount_quantity();
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
             }
         }
 
@@ -1901,10 +1917,12 @@
             var shipping_charge = parseInt($("#shipping_charge").val());
             // console.log(shipping_charge);
             $("#tship").html(shipping_charge);
+            $("#shipping").val(shipping_charge);
 
             var order_discount = parseInt($("#order_discount").val());
             // console.log(order_discount);
             $("#tds").html(order_discount);
+            $("#ord_discount").val(order_discount);
 
             grandTotal();
             paidAmount();
@@ -1990,26 +2008,38 @@
 
         function removePaymentSection(i) {
 
-            var currentPayment = parseInt($('#total_payment').val());
-            var minusPayment = parseInt($('#amount_' + i).val());
+            // var currentPayment = parseInt($('#total_payment').val());
+            // var minusPayment = parseInt($('#amount_' + i).val());
 
-            netPayment = currentPayment - minusPayment;
+            // netPayment = currentPayment - minusPayment;
 
-            $('#total_payment').val(netPayment);
-            $('#total_paying').html(netPayment);
+            // $('#total_payment').val(netPayment);
+            // $('#total_paying').html(netPayment);
 
-            var grand_total = parseInt($('#g_total').val());
-            var balance = 0;
-            balance = grand_total - netPayment;
-            $('#balance').html(balance);
+            // var grand_total = parseInt($('#g_total').val());
+            // var balance = 0;
+            // balance = grand_total - netPayment;
+            // $('#balance').html(balance);
 
             $('.well_' + i).remove();
             $('#close_' + i).remove();
+            var total_payment_number = $('#total_payment_number').val();
+            $('#total_payment_number').val(parseInt(total_payment_number)-1);
+            paymentCalculation(1);
         }
 
         var inc = 1;
 
         function addMorePayment() {
+            var totalPayment = 0;
+            for (let index = 1; index <= inc; index++) {
+                totalPayment = parseInt($('#amount_'+index+'').val());
+                // alert(totalPayment);
+                if (!totalPayment) {
+                    alert('Please add amoutn valiue');
+                    return false;
+                }
+            }
             inc++;
             // alert(inc);
             $('#multi-payment').append(
@@ -2023,8 +2053,8 @@
                             <div class="col-sm-5">
                                 <div class="form-group">
                                     <label for="amount_${inc}">Amount *</label>
-                                    <input name="amount[]" type="number" id="amount_${inc}" onkeyup="paymentCalculation(${inc})"
-                                        class="form-control"  value="" required>
+                                    <input name="amount[]" type="number" id="amount_${inc}" onkeyup="paymentCalculation(${inc})" 
+                                    onclick="paymentCalculation(${inc})" class="form-control"  value="" required>
                                 </div>
                             </div>
                             <div class="col-sm-5 col-sm-offset-1">
@@ -2059,6 +2089,9 @@
                     </div>
                 </div>`
             );
+            var total_payment_number = $('#total_payment_number').val();
+            $('#total_payment_number').val(parseInt(total_payment_number)+1);
+            // console.log(total_number_payment);
         }
 
         function payingBy(inc) {
@@ -2131,8 +2164,14 @@
 
 
         function paymentCalculation(i) {
+            // alert(i);
             setTimeout(() => {
-                var totalPayment = parseInt(0);
+                var total_payment_number = $('#total_payment_number').val();
+                var totalPayment = 0;
+                for (let index = 1; index <= total_payment_number; index++) {
+                    totalPayment+=parseInt($('#amount_'+index+'').val());
+                }
+                // alert(totalPayment);
                 // $("input[class *= 'pa']").each(function() {
                 //     totalPayment += +$(this).val();
                 // });

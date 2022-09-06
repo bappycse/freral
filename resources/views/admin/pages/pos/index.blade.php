@@ -119,22 +119,7 @@
                                                 $balance += $item->due;
                                             @endphp
                                             {{ $item->due }}</td>
-                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
-                                            <div class="text-center">
-
-                                                @if ($item->payment_status == 2)
-                                                    <span
-                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
-                                                @elseif($item->payment_status == 0)
-                                                    <span
-                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
-                                                @elseif($item->payment_status == 1)
-                                                    <span
-                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
-                                                @endif
-
-                                            </div>
+                                        
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
                                             <div class="text-center">
@@ -152,6 +137,23 @@
                                                     <span class="label label-success">{{ 'Delivered' }}</span>
                                                 @elseif ($item->order_status == 6)
                                                     <span class="label label-warning">{{ 'Partial-Delivered' }}</span>
+                                                @endif
+
+                                            </div>
+                                        </td>
+                                        <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
+                                            data-target="#modalDetails">
+                                            <div class="text-center">
+
+                                                @if ($item->payment_status == 2)
+                                                    <span
+                                                        class="payment_status label label-warning">{{ 'Partial' }}</span>
+                                                @elseif($item->payment_status == 0)
+                                                    <span
+                                                        class="payment_status label label-danger">{{ 'Due' }}</span>
+                                                @elseif($item->payment_status == 1)
+                                                    <span
+                                                        class="payment_status label label-success">{{ 'Paid' }}</span>
                                                 @endif
 
                                             </div>

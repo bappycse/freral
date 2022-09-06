@@ -142,9 +142,6 @@
 </form>
 
 <script>
-    $(document).ready(function() {
-        $('#update_parent_cateory').select2();
-    });
     $("#update_name").keyup(function() {
         // alert('OK');
         var Text = $(this).val();

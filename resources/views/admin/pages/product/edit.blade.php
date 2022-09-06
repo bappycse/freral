@@ -6,8 +6,7 @@
 @push('styles')
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
-    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet" type="text/css" />
     <style>
         /* product details scroll style */
         .descripDiv {
@@ -199,8 +198,7 @@
 
                             <label for="shipping_type">Shipping Type</label>
                             <select class="form-control" name="shipping_type" id="shipping_type" required>
-                                <option value="flat rate"
-                                    {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
+                                <option value="flat rate" {{ $product->shipping_type == 'flat rate' ? 'selected' : '' }}>
                                     flat rate</option>
                                 <option value="free shipping"
                                     {{ $product->shipping_type == 'free shipping' ? 'selected' : '' }}>free shipping
@@ -236,7 +234,7 @@
                             </select>
 
                             <label for="manufacture_country">Manufacture Country</label>
-                            <select class="form-control" name="manufacture_country_id" id="manufacture_country">
+                            <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 <option value="" class="form-control">Select Country</option>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}"
@@ -245,7 +243,7 @@
                                 @empty
                                 @endforelse
                             </select>
-
+                            <div class="error-msg" id="manufacture_country_error"></div>
                             <label for="cost_price">Cost Price </label>
                             <input class="form-control set_null" name="cost_price" value="{{ $product->cost_price }}"
                                 id="cost_price" />
@@ -278,8 +276,8 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
-                                        <input class="form-control" type="number" min="1"
-                                            name="quantity[]" id="quantity_{{ $item->id }}"
+                                        <input class="form-control" type="number" min="1" name="quantity[]"
+                                            id="quantity_{{ $item->id }}"
                                             value="{{ $product->productPrices[$loop->index]['quantity'] }}" readonly>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
@@ -413,11 +411,11 @@
                             <input class="form-control" type="number" min="1" name="tax_rate"
                                 value="{{ $product->tax_rate }}" id="tax_rate">
                             <label for="featured">Featured</label>
-                            <input class="form-control" type="text" name="featured"
-                                value="{{ $product->featured }}" id="featured">
+                            <input class="form-control" type="text" name="featured" value="{{ $product->featured }}"
+                                id="featured">
                             <label for="hsn_code">HSN Code</label>
-                            <input class="form-control" type="text" name="hsn_code"
-                                value="{{ $product->hsn_code }}" id="hsn_code">
+                            <input class="form-control" type="text" name="hsn_code" value="{{ $product->hsn_code }}"
+                                id="hsn_code">
 
                         </div>
                     </div>
@@ -444,8 +442,7 @@
                                         <option value="CatalogSearch"
                                             {{ $product->visibility == 'CatalogSearch' ? 'selected' : '' }}>
                                             CatalogSearch </option>
-                                        <option value="Catalog"
-                                            {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>
+                                        <option value="Catalog" {{ $product->visibility == 'Catalog' ? 'selected' : '' }}>
                                             Catalog </option>
                                     </select>
 
@@ -572,8 +569,7 @@
 
 @push('scripts')
     <!-- Include SmartWizard JavaScript source -->
-    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript">
-    </script>
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         $(document).ready(function() {
@@ -652,6 +648,10 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
+                            return false;
+                        } else if ($('#manufacture_country').val() == "") {
+                            $("#manufacture_country_error").html(
+                                '<b style="color:red;">Manufacture Country field is required</b><br/>');
                             return false;
                         } else {
                             return true;

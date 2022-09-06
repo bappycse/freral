@@ -6,8 +6,7 @@
 @push('styles')
     {{-- <link href="image.css" rel="stylesheet" type="text/css" /> --}}
     <!-- CSS -->
-    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet"
-        type="text/css" />
+    <link href="{{ asset('admin') }}/smart_wizard/smart_wizard_all.min.css" rel="stylesheet" type="text/css" />
     <style>
         /* product details scroll style */
         .descripDiv {
@@ -201,14 +200,14 @@
                             </select>
 
                             <label for="manufacture_country">Manufacture Country</label>
-                            <select class="form-control" name="manufacture_country_id" id="manufacture_country">
+                            <select class="form-control" name="manufacture_country_id" id="manufacture_country" required>
                                 <option value="" class="form-control">Select Country</option>
                                 @forelse ($m_countries as $m_country)
                                     <option value="{{ $m_country->id }}">{{ $m_country->name }}</option>
                                 @empty
                                 @endforelse
                             </select>
-
+                            <div class="error-msg" id="manufacture_country_error"></div>
                             <label for="cost_price">Cost Price </label>
                             <input class="form-control set_null" type="number" value="0" name="cost_price"
                                 id="cost_price" />
@@ -483,8 +482,7 @@
 
 @push('scripts')
     <!-- Include SmartWizard JavaScript source -->
-    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript">
-    </script>
+    <script src="{{ asset('admin') }}/smart_wizard/jquery.smartWizard.min.js" type="text/javascript"></script>
 
     <script type="text/javascript">
         $(document).ready(function() {
@@ -570,6 +568,10 @@
                         } else if ($('#product_availability').val() == "") {
                             $("#product_availability_error").html(
                                 '<b style="color:red;">Product Availability field is required</b><br/>');
+                            return false;
+                        } else if ($('#manufacture_country').val() == "") {
+                            $("#manufacture_country_error").html(
+                                '<b style="color:red;">Manufacture Country field is required</b><br/>');
                             return false;
                         } else {
                             return true;

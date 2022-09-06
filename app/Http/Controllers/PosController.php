@@ -22,10 +22,10 @@ class PosController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:pos-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
-        $this->middleware('permission:pos-create', ['only' => ['create', 'store']]);
-        $this->middleware('permission:pos-edit', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:pos-delete', ['only' => ['destroy']]);
+        $this->middleware('permission:poses-list|pos-create|pos-edit|pos-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:poses-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:poses-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:poses-delete', ['only' => ['destroy']]);
     }
 
 
@@ -76,9 +76,9 @@ class PosController extends Controller
         // return $request->all();
         $total_qty = $request->quantity1;
         $taxes_value =  $request->taxes_value ? $request->taxes_value : 0;
-        $shipping = $request->shipping_charge ? $request->shipping_charge : 0;
+        $shipping = $request->shipping ? $request->shipping : 0;
         $total = $request->sub_total_amount + $taxes_value + $shipping;
-        $order_discount = $request->order_discount ? $request->order_discount : 0;
+        $order_discount = $request->ord_discount ? $request->ord_discount : 0;
         // $tax_id = $request->taxes_id;
         // $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
         $grand_total = $total - $order_discount;
@@ -88,7 +88,13 @@ class PosController extends Controller
         $customer_id = $request->customer_id;
         $customer = Customer::findOrFail($customer_id);
         $customer_details = CustomerAddress::where('customer_id', $customer_id)->first();
-
+        if($grand_total > $request->total_payment){
+            $payment_status = 0;
+        }elseif($grand_total = $request->total_payment){
+            $payment_status = 1;
+        }else{
+            $payment_status = 2;
+        }
         if (Session::has('pos_product_list')) {
             $products = Session::get('pos_product_list');
             // return $products;
@@ -116,7 +122,7 @@ class PosController extends Controller
                 array_push($product_items, $product_item);
             }
 
-            $product_order = [
+        $product_order = [
                 'customer_id' => $request->customer_id,
                 'biller_id' => Auth::user()->id,
                 'warehouse_id' => $request->warehouse_id,
@@ -156,12 +162,12 @@ class PosController extends Controller
                 'order_discount' => $order_discount,
                 'grand_total' => $grand_total,
 
-                'paid' => $grand_total ? $grand_total : 0,
-                'due' => 0,
+                'paid' => $request->total_payment ? $request->total_payment : 0,
+                'due' => $grand_total - $request->total_payment,
 
                 'order_status' => 5,
                 'payment_term' => 'Cash',
-                'payment_status' => 1,
+                'payment_status' => $payment_status,
 
                 'order_date' => date('Y-m-d'),
                 'sale_note' => $request->sale_note,

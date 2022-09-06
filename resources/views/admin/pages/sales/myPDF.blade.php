@@ -4,9 +4,9 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="text-center" style="margin-bottom:20px;">
-                @if ( $order_detail->warehouse)
-                <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
-                alt="{{ $order_detail->warehouse->name }}">
+                @if ($order_detail->warehouse)
+                    <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
+                        alt="{{ $order_detail->warehouse->name }}">
                 @endif
             </div>
             <div class="clearfix"></div>
@@ -170,7 +170,7 @@
                         <tr>
                             <td colspan="4" style="text-align:right;">Order Discount (BDT)</td>
                             <td style="text-align:right;">
-                                
+
                                 @php
                                     $discount = $order_detail->order_discount;
                                 @endphp
@@ -180,7 +180,7 @@
                         <tr>
                             <td colspan="4" style="text-align:right;">Order Tax (BDT)</td>
                             <td style="text-align:right;">
-                                <small>({{ $order_detail->tax_rate->rate }})
+                                <small>({{ $order_detail->tax_rate ? $order_detail->tax_rate->rate : 0 }})
                                 </small>
                                 @php
                                     $tax = $order_detail->taxes_value;

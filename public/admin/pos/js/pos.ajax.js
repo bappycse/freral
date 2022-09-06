@@ -94,13 +94,13 @@ $(document).ready(function () {
         $('#staffnote').val(staffnote);
     }
 
-    if ((posshipping = localStorage.getItem('posshipping'))) {
-        $('#posshipping').val(posshipping);
-        shipping = parseFloat(posshipping);
+    if ((shipping_charge = localStorage.getItem('shipping_charge'))) {
+        $('#shipping_charge').val(shipping_charge);
+        shipping = parseFloat(shipping_charge);
     }
     $('#pshipping').click(function (e) {
         e.preventDefault();
-        shipping = $('#posshipping').val() ? $('#posshipping').val() : shipping;
+        shipping = $('#shipping_charge').val() ? $('#shipping_charge').val() : shipping;
         $('#shipping_input').val(shipping);
         $('#sModal').modal();
     });
@@ -110,8 +110,8 @@ $(document).ready(function () {
     $(document).on('click', '#updateShipping', function () {
         var s = parseFloat($('#shipping_input').val() ? $('#shipping_input').val() : '0');
         if (is_numeric(s)) {
-            $('#posshipping').val(s);
-            localStorage.setItem('posshipping', s);
+            $('#shipping_charge').val(s);
+            localStorage.setItem('shipping_charge', s);
             shipping = s;
             loadItems();
             $('#sModal').modal('hide');
@@ -218,8 +218,8 @@ $(document).ready(function () {
                                 if (localStorage.getItem('postax2')) {
                                     localStorage.removeItem('postax2');
                                 }
-                                if (localStorage.getItem('posshipping')) {
-                                    localStorage.removeItem('posshipping');
+                                if (localStorage.getItem('shipping_charge')) {
+                                    localStorage.removeItem('shipping_charge');
                                 }
                                 if (localStorage.getItem('posref')) {
                                     localStorage.removeItem('posref');
@@ -270,8 +270,8 @@ $(document).ready(function () {
                     if (localStorage.getItem('postax2')) {
                         localStorage.removeItem('postax2');
                     }
-                    if (localStorage.getItem('posshipping')) {
-                        localStorage.removeItem('posshipping');
+                    if (localStorage.getItem('shipping_charge')) {
+                        localStorage.removeItem('shipping_charge');
                     }
                     if (localStorage.getItem('posref')) {
                         localStorage.removeItem('posref');
