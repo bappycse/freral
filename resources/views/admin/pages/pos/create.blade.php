@@ -480,7 +480,7 @@
                                                                             <div class="form-group">
                                                                                 <label for="amount_1">Amount *</label>
                                                                                 <input name="amount[]" type="number"
-                                                                                    id="amount_1" value=""
+                                                                                    id="amount_1" value="0"
                                                                                     onkeyup="paymentCalculation(1)"
                                                                                     onclick="paymentCalculation(1)"
                                                                                     class="form-control" required>
@@ -1169,8 +1169,8 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group">
-                        <label for="taxes_id">Order Tax</label>
-                        <select name="taxes_id" id="taxes_id" class="form-control pos-input-tip">
+                        <label for="taxes">Order Tax</label>
+                        <select name="taxes" id="taxes_id" class="form-control pos-input-tip">
                             <option value="">No Tax</option>
                             @foreach ($data['taxes'] as $item)
                                 <option value="{{ $item->id }}">{{ $item->rate }}</option>
@@ -2036,7 +2036,7 @@
                 totalPayment = parseInt($('#amount_'+index+'').val());
                 // alert(totalPayment);
                 if (!totalPayment) {
-                    alert('Please add amoutn valiue');
+                    alert('Please add amount value!!');
                     return false;
                 }
             }
@@ -2054,7 +2054,7 @@
                                 <div class="form-group">
                                     <label for="amount_${inc}">Amount *</label>
                                     <input name="amount[]" type="number" id="amount_${inc}" onkeyup="paymentCalculation(${inc})" 
-                                    onclick="paymentCalculation(${inc})" class="form-control"  value="" required>
+                                    onclick="paymentCalculation(${inc})" class="form-control"  value="0" required>
                                 </div>
                             </div>
                             <div class="col-sm-5 col-sm-offset-1">

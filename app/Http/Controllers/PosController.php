@@ -150,7 +150,7 @@ class PosController extends Controller
                 'billing_address' => $customer_details ? $customer_details->address : NUll,
                 'billing_company' => NUll,
 
-                'tax_rate_id' => $request->taxes_id,
+                'tax_rate_id' => $request->taxes,
                 'taxes_value' => $request->taxes_value,
 
                 'reference_no' => $request->reference_no,
