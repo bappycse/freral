@@ -566,7 +566,7 @@
                                                                         </td>
                                                                         <td>Due</td>
                                                                         <td class="text-right">
-                                                                            <span id="balance">0.00</span>
+                                                                            <span id="balance">{{ $s_total }}</span>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -1852,6 +1852,7 @@
 
                     $("#item_count").html(result.sale_quantity);
                     $("#twt").html(result.sale_amount);
+                    $("#balance").html(result.sale_amount);
 
                     calculateTaxShippingDiscount();
                     grandTotal();
@@ -1874,6 +1875,7 @@
             $("#gtotal").html(grand_total);
             $("#g_total").val(grand_total);
             $("#twt").html(grand_total);
+            $("#balance").html(grand_total);
             // $("#gtotal").html(sub_total_amount);
             // console.log('shipping_charge ' + shipping_charge);
             // console.log('order_discount ' + order_discount);
