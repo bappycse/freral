@@ -74,7 +74,6 @@
                                     <th>Name</th>
                                     <th>Slug</th>
                                     <th>Code</th>
-                                    <th>Description</th>
                                     <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
@@ -104,7 +103,6 @@
                                         <td class=" sorting_1">{{ $brand->brand_name }}</td>
                                         <td class="">{{ $brand->slug }}</td>
                                         <td class="">{{ $brand->code }}</td>
-                                        <td class="">{{ Str::limit($brand->logo_description, 50) }}</td>
                                         <td class="text-center">
                                             @if ($brand->status == 0)
                                                 <span onclick="getBrandID({{ $brand->id }})" data-toggle="modal"
