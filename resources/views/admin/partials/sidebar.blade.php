@@ -399,15 +399,15 @@
                         </li> --}}
                         <li id="" class="{{ request()->is('admin/settings/units') ? 'active' : '' }}">
                             <a href="{{ route('admin.units.index') }}"> <i class="fa fa-wrench"></i><span
-                                    class="text">Product Units</span> </a>
+                                    class="text">Units</span> </a>
                         </li>
                         <li id="" class="{{ request()->is('admin/settings/productcolor') ? 'active' : '' }}">
                             <a href="{{ route('admin.productcolor.index') }}"> <i class="fa fa-paint-brush"></i><span
-                                    class="text">Product Color</span> </a>
+                                    class="text">Colors</span> </a>
                         </li>
                         <li id="" class="{{ request()->is('admin/settings/productsize') ? 'active' : '' }}">
                             <a href="{{ route('admin.productsize.index') }}"> <i class="fa fa-file-text"></i><span
-                                    class="text">Product Size</span> </a>
+                                    class="text">Size</span> </a>
                         </li>
                         {{-- <li id="system_settings_variants">
                             <a href="admin/system_settings/variants"> <i class="fa fa-tags"></i><span
