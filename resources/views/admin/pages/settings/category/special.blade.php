@@ -16,8 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Category List
-            </h2>
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Category List</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -40,7 +39,7 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                           
+
                         </ul>
                     </li>
                 </ul>
@@ -144,68 +143,67 @@
     </div>
     {{-- End Edit Modal --}}
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.special.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="special_id" id="deactive_special_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the special?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.special.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="special_id" id="deactive_special_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the special?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.special.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="special_id" id="active_special_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the special?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.special.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="special_id" id="active_special_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the special?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
     {{-- Add Category Modal --}}
     @include('admin.pages.settings.category.category-add-modal');
-
 @endsection
 @push('scripts')
     <script>
@@ -241,6 +239,7 @@
             });
 
         });
+
         function getSpecialID(specialID) {
             // console.log(specialID);
             $('#deactive_special_id').val(specialID);
