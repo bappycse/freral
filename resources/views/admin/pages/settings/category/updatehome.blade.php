@@ -1,4 +1,4 @@
-<form action="{{ route('admin.home_update', $home->id) }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('admin.category.home_update', $home->id) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
     <div class="modal-body mx-3">
@@ -13,12 +13,11 @@
                 <img src="{{ @App::make('url')->to('/') . $special->special_category_image }}" width="100"
                     class="img-fluid img-thumbnail">
             </div> --}}
-            
+
             <div class="md-form mb-4">
                 <label data-error="wrong" data-success="right" for="home_status">Home Status</label>
                 <select id="home_status" name="home_status" class="form-control">
-                    <option value="0" {{ $home->status == 0 ? 'selected' : '' }}>No</option>
-                    <option value="1" {{ $home->status == 1 ? 'selected' : '' }}>Yes</option>
+                    <option value="1" {{ $home->home_view == 1 ? 'selected' : '' }}>Yes</option>
                 </select>
             </div>
         </div>

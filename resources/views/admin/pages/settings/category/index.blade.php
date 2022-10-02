@@ -42,6 +42,10 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
+                            <li>
+                                <a href="">
+                                    <i class="fa fa-plus"></i>Add Category by CSV </a>
+                            </li>
 
                         </ul>
                     </li>

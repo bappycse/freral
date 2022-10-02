@@ -383,7 +383,7 @@
                                     class="text">Categories</span> <span class="chevron closed"></span>
                             </a>
                             <ul
-                                style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/special') || request()->is('admin/settings/home') ? 'display: block' : 'display: none' }}">
+                                style="{{ request()->is('admin/settings/categories') || request()->is('admin/settings/category/special') || request()->is('admin/settings/category/home') ? 'display: block' : 'display: none' }}">
 
                                 <li id=""
                                     class="{{ request()->is('admin/settings/categories') ? 'active' : '' }}">
@@ -391,11 +391,11 @@
                                             class="fa fa-folder-open"></i><span class="text">All Categories</span> </a>
                                 </li>
                                 <li id="" class="{{ request()->is('admin/settings/special') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.special') }}"> <i class="fa fa-folder-open"></i><span
+                                    <a href="{{ route('admin.category.special') }}"> <i class="fa fa-folder-open"></i><span
                                             class="text">Special Categories</span> </a>
                                 </li>
                                 <li id="" class="{{ request()->is('admin/settings/home') ? 'active' : '' }}">
-                                    <a href="{{ route('admin.home') }}"> <i class="fa fa-folder-open"></i><span
+                                    <a href="{{ route('admin.category.home') }}"> <i class="fa fa-folder-open"></i><span
                                             class="text">Home View Categories</span> </a>
                                 </li>
                             </ul>

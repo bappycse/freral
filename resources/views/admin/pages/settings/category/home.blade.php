@@ -40,7 +40,7 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            
+
                         </ul>
                     </li>
                 </ul>
@@ -154,7 +154,7 @@
                 </button>
             </div>
             {{-- Start  Deactive --}}
-            <form action="{{ route('admin.home.status') }}" method="post">
+            <form action="{{ route('admin.category.home.status') }}" method="post">
                 @csrf
                 <input type="hidden" name="home_id" id="deactive_home_id" value="">
                 <div class="modal-body">
@@ -184,7 +184,7 @@
                 </button>
             </div>
             {{-- Start  Deactive --}}
-            <form action="{{ route('admin.home.status') }}" method="post">
+            <form action="{{ route('admin.category.home.status') }}" method="post">
                 @csrf
                 <input type="hidden" name="home_id" id="active_home_id" value="">
                 <div class="modal-body">
@@ -211,7 +211,7 @@
         function editSpCatModal(homeId) {
             // console.log(homeId);
             $.ajax({
-                    url: '{{ URL::route('admin.home_edit', 'homeId') }}',
+                    url: '{{ URL::route('admin.category.home_edit', 'homeId') }}',
                     type: 'GET',
                     data: {
                         id: homeId
