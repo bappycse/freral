@@ -44,9 +44,10 @@ use PDF;
 
 class ProductController extends Controller
 {
-    use ImageUpload;
-    use File;
+    use ImageUpload; // for file upload ..
+    use File; // for only image file upload and resize image, with multiple image.
 
+    // for controller Permission manage
     function __construct()
     {
         $this->middleware('permission:products-list|products-create|products-edit|products-delete', ['only' => ['index', 'show']]);
@@ -54,11 +55,9 @@ class ProductController extends Controller
         $this->middleware('permission:products-edit', ['only' => ['edit', 'update']]);
         $this->middleware('permission:products-delete', ['only' => ['destroy',]]);
     }
-    public function index(Request $request)
-    {
 
-        // $per_page = $request->per_page ?: 10;
-        // $keyword = $request->keyword;
+    public function index()
+    {
         $warehouses = Warehouse::all();
         $products = Product::with([
             'brand',
@@ -72,11 +71,11 @@ class ProductController extends Controller
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
             ->get();
-        // ->withPath('products?keyword=' . $request->keyword);
-        // return view('admin.pages.product.index', compact('products', 'per_page', 'keyword'));
 
         return view('admin.pages.product.index', compact('products', 'warehouses'));
     }
+
+    // for get filtered result by warehouse
     public function getDataByWarehouse($warehouse_id)
     {
         $result = ProductPrice::where('warehouse_id', $warehouse_id)
@@ -133,6 +132,10 @@ class ProductController extends Controller
         ));
     }
 
+    /*
+    for get sub categories result under parent category, it's return sub categories html by render.
+    */
+
     public function getSubCategories(Request $request)
     {
         if ($request->ajax()) {
@@ -143,6 +146,9 @@ class ProductController extends Controller
         }
     }
 
+    /*
+    this method used for create product data, at first received data and store in session click step by step using by step-from ajax.
+    */
     public function receiveData(Request $request)
     {
         $sdata = $request->session()->get('product');
@@ -237,9 +243,7 @@ class ProductController extends Controller
         }
 
         // print_r($sdata);
-
         // return $sdata;
-
 
     }
 
@@ -269,7 +273,7 @@ class ProductController extends Controller
 
         $data['created_by'] = Auth::user()->id;
 
-        // file upload //
+        // file upload using trait //
         if ($request->hasfile('manual')) {
             $manual = $request->file('manual');
             $folder = 'files';
@@ -300,7 +304,6 @@ class ProductController extends Controller
             }
             $data['images'] = $product_img;
         }
-
 
         // Log::info($data);
 
@@ -395,12 +398,10 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Product Created successfully!');
 
         // dd($data);
-
     }
 
     public function show(Request $request, $id)
     {
-
         $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
         }, 'productPrices' => function ($query) {
@@ -411,7 +412,6 @@ class ProductController extends Controller
         } else {
             $result->avg_cost = $result->cost_price;
         }
-
 
         $view = view('admin.pages.product.product_details_modal_body', compact('result'))->render();
         return response()->json(['html' => $view]);
@@ -482,7 +482,7 @@ class ProductController extends Controller
 
         $data['created_by'] = Auth::user()->id;
 
-        // file upload //
+        // file upload using trait//
         if ($request->hasfile('manual')) {
             $manual = $request->file('manual');
             $folder = 'files';
@@ -576,12 +576,10 @@ class ProductController extends Controller
 
         ]);
 
-
         $product_model = Product::findOrFail($id);
         $product_model->update($product);
 
         $brand = Brand::findOrFail($product['brand_id']);
-
 
         if ($data['categories'] != []) {
 
@@ -613,9 +611,7 @@ class ProductController extends Controller
         if ($product_on_purchase_item ||  $product_on_adjustment_item) {
             return redirect()->back()->with('error', 'Product can not be deleted as it has purchase attachment.');
         } else {
-
             $product_model = Product::findOrFail($id);
-
             $product_model->delete();
             $product_model->categories()->detach();
             $product_model->productPrices()->delete();
@@ -624,6 +620,7 @@ class ProductController extends Controller
             return redirect()->back()->with('error', 'Product Deleted successfully!');
         }
     }
+
     public function remove_product_image(Request $request)
     {
         if ($request->ajax()) {
@@ -638,6 +635,7 @@ class ProductController extends Controller
             return response()->json($productImage);
         }
     }
+
     public function productPublish($id)
     {
         Product::where('id', $id)->update(array('status' => 1));
@@ -647,11 +645,6 @@ class ProductController extends Controller
     {
         Product::where('id', $id)->update(array('status' => 0));
         return back();
-    }
-
-    public function import_csv()
-    {
-        return 'Ok';
     }
 
     public function search_product(Request $request)
