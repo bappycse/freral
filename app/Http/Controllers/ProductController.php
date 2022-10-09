@@ -489,7 +489,6 @@ class ProductController extends Controller
             $data['manual'] = $this->uploadLocal($manual, null, $folder);
         }
 
-
         // multiple image upload using File trait//
         if ($file['img'] = $request->file('image')) {
             $path1 = 'product/normal-';
@@ -497,9 +496,9 @@ class ProductController extends Controller
             $path3 = 'product/thumb-';
             $path4 = 'product/thumb2-';
 
+            /* don't need image delete now  */
             // if ($product_model->productImages) {
             //     foreach ($product_model->productImages as $olditem) {
-
             //         Storage::delete('public' . $olditem->image);
             //         Storage::delete('public' . $olditem->large_image);
             //         Storage::delete('public' . $olditem->image_thumb);
@@ -647,6 +646,7 @@ class ProductController extends Controller
         return back();
     }
 
+    /* product search result by product sku or name for sale or like that.. */
     public function search_product(Request $request)
     {
         $products = [];
@@ -674,7 +674,6 @@ class ProductController extends Controller
             }
         }
         // return ($products);
-
         if ($product) {
             $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
             return  response()->json($results);
@@ -690,6 +689,8 @@ class ProductController extends Controller
             return response()->json($results);
         }
     }
+
+    /* product search result by product sku or name for purchase or like that.. */
     public function search_product_for_purchase(Request $request)
     {
         $products = [];
@@ -716,7 +717,6 @@ class ProductController extends Controller
                     ->get();
             }
         }
-
         // return ($products);
         if ($product) {
             $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
@@ -734,6 +734,7 @@ class ProductController extends Controller
         }
     }
 
+    /* this method is retured product details for sale or return sale or like that */
     public function search_product_details(Request $request)
     {
 
@@ -790,7 +791,6 @@ class ProductController extends Controller
                     "tax_rate" => $product_details->tax_rate,
                     "offer_start_date" => $product_details->offer_start_date,
                     "offer_end_date" => $product_details->offer_end_date,
-
                     "customer_id" => $customer_id,
                 );
                 $request->session()->put('cart_product_list', $cart_product_list);
@@ -848,7 +848,6 @@ class ProductController extends Controller
                             "tax_rate" => $product_details->tax_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
-
                             "customer_id" => $customer_id,
                         );
 
@@ -873,7 +872,6 @@ class ProductController extends Controller
                             "tax_rate" => $value['tax_rate'],
                             "offer_start_date" => $value['offer_start_date'],
                             "offer_end_date" => $value['offer_end_date'],
-
                             "customer_id" => $customer_id,
                         );
                     }
@@ -903,14 +901,12 @@ class ProductController extends Controller
                         "tax_rate" => $product_details->tax_rate,
                         "offer_start_date" => $product_details->offer_start_date,
                         "offer_end_date" => $product_details->offer_end_date,
-
                         "customer_id" => $customer_id,
                     );
                     $request->session()->push('cart_product_list', $cart_product_list);
                 }
             }
             //$request->session()->forget('cart_product_list');
-
             //return $cart_product_list;
 
             return response()->json($product_details);
@@ -923,9 +919,9 @@ class ProductController extends Controller
         }
     }
 
+    /* this method is retured product details for purchase or purchase return or like that */
     public function search_purchase_product_details(Request $request)
     {
-
         $product_id = $request->id;
         $warehouse_id = $request->warehouse_id;
         $sale_quantity = $request->sale_quantity;
@@ -936,15 +932,15 @@ class ProductController extends Controller
 
         if ($product_details) {
             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+
             if (!$order_warehouse_customer) {
                 $order_warehouse_customers = array(
-
                     "warehouse_id" => $warehouse_id,
                     "customer_id" => $customer_id,
-
                 );
                 $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
             }
+
             $cart_list = $request->session()->get('cart_product_list');
             if (!$cart_list) {
                 if (strtotime($product_details->offer_start_date)  <= now() && strtotime($product_details->offer_end_date) >= now()) {
@@ -970,7 +966,6 @@ class ProductController extends Controller
                     "tax_rate" => $product_details->tax_rate,
                     "offer_start_date" => $product_details->offer_start_date,
                     "offer_end_date" => $product_details->offer_end_date,
-
                     "customer_id" => $customer_id,
                 );
                 $request->session()->put('cart_product_list', $cart_product_list);
@@ -1010,10 +1005,8 @@ class ProductController extends Controller
                             "tax_rate" => $product_details->tax_rate,
                             "offer_start_date" => $product_details->offer_start_date,
                             "offer_end_date" => $product_details->offer_end_date,
-
                             "customer_id" => $customer_id,
                         );
-
 
                         $product_has = 1;
                     } else {
@@ -1036,7 +1029,6 @@ class ProductController extends Controller
                             "tax_rate" => $cart_product_list_pp[$key]['tax_rate'],
                             "offer_start_date" => $cart_product_list_pp[$key]['offer_start_date'],
                             "offer_end_date" => $cart_product_list_pp[$key]['offer_end_date'],
-
                             "customer_id" => $customer_id,
                         );
                     }
@@ -1066,14 +1058,12 @@ class ProductController extends Controller
                         "tax_rate" => $product_details->tax_rate,
                         "offer_start_date" => $product_details->offer_start_date,
                         "offer_end_date" => $product_details->offer_end_date,
-
                         "customer_id" => $customer_id,
                     );
                     $request->session()->push('cart_product_list', $cart_product_list);
                 }
             }
             //$request->session()->forget('cart_product_list');
-
             //return $cart_product_list;
 
             return response()->json($product_details);
@@ -1086,6 +1076,7 @@ class ProductController extends Controller
         }
     }
 
+    /* for product all details with tabing */
     public function all_details(Request $request, $id)
     {
         $data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
@@ -1252,6 +1243,7 @@ class ProductController extends Controller
         return $exl;
     }
 
+    /* following methods are import products by csv  */
     public function importView(Request $request)
     {
         return view('admin.pages.product.importFile');
@@ -1264,12 +1256,5 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')
             ->with('success', 'Product Imported Successfully!');
     }
-    public function downloadCsv()
-    {
-        // echo public_path();
-        // return response()->download(public_path('csv/sample_product.csv'));
-        // $path = public_path('csv/sample_product.csv');
-        // $fileName = 'sample_product.csv';
-        // return Response::download($path, $fileName, ['Content-Type: application/csv']);
-    }
+
 }
