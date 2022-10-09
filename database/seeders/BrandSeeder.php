@@ -7,11 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 class BrandSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
         $brands = [
@@ -503,9 +498,9 @@ class BrandSeeder extends Seeder
 
         foreach ($brands as $key => $brand) {
             DB::table('brands')->insert([
-                'brand_name'=> $brand,
+                'brand_name' => $brand,
                 'slug' => \Str::slug($brand),
-                'special' =>0,
+                'special' => 0,
                 'logo' => null,
                 'logo_alt' => "$brand-img",
                 'logo_description' => 'Brand logo description',
@@ -518,6 +513,5 @@ class BrandSeeder extends Seeder
 
             ]);
         }
-
     }
 }
