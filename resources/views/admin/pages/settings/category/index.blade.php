@@ -1,4 +1,4 @@
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+{{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
 @extends('admin.layouts.master')
 @section('title')
     Category List
@@ -118,15 +118,15 @@
                                             <td class="">
                                                 <div class="text-center">
                                                     @if ($category->status == 1)
-                                                    <a href="{{ route('admin.category.status', $category->id) }}">
-                                                        <i class="fa fa-unlock"></i>
-                                                    </a>
-                                                @else
-                                                    <a href="{{ route('admin.category.status', $category->id) }}">
-                                                        <i class="fa fa-lock"></i>
-                                                    </a>
-                                                @endif
-                                                <span> &nbsp; &nbsp; &nbsp; </span>
+                                                        <a href="{{ route('admin.category.status', $category->id) }}">
+                                                            <i class="fa fa-unlock"></i>
+                                                        </a>
+                                                    @else
+                                                        <a href="{{ route('admin.category.status', $category->id) }}">
+                                                            <i class="fa fa-lock"></i>
+                                                        </a>
+                                                    @endif
+                                                    <span> &nbsp; &nbsp; &nbsp; </span>
                                                     <a href="" onclick="editCatModal({{ $category->id }})"
                                                         data-toggle="modal" data-target="#modalEditForm" class="tip"
                                                         data-original-title="Edit Category"><i class="fa fa-edit"></i></a>

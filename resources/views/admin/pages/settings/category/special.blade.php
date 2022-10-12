@@ -204,7 +204,7 @@
     </div>
 </div>
     {{-- Add Category Modal --}}
-    @include('admin.pages.settings.category.category-add-modal');
+    @include('admin.pages.settings.category.category-add-modal')
 
 @endsection
 @push('scripts')
