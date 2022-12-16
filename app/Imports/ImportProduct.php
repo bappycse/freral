@@ -19,26 +19,11 @@ use Illuminate\Support\Facades\Validator;
 
 class ImportProduct implements ToCollection, WithStartRow, WithHeadingRow
 {
-    /**
-     * @param array $row
-     *
-     * @return \Illuminate\Database\Eloquent\Model|null
-     */
 
     public function startRow(): int
     {
         return 2;
     }
-
-    // public function model(array $row)
-    // {
-    //     return new Product([
-    //         'sku' => $row[0],
-    //         'name' => $row[1]
-    //     ]);
-
-    // }
-
 
     public function collection(Collection $rows)
     {
@@ -102,7 +87,6 @@ class ImportProduct implements ToCollection, WithStartRow, WithHeadingRow
             } else {
                 $group_display_type = 1;
             }
-
 
             $product = Product::create([
                 'sku' => $row[0],

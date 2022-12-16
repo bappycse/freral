@@ -1,8 +1,10 @@
-{{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
 @extends('admin.layouts.master')
 @section('title')
     Category List
 @endsection
+@push('styles')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+@endpush
 @section('content')
     <div class="row">
         <div class="col-sm-12 col-md-12">
@@ -17,9 +19,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Category List
-            </h2>
-
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Category List</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -42,6 +42,10 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
+                            <li>
+                                <a href="">
+                                    <i class="fa fa-plus"></i>Add Category by CSV </a>
+                            </li>
 
                         </ul>
                     </li>
@@ -73,77 +77,75 @@
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($categories as $category)
                                     <tr>
-                                        <div class="odd">
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/') . $category->cover_photo }}"
-                                                        data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/') . $category->cover_photo }}"
-                                                            alt="" style="width:30px; height:30px;"></a>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/') . $category->banner_photo }}"
-                                                        data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/') . $category->banner_photo }}"
-                                                            alt="" style="width:30px; height:30px;"></a>
-                                                </div>
-                                            </td>
-                                            <td class="">{{ $category->code }}</td>
-                                            <td class=" sorting_1">{{ $category->name }}</td>
-                                            <td class="">{{ $category->slug }}</td>
-                                            @if ($category->parent_id != '')
-                                                @if ($category->parent)
-                                                    <td>{{ $category->parent->name }}</td>
-                                                @else
-                                                    <td>Parent Category Deleted</td>
-                                                @endif
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="{{ @App::make('url')->to('/') . $category->cover_photo }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ @App::make('url')->to('/') . $category->cover_photo }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="text-center">
+                                                <a href="{{ @App::make('url')->to('/') . $category->banner_photo }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ @App::make('url')->to('/') . $category->banner_photo }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
+                                            </div>
+                                        </td>
+                                        <td class="">{{ $category->code }}</td>
+                                        <td class=" sorting_1">{{ $category->name }}</td>
+                                        <td class="">{{ $category->slug }}</td>
+                                        @if ($category->parent_id != '')
+                                            @if ($category->parent)
+                                                <td>{{ $category->parent->name }}</td>
                                             @else
-                                                <td> </td>
+                                                <td>Parent Category Deleted</td>
                                             @endif
-                                            <td class="text-center">
+                                        @else
+                                            <td> </td>
+                                        @endif
+                                        <td class="text-center">
 
+                                            @if ($category->status == 1)
+                                                <strong class="text-success">Active</strong>
+                                            @else
+                                                <strong class="text-warning">InActive</strong>
+                                            @endif
+
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
                                                 @if ($category->status == 1)
-                                                    <strong class="text-success">Active</strong>
-                                                @else
-                                                    <strong class="text-warning">InActive</strong>
-                                                @endif
-
-                                            </td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    @if ($category->status == 1)
-                                                        <a href="{{ route('admin.category.status', $category->id) }}">
-                                                            <i class="fa fa-unlock"></i>
-                                                        </a>
-                                                    @else
-                                                        <a href="{{ route('admin.category.status', $category->id) }}">
-                                                            <i class="fa fa-lock"></i>
-                                                        </a>
-                                                    @endif
-                                                    <span> &nbsp; &nbsp; &nbsp; </span>
-                                                    <a href="" onclick="editCatModal({{ $category->id }})"
-                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
-                                                        data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
-
-                                                    <a class="" href="#"
-                                                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
-                                                        <i class="fa fa-trash-o"></i>
+                                                    <a href="{{ route('admin.category.status', $category->id) }}">
+                                                        <i class="fa fa-unlock"></i>
                                                     </a>
+                                                @else
+                                                    <a href="{{ route('admin.category.status', $category->id) }}">
+                                                        <i class="fa fa-lock"></i>
+                                                    </a>
+                                                @endif
+                                                <span> &nbsp; &nbsp; &nbsp; </span>
+                                                <a href="" onclick="editCatModal({{ $category->id }})"
+                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
 
-                                                    <form method="POST" id="delete-form-{{ $category->id }}"
-                                                        action="{{ route('admin.categories.destroy', [$category->id]) }}">
-                                                        {{ csrf_field() }}
-                                                        <input type="hidden" name="_method" value="DELETE">
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </div>
+                                                <a class="" href="#"
+                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
+                                                    <i class="fa fa-trash-o"></i>
+                                                </a>
+
+                                                <form method="POST" id="delete-form-{{ $category->id }}"
+                                                    action="{{ route('admin.categories.destroy', [$category->id]) }}">
+                                                    {{ csrf_field() }}
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                </form>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -154,12 +156,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div style="display: none;">
-        <input type="hidden" name="form_action" value="" id="form_action" />
-        <input type="submit" name="submit" value="submit" id="action-form-submit" />
-    </div> --}}
-
 
     <div class="modal fade" id="modalAddCategoryForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
         aria-hidden="true">

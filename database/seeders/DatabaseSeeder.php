@@ -30,13 +30,6 @@ class DatabaseSeeder extends Seeder
             ProductUnitSeeder::class,
             SiteUriSeeder::class,
             WarehouseSeeder::class,
-            BrandCategorySeeder::class,
-            // ProductSeeder::class,
-            // ProductPriceSeeder::class,
-            // ProductImageSeeder::class,
-            // CategoryProductSeeder::class,
-            // ReletedProductSeeder::class,
-            // GroupProductSeeder::class,
             BlogSeeder::class,
             EurTubSeeder::class,
             PromoAdSeeder::class,
@@ -53,20 +46,7 @@ class DatabaseSeeder extends Seeder
             CustomerGroupSeeder::class,
             CurrencySeeder::class,
             SystemSettingSeeder::class,
-            // ProductOrderSeeder::class,
-            // ProductOrderItemSeeder::class,
-            // PurchaseSeeder::class,
-            // PurchaseItemSeeder::class,
-            // PurchaseRuturnSeeder::class,
-            // PurchaseRuturnItemSeeder::class,
-            // TransferSeeder::class,
-            // TransferItemSeeder::class,
-            // ProductReturnSeeder::class,
-            // ProductReturnItemSeeder::class,
-            // QuotationSeeder::class,
-            // SupplierPaymnetSeeder::class,
-            // CustomerPaymentSeeder::class,
-        
+
         ]);
     }
 }

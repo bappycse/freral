@@ -79,7 +79,7 @@ require __DIR__ . '/transfer.php';
 // Sale Return
 require __DIR__ . '/return.php';
 
-// Reports 
+// Reports
 require __DIR__ . '/reports.php';
 
 //Sales
@@ -123,26 +123,27 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::resource('tax', TaxRateController::class);
         Route::post('/tax-status', [TaxRateController::class, 'activeInactive'])
-        ->name('tax.status');
+            ->name('tax.status');
 
         Route::resource('brands', BrandController::class);
         Route::post('/brand-status', [BrandController::class, 'activeInactive'])
             ->name('brand.status');
-
+        // Category routes //
         Route::resource('categories', CategoryController::class);
-        Route::get('category-status/{id}', [CategoryController::class, 'status'])->name('category.status');
+        Route::get('/category-status/{id}', [CategoryController::class, 'status'])->name('category.status');
+        Route::get('/category/create/csv', [CategoryController::class, 'importView'])->name('category.create_csv');
+        Route::post('/category/save/csv', [CategoryController::class, 'importCategory'])->name('category.store_csv');
+        Route::get('/category/download/csv', [CategoryController::class, 'downloadCSV'])->name('category.download_csv');
 
-        Route::get('special', [CategoryController::class, 'special'])->name('special');
-        Route::get('special_edit/{id}', [CategoryController::class, 'special_edit'])->name('special_edit');
-        Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('special_update');
-        Route::post('/special-status', [CategoryController::class, 'activeInactive'])
-            ->name('special.status');
+        Route::get('/category/special', [CategoryController::class, 'special'])->name('category.special');
+        Route::get('/category/special_edit/{id}', [CategoryController::class, 'special_edit'])->name('category.special_edit');
+        Route::put('special_update/{id}', [CategoryController::class, 'special_update'])->name('category.special_update');
+        Route::post('/category/special-status', [CategoryController::class, 'activeInactive'])->name('category.special.status');
 
-        Route::get('home', [CategoryController::class, 'home'])->name('home');
-        Route::get('home_edit/{id}', [CategoryController::class, 'home_edit'])->name('home_edit');
-        Route::put('home_update/{id}', [CategoryController::class, 'home_update'])->name('home_update');
-        Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])
-            ->name('home.status');
+        Route::get('/category/home', [CategoryController::class, 'home'])->name('category.home');
+        Route::get('/category/home_edit/{id}', [CategoryController::class, 'home_edit'])->name('category.home_edit');
+        Route::put('/category/home_update/{id}', [CategoryController::class, 'home_update'])->name('category.home_update');
+        Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])->name('category.home.status');
 
         Route::resource('warehouses', WarehouseController::class);
         Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])

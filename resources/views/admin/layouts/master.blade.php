@@ -10,6 +10,7 @@
 	<link href="{{ asset('admin') }}/styles/theme.css" rel="stylesheet" />
 	<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
 	<link href="{{ asset('admin') }}/assets/custom/custom.css" rel="stylesheet" />
+
 	@stack('styles')
 
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
@@ -44,9 +45,9 @@
 	<div id="loading"></div>
 	<div id="app_wrapper">
 
-		
+
 		@include('admin.partials.header')
-	
+
 		<div class="container" id="container">
 			<div class="row" id="main-con">
 				<table class="lt">
@@ -56,7 +57,7 @@
 						</td>
 						<td class="content-con">
 							<div id="content">
-								
+
 							@yield('content')
 							{{-- @include('') --}}
 							</div>
@@ -80,7 +81,7 @@
 
 	<!-- dashboard chart -->
 	<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/chart.js"></script>
-	
+
 	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrap.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.min.js"></script>
 	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.dtFilter.min.js"></script>
@@ -96,7 +97,7 @@
 
 	<!-- unkown js -->
 	{{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
-	
+
 	<script>
 		//set input field value null method
 		$(document).ready(function() {
@@ -108,7 +109,7 @@
 	</script>
 
 	@stack('scripts')
-	
+
 </body>
 
 </html>

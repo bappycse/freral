@@ -16,8 +16,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Category List
-            </h2>
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Special Category List</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
@@ -40,7 +39,7 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                           
+
                         </ul>
                     </li>
                 </ul>
@@ -49,9 +48,7 @@
         <div class="box-content">
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="introtext">Please use the table below to navigate
-                        or filter the results. You can download the table as
-                        excel and pdf.</p>
+                    <p class="introtext">You can update or change Special Category but can not add new. Because there are four item fixed</p>
                     @include('admin.alert_message')
                     <div class="table-responsive">
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
@@ -64,50 +61,47 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
-                            <tbody role="alert" aria-live="polite" aria-relevant="all">
+                            <tbody>
                                 @foreach ($specials as $special)
                                     <tr>
-                                        <div class="odd">
-                                            <td class="text-center">
-                                                {{ $loop->iteration }}
-                                            </td>
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <a href="{{ @App::make('url')->to('/') . $special->special_category_image }}"
-                                                        data-toggle="lightbox"><img
-                                                            src="{{ @App::make('url')->to('/') . $special->special_category_image }}"
-                                                            alt="" style="width:30px; height:30px;"></a>
-                                                </div>
-                                            </td>
-                                            <td class="">
-                                                {{ $special->name }}
-                                            </td>
-                                            <td>
-                                                @if ($special->status == 0)
-                                                    <span onclick="getSpecialID({{ $special->id }})" data-toggle="modal"
-                                                        data-target="#activeModal" class="row_status label label-danger">
-                                                        <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
-                                                    </span>
-                                                @elseif ($special->status == 1)
-                                                    <span onclick="getSpecialID({{ $special->id }})" data-toggle="modal"
-                                                        data-target="#deactiveModal" class="row_status label label-success">
-                                                        <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
-                                                    </span>
-                                                @endif
-                                            </td>
+                                        <td class="text-center">
+                                            {{ $loop->iteration }}
+                                        </td>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="{{ @App::make('url')->to('/') . $special->special_category_image }}"
+                                                    data-toggle="lightbox"><img
+                                                        src="{{ @App::make('url')->to('/') . $special->special_category_image }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
+                                            </div>
+                                        </td>
+                                        <td class="">
+                                            {{ $special->name }}
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($special->status == 0)
+                                                <span onclick="getSpecialID({{ $special->id }})" data-toggle="modal"
+                                                    data-target="#activeModal" class="row_status label label-danger">
+                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
+                                                </span>
+                                            @elseif ($special->status == 1)
+                                                <span onclick="getSpecialID({{ $special->id }})" data-toggle="modal"
+                                                    data-target="#deactiveModal" class="row_status label label-success">
+                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
+                                                </span>
+                                            @endif
+                                        </td>
 
-                                            <td class="">
-                                                <div class="text-center">
-                                                    <a href="" onclick="editSpCatModal({{ $special->id }})"
-                                                        data-toggle="modal" data-target="#modalEditForm" class="tip"
-                                                        data-original-title="Edit Special Category"><i
-                                                            class="fa fa-edit"></i>
-                                                    </a>
+                                        <td class="">
+                                            <div class="text-center">
+                                                <a href="" onclick="editSpCatModal({{ $special->id }})"
+                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
+                                                    data-original-title="Edit Special Category"><i class="fa fa-edit"></i>
+                                                </a>
 
 
-                                                </div>
-                                            </td>
-                                        </div>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -144,75 +138,74 @@
     </div>
     {{-- End Edit Modal --}}
     <div class="modal fade" id="deactiveModal" tabindex="-1" role="dialog" aria-labelledby="deactiveModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.special.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="special_id" id="deactive_special_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to deactivate the special?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
-                        </label>
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Deactive</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.category.special.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="special_id" id="deactive_special_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to deactivate the special?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="0" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Deactivate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Deactivate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
-<div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title w-100 font-weight-bold">Active</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {{-- Start  Deactive --}}
-            <form action="{{ route('admin.special.status') }}" method="post">
-                @csrf
-                <input type="hidden" name="special_id" id="active_special_id" value="">
-                <div class="modal-body">
-                    <p>Are you sure to activate the special?</p>
-                    <div class="form-group">
-                        <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="1"  checked> Yes
-                        </label>
+    <div class="modal fade" id="activeModal" tabindex="-1" role="dialog" aria-labelledby="activeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title w-100 font-weight-bold">Active</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {{-- Start  Deactive --}}
+                <form action="{{ route('admin.category.special.status') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="special_id" id="active_special_id" value="">
+                    <div class="modal-body">
+                        <p>Are you sure to activate the special?</p>
+                        <div class="form-group">
+                            <label class="checkbox" for="status">
+                                <input type="checkbox" name="status" value="1" checked> Yes
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <input type="submit" value="Activate" class="btn btn-primary">
-                </div>
-            </form>
-            {{-- End  Deactive --}}
+                    <div class="modal-footer">
+                        <input type="submit" value="Activate" class="btn btn-primary">
+                    </div>
+                </form>
+                {{-- End  Deactive --}}
+            </div>
         </div>
     </div>
-</div>
     {{-- Add Category Modal --}}
-    @include('admin.pages.settings.category.category-add-modal')
-
+    @include('admin.pages.settings.category.category-add-modal');
 @endsection
 @push('scripts')
     <script>
         function editSpCatModal(specialId) {
             console.log(specialId);
             $.ajax({
-                    url: '{{ URL::route('admin.special_edit', 'specialId') }}',
+                    url: '{{ URL::route('admin.category.special_edit', 'specialId') }}',
                     type: 'GET',
                     data: {
                         id: specialId
@@ -241,6 +234,7 @@
             });
 
         });
+
         function getSpecialID(specialID) {
             // console.log(specialID);
             $('#deactive_special_id').val(specialID);
