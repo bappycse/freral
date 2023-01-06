@@ -30,4 +30,24 @@ class DashboardController extends Controller
             'suppliers',
         ));
     }
+	
+	function solution($s){
+		$total_number=strlen($s);
+		$new_letter_array=array($s);
+		$n=0;
+		for($i=0;$i<=$total_number;$i++){
+			if($i%2==0){
+				$arr[$i]=$new_letter_array[$i];
+				
+			}else{
+				$n=$total_number-$i;
+				$arr[$i]=$new_letter_array[$n];
+			}
+			if($i>=$n){
+				exit;
+			}
+		}
+		print_r($arr);
+		//echo implode(" ",$arr);
+	}
 }
