@@ -6,15 +6,15 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="_token" content="{!! csrf_token() !!}" />
 	<title>Dashboard -@yield('title')</title>
-	<link rel="shortcut icon" href="https://www.savershall.com/eurasia-admin/admin/images/icon.png" />
-	<link href="https://www.savershall.com/eurasia-admin/admin/styles/theme.css" rel="stylesheet" />
-	<link href="https://www.savershall.com/eurasia-admin/admin/styles/style.css" rel="stylesheet" />
-	<link href="https://www.savershall.com/eurasia-admin/admin/assets/custom/custom.css" rel="stylesheet" />
+	<link rel="shortcut icon" href="{{ asset('admin') }}/images/icon.png" />
+	<link href="{{ asset('admin') }}/styles/theme.css" rel="stylesheet" />
+	<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
+	<link href="{{ asset('admin') }}/assets/custom/custom.css" rel="stylesheet" />
 
 	@stack('styles')
 
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery-2.0.3.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery-migrate-1.2.1.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-migrate-1.2.1.min.js"></script>
 	<!--[if lt IE 9]>
     <script src="js/jquery.js"></script>
     <![endif]-->
@@ -80,23 +80,23 @@
 	<div id="ajaxCall"><i class="fa fa-spinner fa-pulse"></i></div>
 
 	<!-- dashboard chart -->
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/dashboard_chart/chart.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/chart.js"></script>
 
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery.dataTables.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery.dataTables.dtFilter.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery-ui.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/bootstrapValidator.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/custom.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/jquery.calculator.min.js"></script>
-    <script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/select2.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/core.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/perfect-scrollbar.min.js"></script>
-	<script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/assets/custom/custom.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.dataTables.dtFilter.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/bootstrapValidator.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/custom.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/jquery.calculator.min.js"></script>
+    <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/core.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/js/perfect-scrollbar.min.js"></script>
+	<script type="text/javascript" src="{{ asset('admin') }}/assets/custom/custom.js"></script>
 
 
 	<!-- unkown js -->
-	{{-- <script type="text/javascript" src="https://www.savershall.com/eurasia-admin/admin/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
+	{{-- <script type="text/javascript" src="{{ asset('admin') }}/js/dashboard_chart/unknown.js" charset="UTF-8"></script> --}}
 
 	<script>
 		//set input field value null method
