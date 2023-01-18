@@ -1,7 +1,4 @@
 <?php
-if (App::environment('production')) {
-    URL::forceScheme('https');
-}
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
@@ -32,6 +29,9 @@ use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 
+if (config('app.env') === 'production') {
+    URL::forceScheme('https');
+}
 
 Route::get('/', function () {
     // return view('welcome');
