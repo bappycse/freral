@@ -1,4 +1,7 @@
 <?php
+if (App::environment('production')) {
+    URL::forceScheme('https');
+}
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BrandController;
