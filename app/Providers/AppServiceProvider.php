@@ -24,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Paginator::useBootstrap();
+        if (str_contains(\Config::get('app.url'), 'https://')) {
+			\URL::forceScheme('https');
+		}
+		Paginator::useBootstrap();
     }
 }
