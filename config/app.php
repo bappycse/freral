@@ -54,7 +54,7 @@ return [
 
     'url' => env('APP_URL', 'https://localhost'),
 
-    'asset_url' => env('ASSET_URL', 'https://www.savershall.com/eurasia-admin'),
+    'asset_url' => env('ASSET_URL', null),
 
     /*
     |--------------------------------------------------------------------------
