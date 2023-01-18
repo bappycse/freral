@@ -13,7 +13,7 @@
         @endif
         @if ($siteSettings->image)
             <label for="image">Image</label>
-            <input type="file" id="image" name="image" value="{{ $siteSettings->image }}" class="form-control">
+            <input type="file" id="image" name="image" value="{{ $siteSettings->image }}" class="form-control" required>
             <div class="mt-2">
                 <img src="{{ asset('storage/images/setting') }}/{{ $siteSettings->image }}" width="100"
                     class="img-fluid img-thumbnail">
