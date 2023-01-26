@@ -128,8 +128,8 @@
     <div class="page-back">
         <div class="contents">
             <div class="text-center">
-                <img src="{{ asset('admin') }}/uploads/logos/Eurasia-supplies.png" alt="Azan Wholesale"
-                    style="margin-bottom:10px;" />
+                <img src="{{ asset('admin') }}/uploads/logos/savershall-logo.png" alt="Azan Wholesale"
+                    style="margin-bottom:10px;width:250px" />
             </div>
             <div id="login">
                 <div class="container">

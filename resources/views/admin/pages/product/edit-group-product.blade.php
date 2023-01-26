@@ -250,12 +250,12 @@
                 </form>
             </div>
 
-            <div id="step-2" class="tab-pane" role="tabpanel">
+            <div id="step-2" class="tab-pane" role="tabpanel" style="height: 567px;overflow:auto;">
                 <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12" >
                             <table id="example" class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
                                     <tr>
