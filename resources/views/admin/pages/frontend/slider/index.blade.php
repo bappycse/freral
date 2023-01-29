@@ -36,6 +36,7 @@
                                     <th style="min-width:30px; width: 30px; text-align: center;">
                                         SL
                                     </th>
+                                    <th>Web</th>
                                     <th>Title</th>
                                     <th>Image</th>
                                     <th>Link</th>
@@ -51,6 +52,7 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
+                                        <td>{{ $slider->web_id==1 ? 'Savershall' : 'Eurasia'}}</td>
                                         <td class="">{{ $slider->title }}</td></a>
                                         <td class="">
                                             <div class="text-center">

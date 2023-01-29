@@ -260,112 +260,129 @@
                     <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
                         <div class="row">
-                            <div class="col-md-6">
-
+                            <div class="col-md-12">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="warehouse_{{ $item->id }}">Warehouse</label>
                                         <select class="form-control" name="warehouse_id[]"
                                             id="warehouse_{{ $item->id }}" required>
-
-                                            <option value="{{ $item->id }}">{{ $item->name }}
-                                                ({{ $item->type }})
+                                            <option value="{{ $item->id }}">
+                                                {{ $item->name }} ({{ $item->type }})
                                             </option>
-
                                         </select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="quantity_{{ $item->id }}">Quantity</label>
                                         <input class="form-control" type="number" min="1" name="quantity[]"
-                                            id="quantity_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['quantity'] }}" readonly>
+                                            id="quantity_{{ $item->id }}" value="{{ @$product->productPrices[$loop->index]['quantity'] ?? 0 }}" readonly>
                                         <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-md-6">
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
-                                        <input class="form-control" type="date" name="offer_start_date[]"
-                                            id="offer_start_date_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['offer_start_date'] }}">
-                                    </div>
                                     <div class="col-md-6">
                                         <label for="price_{{ $item->id }}">Price</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="price[]" id="price_{{ $item->id }}" required
-                                            value="{{ $product->productPrices[$loop->index]['price'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['price'] ?? 0 }}"
+                                            name="price[]" id="price_{{ $item->id }}" required>
                                         <div class="error-msg" id="price_{{ $item->id }}_error"></div>
-
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="price_2_{{ $item->id }}">Price 02</label>
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['price_2'] ?? 0 }}"
+                                            name="price_2[]" id="price_2_{{ $item->id }}" required>
+                                        <div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
                                     </div>
                                 </div>
-
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                        <input class="form-control" type="date" name="offer_end_date[]"
-                                            id="offer_end_date_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['offer_end_date'] }}">
-
-                                    </div>
                                     <div class="col-md-6">
                                         <label for="offer_price_{{ $item->id }}">Offer Price</label>
                                         <input class="form-control set_null" type="number" min="1"
-                                            name="offer_price[]" id="offer_price_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['offer_price'] }}">
-
+                                            name="offer_price[]" value="{{ @$product->productPrices[$loop->index]['offer_price'] ?? 0 }}" id="offer_price_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="offer_price_2_{{ $item->id }}">Offer Price 02</label>
+                                        <input class="form-control set_null" type="number" min="1"
+                                            name="offer_price_2[]" value="{{ @$product->productPrices[$loop->index]['offer_price_2'] ?? 0 }}" id="offer_price_2_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                 </div>
-
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="offer_start_date_{{ $item->id }}">Offer Start Date 01</label>
+                                        <input class="form-control" type="date" name="offer_start_date[]"
+                                            value="{{ @$product->productPrices[$loop->index]['offer_start_date'] ?? date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date 02</label>
+                                        <input class="form-control" type="date" name="offer_start_date_2[]"
+                                            value="{{ @$product->productPrices[$loop->index]['offer_start_date_2'] ?? date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="offer_end_date_{{ $item->id }}">Offer End Date 01</label>
+                                        <input class="form-control" type="date" name="offer_end_date[]"
+                                            value="{{ @$product->productPrices[$loop->index]['offer_end_date'] ?? date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="offer_end_date_2_{{ $item->id }}">Offer End Date 02</label>
+                                        <input class="form-control" type="date" name="offer_end_date_2[]"
+                                            value="{{ @$product->productPrices[$loop->index]['offer_end_date_2'] ?? date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-md-6">
-
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_price_one[]" id="tier_price_one_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_price_one'] ?? 0 }}"
+                                            name="tier_price_one[]"  id="tier_price_one_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_quantity_one'] ?? 0 }}"
+                                            name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_price_two[]" id="tier_price_two_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_price_two'] ?? 0 }}"
+                                            name="tier_price_two[]" id="tier_price_two_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_quantity_two'] ?? 0 }}"
+                                            name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_price_three[]" id="tier_price_three_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_price_three'] ?? 0 }}"
+                                            name="tier_price_three[]" id="tier_price_three_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                        <input class="form-control set_null" type="number" min="1"
-                                            name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}"
-                                            value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
+                                        <input class="form-control set_null" type="number" min="1" value="{{ @$product->productPrices[$loop->index]['tier_quantity_three'] ?? 0 }}"
+                                            name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}">
+                                        <div class="error-msg" id=""></div>
                                     </div>
                                 </div>
-
-
+                                <div class="row"></div>
                             </div>
                         </div>
-
                         <hr style="border: solid 1px black;">
                     @empty
                     @endforelse
@@ -506,11 +523,6 @@
                             </div>
 
                             <div class="">
-                                {{-- <label for="image">
-                                    <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i
-                                            class="fa-fw fa fa-plus"></i> Add
-                                        Images</a>
-                                </label> --}}
                                 <label for="image">Images</label>
                                 <input type="file" class="form-control" name="image[]"
                                     accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
@@ -526,22 +538,61 @@
                                     $i = 0;
                                 @endphp
                                 @forelse ($product->productImages as $item)
-                                    <span class="pip" id="oldImage_{{ $item->id }}">
-                                        <a href="{{ @App::make('url')->to('/') . $item->image }}"
-                                            data-toggle="lightbox">
-                                            <img class="imageThumb"
-                                                src="{{ @App::make('url')->to('/') . $item->image }}" alt="">
-                                        </a><br>
-                                        <span class="remove" onclick="deleteOldImage({{ $item->id }})">Delete</span>
-                                    </span>
-                                    @php
-                                        $i++;
-                                    @endphp
+                                    @if ($item->image != null)
+                                        <span class="pip" id="oldImage_{{ $item->id }}">
+                                            <a href="{{ @App::make('url')->to('/') . $item->image }}"
+                                                data-toggle="lightbox">
+                                                <img class="imageThumb"
+                                                    src="{{ @App::make('url')->to('/') . $item->image }}" alt="">
+                                            </a><br>
+                                            <span class="remove" onclick="deleteOldImage({{ $item->id }},1)">Delete</span>
+                                        </span>
+                                        @php
+                                            $i++;
+                                        @endphp
+                                    @endif
+
                                 @empty
                                     <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png"
                                         alt="">
                                 @endforelse
                                 <input type="hidden" id="total_image" name="total_image" value="{{ $i }}">
+                            </div>
+
+                            <div class="">
+                                <label for="image_2">Images 02</label>
+                                <input type="file" class="form-control" name="image_2[]"
+                                    accept=".jpg, .jpeg, .png, .jfif, .gif" id="image_2" multiple required />
+                                <span class="error-msg" id="image_2_error"></span>
+                            </div>
+                            <div id="files-area_2">
+                                <span id="filesList_2">
+                                    <span id="files-names_2"></span>
+                                </span>
+                            </div>
+                            <div>
+                                @php
+                                    $i = 0;
+                                @endphp
+                                @forelse ($product->productImages as $item)
+                                    @if ($item->image_2 != null)
+                                        <span class="pip" id="oldImage2_{{ $item->id }}">
+                                            <a href="{{ @App::make('url')->to('/') . $item->image_2 }}"
+                                                data-toggle="lightbox">
+                                                <img class="imageThumb"
+                                                    src="{{ @App::make('url')->to('/') . $item->image_2 }}" alt="">
+                                            </a><br>
+                                            <span class="remove" onclick="deleteOldImage2({{ $item->id }},2)">Delete</span>
+                                        </span>
+                                        @php
+                                            $i++;
+                                        @endphp
+                                    @endif
+                                @empty
+                                    <img class="imageThumb" src="{{ asset('admin/assets/images') }}/bg2.png"
+                                        alt="">
+                                @endforelse
+                                <input type="hidden" id="total_image2" name="total_image2" value="{{ $i }}">
                             </div>
 
                         </div>
@@ -996,19 +1047,77 @@
             }
         });
     </script>
+ <script>
+    const dt_2 = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+    $(document).ready(function() {
+        if (window.File && window.FileList && window.FileReader) {
+            $("#image_2").on('change', function(e) {
+                var files = e.target.files,
+                    filesLength = files.length,
+                    image_url = e.target.result;
+                for (var i = 0; i < this.files.length; i++) {
+                    var f = files[i]
+                    let fileBloc_2 = $('<span/>', {
+                            class: 'file-block'
+                        }),
+                        fileName_2 = $('<span/>', {
+                            class: 'name',
+                        });
+                    var fileReader_2 = new FileReader();
+                    fileReader_2.onload = (function(e) {
+                        fileBloc_2.append(
+                                `<span class="pip">
+                                    <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                    <span class="remove file-delete_2">Remove</span>
+                                </span>`
+                            )
+                            .append(fileName_2);
+                        $("#filesList_2 > #files-names_2").append(fileBloc_2);
+                    });
+                    fileReader_2.readAsDataURL(f);
 
+                };
+                // Ajout des fichiers dans l'objet DataTransfer
+                for (let file of this.files) {
+                    dt_2.items.add(file);
+                }
+                // Mise à jour des fichiers de l'input file après ajout
+                this.files = dt_2.files;
+
+                // EventListener pour le bouton de suppression créé
+                $('span.file-delete_2').click(function() {
+                    let name = $(this).next('span.name').text();
+                    // Supprimer l'affichage du nom de fichier
+                    $(this).parent().remove();
+                    for (let i = 0; i < dt_2.items.length; i++) {
+                        // Correspondance du fichier et du nom
+                        if (name === dt_2.items[i].getAsFile().name) {
+                            // Suppression du fichier dans l'objet DataTransfer
+                            dt_2.items.remove(i);
+                            continue;
+                        }
+                    }
+                    // Mise à jour des fichiers de l'input file après suppression
+                    document.getElementById('image_2').files = dt_2.files;
+                });
+            });
+        } else {
+            alert("Your browser doesn't support to File API")
+        }
+    });
+</script>
     <script>
         // Delete old Image from database
-        function deleteOldImage(Id) {
+        function deleteOldImage(Id,webId) {
             var totalImage = $("#total_image").val();
             // alert(totalImage);
             if (totalImage > 1) {
-
                 $.ajax({
                     type: "POST",
                     url: "{{ route('admin.remove.product.image') }}",
                     data: {
                         id: Id,
+                        web_id: webId,
                     },
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
@@ -1020,6 +1129,29 @@
                     }
                 });
                 $("#oldImage_" + Id).remove();
+            }
+        }
+        function deleteOldImage2(Id,webId) {
+            var totalImage2 = $("#total_image2").val();
+            // alert(totalImage);
+            if (totalImage2 > 1) {
+                $.ajax({
+                    type: "POST",
+                    url: "{{ route('admin.remove.product.image') }}",
+                    data: {
+                        id: Id,
+                        web_id: webId,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    },
+                    success: function(response) {
+                        alert("Image delete successfull");
+                        // console.log(response);
+                        $("#total_image2").val(totalImage2 - 1);
+                    }
+                });
+                $("#oldImage2_" + Id).remove();
             }
         }
     </script>

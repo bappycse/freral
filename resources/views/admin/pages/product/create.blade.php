@@ -10,7 +10,7 @@
     <style>
         /* product details scroll style */
         .descripDiv {
-            max-height: 690px;
+            max-height: 600px;
             overflow-y: auto;
         }
 
@@ -79,7 +79,7 @@
             </li>
         </ul>
 
-        <div class="tab-content" style="height: 690px">
+        <div class="tab-content" style="height: 690px;">
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="" id="quickForm">
                     {{-- @csrf --}}
@@ -223,25 +223,21 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
-                        @if ($item->id == 1)
-                            <div class="row">
-                            @else
-                                <div class="row" style="display: none">
-                        @endif
+                    @if ($item->id == 1)
+                        <div class="row">
+                        @else
+                        <div class="row" style="display: none">
+                    @endif
 
-
-                        <div class="col-md-6">
-
+                        <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="warehouse_{{ $item->id }}">Warehouse</label>
                                     <select class="form-control" name="warehouse_id[]"
                                         id="warehouse_{{ $item->id }}" required>
-
-                                        <option value="{{ $item->id }}">{{ $item->name }}
-                                            ({{ $item->type }})
+                                        <option value="{{ $item->id }}">
+                                            {{ $item->name }} ({{ $item->type }})
                                         </option>
-
                                     </select>
                                 </div>
                                 <div class="col-md-6">
@@ -251,230 +247,262 @@
                                     <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-6">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date</label>
-                                    <input class="form-control" type="date" name="offer_start_date[]"
-                                        value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
-                                </div>
                                 <div class="col-md-6">
                                     <label for="price_{{ $item->id }}">Price</label>
-                                    <input class="form-control set_null" type="number" min="1" name="price[]"
-                                        value="0" id="price_{{ $item->id }}" required>
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="price[]" id="price_{{ $item->id }}" required>
                                     <div class="error-msg" id="price_{{ $item->id }}_error"></div>
-
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="price_2_{{ $item->id }}">Price 02</label>
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="price_2[]" id="price_2_{{ $item->id }}" required>
+                                    <div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
                                 </div>
                             </div>
-
                             <div class="row">
-                                <div class="col-md-6">
-                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date</label>
-                                    <input class="form-control" type="date" name="offer_end_date[]"
-                                        value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
-
-                                </div>
                                 <div class="col-md-6">
                                     <label for="offer_price_{{ $item->id }}">Offer Price</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="offer_price[]" value="0" id="offer_price_{{ $item->id }}">
-
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_price_2_{{ $item->id }}">Offer Price 02</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="offer_price_2[]" value="0" id="offer_price_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date 01</label>
+                                    <input class="form-control" type="date" name="offer_start_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date 02</label>
+                                    <input class="form-control" type="date" name="offer_start_date_2[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                             </div>
 
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date 01</label>
+                                    <input class="form-control" type="date" name="offer_end_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_end_date_2_{{ $item->id }}">Offer End Date 02</label>
+                                    <input class="form-control" type="date" name="offer_end_date_2[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
                         </div>
                         <div class="col-md-6">
-
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_one[]" value="0" id="tier_price_one_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_price_one[]"  id="tier_price_one_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_one[]" value="0"
-                                        id="tier_quantity_one_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_two[]" value="0" id="tier_price_two_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_price_two[]" id="tier_price_two_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_two[]" value="0"
-                                        id="tier_quantity_two_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_three[]" value="0"
-                                        id="tier_price_three_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_price_three[]" id="tier_price_three_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_three[]" value="0"
-                                        id="tier_quantity_three_{{ $item->id }}">
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+                            <div class="row"></div>
+                        </div>
+                        </div>
+                    {{-- <hr style="border: solid 1px black;"> --}}
+                    @empty
+                    @endforelse
+                </form>
+            </div>
+
+            <div id="step-3" class="tab-pane" role="tabpanel">
+                <form action="" enctype="multipart/form-data">
+                    {{-- @csrf --}}
+                    <input type="hidden" name="step" value="step_3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="unit">Product Unit</label>
+                            <select class="form-control" name="product_unit_id" id="unit" required>
+
+                                @forelse ($product_units as $item)
+                                    <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                @empty
+                                    <option value="">Data Not Found!</option>
+                                @endforelse
+                            </select>
+                            <span class="error-msg" id="unit_error"></span>
+
+                            <label for="weight">Weight</label>
+                            <input class="form-control" type="text" name="weight" id="weight">
+                            <label for="length">length</label>
+                            <input class="form-control" type="text" name="length" id="length">
+                            <label for="width">Width</label>
+                            <input class="form-control" type="text" name="width" id="width">
+                            <label for="height">Height</label>
+                            <input class="form-control" type="text" name="height" id="height">
+                        </div>
+                        <div class="col-md-6">
+
+                            <label for="tax_rate">Tax Rate </label>
+                            <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
+                            <label for="featured">Featured</label>
+                            <input class="form-control" type="text" name="featured" id="featured">
+                            <label for="hsn_code">HSN Code</label>
+                            <input class="form-control" type="text" name="hsn_code" id="hsn_code">
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="step-4" class="tab-pane" role="tabpanel">
+                <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <input type="hidden" name="step" value="step_4">
+                    <div class="row">
+                        <div class="col-md-6 descripDiv" style="height: 590px; overflow-y:auto;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="product_created_date">Product Created Date</label>
+                                    <input class="form-control" type="date" name="product_created_date"
+                                        id="product_created_date">
+                                    <span class="error-msg" id="product_created_date_error"></span>
+
+                                    <label for="visibility">Visibility</label>
+                                    <select class="form-control" name="visibility" id="visibility">
+                                        <option value="CatalogSearch">CatalogSearch</option>
+                                        <option value="Catalog">Catalog</option>
+                                    </select>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="product_exp_date">Product Expired Date</label>
+                                    <input class="form-control" type="date" name="product_exp_date"
+                                        id="product_exp_date">
+                                    <span class="error-msg" id="product_exp_date_error"></span>
+
+                                    <label for="group_display_type">Group Display Type</label>
+                                    <select class="form-control" name="group_display_type" id="group_display_type">
+                                        <option value="0">Single</option>
+                                        <option value="1">Group</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="mfr_part_number">MFR Part Number</label>
+                                    <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="packaging">Packaging</label>
+                                    <input class="form-control" type="text" name="packaging" id="packaging">
                                 </div>
                             </div>
 
+                            <label for="manual">Manual</label>
+                            <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
 
+                            <label for="meta_title">Meta Title</label>
+                            <input class="form-control" type="text" name="meta_title" id="meta_title">
+                            <label for="meta_keyword">Meta Keyword</label>
+                            <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
+                            <label for="meta_description">Meta Description</label>
+                            <input class="form-control" type="text" name="meta_description" id="meta_description">
+                            <div class="row">
+                                <div class="col-md-6">
+
+                                    <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
+                                            Module</strong></label>
+                                </div>
+                                <div class="col-md-6">
+                                    <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
+                                            Module</strong></label>
+                                </div>
+                            </div>
+
+                            <div class="">
+                                <label for="image">Images</label>
+                                <input type="file" class="form-control" name="image[]"
+                                    accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
+                                <span class="error-msg" id="image_error"></span>
+                            </div>
+                            <div id="files-area">
+                                <span id="filesList">
+                                    <span id="files-names"></span>
+                                </span>
+                            </div>
+                            <div class="">
+                                <label for="image_2">Images 02</label>
+                                <input type="file" class="form-control" name="image_2[]"
+                                    accept=".jpg, .jpeg, .png, .jfif, .gif" id="image_2" multiple required />
+                                <span class="error-msg" id="image_2_error"></span>
+                            </div>
+                            <div id="files-area_2">
+                                <span id="filesList_2">
+                                    <span id="files-names_2"></span>
+                                </span>
+                            </div>
                         </div>
+                        <div class="col-md-6 descripDiv">
+                            <label for="method">Description</label>
+                            <textarea name="description" id="description" cols="30" rows="10"></textarea>
+                            <label for="short_description">Short Description</label>
+                            <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
+                            <label for="specifications">Specifications</label>
+                            <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
+                            <label for="warning">Warning</label>
+                            <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
+                        </div>
+                    </div>
+
+                </form>
             </div>
-
-            {{-- <hr style="border: solid 1px black;"> --}}
-        @empty
-            @endforelse
-            </form>
         </div>
-
-        <div id="step-3" class="tab-pane" role="tabpanel">
-            <form action="" enctype="multipart/form-data">
-                {{-- @csrf --}}
-                <input type="hidden" name="step" value="step_3">
-                <div class="row">
-                    <div class="col-md-6">
-                        <label for="unit">Product Unit</label>
-                        <select class="form-control" name="product_unit_id" id="unit" required>
-
-                            @forelse ($product_units as $item)
-                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                            @empty
-                                <option value="">Data Not Found!</option>
-                            @endforelse
-                        </select>
-                        <span class="error-msg" id="unit_error"></span>
-
-                        <label for="weight">Weight</label>
-                        <input class="form-control" type="text" name="weight" id="weight">
-                        <label for="length">length</label>
-                        <input class="form-control" type="text" name="length" id="length">
-                        <label for="width">Width</label>
-                        <input class="form-control" type="text" name="width" id="width">
-                        <label for="height">Height</label>
-                        <input class="form-control" type="text" name="height" id="height">
-                    </div>
-                    <div class="col-md-6">
-
-                        <label for="tax_rate">Tax Rate </label>
-                        <input class="form-control" type="number" min="1" name="tax_rate" id="tax_rate">
-                        <label for="featured">Featured</label>
-                        <input class="form-control" type="text" name="featured" id="featured">
-                        <label for="hsn_code">HSN Code</label>
-                        <input class="form-control" type="text" name="hsn_code" id="hsn_code">
-
-                    </div>
-                </div>
-            </form>
-        </div>
-
-        <div id="step-4" class="tab-pane" role="tabpanel">
-            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <input type="hidden" name="step" value="step_4">
-                <div class="row">
-                    <div class="col-md-6 descripDiv">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="product_created_date">Product Created Date</label>
-                                <input class="form-control" type="date" name="product_created_date"
-                                    id="product_created_date">
-                                <span class="error-msg" id="product_created_date_error"></span>
-
-                                <label for="visibility">Visibility</label>
-                                <select class="form-control" name="visibility" id="visibility">
-                                    <option value="CatalogSearch">CatalogSearch</option>
-                                    <option value="Catalog">Catalog</option>
-                                </select>
-
-                            </div>
-                            <div class="col-md-6">
-                                <label for="product_exp_date">Product Expired Date</label>
-                                <input class="form-control" type="date" name="product_exp_date"
-                                    id="product_exp_date">
-                                <span class="error-msg" id="product_exp_date_error"></span>
-
-                                <label for="group_display_type">Group Display Type</label>
-                                <select class="form-control" name="group_display_type" id="group_display_type">
-                                    <option value="0">Single</option>
-                                    <option value="1">Group</option>
-                                </select>
-
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label for="mfr_part_number">MFR Part Number</label>
-                                <input class="form-control" type="text" name="mfr_part_number" id="mfr_part_number">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="packaging">Packaging</label>
-                                <input class="form-control" type="text" name="packaging" id="packaging">
-                            </div>
-                        </div>
-
-                        <label for="manual">Manual</label>
-                        <input class="form-control" type="file" accept=".pdf" name="manual" id="manual">
-
-                        <label for="meta_title">Meta Title</label>
-                        <input class="form-control" type="text" name="meta_title" id="meta_title">
-                        <label for="meta_keyword">Meta Keyword</label>
-                        <input class="form-control" type="text" name="meta_keyword" id="meta_keyword">
-                        <label for="meta_description">Meta Description</label>
-                        <input class="form-control" type="text" name="meta_description" id="meta_description">
-                        <div class="row">
-                            <div class="col-md-6">
-
-                                <label><input type="checkbox" name="hide_pos" id="hide_pos"> <strong>Hide in POS
-                                        Module</strong></label>
-                            </div>
-                            <div class="col-md-6">
-                                <label><input type="checkbox" name="hide_shop" id="hide_shop"> <strong>Hide in Shop
-                                        Module</strong></label>
-                            </div>
-                        </div>
-
-                        <div class="">
-                            {{-- <label for="image">
-                                <a class="btn btn-primary text-light" role="button" aria-disabled="false"><i
-                                        class="fa-fw fa fa-plus"></i> Add
-                                    Images</a>
-                            </label> --}}
-                            <label for="image">Images</label>
-                            <input type="file" class="form-control" name="image[]"
-                                accept=".jpg, .jpeg, .png, .jfif, .gif" id="image" multiple required />
-                            <span class="error-msg" id="image_error"></span>
-                        </div>
-                        <div id="files-area">
-                            <span id="filesList">
-                                <span id="files-names"></span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="col-md-6 descripDiv">
-                        <label for="method">Description</label>
-                        <textarea name="description" id="description" cols="30" rows="10"></textarea>
-                        <label for="short_description">Short Description</label>
-                        <textarea name="short_description" id="short_description" cols="30" rows="10"></textarea>
-                        <label for="specifications">Specifications</label>
-                        <textarea name="specifications" id="specifications" cols="30" rows="10"></textarea>
-                        <label for="warning">Warning</label>
-                        <textarea name="warning" id="warning" cols="30" rows="10"></textarea>
-                    </div>
-                </div>
-
-            </form>
-        </div>
-
-
-    </div>
     </div>
 
 @endsection
@@ -493,17 +521,13 @@
                 .on('click', function() {
                     //alert('Finish Clicked');
                     // var result = $('#step-4 form').serialize();
-
                     if ($('#image').val() == "") {
                         $("#image_error").html(
                             '<b style="color:red;">Image is required</b><br/>');
                         return false;
-
                     } else {
                         $('#step-4 form').submit();
                     }
-
-
                 });
             var btnCancel = $('<button></button>').text('Cancel')
                 .addClass('btn btn-danger')
@@ -548,7 +572,6 @@
             });
 
             $("#smartwizard").on("leaveStep", function(e, anchorObject, stepNumber, stepDirection) {
-                // return confirm("Do you want to leave the step " + stepNumber + "?");
                 // console.log("stepNumber " + stepNumber);
                 // console.log("stepDirection " + stepDirection);
                 // console.log("anchorObject " + anchorObject);
@@ -624,8 +647,6 @@
                             return true;
                         }
                         break;
-
-
                     default:
                 }
 
@@ -635,9 +656,7 @@
             $("#next-btn").on("click", function() {
                 // Navigate next
                 $('#smartwizard').smartWizard("next");
-
                 return true;
-
             });
 
             function onFinishCallback() {
@@ -650,7 +669,6 @@
                         alert("successful post");
                         /*$("#editPage").jqmHide();*/
                     }
-
                 });
             }
 
@@ -704,7 +722,7 @@
                 // }
                 // console.log(stepIndex);
                 var result = $('#step-' + stepIndex + ' form').serialize();
-
+                    // console.log(result);
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
@@ -720,7 +738,6 @@
                     }
                 });
             });
-
             // SmartWizard initialize
             $('#smartwizard').smartWizard();
 
@@ -729,9 +746,7 @@
 
     <script>
         $("#category_id").select2();
-
         let optgroupState = {};
-
         $("body").on('click', '.select2-container--open .select2-results__group', function() {
             $(this).siblings().toggle();
             let id = $(this).closest('.select2-results__options').attr('id');
@@ -761,7 +776,6 @@
             var name = $(this).val();
             Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
-
             $.ajax({
                 type: "POST",
                 url: "{{ route('admin.check.data') }}",
@@ -784,16 +798,13 @@
                             '</b><br/>');
                         $("#slug").val(Text + '-' + Math.floor(Math.random() * 3) + 1);
                     }
-
                 }
             });
-
         });
         $("#slug").keyup(function() {
             var name = $(this).val();
             Text = name.toLowerCase();
             Text = Text.replace(/[^a-zA-Z0-9]+/g, '-');
-
             $.ajax({
                 type: "POST",
                 url: "{{ route('admin.check.data') }}",
@@ -814,14 +825,11 @@
                         $("#slug").val(Text);
                         $("#slug_error").html('<b style="color:red;">' + 'It has already been used!' +
                             '</b><br/>');
-
                     }
-
                 }
             });
 
         });
-
 
         $("#sku").keyup(function() {
             setTimeout(() => {
@@ -845,15 +853,12 @@
                             // $("#sku").val(sku);
                             $("#sku_error").html(' ');
                         } else {
-
                             $("#sku_error").html('<b style="color:red;">' + sku +
                                 '</b> has already been used<br/>');
                         }
-
                     }
                 });
             }, 1000);
-
 
         });
     </script>
@@ -887,7 +892,6 @@
                         });
                         fileReader.readAsDataURL(f);
 
-
                     };
                     // Ajout des fichiers dans l'objet DataTransfer
                     for (let file of this.files) {
@@ -911,6 +915,65 @@
                         }
                         // Mise à jour des fichiers de l'input file après suppression
                         document.getElementById('image').files = dt.files;
+                    });
+                });
+            } else {
+                alert("Your browser doesn't support to File API")
+            }
+        });
+    </script>
+    <script>
+        const dt_2 = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
+        $(document).ready(function() {
+            if (window.File && window.FileList && window.FileReader) {
+                $("#image_2").on('change', function(e) {
+                    var files = e.target.files,
+                        filesLength = files.length,
+                        image_url = e.target.result;
+                    for (var i = 0; i < this.files.length; i++) {
+                        var f = files[i]
+                        let fileBloc_2 = $('<span/>', {
+                                class: 'file-block'
+                            }),
+                            fileName_2 = $('<span/>', {
+                                class: 'name',
+                            });
+                        var fileReader_2 = new FileReader();
+                        fileReader_2.onload = (function(e) {
+                            fileBloc_2.append(
+                                    `<span class="pip">
+                                        <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
+                                        <span class="remove file-delete_2">Remove</span>
+                                    </span>`
+                                )
+                                .append(fileName_2);
+                            $("#filesList_2 > #files-names_2").append(fileBloc_2);
+                        });
+                        fileReader_2.readAsDataURL(f);
+
+                    };
+                    // Ajout des fichiers dans l'objet DataTransfer
+                    for (let file of this.files) {
+                        dt_2.items.add(file);
+                    }
+                    // Mise à jour des fichiers de l'input file après ajout
+                    this.files = dt_2.files;
+
+                    // EventListener pour le bouton de suppression créé
+                    $('span.file-delete_2').click(function() {
+                        let name = $(this).next('span.name').text();
+                        // Supprimer l'affichage du nom de fichier
+                        $(this).parent().remove();
+                        for (let i = 0; i < dt_2.items.length; i++) {
+                            // Correspondance du fichier et du nom
+                            if (name === dt_2.items[i].getAsFile().name) {
+                                // Suppression du fichier dans l'objet DataTransfer
+                                dt_2.items.remove(i);
+                                continue;
+                            }
+                        }
+                        // Mise à jour des fichiers de l'input file après suppression
+                        document.getElementById('image_2').files = dt_2.files;
                     });
                 });
             } else {

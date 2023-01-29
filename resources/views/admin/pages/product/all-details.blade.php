@@ -173,7 +173,7 @@
                                         <div class="clearfix"></div>
                                         <div class="col-xs-12">
                                             <div class="row">
-                                                <div class="col-xs-5">
+                                                <div class="col-xs-6">
 
                                                     <h3 class="bold">Warehouse Quantity</h3>
                                                     <div class="table-responsive">
@@ -184,6 +184,7 @@
                                                                     <th>Warehouse Name</th>
                                                                     <th>Quantity (Racks)</th>
                                                                     <th>Sale Price</th>
+                                                                    <th>Sale&nbsp;Price (for&nbsp;Eurasia)</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -198,6 +199,8 @@
                                                                             <td class="text-center">
                                                                                 <strong>{{ number_format($item->price, 2) }}</strong>
                                                                             </td>
+                                                                            <td class="text-center">
+                                                                                <strong>{{ $item->price_2 }}</strong></td>
                                                                         </tr>
                                                                     @endif
                                                                 @empty
@@ -208,7 +211,7 @@
                                                         </table>
                                                     </div>
                                                 </div>
-                                                <div class="col-xs-7">
+                                                <div class="col-xs-6">
                                                 </div>
                                             </div>
                                         </div>
@@ -2165,7 +2168,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#details_content").html(data.html);
@@ -2187,7 +2189,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#quotation_details_content").html(data.html);
@@ -2209,12 +2210,10 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#quantity_details_content").html(data.html);
                     // console.log(data);
-
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
@@ -2231,7 +2230,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#purchase_details_content").html(data.html);
@@ -2253,12 +2251,10 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#purchase_return_details_content").html(data.html);
                     // console.log(data);
-
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
@@ -2275,7 +2271,6 @@
                     },
 
                 })
-
                 .done(function(data) {
 
                     $("#return_details_content").html(data.html);
@@ -2295,14 +2290,11 @@
                     data: {
                         id: transferId
                     },
-
                 })
-
                 .done(function(data) {
 
                     $("#transfer_details_content").html(data.html);
                     // console.log(data);
-
                 })
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");

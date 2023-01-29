@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
     Route::resource('products', ProductController::class);
-    
+
     Route::get('/product/create/csv', [ProductController::class, 'importView'])
     ->name('product.create_csv');
     Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
@@ -83,6 +83,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.publish');
     Route::get('/product/unpublish/{id}', [ProductController::class, 'productUnPublish'])
         ->name('product.unpublish');
+    Route::get('/product/publish-for-eurasia/{id}', [ProductController::class, 'productPublishForEurasia'])
+        ->name('product.publish.eurasia');
+    Route::get('/product/unpublish-for-eurasia/{id}', [ProductController::class, 'productUnPublishForEurasia'])
+        ->name('product.unpublish.eurasia');
 
 
     Route::group(['prefix' => 'product'], function () {

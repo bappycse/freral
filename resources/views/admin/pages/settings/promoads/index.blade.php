@@ -36,6 +36,7 @@
                                     <th style="min-width:40px; width: 40px; text-align: center;">
                                         Image
                                     </th>
+                                    <th>Web</th>
                                     <th>Name or Title</th>
                                     <th>Short Description</th>
                                     <th>Url</th>
@@ -54,6 +55,7 @@
                                         <td class="text-center">
                                             {{ $loop->iteration }}
                                         </td>
+                                        <td>{{ $promoad->web_id==1 ? 'Savershall' : 'Eurasia'}}</td>
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="{{ @App::make('url')->to('/') . $promoad->image }}"

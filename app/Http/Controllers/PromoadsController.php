@@ -20,7 +20,7 @@ class PromoadsController extends Controller
     public function index()
     {
         $promoads = PromoAd::orderBy('position_in_row','ASC')->get();
-        // return $promoads; 
+        // return $promoads;
         return view('admin.pages.settings.promoads.index',compact('promoads'));
     }
 
@@ -41,7 +41,7 @@ class PromoadsController extends Controller
 
     public function edit(Request $request)
     {
-        
+
         if ($request->ajax()) {
             $id = $request->id;
 		    $promoads = PromoAd::findOrFail($id);
@@ -53,7 +53,7 @@ class PromoadsController extends Controller
 
     public function update(Request $request, $id)
     {
-        
+
         $fileName1 = '';
         $fileName2 = '';
         $oldData = PromoAd::find($id);
@@ -71,10 +71,10 @@ class PromoadsController extends Controller
                 $width=500;
                 $height=300;
             }
-            
+
             $path = 'offerproduct/p';
             $fileName1 = $this->file($file, $path, $width, $height);
-            
+
         } else {
             $fileName1 = $oldData->image;
         }
@@ -94,8 +94,9 @@ class PromoadsController extends Controller
 
 		$brandData = [
             'name' => $request->name,
-            'url' => $request->url, 
-            'short_description' => $request->short_description,  
+            'web_id' => $request->web_id,
+            'url' => $request->url,
+            'short_description' => $request->short_description,
             'image' => $fileName1,
             'title_image' => $fileName2,
         ];
@@ -106,7 +107,7 @@ class PromoadsController extends Controller
         return redirect()->route('admin.promo.index')->with('info','Promo Ads Updated successfully!');
     }
 
- 
+
     public function destroy($id)
     {
         //

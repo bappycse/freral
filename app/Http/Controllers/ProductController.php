@@ -70,7 +70,7 @@ class ProductController extends Controller
         ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
-            ->get();
+            ->paginate(25);
 
         return view('admin.pages.product.index', compact('products', 'warehouses'));
     }
@@ -204,10 +204,14 @@ class ProductController extends Controller
                     $price = [
                         'warehouse_id' => $value->id,
                         'price' => $request->price[$key],
+                        'price_2' => $request->price_2[$key],
                         'offer_price' => $request->offer_price[$key],
+                        'offer_price_2' => $request->offer_price_2[$key],
                         'quantity' => $request->quantity[$key],
                         'offer_start_date' => $request->offer_start_date[$key],
+                        'offer_start_date_2' => $request->offer_start_date_2[$key],
                         'offer_end_date' => $request->offer_end_date[$key],
+                        'offer_end_date_2' => $request->offer_end_date_2[$key],
                         'tier_price_one' => $request->tier_price_one[$key],
                         'tier_quantity_one' => $request->tier_quantity_one[$key],
                         'tier_price_two' => $request->tier_price_two[$key],
@@ -219,7 +223,7 @@ class ProductController extends Controller
                 }
                 $data['prices'] = $pp;
 
-                // Log::info($data);
+                Log::info($data);
                 $request->session()->put('product',  $data);
                 break;
 
@@ -242,7 +246,7 @@ class ProductController extends Controller
                 $data = NULL;
         }
 
-        // print_r($sdata);
+        print_r($sdata);
         // return $sdata;
 
     }
@@ -250,7 +254,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
-
+        // dd($sdata);
         $data = $sdata;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
@@ -281,31 +285,46 @@ class ProductController extends Controller
         }
 
         // multiple image upload using File trait//
-        if ($file['img'] = $request->file('image')) {
-            $path1 = 'product/normal-';
-            $path2 = 'product/large-';
-            $path3 = 'product/thumb-';
-            $path4 = 'product/thumb2-';
+        $data['images'] = [];
+        if ($request->file('image')) {
+            $file['img'] = $request->file('image');
+            $file['img2'] = $request->file('image_2');
 
-            $product_img = [];
+            $path1 = 'product/normal';
+            $path2 = 'product/large';
+            $path3 = 'product/thumb';
+            $path4 = 'product/thumb2';
+            $path5 = 'product/normal_2';
+            $path6 = 'product/large_2';
+            $path7 = 'product/thumb_2';
+            $path8 = 'product/thumb2_2';
+
             foreach ($file['img'] as $key => $value) {
-                $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, NULL, NULL);
-                $url_th = $this->file($value, $path3, 150, 150);
-                $url_th2 = $this->file($value, $path4, 150, 150);
+
+                $url_1 = $this->file($value, $path1, 470, 470);
+                $url_2 = $this->file($value, $path2, NULL, NULL);
+                $url_3 = $this->file($value, $path3, 150, 150);
+                $url_4 = $this->file($value, $path4, 150, 150);
+                $url_5 = $this->file($file['img2'][$key], $path5, 470, 470);
+                $url_6 = $this->file($file['img2'][$key], $path6, NULL, NULL);
+                $url_7 = $this->file($file['img2'][$key], $path7, 150, 150);
+                $url_8 = $this->file($file['img2'][$key], $path8, 150, 150);
 
                 $img = [
-                    'image' => $url_n,
-                    'large_image' => $url_l,
-                    'image_thumb' => $url_th,
-                    'image_thumb2' => $url_th2,
+                    'image' => $url_1,
+                    'large_image' => $url_2,
+                    'image_thumb' => $url_3,
+                    'image_thumb2' => $url_4,
+                    'image_2' => $url_5,
+                    'large_image_2' => $url_6,
+                    'image_thumb_2' => $url_7,
+                    'image_thumb2_2' => $url_8,
                 ];
-                array_push($product_img, $img);
+                array_push($data['images'], $img);
             }
-            $data['images'] = $product_img;
         }
-
         // Log::info($data);
+        // dd($data['images']);
 
         $product = Arr::only($data, [
             'product_type',
@@ -355,22 +374,29 @@ class ProductController extends Controller
         ]);
 
         $prices_data = [];
-
         $i = 1;
         foreach ($data['prices'] as $key => $value) {
             if ($i == 1) {
                 $price = $value['price'];
+                $price_2 = $value['price_2'];
                 $offer_price = $value['offer_price'];
+                $offer_price_2 = $value['offer_price_2'];
                 $offer_start_date = $value['offer_start_date'];
+                $offer_start_date_2 = $value['offer_start_date_2'];
                 $offer_end_date = $value['offer_end_date'];
+                $offer_end_date_2 = $value['offer_end_date_2'];
             }
             $price_data = [
                 'warehouse_id' => $value['warehouse_id'],
                 'price' => $price,
+                'price_2' => $price_2,
                 'offer_price' => $offer_price,
+                'offer_price_2' => $offer_price_2,
                 'quantity' => $value['quantity'],
                 'offer_start_date' => $offer_start_date,
+                'offer_start_date_2' => $offer_start_date_2,
                 'offer_end_date' => $offer_end_date,
+                'offer_end_date_2' => $offer_end_date_2,
                 'tier_price_one' => $value['tier_price_one'],
                 'tier_quantity_one' => $value['tier_quantity_one'],
                 'tier_price_two' => $value['tier_price_two'],
@@ -381,6 +407,7 @@ class ProductController extends Controller
             array_push($prices_data, $price_data);
             $i++;
         }
+        // dd($price_data);
         // Log::info($prices_data);
 
         $brand = Brand::findOrFail($product['brand_id']);
@@ -525,6 +552,32 @@ class ProductController extends Controller
         } else {
             $data['images'] = [];
         }
+        // multiple image upload using File trait//
+        if ($file['img_2'] = $request->file('image_2')) {
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
+
+            $product_img_2 = [];
+            foreach ($file['img_2'] as $key => $value) {
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, NULL, NULL);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
+                $img_2 = [
+                    'image_2' => $url_n,
+                    'large_image_2' => $url_l,
+                    'image_thumb_2' => $url_th,
+                    'image_thumb2_2' => $url_th2,
+                ];
+                array_push($product_img_2, $img_2);
+            }
+            $data['images'] = $product_img_2;
+        } else {
+            $data['images'] = [];
+        }
 
         // Log::info($data);
 
@@ -624,13 +677,32 @@ class ProductController extends Controller
     {
         if ($request->ajax()) {
             $productImage = ProductImage::findOrFail($request->id);
+            if ($request->web_id == 1) {
+                Storage::delete('public' . $productImage->image);
+                Storage::delete('public' . $productImage->large_image);
+                Storage::delete('public' . $productImage->image_thumb);
+                Storage::delete('public' . $productImage->image_thumb2);
 
-            Storage::delete('public' . $productImage->image);
-            Storage::delete('public' . $productImage->large_image);
-            Storage::delete('public' . $productImage->image_thumb);
-            Storage::delete('public' . $productImage->image_thumb2);
+                $productImage->update([
+                    'image' => null,
+                    'large_image' => null,
+                    'image_thumb' => null,
+                    'image_thumb2' => null,
+                ]);
+            } else {
+                Storage::delete('public' . $productImage->image_2);
+                Storage::delete('public' . $productImage->large_image_2);
+                Storage::delete('public' . $productImage->image_thumb_2);
+                Storage::delete('public' . $productImage->image_thumb2_2);
 
-            $productImage->forcedelete();
+                $productImage->update([
+                    'image_2' => null,
+                    'large_image_2' => null,
+                    'image_thumb_2' => null,
+                    'image_thumb2_2' => null,
+                ]);
+            }
+
             return response()->json($productImage);
         }
     }
@@ -643,6 +715,16 @@ class ProductController extends Controller
     public function productUnPublish($id)
     {
         Product::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    public function productPublishForEurasia($id)
+    {
+        Product::where('id', $id)->update(array('status_2' => 1));
+        return back();
+    }
+    public function productUnPublishForEurasia($id)
+    {
+        Product::where('id', $id)->update(array('status_2' => 0));
         return back();
     }
 
@@ -1256,5 +1338,4 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')
             ->with('success', 'Product Imported Successfully!');
     }
-
 }

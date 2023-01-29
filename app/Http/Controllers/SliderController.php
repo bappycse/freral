@@ -48,6 +48,7 @@ class SliderController extends Controller
 
         $slider = [
             'title' => $request->title,
+            'web_id' => $request->web_id,
             'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
@@ -103,13 +104,14 @@ class SliderController extends Controller
 
         $sliderData = [
             'title' => $request->title,
+            'web_id' => $request->web_id,
             'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
             'url' => $request->url,
         ];
 
-        //return $sliderData;
+        // return $sliderData;
 
         Slider::where('id', $id)->update($sliderData);
 
