@@ -346,12 +346,12 @@
                                     <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_quantity_one[]" id="tier_quantity_one_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_one'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_one'] ?? 0 }}">
 
                                     <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_price_one[]" id="tier_price_one_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_price_one'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_price_one'] ?? 0 }}">
                                 </div>
 
                             </div>
@@ -364,23 +364,23 @@
                                     <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_quantity_two[]" id="tier_quantity_two_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_two'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_two'] ?? 0 }}">
 
                                     <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_price_two[]" id="tier_price_two_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_price_two'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_price_two'] ?? 0 }}">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_quantity_three[]" id="tier_quantity_three_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_quantity_three'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_quantity_three'] ?? 0 }}">
 
                                     <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="tier_price_three[]" id="tier_price_three_{{ $item->id }}"
-                                        value="{{ $product->productPrices[$loop->index]['tier_price_three'] }}">
+                                        value="{{ @$product->productPrices[$loop->index]['tier_price_three'] ?? 0 }}">
                                 </div>
                             </div>
 
