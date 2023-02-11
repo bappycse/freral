@@ -2,13 +2,7 @@
     @csrf
     @method('PATCH')
     <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-            <label data-error="wrong" data-success="right" for="web_id">Web</label>
-            <select name="web_id" class="form-control" id="">
-                <option value="1" {{ $promoads->web_id == 1 ? 'selected' : ''}}>Savershall</option>
-                <option value="2" {{ $promoads->web_id == 2 ? 'selected' : ''}}>Eurasia</option>
-            </select>
-        </div>
+
         <div class="md-form mb-5">
             <label data-error="wrong" data-success="right" for="name">Name or Title</label>
             <input type="text" id="name" name="name" class="form-control validate" value="{{ $promoads->name }}">

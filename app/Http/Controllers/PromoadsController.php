@@ -94,7 +94,7 @@ class PromoadsController extends Controller
 
 		$brandData = [
             'name' => $request->name,
-            'web_id' => $request->web_id,
+            'web_id' => 1,
             'url' => $request->url,
             'short_description' => $request->short_description,
             'image' => $fileName1,

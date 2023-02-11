@@ -48,7 +48,7 @@ class SliderController extends Controller
 
         $slider = [
             'title' => $request->title,
-            'web_id' => $request->web_id,
+            'web_id' => 1,
             'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
@@ -104,7 +104,7 @@ class SliderController extends Controller
 
         $sliderData = [
             'title' => $request->title,
-            'web_id' => $request->web_id,
+            'web_id' => 1,
             'photo' => $fileName,
             'photo_alt' => $request->photo_alt,
             'photo_description' => $request->photo_description,
