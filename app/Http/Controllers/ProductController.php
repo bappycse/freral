@@ -173,6 +173,7 @@ class ProductController extends Controller
                 $data['manufacture_country_id'] = $request->manufacture_country_id;
                 $data['cost_price'] = $request->cost_price != NULL ? $request->cost_price : 0;
                 $data['status'] = $request->cost_price == 0 ? 0 : 1;
+                $data['status_2'] = 0;
 
                 if ($request->category_id) {
 
@@ -370,6 +371,7 @@ class ProductController extends Controller
             'meta_keyword',
             'meta_description',
             'status',
+            'status_2',
 
         ]);
 
