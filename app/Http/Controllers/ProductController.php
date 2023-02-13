@@ -63,7 +63,9 @@ class ProductController extends Controller
             'brand',
             'categories',
             'unit',
-            'productImages',
+            'productImages' => function ($query) {
+                $query->where('web_id',1);
+            },
             'productPrices' => function ($query) {
                 $query->with('warehouse');
             }
@@ -289,16 +291,11 @@ class ProductController extends Controller
         $data['images'] = [];
         if ($request->file('image')) {
             $file['img'] = $request->file('image');
-            $file['img2'] = $request->file('image_2');
 
             $path1 = 'product/normal';
             $path2 = 'product/large';
             $path3 = 'product/thumb';
             $path4 = 'product/thumb2';
-            $path5 = 'product/normal_2';
-            $path6 = 'product/large_2';
-            $path7 = 'product/thumb_2';
-            $path8 = 'product/thumb2_2';
 
             foreach ($file['img'] as $key => $value) {
 
@@ -306,16 +303,13 @@ class ProductController extends Controller
                 $url_2 = $this->file($value, $path2, NULL, NULL);
                 $url_3 = $this->file($value, $path3, 150, 150);
                 $url_4 = $this->file($value, $path4, 150, 150);
-                // $url_5 = $this->file($file['img2'][$key], $path5, 470, 470);
-                // $url_6 = $this->file($file['img2'][$key], $path6, NULL, NULL);
-                // $url_7 = $this->file($file['img2'][$key], $path7, 150, 150);
-                // $url_8 = $this->file($file['img2'][$key], $path8, 150, 150);
 
                 $img = [
                     'image' => $url_1,
                     'large_image' => $url_2,
                     'image_thumb' => $url_3,
                     'image_thumb2' => $url_4,
+                    'web_1' => 1,
                 ];
                 array_push($data['images'], $img);
             }
@@ -515,69 +509,39 @@ class ProductController extends Controller
         }
 
         // multiple image upload using File trait//
-        if ($file['img'] = $request->file('image')) {
-            $path1 = 'product/normal-';
-            $path2 = 'product/large-';
-            $path3 = 'product/thumb-';
-            $path4 = 'product/thumb2-';
 
-            /* don't need image delete now  */
-            // if ($product_model->productImages) {
-            //     foreach ($product_model->productImages as $olditem) {
-            //         Storage::delete('public' . $olditem->image);
-            //         Storage::delete('public' . $olditem->large_image);
-            //         Storage::delete('public' . $olditem->image_thumb);
-            //         Storage::delete('public' . $olditem->image_thumb2);
-            //     }
-            // }
+        $data['images'] = [];
+        if ($request->file('image')) {
+            $file['img'] = $request->file('image');
 
-            $product_img = [];
+            $path1 = 'product/normal';
+            $path2 = 'product/large';
+            $path3 = 'product/thumb';
+            $path4 = 'product/thumb2';
+
             foreach ($file['img'] as $key => $value) {
-                $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, NULL, NULL);
-                $url_th = $this->file($value, $path3, 150, 150);
-                $url_th2 = $this->file($value, $path4, 150, 150);
+
+                $url_1 = $this->file($value, $path1, 470, 470);
+                $url_2 = $this->file($value, $path2, NULL, NULL);
+                $url_3 = $this->file($value, $path3, 150, 150);
+                $url_4 = $this->file($value, $path4, 150, 150);
 
                 $img = [
-                    'image' => $url_n,
-                    'large_image' => $url_l,
-                    'image_thumb' => $url_th,
-                    'image_thumb2' => $url_th2,
+                    'image' => $url_1,
+                    'large_image' => $url_2,
+                    'image_thumb' => $url_3,
+                    'image_thumb2' => $url_4,
+                    'web_id' => 1,
                 ];
-                array_push($product_img, $img);
+                array_push($data['images'], $img);
             }
-            $data['images'] = $product_img;
-        } else {
-            $data['images'] = [];
-        }
-        // multiple image upload using File trait//
-        if ($file['img_2'] = $request->file('image_2')) {
-            $path1 = 'product/normal-';
-            $path2 = 'product/large-';
-            $path3 = 'product/thumb-';
-            $path4 = 'product/thumb2-';
-
-            $product_img_2 = [];
-            foreach ($file['img_2'] as $key => $value) {
-                $url_n = $this->file($value, $path1, 470, 470);
-                $url_l = $this->file($value, $path2, NULL, NULL);
-                $url_th = $this->file($value, $path3, 150, 150);
-                $url_th2 = $this->file($value, $path4, 150, 150);
-
-                $img_2 = [
-                    'image_2' => $url_n,
-                    'large_image_2' => $url_l,
-                    'image_thumb_2' => $url_th,
-                    'image_thumb2_2' => $url_th2,
-                ];
-                array_push($product_img_2, $img_2);
-            }
-            $data['images'] = $product_img_2;
         } else {
             $data['images'] = [];
         }
 
         // Log::info($data);
+
+        // dd($data['images']);
 
         $product = Arr::only($data, [
             'product_type',
@@ -644,7 +608,7 @@ class ProductController extends Controller
         $product_model->productPrices()->createMany($data['prices']);
 
         if ($data['images'] != []) {
-
+            // dd($data['images']);
             // $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
         }
@@ -675,31 +639,13 @@ class ProductController extends Controller
     {
         if ($request->ajax()) {
             $productImage = ProductImage::findOrFail($request->id);
-            if ($request->web_id == 1) {
-                Storage::delete('public' . $productImage->image);
-                Storage::delete('public' . $productImage->large_image);
-                Storage::delete('public' . $productImage->image_thumb);
-                Storage::delete('public' . $productImage->image_thumb2);
 
-                $productImage->update([
-                    'image' => null,
-                    'large_image' => null,
-                    'image_thumb' => null,
-                    'image_thumb2' => null,
-                ]);
-            } else {
-                Storage::delete('public' . $productImage->image_2);
-                Storage::delete('public' . $productImage->large_image_2);
-                Storage::delete('public' . $productImage->image_thumb_2);
-                Storage::delete('public' . $productImage->image_thumb2_2);
+            Storage::delete('public' . $productImage->image);
+            Storage::delete('public' . $productImage->large_image);
+            Storage::delete('public' . $productImage->image_thumb);
+            Storage::delete('public' . $productImage->image_thumb2);
 
-                $productImage->update([
-                    'image_2' => null,
-                    'large_image_2' => null,
-                    'image_thumb_2' => null,
-                    'image_thumb2_2' => null,
-                ]);
-            }
+            $productImage->forcedelete();
 
             return response()->json($productImage);
         }

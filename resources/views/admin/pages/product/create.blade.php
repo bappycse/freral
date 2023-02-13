@@ -476,17 +476,7 @@
                                     <span id="files-names"></span>
                                 </span>
                             </div>
-                            <!--div class="">
-                                <label for="image_2">Images 02</label>
-                                <input type="file" class="form-control" name="image_2[]"
-                                    accept=".jpg, .jpeg, .png, .jfif, .gif" id="image_2" multiple required />
-                                <span class="error-msg" id="image_2_error"></span>
-                            </div>
-                            <div id="files-area_2">
-                                <span id="filesList_2">
-                                    <span id="files-names_2"></span>
-                                </span>
-                            </div-->
+
                         </div>
                         <div class="col-md-6 descripDiv">
                             <label for="method">Description</label>
