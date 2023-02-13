@@ -306,20 +306,16 @@ class ProductController extends Controller
                 $url_2 = $this->file($value, $path2, NULL, NULL);
                 $url_3 = $this->file($value, $path3, 150, 150);
                 $url_4 = $this->file($value, $path4, 150, 150);
-                $url_5 = $this->file($file['img2'][$key], $path5, 470, 470);
-                $url_6 = $this->file($file['img2'][$key], $path6, NULL, NULL);
-                $url_7 = $this->file($file['img2'][$key], $path7, 150, 150);
-                $url_8 = $this->file($file['img2'][$key], $path8, 150, 150);
+                // $url_5 = $this->file($file['img2'][$key], $path5, 470, 470);
+                // $url_6 = $this->file($file['img2'][$key], $path6, NULL, NULL);
+                // $url_7 = $this->file($file['img2'][$key], $path7, 150, 150);
+                // $url_8 = $this->file($file['img2'][$key], $path8, 150, 150);
 
                 $img = [
                     'image' => $url_1,
                     'large_image' => $url_2,
                     'image_thumb' => $url_3,
                     'image_thumb2' => $url_4,
-                    'image_2' => $url_5,
-                    'large_image_2' => $url_6,
-                    'image_thumb_2' => $url_7,
-                    'image_thumb2_2' => $url_8,
                 ];
                 array_push($data['images'], $img);
             }

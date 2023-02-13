@@ -476,7 +476,7 @@
                                     <span id="files-names"></span>
                                 </span>
                             </div>
-                            <div class="">
+                            <!--div class="">
                                 <label for="image_2">Images 02</label>
                                 <input type="file" class="form-control" name="image_2[]"
                                     accept=".jpg, .jpeg, .png, .jfif, .gif" id="image_2" multiple required />
@@ -486,7 +486,7 @@
                                 <span id="filesList_2">
                                     <span id="files-names_2"></span>
                                 </span>
-                            </div>
+                            </div-->
                         </div>
                         <div class="col-md-6 descripDiv">
                             <label for="method">Description</label>
@@ -915,65 +915,6 @@
                         }
                         // Mise à jour des fichiers de l'input file après suppression
                         document.getElementById('image').files = dt.files;
-                    });
-                });
-            } else {
-                alert("Your browser doesn't support to File API")
-            }
-        });
-    </script>
-    <script>
-        const dt_2 = new DataTransfer(); // Permet de manipuler les fichiers de l'input file
-        $(document).ready(function() {
-            if (window.File && window.FileList && window.FileReader) {
-                $("#image_2").on('change', function(e) {
-                    var files = e.target.files,
-                        filesLength = files.length,
-                        image_url = e.target.result;
-                    for (var i = 0; i < this.files.length; i++) {
-                        var f = files[i]
-                        let fileBloc_2 = $('<span/>', {
-                                class: 'file-block'
-                            }),
-                            fileName_2 = $('<span/>', {
-                                class: 'name',
-                            });
-                        var fileReader_2 = new FileReader();
-                        fileReader_2.onload = (function(e) {
-                            fileBloc_2.append(
-                                    `<span class="pip">
-                                        <img class="imageThumb" src="${e.target.result}" title="${e.target.name}"/><br/>
-                                        <span class="remove file-delete_2">Remove</span>
-                                    </span>`
-                                )
-                                .append(fileName_2);
-                            $("#filesList_2 > #files-names_2").append(fileBloc_2);
-                        });
-                        fileReader_2.readAsDataURL(f);
-
-                    };
-                    // Ajout des fichiers dans l'objet DataTransfer
-                    for (let file of this.files) {
-                        dt_2.items.add(file);
-                    }
-                    // Mise à jour des fichiers de l'input file après ajout
-                    this.files = dt_2.files;
-
-                    // EventListener pour le bouton de suppression créé
-                    $('span.file-delete_2').click(function() {
-                        let name = $(this).next('span.name').text();
-                        // Supprimer l'affichage du nom de fichier
-                        $(this).parent().remove();
-                        for (let i = 0; i < dt_2.items.length; i++) {
-                            // Correspondance du fichier et du nom
-                            if (name === dt_2.items[i].getAsFile().name) {
-                                // Suppression du fichier dans l'objet DataTransfer
-                                dt_2.items.remove(i);
-                                continue;
-                            }
-                        }
-                        // Mise à jour des fichiers de l'input file après suppression
-                        document.getElementById('image_2').files = dt_2.files;
                     });
                 });
             } else {
