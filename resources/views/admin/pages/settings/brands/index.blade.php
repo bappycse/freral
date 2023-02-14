@@ -408,7 +408,7 @@
 
         });
 
-        $("#brand_name").keyup(function() {
+       /* $("#brand_name").keyup(function() {
             setTimeout(() => {
                 var Text = $(this).val();
                 // console.log(Text);
@@ -439,7 +439,7 @@
                     }
                 });
             }, 2000);
-        });
+        });*/
 
         function checkBrandName() {
             setTimeout(() => {
