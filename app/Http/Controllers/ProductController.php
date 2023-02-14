@@ -309,7 +309,7 @@ class ProductController extends Controller
                     'large_image' => $url_2,
                     'image_thumb' => $url_3,
                     'image_thumb2' => $url_4,
-                    'web_1' => 1,
+                    'web_id' => 1,
                 ];
                 array_push($data['images'], $img);
             }
