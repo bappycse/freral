@@ -408,7 +408,7 @@
 
         });
 
-       /* $("#brand_name").keyup(function() {
+       $("#brand_name").keyup(function() {
             setTimeout(() => {
                 var Text = $(this).val();
                 // console.log(Text);
@@ -428,7 +428,7 @@
                         if (res == 0) {
                             $("#brand_name").val(Text);
                             $("#brand_name_error").html(' ');
-                            $("#brand_form").submit();
+                            //$("#brand_form").submit();
                         } else {
 
                             $("#brand_name_error").html('<b style="color:red;">' + Text +
@@ -439,7 +439,7 @@
                     }
                 });
             }, 2000);
-        });*/
+        });
 
         function checkBrandName() {
             setTimeout(() => {
