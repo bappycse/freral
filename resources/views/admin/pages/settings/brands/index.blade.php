@@ -433,7 +433,7 @@
 
                             $("#brand_name_error").html('<b style="color:red;">' + Text +
                                 '</b> has already been used<br/>');
-                            $("#brand_form").submit();
+                            //$("#brand_form").submit();
                         }
 
                     }
