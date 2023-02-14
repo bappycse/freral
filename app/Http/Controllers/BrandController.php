@@ -83,6 +83,9 @@ class BrandController extends Controller
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
+
+            'status' => 1,
+            'status_2' => 0,
         ];
         // return $brandData;
         Brand::create($brandData);

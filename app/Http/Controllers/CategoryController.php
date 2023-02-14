@@ -98,6 +98,7 @@ class CategoryController extends Controller
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
             'status' => 1,
+            'status_2' => 0,
         ];
 
         Category::create($catData);
@@ -105,7 +106,7 @@ class CategoryController extends Controller
         return redirect(route('admin.categories.index'))->with('success', 'Category Insert Successfully');
 
         //    return $catData;
-        // return $request->all(); 
+        // return $request->all();
     }
 
 
@@ -201,7 +202,6 @@ class CategoryController extends Controller
             'meta_keyword' => $request->meta_keyword,
             'meta_description' => $request->meta_description,
 
-            'status' => 1,
         ];
 
         //return $catData;
