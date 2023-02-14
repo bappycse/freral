@@ -75,6 +75,7 @@
                                     <th>Slug</th>
                                     <th>Code</th>
                                     <th>Status</th>
+                                    <th>Status <small>(Eurasia)</small> </th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -104,33 +105,71 @@
                                         <td class="">{{ $brand->slug }}</td>
                                         <td class="">{{ $brand->code }}</td>
                                         <td class="text-center">
-                                            @if ($brand->status == 0)
-                                                <span onclick="getBrandID({{ $brand->id }})" data-toggle="modal"
-                                                    data-target="#activeModal" class="row_status label label-danger">
-                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
-                                                </span>
-                                            @elseif ($brand->status == 1)
-                                                <span onclick="getBrandID({{ $brand->id }})" data-toggle="modal"
-                                                    data-target="#deactiveModal" class="row_status label label-success">
-                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
-                                                </span>
+                                            @if ($brand->status == 1)
+                                                <span class="label label-info">Published</span>
+                                            @else
+                                                <span class="label label-warning">Unpublish</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($brand->status_2 == 1)
+                                                <span class="label label-info">Published</span>
+                                            @else
+                                                <span class="label label-warning">Unpublish</span>
                                             @endif
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="" onclick="editBrandModal({{ $brand->id }})"
-                                                    data-toggle="modal" data-target="#modalEditBrandForm" class="tip"
-                                                    data-original-title="Edit Brand"><i class="fa fa-edit"></i>
-                                                </a>
-                                                <a class="" href="#"
-                                                    onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $brand->id }}').submit();}">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-                                                <form method="POST" id="delete-form-{{ $brand->id }}"
-                                                    action="{{ route('admin.brands.destroy', [$brand->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                <div class="btn-group text-left">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            @if ($brand->status == 0)
+                                                                <a href="{{ route('admin.brand.publish', $brand->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i> Publish
+                                                                </a>
+                                                            @else
+                                                                <a href="{{ route('admin.brand.unpublish', $brand->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i> UnPublish
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            @if ($brand->status_2 == 0)
+                                                                <a
+                                                                    href="{{ route('admin.brand.publish.eurasia', $brand->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i>
+                                                                    Publish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @else
+                                                                <a
+                                                                    href="{{ route('admin.brand.unpublish.eurasia', $brand->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i>
+                                                                    UnPublish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            <a href="" onclick="editBrandModal({{ $brand->id }})"
+                                                                data-toggle="modal" data-target="#modalEditBrandForm"
+                                                                class="tip" data-original-title="Edit Brand"><i
+                                                                    class="fa fa-edit"></i> Edit Brand
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?');if(result){event.preventDefault();document.getElementById('delete-form-{{ $brand->id }}').submit();}">
+                                                                <i class="fa fa-trash-o"></i>Delete Brand</a>
+                                                            <form method="POST" id="delete-form-{{ $brand->id }}"
+                                                                action="{{ route('admin.brands.destroy', [$brand->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    </ul>
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>
@@ -408,7 +447,7 @@
 
         });
 
-       $("#brand_name").keyup(function() {
+        $("#brand_name").keyup(function() {
             setTimeout(() => {
                 var Text = $(this).val();
                 // console.log(Text);

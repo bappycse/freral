@@ -74,6 +74,7 @@
                                     <th>Slug</th>
                                     <th>Parent Category</th>
                                     <th>Status</th>
+                                    <th>Status<small>(Eurasia)</small></th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -110,40 +111,73 @@
                                             <td> </td>
                                         @endif
                                         <td class="text-center">
-
                                             @if ($category->status == 1)
-                                                <strong class="text-success">Active</strong>
+                                                <span class="label label-info">Published</span>
                                             @else
-                                                <strong class="text-warning">InActive</strong>
+                                                <span class="label label-warning">Unpublish</span>
                                             @endif
-
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($category->status_2 == 1)
+                                                <span class="label label-info">Published</span>
+                                            @else
+                                                <span class="label label-warning">Unpublish</span>
+                                            @endif
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                @if ($category->status == 1)
-                                                    <a href="{{ route('admin.category.status', $category->id) }}">
-                                                        <i class="fa fa-unlock"></i>
-                                                    </a>
-                                                @else
-                                                    <a href="{{ route('admin.category.status', $category->id) }}">
-                                                        <i class="fa fa-lock"></i>
-                                                    </a>
-                                                @endif
-                                                <span> &nbsp; &nbsp; &nbsp; </span>
-                                                <a href="" onclick="editCatModal({{ $category->id }})"
-                                                    data-toggle="modal" data-target="#modalEditForm" class="tip"
-                                                    data-original-title="Edit Category"><i class="fa fa-edit"></i></a>
+                                                <div class="btn-group text-left">
+                                                    <button type="button"
+                                                        class="btn btn-default btn-xs btn-primary dropdown-toggle"
+                                                        data-toggle="dropdown">Actions <span class="caret"></span></button>
+                                                    <ul class="dropdown-menu pull-right" role="menu">
+                                                        <li>
+                                                            @if ($category->status == 0)
+                                                                    <a
+                                                                        href="{{ route('admin.category.publish', $category->id) }}">
+                                                                        <i class="fa fa-toggle-off"></i> Publish
+                                                                    </a>
+                                                            @else
+                                                                <a
+                                                                    href="{{ route('admin.category.unpublish', $category->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i> UnPublish
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            @if ($category->status_2 == 0)
+                                                                <a
+                                                                    href="{{ route('admin.category.publish.eurasia', $category->id) }}">
+                                                                    <i class="fa fa-toggle-off"></i>
+                                                                    Publish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @else
+                                                                <a
+                                                                    href="{{ route('admin.category.unpublish.eurasia', $category->id) }}">
+                                                                    <i class="fa fa-toggle-on"></i>
+                                                                    UnPublish<small>(Eurasia)</small>
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            <a href="" onclick="editCatModal({{ $category->id }})"
+                                                                data-toggle="modal" data-target="#modalEditForm"
+                                                                class="tip" data-original-title="Edit Category"><i
+                                                                    class="fa fa-edit"></i>Edit Category</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="" href="#"
+                                                                onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
+                                                                <i class="fa fa-trash-o"></i>Delete Category</a>
 
-                                                <a class="" href="#"
-                                                    onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $category->id }}').submit();}">
-                                                    <i class="fa fa-trash-o"></i>
-                                                </a>
-
-                                                <form method="POST" id="delete-form-{{ $category->id }}"
-                                                    action="{{ route('admin.categories.destroy', [$category->id]) }}">
-                                                    {{ csrf_field() }}
-                                                    <input type="hidden" name="_method" value="DELETE">
-                                                </form>
+                                                            <form method="POST" id="delete-form-{{ $category->id }}"
+                                                                action="{{ route('admin.categories.destroy', [$category->id]) }}">
+                                                                {{ csrf_field() }}
+                                                                <input type="hidden" name="_method" value="DELETE">
+                                                            </form>
+                                                        </li>
+                                                    </ul>
+                                                </div>
                                             </div>
                                         </td>
                                     </tr>

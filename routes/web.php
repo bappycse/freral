@@ -125,9 +125,14 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('/tax-status', [TaxRateController::class, 'activeInactive'])
             ->name('tax.status');
 
+        // Brand routes //
         Route::resource('brands', BrandController::class);
-        Route::post('/brand-status', [BrandController::class, 'activeInactive'])
-            ->name('brand.status');
+        Route::post('/brand-status', [BrandController::class, 'activeInactive'])->name('brand.status');
+        Route::get('/brand-publish/{id}', [BrandController::class, 'Publish'])->name('brand.publish');
+        Route::get('/brand-un-publish/{id}', [BrandController::class, 'UnPublish'])->name('brand.unpublish');
+        Route::get('/brand-publish-eurasia/{id}', [BrandController::class, 'PublishForEurasia'])->name('brand.publish.eurasia');
+        Route::get('/brand-un-publish-eurasia/{id}', [BrandController::class, 'UnPublishForEurasia'])->name('brand.unpublish.eurasia');
+
         // Category routes //
         Route::resource('categories', CategoryController::class);
         Route::get('/category-status/{id}', [CategoryController::class, 'status'])->name('category.status');
@@ -144,6 +149,11 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('/category/home_edit/{id}', [CategoryController::class, 'home_edit'])->name('category.home_edit');
         Route::put('/category/home_update/{id}', [CategoryController::class, 'home_update'])->name('category.home_update');
         Route::post('/home-status', [CategoryController::class, 'homeActiveInactive'])->name('category.home.status');
+
+        Route::get('/category-publish/{id}', [CategoryController::class, 'Publish'])->name('category.publish');
+        Route::get('/category-un-publish/{id}', [CategoryController::class, 'UnPublish'])->name('category.unpublish');
+        Route::get('/category-publish-eurasia/{id}', [CategoryController::class, 'PublishForEurasia'])->name('category.publish.eurasia');
+        Route::get('/category-un-publish-eurasia/{id}', [CategoryController::class, 'UnPublishForEurasia'])->name('category.unpublish.eurasia');
 
         Route::resource('warehouses', WarehouseController::class);
         Route::post('/warehouses-status', [WarehouseController::class, 'activeInactive'])

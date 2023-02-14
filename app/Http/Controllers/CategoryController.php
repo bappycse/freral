@@ -88,6 +88,7 @@ class CategoryController extends Controller
             'banner_photo_description' => $request->banner_photo_description,
             'banner_photo' => $bannerName,
             'top_menu' => $request->top_menu,
+            'top_menu_2' => 0,
             'parent_id' => $request->parent_id,
 
             'special_category_image' => $specialPhoto,
@@ -342,5 +343,27 @@ class CategoryController extends Controller
         Category::findOrFail($request->home_id)->update(array('status' => $request->status));
         return redirect()->back()
             ->with('info', 'Home Category Status change successfully');
+    }
+
+    // category publish & unpublish for two sites
+    public function Publish($id)
+    {
+        Category::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function UnPublish($id)
+    {
+        Category::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    public function PublishForEurasia($id)
+    {
+        Category::where('id', $id)->update(array('status_2' => 1));
+        return back();
+    }
+    public function UnPublishForEurasia($id)
+    {
+        Category::where('id', $id)->update(array('status_2' => 0));
+        return back();
     }
 }

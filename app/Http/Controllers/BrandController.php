@@ -194,4 +194,28 @@ class BrandController extends Controller
         return redirect()->back()
             ->with('info', 'Brand Status change successfully');
     }
+
+
+    // brand publish & unpublish for two sites
+    public function Publish($id)
+    {
+        Brand::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function UnPublish($id)
+    {
+        Brand::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    public function PublishForEurasia($id)
+    {
+        Brand::where('id', $id)->update(array('status_2' => 1));
+        return back();
+    }
+    public function UnPublishForEurasia($id)
+    {
+        Brand::where('id', $id)->update(array('status_2' => 0));
+        return back();
+    }
+
 }
