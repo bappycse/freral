@@ -71,8 +71,7 @@ class ProductController extends Controller
             }
         ])
             ->where('product_type', 1)
-            ->orderBy('id', 'DESC')
-            ->paginate(10);
+            ->orderBy('id', 'DESC');
 
         return view('admin.pages.product.index', compact('products', 'warehouses'));
     }
