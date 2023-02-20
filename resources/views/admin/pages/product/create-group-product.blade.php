@@ -213,7 +213,7 @@
                 </form>
             </div>
 
-            <div id="step-2" class="tab-pane" role="tabpanel">
+            <div id="step-2" class="tab-pane" role="tabpanel" style="height: 867px;overflow:auto;">
                 <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
