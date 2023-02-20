@@ -35,7 +35,7 @@ class SliderController extends Controller
 
         $this->validate($request, [
             // 'title' => 'required',
-            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:10240',
             // 'photo_alt' => 'required',
             // 'url' => 'required',
             // 'phone' => 'required',
@@ -81,7 +81,7 @@ class SliderController extends Controller
     {
         $this->validate($request, [
             // 'title' => 'required',
-            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'photo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:10240',
             // 'photo_alt' => 'required',
             // 'url' => 'required',
             // 'phone' => 'required',
