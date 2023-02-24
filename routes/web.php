@@ -16,6 +16,7 @@ use App\Http\Controllers\EuTubeController;
 use App\Http\Controllers\ExpenseCategoryController;
 use App\Http\Controllers\LogoController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductUnitController;
 use App\Http\Controllers\WarehouseController;
@@ -207,6 +208,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('/eutube-status', [EuTubeController::class, 'activeInactive'])
             ->name('eutube.status');
         Route::resource('social_events', SocialEventController::class);
+
+        // for page routes //
+        Route::get('page', [PageController::class, 'index'])->name('page');
+        Route::get('page/create', [PageController::class, 'create'])->name('page.create');
+        Route::get('page/{id}', [PageController::class, 'edit'])->name('page.edit');
+        Route::post('page', [PageController::class, 'store'])->name('page.save');
+        Route::put('page/{id}', [PageController::class, 'update'])->name('page.update');
+        Route::delete('page/{id}', [PageController::class, 'delete'])->name('page.delete');
+        Route::post('page-status/{id}', [PageController::class, 'activeInactive'])->name('page.status');
     });
 
     // Pos

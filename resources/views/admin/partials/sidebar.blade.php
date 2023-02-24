@@ -729,10 +729,10 @@
                             <a href="{{ route('admin.eutube.index') }}"> <i class="fa fa-video-camera"></i>
                                 <span class="text">EuTube</span> </a>
                         </li>
-                        {{-- <li id="shop_settings_pages">
-                            <a href="admin/shop_settings/pages"> <i class="fa fa-file"></i><span
-                                    class="text"> List Pages</span> </a>
-                        </li> --}}
+                        <li id="pages">
+                            <a href="{{route('admin.page')}}"> <i class="fa fa-file"></i>
+                                <span class="text"> List Pages</span></a>
+                        </li>
                         {{-- <li id="shop_settings_pages">
                             <a href="admin/shop_settings/add_page"> <i class="fa fa-plus-circle"></i><span
                                     class="text"> Add Page</span> </a>
