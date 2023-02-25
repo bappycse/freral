@@ -18,7 +18,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>@if($edit) Update @else Add @endif Page</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>@if(isset($edit)) Update @else Add @endif Page</h2>
         </div>
         <div class="box-content">
             <div class="row">
