@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    @if($edit) Update @else Add @endif Page
+    @if(isset($edit)) Update @else Add @endif Page
 @endsection
 
 @section('content')
