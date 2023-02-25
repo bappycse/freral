@@ -20,7 +20,7 @@ class PageController extends Controller
     // }
     public function index()
     {
-        $data['pages'] = Page::all();
+        $data['pages'] = Page::where('web_id',1)->get();
         return view('admin.pages.frontend.sample_page.index', $data);
     }
     public function singleData($id)
@@ -53,6 +53,7 @@ class PageController extends Controller
             'meta_description' => $request->meta_description,
             'description' => $request->description,
             'web_id' => 1,
+            'status'=>1
         ];
         // return $page;
         Page::create($page);
@@ -96,6 +97,7 @@ class PageController extends Controller
             'meta_description' => $request->meta_description,
             'description' => $request->description,
             'web_id' => 1,
+            'status'=>1
         ];
 
         // return $page;

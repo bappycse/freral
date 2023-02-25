@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    @if($edit) Update @else Add @endif Page
+    @if(isset($edit)) Update @else Add @endif Page
 @endsection
 
 @section('content')
@@ -9,7 +9,7 @@
         <div class="col-sm-12 col-md-12">
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
-                <li class="active">@if($edit) Update @else Add @endif Page</li>
+                <li class="active">@if(isset($edit)) Update @else Add @endif Page</li>
                 <li class="right_log hidden-xs"> Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021
                         15:11 )</span>
                 </li>
@@ -18,7 +18,7 @@
     </div>
     <div class="box">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>@if($edit) Update @else Add @endif Page</h2>
+            <h2 class="blue"><i class="fa-fw fa fa-plus"></i>@if(isset($edit)) Update @else Add @endif Page</h2>
         </div>
         <div class="box-content">
             <div class="row">
@@ -33,6 +33,7 @@
                             @method('PUT')
                         @else
                             <form action="{{ route('admin.page.store') }}" enctype="multipart/form-data" method="post">
+                                @csrf
                     @endif
                     <div class="row">
                         <div class="col-lg-12">

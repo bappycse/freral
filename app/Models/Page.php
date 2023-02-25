@@ -8,5 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Page extends Model
 {
     use HasFactory;
-    protected $gaurded=[];
+    protected $fillable=[
+        'title',
+        'slug',
+        'meta_title',
+        'image',
+        'meta_keyword',
+        'meta_description',
+        'description',
+        'web_id',
+        'status',
+    ];
 }
