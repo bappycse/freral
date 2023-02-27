@@ -551,6 +551,14 @@ class ProductController extends Controller
 
         // dd($data['images']);
 
+        if ($data['slug'] == null || $data['slug'] == '') {
+            $data['slug'] = Str::slug($data['name']);
+            $prd_slg = Product::where('slug',$data['slug'])->first();
+            if ($prd_slg) {
+                $data['slug'] = $data['sku'].Str::slug($data['name']);
+            }
+        }
+
         $product = Arr::only($data, [
             'product_type',
             'name',
