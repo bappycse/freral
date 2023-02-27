@@ -34,12 +34,11 @@ use App\Models\ProductOrderItem;
 use App\Models\ProductReturnItem;
 use App\Models\PurchaseItem;
 use App\Models\PurchaseReturnItem;
-use App\Models\QuantityAdjustment;
 use App\Models\QuantityAdjustmentItem;
 use App\Models\QuotationItem;
 use App\Models\TransferItem;
 use Maatwebsite\Excel\Facades\Excel;
-use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 use PDF;
 
 class ProductController extends Controller
@@ -257,6 +256,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
+
         // dd($sdata);
         $data = $sdata;
         $data['visibility'] = $request->visibility;
@@ -317,6 +317,15 @@ class ProductController extends Controller
         // Log::info($data);
         // dd($data['images']);
 
+
+        if ($data['slug'] == null || $data['slug'] == '') {
+            $data['slug'] = Str::slug($data['name']);
+            $prd_slg = Product::where('slug',$data['slug'])->first();
+            if ($prd_slg) {
+                $data['slug'] = $data['sku'].Str::slug($data['name']);
+            }
+        }
+
         $product = Arr::only($data, [
             'product_type',
             'name',
@@ -364,7 +373,6 @@ class ProductController extends Controller
             'status_2',
 
         ]);
-
         $prices_data = [];
         $i = 1;
         foreach ($data['prices'] as $key => $value) {
@@ -590,18 +598,21 @@ class ProductController extends Controller
 
         ]);
 
-        $product_model = Product::findOrFail($id);
+        $product_model = Product::find($id);
         $product_model->update($product);
 
-        $brand = Brand::findOrFail($product['brand_id']);
+        $brand = Brand::find($product['brand_id']);
 
         if ($data['categories'] != []) {
+            if ($brand) {
+                $brand->categories()->detach();
+                $brand->categories()->attach($data['categories']);
+            }
+            if ($product_model) {
+                $product_model->categories()->detach();
+                $product_model->categories()->attach($data['categories']);
+            }
 
-            $brand->categories()->detach();
-            $brand->categories()->attach($data['categories']);
-
-            $product_model->categories()->detach();
-            $product_model->categories()->attach($data['categories']);
         }
 
         $product_model->productPrices()->forcedelete();
