@@ -213,7 +213,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::get('page', [PageController::class, 'index'])->name('page');
         Route::get('page/create', [PageController::class, 'create'])->name('page.create');
         Route::get('page/{id}', [PageController::class, 'edit'])->name('page.edit');
-        Route::post('page', [PageController::class, 'store'])->name('page.save');
+        Route::post('page', [PageController::class, 'store'])->name('page.store');
         Route::put('page/{id}', [PageController::class, 'update'])->name('page.update');
         Route::delete('page/{id}', [PageController::class, 'delete'])->name('page.delete');
         Route::post('page-status/{id}', [PageController::class, 'activeInactive'])->name('page.status');

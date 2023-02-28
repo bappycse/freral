@@ -33,10 +33,11 @@
                             @method('PUT')
                         @else
                             <form action="{{ route('admin.page.store') }}" enctype="multipart/form-data" method="post">
+                                @csrf
                     @endif
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="title">Title</label>
                                     <input type="text" name="title" value="{{ @$edit->title}}" class="form-control input-tip "
@@ -46,17 +47,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="slug">Slug</label>
-                                    <input type="text" name="slug" value="{{ @$edit->slug}}" class="form-control input-tip"
-                                        id="slug">
-                                    @error('slug')
-                                        <div class="alert alert-danger">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="attachment">Image</label>
                                     <span class="file-input file-input-new">

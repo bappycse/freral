@@ -6,6 +6,7 @@ use App\Models\Page;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Helper\File;
+use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -20,7 +21,7 @@ class PageController extends Controller
     // }
     public function index()
     {
-        $data['pages'] = Page::all();
+        $data['pages'] = Page::where('web_id',1)->get();
         return view('admin.pages.frontend.sample_page.index', $data);
     }
     public function singleData($id)
@@ -47,12 +48,13 @@ class PageController extends Controller
         $page = [
             'image' => $fileName,
             'title' => $request->title,
-            'slug' => $request->slug,
+            'slug' => rand(3,9).'-'.Str::slug($request->title),
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
             'meta_description' => $request->meta_description,
             'description' => $request->description,
             'web_id' => 1,
+            'status'=>1
         ];
         // return $page;
         Page::create($page);
@@ -90,12 +92,12 @@ class PageController extends Controller
         $page = [
             'image' => $fileName,
             'title' => $request->title,
-            'slug' => $request->slug,
             'meta_title' => $request->meta_title,
             'meta_keyword' => $request->meta_keyword,
             'meta_description' => $request->meta_description,
             'description' => $request->description,
             'web_id' => 1,
+            'status'=>1
         ];
 
         // return $page;
