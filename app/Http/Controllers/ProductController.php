@@ -489,6 +489,7 @@ class ProductController extends Controller
 
         $data = $sdata;
 		$data['slug'] = $request->slug;
+		$data['name'] = $request->name;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
