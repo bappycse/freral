@@ -92,7 +92,7 @@
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name"
-                                value="{{ $product->name }}" required>
+                                value="{{ $product->name }}" autocomplete="off" required>
                             <div id="name_error"></div>
 
                             <label for="sku">SKU </label>

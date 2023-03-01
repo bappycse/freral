@@ -486,11 +486,11 @@ class ProductController extends Controller
         $sdata = $request->session()->get('product');
 
         $product_model = Product::find($id);
-		print_r($product_model);exit;
+		//print_r($product_model);exit;
 
         $data = $sdata;
-		$data['slug'] = $product_model->slug;
-		$data['name'] = $product_model->name;
+		// $data['slug'] = $product_model->slug;
+		// $data['name'] = $product_model->name;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
@@ -554,13 +554,13 @@ class ProductController extends Controller
 
         // dd($data['images']);
 
-        if ($data['slug'] == null || $data['slug'] == '') {
-            $data['slug'] = Str::slug($data['name']);
-            $prd_slg = Product::where('slug',$data['slug'])->first();
-            if ($prd_slg) {
-                $data['slug'] = $data['sku'].Str::slug($data['name']);
-            }
-        }
+        // if ($data['slug'] == null || $data['slug'] == '') {
+            // $data['slug'] = Str::slug($data['name']);
+            // $prd_slg = Product::where('slug',$data['slug'])->first();
+            // if ($prd_slg) {
+                // $data['slug'] = $data['sku'].Str::slug($data['name']);
+            // }
+        // }
 
         $product = Arr::only($data, [
             'product_type',

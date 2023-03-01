@@ -91,7 +91,7 @@
                                 <option value="1">Single</option>
                             </select>
                             <label for="name">Product Name </label>
-                            <input class="form-control" type="text" name="name" id="name" required>
+                            <input class="form-control" type="text" name="name" id="name" autocomplete="off" required>
                             <div class="error-msg" id="name_error"></div>
 
                             <label for="sku">SKU </label>
