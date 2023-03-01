@@ -488,6 +488,7 @@ class ProductController extends Controller
         $product_model = Product::find($id);
 
         $data = $sdata;
+		$data['slug'] = $request->slug;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;
