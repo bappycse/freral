@@ -36,7 +36,6 @@ class PageController extends Controller
     {
         $this->validate($request, [
             'title' => 'required',
-            'slug' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -70,7 +69,6 @@ class PageController extends Controller
     {
         $this->validate($request, [
             'title' => 'required',
-            'slug' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -112,12 +110,9 @@ class PageController extends Controller
         return redirect()->back()->with('error', 'Data Deleted successfully!');
     }
 
-    public function activeInactive(Request $request)
+    public function activeInactive(Request $request,$id)
     {
-        $this->validate($request, [
-            'status' =>'required'
-        ]);
-        Page::findOrFail($request->blog_id)->update(array('status' =>$request->status));
+        Page::findOrFail($id)->update(array('status' =>$request->status));
         return redirect()->back() ->with('info', 'Status change successfully');
     }
 }

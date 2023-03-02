@@ -573,6 +573,9 @@
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
                             return false;
+                        } else if ($('#slug').val() == "") {
+                            $("#slug_error").html('<b style="color:red;">Slug field is required</b><br/>');
+                            return false;
 
                         } else if ($('#brand').val() == "") {
                             $("#brand_error").html(

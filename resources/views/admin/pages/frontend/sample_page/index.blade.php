@@ -25,7 +25,7 @@
                         </a>
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
                             <li>
-                                <a href="{{ route('admin.page.create')}}"> <i class="fa fa-plus"></i> Add Page </a>
+                                <a href="{{ route('admin.page.create') }}"> <i class="fa fa-plus"></i> Add Page </a>
                             </li>
                         </ul>
                     </li>
@@ -61,33 +61,32 @@
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td>
                                             <div class="text-center">
-                                                <a href="{{ @App::make('url')->to('/') . $page->image }}" data-toggle="lightbox">
-                                                    <img src="{{ @App::make('url')->to('/') . $page->image }}" alt=""
-                                                        style="width:30px; height:30px;"></a>
+                                                <a href="{{ @App::make('url')->to('/') . $page->image }}"
+                                                    data-toggle="lightbox">
+                                                    <img src="{{ @App::make('url')->to('/') . $page->image }}"
+                                                        alt="" style="width:30px; height:30px;"></a>
                                             </div>
                                         </td>
                                         <td class="">{{ $page->title }}</td></a>
                                         <td class="">{{ $page->slug }}</td>
                                         <td class="">{{ $page->meta_title }}</td>
                                         <td class="">{{ $page->meta_keyword }}</td>
-                                        <td class="">{!! Str::of($page->meta_description)->words(25, ' >>>'); !!}</td>
-                                        <td class="">{!! Str::of($page->description)->words(25, ' >>>'); !!}</td>
+                                        <td class="">{!! Str::of($page->meta_description)->words(25, ' >>>') !!}</td>
+                                        <td class="">{!! Str::of($page->description)->words(25, ' >>>') !!}</td>
                                         <td class="text-center">
                                             @if ($page->status == 0)
-                                                <span onclick="getStufID({{ $page->id }})" data-toggle="modal"
-                                                    data-target="#activeModal" class="row_status label label-danger">
-                                                    <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
-                                                </span>
+                                                <a href="{{ route('admin.page.status',[$page->id,1]) }}">
+                                                    <i class="fa fa-toggle-off"></i>
+                                                </a>
                                             @elseif ($page->status == 1)
-                                                <span onclick="getStufID({{ $page->id }})" data-toggle="modal"
-                                                    data-target="#deactiveModal" class="row_status label label-success">
-                                                    <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}
-                                                </span>
+                                                <a href="{{ route('admin.page.status',[$page->id,0]) }}">
+                                                    <i class="fa fa-toggle-on"></i>
+                                                </a>
                                             @endif
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                <a href="{{route('admin.page.edit',$page->id)}}" class="tip"
+                                                <a href="{{ route('admin.page.edit', $page->id) }}" class="tip"
                                                     data-original-title="Edit Page"><i class="fa fa-edit"></i>
                                                 </a>
 
@@ -114,5 +113,4 @@
 @endsection
 
 @push('scripts')
-
 @endpush

@@ -144,11 +144,12 @@
 
                             <label for="category_id">Category</label>
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>
-
-                                @forelse ($product->categories as $item)
-                                    <option value="{{ $item->id }}" selected>{{ $item->name }}</option>
-                                @empty
-                                @endforelse
+                                @if (!empty($product->categories))
+                                    @forelse ($product->categories as $item)
+                                        <option value="{{ $item->id }}" selected>{{ $item->name }}</option>
+                                    @empty
+                                    @endforelse
+                                @endif
 
                                 @forelse($catgories as $category)
                                     <option value="{{ $category->id }}"> <strong>
@@ -188,7 +189,7 @@
                                 <option value="" disabled> -----Select Brand----- </option>
                                 @forelse ($brands as $brand)
                                     <option value="{{ $brand->id }}"
-                                        {{ $product->brand_id == $brand->id ? 'selected' : '' }}>
+                                        {{ @$product->brand_id == $brand->id ? 'selected' : '' }}>
                                         {{ $brand->brand_name }}
                                     </option>
                                 @empty
@@ -596,6 +597,9 @@
                             return false;
                         } else if ($('#sku').val() == "") {
                             $("#sku_error").html('<b style="color:red;">SKU field is required</b><br/>');
+                            return false;
+                        } else if ($('#slug').val() == "") {
+                            $("#slug_error").html('<b style="color:red;">Slug field is required</b><br/>');
                             return false;
                         } else if ($('#brand').val() == "") {
                             $("#brand_error").html(

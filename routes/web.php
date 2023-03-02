@@ -216,7 +216,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('page', [PageController::class, 'store'])->name('page.store');
         Route::put('page/{id}', [PageController::class, 'update'])->name('page.update');
         Route::delete('page/{id}', [PageController::class, 'delete'])->name('page.delete');
-        Route::post('page-status/{id}', [PageController::class, 'activeInactive'])->name('page.status');
+        Route::get('page-status/{id}/{status}', [PageController::class, 'activeInactive'])->name('page.status');
     });
 
     // Pos
