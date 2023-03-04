@@ -612,9 +612,9 @@ class ProductController extends Controller
         $product_model = Product::find($id);
         $product_model->update($product);
 
-        if ($data['categories'] != []) {
+        if (isset($data['categories'])) {
 			$brand = Brand::find($product['brand_id']);
-            if ($brand) {
+            if (isset($brand)) {
                 $brand->categories()->detach();
                 $brand->categories()->attach($data['categories']);
             }
@@ -628,7 +628,7 @@ class ProductController extends Controller
         $product_model->productPrices()->forcedelete();
         $product_model->productPrices()->createMany($data['prices']);
 
-        if ($data['images'] != []) {
+        if (isset($data['images'])) {
             // dd($data['images']);
             // $product_model->productImages()->forcedelete();
             $product_model->productImages()->createMany($data['images']);
