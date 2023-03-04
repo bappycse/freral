@@ -27,38 +27,28 @@ use App\Http\Controllers\PromoadsController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\TaxRateController;
 use App\Http\Controllers\ProductColorController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\TestController;
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Support\Str;
 
 Route::get('/', function () {
     // return view('welcome');
     return redirect()->route('login');
 });
 
-// Route::get('/test-query', [TestJoinQueryController::class, 'index'])->name('test.query');
-
-
-// Route::get('/customer-group', function () {
-//     return view('admin.pages.settings.customer_group.index');
-// });
-
-// Route::get('/price-group', function () {
-//     return view('admin.pages.settings.price_group.index');
-// });
-
-// Route::get('/shop-settings', function () {
-//     return view('admin.pages.frontend.shop_settings.index');
-// });
-
-// Route::get('/list-page', function () {
-//     return view('admin.pages.frontend.pages.list_page');
-// });
-
-// Route::get('/add-page', function () {
-//     return view('admin.pages.frontend.pages.add_page');
-// });
+// update empty product slug
+Route::get('/product_slug', function () {
+    $pws = Product::where('slug',null)->orWhere('slug','')->get();
+    foreach ($pws as  $item) {
+        Product::where('id',$item->id)->update([
+            'slug'=> $item->sku.Str::slug($item->name)
+        ]);
+    }
+    return redirect()->back()->with('success','update product slug');
+});
 
 require __DIR__ . '/auth.php';
 
@@ -225,4 +215,5 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
+
 });

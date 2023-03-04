@@ -611,7 +611,7 @@ class ProductController extends Controller
 
         $product_model = Product::find($id);
         $product_model->update($product);
-		
+
         if ($data['categories'] != []) {
 			$brand = Brand::find($product['brand_id']);
             if ($brand) {
