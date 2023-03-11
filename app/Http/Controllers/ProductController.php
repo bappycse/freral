@@ -484,7 +484,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
-		print_r($sdata);exit;
+		//print_r($sdata);exit;
 
         $product_model = Product::find($id);
 		//print_r($product_model);exit;
