@@ -64,16 +64,18 @@ class ProductController extends Controller
             'unit',
             'productImages' => function ($query) {
                 $query->where('web_id',1);
-            },
-            'productPrices' => function ($query) {
-                $query->with('warehouse');
             }
+            
         ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
             ->get();
 
         return view('admin.pages.product.index', compact('products', 'warehouses'));
+		
+		// ,'productPrices' => function ($query) {
+                // $query->with('warehouse');
+            // }
     }
 
     // for get filtered result by warehouse

@@ -93,8 +93,8 @@
                                     <th>Brand</th>
                                     <th>Category</th>
                                     <th>Cost</th>
-                                    <th style="min-width:150px;">Quantity</th>
-                                    <th>Total Qty</th>
+                                    <!--th style="min-width:150px;">Quantity</th>
+                                    <th>Total Qty</th-->
                                     <th>Status</th>
                                     <th>Status<small>(Eurasia)</small></th>
                                     <th style="width:100px;">Actions</th>
@@ -138,7 +138,7 @@
                                     <td class="" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
-                                    <td class="" onClick="productDetails({{ $product->id }})"
+                                    <!--td class="" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails">
                                         @php
                                             $total_qty = 0;
@@ -156,10 +156,10 @@
                                         @empty
                                             <span>Data Not Found!</span>
                                         @endforelse
-                                    </td>
-                                    <td class="text-center" onClick="productDetails({{ $product->id }})"
+                                    </td-->
+                                    <!--td class="text-center" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails"><b>{{ $total_qty }}</b>
-                                    </td>
+                                    </td-->
                                     <td>
                                         @if ($product->status == 1)
                                             <span class="label label-info">Published</span>
