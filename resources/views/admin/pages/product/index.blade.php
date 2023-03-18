@@ -138,28 +138,6 @@
                                     <td class="" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
-                                    <!--td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">
-                                        @php
-                                            $total_qty = 0;
-                                        @endphp
-                                        @forelse ($product->productPrices as $item)
-                                            @if ($item->warehouse)
-                                                <span>{{ ucfirst($item->warehouse->name) }}
-                                                </span>: <b>{{ $item->quantity }}
-                                                </b><br>
-                                            @endif
-
-                                            @php
-                                                $total_qty += $item->quantity;
-                                            @endphp
-                                        @empty
-                                            <span>Data Not Found!</span>
-                                        @endforelse
-                                    </td-->
-                                    <!--td class="text-center" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails"><b>{{ $total_qty }}</b>
-                                    </td-->
                                     <td>
                                         @if ($product->status == 1)
                                             <span class="label label-info">Published</span>
