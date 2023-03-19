@@ -102,16 +102,17 @@
                             </thead>
                             <tbody id="tbody">
                                 @foreach ($products as $product)
+								{{print_r($product)}}
                                     <tr>
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
                                         <td class="">
                                             <div class="text-center">
-                                                @if ($product->productImages->isNotEmpty())
-                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
+                                                @if ($product->image_thumb2!='')
+                                                    <a href="{{ @App::make('url')->to('/') . $product->image }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
+                                                        <img src="{{ @App::make('url')->to('/') . $product->image_thumb2 }}"
                                                             alt="" style="width:30px; height:30px;">
                                                     </a>
                                                 @endif
