@@ -62,13 +62,11 @@ class ProductController extends Controller
             'brand',
             'categories',
             'unit',
-            'productImages' => function ($query) {
-                $query->where('web_id',1);
-            }
-            
         ])
+			->join('product_images', 'products.id', '=', 'product_images.product_id')
+			->where('product_images.web_id',1)
             ->where('product_type', 1)
-            ->orderBy('id', 'DESC')
+            ->orderBy('products.id', 'DESC')
             ->get();
 
         return view('admin.pages.product.index', compact('products', 'warehouses'));
