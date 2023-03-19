@@ -109,9 +109,9 @@
                                         <td class="">
                                             <div class="text-center">
                                                 @if ($product->productImages->isNotEmpty())
-                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
                                                         data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image }}"
+                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
                                                             alt="" style="width:30px; height:30px;">
                                                     </a>
                                                 @endif
