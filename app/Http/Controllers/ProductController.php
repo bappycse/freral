@@ -457,10 +457,10 @@ class ProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with('categories', 'productPrices',
+        $product = Product::with(['categories', 'productPrices',
 		'productImages' => function ($query) {
 			$query->where('web_id',1);
-		},
+		]},
 		'brand')->findOrFail($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
