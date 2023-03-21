@@ -147,9 +147,24 @@
                                             </p>
 
                                         </td>
-                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                        
+											@if($item->web_id==1)
+												<td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
+												SaversHall
+												</td>
+											@elseif($item->web_id==2)
+												<td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+												EurasiaSupplies
+												</td>
+											@else
+												<td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+												{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}
+												</td>
+											@endif
+                                           
                                         <td class="text-center">
                                             <div class="text-center">
                                                 <form action="{{ route('admin.change.order_status') }}"

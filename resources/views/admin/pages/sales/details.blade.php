@@ -120,16 +120,37 @@
 
                         <div class="col-xs-4">
                             <div class="col-xs-2"><i class="fa fa-3x fa-building-o padding010 text-muted"></i></div>
-                            @if ($order_detail->warehouse)
-                                <div class="col-xs-10">
-                                    <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
-                                    Tel: {{ $order_detail->warehouse->phone }} <br>
-                                    Email: {{ $order_detail->warehouse->email }}<br>
-                                    Address: {!! $order_detail->warehouse->address !!}
-                                    <br>
-                                </div>
-                            @endif
-
+							@if($order_detail->web_id==1)
+								<div class="col-xs-10">
+									<h2 class="">SaversHall</h2>
+									@if ($order_detail->warehouse)
+										Tel: {{ $order_detail->warehouse->phone }} <br>
+										Email: {{ $order_detail->warehouse->email }}<br>
+										Address: {!! $order_detail->warehouse->address !!}
+									@endif
+									<br>
+								</div>
+							@elseif($order_detail->web_id==2)
+								<div class="col-xs-10">
+									<h2 class="">Eurasia Supplies</h2>
+									@if ($order_detail->warehouse)
+										Tel: {{ $order_detail->warehouse->phone }} <br>
+										Email: {{ $order_detail->warehouse->email }}<br>
+										Address: {!! $order_detail->warehouse->address !!}
+									@endif
+									<br>
+								</div>
+							@else
+								@if ($order_detail->warehouse)
+									<div class="col-xs-10">
+										<h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
+										Tel: {{ $order_detail->warehouse->phone }} <br>
+										Email: {{ $order_detail->warehouse->email }}<br>
+										Address: {!! $order_detail->warehouse->address !!}
+										<br>
+									</div>
+								@endif
+							@endif
                             <div class="clearfix"></div>
                         </div>
                         <div class="clearfix"></div>
