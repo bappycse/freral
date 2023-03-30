@@ -4,7 +4,15 @@
     <div class="row">
         <div class="col-lg-12">
             <div class="text-center" style="margin-bottom:20px;">
-                @if ($order_detail->warehouse)
+                @if ($order_detail->warehouse==1)
+					@if($order_detail->web_id==2)
+						<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/0178349b40.png' }}"
+                        alt="Eurasia Supplies">
+					@else
+						<img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
+							alt="{{ $order_detail->warehouse->name }}">
+					@endif
+				@else
                     <img src="{{ @App::make('url')->to('/') . $order_detail->warehouse->photo }}"
                         alt="{{ $order_detail->warehouse->name }}">
                 @endif
@@ -42,12 +50,27 @@
             <div class="clearfix"></div>
             <div class="padding10">
                 <div class="col-xs-5">
-                    @if ($order_detail->warehouse)
-                        <div class="col-xs-10">
+                    @if ($order_detail->warehouse==1)
+						@if($order_detail->web_id==2)
+							<div class="col-xs-10">
+								<h2 class="">Eurasia Supplies</h2>
+								{ $order_detail->warehouse->address }
+								<br>
+							</div>
+						@else
+							<div class="col-xs-10">
+								<h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
+								{ $order_detail->warehouse->address }
+								<br>
+							</div>
+						@endif
+					@else
+						<div class="col-xs-10">
                             <h2 class="">{{ ucfirst($order_detail->warehouse->name) }}</h2>
-                            {!! $order_detail->warehouse->address !!}
+                            { $order_detail->warehouse->address }
                             <br>
                         </div>
+						
                     @endif
                     <div class="clearfix"></div>
                 </div>
