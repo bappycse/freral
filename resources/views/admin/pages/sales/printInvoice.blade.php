@@ -38,6 +38,9 @@
 
 <body onload="window.print();">
     <link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
+	@php
+        var_dump($data);
+    @endphp
     <table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0" cellpadding="5">
         <tr>
             <td align="center">
