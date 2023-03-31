@@ -316,23 +316,59 @@
                             </table>
                         </td>
                     </tr>
-                    <tr>
-                        <td colspan="2">
-                            <b>Do you want to return your item?</b><br />
-                            Please read our return policy.<a
-                                href="https://eurasiasupplies.com/terms-and-conditions/#answer4">
-                                <b>https://eurasiasupplies.com/terms-and-conditions/#answer4</b>
-                            </a>
-                            <br />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <h4>Thank you for buying from <a href="https://eurasiasupplies.com">EurasiaSupplies</a>.
-                            </h4> <br />
-                        </td>
-                        <td> </td>
-                    </tr>
+					@if ($data->warehouse)
+						@if ($data->warehouse_id==1)
+							@if($data->web_id==2)
+								<tr>
+									<td colspan="2">
+										<b>Do you want to return your item?</b><br />
+										Please read our return policy.<a
+											href="https://eurasiasupplies.com/terms-and-conditions/#answer4">
+											<b>https://eurasiasupplies.com/terms-and-conditions/#answer4</b>
+										</a>
+										<br />
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<h4>Thank you for buying from <a href="https://eurasiasupplies.com">EurasiaSupplies</a>.
+										</h4> <br />
+									</td>
+									<td> </td>
+								</tr>
+							@else
+								<tr>
+									<td colspan="2">
+										<b>Do you want to return your item?</b><br />
+										Please read our return policy.<a
+											href="https://www.savershall.com/terms-and-conditions/#answer4">
+											<b>https://www.savershall.com/terms-and-conditions/#answer4</b>
+										</a>
+										<br />
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<h4>Thank you for buying from <a href="https://www.savershall.com">Savershall</a>.
+										</h4> <br />
+									</td>
+									<td> </td>
+								</tr>
+								
+							@endif
+						@else
+							
+							<tr>
+								<td>
+									<h4>Thank you for buying from {{ $data->warehouse ? $data->warehouse->name : '' }}.
+									</h4> <br />
+								</td>
+								<td> </td>
+							</tr>
+							
+						@endif
+					@endif
+                    
                 </table>
             </td>
         </tr>
