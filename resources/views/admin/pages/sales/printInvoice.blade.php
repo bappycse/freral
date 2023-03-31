@@ -49,10 +49,10 @@
 								@if ($data->warehouse)
                                     @if ($data->warehouse_id==1)
 										@if($data->web_id==2)
-											<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/0178349b40.png' }}"
-												alt="{{ $data->warehouse->name }}">
+											<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
+												alt="Eurasia Supplies">
 										@else
-											<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+											<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}" style="width:200px;height:95px"
 												alt="{{ $data->warehouse->name }}">
 										@endif
 									@else
@@ -69,9 +69,10 @@
 									@if ($data->warehouse)
 										@if ($data->warehouse_id==1)
 											@if($data->web_id==2)
-												{{ $data->warehouse ? $data->warehouse->name : '' }}
-											@else
 												Eurasia Supplies
+											@else
+												{{ $data->warehouse ? $data->warehouse->name : '' }}
+												
 											@endif
 										@else
 											{{ $data->warehouse ? $data->warehouse->name : '' }}
