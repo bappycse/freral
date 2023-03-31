@@ -38,10 +38,6 @@
 
 <body onload="window.print();">
     <link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
-	<pre>@php
-        var_dump($data);
-    @endphp
-	</pre>
     <table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0" cellpadding="5">
         <tr>
             <td align="center">
@@ -50,18 +46,36 @@
                         <td align="left">
                             <h1 style="margin-top: 10px;margin-left: 20px;">
                                 <a href="" class="ComName">
-                                    @if ($data->warehouse)
-										
+								@if ($data->warehouse)
+                                    @if ($data->warehouse_id==1)
+										@if($data->web_id==2)
+											<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/0178349b40.png' }}"
+												alt="{{ $data->warehouse->name }}">
+										@else
+											<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+												alt="{{ $data->warehouse->name }}">
+										@endif
+									@else
 										<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
                                             alt="{{ $data->warehouse->name }}">
                                     @endif
+								@endif
                                 </a>
                             </h1>
                         </td>
                         <td align="right" style="padding-right:10px">
-                            <h3 class="addressHead"><b style="font-size:18px;font-weight:800;">
+                            <h3 class="addressHead"><b
+                                    style="font-size:18px;font-weight:800;">
 									@if ($data->warehouse)
-										{{ $data->warehouse ? $data->warehouse->name : '' }}
+										@if ($data->warehouse_id==1)
+											@if($data->web_id==2)
+												{{ $data->warehouse ? $data->warehouse->name : '' }}
+											@else
+												Eurasia Supplies
+											@endif
+										@else
+											{{ $data->warehouse ? $data->warehouse->name : '' }}
+										@endif
 									@endif
 								</b><br />
                             </h3>
