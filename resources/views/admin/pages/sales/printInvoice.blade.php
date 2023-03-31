@@ -48,8 +48,7 @@
                                 <a href="" class="ComName">
                                     @if ($data->warehouse==1)
 										@if($data->web_id==2)
-											<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/0178349b40.png' }}"
-												alt="{{ $data->warehouse->name }}">
+											<img src="" alt="Eurasia Supplies">
 										@else
 											<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
 												alt="{{ $data->warehouse->name }}">
@@ -62,13 +61,12 @@
                             </h1>
                         </td>
                         <td align="right" style="padding-right:10px">
-                            <h3 class="addressHead"><b
-                                    style="font-size:18px;font-weight:800;">
+                            <h3 class="addressHead"><b style="font-size:18px;font-weight:800;">
 									@if ($data->warehouse==1)
 										@if($data->web_id==2)
-											{{ $data->warehouse ? $data->warehouse->name : '' }}
+											<b>Eurasia Supplies</b>
 										@else
-											Eurasia Supplies
+											{{ $data->warehouse ? $data->warehouse->name : '' }}
 										@endif
 									@else
 										{{ $data->warehouse ? $data->warehouse->name : '' }}
