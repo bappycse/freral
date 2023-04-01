@@ -21,10 +21,20 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-        @if ($result->warehouse)
-            <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
-                alt="{{ $result->warehouse->name }}">
-        @endif
+		@if ($data->warehouse)
+			@if ($data->warehouse_id==1)
+				@if($data->web_id==2)
+					<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
+						alt="Eurasia Supplies">
+				@else
+					<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}" style="width:200px;height:95px"
+						alt="{{ $result->warehouse->name }}">
+				@endif
+			@else
+				<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+					alt="{{ $result->warehouse->name }}">
+			@endif
+		@endif
     </div>
     <div class="well well-sm">
         <div class="row bold">
@@ -110,15 +120,24 @@
 
         <div class="col-xs-6">
             From:
-            @if ($result->warehouse)
-                <h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
-
-                Email: {{ $result->warehouse->email }}
-                <br>
-                Tel: {{ $result->warehouse->phone }}
-                <br>
-                Address: {{ $result->warehouse->address }}
-            @endif
+			@if ($result->warehouse)
+					@if ($result->warehouse_id==1)
+						@if($result->web_id==2)
+							<h2 style="margin-top:10px;">Eurasia Supplies</h2>
+							
+						@else
+							<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+							
+						@endif
+					@else
+						<h2 style="margin-top:10px;">{{ ucfirst($result->warehouse->name) }}</h2>
+					@endif
+					Email: {{ $result->warehouse->email }}
+					<br>
+					Tel: {{ $result->warehouse->phone }}
+					<br>
+					Address: {{ $result->warehouse->address }}
+				@endif
         </div>
 
     </div>
