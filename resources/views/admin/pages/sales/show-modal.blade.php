@@ -21,9 +21,9 @@
 
 
     <div class="text-center" style="margin-bottom:20px;">
-		@if ($data->warehouse)
-			@if ($data->warehouse_id==1)
-				@if($data->web_id==2)
+		@if ($result->warehouse)
+			@if ($result->warehouse_id==1)
+				@if($result->web_id==2)
 					<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
 						alt="Eurasia Supplies">
 				@else
