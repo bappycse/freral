@@ -60,7 +60,6 @@ class ProductController extends Controller
         $warehouses = Warehouse::all();
         $products = Product::with([
             'brand',
-            'categories',
             'unit',
             'productImages' => function ($query) {
                 $query->where('web_id',1);
