@@ -534,7 +534,7 @@
 									@if ($details->quantity > 0)
 										<tr>
 											<td style="text-align:center">
-												{{ $loop->iteration }}</td>
+											</td>
 											<td>
 												{{ $details->product->name }}
 												<br>
@@ -582,11 +582,10 @@
 
 								@foreach ($sales_return as $return_item)
 									@foreach ($return_item->product_return_item as $item)
-										{{-- {{ $return_item->purchase_return_item }} --}}
 
 										<tr>
 											<td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
-												{{ $loop->iteration }}</td>
+												</td>
 											<td style="vertical-align:middle;background: #f0ad4e30">
 												{{ $item->product->name }}<br>
 												<small> SKU: {{ $item->product->sku }} </small>
