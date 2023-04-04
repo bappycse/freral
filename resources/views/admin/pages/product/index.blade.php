@@ -91,7 +91,6 @@
                                     <th>Sku</th>
                                     <th>Name</th>
                                     <th>Brand</th>
-                                    <th>Category</th>
                                     <th>Cost</th>
                                     <!--th style="min-width:150px;">Quantity</th>
                                     <th>Total Qty</th-->
@@ -125,17 +124,7 @@
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-                                            @forelse ($product->categories as $item)
-                                                @if ($loop->index == 2)
-                                                @break
-                                            @endif
-                                            <span class="label label-info">{{ $item->name }}</span><br>
-                                        @empty
-                                        @endforelse
-
-                                    </td>
+                                        
                                     <td class="" onClick="productDetails({{ $product->id }})"
                                         data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
