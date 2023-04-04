@@ -37,1189 +37,436 @@
 </head>
 
 <body onload="window.print();">
-    <link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
-    
-	@if ($data->warehouse)
-		@if ($data->warehouse_id==1)
-			@if($data->web_id==2)
-				<table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0" cellpadding="5">
-					<tr>
-						<td align="center">
-							<table class="bodyTable" cellpadding="0" cellspacing="0" width="100%">
-								<tr style="background:#CBCBCB;">
-									<td align="left">
-										<h1 style="margin-top: 10px;margin-left: 20px;">
-											<a href="" class="ComName">
-											@if ($data->warehouse)
-												@if ($data->warehouse_id==1)
-													@if($data->web_id==2)
-														<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
-															alt="Eurasia Supplies">
-													@else
-														<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}" style="width:200px;height:95px"
-															alt="{{ $data->warehouse->name }}">
-													@endif
-												@else
-													<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
-														alt="{{ $data->warehouse->name }}">
-												@endif
-											@endif
-											</a>
-										</h1>
-									</td>
-									<td align="right" style="padding-right:10px">
-										<h3 class="addressHead"><b
-												style="font-size:18px;font-weight:800;">
-												@if ($data->warehouse)
-													@if ($data->warehouse_id==1)
-														@if($data->web_id==2)
-															Eurasia Supplies
-														@else
-															{{ $data->warehouse ? $data->warehouse->name : '' }}
-															
-														@endif
-													@else
-														{{ $data->warehouse ? $data->warehouse->name : '' }}
-													@endif
-												@endif
-											</b><br />
-										</h3>
-										<h3 class="addressHead" style="line-height:16px;">
-											<br />{{ $data->warehouse ? $data->warehouse->address : '' }}<br />{{ $data->warehouse ? $data->warehouse->phone : '' }}
-											<br />{{ $data->warehouse ? $data->warehouse->email : '' }}
-										</h3>
-									</td>
-								</tr>
-								<tr>
-									<td colspan="2"><br /><br /></td>
-								</tr>
-								<tr>
-									<td align="left" valign="top" width="50%">
-										<table width="95%" border="0" cellpadding="0" cellspacing="0">
-											<tr>
-												<td class="borderLt borderR padding15x10 tableHead">Billing Address</td>
-											</tr>
-											<tr>
-												<td class="borderLt borderRb padding15x10"><br />
-													{{ ucfirst($data->billing_name) }} <br />
-													{{ $data->billing_address }}<br />
-													{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
-													{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
-													<br /> <br />
-													{{ $data->billing_phone }}
-												</td>
-											</tr>
-										</table>
-									</td>
-									<td align="right" valign="top" width="50%">
-										<table width="95%" border="0" cellpadding="0" cellspacing="0">
-											<tr>
-												<td class="borderLt borderR padding15x10 tableHead">Shipping Address</td>
-											</tr>
-											<tr>
-												<td class="borderLt borderRb padding15x10"><br />
-													{{ ucfirst($data->name) }} <br />
-													{{ $data->address }}<br />
-													{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
-													{{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
-													<br />
-													{{ $data->phone }}
-												</td>
-											</tr>
-										</table>
-									</td>
-								</tr>
-								<tr>
-									<td colspan="2" align="left" valign="top" width="50%">
-										<table width="100%" border="0" cellpadding="0" cellspacing="0"
-											style="margin-top:20px;">
-											<tr>
-												<td colspan="2" class="borderLt borderRb padding15x10"><b>Order ID:
-														@php
-															$extrastr = $data->id;
-															if (strlen($data->id) < 6) {
-																$extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
-															}
-														@endphp
-														{{ 'ORD-' . date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
-													</b></td>
-											</tr>
-											<tr>
-												<td class="borderLt borderRb padding15x10" align="left" valign="top"
-													width="50%">
-													<table>
-														<tr>
-															<td>Order Date:</td>
-															<td>{{ $data->order_date }}</td>
-														</tr>
-														<tr>
-															<td>Expected Delivery:</td>
-															<?php
-															$date = $data->order_date;
-															?>
-															<td>
-																{{ date('Y-m-d', strtotime($date . ' + 3 days')) }}
-															</td>
-														</tr>
-														<tr>
-															{{-- <td>Shipping Carrier:</td> --}}
-															<td>
-															</td>
-														</tr>
-													</table>
+    <link href="{{ asset('admin') }}/styles/stylee.css" rel="stylesheet" type="text/css" />
+    <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <a href="{{ route('admin.sales.printInvoice', $data->id) }}" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
+        >
+        <i class="fa fa-print"></i> Print </a>
+    <h4 class="modal-title" id="myModalLabel">
+        @if ($result)
+            @php
+                $extrastr = $data->id;
+                if (strlen($data->id) < 6) {
+                    $extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
+                }
+            @endphp
+            ORD-{{ date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
+        @endif
+    </h4>
+</div>
+<div class="modal-body">
 
-												</td>
 
-												<td class="borderLt borderRb padding15x10" align="left" valign="top"
-													width="50%">
-													<table>
-														<tr>
-															{{-- <td>Shipping Service:</td> --}}
-															<td></td>
-														</tr>
-														<tr>
-															<td>Payment By:</td>
-															<td>{{ $data->payment_term }} </td>
-														</tr>
-														<tr>
-															<td>Payment Info:</td>
-															<td>
-																@if ($data->payment_status == 0)
-																	<b>
-																		{{ 'Due' }}
-																	</b>
-																@elseif($data->payment_status == 1)
-																	<b>
-																		{{ 'Paid' }}
-																	</b>
-																@else
-																	<b>
-																		{{ 'Partial' }}
-																	</b>
-																@endif
-															</td>
-														</tr>
-													</table>
-												</td>
-											</tr>
-											<tr>
-												<td colspan="2">&nbsp;</td>
-											</tr>
-										</table>
-									</td>
-								</tr>
-								<tr>
-									<td colspan="2">
-										<table width="100%" border="0" cellpadding="0" cellspacing="0" id="list_table">
-											<tr>
-												<td width="8%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">SKU</td>
-												<td width="35%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">Item</td>
-												{{-- <td width="10%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">Packaging</td> --}}
-												<td width="13%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">Unit Price</td>
-												<td width="13%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">Sell Price</td>
-												<td width="8%" style="font-weight:bold;text-align:center;"
-													class="borderLt padding15x10 tableText">Quantity</td>
-												<td width="13%" style="font-weight:bold;text-align:center;"
-													class="borderLt borderR padding15x10 tableText">Total Price</td>
-											</tr>
-											@php
-												$sub_total = 0;
-											@endphp
-											@forelse ($data->order_items as $item)
-												<tr>
-													<td style='text-align:center;' width="10%" class="borderLt padding15x10">
-														{{ $item->product_sku }}</td>
-													<td style='text-align:center;' class="borderLt padding15x10"> <span
-															style="float:left;">{{ $item->product_name }}</span></td>
-													{{-- <td style='text-align:center;' class="borderLt padding15x10">{{ $item->product_sku }}</td> --}}
-													<td style='text-align:center;' class="borderLt padding15x10" valign="middle">
-														{{ $item->unit_price }}৳</td>
-													<td style='text-align:center;' class="borderLt padding15x10" valign="middle">
-														{{ $item->price }}৳</td>
-													<td style='text-align:center;' class="borderLt padding15x10" valign="middle">
-														{{ $item->quantity }}</td>
-													<td style='text-align:center;' class="borderLt borderR padding15x10">
-														{{ $item->total_amount }}৳</td>
-												</tr>
-											@empty
-												<tr>
-													<td colspan="7" class=red18bold>There are currently no Product Order found
-													</td>
-												</tr>
-											@endforelse
-											<tr>
-												<td colspan="4" class="borderLt  padding15x10" style="border-left:none;">
-													&nbsp;</td>
-												<td colspan="1" class="borderLt padding15x10 tableText">Sub Total</td>
-												@php
-													$sub_total += $data->total_amount;
-												@endphp
-												<td class="borderLt borderR padding15x10 tableText" style="text-align:center;">
-													{{ $sub_total }} ৳</td>
-											</tr>
-											<tr>
-												<td colspan="4" class="borderLt  padding15x10" style="border-left:none;">
-													&nbsp;</td>
-												<td colspan="1" class="borderLt padding15x10 tableText">Coupon Discount</td>
-
-												<td class="borderLt borderR padding15x10 tableText" style="text-align:center;">
-													{{ $data->coupon_discount ? $data->coupon_discount : 0 }}৳</td>
-											</tr>
-											<tr>
-												<td colspan="4">
-													This order is PROUDLY processed by
-												</td>
-												<td colspan="1" class="borderLt padding15x10 tableText">Shipping & Handling
-												</td>
-												<td class="borderLt borderR padding15x10" style="text-align:center;">
-													{{ $data->shipping_charge ? $data->shipping_charge : 0 }} ৳
-												</td>
-											</tr>
-											<tr>
-												<td colspan="4"> </td>
-												<td colspan="1" class="borderLt padding15x10 tableText">Tax</td>
-												<td class="borderLt borderR padding15x10" style="text-align:center;">
-													{{ $data->taxes_value ? $data->taxes_value : 0 }} ৳
-												</td>
-											</tr>
-											<tr>
-												<td colspan="4">
-													<b>-----------------------------------</b>
-												</td>
-												<td colspan="1" class="borderLt borderB padding15x10 tableText"><b
-														style="text-size:16px;">ORDER TOTAL</b></td>
-												<td class="borderLt borderRb padding15x10" style="text-align:center;">
-													<b style="text-size:16px;">{{ $data->grand_total }} ৳</b>
-												</td>
-											</tr>
-											<tr>
-												<td colspan="7"></td>
-											</tr>
-											<tr style="text-align:center;">
-												<td align="left" valign="middle" colspan="3">
-													<label for="">Note:</label>
-													<div class="note_div">
-														<b style="font-size:12px;position:relative;">{!! $data->sale_note !!} </b>
-													</div>
-												</td>
-												<td align="right" valign="middle" colspan="4">
-													<div class="discount_div">
-														@php
-															$save_amout = $item->unit_price * $item->quantity - $item->total_amount;
-														@endphp
-														<b style="font-size:12px;position:relative;top:40px; color: red">You saved
-															{{ $save_amout }} ৳ with this order!; </b>
-													</div>
-												</td>
-											</tr>
-										</table>
-									</td>
-								</tr>
-								@if ($data->warehouse)
-									@if ($data->warehouse_id==1)
-										@if($data->web_id==2)
-											<tr>
-												<td colspan="2">
-													<b>Do you want to return your item?</b><br />
-													Please read our return policy.<a
-														href="https://eurasiasupplies.com/terms-and-conditions/#answer4">
-														<b>https://eurasiasupplies.com/terms-and-conditions/#answer4</b>
-													</a>
-													<br />
-												</td>
-											</tr>
-											<tr>
-												<td>
-													<h4>Thank you for buying from <a href="https://eurasiasupplies.com">EurasiaSupplies</a>.
-													</h4> <br />
-												</td>
-												<td> </td>
-											</tr>
-										@else
-											<tr>
-												<td colspan="2">
-													<b>Do you want to return your item?</b><br />
-													Please read our return policy.<a
-														href="https://www.savershall.com/terms-and-conditions/#answer4">
-														<b>https://www.savershall.com/terms-and-conditions/#answer4</b>
-													</a>
-													<br />
-												</td>
-											</tr>
-											<tr>
-												<td>
-													<h4>Thank you for buying from <a href="https://www.savershall.com">Savershall</a>.
-													</h4> <br />
-												</td>
-												<td> </td>
-											</tr>
-											
-										@endif
-									@else
-										
-										<tr>
-											<td>
-												<h4>Thank you for buying from {{ $data->warehouse ? $data->warehouse->name : '' }}.
-												</h4> <br />
-											</td>
-											<td> </td>
-										</tr>
-										
-									@endif
-								@endif
-								
-							</table>
-						</td>
-					</tr>
-				</table>
+    <div class="text-center" style="margin-bottom:20px;">
+		@if ($data->warehouse)
+			@if ($data->warehouse_id==1)
+				@if($data->web_id==2)
+					<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
+						alt="Eurasia Supplies">
+				@else
+					<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}" style="width:200px;height:95px"
+						alt="{{ $data->warehouse->name }}">
+				@endif
 			@else
-				<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" type="text/css" />
-				<div class="modal-body">
-
-
-					<div class="text-center" style="margin-bottom:20px;">
-						@if ($data->warehouse)
-							@if ($data->warehouse_id==1)
-								@if($data->web_id==2)
-									<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
-										alt="Eurasia Supplies">
-								@else
-									<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}" style="width:200px;height:95px"
-										alt="{{ $data->warehouse->name }}">
-								@endif
-							@else
-								<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
-									alt="{{ $data->warehouse->name }}">
-							@endif
-						@endif
-					</div>
-					<div class="well well-sm">
-						<div class="row bold">
-							<div class="col-xs-5">
-								<p class="bold">
-									@if ($data)
-										@php
-											$extrastr = $data->id;
-											if (strlen($data->id) < 6) {
-												$extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
-											}
-										@endphp
-										Order Id: ORD-{{ date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
-									@endif
-									Date: {{ $data->order_date }}<br>
-									Reference: {{ $data->reference_no }}<br>
-									Sale Status:
-									@if ($data->order_status == 0)
-										<span class="row_status label label-danger">{{ 'Canceled' }}</span>
-									@elseif ($data->order_status == 1)
-										<span class="row_status label label-info">{{ 'Pending' }}</span>
-									@elseif ($data->order_status == 2)
-										<span class="row_status label label-info">{{ 'Confirm' }}</span>
-									@elseif ($data->order_status == 3)
-										<span class="row_status label label-info">{{ 'Hold' }}</span>
-									@elseif ($data->order_status == 4)
-										<span class="row_status label label-info">{{ 'Shipped' }}</span>
-									@elseif ($data->order_status == 5)
-										<span class="row_status label label-success">{{ 'Delivered' }}</span>
-									@elseif ($data->order_status == 6)
-										<span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-									@endif
-									<br>
-									Payment Status:
-									@if ($data->payment_status == 2)
-										<span class="payment_status label label-warning">{{ 'Partial' }}</span>
-									@elseif($data->payment_status == 0)
-										<span class="payment_status label label-danger">{{ 'Due' }}</span>
-									@elseif($data->payment_status == 1)
-										<span class="payment_status label label-success">{{ 'Paid' }}</span>
-									@endif
-									<br>
-									Due Date: {{ $data->due_date }}
-								</p>
-							</div>
-							<div class="col-xs-7">
-								@php
-									
-									$generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-								@endphp
-								<div class="row" style="display: flex; align-items: center;">
-									<div class="col-xs-5">
-										{!! $generator->getBarcode(
-											'ORD-' . date('Ymd', strtotime($data->created_at)) . '-' . $extrastr . $data->id,
-											$generator::TYPE_CODE_128,
-											1,
-											50,
-										) !!}
-									</div>
-									<div class="col-xs-5">
-										{!! QrCode::size(100)->generate(route('admin.sales.view', $data->id)) !!}
-									</div>
-								</div>
-							</div>
-							<div class="clearfix"></div>
-						</div>
-						<div class="clearfix"></div>
-					</div>
-					<div class="row" style="margin-bottom:15px;">
-
-
-						<div class="col-xs-6">
-							To:<br>
-							<h2 style="margin-top:10px;">{{ ucfirst($data->name) }}
-							</h2>
-
-							Tel: {{ $data->phone }}
-							<br>
-							Email: {{ $data->email }}
-							<br>
-							Address: @if ($data->address)
-								{{ $data->address }},
-							@endif
-							@if ($data->area)
-								{{ $data->area->name }},
-							@endif
-							@if ($data->district)
-								{{ $data->district->district_name }}
-							@endif
-
-						</div>
-
-						<div class="col-xs-6">
-							From:
-							@if ($data->warehouse)
-									@if ($data->warehouse_id==1)
-										@if($data->web_id==2)
-											<h2 style="margin-top:10px;">Eurasia Supplies</h2>
-											
-										@else
-											<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
-											
-										@endif
-									@else
-										<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
-									@endif
-									Email: {{ $data->warehouse->email }}
-									<br>
-									Tel: {{ $data->warehouse->phone }}
-									<br>
-									Address: {{ $data->warehouse->address }}
-								@endif
-						</div>
-
-					</div>
-					<div class="table-responsive">
-						<table class="table table-bordered table-hover table-striped print-table order-table">
-
-							<thead>
-
-								<tr>
-									<th>No.</th>
-									<th>Description</th>
-									<th>Quantity</th>
-									<th>Sale Price</th>
-									<th>Subtotal</th>
-								</tr>
-
-							</thead>
-
-
-							<tbody>
-								@php
-									$grand_total = 0;
-									$sale_grand_total = 0;
-								@endphp
-								@forelse ($data->order_items as $details)
-									@if ($details->quantity > 0)
-										<tr>
-											<td style="text-align:center">
-												{{ $loop->iteration }}</td>
-											<td>
-												{{ $details->product->name }}
-												<br>
-												<small> SKU: {{ $details->product->sku }} </small>
-
-												@if ($details->serial_no)
-													<br>
-													<small> Serial: {{ $details->serial_no }} </small>
-												@endif
-
-											</td>
-											<td style="text-align:center">
-												{{ $details->quantity }}</td>
-											<td style="text-align:center">{{ $details->price }}</td>
-											<td style="text-align:right">
-												@php
-													$sub_total = $details->quantity * $details->price;
-													$grand_total += $sub_total;
-													
-													$sub_sale_total = $details->quantity * $details->price;
-													$sale_grand_total += $sub_sale_total;
-												@endphp
-												{{ number_format($sub_total, 2) }}
-											</td>
-										</tr>
-									@endif
-								@empty
-									<tr>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-										<td></td>
-									</tr>
-								@endforelse
-								@if ($sales_return->isNotEmpty())
-									<tr style="background: #f0ad4e30">
-										<td></td>
-										<td colspan="5"><strong> Returned Items</strong></td>
-									</tr>
-								@endif
-
-								@php $return_total = 0; @endphp
-
-								@foreach ($sales_return as $return_item)
-									@foreach ($return_item->product_return_item as $item)
-										{{-- {{ $return_item->purchase_return_item }} --}}
-
-										<tr>
-											<td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
-												{{ $loop->iteration }}</td>
-											<td style="vertical-align:middle;background: #f0ad4e30">
-												{{ $item->product->name }}<br>
-												<small> SKU: {{ $item->product->sku }} </small>
-
-											</td>
-											<td class="text-right">
-												{{ $item->quantity }}
-											</td>
-											<td class="text-right">
-												{{ $item->price }} </td>
-											<td class="text-right">
-
-												-{{ number_format($item->total_amount, 2) }}
-											</td>
-										</tr>
-
-										@php $return_total += $item->total_amount;  @endphp
-									@endforeach
-								@endforeach
-
-							</tbody>
-							<tfoot>
-								@if ($sales_return->isNotEmpty())
-									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
-										</td>
-										<td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
-									</tr>
-								@endif
-								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
-									</td>
-									<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
-								</tr>
-								@php
-									$order_discount = $data->order_discount ? $data->order_discount : 0;
-								@endphp
-								@if ($order_discount > 0)
-									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
-										<td style="text-align:right; padding-right:10px;">
-											@php
-												$total_discount = $grand_total - $sale_grand_total;
-											@endphp
-											{{ number_format($order_discount, 2) }}
-
-										</td>
-									</tr>
-								@endif
-								@php
-									$tax = $data->taxes_value ? $data->taxes_value : 0;
-								@endphp
-								@if ($tax > 0)
-									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
-										<td style="text-align:right; padding-right:10px;">
-											{{ $tax }}
-										</td>
-									</tr>
-								@endif
-								@php
-									$shipping = $data->shipping_charge;
-								@endphp
-								@if ($shipping > 0)
-									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
-										<td style="text-align:right; padding-right:10px;">
-
-											{{ number_format($shipping, 2) }}
-										</td>
-									</tr>
-								@endif
-								<tr>
-									<td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
-									</td>
-									<td style="text-align:right; padding-right:10px; font-weight:bold;">
-										@php
-											$total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0);
-										@endphp
-										{{ number_format($total, 2) }}
-
-									</td>
-								</tr>
-
-								@if ($data->paid > 0)
-									<tr>
-										<td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
-										</td>
-										<td style="text-align:right; font-weight:bold;">
-
-											{{ number_format($data->paid, 2) }}
-										</td>
-									</tr>
-								@endif
-
-								@if ($data->due > 0)
-									<tr>
-										<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-										</td>
-										<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
-									</tr>
-								@endif
-
-
-							</tfoot>
-						</table>
-					</div>
-					<div class="row">
-						<div class="col-xs-12 pull-left">
-						</div>
-
-						<div class="col-xs-4 pull-left">
-							@if ($data->sale_note)
-							<div class="well well-sm">
-								<p> <strong>Sale Note:</strong> </p>
-								<p>{!! $data->sale_note !!}</p>
-							</div>
-							@endif
-						</div>
-						<div class="col-xs-4 pull-left">
-							@if ($data->staff_note)
-							<div class="well well-sm">
-								<p> <strong>Staff Note:</strong> </p>
-								<p>{!! $data->staff_note !!}</p>
-							</div>
-							@endif
-						</div>
-						<div class="col-xs-4 pull-right">
-							<div class="well well-sm">
-								<p>Created by: {{ $data->user ? ucfirst($data->user->name) : '' }} </p> <br>
-								<p>Date: {{ $data->created_at }}</p>
-							</div>
-						</div>
-					</div>
-					<div class="buttons">
-						<div class="btn-group btn-group-justified">
-							<div class="btn-group">
-								<a href="" class="tip btn btn-primary" title="" data-toggle="modal" data-target="#myModal2"
-									data-original-title="Add Payment">
-									<i class="fa fa-dollar"></i>
-									<span class="hidden-sm hidden-xs">Payment</span>
-								</a>
-							</div>
-							<div class="btn-group">
-								<a href="" class="tip btn btn-primary" title="" data-toggle="modal"
-									data-target="#myModal2" data-original-title="Add Delivery">
-									<i class="fa fa-truck"></i>
-									<span class="hidden-sm hidden-xs">Delivery</span>
-								</a>
-							</div>
-							<div class="btn-group">
-								<a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
-									title="" data-original-title="Email">
-									<i class="fa fa-envelope-o"></i>
-									<span class="hidden-sm hidden-xs">Email</span>
-								</a>
-							</div>
-							<div class="btn-group">
-								<a href="{{ route('admin.sales.generatePDF', $data->id) }}" class="tip btn btn-primary"
-									title="" data-original-title="Download as PDF">
-									<i class="fa fa-download"></i>
-									<span class="hidden-sm hidden-xs">PDF</span>
-								</a>
-							</div>
-							@if ($data->order_status == 0 ||
-								$data->order_status == 4 ||
-								$data->order_status == 5 ||
-								$data->order_status == 6)
-							@else
-								<div class="btn-group">
-									<a href="{{ route('admin.sales.edit', $data->id) }}" class="tip btn btn-warning sledit"
-										title="" data-original-title="Edit">
-										<i class="fa fa-edit"></i>
-										<span class="hidden-sm hidden-xs">Edit</span>
-									</a>
-								</div>
-							@endif
-
-							@if ($data->payment_status == 1 ||
-								$data->payment_status == 2 ||
-								$data->order_status == 4 ||
-								$data->order_status == 5 ||
-								$data->order_status == 6)
-							@else
-								<div class="btn-group">
-									<a href="#" class="tip btn btn-danger bpo" title=""
-										onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $data->id }}').submit(); }"
-										data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
-										<i class="fa fa-trash-o"></i>
-										<span class="hidden-sm hidden-xs">Delete</span>
-									</a>
-									<form method="POST" id="delete-form-{{ $data->id }}"
-										action="{{ route('admin.sales.destroy', [$data->id]) }}">
-										{{ csrf_field() }}
-										<input type="hidden" name="_method" value="DELETE">
-									</form>
-								</div>
-							@endif
-						</div>
-					</div>
-
-					<script type="text/javascript">
-						$(document).ready(function() {
-							$('.tip').tooltip();
-						});
-					</script>
-				</div>
+				<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+					alt="{{ $data->warehouse->name }}">
 			@endif
-		else
-			<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" type="text/css" />
-			<div class="modal-body">
-
-
-				<div class="text-center" style="margin-bottom:20px;">
-					@if ($data->warehouse)
-						@if ($data->warehouse_id==1)
-							@if($data->web_id==2)
-								<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/w-jZ2eMeR0sjweaf0i284h4jYpn5Jcte.png' }}" style="width:200px;height:95px"
-									alt="Eurasia Supplies">
-							@else
-								<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}" style="width:200px;height:95px"
-									alt="{{ $data->warehouse->name }}">
-							@endif
-						@else
-							<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
-								alt="{{ $data->warehouse->name }}">
-						@endif
-					@endif
-				</div>
-				<div class="well well-sm">
-					<div class="row bold">
-						<div class="col-xs-5">
-							<p class="bold">
-								@if ($data)
-									@php
-										$extrastr = $data->id;
-										if (strlen($data->id) < 6) {
-											$extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
-										}
-									@endphp
-									Order Id: ORD-{{ date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
-								@endif
-								Date: {{ $data->order_date }}<br>
-								Reference: {{ $data->reference_no }}<br>
-								Sale Status:
-								@if ($data->order_status == 0)
-									<span class="row_status label label-danger">{{ 'Canceled' }}</span>
-								@elseif ($data->order_status == 1)
-									<span class="row_status label label-info">{{ 'Pending' }}</span>
-								@elseif ($data->order_status == 2)
-									<span class="row_status label label-info">{{ 'Confirm' }}</span>
-								@elseif ($data->order_status == 3)
-									<span class="row_status label label-info">{{ 'Hold' }}</span>
-								@elseif ($data->order_status == 4)
-									<span class="row_status label label-info">{{ 'Shipped' }}</span>
-								@elseif ($data->order_status == 5)
-									<span class="row_status label label-success">{{ 'Delivered' }}</span>
-								@elseif ($data->order_status == 6)
-									<span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-								@endif
-								<br>
-								Payment Status:
-								@if ($data->payment_status == 2)
-									<span class="payment_status label label-warning">{{ 'Partial' }}</span>
-								@elseif($data->payment_status == 0)
-									<span class="payment_status label label-danger">{{ 'Due' }}</span>
-								@elseif($data->payment_status == 1)
-									<span class="payment_status label label-success">{{ 'Paid' }}</span>
-								@endif
-								<br>
-								Due Date: {{ $data->due_date }}
-							</p>
-						</div>
-						<div class="col-xs-7">
-							@php
-								
-								$generator = new Picqer\Barcode\BarcodeGeneratorHTML();
-							@endphp
-							<div class="row" style="display: flex; align-items: center;">
-								<div class="col-xs-5">
-									{!! $generator->getBarcode(
-										'ORD-' . date('Ymd', strtotime($data->created_at)) . '-' . $extrastr . $data->id,
-										$generator::TYPE_CODE_128,
-										1,
-										50,
-									) !!}
-								</div>
-								<div class="col-xs-5">
-									{!! QrCode::size(100)->generate(route('admin.sales.view', $data->id)) !!}
-								</div>
-							</div>
-						</div>
-						<div class="clearfix"></div>
-					</div>
-					<div class="clearfix"></div>
-				</div>
-				<div class="row" style="margin-bottom:15px;">
-
-
-					<div class="col-xs-6">
-						To:<br>
-						<h2 style="margin-top:10px;">{{ ucfirst($data->name) }}
-						</h2>
-
-						Tel: {{ $data->phone }}
-						<br>
-						Email: {{ $data->email }}
-						<br>
-						Address: @if ($data->address)
-							{{ $data->address }},
-						@endif
-						@if ($data->area)
-							{{ $data->area->name }},
-						@endif
-						@if ($data->district)
-							{{ $data->district->district_name }}
-						@endif
-
-					</div>
-
-					<div class="col-xs-6">
-						From:
-						@if ($data->warehouse)
-								@if ($data->warehouse_id==1)
-									@if($data->web_id==2)
-										<h2 style="margin-top:10px;">Eurasia Supplies</h2>
-										
-									@else
-										<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
-										
-									@endif
-								@else
-									<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
-								@endif
-								Email: {{ $data->warehouse->email }}
-								<br>
-								Tel: {{ $data->warehouse->phone }}
-								<br>
-								Address: {{ $data->warehouse->address }}
-							@endif
-					</div>
-
-				</div>
-				<div class="table-responsive">
-					<table class="table table-bordered table-hover table-striped print-table order-table">
-
-						<thead>
-
-							<tr>
-								<th>No.</th>
-								<th>Description</th>
-								<th>Quantity</th>
-								<th>Sale Price</th>
-								<th>Subtotal</th>
-							</tr>
-
-						</thead>
-
-
-						<tbody>
-							@php
-								$grand_total = 0;
-								$sale_grand_total = 0;
-							@endphp
-							@forelse ($data->order_items as $details)
-								@if ($details->quantity > 0)
-									<tr>
-										<td style="text-align:center">
-											{{ $loop->iteration }}</td>
-										<td>
-											{{ $details->product->name }}
-											<br>
-											<small> SKU: {{ $details->product->sku }} </small>
-
-											@if ($details->serial_no)
-												<br>
-												<small> Serial: {{ $details->serial_no }} </small>
-											@endif
-
-										</td>
-										<td style="text-align:center">
-											{{ $details->quantity }}</td>
-										<td style="text-align:center">{{ $details->price }}</td>
-										<td style="text-align:right">
-											@php
-												$sub_total = $details->quantity * $details->price;
-												$grand_total += $sub_total;
-												
-												$sub_sale_total = $details->quantity * $details->price;
-												$sale_grand_total += $sub_sale_total;
-											@endphp
-											{{ number_format($sub_total, 2) }}
-										</td>
-									</tr>
-								@endif
-							@empty
-								<tr>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-								</tr>
-							@endforelse
-							@if ($sales_return->isNotEmpty())
-								<tr style="background: #f0ad4e30">
-									<td></td>
-									<td colspan="5"><strong> Returned Items</strong></td>
-								</tr>
-							@endif
-
-							@php $return_total = 0; @endphp
-
-							@foreach ($sales_return as $return_item)
-								@foreach ($return_item->product_return_item as $item)
-									{{-- {{ $return_item->purchase_return_item }} --}}
-
-									<tr>
-										<td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
-											{{ $loop->iteration }}</td>
-										<td style="vertical-align:middle;background: #f0ad4e30">
-											{{ $item->product->name }}<br>
-											<small> SKU: {{ $item->product->sku }} </small>
-
-										</td>
-										<td class="text-right">
-											{{ $item->quantity }}
-										</td>
-										<td class="text-right">
-											{{ $item->price }} </td>
-										<td class="text-right">
-
-											-{{ number_format($item->total_amount, 2) }}
-										</td>
-									</tr>
-
-									@php $return_total += $item->total_amount;  @endphp
-								@endforeach
-							@endforeach
-
-						</tbody>
-						<tfoot>
-							@if ($sales_return->isNotEmpty())
-								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
-									</td>
-									<td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
-								</tr>
-							@endif
-							<tr>
-								<td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
-								</td>
-								<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
-							</tr>
-							@php
-								$order_discount = $data->order_discount ? $data->order_discount : 0;
-							@endphp
-							@if ($order_discount > 0)
-								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
-									<td style="text-align:right; padding-right:10px;">
-										@php
-											$total_discount = $grand_total - $sale_grand_total;
-										@endphp
-										{{ number_format($order_discount, 2) }}
-
-									</td>
-								</tr>
-							@endif
-							@php
-								$tax = $data->taxes_value ? $data->taxes_value : 0;
-							@endphp
-							@if ($tax > 0)
-								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
-									<td style="text-align:right; padding-right:10px;">
-										{{ $tax }}
-									</td>
-								</tr>
-							@endif
-							@php
-								$shipping = $data->shipping_charge;
-							@endphp
-							@if ($shipping > 0)
-								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
-									<td style="text-align:right; padding-right:10px;">
-
-										{{ number_format($shipping, 2) }}
-									</td>
-								</tr>
-							@endif
-							<tr>
-								<td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
-								</td>
-								<td style="text-align:right; padding-right:10px; font-weight:bold;">
-									@php
-										$total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0);
-									@endphp
-									{{ number_format($total, 2) }}
-
-								</td>
-							</tr>
-
-							@if ($data->paid > 0)
-								<tr>
-									<td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
-									</td>
-									<td style="text-align:right; font-weight:bold;">
-
-										{{ number_format($data->paid, 2) }}
-									</td>
-								</tr>
-							@endif
-
-							@if ($data->due > 0)
-								<tr>
-									<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-									</td>
-									<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
-								</tr>
-							@endif
-
-
-						</tfoot>
-					</table>
-				</div>
-				<div class="row">
-					<div class="col-xs-12 pull-left">
-					</div>
-
-					<div class="col-xs-4 pull-left">
-						@if ($data->sale_note)
-						<div class="well well-sm">
-							<p> <strong>Sale Note:</strong> </p>
-							<p>{!! $data->sale_note !!}</p>
-						</div>
-						@endif
-					</div>
-					<div class="col-xs-4 pull-left">
-						@if ($data->staff_note)
-						<div class="well well-sm">
-							<p> <strong>Staff Note:</strong> </p>
-							<p>{!! $data->staff_note !!}</p>
-						</div>
-						@endif
-					</div>
-					<div class="col-xs-4 pull-right">
-						<div class="well well-sm">
-							<p>Created by: {{ $data->user ? ucfirst($data->user->name) : '' }} </p> <br>
-							<p>Date: {{ $data->created_at }}</p>
-						</div>
-					</div>
-				</div>
-				<div class="buttons">
-					<div class="btn-group btn-group-justified">
-						<div class="btn-group">
-							<a href="" class="tip btn btn-primary" title="" data-toggle="modal" data-target="#myModal2"
-								data-original-title="Add Payment">
-								<i class="fa fa-dollar"></i>
-								<span class="hidden-sm hidden-xs">Payment</span>
-							</a>
-						</div>
-						<div class="btn-group">
-							<a href="" class="tip btn btn-primary" title="" data-toggle="modal"
-								data-target="#myModal2" data-original-title="Add Delivery">
-								<i class="fa fa-truck"></i>
-								<span class="hidden-sm hidden-xs">Delivery</span>
-							</a>
-						</div>
-						<div class="btn-group">
-							<a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
-								title="" data-original-title="Email">
-								<i class="fa fa-envelope-o"></i>
-								<span class="hidden-sm hidden-xs">Email</span>
-							</a>
-						</div>
-						<div class="btn-group">
-							<a href="{{ route('admin.sales.generatePDF', $data->id) }}" class="tip btn btn-primary"
-								title="" data-original-title="Download as PDF">
-								<i class="fa fa-download"></i>
-								<span class="hidden-sm hidden-xs">PDF</span>
-							</a>
-						</div>
-						@if ($data->order_status == 0 ||
-							$data->order_status == 4 ||
-							$data->order_status == 5 ||
-							$data->order_status == 6)
-						@else
-							<div class="btn-group">
-								<a href="{{ route('admin.sales.edit', $data->id) }}" class="tip btn btn-warning sledit"
-									title="" data-original-title="Edit">
-									<i class="fa fa-edit"></i>
-									<span class="hidden-sm hidden-xs">Edit</span>
-								</a>
-							</div>
-						@endif
-
-						@if ($data->payment_status == 1 ||
-							$data->payment_status == 2 ||
-							$data->order_status == 4 ||
-							$data->order_status == 5 ||
-							$data->order_status == 6)
-						@else
-							<div class="btn-group">
-								<a href="#" class="tip btn btn-danger bpo" title=""
-									onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $data->id }}').submit(); }"
-									data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
-									<i class="fa fa-trash-o"></i>
-									<span class="hidden-sm hidden-xs">Delete</span>
-								</a>
-								<form method="POST" id="delete-form-{{ $data->id }}"
-									action="{{ route('admin.sales.destroy', [$data->id]) }}">
-									{{ csrf_field() }}
-									<input type="hidden" name="_method" value="DELETE">
-								</form>
-							</div>
-						@endif
-					</div>
-				</div>
-
-				<script type="text/javascript">
-					$(document).ready(function() {
-						$('.tip').tooltip();
-					});
-				</script>
-			</div>
 		@endif
-	@endif
+    </div>
+    <div class="well well-sm">
+        <div class="row bold">
+            <div class="col-xs-5">
+                <p class="bold">
+                    Date: {{ $data->order_date }}<br>
+                    Reference: {{ $data->reference_no }}<br>
+                    Sale Status:
+                    @if ($data->order_status == 0)
+                        <span class="row_status label label-danger">{{ 'Canceled' }}</span>
+                    @elseif ($data->order_status == 1)
+                        <span class="row_status label label-info">{{ 'Pending' }}</span>
+                    @elseif ($data->order_status == 2)
+                        <span class="row_status label label-info">{{ 'Confirm' }}</span>
+                    @elseif ($data->order_status == 3)
+                        <span class="row_status label label-info">{{ 'Hold' }}</span>
+                    @elseif ($data->order_status == 4)
+                        <span class="row_status label label-info">{{ 'Shipped' }}</span>
+                    @elseif ($data->order_status == 5)
+                        <span class="row_status label label-success">{{ 'Delivered' }}</span>
+                    @elseif ($data->order_status == 6)
+                        <span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+                    @endif
+                    <br>
+                    Payment Status:
+                    @if ($data->payment_status == 2)
+                        <span class="payment_status label label-warning">{{ 'Partial' }}</span>
+                    @elseif($data->payment_status == 0)
+                        <span class="payment_status label label-danger">{{ 'Due' }}</span>
+                    @elseif($data->payment_status == 1)
+                        <span class="payment_status label label-success">{{ 'Paid' }}</span>
+                    @endif
+                    <br>
+                    Due Date: {{ $data->due_date }}
+                </p>
+            </div>
+            <div class="col-xs-7">
+                @php
+                    
+                    $generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+                @endphp
+                <div class="row" style="display: flex; align-items: center;">
+                    <div class="col-xs-5">
+                        {!! $generator->getBarcode(
+                            'ORD-' . date('Ymd', strtotime($data->created_at)) . '-' . $extrastr . $data->id,
+                            $generator::TYPE_CODE_128,
+                            1,
+                            50,
+                        ) !!}
+                    </div>
+                    <div class="col-xs-5">
+                        {!! QrCode::size(100)->generate(route('admin.sales.view', $data->id)) !!}
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    <div class="row" style="margin-bottom:15px;">
+
+
+        <div class="col-xs-6">
+            To:<br>
+            <h2 style="margin-top:10px;">{{ ucfirst($data->name) }}
+            </h2>
+
+            Tel: {{ $data->phone }}
+            <br>
+            Email: {{ $data->email }}
+            <br>
+            Address: @if ($data->address)
+                {{ $data->address }},
+            @endif
+            @if ($data->area)
+                {{ $data->area->name }},
+            @endif
+            @if ($data->district)
+                {{ $data->district->district_name }}
+            @endif
+
+        </div>
+
+        <div class="col-xs-6">
+            From:
+			@if ($data->warehouse)
+					@if ($data->warehouse_id==1)
+						@if($data->web_id==2)
+							<h2 style="margin-top:10px;">Eurasia Supplies</h2>
+							
+						@else
+							<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
+							
+						@endif
+					@else
+						<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
+					@endif
+					Email: {{ $data->warehouse->email }}
+					<br>
+					Tel: {{ $data->warehouse->phone }}
+					<br>
+					Address: {{ $data->warehouse->address }}
+				@endif
+        </div>
+
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped print-table order-table">
+
+            <thead>
+
+                <tr>
+                    <th>No.</th>
+                    <th>Description</th>
+                    <th>Quantity</th>
+                    <th>Sale Price</th>
+                    <th>Subtotal</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+                @php
+                    $grand_total = 0;
+                    $sale_grand_total = 0;
+                @endphp
+                @forelse ($data->order_items as $details)
+                    @if ($details->quantity > 0)
+                        <tr>
+                            <td style="text-align:center">
+                                {{ $loop->iteration }}</td>
+                            <td>
+                                {{ $details->product->name }}
+                                <br>
+                                <small> SKU: {{ $details->product->sku }} </small>
+
+                                @if ($details->serial_no)
+                                    <br>
+                                    <small> Serial: {{ $details->serial_no }} </small>
+                                @endif
+
+                            </td>
+                            <td style="text-align:center">
+                                {{ $details->quantity }}</td>
+                            <td style="text-align:center">{{ $details->price }}</td>
+                            <td style="text-align:right">
+                                @php
+                                    $sub_total = $details->quantity * $details->price;
+                                    $grand_total += $sub_total;
+                                    
+                                    $sub_sale_total = $details->quantity * $details->price;
+                                    $sale_grand_total += $sub_sale_total;
+                                @endphp
+                                {{ number_format($sub_total, 2) }}
+                            </td>
+                        </tr>
+                    @endif
+                @empty
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endforelse
+                @if ($sales_return->isNotEmpty())
+                    <tr style="background: #f0ad4e30">
+                        <td></td>
+                        <td colspan="5"><strong> Returned Items</strong></td>
+                    </tr>
+                @endif
+
+                @php $return_total = 0; @endphp
+
+                @foreach ($sales_return as $return_item)
+                    @foreach ($return_item->product_return_item as $item)
+                        {{-- {{ $return_item->purchase_return_item }} --}}
+
+                        <tr>
+                            <td style="text-align:center; width:40px; vertical-align:middle;background: #f0ad4e30">
+                                {{ $loop->iteration }}</td>
+                            <td style="vertical-align:middle;background: #f0ad4e30">
+                                {{ $item->product->name }}<br>
+                                <small> SKU: {{ $item->product->sku }} </small>
+
+                            </td>
+                            <td class="text-right">
+                                {{ $item->quantity }}
+                            </td>
+                            <td class="text-right">
+                                {{ $item->price }} </td>
+                            <td class="text-right">
+
+                                -{{ number_format($item->total_amount, 2) }}
+                            </td>
+                        </tr>
+
+                        @php $return_total += $item->total_amount;  @endphp
+                    @endforeach
+                @endforeach
+
+            </tbody>
+            <tfoot>
+                @if ($sales_return->isNotEmpty())
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
+                        </td>
+                        <td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
+                    </tr>
+                @endif
+                <tr>
+                    <td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
+                    </td>
+                    <td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
+                </tr>
+                @php
+                    $order_discount = $data->order_discount ? $data->order_discount : 0;
+                @endphp
+                @if ($order_discount > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            @php
+                                $total_discount = $grand_total - $sale_grand_total;
+                            @endphp
+                            {{ number_format($order_discount, 2) }}
+
+                        </td>
+                    </tr>
+                @endif
+                @php
+                    $tax = $data->taxes_value ? $data->taxes_value : 0;
+                @endphp
+                @if ($tax > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            {{ $tax }}
+                        </td>
+                    </tr>
+                @endif
+                @php
+                    $shipping = $data->shipping_charge;
+                @endphp
+                @if ($shipping > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+                        <td style="text-align:right; padding-right:10px;">
+
+                            {{ number_format($shipping, 2) }}
+                        </td>
+                    </tr>
+                @endif
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
+                    </td>
+                    <td style="text-align:right; padding-right:10px; font-weight:bold;">
+                        @php
+                            $total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0);
+                        @endphp
+                        {{ number_format($total, 2) }}
+
+                    </td>
+                </tr>
+
+                @if ($data->paid > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+                        </td>
+                        <td style="text-align:right; font-weight:bold;">
+
+                            {{ number_format($data->paid, 2) }}
+                        </td>
+                    </tr>
+                @endif
+
+                @if ($data->due > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+                        </td>
+                        <td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
+                    </tr>
+                @endif
+
+
+            </tfoot>
+        </table>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 pull-left">
+        </div>
+
+        <div class="col-xs-4 pull-left">
+            @if ($data->sale_note)
+            <div class="well well-sm">
+                <p> <strong>Sale Note:</strong> </p>
+                <p>{!! $data->sale_note !!}</p>
+            </div>
+            @endif
+        </div>
+        <div class="col-xs-4 pull-left">
+            @if ($data->staff_note)
+            <div class="well well-sm">
+                <p> <strong>Staff Note:</strong> </p>
+                <p>{!! $data->staff_note !!}</p>
+            </div>
+            @endif
+        </div>
+        <div class="col-xs-4 pull-right">
+            <div class="well well-sm">
+                <p>Created by: {{ $data->user ? ucfirst($data->user->name) : '' }} </p> <br>
+                <p>Date: {{ $data->created_at }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="buttons">
+        <div class="btn-group btn-group-justified">
+            <div class="btn-group">
+                <a href="" class="tip btn btn-primary" title="" data-toggle="modal" data-target="#myModal2"
+                    data-original-title="Add Payment">
+                    <i class="fa fa-dollar"></i>
+                    <span class="hidden-sm hidden-xs">Payment</span>
+                </a>
+            </div>
+            <div class="btn-group">
+                <a href="" class="tip btn btn-primary" title="" data-toggle="modal"
+                    data-target="#myModal2" data-original-title="Add Delivery">
+                    <i class="fa fa-truck"></i>
+                    <span class="hidden-sm hidden-xs">Delivery</span>
+                </a>
+            </div>
+            <div class="btn-group">
+                <a href="" data-toggle="modal" data-target="#myModal2" class="tip btn btn-primary"
+                    title="" data-original-title="Email">
+                    <i class="fa fa-envelope-o"></i>
+                    <span class="hidden-sm hidden-xs">Email</span>
+                </a>
+            </div>
+            <div class="btn-group">
+                <a href="{{ route('admin.sales.generatePDF', $data->id) }}" class="tip btn btn-primary"
+                    title="" data-original-title="Download as PDF">
+                    <i class="fa fa-download"></i>
+                    <span class="hidden-sm hidden-xs">PDF</span>
+                </a>
+            </div>
+            @if ($data->order_status == 0 ||
+                $data->order_status == 4 ||
+                $data->order_status == 5 ||
+                $data->order_status == 6)
+            @else
+                <div class="btn-group">
+                    <a href="{{ route('admin.sales.edit', $data->id) }}" class="tip btn btn-warning sledit"
+                        title="" data-original-title="Edit">
+                        <i class="fa fa-edit"></i>
+                        <span class="hidden-sm hidden-xs">Edit</span>
+                    </a>
+                </div>
+            @endif
+
+            @if ($data->payment_status == 1 ||
+                $data->payment_status == 2 ||
+                $data->order_status == 4 ||
+                $data->order_status == 5 ||
+                $data->order_status == 6)
+            @else
+                <div class="btn-group">
+                    <a href="#" class="tip btn btn-danger bpo" title=""
+                        onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $data->id }}').submit(); }"
+                        data-html="true" data-placement="top" data-original-title="<b>Delete Sale</b>">
+                        <i class="fa fa-trash-o"></i>
+                        <span class="hidden-sm hidden-xs">Delete</span>
+                    </a>
+                    <form method="POST" id="delete-form-{{ $data->id }}"
+                        action="{{ route('admin.sales.destroy', [$data->id]) }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="_method" value="DELETE">
+                    </form>
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('.tip').tooltip();
+        });
+    </script>
+</div>
+
 </body>
 
 </html>
