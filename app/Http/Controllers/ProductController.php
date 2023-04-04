@@ -60,6 +60,9 @@ class ProductController extends Controller
         $warehouses = Warehouse::all();
         $products = Product::with([
             'brand',
+			'category_product'=>function ($query){
+				$query->groupBy('product_id',1);
+			},
             'categories',
             'unit',
             'productImages' => function ($query) {
