@@ -378,52 +378,55 @@
 				</table>
 			@else
 				<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" type="text/css" />
-				 <div class="text-center" style="margin-bottom:20px;">
-					@if ($data->warehouse)
-							<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
-								alt="{{ $data->warehouse->name }}">
-						
-					@endif
-				</div>
-				<div class="well well-sm">
-					<div class="row bold">
-						<div class="col-xs-5">
-							<p class="bold">
-								Date: {{ $data->order_date }}<br>
-								Reference: {{ $data->reference_no }}<br>
-								Sale Status:
-								@if ($data->order_status == 0)
-									<span class="row_status label label-danger">{{ 'Canceled' }}</span>
-								@elseif ($data->order_status == 1)
-									<span class="row_status label label-info">{{ 'Pending' }}</span>
-								@elseif ($data->order_status == 2)
-									<span class="row_status label label-info">{{ 'Confirm' }}</span>
-								@elseif ($data->order_status == 3)
-									<span class="row_status label label-info">{{ 'Hold' }}</span>
-								@elseif ($data->order_status == 4)
-									<span class="row_status label label-info">{{ 'Shipped' }}</span>
-								@elseif ($data->order_status == 5)
-									<span class="row_status label label-success">{{ 'Delivered' }}</span>
-								@elseif ($data->order_status == 6)
-									<span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
-								@endif
-								<br>
-								Payment Status:
-								@if ($data->payment_status == 2)
-									<span class="payment_status label label-warning">{{ 'Partial' }}</span>
-								@elseif($data->payment_status == 0)
-									<span class="payment_status label label-danger">{{ 'Due' }}</span>
-								@elseif($data->payment_status == 1)
-									<span class="payment_status label label-success">{{ 'Paid' }}</span>
-								@endif
-								<br>
-								Due Date: {{ $data->due_date }}
-							</p>
+				<link href="{{ asset('admin') }}/styles/helpers/bootstrap.min.css" rel="stylesheet" type="text/css" />
+				<div class="modal-body">
+					 <div class="text-center" style="margin-bottom:20px;">
+						@if ($data->warehouse)
+								<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+									alt="{{ $data->warehouse->name }}">
+							
+						@endif
+					</div>
+					<div class="well well-sm">
+						<div class="row bold">
+							<div class="col-xs-5">
+								<p class="bold">
+									Date: {{ $data->order_date }}<br>
+									Reference: {{ $data->reference_no }}<br>
+									Sale Status:
+									@if ($data->order_status == 0)
+										<span class="row_status label label-danger">{{ 'Canceled' }}</span>
+									@elseif ($data->order_status == 1)
+										<span class="row_status label label-info">{{ 'Pending' }}</span>
+									@elseif ($data->order_status == 2)
+										<span class="row_status label label-info">{{ 'Confirm' }}</span>
+									@elseif ($data->order_status == 3)
+										<span class="row_status label label-info">{{ 'Hold' }}</span>
+									@elseif ($data->order_status == 4)
+										<span class="row_status label label-info">{{ 'Shipped' }}</span>
+									@elseif ($data->order_status == 5)
+										<span class="row_status label label-success">{{ 'Delivered' }}</span>
+									@elseif ($data->order_status == 6)
+										<span class="row_status label label-warning">{{ 'Partial-Delivered' }}</span>
+									@endif
+									<br>
+									Payment Status:
+									@if ($data->payment_status == 2)
+										<span class="payment_status label label-warning">{{ 'Partial' }}</span>
+									@elseif($data->payment_status == 0)
+										<span class="payment_status label label-danger">{{ 'Due' }}</span>
+									@elseif($data->payment_status == 1)
+										<span class="payment_status label label-success">{{ 'Paid' }}</span>
+									@endif
+									<br>
+									Due Date: {{ $data->due_date }}
+								</p>
+							</div>
+							
+							<div class="clearfix"></div>
 						</div>
-						
 						<div class="clearfix"></div>
 					</div>
-					<div class="clearfix"></div>
 				</div>
 			@endif
 		@else
