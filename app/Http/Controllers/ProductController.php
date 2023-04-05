@@ -72,9 +72,9 @@ class ProductController extends Controller
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
             ->get();
-		return $products;
+		//return $products;
 		//exit;
-        //return view('admin.pages.product.index', compact('products', 'warehouses'));
+        return view('admin.pages.product.index', compact('products', 'warehouses'));
 		
 		// ,'productPrices' => function ($query) {
                 // $query->with('warehouse');
