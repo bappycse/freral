@@ -377,7 +377,13 @@
 					</tr>
 				</table>
 			@else
-				testing
+				 <div class="text-center" style="margin-bottom:20px;">
+					@if ($data->warehouse)
+							<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
+								alt="{{ $data->warehouse->name }}">
+						
+					@endif
+				</div>
 			@endif
 		@else
 			Testing
