@@ -127,14 +127,14 @@
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            @forelse ($product->categories as $item)
-                                                @if ($loop->index == 2)
-													@break
+											@forelse ($product->categories as $item)
+												@if ($item->parent)
+													<span class="label label-info">{{ $item->parent->name }},</span>
 												@endif
-												<span class="label label-info">{{ $item->name }}</span><br>
 											@empty
+												Category Not Found!
 											@endforelse
-
+								
 										</td>
 										<td class="" onClick="productDetails({{ $product->id }})"
 											data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
