@@ -429,6 +429,44 @@
 						</div>
 						<div class="clearfix"></div>
 					</div>
+					<div class="row" style="margin-bottom:15px;">
+						<div class="col-xs-6">
+							Shipping Address:<br>
+							<h2 style="margin-top:10px;">{{ ucfirst($data->billing_name) }}
+							</h2>
+
+							{{ ucfirst($data->billing_name) }} <br />
+							{{ $data->billing_address }}<br />
+							{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
+							{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
+							<br /> <br />
+							{{ $data->billing_phone }}
+
+						</div>
+
+						<div class="col-xs-6">
+							From:
+							@if ($data->warehouse)
+									@if ($data->warehouse_id==1)
+										@if($data->web_id==2)
+											<h2 style="margin-top:10px;">Eurasia Supplies</h2>
+											
+										@else
+											<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
+											
+										@endif
+									@else
+										<h2 style="margin-top:10px;">{{ ucfirst($data->warehouse->name) }}</h2>
+									@endif
+									Email: {{ $data->warehouse->email }}
+									<br>
+									Tel: {{ $data->warehouse->phone }}
+									<br>
+									Address: {{ $data->warehouse->address }}
+								@endif
+						</div>
+
+					</div>
 				</div>
 			@endif
 		@else
