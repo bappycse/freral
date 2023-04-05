@@ -433,15 +433,12 @@
 					<div class="row" style="margin-bottom:15px;">
 						<div class="col-xs-6">
 							Shipping Address:<br>
-							<h2 style="margin-top:10px;">{{ ucfirst($data->billing_name) }}
-							</h2>
-
-							{{ ucfirst($data->billing_name) }} <br />
-							{{ $data->billing_address }}<br />
-							{{ $data->area ? ucfirst($data->billing_area->name) : '' }}<br />
-							{{ $data->district ? ucfirst($data->billing_district->district_name) : '' }}
-							<br /> <br />
-							{{ $data->billing_phone }}
+							{{ ucfirst($data->name) }} <br />
+							{{ $data->address }}<br />
+							{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
+							{{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
+							<br />
+							{{ $data->phone }}
 
 						</div>
 
