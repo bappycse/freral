@@ -432,7 +432,7 @@
 					</div>
 					<div class="row" style="margin-bottom:15px;">
 						<div class="col-xs-6">
-							Shipping Address:<br>
+							<b>Shipping Address:</b><br>
 							{{ ucfirst($data->name) }} <br />
 							{{ $data->address }}<br />
 							{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
@@ -443,7 +443,7 @@
 						</div>
 
 						<div class="col-xs-6" style="text-align:right">
-							From:
+							<b>From:</b>
 							@if ($data->warehouse)
 									@if ($data->warehouse_id==1)
 										@if($data->web_id==2)
