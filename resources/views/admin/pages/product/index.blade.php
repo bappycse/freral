@@ -128,12 +128,10 @@
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @forelse ($product->categories as $item)
-												@if ($item->parent)
-													@if ($loop->index == 2)
-														@break
-													@endif
-													<span class="label label-info">{{ $item->parent->name }}</span><br>
+                                                @if ($loop->index == 2)
+													@break
 												@endif
+												<span class="label label-info">{{ $item->name }}</span><br>
 											@empty
 											@endforelse
 
