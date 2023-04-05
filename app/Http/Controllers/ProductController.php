@@ -437,7 +437,9 @@ class ProductController extends Controller
     {
         $result = Product::with(['brand', 'unit', 'categories' => function ($query) {
             $query->with('parent');
-        }, 'productPrices' => function ($query) {
+        },'productImages' => function ($query) {
+			$query->where('web_id',1);
+		}, 'productPrices' => function ($query) {
             $query->with('warehouse');
         }, 'purchase_item'])->findOrFail($request->id);
         if ($result->purchase_item->sum('quantity') > 0) {
