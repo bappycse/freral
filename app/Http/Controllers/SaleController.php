@@ -970,7 +970,7 @@ class SaleController extends Controller
                 $q->with('brand');
             }]);
         }])->where('order_id', $id)->get();
-        return view('admin.pages.sales.printInvoice', compact('data,sales_return'));
+        return view('admin.pages.sales.printInvoice', compact('data','sales_return'));
     }
 
     public function salesSearch(Request $request, $id)
