@@ -41,7 +41,7 @@
 		@if ($data->warehouse_id==1)
 			@if($data->web_id==2)
 				<link href="{{ asset('admin') }}/styles/pdf/invoice.css" rel="stylesheet" type="text/css" />
-				<table class="borderLt borderRb" width="950" align="center" border="0" cellspacing="0" cellpadding="5">
+				<table class="borderLt borderRb" width="874" align="center" border="0" cellspacing="0" cellpadding="5">
 					<tr>
 						<td align="center">
 							<table class="bodyTable" cellpadding="0" cellspacing="0" width="100%">
@@ -428,15 +428,15 @@
 								@endphp
 								<div class="row" style="display: flex; align-items: center;">
 									<div class="col-xs-5">
-										{{ $generator->getBarcode(
+										{!! $generator->getBarcode(
 											'ORD-' . date('Ymd', strtotime($data->created_at)) . '-' . $extrastr . $data->id,
 											$generator::TYPE_CODE_128,
 											1,
 											50,
-										) }}
+										) !!}
 									</div>
 									<div class="col-xs-5">
-										{{ QrCode::size(100)->generate(route('admin.sales.view', $data->id)) }}
+										{!! QrCode::size(100)->generate(route('admin.sales.view', $data->id)) !!}
 									</div>
 								</div>
 							</div>
