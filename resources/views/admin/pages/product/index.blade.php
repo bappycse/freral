@@ -131,7 +131,7 @@
                                                 @if ($loop->index == 2)
 													@break
 												@endif
-												<span class="label label-info">{{ $item->name }}</span><br>
+												<span class="label label-info">{{ $item->parent->name }}</span><br>
 											@empty
 											@endforelse
 
