@@ -129,7 +129,7 @@
                                             data-toggle="modal" data-target="#modalDetails">
 											@forelse ($product->categories as $item)
 												@if ($item->parent)
-													<span class="label label-info">{{ $item->parent->name }},</span>
+													<span class="label label-info">{{ $item->parent->name }}</span>
 												@endif
 											@empty
 												Category Not Found!

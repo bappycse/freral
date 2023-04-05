@@ -61,7 +61,8 @@ class ProductController extends Controller
         $products = Product::with([
             'brand',
 			'categories'=>function ($query){
-				$query->with('parent');
+				$query->where('parent_id',NULL)
+				->with('parent');
 			},
             'unit',
             'productImages' => function ($query) {
