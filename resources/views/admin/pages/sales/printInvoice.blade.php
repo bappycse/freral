@@ -377,14 +377,14 @@
 					</tr>
 				</table>
 				@else
-					@if ($result)
+					@if ($data)
 						@php
-							$extrastr = $result->id;
-							if (strlen($result->id) < 6) {
-								$extrastr = substr('000000', 0, floor(6 - strlen($result->id)));
+							$extrastr = $data->id;
+							if (strlen($data->id) < 6) {
+								$extrastr = substr('000000', 0, floor(6 - strlen( $data->id )));
 							}
 						@endphp
-						ORD-{{ date('Ymd', strtotime($result->order_date)) . '-' . $extrastr . $result->id }}
+						ORD-{{ date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
 					@endif
 				@endif
 			@else
