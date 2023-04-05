@@ -91,6 +91,7 @@
                                     <th>Sku</th>
                                     <th>Name</th>
                                     <th>Brand</th>
+									<th>Category</th>
                                     <th>Cost</th>
                                     <!--th style="min-width:150px;">Quantity</th>
                                     <th>Total Qty</th-->
@@ -124,108 +125,118 @@
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        
-                                    <td class="" onClick="productDetails({{ $product->id }})"
-                                        data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
+                                        <td class="" onClick="productDetails({{ $product->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @forelse ($product->categories as $item)
+                                                @if ($loop->index == 2)
+													@break
+												@endif
+												<span class="label label-info">{{ $item->name }}</span><br>
+											@empty
+											@endforelse
 
-                                    <td>
-                                        @if ($product->status == 1)
-                                            <span class="label label-info">Published</span>
-                                        @else
-                                            <span class="label label-warning">Unpublish</span>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if ($product->status_2 == 1)
-                                            <span class="label label-info">Published</span>
-                                        @else
-                                            <span class="label label-warning">Unpublish</span>
-                                        @endif
-                                    </td>
-                                    <td>
-                                        <div class="text-center">
-                                            <div class="btn-group text-left">
-                                                <button type="button"
-                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span
-                                                        class="caret"></span></button>
-                                                <ul class="dropdown-menu pull-right" role="menu">
+										</td>
+										<td class="" onClick="productDetails({{ $product->id }})"
+											data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
-                                                    <li>
-                                                        <a
-                                                            href="{{ route('admin.product.all_details', $product->id) }}">
-                                                            <i class="fa fa-file-text"></i> Product All Details
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a
-                                                            href="{{ route('admin.sales.sales_search', $product->id) }}">
-                                                            <i class="fa fa-heart"></i> Sale Details
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="{{ route('admin.products.edit', $product->id) }}">
-                                                            <i class="fa fa-edit"></i> Edit Product
-                                                        </a>
-                                                    </li>
-                                                    <li>
-                                                        @if ($product->status == 0)
-                                                            @if ($product->cost_price == 0)
-                                                                <a onclick="aleartCostPrice()">
-                                                                    <i class="fa fa-toggle-off"></i> Publish
-                                                                </a>
-                                                            @else
-                                                                <a href="{{ route('admin.product.publish', $product->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i> Publish
-                                                                </a>
-                                                            @endif
-                                                        @else
-                                                            <a  href="{{ route('admin.product.unpublish', $product->id) }}">
-                                                                <i class="fa fa-toggle-on"></i> UnPublish
-                                                            </a>
-                                                        @endif
-                                                    </li>
-                                                    <li>
-                                                        @if ($product->status_2 == 0)
-                                                            @if ($product->cost_price == 0)
-                                                                <a onclick="aleartCostPrice()">
-                                                                    <i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a href="{{ route('admin.product.publish.eurasia', $product->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @endif
-                                                        @else
-                                                            <a  href="{{ route('admin.product.unpublish.eurasia', $product->id) }}">
-                                                                <i class="fa fa-toggle-on"></i> UnPublish<small>(Eurasia)</small>
-                                                            </a>
-                                                        @endif
-                                                    </li>
-                                                    <li>
-                                                        <a class="" href="#"
-                                                            onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();}">
-                                                            <i class="fa fa-trash-o"></i> Delete Product
-                                                        </a>
-                                                        <form method="POST" id="delete-form-{{ $product->id }}"
-                                                            action="{{ route('admin.products.destroy', [$product->id]) }}">
-                                                            {{ csrf_field() }}
-                                                            <input type="hidden" name="_method" value="DELETE">
-                                                        </form>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+										<td>
+											@if ($product->status == 1)
+												<span class="label label-info">Published</span>
+											@else
+												<span class="label label-warning">Unpublish</span>
+											@endif
+										</td>
+										<td>
+											@if ($product->status_2 == 1)
+												<span class="label label-info">Published</span>
+											@else
+												<span class="label label-warning">Unpublish</span>
+											@endif
+										</td>
+										<td>
+											<div class="text-center">
+												<div class="btn-group text-left">
+													<button type="button"
+														class="btn btn-default btn-xs btn-primary dropdown-toggle"
+														data-toggle="dropdown">Actions <span
+															class="caret"></span></button>
+													<ul class="dropdown-menu pull-right" role="menu">
+
+														<li>
+															<a
+																href="{{ route('admin.product.all_details', $product->id) }}">
+																<i class="fa fa-file-text"></i> Product All Details
+															</a>
+														</li>
+														<li>
+															<a
+																href="{{ route('admin.sales.sales_search', $product->id) }}">
+																<i class="fa fa-heart"></i> Sale Details
+															</a>
+														</li>
+														<li>
+															<a href="{{ route('admin.products.edit', $product->id) }}">
+																<i class="fa fa-edit"></i> Edit Product
+															</a>
+														</li>
+														<li>
+															@if ($product->status == 0)
+																@if ($product->cost_price == 0)
+																	<a onclick="aleartCostPrice()">
+																		<i class="fa fa-toggle-off"></i> Publish
+																	</a>
+																@else
+																	<a href="{{ route('admin.product.publish', $product->id) }}">
+																		<i class="fa fa-toggle-off"></i> Publish
+																	</a>
+																@endif
+															@else
+																<a  href="{{ route('admin.product.unpublish', $product->id) }}">
+																	<i class="fa fa-toggle-on"></i> UnPublish
+																</a>
+															@endif
+														</li>
+														<li>
+															@if ($product->status_2 == 0)
+																@if ($product->cost_price == 0)
+																	<a onclick="aleartCostPrice()">
+																		<i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
+																	</a>
+																@else
+																	<a href="{{ route('admin.product.publish.eurasia', $product->id) }}">
+																		<i class="fa fa-toggle-off"></i> Publish<small>(Eurasia)</small>
+																	</a>
+																@endif
+															@else
+																<a  href="{{ route('admin.product.unpublish.eurasia', $product->id) }}">
+																	<i class="fa fa-toggle-on"></i> UnPublish<small>(Eurasia)</small>
+																</a>
+															@endif
+														</li>
+														<li>
+															<a class="" href="#"
+																onclick="var result = confirm('Are you sure you want to delete this record?'); if(result){ event.preventDefault(); document.getElementById('delete-form-{{ $product->id }}').submit();}">
+																<i class="fa fa-trash-o"></i> Delete Product
+															</a>
+															<form method="POST" id="delete-form-{{ $product->id }}"
+																action="{{ route('admin.products.destroy', [$product->id]) }}">
+																{{ csrf_field() }}
+																<input type="hidden" name="_method" value="DELETE">
+															</form>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</td>
+									</tr>
+								@endforeach
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
 <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
