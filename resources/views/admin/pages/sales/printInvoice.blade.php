@@ -379,7 +379,7 @@
 			@else
 				<link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" type="text/css" />
 				<link href="{{ asset('admin') }}/styles/helpers/bootstrap.min.css" rel="stylesheet" type="text/css" />
-				<div class="modal-body" style="width:950px;">
+				<div class="modal-body" style="width:874px;">
 					 <div class="text-center" style="margin-bottom:20px;">
 						@if ($data->warehouse)
 								<img src="{{ @App::make('url')->to('/') . $data->warehouse->photo }}"
@@ -421,6 +421,24 @@
 									<br>
 									Due Date: {{ $data->due_date }}
 								</p>
+							</div>
+							<div class="col-xs-7">
+								@php
+									$generator = new Picqer\Barcode\BarcodeGeneratorHTML();
+								@endphp
+								<div class="row" style="display: flex; align-items: center;">
+									<div class="col-xs-5">
+										{{ $generator->getBarcode(
+											'ORD-' . date('Ymd', strtotime($data->created_at)) . '-' . $extrastr . $data->id,
+											$generator::TYPE_CODE_128,
+											1,
+											50,
+										) }}
+									</div>
+									<div class="col-xs-5">
+										{{ QrCode::size(100)->generate(route('admin.sales.view', $data->id)) }}
+									</div>
+								</div>
 							</div>
 							
 							<div class="clearfix"></div>
