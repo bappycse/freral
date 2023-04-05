@@ -965,7 +965,12 @@ class SaleController extends Controller
     public function printInvoice($id)
     {
         $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
-        return view('admin.pages.sales.printInvoice', compact('data'));
+		$sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('order_id', $request->id)->get();
+        return view('admin.pages.sales.printInvoice', compact('data,sales_return'));
     }
 
     public function salesSearch(Request $request, $id)
