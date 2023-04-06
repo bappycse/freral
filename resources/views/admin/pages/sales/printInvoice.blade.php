@@ -581,13 +581,13 @@
 							<tfoot>
 								@if ($sales_return->isNotEmpty())
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
+										<td colspan="5" style="text-align:right; padding-right:10px;">Total Return (BDT)
 										</td>
 										<td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
 									</tr>
 								@endif
 								<tr>
-									<td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
+									<td colspan="5" style="text-align:right; padding-right:10px;">Unit Total (BDT)
 									</td>
 									<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
 								</tr>
@@ -596,7 +596,7 @@
 								@endphp
 								@if ($order_discount > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
+										<td colspan="5" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
 										<td style="text-align:right; padding-right:10px;">
 											@php
 												$total_discount = $grand_total - $sale_grand_total;
@@ -611,7 +611,7 @@
 								@endphp
 								@if ($tax > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+										<td colspan="5" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
 										<td style="text-align:right; padding-right:10px;">
 											{{ $tax }}
 										</td>
@@ -622,7 +622,7 @@
 								@endphp
 								@if ($shipping > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+										<td colspan="5" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
 										<td style="text-align:right; padding-right:10px;">
 
 											{{ number_format($shipping, 2) }}
@@ -630,7 +630,7 @@
 									</tr>
 								@endif
 								<tr>
-									<td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
+									<td colspan="5" style="text-align:right; font-weight:bold;">Total Amount (BDT)
 									</td>
 									<td style="text-align:right; padding-right:10px; font-weight:bold;">
 										@php
@@ -643,7 +643,7 @@
 
 								@if ($data->paid > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+										<td colspan="5" style="text-align:right; font-weight:bold;">Paid (BDT)
 										</td>
 										<td style="text-align:right; font-weight:bold;">
 
@@ -654,14 +654,14 @@
 
 								@if ($data->due > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+										<td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
 										</td>
 										<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
 									</tr>
 								@endif
 								@if ($save_amout > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; font-weight:bold;color:red"> You saved  (BDT)
+										<td colspan="5" style="text-align:right; font-weight:bold;color:red"> You saved  (BDT)
 										</td>
 										<td style="text-align:right; font-weight:bold;color:red">{{ $save_amout }} with this order!;</td>
 									</tr>
