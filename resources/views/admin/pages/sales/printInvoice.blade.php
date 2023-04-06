@@ -661,9 +661,9 @@
 								@endif
 								@if ($save_amout > 0)
 									<tr>
-										<td colspan="5" style="text-align:right; font-weight:bold;color:red"> You saved  (BDT)
+										<td colspan="3" style="text-align:right; font-weight:bold;color:red"> You saved  (BDT)
 										</td>
-										<td style="text-align:right; font-weight:bold;color:red">{{ $save_amout }} with this order!;</td>
+										<td colspan="3" style="text-align:right; font-weight:bold;color:red">{{ $save_amout }} with this order!</td>
 									</tr>
 								@endif
 
