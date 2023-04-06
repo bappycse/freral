@@ -392,6 +392,15 @@
 						<div class="row bold">
 							<div class="col-xs-6">
 								<p class="bold">
+									<b>Order ID:
+										@php
+											$extrastr = $data->id;
+											if (strlen($data->id) < 6) {
+												$extrastr = substr('000000', 0, floor(6 - strlen($data->id)));
+											}
+										@endphp
+										{{ 'ORD-' . date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
+									</b>
 									Date: {{ $data->order_date }}<br>
 									Reference: {{ $data->reference_no }}<br>
 									Sale Status:
@@ -564,6 +573,90 @@
 								@endforeach
 
 							</tbody>
+							<tfoot>
+								@if ($sales_return->isNotEmpty())
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;">Total Return (BDT)
+										</td>
+										<td style="text-align:right; padding-right:10px;">{{ number_format($return_total, 2) }}</td>
+									</tr>
+								@endif
+								<tr>
+									<td colspan="4" style="text-align:right; padding-right:10px;">Unit Total (BDT)
+									</td>
+									<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
+								</tr>
+								@php
+									$order_discount = $data->order_discount ? $data->order_discount : 0;
+								@endphp
+								@if ($order_discount > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;;">Order Discount (BDT)</td>
+										<td style="text-align:right; padding-right:10px;">
+											@php
+												$total_discount = $grand_total - $sale_grand_total;
+											@endphp
+											{{ number_format($order_discount, 2) }}
+
+										</td>
+									</tr>
+								@endif
+								@php
+									$tax = $data->taxes_value ? $data->taxes_value : 0;
+								@endphp
+								@if ($tax > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;">Order Tax (BDT)</td>
+										<td style="text-align:right; padding-right:10px;">
+											{{ $tax }}
+										</td>
+									</tr>
+								@endif
+								@php
+									$shipping = $data->shipping_charge;
+								@endphp
+								@if ($shipping > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;;">Shipping (BDT)</td>
+										<td style="text-align:right; padding-right:10px;">
+
+											{{ number_format($shipping, 2) }}
+										</td>
+									</tr>
+								@endif
+								<tr>
+									<td colspan="4" style="text-align:right; font-weight:bold;">Total Amount (BDT)
+									</td>
+									<td style="text-align:right; padding-right:10px; font-weight:bold;">
+										@php
+											$total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0);
+										@endphp
+										{{ number_format($total, 2) }}
+
+									</td>
+								</tr>
+
+								@if ($data->paid > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; font-weight:bold;">Paid (BDT)
+										</td>
+										<td style="text-align:right; font-weight:bold;">
+
+											{{ number_format($data->paid, 2) }}
+										</td>
+									</tr>
+								@endif
+
+								@if ($data->due > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+										</td>
+										<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
+									</tr>
+								@endif
+
+
+							</tfoot>
 							
 						</table>
 						
