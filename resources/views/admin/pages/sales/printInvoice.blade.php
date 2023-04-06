@@ -483,6 +483,7 @@
 									<th>No.</th>
 									<th>Description</th>
 									<th>Quantity</th>
+									<th>Unit Price</th>
 									<th>Sale Price</th>
 									<th>Subtotal</th>
 								</tr>
@@ -513,6 +514,7 @@
 											</td>
 											<td style="text-align:center">
 												{{ $item->quantity }}</td>
+											<td style="text-align:center">{{ $item->unit_price }}</td>
 											<td style="text-align:center">{{ $item->price }}</td>
 											<td style="text-align:right">
 												@php
@@ -525,6 +527,9 @@
 												{{ number_format($sub_total, 2) }}
 											</td>
 										</tr>
+										@php
+											$save_amout = $item->unit_price * $item->quantity - $item->total_amount;
+										@endphp
 									@endif
 								@empty
 									<tr>
@@ -571,7 +576,7 @@
 										@php $return_total += $item->total_amount;  @endphp
 									@endforeach
 								@endforeach
-
+								
 							</tbody>
 							<tfoot>
 								@if ($sales_return->isNotEmpty())
@@ -652,6 +657,13 @@
 										<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
 										</td>
 										<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
+									</tr>
+								@endif
+								@if ($save_amout > 0)
+									<tr>
+										<td colspan="4" style="text-align:right; font-weight:bold;color:red"> You saved  (BDT)
+										</td>
+										<td style="text-align:right; font-weight:bold;color:red">{{ $save_amout }} with this order!;</td>
 									</tr>
 								@endif
 
