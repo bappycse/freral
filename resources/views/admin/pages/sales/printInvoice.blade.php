@@ -400,7 +400,7 @@
 											}
 										@endphp
 										{{ 'ORD-' . date('Ymd', strtotime($data->order_date)) . '-' . $extrastr . $data->id }}
-									</b>
+									</b><br>
 									Date: {{ $data->order_date }}<br>
 									Reference: {{ $data->reference_no }}<br>
 									Sale Status:
@@ -439,7 +439,7 @@
 						</div>
 						<div class="clearfix"></div>
 					</div>
-					<div class="row" style="margin-bottom:15px;">
+					<div class="row" style="margin-bottom:15px;padding-left:10px;padding-right:10px;">
 						<div class="col-xs-6">
 							<b>Shipping Address:</b><br>
 							{{ ucfirst($data->name) }} <br />
