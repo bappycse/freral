@@ -87,11 +87,11 @@
                             <thead>
                                 <tr>
                                     <th>Sl</th>
-                                    <th>Image</th>
+                                    <!--th>Image</th-->
                                     <th>Sku</th>
                                     <th>Name</th>
                                     <th>Brand</th>
-									<th>Category</th>
+									<!--th>Category</th-->
                                     <th>Cost</th>
                                     <!--th style="min-width:150px;">Quantity</th>
                                     <th>Total Qty</th-->
@@ -107,17 +107,7 @@
                                         <td class="">
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="">
-                                            <div class="text-center">
-                                                @if ($product->productImages->isNotEmpty())
-                                                    <a href="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
-                                                        data-toggle="lightbox">
-                                                        <img src="{{ @App::make('url')->to('/') . $product->productImages[0]->image_thumb2 }}"
-                                                            alt="" style="width:30px; height:30px;">
-                                                    </a>
-                                                @endif
-                                            </div>
-                                        </td>
+                                        
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
                                             data-target="#modalDetails"> {{ $product->sku }} </td>
                                         <td class="" onClick="productDetails({{ $product->id }})" data-toggle="modal"
@@ -125,17 +115,7 @@
                                         <td class="" onClick="productDetails({{ $product->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $product->brand ? $product->brand->brand_name : '' }}</td>
-                                        <td class="" onClick="productDetails({{ $product->id }})"
-                                            data-toggle="modal" data-target="#modalDetails">
-                                            @forelse ($product->categories as $item)
-                                                @if ($loop->index == 2)
-													@break
-												@endif
-												<span class="label label-info">{{ $item->parent->name }}</span><br>
-											@empty
-											@endforelse
-
-										</td>
+                                        
 										<td class="" onClick="productDetails({{ $product->id }})"
 											data-toggle="modal" data-target="#modalDetails">{{ $product->cost_price }}</td>
 
