@@ -794,6 +794,8 @@
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true,
+                paging: false,
+                order: [[2, 'desc']],
                 select: true
             });
 
