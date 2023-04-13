@@ -260,7 +260,7 @@
                             <table id="example" class="table table-bordered table-hover table-striped reports-table">
                                 <thead>
                                     <tr>
-                                        <th></th>
+                                        <th>Sl</th>
                                         <th>SKU</th>
                                         <th>
                                             Name
