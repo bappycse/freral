@@ -430,12 +430,12 @@ class CustomerController extends Controller
         ];
 
         $created_customer = Customer::create($customerData);
-		return $created_customer->id;
+		$customer_id=$created_customer->id;
         $created_customer->customer_address()->create($customer_details);
 		
         $customers = Customer::orderBy('id', 'DESC')->get();
 
-        $view = view('admin.pages.people.customer.updatelist', compact('customers'))->render();
+        $view = view('admin.pages.people.customer.updatelist', compact('customers','customer_id'))->render();
         return response()->json(['html' => $view]);
     }
     public function editStoreFromPos(request $request)
