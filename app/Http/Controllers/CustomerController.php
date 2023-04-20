@@ -430,7 +430,7 @@ class CustomerController extends Controller
         ];
 
         $created_customer = Customer::create($customerData);
-		return $created_customer;
+		return $created_customer->id;
         $created_customer->customer_address()->create($customer_details);
 		
         $customers = Customer::orderBy('id', 'DESC')->get();
