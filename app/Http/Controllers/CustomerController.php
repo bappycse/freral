@@ -430,7 +430,9 @@ class CustomerController extends Controller
         ];
 
         $created_customer = Customer::create($customerData);
+		return $created_customer;
         $created_customer->customer_address()->create($customer_details);
+		
         $customers = Customer::orderBy('id', 'DESC')->get();
 
         $view = view('admin.pages.people.customer.updatelist', compact('customers'))->render();
