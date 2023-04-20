@@ -87,22 +87,12 @@ class SuspendPosController extends Controller
     }
     public function show()
     {
-		$user_info=Auth::user();
-		$warehouse_id=Auth::user()->warehouse_id;
-		return $user_info;
-		if($warehouse_id!=''){
+		
 			$result = Suspense::with('customer', 'suspense_items')
-			->where('warehouse_id', Auth::user()->warehouse_id)
+			->where('created_by', $user_info=Auth::user()->id)
 			->latest()
 			->get();
-		}else{
-			$result = Suspense::with('customer', 'suspense_items')
-			->where('warehouse_id', Auth::user()->warehouse_id)
-			->latest()
-			->get();
-		}
-        
-
+		
         $view = view('admin.pages.pos.suspendShow', compact('result'))->render();
         return response()->json(['html' => $view]);
     }
