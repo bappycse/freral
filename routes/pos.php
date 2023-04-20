@@ -29,7 +29,7 @@ Route::group(['prefix' => 'admin/pos', 'as' => 'admin.pos.', 'middleware' => ['a
         ->name('suspend_edit');
 	
 	Route::get('/suspend-listed/{id}', [SuspendPosController::class, 'suspend_item_listed'])
-        ->name('suspend_edit');
+        ->name('suspend_item_list');
 
     Route::get('/pos/search-product-details', [PosController::class, 'search_product_details'])
         ->name('search_product_details');
