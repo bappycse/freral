@@ -82,7 +82,7 @@
                                         <div style="clear:both;"></div>
                                     </div>
                                     <div class="no-print">
-                                        <div class="form-group">
+                                        <div class="form-group" id="show_web_option">
                                             <select name="warehouse_id" onchange="show_online_option();" id="warehouse_id" required="required"
                                                 class="form-control pos-input-tip">
                                                 @php
@@ -120,7 +120,12 @@
                                             </select>
                                         </div>
 										<div class="form-group" id="show_web_option">
-                                            
+                                            <select name="web_id" id="web_id" required="required"
+                                                class="form-control pos-input-tip">
+                                                    <option value="">Select Warehouse</option>
+                                                    <option value="1">Savers Hall</option>
+                                                    <option value="2">Eurasia Supplies</option>
+                                            </select>
                                         </div>
                                         <div class="form-group" id="ui">
                                             <div class="input-group">
@@ -1339,21 +1344,6 @@
 
 @push('scripts')
     <script>
-	
-		function show_online_option(){
-			var warehouse_id=$('#warehouse_id').val();
-			var web_html='<select name="web_id" id="web_id" required="required" class="form-control pos-input-tip">'+
-								'<option value="">Select Warehouse</option>'+
-								'<option value="1">Savers Hall</option>'+
-								'<option value="2">Eurasia Supplies</option>'+
-						'</select>';
-			if(warehouse_id==1){
-				$('#show_web_option').html(web_html);
-			}else{
-				$('#show_web_option').html('');
-			}
-		} 
-		
         $("#customer_id").select2();
 
         function productByChange(id, type) {
@@ -2398,6 +2388,19 @@
             });
         }
 		
-		
+		function show_online_option(){
+			var warehouse_id=$('#warehouse_id').val();
+			var we_option_html=`<select name="web_id" id="web_id" required="required"
+                                                class="form-control pos-input-tip">
+                                                    <option value="">Select Warehouse</option>
+                                                    <option value="1">Savers Hall</option>
+                                                    <option value="2">Eurasia Supplies</option>
+                                            </select>`;
+			if(warehouse_id==1){
+				$('#show_web_option').html(we_option_html);
+			}else{
+				$('#show_web_option').html('');
+			}
+		}
     </script>
 @endpush
