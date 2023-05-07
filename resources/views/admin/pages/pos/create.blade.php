@@ -82,7 +82,7 @@
                                         <div style="clear:both;"></div>
                                     </div>
                                     <div class="no-print">
-                                        <div class="form-group" id="show_web_option">
+                                        <div class="form-group">
                                             <select name="warehouse_id" onchange="show_online_option();" id="warehouse_id" required="required"
                                                 class="form-control pos-input-tip">
                                                 @php
