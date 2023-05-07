@@ -1350,7 +1350,7 @@
 			if(warehouse_id==1){
 				$('#show_web_option').html(web_html);
 			}else{
-				$('#web_option').html('');
+				$('#show_web_option').html('');
 			}
 		} 
 		
