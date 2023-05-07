@@ -126,6 +126,7 @@ class PosController extends Controller
                 'customer_id' => $request->customer_id,
                 'biller_id' => Auth::user()->id,
                 'warehouse_id' => $request->warehouse_id,
+                'web_id' => $request->web_id,
 
                 'division_id' => $customer_details ? $customer_details->division_id : NUll,
                 'district_id' => $customer_details ? $customer_details->district_id : NUll,

@@ -83,7 +83,7 @@
                                     </div>
                                     <div class="no-print">
                                         <div class="form-group">
-                                            <select name="warehouse_id" id="warehouse_id" required="required"
+                                            <select name="warehouse_id" onchange="show_online_option();" id="warehouse_id" required="required"
                                                 class="form-control pos-input-tip">
                                                 @php
                                                     if (Auth::user()->warehouse_id) {
@@ -119,6 +119,9 @@
                                                 @endif
                                             </select>
                                         </div>
+										<div class="form-group" id="show_web_option">
+                                            
+                                        </div>
                                         <div class="form-group" id="ui">
                                             <div class="input-group">
                                                 <input type="text" name="add_item" id="add_item" onclick="set_null();"
@@ -134,6 +137,7 @@
                                             <div style="clear:both;"></div>
                                         </div>
                                     </div>
+									
                                     <span id="response_message"></span>
                                 </div>
                                 <div id="print">
@@ -2378,5 +2382,19 @@
                 }
             });
         }
+		
+		function show_online_option(){
+			var warehouse_id=$('#warehouse_id').val();
+			var web_html='<select name="web_id" id="web_id" required="required" class="form-control pos-input-tip">
+								<option value="">Select Warehouse</option>
+								<option value="1">Savers Hall</option>
+								<option value="2">Eurasia Supplies</option>
+						</select>';
+			if(warehouse_id==1){
+				$('#web_option').html(web_html);
+			}else{
+				$('#web_option').html('');
+			}
+		}
     </script>
 @endpush
