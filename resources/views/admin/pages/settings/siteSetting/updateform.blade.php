@@ -22,7 +22,7 @@
 
         @if ($siteSettings->icon)
         <label for="icon">Icon</label>
-        <input type="file" id="icon" name="icon" value="{{ $siteSettings->icon }}" class="form-control" required>
+        <input type="file" id="icon" name="icon" value="{{ $siteSettings->icon }}" class="form-control" >
         <div class="mt-2">
             <img src="{{ asset('storage/images/setting') }}/{{ $siteSettings->icon }}" width="100"
                 class="img-fluid img-thumbnail">
