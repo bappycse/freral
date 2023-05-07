@@ -142,7 +142,7 @@ class SiteSettingDetailsController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
 		    $siteSettings = SiteSetting::findOrFail($id);
-            $view = view('admin.pages.settings.sitesetting.updatesite', compact('siteSettings'))->render();
+            $view = view('admin.pages.settings.siteSetting.updatesite', compact('siteSettings'))->render();
             return response()->json(['html' => $view]);
         }
     }
