@@ -173,7 +173,7 @@
                         <div class="md-form mb-4">
                             <label data-error="wrong" data-success="right" for="cupon_number">Coupon Number</label>
                             <input type="text" name="cupon_number" id="cupon_number"
-                                value="{{ strtoupper(Str::random(10)) }}" class="form-control validate" readonly
+                                value="{{ strtoupper(Str::random(10)) }}" class="form-control validate"
                                 required>
                         </div>
                         <div class="md-form mb-4">
