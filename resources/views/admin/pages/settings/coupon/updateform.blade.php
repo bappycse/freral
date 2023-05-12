@@ -16,8 +16,8 @@
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="cupon_number">Coupon Number</label>
-            <input type="text" name="cupon_number" id="cupon_number" value="{{ strtoupper(Str::random(10)) }}"
-                class="form-control validate" readonly required>
+            <input type="text" name="cupon_number" id="cupon_number" value="{{ $coupon->coupon_code }}"
+                class="form-control validate" required>
         </div>
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="start_date">Start Date</label>
@@ -46,7 +46,7 @@
 				@if($coupon->coupon_type=='freeshipping')
 					<option value="freeshipping" selected>freeshipping</option>
 				@else
-					<option value="freeshipping">freeshipping</option>
+					<option value="freeshipping">Free Shipping</option>
 				@endif
                 
             </select>
