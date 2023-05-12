@@ -44,7 +44,7 @@
 				@endif
 				
 				@if($coupon->coupon_type=='freeshipping')
-					<option value="freeshipping" selected>freeshipping</option>
+					<option value="freeshipping" selected>Free Shipping</option>
 				@else
 					<option value="freeshipping">Free Shipping</option>
 				@endif
