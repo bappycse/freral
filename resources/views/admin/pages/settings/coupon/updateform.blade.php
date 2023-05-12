@@ -32,8 +32,23 @@
         <div class="md-form mb-4">
             <label data-error="wrong" data-success="right" for="coupon_type">Coupon Type</label>
             <select name="coupon_type" id="" class="form-control validate">
-                <option value="flate">Flate</option>
-                <option value="percentage">Percentage</option>
+				@if($coupon->coupon_type=='flate')
+					<option value="flate" selected>Flate</option>
+				@else
+					<option value="flate">Flate</option>
+				@endif
+				@if($coupon->coupon_type=='percentage')
+					<option value="percentage" selected>Percentage</option>
+				@else
+					<option value="percentage">Percentage</option>
+				@endif
+				
+				@if($coupon->coupon_type=='freeshipping')
+					<option value="freeshipping" selected>freeshipping</option>
+				@else
+					<option value="freeshipping">freeshipping</option>
+				@endif
+                
             </select>
         </div>
         <div class="md-form mb-4">

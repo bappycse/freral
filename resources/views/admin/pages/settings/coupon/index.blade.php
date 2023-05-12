@@ -191,6 +191,7 @@
                             <select name="coupon_type" id="" class="form-control validate">
                                 <option value="flate">Flate</option>
                                 <option value="percentage">Percentage</option>
+                                <option value="freeshipping">Free Shipping</option>
                             </select>
                         </div>
                         <div class="md-form mb-4">

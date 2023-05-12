@@ -125,7 +125,7 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
     Route::get('/product-quantity-alerts-excel', [ProductReportController::class, 'getProductQuantityAlertsExcel'])
         ->name('report.product_quantity_alerts_excel');
 
-        // Adjustments Report
+    // Adjustments Report
         Route::get('/adjustment-report', [AdjustmentReportController::class, 'getAdjustmentReport'])
         ->name('report.adjustment_report');
         Route::get('/adjustment-report-excel', [AdjustmentReportController::class, 'getAdjustmentReportExcel'])

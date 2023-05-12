@@ -102,8 +102,8 @@ class ProductReportController extends Controller
     public function getProductQuantityAlerts(Request $request)
     {
         $warehouse = Warehouse::all();
-        $data = Product::with(['productImages', 'productPrices' => function ($query) {
-            $query->with('warehouse');
+        $data = Product::with(['productPrices' => function ($query) {
+            $query->where('quantity', '<', 5);
         }])->get();
 
         $request->session()->put('product_quantity_alert', $data);
@@ -114,7 +114,7 @@ class ProductReportController extends Controller
     {
         $warehouse = Warehouse::all();
         $result = ProductPrice::where('warehouse_id', $warehouse_id)
-            ->where('quantity', '>', 0)
+            ->where('quantity', '<', 5)
             ->pluck('product_id')->toArray();
 
         $data = Product::with(['productImages', 'productPrices' => function ($query) {
