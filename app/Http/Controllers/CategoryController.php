@@ -328,7 +328,7 @@ class CategoryController extends Controller
             'name' => $request->name,
             // 'special_category_image' => $fileName,
             // 'special' => 1,
-            'status' => $request->home_status,
+            'home_view' => $request->home_status,
         ];
         // return $catData;
         Category::where('id', $id)->update($catData);
@@ -340,7 +340,7 @@ class CategoryController extends Controller
         $this->validate($request, [
             'status' => 'required'
         ]);
-        Category::findOrFail($request->home_id)->update(array('status' => $request->status));
+        Category::findOrFail($request->home_id)->update(array('home_view' => $request->status));
         return redirect()->back()
             ->with('info', 'Home Category Status change successfully');
     }

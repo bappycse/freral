@@ -161,7 +161,7 @@
                     <p>Are you sure to deactivate the home Category?</p>
                     <div class="form-group">
                         <label class="checkbox" for="status">
-                            <input type="checkbox" name="status" value="0"  checked> Yes
+                            <input type="checkbox" name="status" value="0"  checked> No
                         </label>
                     </div>
                 </div>
