@@ -94,7 +94,6 @@
                     <label data-error="wrong" data-success="right" for="home_view_category">Home View({{$cat->home_view}})
                         Category</label>
                     <select id="home_view_category" name="home_view_category" class="form-control" required>
-						@if()
                         <option value="0" {{ $cat->home_view == 0 ? 'selected' : '' }}>No</option>
                         <option value="1" {{ $cat->home_view == 1 ? 'selected' : '' }}>Yes</option>
                     </select>
