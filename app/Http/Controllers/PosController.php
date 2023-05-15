@@ -36,7 +36,8 @@ class PosController extends Controller
             ->with(['order_items', 'user', 'customer'])
             ->where('pos', 1)
             ->get();
-        return view('admin.pages.pos.index', compact('pos_orders', 'warehouses'));
+		print_r($pos_orders);exit;
+        //return view('admin.pages.pos.index', compact('pos_orders', 'warehouses'));
     }
     public function getDataByWarehouse($warehouse_id)
     {

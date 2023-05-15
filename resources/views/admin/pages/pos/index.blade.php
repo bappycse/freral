@@ -96,11 +96,13 @@
                                             data-target="#modalDetails">{{ $item->reference_no }}</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
                                             data-target="#modalDetails">
-                                            {{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:
-											@if($item->web_id==1)
-												SaversHall
-											@elseif($item->web_id==1)
-												EursiaSupplies
+                                            
+											@if($item->web_id==1 && $item->warehouse_id==1)
+												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:SaversHall
+											@elseif($item->web_id==1 && $item->warehouse_id==1)
+												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}:EursiaSupplies
+											@else
+												{{ $item->warehouse ? ucfirst($item->warehouse->name) : '' }}
 											@endif
 											</td>
                                         <td onClick="posSaleDetails({{ $item->id }})" data-toggle="modal"
