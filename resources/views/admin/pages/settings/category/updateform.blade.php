@@ -86,12 +86,12 @@
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="parent_id">Top Menu</label>
                     <select id="top_menu" name="top_menu" class="form-control" required>
-                        <option value="0" selected>No</option>
-                        <option value="1">Yes</option>
+						<option value="0" {{ $cat->top_menu == 0 ? 'selected' : '' }}>No</option>
+                        <option value="1" {{ $cat->top_menu == 1 ? 'selected' : '' }}>Yes</option>
                     </select>
                 </div>
                 <div class="md-form mb-4">
-                    <label data-error="wrong" data-success="right" for="home_view_category">Home View({{$cat->home_view}})
+                    <label data-error="wrong" data-success="right" for="home_view_category">Home View
                         Category</label>
                     <select id="home_view_category" name="home_view_category" class="form-control" required>
                         <option value="0" {{ $cat->home_view == 0 ? 'selected' : '' }}>No</option>
