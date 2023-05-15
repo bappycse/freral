@@ -76,10 +76,22 @@
             </div>
             <div id="receipt-data">
                 <div class="text-center">
+				@if($result->web_id==1 && $result->warehouse_id==1)
                     <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
+                        alt="{{ $result->warehouse->name }}">
+                    <h3 style="text-transform:uppercase;">SaversHall</h3>
+                    <p>{{ $result->warehouse->address }} <br>Tel: {{ $result->warehouse->phone }}<br></p>
+				@elseif($result->web_id==2 && $result->warehouse_id==1)
+					<img src="{{ @App::make('url')->to('/') . '/storage/images//warehouse/euraisa-logo.png' }}" style="width:200px;"
+															alt="Eurasia Supplies">
+                    <h3 style="text-transform:uppercase;">Eurasia Supplies</h3>
+                    <p>{{ $result->warehouse->address }} <br>Tel: {{ $result->warehouse->phone }}<br></p>
+				@else
+					<img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
                         alt="{{ $result->warehouse->name }}">
                     <h3 style="text-transform:uppercase;">{{ ucfirst($result->warehouse->name) }}</h3>
                     <p>{{ $result->warehouse->address }} <br>Tel: {{ $result->warehouse->phone }}<br></p>
+				@endif
                 </div>
                 <p>Date: {{ $result->order_date }}<br>Sale No/Ref: {{ $result->reference_no }}<br>Sales
                     Associate:
