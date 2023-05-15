@@ -33,7 +33,6 @@ class PosController extends Controller
     {
         $warehouses = Warehouse::all();
         $pos_orders =  ProductOrder::orderBy('id', 'DESC')
-            ->with(['order_items', 'user', 'customer'])
             ->where('pos', 1)
             ->get();
 		echo "<pre>";print_r($pos_orders);echo "</pre>";exit;
