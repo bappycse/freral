@@ -35,8 +35,8 @@ class PosController extends Controller
         $pos_orders =  ProductOrder::orderBy('id', 'DESC')
             ->where('pos', 1)
             ->get();
-		echo "<pre>";print_r($pos_orders);echo "</pre>";exit;
-        //return view('admin.pages.pos.index', compact('pos_orders', 'warehouses'));
+		//echo "<pre>";print_r($pos_orders);echo "</pre>";exit;
+        return view('admin.pages.pos.index', compact('pos_orders', 'warehouses'));
     }
     public function getDataByWarehouse($warehouse_id)
     {
