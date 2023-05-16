@@ -1366,7 +1366,7 @@ System Settings
                                        <div class="form-group">
                                           <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Inside Dhaka)</small></i> </label>
                                           <div class="controls"> 
-                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping_inside}}" class="form-control tip" id="free_shipping">
+                                             <input type="text" name="free_shipping_inside" value="{{$system_settings->free_shipping_inside}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>
                                     </div>
@@ -1374,7 +1374,7 @@ System Settings
                                        <div class="form-group">
                                           <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Outside Dhaka)</small></i></label>
                                           <div class="controls"> 
-                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping_outside}}" class="form-control tip" id="free_shipping">
+                                             <input type="text" name="free_shipping_outside" value="{{$system_settings->free_shipping_outside}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>
                                     </div>
