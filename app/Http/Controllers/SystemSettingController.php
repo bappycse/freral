@@ -20,7 +20,7 @@ class SystemSettingController extends Controller
         $system_settings = [
 
             'site_name' => $request->site_name,
-            'email' => $request->site_name,
+            'email' => $request->email,
             'shipping_inside' => $request->shipping_inside,
             'shipping_outside' => $request->shipping_outside,
             'free_shipping_inside' => $request->free_shipping_inside,  
