@@ -19,7 +19,7 @@ class PromoadsController extends Controller
     }
     public function index()
     {
-        $promoads = PromoAd::orderBy('position_in_row','ASC')->get();
+        $promoads = PromoAd::where('web_id',1)->orderBy('position_in_row','ASC')->get();
         // return $promoads;
         return view('admin.pages.settings.promoads.index',compact('promoads'));
     }
