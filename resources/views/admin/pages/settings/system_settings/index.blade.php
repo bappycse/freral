@@ -45,7 +45,7 @@ System Settings
                             <div class="col-md-4">
                                <div class="form-group">
                                   <label for="site_name">Site Name *</label>    
-                                   <input type="text" name="site_name" value="Azan Wholesale" class="form-control tip" id="site_name" required="required" data-original-title="" title="" data-bv-field="site_name">
+                                   <input type="text" name="site_name" value="{{$system_settings->site_name}}" class="form-control tip" id="site_name" required="required" data-original-title="" title="" data-bv-field="site_name">
                                   <small class="help-block" data-bv-validator="notEmpty" data-bv-for="site_name" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
                                </div>
                             </div>
@@ -125,7 +125,7 @@ System Settings
                             <div class="col-md-4">
                                <div class="form-group">
                                   <label class="control-label" for="email">Default Email *</label>
-                                  <input type="text" name="email" value="ms.azanenterprise@gmail.com" class="form-control tip" required="required" id="email" data-original-title="" title="" data-bv-field="email">
+                                  <input type="text" name="email" value="{{$system_settings->email}}" class="form-control tip" required="required" id="email" data-original-title="" title="" data-bv-field="email">
                                   <small class="help-block" data-bv-validator="notEmpty" data-bv-for="email" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
                                </div>
                             </div>
@@ -312,7 +312,7 @@ System Settings
                                   <small class="help-block" data-bv-validator="notEmpty" data-bv-for="timezone" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
                                </div>
                             </div>
-                            <!--<div class="col-md-4">
+                            <div class="col-md-4">
                                <div class="form-group">
                                    <label for="reg_ver">Registration Verification</label>
                                    <div class="controls">  <select name="reg_ver" class="tip form-control" required="required" id="reg_ver" style="width:100%;">
@@ -341,7 +341,7 @@ System Settings
                                </select>
                                    </div>
                                </div>
-                               </div>-->
+                           </div>
                             <div class="col-md-4">
                                <div class="form-group">
                                   <label class="control-label" for="restrict_calendar">Calender *</label>
@@ -480,7 +480,7 @@ System Settings
                                </div>
                             </div>
                          </fieldset>
-                         <fieldset class="scheduler-border">
+                         <!--fieldset class="scheduler-border">
                             <legend class="scheduler-border">Products</legend>
                             <div class="col-md-4">
                                <div class="form-group">
@@ -1298,7 +1298,7 @@ System Settings
                                   </div>
                                </div>
                             </div>
-                         </fieldset>
+                         </fieldset-->
                          <fieldset class="scheduler-border">
                             <legend class="scheduler-border">Award Points</legend>
                             <div class="col-md-12">
@@ -1344,7 +1344,7 @@ System Settings
                            <div class="col-md-12">
                               <div class="form-group">
                                  <div class="row">
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_inside">Shipping Inside Dhaka Amount </label>
                                           <div class="controls"> 
@@ -1353,7 +1353,7 @@ System Settings
                                        </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_outside">Shipping Outside Dhaka Amount </label>
                                           <div class="controls"> 
@@ -1362,11 +1362,19 @@ System Settings
                                        </div>
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                        <div class="form-group">
-                                          <label class="control-label" for="free_shipping">Free Shipping Amount </label>
+                                          <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Inside Dhaka)</small></i> </label>
                                           <div class="controls"> 
-                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping}}" class="form-control tip" id="free_shipping">
+                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping_inside}}" class="form-control tip" id="free_shipping">
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                       <div class="form-group">
+                                          <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Outside Dhaka)</small></i></label>
+                                          <div class="controls"> 
+                                             <input type="text" name="free_shipping" value="{{$system_settings->free_shipping_outside}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>
                                     </div>

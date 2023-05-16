@@ -9,7 +9,7 @@ class SystemSettingController extends Controller
 {
     public function index()
     {
-        $system_settings = SystemSetting::first();
+        $system_settings = SystemSetting::where('id',1)->first();
         return view('admin.pages.settings.system_settings.index', compact('system_settings'));
     }
 
@@ -19,9 +19,12 @@ class SystemSettingController extends Controller
 
         $system_settings = [
 
+            'site_name' => $request->site_name,
+            'email' => $request->site_name,
             'shipping_inside' => $request->shipping_inside,
             'shipping_outside' => $request->shipping_outside,
-            'free_shipping' => $request->free_shipping,  
+            'free_shipping_inside' => $request->free_shipping_inside,  
+            'free_shipping_outside' => $request->free_shipping_outside,  
             'meta_title' => $request->meta_title,  
             'meta_keyword' => $request->meta_keyword,  
             'meta_description' => $request->meta_description,  
