@@ -192,8 +192,14 @@
                                 </tr>
                             @endforeach
                         </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5"></td>
+                                <td colspan="3">{{ $products->links() }}</td>
+                            </tr>
+                        </tfoot>
                     </table>
-                    {{ $products->links() }}
+
                 </div>
             </div>
         </div>
@@ -313,9 +319,9 @@
     }
 
     $(document).ready(function() {
-        var table = $('#example').DataTable({
-            responsive: true
-        });
+        // var table = $('#example').DataTable({
+        //     responsive: true
+        // });
 
 
     });
