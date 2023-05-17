@@ -196,7 +196,7 @@
                     </table>
                     <div class="row">
                         <div class="col-sm-6 col-md-8"></div>
-                        <div class="col-sm-6 col-md-4"> {{ $products->links() }}</div>
+                        <div class="text-right col-sm-6 col-md-4"> {{ $products->links() }}</div>
                     </div>
                 </div>
             </div>
