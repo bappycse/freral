@@ -56,7 +56,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        {{-- <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
 
                             <table class="table">
                                 <tr>
@@ -79,7 +79,7 @@
                                 </tr>
                             </table>
 
-                        </form> --}}
+                        </form>
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
@@ -192,14 +192,12 @@
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <td colspan="5"></td>
-                                <td colspan="3">{{ $products->links() }}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
 
+                    </table>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-8"></div>
+                        <div class="col-sm-6 col-md-4"> {{ $products->links() }}</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -292,20 +290,20 @@
             var keyword = ui.item.value;
             $('#keyword').val(keyword);
             $('#filter-form').submit();
-            // $.ajax({
-            //     type: "get",
-            //     url: '{{ URL::route('admin.products.index') }}',
-            //     data: {
-            //         keyword: keyword
-            //     },
-            //     success: function(response) {
-            //         $('#tbody').html(response.html);
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.products.index') }}',
+                data: {
+                    keyword: keyword
+                },
+                success: function(response) {
+                    $('#tbody').html(response.html);
 
-            //     },
-            //     dataType: 'json',
-            //     maxResults: 10,
-            //     delay: 100
-            // });
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
 
         }
     });
