@@ -41,7 +41,7 @@
                                     Pdf file </a>
                             </li>
                             <li class="divider"></li>
-                            
+
                         </ul>
                     </li>
                 </ul>
@@ -143,7 +143,7 @@
                                                 ->toArray();
                                             $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
                                             $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
-                                            
+
                                         @endphp
                                         <strong> {{ $data['min_price'] }} </strong> -
                                         <strong>{{ $data['max_price'] }}</strong>
@@ -152,7 +152,7 @@
                                     {{-- {{ Str::limit($brand->logo_description, 50) }} --}}
                                     <td class="">
                                         <div class="text-center">
-                                            <div class="btn-group text-left">
+                                            <div class="text-left btn-group">
                                                 <button type="button"
                                                     class="btn btn-default btn-xs btn-primary dropdown-toggle"
                                                     data-toggle="dropdown">Actions <span class="caret"></span></button>
@@ -193,7 +193,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    {{-- {{ $products->links() }}` --}}
+                    {{ $products->links() }}
                 </div>
             </div>
         </div>
