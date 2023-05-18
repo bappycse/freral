@@ -125,8 +125,12 @@
                                     <th>Sold By</th>
                                     <th>Sold To</th>
                                     <th>Order</th>
+                                    <th>Payment</th>
                                     <th>Quantity</th>
-                                    <th>Cost Price</th>
+                                    <th>Subtotal</th>
+                                    <th>Discount</th>
+                                    <th>Shipping Charge</th>
+                                    <th>Tax</th>
                                     <th>Total</th>
                                 </tr>
                             </thead>
@@ -182,7 +186,18 @@
                                                     class="label label-warning">{{ 'Partial-Delivered' }}</span>
                                             @endif
                                         </td>
-                                        
+                                        <td class="text-center" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            @if ($item->payment_status == 2)
+                                                <span
+                                                    class="label label-warning">{{ 'Partial' }}</span>
+                                            @elseif($item->payment_status == 0)
+                                                <span class="label label-danger">{{ 'Due' }}</span>
+                                            @elseif($item->payment_status == 1)
+                                                <span
+                                                    class="label label-success">{{ 'Paid' }}</span>
+                                            @endif
+                                        </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $item->total_qty }}
@@ -190,16 +205,33 @@
                                                 $quantity += $item->total_qty;
                                             @endphp
                                         </td>
-                                        
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->sub_total, 2) }}
                                             @php
-                                                $total_cost = 0;
+                                                $sub_total += $item->sub_total;
                                             @endphp
-											@forelse ($item->order_items as $sales_item)
-												$total_cost=$total_cost+($sales_item->sale_quantity*$sales_item->cost_price);
-											@endforelse
-											{{$total_cost}}
+                                        </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->order_discount }}
+                                            @php
+                                                $discounts += $item->order_discount;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->shipping_charge }}
+                                            @php
+                                                $shipping_charge += $item->shipping_charge;
+                                            @endphp
+                                        </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ $item->taxes_value }}
+                                            @php
+                                                $tax += $item->taxes_value;
+                                            @endphp
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
