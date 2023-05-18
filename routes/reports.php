@@ -73,7 +73,9 @@ Route::group(['prefix' => 'admin/report', 'as' => 'admin.', 'middleware' => ['au
         ->name('report.purchase_report_by_single_product.Excel');
     Route::get('/purchase-report-pdf-by-product', [PurchaseReportController::class, 'purchaseReportPdfByProduct'])
         ->name('report.purchase_report_by_single_product.Pdf');
-
+	//------Profit Report----------
+	Route::get('/sale_profit', [SalesReportController::class, 'saleProfit'])
+        ->name('report.sale_profit');
     // ---Sales--- Report Routes...
     Route::get('/sales-report', [SalesReportController::class, 'saleReport'])
         ->name('report.sale_report');

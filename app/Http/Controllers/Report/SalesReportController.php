@@ -24,7 +24,23 @@ class SalesReportController extends Controller
     {
         //
     }
-    public function saleReport(Request $request)
+    public function saleProfit(Request $request)
+    {
+        
+        $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+            ->withFilters(
+                $request->start_date,
+                $request->end_date,
+                $request->warehouse_id,
+                $request->order_status
+            )
+            ->get();
+		return $data;
+        //$request->session()->put('sale_data',  $data);
+        //return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
+    }
+	public function saleReport(Request $request)
     {
         
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
