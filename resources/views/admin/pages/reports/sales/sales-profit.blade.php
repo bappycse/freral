@@ -197,9 +197,9 @@
                                                 $sub_total += $item->sub_total;
                                             @endphp
 											
-											@if (isset($item->order_items))
-												{{$item->order_items}}
-											@endif
+											@foreach(($item->order_items as $salesitem)
+												
+											@endforeach
                                         </td>
                                         
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
