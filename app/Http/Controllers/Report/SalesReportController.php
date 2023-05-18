@@ -35,7 +35,7 @@ class SalesReportController extends Controller
                 $request->warehouse_id,
                 $request->order_status
             )
-            ->get();
+            ->get()>toArray();
 		//return $data;
         $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data'));
