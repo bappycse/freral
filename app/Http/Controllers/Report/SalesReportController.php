@@ -37,8 +37,8 @@ class SalesReportController extends Controller
             )
             ->get();
 		return $data;
-        //$request->session()->put('sale_data',  $data);
-        //return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
+        $request->session()->put('sale_data',  $data);
+        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data'));
     }
 	public function saleReport(Request $request)
     {
