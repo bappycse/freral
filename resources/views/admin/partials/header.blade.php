@@ -147,8 +147,7 @@
                 </li>
                 <li class="dropdown">
                     <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
-                        data-placement="bottom" data-html="true" href="admin/report/sale-profit" data-toggle="modal"
-                        data-target="#myModal">
+                     href="{{ route('admin.report.sale_profit') }}" >
                         <i class="fa fa-hourglass-2"></i>
                     </a>
                 </li>
