@@ -198,9 +198,7 @@
                                             @endphp
 											
 											@if (isset($item->order_items))
-												@foreach(($item->order_items as $salesitem)
-													{{$salesitem}}
-												@endforeach
+												{{$item->order_items}}
 											@endif
                                         </td>
                                         
