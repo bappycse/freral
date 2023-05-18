@@ -197,7 +197,7 @@
                                                 $sub_total += $item->sub_total;
                                             @endphp
 											@foreach(($item->order_items as $salesitem)
-												{{$salesitem->cost_price*$salesitem->quantity}}
+												{{$salesitem['cost_price']}}
 											@endforeach
                                         </td>
                                         
