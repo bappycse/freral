@@ -196,7 +196,7 @@
                                             @php
                                                 $sub_total += $item->sub_total;
                                             @endphp
-											
+											{{$item->order_items}}
                                         </td>
                                         
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
