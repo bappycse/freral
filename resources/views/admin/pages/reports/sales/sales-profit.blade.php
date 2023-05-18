@@ -196,9 +196,9 @@
                                             @php
                                                 $sub_total += $item->sub_total;
                                             @endphp
-											@forelse ($item->order_items as $salesitem)
+											@foreach(($item->order_items as $salesitem)
 												{{$salesitem->cost_price*$salesitem->quantity}}
-											@endforelse
+											@endforeach
                                         </td>
                                         
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
