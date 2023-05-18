@@ -147,7 +147,7 @@
                 </li>
                 <li class="dropdown">
                     <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
-                        data-placement="bottom" data-html="true" href="admin/reports/profit" data-toggle="modal"
+                        data-placement="bottom" data-html="true" href="admin/report/sale-profit" data-toggle="modal"
                         data-target="#myModal">
                         <i class="fa fa-hourglass-2"></i>
                     </a>
