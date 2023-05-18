@@ -147,7 +147,8 @@
                 </li>
                 <li class="dropdown">
                     <a class="btn bdarkGreen tip" id="today_profit" title="<span>Today's Profit</span>"
-                     href="{{ route('admin.report.sale_profit') }}" >
+                        data-placement="bottom" data-html="true" href="{{ route('admin.report.sale_profit') }}"
+                        data-target="">
                         <i class="fa fa-hourglass-2"></i>
                     </a>
                 </li>
