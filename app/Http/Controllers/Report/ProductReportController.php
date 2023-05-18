@@ -102,9 +102,16 @@ class ProductReportController extends Controller
     public function getProductQuantityAlerts(Request $request)
     {
         $warehouse = Warehouse::all();
-        $data = Product::with(['productPrices' => function ($query) {
-            $query->where('quantity', '<', 5);
-        }])->get();
+        $result = ProductPrice::where('quantity', '<', 5)
+            ->pluck('product_id')->toArray();
+
+        $data = Product::with(['productImages', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])
+            ->where('status', 1)
+            ->whereIn('id', $result)
+            ->orderBy('id', 'DESC')
+            ->get();
 
         $request->session()->put('product_quantity_alert', $data);
 
