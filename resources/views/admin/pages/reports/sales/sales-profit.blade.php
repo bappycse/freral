@@ -128,6 +128,7 @@
                                     <th>Quantity</th>
                                     <th>Total Cost</th>
                                     <th>Total Sale</th>
+                                    <th>Profit</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -138,6 +139,7 @@
                                     $shipping_charge = null;
                                     $tax = null;
                                     $grand_total = null;
+                                    $profit=null;
                                 @endphp
                                 @foreach ($data as $item)
                                     <tr>
@@ -210,13 +212,20 @@
                                                 $grand_total += $item->grand_total;
                                             @endphp
                                         </td>
+                                        <td class="text-right" onClick="saleDetails({{ $item->id }})"
+                                            data-toggle="modal" data-target="#modalDetails">
+                                            {{ number_format($item->grand_total, 2) }}
+                                            @php
+                                                $profit += $grand_total-$total_cost;
+                                            @endphp
+                                        </td>
                                     </tr>
 
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="8">TOTAL</th>
+                                    <th colspan="3">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
                                     <th class="text-right">{{ number_format($sub_total, 2) }}</th>
                                     <th class="text-right">{{ $discounts }}</th>
