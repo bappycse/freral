@@ -139,7 +139,8 @@
                                     $shipping_charge = null;
                                     $tax = null;
                                     $grand_total = null;
-                                    $profit=null;
+                                    $profit=0;
+                                    $total_profit=0;
                                 @endphp
                                 @foreach ($data as $item)
                                     <tr>
@@ -215,8 +216,8 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $profit = $grand_total-$total_cost;
-
+                                                $profit = $item->grand_total-$total_cost;
+                                                $total_profit=$total_profit+$profit;
                                             @endphp
                                             {{$profit}}
                                         </td>
@@ -226,13 +227,10 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="3">TOTAL</th>
+                                    <th colspan="8">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
-                                    <th class="text-right">{{ number_format($sub_total, 2) }}</th>
-                                    <th class="text-right">{{ $discounts }}</th>
-                                    <th class="text-right">{{ $shipping_charge }}</th>
-                                    <th class="text-right">{{ $tax }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
+                                    <th class="text-right">{{ number_format($total_profit, 2) }}</th>
                                 </tr>
                             </tfoot>
                         </table>
