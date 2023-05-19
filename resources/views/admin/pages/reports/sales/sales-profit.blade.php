@@ -204,7 +204,9 @@
                                                     $total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
                                                 @endphp
 											@endforeach
-											$total_sale_cost=$total_sale_cost+$total_cost;
+                                            @php
+											    $total_sale_cost=$total_sale_cost+$total_cost;
+                                            @endphp
 											{{ $total_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
