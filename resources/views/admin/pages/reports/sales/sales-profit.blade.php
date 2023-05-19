@@ -195,10 +195,9 @@
                                             {{ number_format($item->sub_total, 2) }}
                                             @php
                                                 $sub_total += $item->sub_total;
+												$sales_items[]=$item->order_items;
                                             @endphp
-											@forelse($item->order_items as $sitems)
-												{{$sitems->quantity}}
-											@endforelse
+											{{$sales_items}}
                                         </td>
                                         
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
