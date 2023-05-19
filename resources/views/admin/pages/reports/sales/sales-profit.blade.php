@@ -221,7 +221,7 @@
 											{{$item->order_items}}
 
                                             @foreach($item->order_items as $sitems)
-
+                                                {{ $sitems['cost_price'] }}
                                             @endforeach
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
