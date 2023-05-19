@@ -141,6 +141,7 @@
                                     $grand_total = null;
                                     $profit=0;
                                     $total_profit=0;
+                                    $total_sale_cost=0;
                                 @endphp
                                 @foreach ($data as $item)
                                     <tr>
@@ -196,15 +197,16 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $total_cost = 0;
+                                                $sale_cost = 0;
                                             @endphp
 											@foreach ($item->order_items as $sales_item)
 												@php
-                                                    $total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
+                                                    $sale_cost = $sale_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
+                                                    $total_sale_cost+=$sale_cost;
                                                 @endphp
 											@endforeach
 
-											{{ $total_cost }}
+											{{ $sale_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -227,8 +229,9 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="8">TOTAL</th>
+                                    <th colspan="7">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ $total_sale_cost }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
                                     <th class="text-right">{{ number_format($total_profit, 2) }}</th>
                                 </tr>
