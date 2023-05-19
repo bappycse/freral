@@ -202,7 +202,7 @@
 											@foreach ($item->order_items as $sales_item)
 												@php
                                                     $sale_cost = $sale_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
-                                                    $total_sale_cost+=$sale_cost;
+                                                    $total_sale_cost=$total_sale_cost+$sale_cost;
                                                 @endphp
 											@endforeach
 
