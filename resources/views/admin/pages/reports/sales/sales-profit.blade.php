@@ -241,10 +241,7 @@
                                             @endphp
                                         </td>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <th class="text-center" colspan="13">Data Not Found</th>
-                                    </tr>
+                                
                                 @endforeach
                             </tbody>
                             <tfoot>
