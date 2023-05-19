@@ -141,6 +141,7 @@
                                     $grand_total = null;
                                     $profit=0;
                                     $total_profit=0;
+									$total_sale_cost=0;
                                 @endphp
                                 @foreach ($data as $item)
                                     <tr>
@@ -203,7 +204,7 @@
                                                     $total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
                                                 @endphp
 											@endforeach
-
+											$total_sale_cost=$total_sale_cost+$total_cost;
 											{{ $total_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
@@ -229,6 +230,7 @@
                                 <tr>
                                     <th colspan="8">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
+                                    <th class="text-right">{{ $total_sale_cost }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
                                     <th class="text-right">{{ number_format($total_profit, 2) }}</th>
                                 </tr>
