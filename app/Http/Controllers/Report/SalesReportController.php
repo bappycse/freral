@@ -43,7 +43,9 @@ class SalesReportController extends Controller
     {
         
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
-        $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+        $data = ProductOrder::with('order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'warehouse', 'customer', 'user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
