@@ -196,9 +196,10 @@
                                                 $total_cost = 0;
                                             @endphp
 											@foreach ($item->order_items as $sales_item)
-												$total_cost=$total_cost+($sales_item['sale_quantity']*$sales_item['cost_price']);
+												$total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
 											@endforeach
-											{{$total_cost}}
+
+											{{ $total_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
