@@ -218,11 +218,11 @@
                                             @php
                                                 $discounts += $item->order_discount;
                                             @endphp
-											@foreach ($item->order_items as $details)
-												@if ($details->quantity > 0)
-													{{$sitems->cost_price}}
-												@endif
-											@endforeach
+											{{$item->order_items}}
+
+                                            @foreach($item->order_items as $sitems)
+
+                                            @endforeach
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -246,7 +246,7 @@
                                             @endphp
                                         </td>
                                     </tr>
-                                
+
                                 @endforeach
                             </tbody>
                             <tfoot>
