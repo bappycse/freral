@@ -139,7 +139,7 @@
                                     $tax = null;
                                     $grand_total = null;
                                 @endphp
-                                @forelse ($data as $item)
+                                @foreach ($data as $item)
                                     <tr>
                                         <td class="text-center" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">{{ $loop->iteration }}</td>
@@ -195,9 +195,10 @@
                                             {{ number_format($item->sub_total, 2) }}
                                             @php
                                                 $sub_total += $item->sub_total;
-												$sales_items[]=$item->order_items;
                                             @endphp
-											{{$sales_items}}
+											@foreach ($item->order_items as $sitems)
+												{{$sitems->cost_price}}
+											@endforeach
                                         </td>
                                         
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
@@ -212,7 +213,7 @@
                                     <tr>
                                         <th class="text-center" colspan="13">Data Not Found</th>
                                     </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
