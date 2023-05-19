@@ -26,7 +26,7 @@ class SalesReportController extends Controller
     }
     public function saleProfit(Request $request)
     {
-        
+
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
@@ -34,7 +34,7 @@ class SalesReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )
+            )->where('order_status',2)
             ->get();
 		//return $data;
         $request->session()->put('sale_data',  $data);
@@ -42,7 +42,7 @@ class SalesReportController extends Controller
     }
 	public function saleReport(Request $request)
     {
-        
+
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
