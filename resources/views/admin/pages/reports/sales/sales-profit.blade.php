@@ -196,16 +196,15 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
-                                                $sale_cost = 0;
+                                                $total_cost = 0;
                                             @endphp
 											@foreach ($item->order_items as $sales_item)
 												@php
-                                                    $sale_cost = $sale_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
-
+                                                    $total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item['cost_price']);
                                                 @endphp
 											@endforeach
 
-											{{ $sale_cost }}
+											{{ $total_cost }}
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -228,7 +227,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7">TOTAL</th>
+                                    <th colspan="8">TOTAL</th>
                                     <th class="text-right">{{ $quantity }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
                                     <th class="text-right">{{ number_format($total_profit, 2) }}</th>
