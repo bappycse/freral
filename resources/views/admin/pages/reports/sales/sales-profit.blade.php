@@ -214,10 +214,11 @@
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
-                                            {{ number_format($item->grand_total, 2) }}
                                             @php
-                                                $profit += $grand_total-$total_cost;
+                                                $profit = $grand_total-$total_cost;
+
                                             @endphp
+                                            {{$profit}}
                                         </td>
                                     </tr>
 
