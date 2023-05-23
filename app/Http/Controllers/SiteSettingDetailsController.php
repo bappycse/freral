@@ -18,7 +18,7 @@ class SiteSettingDetailsController extends Controller
     }
     public function index()
     {
-         $siteSettings = SiteSetting::orderBy('title','ASC')->get(); 
+         $siteSettings = SiteSetting::orderBy('title','ASC')->where('web_id',1)->get(); 
          return view('admin.pages.settings.siteSetting.index',compact('siteSettings'));
     }
 

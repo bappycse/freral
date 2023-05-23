@@ -560,7 +560,7 @@ class GroupProductController extends Controller
         return response()->json(['html' => $view]);
     }
     public function group_products_modal(Request $request, $id){
-        
+
         $data['product_details'] = Product::with([
             'productImages',
             'categories' => function ($q) {
