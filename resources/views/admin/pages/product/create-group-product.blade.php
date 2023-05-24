@@ -795,6 +795,7 @@
             var table = $('#example').DataTable({
                 responsive: true,
                 paging: false,
+				"bPaginate": false,
                 order: [[2, 'desc']],
             });
 
