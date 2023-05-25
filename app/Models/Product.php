@@ -26,7 +26,7 @@ class Product extends Model
     parent::boot();
 
     static::deleted(function ($product) {
-      $product->productImages()->delete();
+      $product->productImages()->where('web_id',1)->delete();
     });
     static::deleted(function ($product) {
       $product->productPrices()->delete();
@@ -44,11 +44,11 @@ class Product extends Model
 
   public function productImages(): HasMany
   {
-    return $this->hasMany(ProductImage::class);
+    return $this->hasMany(ProductImage::class)->where('web_id',1);
   }
   public function productImage(): HasOne
   {
-    return $this->hasOne(ProductImage::class);
+    return $this->hasOne(ProductImage::class)->where('web_id',1);
   }
 
   public function brand(): BelongsTo
