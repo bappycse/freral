@@ -355,11 +355,7 @@ class GroupProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with(['categories', 'productPrices', 'groupProducts','productImages' => function ($q) {
-
-			$q->where('web_id',2);
-
-		}])->findOrFail($id);
+        $product = Product::with(['categories', 'productPrices', 'groupProducts'])->findOrFail($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
