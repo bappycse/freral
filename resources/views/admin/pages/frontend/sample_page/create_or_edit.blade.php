@@ -96,7 +96,7 @@
                                             <label for="description">Description</label>
                                             <div>
                                                 <textarea name="description" cols="40" rows="10" class="form-control" id="ponote" dir="ltr">
-                                                    {!! @$edit->meta_description !!}</textarea>
+                                                    {{ @$edit->meta_description }}</textarea>
                                             </div>
                                         </div>
                                     </div>
