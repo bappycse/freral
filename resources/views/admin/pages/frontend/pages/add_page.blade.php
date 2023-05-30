@@ -58,7 +58,8 @@ System Settings
                              <div class="clearfix"></div>
                              <div class="col-md-12">
                                 <div class="form-group">
-                                   <label for="description">Description *</label>                                <input type="text" name="description" value="" class="form-control" id="description" required="" data-fv-notempty-message="Description is required" data-bv-field="description">
+                                   <label for="description">Description *</label> 
+								   <input type="text" name="description" value="" class="form-control" id="description" required="" data-fv-notempty-message="Description is required" data-bv-field="description">
                                    <small class="help-block" data-bv-validator="notEmpty" data-bv-for="description" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
                                 </div>
                                 <div class="form-group">

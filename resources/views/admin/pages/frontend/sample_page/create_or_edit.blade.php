@@ -83,7 +83,7 @@
                                         <div class="form-group">
                                             <label for="meta_description">Meta Description</label>
                                             <div>
-                                                <textarea name="meta_description" cols="40" rows="10" class="form-control" id="ponote" dir="ltr">
+                                                <textarea name="meta_description" cols="40" rows="10" class="form-control" id="ponote">
                                                     {!! @$edit->meta_description !!}</textarea>
                                             </div>
                                         </div>
