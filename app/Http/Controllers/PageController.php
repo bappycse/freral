@@ -36,7 +36,7 @@ class PageController extends Controller
     {
         $this->validate($request, [
             'title' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'description' => 'required',
         ]);
 
         if ($file = $request->file('image')) {
@@ -69,7 +69,7 @@ class PageController extends Controller
     {
         $this->validate($request, [
             'title' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'description' => 'required',
         ]);
 
         $fileName = '';
