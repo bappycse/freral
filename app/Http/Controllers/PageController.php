@@ -42,7 +42,9 @@ class PageController extends Controller
         if ($file = $request->file('image')) {
             $path = 'page/p';
             $fileName = $this->file($file, $path, 380, 214);
-        }
+        }else{
+			$fileName='';
+		}
 
         $page = [
             'image' => $fileName,
