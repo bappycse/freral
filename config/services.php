@@ -30,4 +30,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'facebook' => [
+
+        'client_id' => '1265910360666082',
+
+        'client_secret' => '9fbfae8af893800f51957bbbfbeee53f',
+
+        'redirect' => 'https://savershall.com/suadmin/auth/facebook/callback',
+
+    ],
+
 ];

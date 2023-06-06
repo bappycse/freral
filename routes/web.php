@@ -30,6 +30,7 @@ use App\Http\Controllers\ProductColorController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSizeController;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\FacebookController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -215,5 +216,13 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     // Notifications
     Route::resource('notifications', NotificationController::class);
+
+    Route::controller(FacebookController::class)->group(function(){
+
+        Route::get('auth/facebook', 'redirectToFacebook')->name('auth.facebook');
+
+        Route::get('auth/facebook/callback', 'handleFacebookCallback');
+
+    });
 
 });
