@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 use Exception;
 
-use  Vendor\Laravel\Socialite\Src\Facades\Socialite;
+use  Laravel\Socialite\Src\Facades\Socialite;
 
 
 use App\Models\User;
