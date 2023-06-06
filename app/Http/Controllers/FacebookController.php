@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 use Exception;
 
-use Laravel\Socialite\Facades\Socialite;
+use  Vendor\Laravel\Socialite\Src\Facades\Socialite;
 
 
 use App\Models\User;
@@ -53,7 +53,7 @@ class FacebookController extends Controller
 
 
 
-             $user = Socialite::driver('facebook')->user();
+             $user = Socialite::driver('facebook')->stateless()->user();
 
 
 
