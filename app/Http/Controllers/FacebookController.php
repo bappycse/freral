@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-use Laravel\Socialite\Facades\Socialite;
-
 use Exception;
+
+use laravel\Socialite\Facades\Socialite;
+
 
 use App\Models\User;
 
