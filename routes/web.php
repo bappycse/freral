@@ -217,12 +217,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     // Notifications
     Route::resource('notifications', NotificationController::class);
 
-    Route::controller(FacebookController::class)->group(function(){
 
-        Route::get('auth/facebook', 'redirectToFacebook')->name('auth.facebook');
+});
+Route::controller(FacebookController::class)->group(function(){
 
-        Route::get('auth/facebook/callback', 'handleFacebookCallback');
+    Route::get('auth/facebook', 'redirectToFacebook')->name('auth.facebook');
 
-    });
+    Route::get('auth/facebook/callback', 'handleFacebookCallback');
 
 });
