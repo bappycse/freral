@@ -29,6 +29,7 @@ class InventoryController extends Controller
 		->leftJoin('product_colors','product_colors.id','=','products.product_color_id')
 		->leftJoin('product_sizes','product_sizes.id','=','products.product_size_id')
 		->where('products.publish',1)
+		->where('product_prices.quantity','>','0')
 		->get();
        // $request->session()->put('products',  $products);
 		//return $products;
