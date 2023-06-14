@@ -1,16 +1,11 @@
 <?php
 
 namespace App\Models;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB
 
 class Inventory extends Model
 {
-    //use HasFactory;
-    //protected $guarded = [];
-	
-	
+    
 	public function inventory_list(){
 		return DB::table('products')
 		->select('products.*','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name as brand')

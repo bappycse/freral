@@ -15,7 +15,7 @@ use App\Exports\LowInventoryReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
 
-class InventoryController extends Controller
+class InventoryController extends Model
 {
     public function index(Request $request)
     {
