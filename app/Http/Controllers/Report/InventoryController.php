@@ -20,9 +20,10 @@ class InventoryController extends Controller
     public function index(Request $request)
     {
         $warehouse = Warehouse::all();
-        $products = ProductPrice::with(['product','warehouse'])->orderBy('product_id', 'ASC')->get();
+        $products = Inventory::inventory_list();
         $request->session()->put('products',  $products);
-        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
+		return $products;
+        //return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
 
     public function allInventoryExcel(Request $request)
