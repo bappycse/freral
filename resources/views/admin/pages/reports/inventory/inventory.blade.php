@@ -102,8 +102,8 @@
                                     <th>Product SKU</th>
                                     <th>Product Name</th>
                                     <th>Brand</th>
-                                    <th>Color</th>
-                                    <th>Size</th>
+                                    <!--th>Color</th>
+                                    <th>Size</th-->
                                     <th>Warehouse</th>
                                     <th>Sale Price</th>
                                     <th>Cost Price</th>
@@ -145,8 +145,8 @@
                                
 								<tr>
                                     <th colspan="4" class="text-right">Total:</th>
-                                    <th></th>
-                                    <th></th>
+                                    <!--th></th>
+                                    <th></th-->
                                     <th class="text-right">{{ $total_quantity }}</th>
                                     <th class="text-right">{{ number_format($total_price, 2) }}</th>
                                 </tr>
