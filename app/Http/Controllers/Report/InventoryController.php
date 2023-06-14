@@ -22,7 +22,7 @@ class InventoryController extends Controller
         $warehouse = Warehouse::all();
         $products = ProductPrice::with(['product' => function ($query) {
             $query->with('brand', 'productColor', 'productSize');
-        }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+        }, 'warehouse'])->orderBy('product_id', 'ASC')->get()->paginate(15);
         $request->session()->put('products',  $products);
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
