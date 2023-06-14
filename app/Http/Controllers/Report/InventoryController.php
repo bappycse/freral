@@ -22,15 +22,17 @@ class InventoryController extends Controller
     {
         $warehouse = Warehouse::all();
         $products = DB::table('products')
-		->select('products.*','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name as brand')
+		->select('products.name','products.sku','product.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name')
 		->join('product_prices','product_prices.product_id','=','products.id')
 		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
 		->join('brands','brands.id','=','products.brand_id')
+		->join('product_colors','product_colors.id','=','products.product_color_id')
+		->join('product_sizes','product_sizes.id','=','products.product_size_id')
 		->where('products.publish',1)
 		->get();
        // $request->session()->put('products',  $products);
-		return $products;
-        //return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
+		//return $products;
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
 
     public function allInventoryExcel(Request $request)
