@@ -14,15 +14,21 @@ use App\Exports\LowInventoryExport;
 use App\Exports\LowInventoryReportExport;
 use Maatwebsite\Excel\Facades\Excel;
 use PDF;
+use Illuminate\Support\Facades\DB;
 
-class InventoryController extends Model
+class InventoryController extends Controller
 {
     public function index(Request $request)
     {
         $warehouse = Warehouse::all();
-		$inventory = new Inventory; 
-        $products = $inventory->inventory_list();
-        $request->session()->put('products',  $products);
+        $products = DB::table('products')
+		->select('products.*','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name as brand')
+		->join('product_prices','product_prices.product_id','=','products.id')
+		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
+		->join('brands','brands.id','=','products.brand_id')
+		->where(['something' => 'something', 'otherThing' => 'otherThing'])
+		->get()->paginate(20);
+       // $request->session()->put('products',  $products);
 		return $products;
         //return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
