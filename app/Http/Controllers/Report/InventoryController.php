@@ -20,9 +20,7 @@ class InventoryController extends Controller
     public function index(Request $request)
     {
         $warehouse = Warehouse::all();
-        $products = ProductPrice::with(['product' => function ($query) {
-            $query->with('brand', 'productColor', 'productSize');
-        }, 'warehouse'])->orderBy('product_id', 'ASC')->get()->paginate(15);
+        $products = ProductPrice::with(['product','warehouse'])->orderBy('product_id', 'ASC')->get();
         $request->session()->put('products',  $products);
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }

@@ -94,7 +94,7 @@
 
                     <div class="table-responsive">
 
-                        <table id="example_2"
+                        <table id="example"
                             class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
@@ -121,12 +121,12 @@
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td>{{ $item->product->sku }}</td>
                                         <td>{{ $item->product->name }}</td>
-                                        <td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
+                                        <!--td>{{ $item->product->brand ? $item->product->brand->brand_name : '' }}</td>
                                         <td class="text-center">
                                             {{ $item->product->productColor ? $item->product->productColor->name : '' }}
                                         </td>
                                         <td class="text-center">
-                                            {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td>
+                                            {{ $item->product->productSize ? $item->product->productSize->name : '' }}</td-->
                                         <td>{{ ucfirst($item->warehouse ? $item->warehouse->name : '') }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->product->cost_price }}</td>
@@ -143,11 +143,11 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7" class="text-right"></th>
+                                    <th colspan="4" class="text-right"></th>
                                     <th colspan="4"class="text-right">{{ $users->onEachSide(5)->links() }}</th>
                                 </tr>
 								<tr>
-                                    <th colspan="7" class="text-right">Total:</th>
+                                    <th colspan="4" class="text-right">Total:</th>
                                     <th></th>
                                     <th></th>
                                     <th class="text-right">{{ $total_quantity }}</th>
