@@ -31,8 +31,8 @@ class InventoryController extends Controller
 		->where('products.publish',1)
 		->get();
        // $request->session()->put('products',  $products);
-		return $products;
-        //return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
+		//return $products;
+        return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
 
     public function allInventoryExcel(Request $request)
