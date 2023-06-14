@@ -20,7 +20,8 @@ class InventoryController extends Controller
     public function index(Request $request)
     {
         $warehouse = Warehouse::all();
-        $products = Inventory::inventory_list();
+		$inventory = new Inventory; 
+        $products = $inventory->inventory_list();
         $request->session()->put('products',  $products);
 		return $products;
         //return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
