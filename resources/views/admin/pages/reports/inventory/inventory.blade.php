@@ -94,7 +94,7 @@
 
                     <div class="table-responsive">
 
-                        <table id="example"
+                        <table id="example_2"
                             class="table table-striped table-bordered table-condensed table-hover reports-table">
                             <thead>
                                 <tr>
@@ -143,6 +143,10 @@
                             </tbody>
                             <tfoot>
                                 <tr>
+                                    <th colspan="7" class="text-right"></th>
+                                    <th colspan="4"class="text-right">{{ $users->onEachSide(5)->links() }}</th>
+                                </tr>
+								<tr>
                                     <th colspan="7" class="text-right">Total:</th>
                                     <th></th>
                                     <th></th>
