@@ -26,7 +26,7 @@ class InventoryController extends Controller
 		->join('product_prices','product_prices.product_id','=','products.id')
 		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
 		->join('brands','brands.id','=','products.brand_id')
-		->where(['products.publish' => 1)
+		->where('products.publish',1)
 		->get()->paginate(20);
        // $request->session()->put('products',  $products);
 		return $products;
