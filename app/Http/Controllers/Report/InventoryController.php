@@ -125,9 +125,16 @@ class InventoryController extends Controller
     public function low_inventory(Request $request)
     {
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
-        $products = ProductPrice::where('quantity', '<=', 5)->with(['product' => function ($query) {
-            $query->with('brand', 'productColor', 'productSize');
-        }, 'warehouse'])->orderBy('product_id', 'ASC')->get();
+        $products =DB::table('products')
+		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name','brands.brand_name','product_colors.name as color_name','product_sizes.name as size_name')
+		->join('product_prices','product_prices.product_id','=','products.id')
+		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
+		->join('brands','brands.id','=','products.brand_id')
+		->leftJoin('product_colors','product_colors.id','=','products.product_color_id')
+		->leftJoin('product_sizes','product_sizes.id','=','products.product_size_id')
+		->where('products.publish',1)
+		->where('product_prices.quantity','<','5')
+		->get();;
         $request->session()->put('products',  $products);
         return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products'));
     }
