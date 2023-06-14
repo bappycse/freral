@@ -122,11 +122,11 @@
                                         <td>{{ $item->sku }}</td>
                                         <td>{{ $item->name }}</td>
                                         <td>{{ $item->brand_name}}</td>
-                                        <td class="text-center">
+                                        <!--td class="text-center">
                                             {{ ucfirst($item->color_name) }}
                                         </td>
                                         <td class="text-center">
-                                            {{ ucfirst($item->size_name) }}</td>
+                                            {{ ucfirst($item->size_name) }}</td-->
                                         <td>{{ ucfirst($item->warehouse_name) }}</td>
                                         <td class="text-right">{{ $item->price }}</td>
                                         <td class="text-right">{{ $item->cost_price }}</td>
