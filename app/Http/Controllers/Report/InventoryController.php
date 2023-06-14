@@ -22,7 +22,7 @@ class InventoryController extends Controller
     {
         $warehouse = Warehouse::all();
         $products = DB::table('products')
-		->select('products.name','products.sku','product.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name')
+		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name'.'brands.brand_name')
 		->join('product_prices','product_prices.product_id','=','products.id')
 		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
 		->join('brands','brands.id','=','products.brand_id')
