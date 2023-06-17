@@ -199,6 +199,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('/eutube-status', [EuTubeController::class, 'activeInactive'])
             ->name('eutube.status');
         Route::resource('social_events', SocialEventController::class);
+        Route::get('socialevents/{id}/{status}', [SocialEventController::class, 'activeInactive'])->name('socialevents.status');
 
         // for page routes //
         Route::get('page', [PageController::class, 'index'])->name('page');

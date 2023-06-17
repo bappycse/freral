@@ -24,13 +24,13 @@ class SocialEventController extends Controller
         return view('admin.pages.frontend.social_event.index', compact('socialEvents'));
     }
 
-  
+
     public function create()
     {
         //
     }
 
-    
+
     public function store(Request $request)
     {
         // $this->validate($request, [
@@ -88,7 +88,7 @@ class SocialEventController extends Controller
 
             $path = 'social_event/s';
             $fileName = $this->file($file,$path,290,290);
-            
+
         }
         $socialEvent = [
             'name' => $request->name,
@@ -110,5 +110,10 @@ class SocialEventController extends Controller
 		// }
         SocialEvent::destroy($id);
         return redirect()->back()->with('error', 'Delete Successfully');
+    }
+    public function activeInactive(Request $request,$id)
+    {
+        SocialEvent::findOrFail($id)->update(array('status' =>$request->status));
+        return redirect()->back() ->with('info', 'Status change successfully');
     }
 }

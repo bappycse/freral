@@ -59,7 +59,17 @@
                                         </td>
                                         <td class="">{{ $event->name }}</td></a>
                                         <td class="">{{ $event->url }}</td>
-                                        <td class="">{{ $event->status }}</td>
+                                        <td class="">
+                                            @if ($event->status == 0)
+                                                <a href="{{ route('admin.socialevents.status',[$event->id,1]) }}">
+                                                    <i class="fa fa-toggle-off"></i>
+                                                </a>
+                                            @elseif ($event->status == 1)
+                                                <a href="{{ route('admin.socialevents.status',[$event->id,0]) }}">
+                                                    <i class="fa fa-toggle-on"></i>
+                                                </a>
+                                            @endif
+
                                         <td class="">
                                             <div class="text-center">
                                                 <a href="" onclick="editEventModal({{ $event->id }})"
@@ -69,7 +79,7 @@
                                                 <a class="" href="#"
                                                     onclick="
                                                             var result = confirm('Are you sure you want to delete this record?');
-                                                            
+
                                                             if(result){
                                                                 event.preventDefault();
                                                                 document.getElementById('delete-form-{{ $event->id }}').submit();
