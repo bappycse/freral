@@ -712,11 +712,7 @@
                             <a href=""> <i class="fa fa-cog"></i><span class="text"> Shop Settings</span>
                             </a>
                         </li> --}}
-                        <li id="shop_settings_index"
-                            class="{{ request()->is('admin/frontend/social_events') ? 'active' : '' }}">
-                            <a href="{{ route('admin.social_events.index') }}"> <i class="fa fa-cog"></i><span
-                                    class="text"> Social Events</span> </a>
-                        </li>
+
                         <li id="" class="{{ request()->is('admin/frontend/sliders') ? 'active' : '' }}">
                             <a href="{{ route('admin.sliders.index') }}"> <i class="fa fa-sliders"></i>
                                 <span class="text">Slider Settings</span> </a>
@@ -728,6 +724,11 @@
                         <li id="" class="{{ request()->is('admin/frontend/eutube') ? 'active' : '' }}">
                             <a href="{{ route('admin.eutube.index') }}"> <i class="fa fa-video-camera"></i>
                                 <span class="text">EuTube</span> </a>
+                        </li>
+                        <li id="shop_settings_index"
+                            class="{{ request()->is('admin/frontend/social_events') ? 'active' : '' }}">
+                            <a href="{{ route('admin.social_events.index') }}"> <i class="fa fa-cog"></i><span
+                                    class="text"> Social Events</span> </a>
                         </li>
                         <li id="pages">
                             <a href="{{route('admin.page')}}"> <i class="fa fa-file"></i>
