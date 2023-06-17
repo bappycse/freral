@@ -47,7 +47,7 @@ class SocialEventController extends Controller
             'name' => $request->name,
             'image' => $fileName,
             'url' => $request->url,
-            'status' => 1,
+            'status' => 0,
         ];
         // return $socialEvent;
         SocialEvent::create($socialEvent);
