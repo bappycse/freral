@@ -104,7 +104,8 @@
                                             if (strlen($points_data->product_orders_id) < 6) {
                                                 $extrastr = substr('000000', 0, floor(6 - strlen($points_data->product_orders_id)));
                                         } @endphp
-                                       <span class="row_status label label-success"> ORD-{{ date('Ymd', strtotime($points_data->product_orders->order_date)) . '-' . $extrastr . $points_data->product_orders_id }}</span>
+                                       <span class="row_status label label-success" onClick="saleDetails({{ $points_data->product_orders_id }})" data-toggle="modal"
+                                        data-target="#modalDetails"> ORD-{{ date('Ymd', strtotime($points_data->product_orders->order_date)) . '-' . $extrastr . $points_data->product_orders_id }}</span>
 
                                         </td>
                                         <td class="">{{$points_data->earned_point}}</td>
