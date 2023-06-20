@@ -9,13 +9,13 @@ System Settings
          <li><a href="#">Home</a></li>
          <li><a href="#">System Settings</a></li>
          <li class="right_log hidden-xs">
-            Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> 
+            Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span>
          </li>
       </ul>
    </div>
 </div>
 <div class="col-lg-12">
-    
+
     <div class="alerts-con"></div>
     <div class="box">
        <div class="box-header">
@@ -44,14 +44,14 @@ System Settings
                             <legend class="scheduler-border">Site Configuration</legend>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="site_name">Site Name *</label>    
+                                  <label for="site_name">Site Name *</label>
                                    <input type="text" name="site_name" value="{{$system_settings->site_name}}" class="form-control tip" id="site_name" required="required" data-original-title="" title="" data-bv-field="site_name">
                                   <small class="help-block" data-bv-validator="notEmpty" data-bv-for="site_name" data-bv-result="NOT_VALIDATED" style="display: none;">Please enter/select a value</small>
                                </div>
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="language">Language *</label>                                    
+                                  <label for="language">Language *</label>
                                   <div class="select2-container form-control tip" id="s2id_language" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-1">English</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen1" class="select2-offscreen">Language</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-1" id="s2id_autogen1">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -81,9 +81,9 @@ System Settings
                                   <label class="control-label" for="currency">Default Currency *</label>
                                   <div class="controls">
                                      <div class="select2-container form-control tip" id="s2id_currency" style="width:100%;">
-                                        <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   
+                                        <a href="javascript:void(0)" class="select2-choice" tabindex="-1">
                                            <span class="select2-chosen" id="select2-chosen-2">BDT </span>
-                                           <abbr class="select2-search-choice-close"></abbr>   
+                                           <abbr class="select2-search-choice-close"></abbr>
                                            <span class="select2-arrow" role="presentation">
                                               <b role="presentation"></b>
                                           </span>
@@ -91,8 +91,8 @@ System Settings
                                           <label for="s2id_autogen2" class="select2-offscreen">Default Currency</label>
                                           <input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-2" id="s2id_autogen2">
                                         <div class="select2-drop select2-display-none select2-with-searchbox">
-                                           <div class="select2-search">       
-                                              <label for="s2id_autogen2_search" class="select2-offscreen">Default Currency</label>       <input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="select2-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-owns="select2-results-2" id="s2id_autogen2_search" placeholder="">   
+                                           <div class="select2-search">
+                                              <label for="s2id_autogen2_search" class="select2-offscreen">Default Currency</label>       <input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="select2-input" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-owns="select2-results-2" id="s2id_autogen2_search" placeholder="">
                                              </div>
                                            <ul class="select2-results" role="listbox" id="select2-results-2">   </ul>
                                         </div>
@@ -106,7 +106,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="accounting_method">Accounting Method *</label>                                    
+                                  <label for="accounting_method">Accounting Method *</label>
                                   <div class="select2-container form-control tip" id="s2id_accounting_method" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-3">FIFO (First In First Out)</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen3" class="select2-offscreen">Accounting Method</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-3" id="s2id_autogen3">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -166,7 +166,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="mmode">Maintenance Mode *</label>                            
+                                  <label for="mmode">Maintenance Mode *</label>
                                   <div class="controls">
                                      <div class="select2-container tip form-control" id="s2id_mmode" style="width:100%;" data-original-title="" title="">
                                         <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-6">No</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen6" class="select2-offscreen">Maintenance Mode</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-6" id="s2id_autogen6">
@@ -303,8 +303,8 @@ System Settings
                                      <option value="Africa/Abidjan">Africa/Abidjan</option>
                                      <option value="Africa/Accra">Africa/Accra</option>
                                      <option value="Africa/Addis_Ababa">Africa/Addis_Ababa</option>
-                                     
-                                     
+
+
                                      <option value="Pacific/Wake">Pacific/Wake</option>
                                      <option value="Pacific/Wallis">Pacific/Wallis</option>
                                      <option value="UTC">UTC</option>
@@ -384,7 +384,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="biller">Default Biller *</label>                            
+                                  <label for="biller">Default Biller *</label>
                                   <div class="select2-container form-control input-tip select" id="s2id_biller" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-15">Rasel Mahmud- ES</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen15" class="select2-offscreen">Default Biller</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-15" id="s2id_autogen15">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -412,7 +412,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="pdf_lib">PDF Library *</label>                                                        
+                                  <label for="pdf_lib">PDF Library *</label>
                                   <div class="select2-container form-control tip" id="s2id_pdf_lib" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-16">Dompdf</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen16" class="select2-offscreen">PDF Library</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-16" id="s2id_autogen16">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -429,7 +429,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="apis">APIs Feature *</label>                            
+                                  <label for="apis">APIs Feature *</label>
                                   <div class="select2-container form-control tip" id="s2id_apis" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-17">Disable</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen17" class="select2-offscreen">APIs Feature</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-17" id="s2id_autogen17">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -446,7 +446,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="code_slig">Use code for slug *</label>                            
+                                  <label for="code_slig">Use code for slug *</label>
                                   <div class="select2-container form-control tip" id="s2id_code_slig" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-18">Disable</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen18" class="select2-offscreen">Use code for slug</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-18" id="s2id_autogen18">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -463,19 +463,19 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="code_slig">Meta Title *</label>                            
+                                  <label for="code_slig">Meta Title *</label>
                                   <input type="text" class="form-control" name="meta_title" value="{{ $system_settings->meta_title }}" required>
                                </div>
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="code_slig">Meta Keyword *</label>                            
+                                  <label for="code_slig">Meta Keyword *</label>
                                   <input type="text" class="form-control" name="meta_keyword" value="{{ $system_settings->meta_keyword }}" required>
                                </div>
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="code_slig">Meta Description *</label>                            
+                                  <label for="code_slig">Meta Description *</label>
                                   <input type="text" class="form-control" name="meta_description" value="{{ $system_settings->meta_description }}" required>
                                </div>
                             </div>
@@ -484,7 +484,7 @@ System Settings
                             <legend class="scheduler-border">Products</legend>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="tax_rate">Product Tax *</label>                                
+                                  <label for="tax_rate">Product Tax *</label>
                                   <div class="select2-container form-control tip" id="s2id_tax_rate" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-19">Enable</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen19" class="select2-offscreen">Product Tax</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-19" id="s2id_autogen19">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -610,7 +610,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="watermark">Watermark *</label>                                
+                                  <label for="watermark">Watermark *</label>
                                   <div class="select2-container tip form-control" id="s2id_watermark" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-24">No</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen24" class="select2-offscreen">Watermark</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-24" id="s2id_autogen24">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -627,7 +627,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="display_all_products">Display warehouse products *</label>                                
+                                  <label for="display_all_products">Display warehouse products *</label>
                                   <div class="select2-container tip form-control" id="s2id_display_all_products" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-25">Hide with 0 quantity</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen25" class="select2-offscreen">Display warehouse products</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-25" id="s2id_autogen25">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -644,7 +644,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="barcode_separator">Barcode separator *</label>                                
+                                  <label for="barcode_separator">Barcode separator *</label>
                                   <div class="select2-container tip form-control" id="s2id_barcode_separator" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-26">Dash ( - )</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen26" class="select2-offscreen">Barcode separator</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-26" id="s2id_autogen26">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -663,7 +663,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="barcode_renderer">Barcode Renderer *</label>                                
+                                  <label for="barcode_renderer">Barcode Renderer *</label>
                                   <div class="select2-container tip form-control" id="s2id_barcode_renderer" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-27">Image</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen27" class="select2-offscreen">Barcode Renderer</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-27" id="s2id_autogen27">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -680,7 +680,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="update_cost">Update cost with purchase *</label>                                
+                                  <label for="update_cost">Update cost with purchase *</label>
                                   <div class="select2-container form-control" id="s2id_update_cost">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-28">No</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen28" class="select2-offscreen">Update cost with purchase</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-28" id="s2id_autogen28">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -740,7 +740,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="tax_rate2">Order Tax *</label>                                
+                                  <label for="tax_rate2">Order Tax *</label>
                                   <div class="select2-container form-control tip" id="s2id_tax_rate2" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-31">No Tax</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen31" class="select2-offscreen">Order Tax</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-31" id="s2id_autogen31">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -844,7 +844,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="set_focus">Default Order Page Focus *</label>                                
+                                  <label for="set_focus">Default Order Page Focus *</label>
                                   <div class="select2-container form-control input-tip select" id="s2id_set_focus" style="width:100%;" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-36">Add item input</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen36" class="select2-offscreen">Default Order Page Focus</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-36" id="s2id_autogen36">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -1048,7 +1048,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="sac">South Asian Countries Currency Format *</label>                                
+                                  <label for="sac">South Asian Countries Currency Format *</label>
                                   <div class="select2-container form-control tip" id="s2id_sac" data-original-title="" title="">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-41">Disable</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen41" class="select2-offscreen">South Asian Countries Currency Format</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-41" id="s2id_autogen41">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -1107,7 +1107,7 @@ System Settings
                             </div>
                             <div class="col-md-4">
                                <div class="form-group">
-                                  <label for="display_symbol">Display Currency Symbol *</label>                                                                
+                                  <label for="display_symbol">Display Currency Symbol *</label>
                                   <div class="select2-container form-control" id="s2id_display_symbol" style="width:100%;">
                                      <a href="javascript:void(0)" class="select2-choice" tabindex="-1">   <span class="select2-chosen" id="select2-chosen-44">Disable</span><abbr class="select2-search-choice-close"></abbr>   <span class="select2-arrow" role="presentation"><b role="presentation"></b></span></a><label for="s2id_autogen44" class="select2-offscreen">Display Currency Symbol</label><input class="select2-focusser select2-offscreen" type="text" aria-haspopup="true" role="button" aria-labelledby="select2-chosen-44" id="s2id_autogen44">
                                      <div class="select2-drop select2-display-none select2-with-searchbox">
@@ -1300,42 +1300,26 @@ System Settings
                             </div>
                          </fieldset-->
                          <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">Award Points</legend>
+                            <legend class="scheduler-border">Award Points(SaversHall)</legend>
                             <div class="col-md-12">
                                <div class="form-group">
                                   <label class="control-label">Customer Award Points</label>
                                   <div class="row">
                                      <div class="col-sm-4 col-xs-6">
                                         Each <i class="fa fa-arrow-down"></i> spent is equal to<br>
-                                        <input type="text" name="each_spent" value="" class="form-control">
+                                        <input type="text" name="for_each_point" value="{{$system_settings->each_point_for}}" class="form-control">
                                      </div>
                                      <div class="col-sm-1 col-xs-1 text-center"><i class="fa fa-arrow-right"></i>
                                      </div>
                                      <div class="col-sm-4 col-xs-5">
                                         Award Points<br>
-                                        <input type="text" name="ca_point" value="" class="form-control">
-                                     </div>
-                                  </div>
-                               </div>
-                            </div>
-                            <div class="col-md-12">
-                               <div class="form-group">
-                                  <label class="control-label">Staff Award Points</label>
-                                  <div class="row">
-                                     <div class="col-sm-4 col-xs-6">
-                                        Each <i class="fa fa-arrow-down"></i> in sale is equal to<br>
-                                        <input type="text" name="each_sale" value="" class="form-control">
-                                     </div>
-                                     <div class="col-sm-1 col-xs-1 text-center"><i class="fa fa-arrow-right"></i>
-                                     </div>
-                                     <div class="col-sm-4 col-xs-5">
-                                        Award Points<br>
-                                        <input type="text" name="sa_point" value="" class="form-control">
+                                        <input type="text" name="ca_point" value="1" readonly class="form-control">
                                      </div>
                                   </div>
                                </div>
                             </div>
                          </fieldset>
+
                          {{-- @php --}}
                               {{-- dd($system_settings); --}}
                          {{-- @endphp --}}
@@ -1347,7 +1331,7 @@ System Settings
                                     <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_inside">Shipping Inside Dhaka Amount </label>
-                                          <div class="controls"> 
+                                          <div class="controls">
                                              <input type="text" name="shipping_inside" value="{{$system_settings->shipping_inside}}" class="form-control" id="shipping_inside">
                                           </div>
                                        </div>
@@ -1356,7 +1340,7 @@ System Settings
                                     <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="shipping_outside">Shipping Outside Dhaka Amount </label>
-                                          <div class="controls"> 
+                                          <div class="controls">
                                              <input type="text" name="shipping_outside" value="{{$system_settings->shipping_outside}}" class="form-control" id="shipping_outside">
                                           </div>
                                        </div>
@@ -1365,7 +1349,7 @@ System Settings
                                     <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Inside Dhaka)</small></i> </label>
-                                          <div class="controls"> 
+                                          <div class="controls">
                                              <input type="text" name="free_shipping_inside" value="{{$system_settings->free_shipping_inside}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>
@@ -1373,7 +1357,7 @@ System Settings
                                     <div class="col-md-3">
                                        <div class="form-group">
                                           <label class="control-label" for="free_shipping">Free Shipping Amount<i><small>(Outside Dhaka)</small></i></label>
-                                          <div class="controls"> 
+                                          <div class="controls">
                                              <input type="text" name="free_shipping_outside" value="{{$system_settings->free_shipping_outside}}" class="form-control tip" id="free_shipping">
                                           </div>
                                        </div>

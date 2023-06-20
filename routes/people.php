@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['auth']], function () {
 
-    Route::resource('roles', RoleController::class); /// for role 
+    Route::resource('roles', RoleController::class); /// for role
     Route::resource('users', UserController::class); /// for  user
     /// for change user status...
     Route::post('/user-status', [UserController::class, 'activeInactive'])
@@ -51,6 +51,8 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
         ->name('supplier_balance_report_xlxs.balanceXLXS');
 
     Route::resource('customers', CustomerController::class);
+    Route::get('customer-points', [CustomerController::class, 'getAllCustomersPoints'])
+    ->name('customers.points');
     Route::post('/customer-status', [CustomerController::class, 'activeInactive'])
         ->name('customer.status');
 

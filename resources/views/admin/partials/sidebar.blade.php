@@ -297,6 +297,10 @@
                                 data-target="#modalCustomerADD"> <i class="fa fa-plus-circle"></i><span
                                     class="text">Add Customer</span> </a>
                         </li>
+                        <li id="" class="{{ request()->is('admin/people/customer-points') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.customers.points') }}"> <i class="fa fa-plus-circle"></i><span
+                                    class="text">Customer Points</span> </a>
+                        </li>
                         <li id="" class="{{ request()->is('admin/people/suppliers') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.suppliers.index') }}"> <i
                                     class="fa fa-users"></i><span class="text">List Suppliers</span> </a>

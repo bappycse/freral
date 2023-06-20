@@ -45,6 +45,39 @@
                         </strong>
                     </td>
                 </tr>
+				<tr>
+                    <td><strong>Earned Points</strong></td>
+                    <td>
+                        @if ($customer_point_earn!='')
+                            {{ $customer_point_earn }}
+						@else
+							0
+                        @endif
+                        </strong>
+                    </td>
+                </tr>
+				<tr>
+                    <td><strong>Used Points</strong></td>
+                    <td>
+                        @if ($customer_point_use!='')
+                            {{ $customer_point_use }}
+						@else
+							0
+                        @endif
+                        </strong>
+                    </td>
+                </tr>
+				<tr>
+                    <td><strong>Aviailable Points</strong></td>
+                    <td>
+                        @if ($customer_point_earn!='' && $customer_point_use!='')
+                            {{ $customer_point_earn-$customer_point_use }}
+						@else
+						{{ $customer_point_earn }}
+                        @endif
+                        </strong>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>

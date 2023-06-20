@@ -23,18 +23,19 @@ class SystemSettingController extends Controller
             'email' => $request->email,
             'shipping_inside' => $request->shipping_inside,
             'shipping_outside' => $request->shipping_outside,
-            'free_shipping_inside' => $request->free_shipping_inside,  
-            'free_shipping_outside' => $request->free_shipping_outside,  
-            'meta_title' => $request->meta_title,  
-            'meta_keyword' => $request->meta_keyword,  
-            'meta_description' => $request->meta_description,  
-            
+            'free_shipping_inside' => $request->free_shipping_inside,
+            'free_shipping_outside' => $request->free_shipping_outside,
+            'meta_title' => $request->meta_title,
+            'meta_keyword' => $request->meta_keyword,
+            'meta_description' => $request->meta_description,
+            'each_point_for' => $request->for_each_point
+
         ];
         SystemSetting::where('id', $id)->update($system_settings);
 
         return redirect()->route('admin.system_settings')->with('info','System Settings Updated successfully!');
-        
+
     }
-    
+
 
 }

@@ -9,6 +9,7 @@ use App\Models\Area;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\CustomerPayment;
+use App\Models\CustomerPoint;
 use App\Models\District;
 use App\Models\Division;
 use App\Models\ProductOrder;
@@ -95,7 +96,11 @@ class CustomerController extends Controller
     {
         $result = Customer::with('customer_address', 'customer_address.division', 'customer_address.district', 'customer_address.area')
             ->findOrFail($request->id);
-        $view = view('admin.pages.people.customer.customer-details', compact('result'))->render();
+		$customer_point_earn=CustomerPoint::where('customer_id',$request->id)->sum('earned_point');
+		$customer_point_use=CustomerPoint::where('customer_id',$request->id)->sum('used_point');
+		//return $customer_point;
+
+        $view = view('admin.pages.people.customer.customer-details', compact('result','customer_point_earn','customer_point_use'))->render();
         return response()->json(['html' => $view]);
     }
 
@@ -432,7 +437,7 @@ class CustomerController extends Controller
         $created_customer = Customer::create($customerData);
 		$customer_id=$created_customer->id;
         $created_customer->customer_address()->create($customer_details);
-		
+
         $customers = Customer::orderBy('id', 'DESC')->get();
 
         $view = view('admin.pages.people.customer.updatelist', compact('customers','customer_id'))->render();
@@ -533,5 +538,11 @@ class CustomerController extends Controller
         $exl = Excel::download(new CustomerBalanceReportExport($data), 'Customer-Balance-Report.xlsx');
         ob_end_clean();
         return $exl;
+    }
+    public function getAllCustomersPoints(){
+        $customerpoints = CustomerPoint::with(['customers','product_orders'])->orderBy('id', 'DESC')->get();
+        //return $customerpoints;
+        $districts = District::orderBy('district_name', 'ASC')->get();
+        return view('admin.pages.people.customer.pointslist', compact('customerpoints', 'districts'));
     }
 }
