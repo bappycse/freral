@@ -109,7 +109,7 @@
 
                                         </td>
                                         <td class="">{{$points_data->earned_point}}</td>
-                                        <td class="">{{$points_data->earned_point}}</td>
+                                        <td class="">{{$points_data->used_point}}</td>
                                         <td class="text-center">
                                             @if ($points_data->customers->status == 0)
                                                 <span onclick="getCustomerID({{ $points_data->customers->id }})" data-toggle="modal"
