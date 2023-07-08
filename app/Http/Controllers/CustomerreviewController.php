@@ -26,13 +26,17 @@ class CustomerreviewController extends Controller
     public function store(Request $request)
     {
 
-        if( $file = $request->file('image') ) {
-            $path = 'social_event/s';
-            $fileName = $this->file($file,$path,290,290);
-        }
+        // if( $file = $request->file('image') ) {
+            // $path = 'social_event/s';
+            // $fileName = $this->file($file,$path,290,290);
+        // }
+		
+		$imageName = time().'.'.$request->image->getClientOriginalExtension();
+        $request->image->move(public_path('social_event/s'), $imageName);
+		
         $socialEvent = [
             'name' => $request->name,
-            'image' => $fileName,
+            'image' => $imageName,
             'url' => $request->url,
             'status' => 0,
         ];
