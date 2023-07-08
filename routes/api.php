@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SocialEventController;
+use App\Http\Controllers\CustomerreviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,4 +21,4 @@ use App\Http\Controllers\SocialEventController;
 
 Route::middleware(['auth:sanctum'])->group(function () {});
 
-Route::post('socialevents/create', [SocialEventController::class, 'store']);
+Route::post('socialevents/create', [CustomerreviewController::class, 'store']);
