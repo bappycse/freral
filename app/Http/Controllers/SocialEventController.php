@@ -27,7 +27,7 @@ class SocialEventController extends Controller
 
     public function create()
     {
-        return 
+        //return 
     }
 
 
