@@ -15,7 +15,10 @@ use App\Http\Controllers\SocialEventController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    // return $request->user();
+// });
+
+Route::middleware(['auth:sanctum'])->group(function () {});
+
 Route::post('socialevents/create', [SocialEventController::class, 'store']);

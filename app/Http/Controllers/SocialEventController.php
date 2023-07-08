@@ -27,18 +27,13 @@ class SocialEventController extends Controller
 
     public function create()
     {
-        //
+        return 
     }
 
 
     public function store(Request $request)
     {
-        // $this->validate($request, [
-        //     'name' => 'required',
-        //     'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        //     'url' => 'required',
-        // ]);
-
+        
         if( $file = $request->file('image') ) {
             $path = 'social_event/s';
             $fileName = $this->file($file,$path,290,290);
