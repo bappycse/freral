@@ -711,21 +711,21 @@ class ProductController extends Controller
 
         $product = Product::select("id", "name")
             ->where('status', 1)
-            ->where('product_type', 1)
+            ->where('product_type', 2)
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
-                ->where('product_type', 1)
+                ->where('product_type', 2)
                 ->where('name', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
                     ->where('status', 1)
-                    ->where('product_type', 1)
+                    ->where('product_type', 2)
                     ->where('sku', 'LIKE', "%$search_result%")
                     ->get();
             }
@@ -755,21 +755,21 @@ class ProductController extends Controller
 
         $product = Product::select("id", "name")
             ->where('status', 1)
-            ->where('product_type', 2)
+            ->where('product_type', 1)
             ->where('sku', $search_result)
             ->first();
 
         if ($product == '' || $product == null) {
             $products = Product::select("id", "name")
                 ->where('status', 1)
-                ->where('product_type', 2)
+                ->where('product_type', 1)
                 ->where('sku', 'LIKE', "%$search_result%")
                 ->get();
 
             if ($products->isEmpty()) {
                 $products = Product::select("id", "name")
                     ->where('status', 1)
-                    ->where('product_type', 2)
+                    ->where('product_type', 1)
                     ->where('name', 'LIKE', "%$search_result%")
                     ->get();
             }
