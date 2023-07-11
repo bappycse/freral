@@ -30,18 +30,47 @@ class CustomerreviewController extends Controller
             // $path = 'social_event/s';
             // $fileName = $this->file($file,$path,290,290);
         // }
+		$rules = [
+            'name'           => 'required|max:191',
+            'image'         => 'required',
+            'image.*'       => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'id'          => 'required|numeric',
+            'url'    => 'required|max:255'
+			];
+			
+		$validator = Validator::make($request->all(), $rules);
+
+		if ($validator->fails()) {
+            return ApiController::respondWithError(validateRules($validator->errors(), $rules));
+        }
 		
-		$imageName = time().'.'.$request->image->getClientOriginalExtension();
-        $request->image->move(public_path('social_event/s'), $imageName);
+		if($request->hasFile('images')) {
+			$images = explode(',', $request->hasFile('images'));
+			
+			foreach($images as $image)
+				$filename = 'item' . '-' . time() . '.' . strtolower($image->getClientOriginalExtension());
+				$filePath = public_path('uploads/items/');
+				$image->move($filePath, $filename);
+			
+				return SocialEvent::create([
+					'name' => $request->name,
+					'image' => $filename,
+					'url' => $request->url,
+					'status' => 0,
+				]);
+		}
 		
-        $socialEvent = [
-            'name' => $request->name,
-            'image' => $imageName,
-            'url' => $request->url,
-            'status' => 0,
-        ];
+		// $imageName = time().'.'.$request->image->getClientOriginalExtension();
+        // $request->image->move(public_path('social_event/s'), $imageName);
+		
+        // $socialEvent = [
+            // 'name' => $request->name,
+            // 'image' => $imageName,
+            // 'url' => $request->url,
+            // 'status' => 0,
+        // ];
         // return $socialEvent;
-        SocialEvent::create($socialEvent);
+        //SocialEvent::create($socialEvent);
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 
