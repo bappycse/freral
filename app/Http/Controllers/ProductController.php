@@ -774,6 +774,7 @@ class ProductController extends Controller
                     ->get();
             }
         }
+		
         // return ($products);
         if ($product) {
             $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
