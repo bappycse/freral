@@ -26,39 +26,49 @@ class CustomerreviewController extends Controller
     public function store(Request $request)
     {
 
-        // if( $file = $request->file('image') ) {
-            // $path = 'social_event/s';
-            // $fileName = $this->file($file,$path,290,290);
-        // }
-		$rules = [
-            'name'           => 'required|max:191',
-            'image'         => 'required',
-            'image.*'       => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'id'          => 'required|numeric',
-            'url'    => 'required|max:255'
+        if( $file = $request->file('image') ) {
+            $path = 'social_event/s';
+            $fileName = $this->file($file,$path,290,290);
+			$socialEvent = [
+				'name' => $request->name,
+				'image' => $fileName,
+				'url' => $request->url,
+				'status' => 0,
 			];
-			
-		$validator = Validator::make($request->all(), $rules);
-
-		if ($validator->fails()) {
-            return ApiController::respondWithError(validateRules($validator->errors(), $rules));
+			return $socialEvent;
         }
 		
-		if($request->hasFile('images')) {
-			$images = explode(',', $request->hasFile('images'));
+		
+		//-----test--------------------
+		// $rules = [
+            // 'name'           => 'required|max:191',
+            // 'image'         => 'required',
+            // 'image.*'       => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            // 'id'          => 'required|numeric',
+            // 'url'    => 'required|max:255'
+			// ];
 			
-			foreach($images as $image)
-				$filename = 'item' . '-' . time() . '.' . strtolower($image->getClientOriginalExtension());
-				$filePath = public_path('uploads/items/');
-				$image->move($filePath, $filename);
+		// $validator = Validator::make($request->all(), $rules);
+
+		// if ($validator->fails()) {
+            // return ApiController::respondWithError(validateRules($validator->errors(), $rules));
+        // }
+		
+		// if($request->hasFile('images')) {
+			// $images = explode(',', $request->hasFile('images'));
 			
-				return SocialEvent::create([
-					'name' => $request->name,
-					'image' => $filename,
-					'url' => $request->url,
-					'status' => 0,
-				]);
-		}
+			// foreach($images as $image)
+				// $filename = 'item' . '-' . time() . '.' . strtolower($image->getClientOriginalExtension());
+				// $filePath = public_path('uploads/items/');
+				// $image->move($filePath, $filename);
+			
+				// return SocialEvent::create([
+					// 'name' => $request->name,
+					// 'image' => $filename,
+					// 'url' => $request->url,
+					// 'status' => 0,
+				// ]);
+		// }
 		
 		// $imageName = time().'.'.$request->image->getClientOriginalExtension();
         // $request->image->move(public_path('social_event/s'), $imageName);
