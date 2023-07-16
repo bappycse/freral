@@ -117,6 +117,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/product/search', [ProductController::class, 'search_product'])
         ->name('product.search_product');
+	Route::get('/product/searchfromgroupproduct', [ProductController::class, 'search_group_product'])
+        ->name('product.search_group_product');
     Route::get('/product/search-for-purchase', [ProductController::class, 'search_product_for_purchase'])
         ->name('product.search_product_for_purchase');
 
