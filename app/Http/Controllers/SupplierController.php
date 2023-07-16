@@ -273,7 +273,7 @@ class SupplierController extends Controller
         ];
         Supplier::create($supplierData);
         $suppliers = Supplier::orderBy('id', 'DESC')->get();
-        $view = view('admin.pages.people.supplier.updatelist', compact('suppliers'))->render();
+        $view = view('admin.pages.people.supplier.savefrompurchaselist', compact('suppliers'))->render();
         return response()->json(['html' => $view]);
     }
 
