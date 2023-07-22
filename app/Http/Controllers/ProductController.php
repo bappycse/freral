@@ -168,6 +168,7 @@ class ProductController extends Controller
                 $data['product_color_id'] = $request->product_color_id;
                 $data['top_selling'] = $request->top_selling;
                 $data['stock_aleart'] = $request->stock_aleart;
+                $data['buy_with_point'] = $request->buy_with_point;
                 $data['shipping_type'] = $request->shipping_type;
                 $data['flat_rate_value'] = $request->flat_rate_value;
                 $data['product_availability_id'] = $request->product_availability_id;
@@ -338,6 +339,7 @@ class ProductController extends Controller
             'manufacture_country_id',
             'top_selling',
             'stock_aleart',
+            'buy_with_point',
             'product_availability_id',
             'stock_avilability',
             'shipping_type',
@@ -580,6 +582,7 @@ class ProductController extends Controller
             'manufacture_country_id',
             'top_selling',
             'stock_aleart',
+			'buy_with_point',
             'product_availability_id',
             'stock_avilability',
             'shipping_type',

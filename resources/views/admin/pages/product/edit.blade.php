@@ -137,6 +137,12 @@
                             <label for="stock_aleart">Stock aleart</label>
                             <input class="form-control set_null" type="number" min="1"
                                 value="{{ $product->stock_aleart }}" name="stock_aleart" id="stock_aleart" required>
+								
+							<label for="top_selling">Buy With Points</label>
+                            <select class="form-control" name="buy_with_point" id="buy_with_point" required>
+                                <option value="0" {{ $product->buy_with_point == '0' ? 'selected' : '' }}>No</option>
+                                <option value="1" {{ $product->buy_with_point == '1' ? 'selected' : '' }}>Yes</option>
+                            </select>
                         </div>
 
                         <div class="col-md-6 descripDiv">
