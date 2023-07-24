@@ -20,11 +20,7 @@ class CustomerreviewController extends Controller
     public function create(Request $request)
     {
         
-		// $fileName = time().'.'.$request->file->getClientOriginalExtension();
-
-        // $request->file->move(public_path('social_event/s'), $fileName);
-		
-        $if( $file = $request->file('image') ) {
+		if( $file = $request->file('image') ) {
             $path = 'social_event/s';
             $fileName = $this->file($file,$path,290,290);
         }
