@@ -608,7 +608,7 @@
 								@endif
 								@if ($data->point_complete==1)
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
+										<td colspan="5" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
 										</td>
 										<td style="text-align:right; padding-right:10px;">{{ number_format($data->point_value, 2) }}</td>
 									</tr>
@@ -642,7 +642,7 @@
 									</td>
 									<td style="text-align:right; padding-right:10px; font-weight:bold;">
 										@php
-											$total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0);
+											$total = $sale_grand_total + $shipping + $tax - ($data->order_discount ? $data->order_discount : 0)-$result->point_value;
 										@endphp
 										{{ number_format($total, 2) }}
 

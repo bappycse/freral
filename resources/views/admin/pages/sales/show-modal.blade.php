@@ -303,7 +303,7 @@
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                         @php
-                            $total = $sale_grand_total + $shipping + $tax - ($result->order_discount ? $result->order_discount : 0);
+                            $total = $sale_grand_total + $shipping + $tax - ($result->order_discount ? $result->order_discount : 0)-$result->point_value;
                         @endphp
                         {{ number_format($total, 2) }}
 
