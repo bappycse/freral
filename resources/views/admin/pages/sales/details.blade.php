@@ -362,6 +362,13 @@
                                         </td>
                                     </tr>
                                 @endif
+								@if ($order_detail->point_complete==1)
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
+										</td>
+										<td style="text-align:right; padding-right:10px;">{{ number_format($order_detail->point_value, 2) }}</td>
+									</tr>
+								@endif
                                 @php
                                     $tax = $order_detail->taxes_value ? $order_detail->taxes_value : 0;
                                 @endphp

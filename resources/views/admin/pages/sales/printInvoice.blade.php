@@ -606,6 +606,13 @@
 										</td>
 									</tr>
 								@endif
+								@if ($data->point_complete==1)
+									<tr>
+										<td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
+										</td>
+										<td style="text-align:right; padding-right:10px;">{{ number_format($data->point_value, 2) }}</td>
+									</tr>
+								@endif
 								@php
 									$tax = $data->taxes_value ? $data->taxes_value : 0;
 								@endphp
@@ -617,6 +624,7 @@
 										</td>
 									</tr>
 								@endif
+								
 								@php
 									$shipping = $data->shipping_charge;
 								@endphp
