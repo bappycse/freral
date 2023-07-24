@@ -268,6 +268,13 @@
                         </td>
                     </tr>
                 @endif
+				@if ($result->point_complete==1)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Reduce Amount by Point  (BDT)
+                        </td>
+                        <td style="text-align:right; padding-right:10px;">{{ number_format($result->point_value, 2) }}</td>
+                    </tr>
+                @endif
                 @php
                     $tax = $result->taxes_value ? $result->taxes_value : 0;
                 @endphp
