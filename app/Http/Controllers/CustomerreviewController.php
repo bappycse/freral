@@ -39,6 +39,7 @@ class CustomerreviewController extends Controller
         ];
         // return $socialEvent;
         SocialEvent::create($socialEvent);
+		
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 
