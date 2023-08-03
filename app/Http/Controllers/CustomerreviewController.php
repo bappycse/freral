@@ -20,38 +20,39 @@ class CustomerreviewController extends Controller
     public function create(Request $request)
     {
         
-		if( $file = $request->file('image') ) {
-            $path = 'social_event/s';
-            $fileName = $this->file($file,$path,290,290);
-        }
-        $socialEvent = [
-            'name' => $request->name,
-            'image' => $fileName,
-            'url' => $request->url,
-            'status' => 0,
-        ];
-        // return $socialEvent;
-        SocialEvent::create($socialEvent);
-        return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
+		
     }
 
 
     public function store(Request $request)
     {
 		
-		if( $file = $request->file('image') ) {
-            $path = 'social_event/s';
-            $fileName = $this->file($file,$path,290,290);
-        }
-        $socialEvent = [
+		$request->validate([
+		   'file' => 'required|mimes:jpg,jpeg,png,csv,txt,xlx,xls,pdf|max:2048'
+		]);
+
+		$fileUpload = new FileUpload;
+
+		if($request->file()) {
+			$file_name = time().'_'.$request->file->getClientOriginalName();
+			$file_path = $request->file('file')->storeAs('social_event/s', $file_name, 'public');
+
+			$fileUpload->name = time().'_'.$request->file->getClientOriginalName();
+			$fileUpload->path = '/storage/' . $file_path;
+			$fileUpload->save();
+
+			return response()->json(['success'=>'File uploaded successfully.']);
+		}
+		
+		$socialEvent = [
             'name' => $request->name,
-            'image' => $fileName,
+            'image' => $file_name,
             'url' => $request->url,
             'status' => 0,
         ];
         // return $socialEvent;
         SocialEvent::create($socialEvent);
-        return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
+       
     }
 
     public function show($id)
