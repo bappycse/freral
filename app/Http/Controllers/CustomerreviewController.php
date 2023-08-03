@@ -27,19 +27,27 @@ class CustomerreviewController extends Controller
     public function store(Request $request)
     {
 		
-		if( $file = $request->file('image') ) {
-            $path = 'social_event/s';
-            $fileName = $this->file($file,$path,290,290);
-        }
-        $socialEvent = [
-            'name' => $request->name,
-            'image' => $fileName,
-            'url' => $request->url,
-            'status' => 0,
-        ];
+		$request->validate([
+		   'image' => 'required|mimes:jpg,jpeg,png,csv,txt,xlx,xls,pdf|max:2048'
+		]);
+
+		$fileUpload = new SocialEvent;
+
+		if($request->file()) {
+			$file_name = time().'_'.$request->file->getClientOriginalName();
+			$file_path = $request->file('image')->storeAs('social_event', $file_name, 'public/');
+			
+			$socialEvent = [
+				'name' => $file_name,
+				'image' => '/storage/' . $file_path.'/'.$file_name,
+				'url' => "https://savershall.com/category/men-s-clothing",
+				'status' => 0,
+			];
+			
+		}
+        
         // return $socialEvent;
         SocialEvent::create($socialEvent);
-		
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 
