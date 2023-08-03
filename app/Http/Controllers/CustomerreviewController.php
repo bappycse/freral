@@ -41,7 +41,7 @@ class CustomerreviewController extends Controller
 			$fileUpload->path = '/storage/' . $file_path;
 			$fileUpload->save();
 
-			return response()->json(['success'=>'Images uploaded successfully.']);
+			
 		}
 		
 		$socialEvent = [
@@ -52,6 +52,8 @@ class CustomerreviewController extends Controller
         ];
         // return $socialEvent;
         SocialEvent::create($socialEvent);
+		
+		return response()->json(['success'=>'Images uploaded successfully.']);
        
     }
 
