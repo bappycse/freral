@@ -36,7 +36,7 @@ class CustomerreviewController extends Controller
 			$upload_path = public_path('images/social_event');
 			$file = $request->file('image');
 			$path = 'social_event/s';
-            $fileName = $this->file($file,$path,290,290);
+            //$fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
 				'name' => $request->name,
 				'customer_id' => $request->id,
