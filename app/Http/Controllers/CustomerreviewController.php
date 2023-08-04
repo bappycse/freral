@@ -37,7 +37,7 @@ class CustomerreviewController extends Controller
 			$upload_path = public_path('images/social_event');
 			$image = $request->file('image');
 			$file_name = $image->getClientOriginalName();
-			$imageName = time() . '.' . $image->getClientOriginalExtension();
+			$generated_new_name = time() . '.' . $image->getClientOriginalExtension();
 			$image->move($upload_path, $generated_new_name);
 			$socialEvent = [
 				'name' => $file_name,
