@@ -34,18 +34,8 @@ class CustomerreviewController extends Controller
 		$fileUpload = new SocialEvent;
 
 		if($request->hasFile('image')) {
-			$upload_path = public_path('social_event');
-			$file_name = $request->file->getClientOriginalName();
-			$generated_new_name = time() . '.' . $request->file->getClientOriginalExtension();
-			$request->file->move($upload_path, $generated_new_name);
-			//$file_path = $request->file('image')->storeAs('social_event', $file_name, 'public/');
-			
-			$socialEvent = [
-				'name' => $file_name,
-				'image' => $upload_path.'/'.$generated_new_name,
-				'url' => "https://savershall.com/category/men-s-clothing",
-				'status' => 0,
-			];
+			$image = $request->file('image');
+			return $image;
 			
 		}else{
 			return response()->json(['message' => 'No image uploaded'], 400);
@@ -55,6 +45,23 @@ class CustomerreviewController extends Controller
         SocialEvent::create($socialEvent);
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
+	
+	public function imageupload(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
+        ]);
+
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images'), $imageName);
+
+            return response()->json(['message' => 'Image uploaded successfully']);
+        } else {
+            return response()->json(['message' => 'No image uploaded'], 400);
+        }
+    }
 
     public function show($id)
     {
