@@ -33,6 +33,7 @@ class CustomerreviewController extends Controller
 
 		if($request->hasFile('image')) {
             $path = 'social_event/s';
+			$file = $request->file('image');
             $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
 				'name' => $request->name,
