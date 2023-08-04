@@ -37,8 +37,9 @@ class CustomerreviewController extends Controller
             $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
 				'name' => $request->name,
+				'customer_id' => $request->id,
 				'image' => $fileName,
-				'url' => $request->url,
+				'url' => '',
 				'status' => 0,
 			];
 			return response()->json(['message' => 'Image uploaded successfully']);
