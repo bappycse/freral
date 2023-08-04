@@ -31,25 +31,20 @@ class CustomerreviewController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
         ]);
 
-		$fileUpload = new SocialEvent;
-
-		if($request->hasFile('image')) {
-			$upload_path = public_path('images/social_event');
-			$image = $request->file('image');
-			$file_name = $image->getClientOriginalName();
-			$generated_new_name = time() . '.' . $image->getClientOriginalExtension();
-			$image->move($upload_path, $generated_new_name);
+		if( $file = $request->file('image') ) {
+            $path = 'social_event/s';
+            $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
-				'name' => $file_name,
-				'image' => $upload_path.'/'.$generated_new_name,
-				'url' => "https://savershall.com/category/men-s-clothing",
+				'name' => $request->name,
+				'image' => $fileName,
+				'url' => $request->url,
 				'status' => 0,
 			];
-			SocialEvent::create($socialEvent);
 			return response()->json(['message' => 'Image uploaded successfully']);
-		}else{
+        }else{
 			return response()->json(['message' => 'No image uploaded'], 400);
 		}
+        
        
     }
 	
