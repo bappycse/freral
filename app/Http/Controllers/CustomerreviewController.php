@@ -22,33 +22,63 @@ class CustomerreviewController extends Controller
         
 		
     }
-
-
-    public function store(Request $request)
+	
+	public function store(Request $request)
     {
 		
 		$request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
         ]);
 
+		$fileUpload = new SocialEvent;
+
 		if($request->hasFile('image')) {
-            $path = 'social_event/s';
+			$upload_path = public_path('images/social_event');
 			$file = $request->file('image');
+			$path = 'social_event/s';
             $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
 				'name' => $request->name,
 				'customer_id' => $request->id,
 				'image' => $fileName,
 				'url' => '',
+				'web_id' => 1,
 				'status' => 0,
 			];
+			SocialEvent::create($socialEvent);
 			return response()->json(['message' => 'Image uploaded successfully']);
-        }else{
+		}else{
 			return response()->json(['message' => 'No image uploaded'], 400);
 		}
-        
        
     }
+
+    // public function store(Request $request)
+    // {
+		
+		// $request->validate([
+            // 'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
+        // ]);
+
+		// if($request->hasFile('image')) {
+            // $path = 'social_event/s';
+			// $file = $request->file('image');
+            // $fileName = $this->file($file,$path,290,290);
+			// $socialEvent = [
+				// 'name' => $request->name,
+				// 'customer_id' => $request->id,
+				// 'image' => $fileName,
+				// 'url' => '',
+				// 'web_id' => 1,
+				// 'status' => 0,
+			// ];
+			// return response()->json(['message' => 'Image uploaded successfully']);
+        // }else{
+			// return response()->json(['message' => 'No image uploaded'], 400);
+		// }
+        
+       
+    // }
 	
 	// public function imageupload(Request $request)
     // {
