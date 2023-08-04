@@ -35,9 +35,7 @@ class CustomerreviewController extends Controller
             $image->move(public_path('images'), $imageName);
 
             return response()->json(['message' => 'Image uploaded successfully']);
-        }else{
-            return response()->json(['message' => 'No image uploaded'], 400);
-        }
+        }
     }
 
     public function show($id)
