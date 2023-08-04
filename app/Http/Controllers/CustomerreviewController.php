@@ -35,7 +35,8 @@ class CustomerreviewController extends Controller
 
 		if($request->hasFile('image')) {
 			$image = $request->file('image');
-			return $image;
+			$imageName = time() . '.' . $image->getClientOriginalExtension();
+			return $imageName;
 			
 		}else{
 			return response()->json(['message' => 'No image uploaded'], 400);
