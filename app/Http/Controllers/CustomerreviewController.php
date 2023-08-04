@@ -28,30 +28,18 @@ class CustomerreviewController extends Controller
     {
 		
 		$request->validate([
-		   'image' => 'required|mimes:jpg,jpeg,png,csv,txt,xlx,xls,pdf|max:2048'
-		]);
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
+        ]);
 
-		//$fileUpload = new SocialEvent;
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('images/social_event'), $imageName);
 
-		if($request->file()) {
-			$upload_path = public_path('images/social_event');
-			//$file_name = $request->file->getClientOriginalName();
-			$generated_new_name = time() . '.' . $request->file->getClientOriginalExtension();
-			$request->file->move($upload_path, $generated_new_name);
-			//$file_path = $request->file('image')->storeAs('social_event', $file_name, 'public/');
-			
-			$socialEvent = [
-				'name' => 'FOuad Emran',
-				'image' => $upload_path.'/'.$generated_new_name,
-				'url' => "https://savershall.com/category/men-s-clothing",
-				'status' => 0,
-			];
-			
-		}
-        
-        // return $socialEvent;
-        SocialEvent::create($socialEvent);
-        return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
+            return response()->json(['message' => 'Image uploaded successfully']);
+        } else {
+            return response()->json(['message' => 'No image uploaded'], 400);
+        }
     }
 
     public function show($id)
