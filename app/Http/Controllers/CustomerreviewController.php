@@ -31,7 +31,7 @@ class CustomerreviewController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
         ]);
 
-		if( $file = $request->file('image') ) {
+		if($request->hasFile('image')) {
             $path = 'social_event/s';
             $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
