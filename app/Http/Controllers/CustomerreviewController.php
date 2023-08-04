@@ -46,22 +46,22 @@ class CustomerreviewController extends Controller
         return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
     }
 	
-	public function imageupload(Request $request)
-    {
-        $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
-        ]);
+	// public function imageupload(Request $request)
+    // {
+        // $request->validate([
+            // 'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
+        // ]);
 
-        if ($request->hasFile('image')) {
-            $image = $request->file('image');
-            $imageName = time() . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('images'), $imageName);
+        // if ($request->hasFile('image')) {
+            // $image = $request->file('image');
+            // $imageName = time() . '.' . $image->getClientOriginalExtension();
+            // $image->move(public_path('images'), $imageName);
 
-            return response()->json(['message' => 'Image uploaded successfully']);
-        } else {
-            return response()->json(['message' => 'No image uploaded'], 400);
-        }
-    }
+            // return response()->json(['message' => 'Image uploaded successfully']);
+        // } else {
+            // return response()->json(['message' => 'No image uploaded'], 400);
+//         }
+//     }
 
     public function show($id)
     {
