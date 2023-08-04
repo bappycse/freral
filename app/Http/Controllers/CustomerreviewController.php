@@ -10,6 +10,14 @@ use App\Helper\File;
 class CustomerreviewController extends Controller
 {
     //
+	use File;
+	function __construct()
+    {
+         $this->middleware('permission:social_events-list|social_events-create|social_events-edit|social_events-delete', ['only' => ['index','show']]);
+         $this->middleware('permission:social_events-create', ['only' => ['create','store']]);
+         $this->middleware('permission:social_events-edit', ['only' => ['edit','update']]);
+         $this->middleware('permission:social_events-delete', ['only' => ['destroy']]);
+    }
 	 public function index()
     {
         $socialEvents = SocialEvent::orderBy('id', 'DESC')->get();
@@ -30,13 +38,9 @@ class CustomerreviewController extends Controller
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
         ]);
 
-		$fileUpload = new SocialEvent;
-
-		if($request->hasFile('image')) {
-			$upload_path = public_path('images/social_event');
-			$file = $request->file('image');
-			$path = 'social_event/s';
-            //$fileName = $this->file($file,$path,290,290);
+		if( $file = $request->file('image') ) {
+            $path = 'social_event/s';
+            $fileName = $this->file($file,$path,290,290);
 			$socialEvent = [
 				'name' => $request->name,
 				'customer_id' => $request->id,
@@ -47,10 +51,10 @@ class CustomerreviewController extends Controller
 			];
 			SocialEvent::create($socialEvent);
 			return response()->json(['message' => 'Image uploaded successfully']);
-		}else{
+        }else{
 			return response()->json(['message' => 'No image uploaded'], 400);
 		}
-       
+    
     }
 
     // public function store(Request $request)
