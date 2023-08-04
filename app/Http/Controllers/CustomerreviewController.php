@@ -34,17 +34,23 @@ class CustomerreviewController extends Controller
 		$fileUpload = new SocialEvent;
 
 		if($request->hasFile('image')) {
+			$upload_path = public_path('images/social_event');
 			$image = $request->file('image');
+			$file_name = $image->getClientOriginalName();
 			$imageName = time() . '.' . $image->getClientOriginalExtension();
-			return $imageName;
-			
+			$image->move($upload_path, $generated_new_name);
+			$socialEvent = [
+				'name' => $file_name,
+				'image' => $upload_path.'/'.$generated_new_name,
+				'url' => "https://savershall.com/category/men-s-clothing",
+				'status' => 0,
+			];
+			SocialEvent::create($socialEvent);
+			return response()->json(['message' => 'Image uploaded successfully']);
 		}else{
 			return response()->json(['message' => 'No image uploaded'], 400);
 		}
-        
-        // return $socialEvent;
-        SocialEvent::create($socialEvent);
-        return redirect()->route('admin.social_events.index')->with('success', 'Social Event Created successfully!');
+       
     }
 	
 	// public function imageupload(Request $request)
