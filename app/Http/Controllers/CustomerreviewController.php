@@ -31,17 +31,17 @@ class CustomerreviewController extends Controller
 		   'image' => 'required|mimes:jpg,jpeg,png,csv,txt,xlx,xls,pdf|max:2048'
 		]);
 
-		$fileUpload = new SocialEvent;
+		//$fileUpload = new SocialEvent;
 
 		if($request->file()) {
 			$upload_path = public_path('social_event');
-			$file_name = $request->file->getClientOriginalExtension();
+			//$file_name = $request->file->getClientOriginalName();
 			$generated_new_name = time() . '.' . $request->file->getClientOriginalExtension();
 			$request->file->move($upload_path, $generated_new_name);
 			//$file_path = $request->file('image')->storeAs('social_event', $file_name, 'public/');
 			
 			$socialEvent = [
-				'name' => $file_name,
+				'name' => 'FOuad Emran',
 				'image' => $upload_path.'/'.$generated_new_name,
 				'url' => "https://savershall.com/category/men-s-clothing",
 				'status' => 0,
