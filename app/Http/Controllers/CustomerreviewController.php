@@ -26,21 +26,20 @@ class CustomerreviewController extends Controller
 
     public function store(Request $request)
     {
-		
-		$request->validate([
+        $request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5048'
         ]);
 
         if ($request->hasFile('image')) {
             $image = $request->file('image');
             $imageName = time() . '.' . $image->getClientOriginalExtension();
-            $image->move(public_path('images/social_event'), $imageName);
+            $image->move(public_path('images'), $imageName);
 
             return response()->json(['message' => 'Image uploaded successfully']);
-        }else{
-            return response()->json(['message' => 'No image uploaded'], 400);
+        } else {
+            return response()->json(['message' => 'No image uploaded'], 400);
         }
-	}
+    }
 
     public function show($id)
     {
