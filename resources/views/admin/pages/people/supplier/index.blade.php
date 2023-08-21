@@ -166,12 +166,12 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="md-form mb-4">
+                                <!--div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="company">Company</label>
                                     <input type="text" id="company" name="company" class="form-control">
-                                </div>
+                                </div-->
                                 <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="name">Name</label>
+                                    <label data-error="wrong" data-success="right" for="name">Name/Company</label>
                                     <input type="text" name="name" id="name" class="form-control validate"
                                         required>
                                     @error('name')
@@ -180,8 +180,7 @@
                                 </div>
                                 <div class="md-form mb-4">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
-                                    <input type="email" name="email" id="email" class="form-control validate"
-                                        required>
+                                    <input type="email" name="email" id="email" class="form-control validate">
                                     <span id="email_error"></span>
                                     @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>

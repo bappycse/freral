@@ -567,8 +567,7 @@
                             </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="email">Email Address</label>
-                                <input type="email" name="email" id="email" class="form-control validate"
-                                    required>
+                                <input type="email" name="email" id="email" class="form-control validate">
                                 <span id="email_error"></span>
                                 @error('email')
                                     <div class="alert alert-danger">{{ $message }}</div>

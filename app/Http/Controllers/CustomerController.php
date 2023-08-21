@@ -60,7 +60,6 @@ class CustomerController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'phone' => 'required|unique:customers',
-            'email' => 'required|email|unique:customers',
             'address' => 'required',
             'district_id' => 'required',
             'area_id' => 'required',
@@ -124,7 +123,6 @@ class CustomerController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'phone' => 'required|unique:customers,phone,' . $id,
-            'email' => 'required|email|unique:customers,email,' . $id,
             'address' => 'required',
             'district_id' => 'required',
         ]);
@@ -310,6 +308,13 @@ class CustomerController extends Controller
             return response()->json($data);
         }
     }
+	 public function getallDistrict(Request $request)
+    {
+        if ($request->ajax()) {
+            $data['districts'] = District::where('status', 1)->get();
+            return response()->json($data);
+        }
+    }
 
     public function getArea(Request $request)
     {
@@ -327,7 +332,6 @@ class CustomerController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'phone' => 'required|unique:customers',
-            'email' => 'required|email|unique:customers',
             'address' => 'required',
             'district_id' => 'required',
         ]);

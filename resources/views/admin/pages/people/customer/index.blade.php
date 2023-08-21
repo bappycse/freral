@@ -186,7 +186,7 @@
                                 <div class="md-form mb-4">
                                     <label for="email">Email Address</label>
                                     <input type="email" name="email" id="email" class="form-control validate"
-                                        placeholder="Email" required>
+                                        placeholder="Email" >
                                     <span id="email_error"></span>
                                     @error('email')
                                         <div class="alert alert-danger">{{ $message }}</div>

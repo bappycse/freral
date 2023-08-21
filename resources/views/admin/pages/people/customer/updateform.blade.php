@@ -13,7 +13,7 @@
                 <div class="md-form mb-4">
                     <label for="email_">Email</label>
                     <input type="email" name="email" id="edit_email" value="{{ $customer->email }}"
-                        class="form-control validate" required>
+                        class="form-control validate" >
                     <span id="email_error"></span>
                 </div>
                 <div class="md-form mb-4">

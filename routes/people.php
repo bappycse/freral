@@ -93,6 +93,8 @@ Route::group(['prefix' => 'admin/people', 'as' => 'admin.', 'middleware' => ['au
 
     Route::get('get-district', [CustomerController::class, 'getDistrict'])
         ->name('people.getDistrict');
+		Route::get('get-alldistrict', [CustomerController::class, 'getallDistrict'])
+        ->name('people.getallDistrict');
     Route::get('get-area', [CustomerController::class, 'getArea'])
         ->name('people.getArea');
 });

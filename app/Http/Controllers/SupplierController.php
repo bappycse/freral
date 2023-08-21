@@ -40,7 +40,6 @@ class SupplierController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'email' => 'required|email|unique:suppliers,email',
             'phone' => 'required',
         ]);
         $supplierData = [
