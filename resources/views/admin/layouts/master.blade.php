@@ -125,8 +125,8 @@
 						@enderror
 					</div>
 					<div class="md-form mb-4">
-						<label data-error="wrong" data-success="right" for="district">District *</label>
-						<select class="form-control validate" name="district" id="district_id_memu"
+						<label data-error="wrong" data-success="right" for="district_id_memu">District *</label>
+						<select class="form-control validate" name="district_id" id="district_id_memu"
 							onChange="getAreamenu()" required>
 							<option value="">Select District</option>
 						</select>
