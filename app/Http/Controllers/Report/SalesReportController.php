@@ -34,10 +34,10 @@ class SalesReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )->where('order_status',2)
+            )->whereNotIn('order_status',[0,1,3])
             ->get();
 		//return $data;
-        $request->session()->put('sale_data',  $data);
+        //$request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data'));
     }
 	public function saleReport(Request $request)

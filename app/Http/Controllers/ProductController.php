@@ -57,7 +57,7 @@ class ProductController extends Controller
 
     public function index()
     {
-        $warehouses = Warehouse::all();
+        $warehouses = Warehouse::where('status',1)->get();
         $products = Product::with([
             'brand',
             'unit'
@@ -437,7 +437,9 @@ class ProductController extends Controller
         },'productImages' => function ($query) {
 			$query->where('web_id',1);
 		}, 'productPrices' => function ($query) {
-            $query->with('warehouse');
+            $query->with(['warehouse'=> function ($query) {
+				$query->where('status',1);
+			}]);
         }, 'purchase_item'])->findOrFail($request->id);
         if ($result->purchase_item->sum('quantity') > 0) {
             $result->avg_cost = ceil($result->purchase_item->sum('total_cost') / $result->purchase_item->sum('quantity'));
@@ -472,7 +474,7 @@ class ProductController extends Controller
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
         $m_countries = ManufactureCountry::all();
-        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $warehouses = Warehouse::where('status',1)->orderBy('id', 'ASC')->get();
         $product_units = ProductUnit::orderBy('id', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 

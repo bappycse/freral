@@ -61,7 +61,7 @@
                     @include('admin.alert_message')
                     <div id="form" style="display: block;">
 
-                        <form action="{{ route('admin.report.sale_report') }}" method="GET">
+                        <form action="{{ route('admin.report.sale_profit') }}" method="GET">
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="form-group">
