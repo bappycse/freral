@@ -204,24 +204,38 @@ class ProductController extends Controller
                 $pp = [];
                 $warehouses = Warehouse::all();
                 foreach ($warehouses as $key => $value) {
-					return $request->offer_price_2[$key];
+					$price=$request->offer_price_2[$key];
+					$price_2=$request->price_2[$key];
+					$offer_price=$request->offer_price[$key];
+					$offer_price_2=$request->offer_price_2[$key];
+					$quantity=$request->quantity[$key];
+					$offer_start_date=$request->offer_start_date[$key];
+					$offer_start_date_2=$request->offer_start_date_2[$key];
+					$offer_end_date=$request->offer_end_date[$key];
+					$offer_end_date_2=$request->offer_end_date_2[$key];
+					$tier_price_one=$request->tier_price_one[$key];
+					$tier_quantity_one=$request->tier_quantity_one[$key];
+					$tier_price_two=$request->tier_price_two[$key];
+					$tier_quantity_two=$request->tier_quantity_two[$key];
+					$tier_price_three=$request->tier_price_three[$key];
+					$tier_quantity_three=$request->tier_quantity_three[$key];
                     $price = [
                         'warehouse_id' => $value->id,
-                        'price' => $request->price[$key],
-                        'price_2' => $request->price_2[$key],
-                        'offer_price' => $request->offer_price[$key],
-                        'offer_price_2' => $request->offer_price_2[$key],
-                        'quantity' => $request->quantity[$key],
-                        'offer_start_date' => $request->offer_start_date[$key],
-                        'offer_start_date_2' => $request->offer_start_date_2[$key],
-                        'offer_end_date' => $request->offer_end_date[$key],
-                        'offer_end_date_2' => $request->offer_end_date_2[$key],
-                        'tier_price_one' => $request->tier_price_one[$key],
-                        'tier_quantity_one' => $request->tier_quantity_one[$key],
-                        'tier_price_two' => $request->tier_price_two[$key],
-                        'tier_quantity_two' => $request->tier_quantity_two[$key],
-                        'tier_price_three' => $request->tier_price_three[$key],
-                        'tier_quantity_three' => $request->tier_quantity_three[$key],
+                        'price' => $price,
+                        'price_2' => $price_2,
+                        'offer_price' => $offer_price,
+                        'offer_price_2' => $offer_price_2,
+                        'quantity' => $quantity,
+                        'offer_start_date' => $offer_start_date,
+                        'offer_start_date_2' => $offer_start_date_2,
+                        'offer_end_date' => $offer_end_date,
+                        'offer_end_date_2' => $offer_end_date_2,
+                        'tier_price_one' => $tier_price_one,
+                        'tier_quantity_one' => $tier_quantity_one,
+                        'tier_price_two' => $tier_price_two,
+                        'tier_quantity_two' => $tier_quantity_two,
+                        'tier_price_three' => $tier_price_three,
+                        'tier_quantity_three' => $tier_quantity_three,
                     ];
                     array_push($pp, $price);
                 }
