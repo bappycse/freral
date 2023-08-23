@@ -202,7 +202,7 @@ class ProductController extends Controller
                 $data = $sdata;
 
                 $pp = [];
-                $warehouses = Warehouse::where('staus',1)->get();
+                $warehouses = Warehouse::where('status',1)->get();
                 foreach ($warehouses as $key => $value) {
 
                     $price = [
