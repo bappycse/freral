@@ -1213,11 +1213,12 @@ class SaleController extends Controller
     }
     public function change_order_status(Request $request)
     {
-        return $request->order_id;
+        //return $request->order_id;
         $productOrder = ProductOrder::findOrFail($request->order_id);
+		return $productOrder;
         $order_items =  $productOrder->with('order_items')->get();
 		
-		return $order_items;
+		//return $order_items;
 
         if ($request->order_status == 0) {
             // foreach ($order_items  as $item) {
