@@ -1218,7 +1218,7 @@ class SaleController extends Controller
 		return $productOrder;
         $order_items =  $productOrder->with('order_items')->get();
 		
-		//return $order_items;
+		return $order_items;
 
         if ($request->order_status == 0) {
             // foreach ($order_items  as $item) {
