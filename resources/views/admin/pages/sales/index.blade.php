@@ -662,8 +662,8 @@
 
                     })
                     .done(function(data) {
-                        window.location.reload();
-                        // console.log(data);
+                        //window.location.reload();
+                        console.log(data);
 
                     })
                     .fail(function(jqXHR, ajaxOptions, thrownError) {
