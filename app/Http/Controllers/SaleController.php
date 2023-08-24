@@ -1215,8 +1215,8 @@ class SaleController extends Controller
     {
         //return $request->order_id;
         $productOrder = ProductOrder::findOrFail($request->order_id);
-		return $productOrder;
-        $order_items =  $productOrder->with('order_items')->get();
+		//return $productOrder;
+        $order_items =  $productOrder->with('order_items_by_id')->get();
 		
 		return $order_items;
 
