@@ -1218,18 +1218,18 @@ class SaleController extends Controller
 		//return $productOrder;
         $order_items =  ProductOrderItem::where('product_order_id',$request->order_id)->get();
 		
-		return $order_items;
+		//return $order_items;
 
         if ($request->order_status == 0) {
-            // foreach ($order_items  as $item) {
-                // ProductPrice::where('product_id', $item->product_id)
-                    // ->where('warehouse_id', $item->warehouse_id)
-                    // ->increment('quantity', $item->quantity);
-            // }
+            foreach ($order_items  as $item) {
+                ProductPrice::where('product_id', $item->product_id)
+                    ->where('warehouse_id', $item->warehouse_id)
+                    ->increment('quantity', $item->quantity);
+            }
         }
 
-        //$productOrder->update(array('order_status' => $request->order_status));
+        $productOrder->update(array('order_status' => $request->order_status));
 
-        //return back()->with('success', 'Change Order Status Successfully!');
+        return back()->with('success', 'Change Order Status Successfully!');
     }
 }
