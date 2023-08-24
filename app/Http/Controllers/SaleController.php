@@ -1213,16 +1213,18 @@ class SaleController extends Controller
     }
     public function change_order_status(Request $request)
     {
-        return $request->all();
+        //return $request->all();
         $productOrder = ProductOrder::findOrFail($request->order_id);
         $order_items =  $productOrder->with('order_items')->get();
+		
+		print_r($order_items);exit;
 
         if ($request->order_status == 0) {
-            foreach ($order_items  as $item) {
-                ProductPrice::where('product_id', $item->product_id)
-                    ->where('warehouse_id', $item->warehouse_id)
-                    ->increment('quantity', $item->quantity);
-            }
+            // foreach ($order_items  as $item) {
+                // ProductPrice::where('product_id', $item->product_id)
+                    // ->where('warehouse_id', $item->warehouse_id)
+                    // ->increment('quantity', $item->quantity);
+            // }
         }
 
         //$productOrder->update(array('order_status' => $request->order_status));
