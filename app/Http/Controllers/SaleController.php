@@ -1225,8 +1225,8 @@ class SaleController extends Controller
             }
         }
 
-        $productOrder->update(array('order_status' => $request->order_status));
+        //$productOrder->update(array('order_status' => $request->order_status));
 
-        return back()->with('success', 'Change Order Status Successfully!');
+        //return back()->with('success', 'Change Order Status Successfully!');
     }
 }
