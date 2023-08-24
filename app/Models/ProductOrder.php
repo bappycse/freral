@@ -27,7 +27,7 @@ class ProductOrder extends Model
 
     public function order_items(): HasMany
     {
-        return $this->hasMany(ProductOrderItem::class);
+        return $this->hasMany(ProductOrderItem::class,'order_id');
     }
     public function customer_payments(): HasMany
     {
