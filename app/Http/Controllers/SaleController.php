@@ -1217,7 +1217,7 @@ class SaleController extends Controller
         $productOrder = ProductOrder::findOrFail($request->order_id);
         $order_items =  $productOrder->with('order_items')->get();
 		
-		print_r($order_items);exit;
+		return $order_items;
 
         if ($request->order_status == 0) {
             // foreach ($order_items  as $item) {
