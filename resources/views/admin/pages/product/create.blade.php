@@ -257,13 +257,13 @@
                         <div class="col-md-6">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="price_{{ $item->id }}">Price</label>
+                                    <label for="price_{{ $item->id }}">SH Price</label>
                                     <input class="form-control set_null" type="number" min="1" value="0"
                                         name="price[]" id="price_{{ $item->id }}" required>
                                     <div class="error-msg" id="price_{{ $item->id }}_error"></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="price_2_{{ $item->id }}">Price 02</label>
+                                    <label for="price_2_{{ $item->id }}">EU Price</label>
                                     <input class="form-control set_null" type="number" min="1" value="0"
                                         name="price_2[]" id="price_2_{{ $item->id }}" required>
                                     <div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
@@ -271,13 +271,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="offer_price_{{ $item->id }}">Offer Price</label>
+                                    <label for="offer_price_{{ $item->id }}">SH Offer Price</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="offer_price[]" value="0" id="offer_price_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="offer_price_2_{{ $item->id }}">Offer Price 02</label>
+                                    <label for="offer_price_2_{{ $item->id }}">EU Offer Price</label>
                                     <input class="form-control set_null" type="number" min="1"
                                         name="offer_price_2[]" value="0" id="offer_price_2_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
@@ -285,13 +285,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date 01</label>
+                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date SH</label>
                                     <input class="form-control" type="date" name="offer_start_date[]"
                                         value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date 02</label>
+                                    <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date EU</label>
                                     <input class="form-control" type="date" name="offer_start_date_2[]"
                                         value="{{ date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
@@ -300,13 +300,13 @@
 
                             <div class="row">
                                 <div class="col-md-6">
-                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date 01</label>
+                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date SH</label>
                                     <input class="form-control" type="date" name="offer_end_date[]"
                                         value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="offer_end_date_2_{{ $item->id }}">Offer End Date 02</label>
+                                    <label for="offer_end_date_2_{{ $item->id }}">Offer End Date EU</label>
                                     <input class="form-control" type="date" name="offer_end_date_2[]"
                                         value="{{ date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
                                     <div class="error-msg" id=""></div>

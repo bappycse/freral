@@ -190,6 +190,11 @@
 																@elseif($data->payment_status == 1)
 																	<b>
 																		{{ 'Paid' }}
+																		<style>
+																			#list_table {
+																			  background: url("https://eurasiasupplies.com/eurasia/images/paid_trans.png") no-repeat;
+																			}
+																		</style>
 																	</b>
 																@else
 																	<b>
