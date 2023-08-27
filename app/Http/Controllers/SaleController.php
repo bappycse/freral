@@ -964,7 +964,12 @@ class SaleController extends Controller
     }
     public function printInvoice($id)
     {
-        $data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
+        $product_order=['print_status' => 1];
+		
+		$productOrder = ProductOrder::findOrFail($id);
+        $productOrder->update($product_order);
+		
+		$data =  ProductOrder::with('order_items', 'area', 'district', 'warehouse', 'user')->findOrFail($id);
 		$sales_return = ProductReturn::with(['customer', 'user', 'warehouse', 'product_return_item' => function ($q) {
             $q->with(['product' => function ($q) {
                 $q->with('brand');

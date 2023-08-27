@@ -495,7 +495,7 @@ class ProductController extends Controller
     public function update(Request $request, $id)
     {
         $sdata = $request->session()->get('product');
-		//print_r($sdata);exit;
+		//echo $sdata['sku'];exit;
 
         $product_model = Product::find($id);
 		//print_r($product_model);exit;
@@ -503,6 +503,8 @@ class ProductController extends Controller
         $data = $sdata;
 		// $data['slug'] = $product_model->slug;
 		// $data['name'] = $product_model->name;
+		
+		//$data['sku'] = $sdata->sku;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
         $data['product_created_date'] = $request->product_created_date;

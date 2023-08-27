@@ -229,7 +229,13 @@
                                                 @if ($item->order_status == 0)
                                                     <span class="label label-danger">{{ 'Canceled' }}</span>
                                                 @elseif ($item->order_status == 1)
-                                                    <span class="label label-info">{{ 'Pending' }}</span>
+                                                    <span class="label label-info">
+													@if($item->print_status==1)
+														<b style="color:red">{{ 'Pending' }}</b>
+													@else
+														{{ 'Pending' }}
+													@endif
+													</span>
                                                 @elseif ($item->order_status == 2)
                                                     <span class="label label-info">{{ 'Confirm' }}</span>
                                                 @elseif ($item->order_status == 3)
