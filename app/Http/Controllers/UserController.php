@@ -24,10 +24,10 @@ class UserController extends Controller
         $roles = Role::all();
         $users = User::where('is_deleted', 0)
             ->orderBy('id', 'DESC')
-            ->paginate(5);
+            ->paginate(100);
         $warehouse = Warehouse::where('status',1)->get();
         return view('admin.pages.people.users.index', compact('users', 'roles','warehouse'))
-            ->with('i', ($request->input('page', 1) - 1) * 5);
+            ->with('i', ($request->input('page', 1) - 1) * 100);
     }
 
     public function create()
@@ -39,7 +39,7 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        return $this->validate($request, [
+        $this->validate($request, [
             'name' => 'required',
             'phone' => 'required|unique:users,email',
             'email' => 'required|email|unique:users,email',
