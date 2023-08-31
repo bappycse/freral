@@ -299,6 +299,10 @@
                                                                     class="sledit"> <i class="fa fa-edit"></i>Edit
                                                                     Sale</a>
                                                             </li>
+															<li><a href="#" onClick="addressEdit({{ $item->id }})" data-toggle="modal" data-target="#modaladdressform"
+                                                                    class="sledit"> <i class="fa fa-edit"></i>Edit
+                                                                    Order Address</a>
+                                                            </li>
                                                         @endif
                                                         {{-- <li>
                                                             <a href=""><i class="fa fa-plus-circle"></i> Duplicate
@@ -526,6 +530,17 @@
             </div>
         </div>
     </div>
+	
+	<div class="modal fade" id="modaladdressform" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+
+                <span id="addressdetails_content"></span>
+
+            </div>
+        </div>
+    </div>
 @endsection
 
 
@@ -551,6 +566,27 @@
                 .done(function(data) {
 
                     $("#details_content").html(data.html);
+                    // console.log(data);
+
+                })
+                .fail(function(jqXHR, ajaxOptions, thrownError) {
+                    alert("server not responding....");
+                })
+        }
+		function addressEdit(saletId) {
+            // console.log(saletId);
+            $.ajax({
+                    url: '{{ URL::route('admin.sales.orderaddressmodal', 'saletId') }}',
+                    type: 'GET',
+                    data: {
+                        id: saletId
+                    },
+
+                })
+
+                .done(function(data) {
+
+                    $("#addressdetails_content").html(data.html);
                     // console.log(data);
 
                 })
@@ -584,6 +620,31 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
+        }
+
+		function getorderArea() {
+            var district_id = $('#orderdistrict_id').val();
+            // console.log(district_id);
+            $.ajax({
+                type: "get",
+                url: "{{ route('admin.people.getArea') }}",
+                data: {
+                    district_id
+                },
+                dataType: "json",
+                success: function(response) {
+                    // console.log(response.area);
+                    var ht = `<select class="form-control" name="area_id" required>`;
+                    $.each(response.area, function(key, value) {
+                        ht += `<option value="${value.id}">${value.name}</option>`;
+                        console.log(value);
+                    });
+                    ht += `</select>`;
+                    $('#orderar').html('');
+                    $('#orderarea').html(ht);
+
+                }
+            });
         }
 
         function payingBy() {

@@ -25,6 +25,13 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.edit');
     Route::patch('update/{id}', [SaleController::class, 'update'])
         ->name('sales.update');
+		
+	Route::get('sales-orderaddressmodal/{id}', [SaleController::class, 'sales_orderaddressmodal'])
+        ->name('sales.orderaddressmodal');
+		
+	Route::post('orderaddressupdate/{id}', [SaleController::class, 'orderaddressupdate'])
+        ->name('sales.orderaddressupdate');
+		
     Route::delete('delete/{id}', [SaleController::class, 'destroy'])
         ->name('sales.destroy');
 

@@ -235,7 +235,7 @@
                                 <div class="md-form mb-4">
                                     <label for="state">Area</label>
                                     <span id="ar">
-                                        <select class="form-control" name="area_name">
+                                        <select class="form-control" id="area_id" name="area_name">
                                             <option value="">Select Area</option>
                                         </select>
                                     </span>

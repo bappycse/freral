@@ -113,16 +113,23 @@
 									<td align="right" valign="top" width="50%">
 										<table width="95%" border="0" cellpadding="0" cellspacing="0">
 											<tr>
-												<td class="borderLt borderR padding15x10 tableHead">Shipping Address</td>
+												<td class="borderLt borderR padding15x10 tableHead">Shipping Address:</td>
 											</tr>
 											<tr>
 												<td class="borderLt borderRb padding15x10"><br />
 													{{ ucfirst($data->name) }} <br />
-													{{ $data->address }}<br />
-													{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
-													{{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
-													<br />
-													{{ $data->phone }}
+													Address: @if ($data->address)
+														{{ $data->address }},
+													@endif
+													@if ($data->area)
+														{{ $data->area->name }},
+													@endif
+													<br/>
+													@if ($data->district)
+														{{ $data->district->district_name }}
+													@endif
+													<br/>
+													Phone:{{$data->phone}}
 												</td>
 											</tr>
 										</table>
@@ -448,11 +455,18 @@
 						<div class="col-xs-6">
 							<b>Shipping Address:</b><br>
 							{{ ucfirst($data->name) }} <br />
-							{{ $data->address }}<br />
-							{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
-							{{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
-							<br />
-							{{ $data->phone }}
+							Address: @if ($data->address)
+								{{ $data->address }},
+							@endif
+							@if ($data->area)
+								{{ $data->area->name }},
+							@endif
+							<br/>
+							@if ($data->district)
+								{{ $data->district->district_name }}
+							@endif
+							<br/>
+							Phone:{{$data->phone}}
 
 						</div>
 
@@ -810,11 +824,18 @@
 					<div class="col-xs-6">
 						<b>Shipping Address:</b><br>
 						{{ ucfirst($data->name) }} <br />
-						{{ $data->address }}<br />
-						{{ $data->area ? ucfirst($data->area->name) : '' }}<br />
-						{{ $data->district ? ucfirst($data->district->district_name) : '' }} <br />
-						<br />
-						{{ $data->phone }}
+						Address: @if ($data->address)
+								{{ $data->address }},
+							@endif
+							@if ($data->area)
+								{{ $data->area->name }},
+							@endif
+							<br/>
+							@if ($data->district)
+								{{ $data->district->district_name }}
+							@endif
+							<br/>
+							Phone:{{$data->phone}}
 
 					</div>
 
@@ -1047,8 +1068,8 @@
 										<td colspan="2">
 											<b>Do you want to return your item?</b><br />
 											Please read our return policy.<a
-												href="https://eurasiasupplies.com/terms-and-conditions/#answer4">
-												<b>https://eurasiasupplies.com/terms-and-conditions/#answer4</b>
+												href="https://eurasiasupplies.com/page/pages%2F4-terms-condition">
+												<b>https://eurasiasupplies.com/page/pages%2F4-terms-condition</b>
 											</a>
 											<br />
 										</td>
@@ -1065,8 +1086,8 @@
 										<td colspan="2">
 											<b>Do you want to return your item?</b><br />
 											Please read our return policy.<a
-												href="https://www.savershall.com/terms-and-conditions/#answer4">
-												<b>https://www.savershall.com/terms-and-conditions/#answer4</b>
+												href="https://www.savershall.com/pages%2Fterms-and-conditions">
+												<b>https://www.savershall.com/pages/terms-and-conditions</b>
 											</a>
 											<br />
 										</td>

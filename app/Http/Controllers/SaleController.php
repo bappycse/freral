@@ -1237,4 +1237,41 @@ class SaleController extends Controller
 
         return back()->with('success', 'Change Order Status Successfully!');
     }
+	public function sales_orderaddressmodal(Request $request){
+		$result = ProductOrder::with(['order_items' => function ($query) {
+            $query->orderBy('id', 'DESC');
+        }, 'user', 'area', 'district', 'warehouse', 'customer'])->findOrFail($request->id);
+
+		$districts = District::orderBy('district_name', 'ASC')->get();
+		
+        $view = view('admin.pages.sales.show-addresseditmodal', compact('result','districts'))->render();
+        return response()->json(['html' => $view]);
+	}
+	public function orderaddressupdate(Request $request, $id)
+    {
+        
+
+            $product_order = [
+                'district_id' => $request->district_id,
+                'area_id' => $request->area_id,
+
+                'name' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'address' => $request->address,
+                
+
+            ];
+
+            // return $product_order;
+
+            $productOrder = ProductOrder::findOrFail($id);
+            $productOrder->update($product_order);
+		//if($productOrder){
+            // 
+        // } else {
+           
+            return redirect('admin/sales/list')->with('success', 'Order Info & Address Updated Successfully!!!');
+        //}
+    }
 }
