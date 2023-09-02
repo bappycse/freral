@@ -60,11 +60,11 @@
                     @endif
                     <br>
                     Payment Status:
-                    @if ($result->payment_status == 2)
+                    @if ($result->payment_status == 2 && $result->due!=0)
                         <span class="payment_status label label-warning">{{ 'Partial' }}</span>
                     @elseif($result->payment_status == 0)
                         <span class="payment_status label label-danger">{{ 'Due' }}</span>
-                    @elseif($result->payment_status == 1)
+                    @elseif($result->payment_status == 1 || $result->due==0)
                         <span class="payment_status label label-success">{{ 'Paid' }}</span>
                     @endif
                     <br>

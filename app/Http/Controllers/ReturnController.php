@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
 use App\Models\ProductPrice;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Models\ProductReturn;
 use App\Models\TaxRate;
@@ -580,9 +581,17 @@ class ReturnController extends Controller
         $type = $request->type;
         // return $product_id;
 
-        $isOrdItem = ProductOrderItem::where('warehouse_id', $warehouse_id)
-            ->where('product_id', $product_id)
-            ->where('customer_id', $customer_id)->first();
+        // $isOrdItem = ProductOrderItem::where('warehouse_id', $warehouse_id)
+            // ->where('product_id', $product_id)
+            // ->where('customer_id', $customer_id)->first();
+			
+		$isOrdItem = DB::table('product_orders')
+            ->join('product_order_items', 'product_orders.id', '=', 'product_order_items.product_order_id')
+            ->select('product_order_items.*', 'product_order_items.customer_id')
+			->where('product_orders.warehouse_id',$warehouse_id)
+			->where('product_order_items.product_id',$product_id)
+			->where('product_orders.customer_id',$customer_id)
+            ->first();
 
         if ($isOrdItem) {
             $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')

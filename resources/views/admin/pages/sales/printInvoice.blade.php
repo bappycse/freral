@@ -194,7 +194,7 @@
 																	<b>
 																		{{ 'Due' }}
 																	</b>
-																@elseif($data->payment_status == 1)
+																@elseif($data->payment_status == 1 || $data->due==0)
 																	<b>
 																		{{ 'Paid' }}
 																		<style>
@@ -435,11 +435,11 @@
 							</div>
 							<div class="col-xs-6">
 								<p class="bold">Payment Status:
-									@if ($data->payment_status == 2)
+									@if ($data->payment_status == 2 && $data->due!=0)
 										<span class="payment_status label label-warning">{{ 'Partial' }}</span>
 									@elseif($data->payment_status == 0)
 										<span class="payment_status label label-danger">{{ 'Due' }}</span>
-									@elseif($data->payment_status == 1)
+									@elseif($data->payment_status == 1 || $data->due==0)
 										<span class="payment_status label label-success">{{ 'Paid' }}</span>
 									@endif
 									<br>
