@@ -82,7 +82,7 @@
                                                         <input name="supplier_id" id="supplier_id" type="hidden"
                                                             class="form-control"
                                                             value="{{ $product_details->supplier_id }}">
-                                                        <input type="text" name="supplier_id" class="form-control"
+                                                        <input type="text" name="supplier_name" class="form-control"
                                                             value="{{ $product_details->supplier ? $product_details->supplier->name : '' }} - {{ $product_details->supplier ? $product_details->supplier->phone : '' }}"
                                                             readonly>
                                                         <input type="hidden" id="getSupplierId" value="">
