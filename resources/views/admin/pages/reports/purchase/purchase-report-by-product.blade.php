@@ -109,6 +109,30 @@
                                 </ul>
                             </div>
                         </div>
+						<!--form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
+
+                            <table class="table">
+                                <tr>
+                                    <th style="width: 255px">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="10" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                            <option value="25" {{ $per_page == '200' ? 'selected' : '' }}>200</option>
+                                            <option value="50" {{ $per_page == '300' ? 'selected' : '' }}>300</option>
+                                            <option value="100" {{ $per_page == '400' ? 'selected' : '' }}>400</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th style="width: 300px">
+                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword"
+                                            class="form-control ui-autocomplete-input" placeholder="Search"
+                                            autocomplete="on">
+                                    </th>
+                                </tr>
+                            </table>
+
+                        </form-->
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -224,6 +248,10 @@
                                 </tr>
                             </tfoot>
                         </table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
@@ -279,13 +307,13 @@
             });
         });
 
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
 
-        });
+        // });
     </script>
     <script>
         function purchaseDetails(prsId) {

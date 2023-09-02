@@ -51,14 +51,16 @@ class PurchaseReportController extends Controller
 
     public function getPurchaseReportByItem(Request $request)
     {
+		$per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = PurchaseItem::with('purchase', 'warehouse', 'supplier', 'product', 'brand')
             ->withReportFilters(
                 $request->start_date,
                 $request->end_date,
                 $request->warehouse_id
-            )
-            ->get();
+            )->paginate($per_page)
+            ->withQueryString();
         $request->session()->put('purchase_item_data',  $data);
         return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
     }
@@ -82,11 +84,14 @@ class PurchaseReportController extends Controller
 
     public function getPurchaseReportByProduct(Request $request)
     {
+		$per_page = \Request::get('per_page') ?: 100;
+        $keyword = $request->keyword;
         $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
-        }])->get();
+        }])->paginate($per_page)
+            ->withQueryString();
         $request->session()->put('purchase_data_by_product',  $data);
-        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data'));
+        return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data','per_page'));
     }
 
     public function allPurchaseReportExcel(Request $request)
