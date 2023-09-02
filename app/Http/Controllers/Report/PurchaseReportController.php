@@ -59,7 +59,7 @@ class PurchaseReportController extends Controller
                 $request->start_date,
                 $request->end_date,
                 $request->warehouse_id
-            )->paginate($per_page)
+            )->orderBy('purchase_id', 'DESC')->paginate($per_page)
             ->withQueryString();
         $request->session()->put('purchase_item_data',  $data);
         return view('admin.pages.reports.purchase.purchase-report-by-item', compact('data', 'warehouse'));
@@ -88,7 +88,8 @@ class PurchaseReportController extends Controller
         $keyword = $request->keyword;
         $data = PurchaseItem::with(['purchase', 'user', 'supplier', 'product' => function ($q) {
             $q->with('brand', 'productPrices', 'productColor');
-        }])->paginate($per_page)
+        }])->orderBy('purchase_id', 'DESC')
+			->paginate($per_page)
             ->withQueryString();
         $request->session()->put('purchase_data_by_product',  $data);
         return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data','per_page'));
