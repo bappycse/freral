@@ -17,8 +17,10 @@ class CategoryReportController extends Controller
     {
         $categories = Category::orderby('name', 'ASC')->get();
         $warehouse = Warehouse::orderby('name', 'ASC')->get();
-
+		$per_page = \Request::get('per_page') ?: 10;
+		$keyword = $request->keyword;
         if ($request->category_id) {
+			
             $data = Category::with(['products' => function ($q) use ($request) {
                 $q->with([
                     'prs_item' => function ($q) use ($request) {
@@ -42,7 +44,8 @@ class CategoryReportController extends Controller
                 ]);
             }])->orderby('name', 'ASC')
                 ->where('id', $request->category_id)
-                ->get(['id', 'name']);
+				->paginate($per_page)
+				->withQueryString();
         } else {
             $data = Category::with(['products' => function ($q) use ($request) {
                 $q->with([
@@ -67,7 +70,8 @@ class CategoryReportController extends Controller
                 ]);
             }])
                 ->orderby('name', 'ASC')
-                ->get(['id', 'name']);
+                ->paginate($per_page)
+				->withQueryString();
         }
 
         $request->session()->put('category_report', $data);

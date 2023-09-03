@@ -125,6 +125,8 @@ class InventoryController extends Controller
 
     public function low_inventory(Request $request)
     {
+		$per_page = \Request::get('per_page') ?: 100;
+		$keyword = $request->keyword;
         $warehouse = Warehouse::orderBy('name', 'DESC')->get();
         $products =DB::table('products')
 		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name','brands.brand_name','product_colors.name as color_name','product_sizes.name as size_name')
@@ -135,20 +137,39 @@ class InventoryController extends Controller
 		->leftJoin('product_sizes','product_sizes.id','=','products.product_size_id')
 		->where('products.publish',1)
 		->where('product_prices.quantity','<','5')
-		->get();;
-        $request->session()->put('products',  $products);
+		->paginate($per_page)
+		->withQueryString();
+        //$request->session()->put('products',  $products);
         return view('admin.pages.reports.inventory.low-inventory', compact('warehouse', 'products'));
     }
     public function lowInventoryExcel(Request $request)
     {
-        $data = $request->session()->get('products');
+        $data=DB::table('products')
+		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name','brands.brand_name','product_colors.name as color_name','product_sizes.name as size_name')
+		->join('product_prices','product_prices.product_id','=','products.id')
+		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
+		->join('brands','brands.id','=','products.brand_id')
+		->leftJoin('product_colors','product_colors.id','=','products.product_color_id')
+		->leftJoin('product_sizes','product_sizes.id','=','products.product_size_id')
+		->where('products.publish',1)
+		->where('product_prices.quantity','<','5')
+		->get();
         $exl = Excel::download(new LowInventoryReportExport($data), 'Low Inventory Report.xlsx');
         ob_end_clean();
         return $exl;
     }
     public function lowInventoryPdf(Request $request)
     {
-        $data = $request->session()->get('products');
+         $data['products'] =DB::table('products')
+		->select('products.name','products.sku','products.cost_price','product_prices.price','product_prices.price_2','product_prices.quantity','warehouses.name as warehouse_name','brands.brand_name','product_colors.name as color_name','product_sizes.name as size_name')
+		->join('product_prices','product_prices.product_id','=','products.id')
+		->join('warehouses','warehouses.id','=','product_prices.warehouse_id')
+		->join('brands','brands.id','=','products.brand_id')
+		->leftJoin('product_colors','product_colors.id','=','products.product_color_id')
+		->leftJoin('product_sizes','product_sizes.id','=','products.product_size_id')
+		->where('products.publish',1)
+		->where('product_prices.quantity','<','5')
+		->get();
         view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.inventory.lowInventoryPdf', $data);
 
