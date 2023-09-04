@@ -297,7 +297,7 @@
         // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
         // },
         //minLength: 2,
-        autoFocus: true,
+        autoFocus: false,
         open: function(event) {},
         close: function() {},
         focus: function(event, ui) {
