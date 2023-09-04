@@ -209,11 +209,13 @@
 
             var ht = `<option value="">Selecet Reason</option>`;
 
-            ht +=
-                `<option value="Customer is not available at this time">Customer is not available at this time</option>`;
-            ht += `<option value="Customer Unsatisfy">Customer Unsatisfy</option>`;
-            ht += `<option value="C">C</option>`;
-            ht += `<option value="D">D</option>`;
+            ht +=`<option value="Not available at location">Not available at location</option>`;
+			ht += `<option value="Not arriving on time at the office address">Not arriving on time at the office address</option>`;
+			ht += `<option value="Call not received by the customer">Call not received by the customer</option>`;
+			ht += `<option value="Due to product selection suddenly">Due to product selection suddenly</option>`;
+			ht += `<option value="Customer goes outside Dhaka">Customer goes outside Dhaka</option>`;
+			ht += `<option value="Reason for address change">Reason for address change</option>`;
+			ht += `	<option value="Redx Entry">Redx Entry</option>`;
             // console.log(value);
             $('#' + reason_status + '').show();
 

@@ -55,9 +55,11 @@ class ProductController extends Controller
         $this->middleware('permission:products-delete', ['only' => ['destroy',]]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $warehouses = Warehouse::where('status',1)->get();
+		$per_page = \Request::get('per_page') ?: 10;
+		$keyword = $request->keyword;
         $products = Product::with([
             'brand',
             'unit'
@@ -65,10 +67,12 @@ class ProductController extends Controller
         ])
             ->where('product_type', 1)
             ->orderBy('id', 'DESC')
-            ->get();
+            ->withFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
 		//return $products;
 		//exit;
-        return view('admin.pages.product.index', compact('products', 'warehouses'));
+        return view('admin.pages.product.index', compact('products', 'warehouses','per_page', 'keyword'));
 		
 		// ,'productPrices' => function ($query) {
                 // $query->with('warehouse');

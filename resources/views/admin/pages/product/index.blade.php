@@ -83,6 +83,28 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
+						<form id="filter-form" action="{{ route('admin.products.index') }}" method="GET">
+
+                            <table class="table">
+                                <tr>
+                                    <th style="width: 255px">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th style="width: 300px">
+                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword" class="form-control ui-autocomplete-input" placeholder="Search" autocomplete="on">
+                                    </th>
+                                </tr>
+                            </table>
+
+                        </form>
                         <table id="example" class="table table-bordered table-hover table-striped table-condensed">
                             <thead>
                                 <tr>
@@ -212,6 +234,10 @@
 								@endforeach
 							</tbody>
 						</table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $products->links() }}</div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -247,6 +273,74 @@
 </div>
 @endsection
 @push('scripts')
+<script>
+    
+    $("#keyword").autocomplete({
+
+        minLength: 2,
+        source: function(request, response) {
+
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.product.search_product') }}',
+                data: {
+                    term: request.term
+                },
+                success: response,
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+        },
+
+        // response: function(event, ui){
+        // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+        // },
+        //minLength: 2,
+        autoFocus: true,
+        open: function(event) {},
+        close: function() {},
+        focus: function(event, ui) {
+
+        },
+        open: function() {
+            //
+        },
+        select: function(event, ui) {
+            var keyword = ui.item.value;
+            $('#keyword').val(keyword);
+            $('#filter-form').submit();
+            $.ajax({
+                type: "get",
+                url: '{{ URL::route('admin.products.index') }}',
+                data: {
+                    keyword: keyword
+                },
+                success: function(response) {
+                    $('#tbody').html(response.html);
+
+                },
+                dataType: 'json',
+                maxResults: 10,
+                delay: 100
+            });
+
+        }
+    });
+  
+
+    // function set_null() {
+        // document.getElementById("add_item").value = "";
+    // }
+
+    $(document).ready(function() {
+        // var table = $('#example').DataTable({
+        //     responsive: true
+        // });
+
+
+    });
+</script>
 <script>
     function productDetails(productId) {
         // console.log(productId);
@@ -285,12 +379,12 @@
         alert("Please Update Cost Price");
     }
 
-    $(document).ready(function() {
-        var table = $('#example').DataTable({
-            responsive: true
-        });
+    // $(document).ready(function() {
+        // var table = $('#example').DataTable({
+            // responsive: true
+        // });
 
 
-    });
+    // });
 </script>
 @endpush
