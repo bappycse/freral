@@ -80,7 +80,28 @@
                     <p class="introtext">Please use the table below to navigate or filter the results. You can download
                         the table as excel and pdf.</p>
                     <div class="">
+						<form id="filter-form" action="{{ route('admin.sales.index') }}" method="GET">
 
+                            <table class="table">
+                                <tr>
+                                    <th style="width: 255px">
+                                        <select class="form-control" name="per_page" onChange="getProductsByFilter()"
+                                            id="per_page">
+                                            <option value="">Per Page</option>
+                                            <option value="10" {{ $per_page == '10' ? 'selected' : '' }}>10</option>
+                                            <option value="25" {{ $per_page == '25' ? 'selected' : '' }}>25</option>
+                                            <option value="50" {{ $per_page == '50' ? 'selected' : '' }}>50</option>
+                                            <option value="100" {{ $per_page == '100' ? 'selected' : '' }}>100</option>
+                                        </select>
+                                    </th>
+                                    <th></th>
+                                    <th style="width: 300px">
+                                        <input type="text" name="keyword" value="" onclick="set_null();" id="keyword" class="form-control ui-autocomplete-input" placeholder="Search" autocomplete="on">
+                                    </th>
+                                </tr>
+                            </table>
+
+                        </form>
                         <table id="example" class="table table-bordered table-hover table-striped dataTable">
                             <thead>
                                 <tr>
@@ -552,7 +573,7 @@
                 $('#filter-form').submit();
             }, 2000);
         }
-
+		
         function saleDetails(saletId) {
             // console.log(saletId);
             $.ajax({
@@ -638,7 +659,7 @@
                     var ht = `<select class="form-control" name="area_id" required>`;
                     $.each(response.area, function(key, value) {
                         ht += `<option value="${value.id}">${value.name}</option>`;
-                        console.log(value);
+                        //console.log(value);
                     });
                     ht += `</select>`;
                     $('#orderar').html('');
@@ -740,12 +761,12 @@
             }
 
         }
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
 
-        });
+        // });
     </script>
 @endpush
