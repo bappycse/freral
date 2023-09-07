@@ -134,13 +134,13 @@ class ProductOrder extends Model
     public function scopeWithSaleFilters($query, $keyword)
     {
         $result = substr($keyword, 0, 4);
-
+		$lenth = strlen($keyword);
         if ($result == 'ORD-') {
-            $lenth = strlen($keyword);
+            
             if ($lenth == 19) {
                 $rest = str_replace('ORD-', '', $keyword);
                 $rest = substr($rest, 9);
-            } else {
+            }else {
                 $remove_number = $lenth - 7;
                 $rest = substr($keyword, $remove_number);
             }
@@ -148,7 +148,13 @@ class ProductOrder extends Model
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->where("id", $keyword);
             });
-        } else {
+        }elseif($lenth<7 && $lenth>2){
+			$keyword = "$keyword";
+			$keyword = (int)$keyword;
+			return $query->when($keyword, function ($query) use ($keyword) {
+                $query->where("id", $keyword);
+            });
+		} else {
             return $query->when($keyword, function ($query) use ($keyword) {
                 $query->orWhere("name", 'LIKE', "%$keyword%");
                 $query->orWhere("phone", 'LIKE', "%$keyword%");
