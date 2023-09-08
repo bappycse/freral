@@ -394,7 +394,10 @@
 
                             </tbody>
                         </table>
-                        {{-- {{ $orders->links() }} --}}
+                        <div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $orders->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
