@@ -131,7 +131,6 @@ class ProductReportController extends Controller
             ->where('status', 1)
             ->whereIn('id', $result)
             ->orderBy('id', 'DESC')
-            ->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
 
