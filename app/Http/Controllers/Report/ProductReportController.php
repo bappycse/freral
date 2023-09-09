@@ -23,6 +23,8 @@ class ProductReportController extends Controller
         $brand = Brand::orderby('brand_name', 'ASC')->get();
         // return $request->all();
         if ($request->category_id) {
+			$per_page = \Request::get('per_page') ?: 100;
+			$keyword = $request->keyword;
             $data = Product::with(['categories' => function ($query) use ($request) {
                 $query->where('category_id', $request->category_id);
             }, 'prs_item' => function ($query) use ($request) {
@@ -48,9 +50,11 @@ class ProductReportController extends Controller
                 ->withProductFilters(
                     $request->product_id,
                     $request->brand_id
-                )
-                ->get(['id', 'sku', 'name']);
+                )->paginate($per_page)
+				->withQueryString();
         } else {
+			$per_page = \Request::get('per_page') ?: 100;
+			$keyword = $request->keyword;
             $data = Product::with(['prs_item' => function ($query) use ($request) {
                 $query->groupBy('product_id')
                     ->selectRaw('total_cost,product_id,quantity, sum(total_cost) as total_purchase_amount, sum(quantity) as total_purchase')
@@ -74,8 +78,8 @@ class ProductReportController extends Controller
                 ->withProductFilters(
                     $request->product_id,
                     $request->brand_id
-                )
-                ->get(['id', 'sku', 'name']);
+                )->paginate($per_page)
+				->withQueryString();
         }
 
 
