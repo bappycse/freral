@@ -56,7 +56,7 @@ class SalesReportController extends Controller
     {
 
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
-		$per_page = \Request::get('per_page') ?: 20;
+		$per_page = \Request::get('per_page') ?: 100;
 		$keyword = $request->keyword;
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
@@ -66,7 +66,7 @@ class SalesReportController extends Controller
                 $request->order_status
             )->WithSaleFilters($keyword)
             ->paginate($per_page)
-            ->withQueryString();;
+            ->withQueryString();
         $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
     }
@@ -88,9 +88,13 @@ class SalesReportController extends Controller
 
     public function getProductReport(Request $request)
     {
+		$per_page = \Request::get('per_page') ?: 100;
+		$keyword = $request->keyword;
         $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
             $q->with('productPrices');
-        }])->get();
+        }])->WithSaleFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
         $request->session()->put('get_sale_by_product',  $data);
         return view('admin.pages.reports.sales.search-by-product', compact('data'));
     }
@@ -140,6 +144,8 @@ class SalesReportController extends Controller
     public function getItem(Request $request)
     {
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+		$per_page = \Request::get('per_page') ?: 100;
+		$keyword = $request->keyword;
         $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('brand', 'productColor', 'productSize');
         }])->withFilters(
@@ -147,7 +153,9 @@ class SalesReportController extends Controller
             $request->end_date,
             $request->warehouse_id,
             $request->status,
-        )->get();
+        )->WithSaleFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
         $request->session()->put('sales_item_data', $data);
         return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data'));
     }

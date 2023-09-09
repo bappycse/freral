@@ -223,6 +223,10 @@
                                 </tr>
                             </tfoot>
                         </table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
@@ -266,12 +270,12 @@
             });
         });
 
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
 
-        });
+        // });
     </script>
 @endpush

@@ -123,14 +123,17 @@ class ProductReportController extends Controller
         $result = ProductPrice::where('warehouse_id', $warehouse_id)
             ->where('quantity', '<', 5)
             ->pluck('product_id')->toArray();
-
+		$per_page = \Request::get('per_page') ?: 30;
+		$keyword = $request->keyword;
         $data = Product::with(['productImages', 'productPrices' => function ($query) {
             $query->with('warehouse');
         }])
             ->where('status', 1)
             ->whereIn('id', $result)
             ->orderBy('id', 'DESC')
-            ->get();
+            ->WithSaleFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
 
         $request->session()->put('product_quantity_alert', $data);
 
