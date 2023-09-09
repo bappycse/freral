@@ -64,8 +64,7 @@ class SalesReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )->WithSaleFilters($keyword)
-            ->paginate($per_page)
+            )->paginate($per_page)
             ->withQueryString();
         $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
@@ -153,8 +152,7 @@ class SalesReportController extends Controller
             $request->end_date,
             $request->warehouse_id,
             $request->status,
-        )->WithSaleFilters($keyword)
-            ->paginate($per_page)
+        )->paginate($per_page)
             ->withQueryString();
         $request->session()->put('sales_item_data', $data);
         return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data'));
