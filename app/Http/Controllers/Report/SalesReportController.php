@@ -56,14 +56,17 @@ class SalesReportController extends Controller
     {
 
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
+		$per_page = \Request::get('per_page') ?: 20;
+		$keyword = $request->keyword;
         $data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
             ->withFilters(
                 $request->start_date,
                 $request->end_date,
                 $request->warehouse_id,
                 $request->order_status
-            )
-            ->get();
+            )->WithSaleFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();;
         $request->session()->put('sale_data',  $data);
         return view('admin.pages.reports.sales.sales-report', compact('warehouse', 'data'));
     }
