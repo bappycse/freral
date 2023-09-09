@@ -91,8 +91,7 @@ class SalesReportController extends Controller
 		$keyword = $request->keyword;
         $data = ProductOrderItem::with(['order','warehouse', 'product' => function ($q) {
             $q->with('productPrices');
-        }])->WithSaleFilters($keyword)
-            ->paginate($per_page)
+        }])->paginate($per_page)
             ->withQueryString();
         $request->session()->put('get_sale_by_product',  $data);
         return view('admin.pages.reports.sales.search-by-product', compact('data'));
