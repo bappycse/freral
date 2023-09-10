@@ -52,18 +52,20 @@ class SaleController extends Controller
         return view('admin.pages.sales.index', compact('orders', 'warehouses','per_page', 'keyword'));
     }
 
-    public function getDataByWarehouse($warehouse_id)
+    public function getDataByWarehouse(Request $request,$warehouse_id)
     {
         $warehouses = Warehouse::all();
 		$per_page = \Request::get('per_page') ?: 20;
+		$keyword = $request->keyword;
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'user', 'customer' => function ($query) {
                 $query->with('customer_address');
             }])
             ->where('warehouse_id', $warehouse_id)
+			->WithSaleFilters($keyword)
             ->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.sales.index', compact('orders', 'warehouses'));
+        return view('admin.pages.sales.index', compact('orders', 'warehouses','per_page', 'keyword'));
     }
 
     public function create()
