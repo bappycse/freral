@@ -55,7 +55,7 @@ class SaleController extends Controller
     public function getDataByWarehouse($warehouse_id)
     {
         $warehouses = Warehouse::all();
-		$per_page = \Request::get('per_page') ?: 100;
+		$per_page = \Request::get('per_page') ?: 20;
         $orders = ProductOrder::orderBy('id', 'DESC')
             ->with(['order_items', 'user', 'customer' => function ($query) {
                 $query->with('customer_address');
