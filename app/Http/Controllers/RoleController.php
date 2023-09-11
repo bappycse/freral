@@ -34,7 +34,7 @@ class RoleController extends Controller
 		$keyword = $request->keyword;
         $roles = Role::orderBy('id','DESC')->paginate($per_page)
             ->withQueryString();
-        return view('admin.pages.people.roles.index',compact('roles'));
+        return view('admin.pages.people.roles.index',compact('roles','per_page'));
     }
 
     /**

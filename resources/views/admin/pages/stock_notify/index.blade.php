@@ -67,7 +67,7 @@
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($data as $item)
-									@if($item->product->sku!='')
+									@if($item->product)
 										<tr>
 											<td class="text-center">{{ $loop->iteration }}</td>
 											<td class="text-center">{{ $item->date }}</td>
@@ -99,6 +99,10 @@
                                 @endforeach
                             </tbody>
                         </table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
