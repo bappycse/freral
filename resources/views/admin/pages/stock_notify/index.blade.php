@@ -67,33 +67,35 @@
                             </thead>
                             <tbody role="alert" aria-live="polite" aria-relevant="all">
                                 @foreach ($data as $item)
-                                    <tr>
-                                        <td class="text-center">{{ $loop->iteration }}</td>
-                                        <td class="text-center">{{ $item->date }}</td>
-                                        <td onClick="productDetails({{ $item->product_id }})" data-toggle="modal"
-                                            data-target="#modalDetails">
-                                            <strong>{{ $item->product->sku }}</strong> - {{ $item->product->name }}
-                                        </td>
-                                        <td>{{ $item->name }}</td>
-                                        <td>{{ $item->phone }}</td>
+									@if($item->product->sku!='')
+										<tr>
+											<td class="text-center">{{ $loop->iteration }}</td>
+											<td class="text-center">{{ $item->date }}</td>
+											<td onClick="productDetails({{ $item->product_id }})" data-toggle="modal"
+												data-target="#modalDetails">
+												<strong>{{ $item->product->sku }}</strong> - {{ $item->product->name }}
+											</td>
+											<td>{{ $item->name }}</td>
+											<td>{{ $item->phone }}</td>
 
-                                        <td class="">
-                                            <div class="btn-group text-left">
-                                                <button type="button"
-                                                    class="btn btn-default btn-xs btn-primary dropdown-toggle"
-                                                    data-toggle="dropdown">Actions <span class="caret"></span></button>
-                                                <ul class="dropdown-menu pull-right" role="menu">
+											<td class="">
+												<div class="btn-group text-left">
+													<button type="button"
+														class="btn btn-default btn-xs btn-primary dropdown-toggle"
+														data-toggle="dropdown">Actions <span class="caret"></span></button>
+													<ul class="dropdown-menu pull-right" role="menu">
 
-                                                    <li>
-                                                        <a href="">
-                                                            <i class="fa fa-edit"></i>Edit Customer
-                                                        </a>
-                                                    </li>
+														<li>
+															<a href="">
+																<i class="fa fa-edit"></i>Edit Customer
+															</a>
+														</li>
 
-                                                </ul>
-                                            </div>
-                                        </td>
-                                    </tr>
+													</ul>
+												</div>
+											</td>
+										</tr>
+									@endif
                                 @endforeach
                             </tbody>
                         </table>

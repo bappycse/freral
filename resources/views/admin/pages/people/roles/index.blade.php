@@ -99,6 +99,10 @@
                                 @endforeach
                             </tbody>
                         </table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $roles->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
@@ -107,12 +111,12 @@
 @endsection
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
-        });
+        // });
     </script>
 
 @endpush
