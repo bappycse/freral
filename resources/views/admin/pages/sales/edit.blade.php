@@ -882,10 +882,10 @@
                     if (response == 0) {
                         alert('ok');
                     } else {
-
+							
                         // console.log(response);
                         $.each(response, function(key, value) {
-
+								var maxvalue=value.quantity+value.available_quantity;
                             // console.log(value.product_id);
                             $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
                                 <th onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
@@ -900,7 +900,7 @@
                                     onchange="salePriceCheck(${ value.product_id },${value.warehouse_id})">
                                 </th>
                                 <th>
-                                    <input type="number" name="sale_quantity" id="quantity_${value.product_id}"  min="0" max="${value.available_quantity}" 
+                                    <input type="number" name="sale_quantity" id="quantity_${value.product_id}"  min="0" max="${maxvalue}" 
                                     value="${value.quantity}" onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" 
                                     onchange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" class="form-control">
                                 </th>
