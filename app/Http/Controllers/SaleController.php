@@ -415,11 +415,17 @@ class SaleController extends Controller
         $customer_id = $request->customer_id;
         $sale_price = $request->sale_price;
         $type = $request->type;
-
-        $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+		if($type == 3){
+			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+            ->where('products.id', $product_id)
+            ->where('product_prices.warehouse_id', $warehouse_id)->first();
+		}else{
+			$product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
             ->where('products.id', $product_id)
             ->where('product_prices.warehouse_id', $warehouse_id)
             ->where('product_prices.quantity', '>', 0)->first();
+		}
+        
 
         if ($product_details) {
 
