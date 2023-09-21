@@ -1028,24 +1028,26 @@
         function deleteOldImage(Id) {
             var totalImage = $("#total_image").val();
             // alert(totalImage);
-            if (totalImage > 1) {
-                $.ajax({
-                    type: "POST",
-                    url: "{{ route('admin.remove.product.image') }}",
-                    data: {
-                        id: Id,
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    },
-                    success: function(response) {
-                        alert("Image delete successfull");
-                        // console.log(response);
-                        $("#total_image").val(totalImage - 1);
-                    }
-                });
-                $("#oldImage_" + Id).remove();
-            }
+            if(totalImage > 1) {
+				alert('here');
+			}
+                // $.ajax({
+                    // type: "POST",
+                    // url: "{{ route('admin.remove.product.image') }}",
+                    // data: {
+                        // id: Id,
+                    // },
+                    // headers: {
+                        // 'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    // },
+                    // success: function(response) {
+                        // alert("Image delete successfull");
+                        console.log(response);
+                        // $("#total_image").val(totalImage - 1);
+                    // }
+                // });
+                // $("#oldImage_" + Id).remove();
+            // }
         }
 
     </script>

@@ -36,6 +36,7 @@ class SalesReportController extends Controller
 					$request->warehouse_id,
 					$request->order_status
 				)->whereNotIn('order_status',[0,1,3])
+				->orderBy('id','DESC')
 				->get();
 		}else{
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
@@ -46,6 +47,7 @@ class SalesReportController extends Controller
 					$request->warehouse_id,
 					$request->order_status
 				)->where('order_status',$request->order_status)
+				->orderBy('id','DESC')
 				->get();
 		}
 		//return $data;

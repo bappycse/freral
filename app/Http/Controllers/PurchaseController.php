@@ -165,6 +165,22 @@ class PurchaseController extends Controller
                     'status' => 3,
                 ];
                 array_push($purchase_items, $product_item);
+				
+				$data['product'] = Product::with(['brand', 'unit', 'categories' => function ($query) {
+					$query->with('parent');
+				}, 'productPrices' => function ($query2) {
+					$query2->with('warehouse');
+				}, 'purchase_item'=> function ($query2) {
+					$query2->where('created_at','>','2023-09-20 10:28:13');
+				}])->find($product['product_id']);
+				if ($data['product']->purchase_item->sum('quantity') > 0) {
+					$product_avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+					$product_data = array(
+						'cost_price'=>$product_avg_cost,
+					);
+					$product_model = Product::find($product['product_id']);
+					$product_model->update($product_data);
+				}
             }
 
             // if ($request->hasfile('attachment')) {
@@ -837,7 +853,7 @@ class PurchaseController extends Controller
 
     public function generatePDF($id)
     {
-        $purchase_details = Purchase::with(['warehouse', 'user', 'purchase_items' => function ($query) {
+        $purchase_details = Purchase::with(['warehouse', 'purchase_items' => function ($query) {
             $query->with('product');
         }],)->findOrFail($id);
         view()->share('purchase_details', $purchase_details);
