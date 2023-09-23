@@ -83,13 +83,19 @@
                     <tr>
                         <td>Last Purchase Cost</td>
                         <td>
-                            <strong> {{ $result->cost_price }} </strong>
+                            <strong> 
+								@if($result->last_cost_price=='' || $result->last_cost_price==0.00)
+									{{ $result->cost_price }} 
+								@else
+								{{ $result->last_cost_price }}
+								@endif	
+							</strong>
                         </td>
                     </tr>
                     <tr>
                         <td>Avg Cost</td>
                         <td>
-                            <strong> {{ $result->avg_cost }} </strong>
+                            <strong> {{ $result->cost_price }} </strong>
                         </td>
                     </tr>
 
