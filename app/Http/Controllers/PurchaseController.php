@@ -246,7 +246,7 @@ class PurchaseController extends Controller
                     ->where('warehouse_id', $item['warehouse_id'])
                     ->increment('quantity', $item['quantity']);
 
-                Product::where('id', $item['product_id'])->update(array('cost_price' => $item['purchase_cost']));
+                Product::where('id', $item['product_id'])->update(array('last_cost_price' => $item['purchase_cost']));
 
                 // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
                 //     ->where('product_id', $item['product_id'])
@@ -352,6 +352,8 @@ class PurchaseController extends Controller
                 "price" => $item->purchase_cost,
                 "quantity" => $item->quantity
             );
+			
+			
             // array_push($cart_purchase_list, $purchase_items);
             $request->session()->put('update_cart_purchase_list', $purchase_items);
         }
@@ -455,7 +457,7 @@ class PurchaseController extends Controller
                 ->increment('quantity', $item['quantity']);
 
             Product::where('id', $item['product_id'])
-                ->update(array('cost_price' => $item['price']));
+                ->update(array('last_cost_price' => $item['price']));
 
             // $quantity = PurchaseItem::select(DB::raw('SUM(quantity) as total_quantity'))
             //     ->where('product_id', $item['product_id'])
