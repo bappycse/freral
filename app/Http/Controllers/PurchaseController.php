@@ -174,7 +174,16 @@ class PurchaseController extends Controller
 					$query2->where('created_at','>','2023-09-20 10:28:13');
 				}])->find($product['product_id']);
 				if ($data['product']->purchase_item->sum('quantity') > 0) {
-					$product_avg_cost = ceil($data['product']->purchase_item->sum('total_cost') / $data['product']->purchase_item->sum('quantity'));
+					$product_total_cost = $data['product']->purchase_item->sum('total_cost')+$product_item['total_cost'];
+					$product_total_quntity=$data['product']->purchase_item->sum('quantity')+$product_item['quantity'];
+					$product_avg_cost=ceil($product_total_cost/$product_total_quntity);
+					$product_data = array(
+						'cost_price'=>$product_avg_cost,
+					);
+					$product_model = Product::find($product['product_id']);
+					$product_model->update($product_data);
+				}else{
+					$product_avg_cost=ceil($product_item['total_cost']/$product_item['quantity']);
 					$product_data = array(
 						'cost_price'=>$product_avg_cost,
 					);
