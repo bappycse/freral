@@ -26,69 +26,33 @@ class SalesReportController extends Controller
     }
     public function saleProfit(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 20;
-        $keyword = $request->keyword;
-		if($request->start_date!=''){
-			$start_date=$request->start_date;
-		}else{
-			$start_date=date('Y-m-d').'00:00:00';
-		}
-		
-		if($request->end_date!=''){
-			$end_date=$request->end_date;
-		}else{
-			$end_date=date('Y-m-d').' 23:59:59';
-		}
-		
+
         if($request->order_status==''){
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
 				->withFilters(
-					$start_date,
-					$end_date,
+					$request->start_date,
+					$request->end_date,
 					$request->warehouse_id,
 					$request->order_status
 				)->whereNotIn('order_status',[0,1,3])
 				->orderBy('id','DESC')
-				->paginate($per_page)
-				->withQueryString();
-				
-			// $data_total = ProductOrder::with('order_items', 'warehouse')
-				// ->withFilters(
-					// $start_date,
-					// $end_date,
-					// $request->warehouse_id,
-					// $request->order_status
-				// )->whereNotIn('order_status',[0,1,3])
-				// ->orderBy('id','DESC')
-				// ->get();
+				->get();
 		}else{
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
 				->withFilters(
-					$start_date,
-					$end_date,
+					$request->start_date,
+					$request->end_date,
 					$request->warehouse_id,
 					$request->order_status
 				)->where('order_status',$request->order_status)
 				->orderBy('id','DESC')
-				->paginate($per_page)
-				->withQueryString();
-				
-			// $data_total = ProductOrder::with('order_items', 'warehouse')
-				// ->withFilters(
-					// $start_date,
-					// $end_date,
-					// $request->warehouse_id,
-					// $request->order_status
-				// )->where('order_status',$request->order_status)
-				// ->orderBy('id','DESC')
-				// ->get();
+				->get();
 		}
 		//return $data;
         //$request->session()->put('sale_data',  $data);
-		
-        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','start_date','end_date'));
+        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data'));
     }
 	public function saleReport(Request $request)
     {
