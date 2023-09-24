@@ -53,15 +53,15 @@ class SalesReportController extends Controller
 				->paginate($per_page)
 				->withQueryString();
 				
-			$data_total = ProductOrder::with('order_items', 'warehouse')
-				->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->whereNotIn('order_status',[0,1,3])
-				->orderBy('id','DESC')
-				->get();
+			// $data_total = ProductOrder::with('order_items', 'warehouse')
+				// ->withFilters(
+					// $start_date,
+					// $end_date,
+					// $request->warehouse_id,
+					// $request->order_status
+				// )->whereNotIn('order_status',[0,1,3])
+				// ->orderBy('id','DESC')
+				// ->get();
 		}else{
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
@@ -75,19 +75,19 @@ class SalesReportController extends Controller
 				->paginate($per_page)
 				->withQueryString();
 				
-			$data_total = ProductOrder::with('order_items', 'warehouse')
-				->withFilters(
-					$start_date,
-					$end_date,
-					$request->warehouse_id,
-					$request->order_status
-				)->where('order_status',$request->order_status)
-				->orderBy('id','DESC')
-				->get();
+			// $data_total = ProductOrder::with('order_items', 'warehouse')
+				// ->withFilters(
+					// $start_date,
+					// $end_date,
+					// $request->warehouse_id,
+					// $request->order_status
+				// )->where('order_status',$request->order_status)
+				// ->orderBy('id','DESC')
+				// ->get();
 		}
 		//return $data;
         //$request->session()->put('sale_data',  $data);
-        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','data_total','start_date','end_date'));
+        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','start_date','end_date'));
     }
 	public function saleReport(Request $request)
     {
