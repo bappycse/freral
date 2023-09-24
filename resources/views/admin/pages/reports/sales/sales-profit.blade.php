@@ -10,14 +10,13 @@
                 <li><a href="#">Sales Report</a></li>
                 <li class="active">Sales Report </li>
                 <li class="right_log hidden-xs">
-                    Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
+                    Report time :: <span class="hidden-sm">{{$start_date}} - {{$end_date}}</span> </li>
             </ul>
         </div>
     </div>
     <div class="box sale-table">
         <div class="box-header">
-            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Sales Report
-            </h2>
+            <h2 class="blue"><i class="fa-fw fa fa-folder-open"></i>Sales Report</h2>
             <div class="box-icon">
                 <ul class="btn-tasks">
                     <li class="dropdown">
