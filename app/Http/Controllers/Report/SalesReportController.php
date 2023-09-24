@@ -26,7 +26,7 @@ class SalesReportController extends Controller
     }
     public function saleProfit(Request $request)
     {
-		$per_page = \Request::get('per_page') ?: 100;
+		$per_page = \Request::get('per_page') ?: 20;
         $keyword = $request->keyword;
 		if($request->start_date!=''){
 			$start_date=$request->start_date;
