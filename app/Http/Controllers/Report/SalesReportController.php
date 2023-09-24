@@ -87,6 +87,7 @@ class SalesReportController extends Controller
 		}
 		//return $data;
         //$request->session()->put('sale_data',  $data);
+		
         return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','start_date','end_date'));
     }
 	public function saleReport(Request $request)
