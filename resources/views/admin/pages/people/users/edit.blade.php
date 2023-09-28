@@ -85,14 +85,14 @@
                                 <input type="text" name="address" id="address" value="{{ $user->address }}"
                                     class="form-control validate">
                             </div>
-                            {{-- <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="password">Password</label>
-                                    <input type="password" name="password" id="password" Class="form-control validate" required>
-                                </div>
-                                <div class="md-form mb-4">
-                                    <label data-error="wrong" data-success="right" for="password_confirmation">Confirm Password</label>
-                                    <input type="password" name="confirm-password" id="password_confirmation" class="form-control validate" required>
-                                </div> --}}
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="password">Password</label>
+                                <input type="password" name="password" id="password" Class="form-control validate">
+                            </div>
+                            <div class="md-form mb-4">
+                                <label data-error="wrong" data-success="right" for="password_confirmation">Confirm Password</label>
+                                <input type="password" name="confirm-password" id="password_confirmation" class="form-control validate">
+                            </div>
                             <div class="md-form mb-4">
                                 <label data-error="wrong" data-success="right" for="role">User Roles</label>
 

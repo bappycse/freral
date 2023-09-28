@@ -87,17 +87,18 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $id,
             'phone' => 'required|unique:users,phone,' . $id,
-            // 'password' => 'same:confirm-password',
+            'password' => 'same:confirm-password',
             'role' => 'required',
             'status' => 'required'
         ]);
 
         $input = $request->all();
-        // if(!empty($input['password'])){
-        //     $input['password'] = Hash::make($input['password']);
-        // }else{
-        //     $input = Arr::except($input,array('password'));
-        // }
+		
+        if(!empty($input['password'])){
+            $input['password'] = Hash::make($input['password']);
+        }else{
+            $input = Arr::except($input,array('password'));
+        }
 
         $user = User::findOrFail($id);
         $user->update($input);
