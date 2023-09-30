@@ -321,7 +321,7 @@
 												<td align="right" valign="middle" colspan="4">
 													<div class="discount_div">
 														@php
-															$save_amout = $item->unit_price * $item->quantity - $item->total_amount;
+															$save_amout = $item->unit_price * $item->quantity - $item->total_amount+$data->coupon_discount;;
 														@endphp
 														<b style="font-size:12px;position:relative;top:40px; color: red">You saved
 															{{ $save_amout }} ৳ with this order!; </b>
@@ -610,6 +610,22 @@
 									</td>
 									<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
 								</tr>
+								@if ($data->coupon_code != '')
+									<tr>
+										<td colspan="5" style="text-align:right; padding-right:10px;">Coupon Code</td>
+										<td style="text-align:right; padding-right:10px;">
+											{{ $data->coupon_code }}
+										</td>
+									</tr>
+								@endif
+								@if ($data->coupon_discount > 0)
+									<tr>
+										<td colspan="5" style="text-align:right; padding-right:10px;">Discount Amount</td>
+										<td style="text-align:right; padding-right:10px;">
+											{{ $data->coupon_discount }}
+										</td>
+									</tr>
+								@endif
 								@php
 									$order_discount = $data->order_discount ? $data->order_discount : 0;
 								@endphp
@@ -663,6 +679,7 @@
 								
 								@php
 									$shipping = $data->shipping_charge;
+									$save_amout=$save_amout+$data->coupon_discount;
 								@endphp
 								@if ($shipping > 0)
 									<tr>
