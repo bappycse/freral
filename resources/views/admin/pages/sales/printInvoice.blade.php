@@ -610,22 +610,7 @@
 									</td>
 									<td style="text-align:right; padding-right:10px;">{{ number_format($grand_total, 2) }}</td>
 								</tr>
-								@if ($data->coupon_code != '')
-									<tr>
-										<td colspan="5" style="text-align:right; padding-right:10px;">Coupon Code</td>
-										<td style="text-align:right; padding-right:10px;">
-											{{ $data->coupon_code }}
-										</td>
-									</tr>
-								@endif
-								@if ($data->coupon_discount > 0)
-									<tr>
-										<td colspan="5" style="text-align:right; padding-right:10px;">Discount Amount</td>
-										<td style="text-align:right; padding-right:10px;">
-											{{ $data->coupon_discount }}
-										</td>
-									</tr>
-								@endif
+								
 								@php
 									$order_discount = $data->order_discount ? $data->order_discount : 0;
 								@endphp
