@@ -286,6 +286,23 @@
                         </td>
                     </tr>
                 @endif
+				
+				@if ($result->coupon_code != '')
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Coupon Code</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            {{ $result->coupon_code }}
+                        </td>
+                    </tr>
+                @endif
+				@if ($result->coupon_discount > 0)
+                    <tr>
+                        <td colspan="4" style="text-align:right; padding-right:10px;">Discount Amount</td>
+                        <td style="text-align:right; padding-right:10px;">
+                            {{ $result->coupon_discount }}
+                        </td>
+                    </tr>
+                @endif
                 @php
                     $shipping = $result->shipping_charge;
                 @endphp
@@ -303,7 +320,7 @@
                     </td>
                     <td style="text-align:right; padding-right:10px; font-weight:bold;">
                         @php
-                            $total = $sale_grand_total + $shipping + $tax - ($result->order_discount ? $result->order_discount : 0)-$result->point_value;
+                            $total = $sale_grand_total + $shipping + $tax - ($result->order_discount ? $result->order_discount : 0)-$result->point_value-$result->coupon_discount;
                         @endphp
                         {{ number_format($total, 2) }}
 

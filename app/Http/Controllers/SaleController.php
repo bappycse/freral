@@ -239,7 +239,7 @@ class SaleController extends Controller
                 'total_amount' => $request->sub_total_amount,
                 'shipping_charge' => $shipping,
                 'sub_total' => $total,
-                'order_discount' => $order_discount,
+                'discount' => $order_discount,
                 'grand_total' => $grand_total,
 
                 'paid' => $request->paid ? $request->paid : 0,
@@ -756,7 +756,7 @@ class SaleController extends Controller
                     'price' => $product['sale_price'],
                     'quantity' => $product['quantity'],
                     'sale_quantity' => $product['sale_quantity'],
-                    // 'total_discount' => $request->discounts,
+                    'discount' => $request->discounts,
                     // 'tax_rate_id' => $request->taxes_id,
                     // 'taxes_value' => ceil(($product['sale_price'] / 100) * $product['tax_rate']),
                     'total_amount' => $product['sale_price'] * $product['quantity'],
