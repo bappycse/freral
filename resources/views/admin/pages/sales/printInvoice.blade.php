@@ -646,7 +646,7 @@
 								
 								@if ($data->coupon_code != '')
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Coupon Code</td>
+										<td colspan="5" style="text-align:right; padding-right:10px;">Coupon Code</td>
 										<td style="text-align:right; padding-right:10px;">
 											{{ $data->coupon_code }}
 										</td>
@@ -654,7 +654,7 @@
 								@endif
 								@if ($data->coupon_discount > 0)
 									<tr>
-										<td colspan="4" style="text-align:right; padding-right:10px;">Discount Amount</td>
+										<td colspan="5" style="text-align:right; padding-right:10px;">Discount Amount</td>
 										<td style="text-align:right; padding-right:10px;">
 											{{ $data->coupon_discount }}
 										</td>
