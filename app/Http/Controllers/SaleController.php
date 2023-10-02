@@ -768,6 +768,7 @@ class SaleController extends Controller
                 $unit_price += $product['price'];
                 $item_Qty += $product['quantity'];
                 $without_discount_total_amount = $unit_price * $item_Qty;
+				
             }
 
             // if ($request->hasfile('attachment')) {
@@ -775,6 +776,17 @@ class SaleController extends Controller
             //     $folder = 'files';
             //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
             // }
+			
+			
+			$sub_total=$request->sub_total_amount + $taxes_value;
+			if($old_order_data->coupon_code!=''){
+				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
+				if ($couponData->coupon_type == 'percentage'){
+					$coupon_discount_amount=($sub_total/100)*$couponData->value;
+					$sub_total=$sub_total-$coupon_discount_amount;
+				}
+			}
+			
 
             $product_order = [
                 'customer_id' => $request->customer_id,
@@ -808,10 +820,10 @@ class SaleController extends Controller
                 'tax_rate_id' => $request->taxes_id,
                 'taxes_value' => $taxes_value,
                 'shipping_charge' => $shipping,
-                'sub_total' =>  $request->sub_total_amount + $taxes_value + $shipping,
+                'sub_total' =>  $sub_total + $shipping,
                 'order_discount' => $order_discount,
                 'total_qty' => $total_qty,
-                'grand_total' => ($request->sub_total_amount + $taxes_value + $shipping) - $order_discount,
+                'grand_total' => $sub_total+$shipping-$order_discount,
 
                 'paid' => $request->paid,
                 'due' => $request->due,
