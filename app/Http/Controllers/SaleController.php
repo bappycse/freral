@@ -738,6 +738,7 @@ class SaleController extends Controller
             $item_Qty = 0;
 
             $product_items = [];
+			$total_price_value=0;
             foreach ($products as $product) {
                 $product_item = [
                     'product_id' => $product['product_id'],
@@ -769,6 +770,7 @@ class SaleController extends Controller
                 $unit_price += $product['price'];
                 $item_Qty += $product['quantity'];
                 $without_discount_total_amount = $unit_price * $item_Qty;
+				$total_price_value=$total_price_value+($product['sale_price'] * $product['quantity']);
 				
             }
 
@@ -783,7 +785,7 @@ class SaleController extends Controller
 			if($old_order_data->coupon_code!=''){
 				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
 				if ($couponData->coupon_type == 'percentage'){
-					$coupon_discount_amount=floor(($sub_total/100)*$couponData->value);
+					$coupon_discount_amount=floor(($total_price_value/100)*$couponData->value);
 					$sub_total=$sub_total-$coupon_discount_amount;
 				}
 			}
