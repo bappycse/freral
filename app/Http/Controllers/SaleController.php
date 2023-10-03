@@ -790,7 +790,6 @@ class SaleController extends Controller
 				}
 			}
 			
-
             $product_order = [
                 'customer_id' => $request->customer_id,
                 'biller_id' => Auth::user()->id,
