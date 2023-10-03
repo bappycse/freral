@@ -783,7 +783,7 @@ class SaleController extends Controller
 			if($old_order_data->coupon_code!=''){
 				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
 				if ($couponData->coupon_type == 'percentage'){
-					$coupon_discount_amount=($sub_total/100)*$couponData->value;
+					$coupon_discount_amount=floor(($sub_total/100)*$couponData->value);
 					$sub_total=$sub_total-$coupon_discount_amount;
 				}
 			}
