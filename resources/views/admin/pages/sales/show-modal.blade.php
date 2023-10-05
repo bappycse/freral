@@ -339,21 +339,13 @@
                 @endif
 
                 @if ($result->due > 0)
-					@if($result->coupon_discount > 0)
-						{{$coupon_discount_due=$result->due-$result->coupon_discount}}
-						<tr>
-							<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-							</td>
-							<td style="text-align:right; font-weight:bold;">{{ number_format($coupon_discount_due, 2) }}</td>
-						</tr>
-					@else
-						<tr>
-							<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-							</td>
-							<td style="text-align:right; font-weight:bold;">{{ number_format($result->due, 2) }}</td>
-						</tr>
-					@endif
-                    
+					
+					<tr>
+						<td colspan="4" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+						</td>
+						<td style="text-align:right; font-weight:bold;">{{ number_format($result->due, 2) }}</td>
+					</tr>
+					
                 @endif
 
 
