@@ -691,21 +691,13 @@
 								@endif
 
 								@if ($data->due > 0)
-									@if($data->coupon_discount > 0)
-										{{$coupon_discount_due=$data->due-$data->coupon_discount}}
-										<tr>
-											<td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-											</td>
-											<td style="text-align:right; font-weight:bold;">{{ number_format($coupon_discount_due, 2) }}</td>
-										</tr>
-									@else
-										<tr>
-											<td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
-											</td>
-											<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
-										</tr>
-									@endif
-										
+									
+									<tr>
+										<td colspan="5" style="text-align:right; font-weight:bold;"> Due Balance (BDT)
+										</td>
+										<td style="text-align:right; font-weight:bold;">{{ number_format($data->due, 2) }}</td>
+									</tr>
+									
 								@endif
 								@if ($save_amout > 0)
 									<tr>
