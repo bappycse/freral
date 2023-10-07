@@ -781,9 +781,9 @@ class SaleController extends Controller
             //     $data['attachment'] = $this->uploadLocal($attachment, null, $folder);
             // }
 			
-			
+		
 			$sub_total=$request->sub_total_amount + $taxes_value;
-			$due_total=$request->due-$request->paid;
+			$due_total=$request->due;
 			if($old_order_data->coupon_code!=''){
 				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
 				if ($couponData->coupon_type == 'percentage'){
