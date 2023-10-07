@@ -28,7 +28,6 @@
                     <form action="{{ route('admin.sales.update', $product_orders->id) }}" enctype="multipart/form-data"
                         method="POST" onSubmit="return checkValue()">
                         @csrf
-                        @method('PATCH')
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
