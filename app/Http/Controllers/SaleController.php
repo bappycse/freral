@@ -717,7 +717,6 @@ class SaleController extends Controller
 
     public function update(Request $request, $id)
     {
-		
         //print_r($request);exit;
         $total_qty = $request->quantity1;
         $sub_total = $request->sub_total_amount;
@@ -725,6 +724,7 @@ class SaleController extends Controller
         $order_discount = $request->order_discount ? $request->order_discount : 0;
         $tax_id = $request->taxes_id;
         $taxes_value = $request->taxes_value ? $request->taxes_value : 0;
+		$coupon_discount_amount=0;
 
         $tax = TaxRate::where('id', $tax_id)->pluck('rate')->first();
 
@@ -783,11 +783,13 @@ class SaleController extends Controller
 			
 			
 			$sub_total=$request->sub_total_amount + $taxes_value;
+			$due_total=$request->due-$request->paid;
 			if($old_order_data->coupon_code!=''){
 				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
 				if ($couponData->coupon_type == 'percentage'){
 					$coupon_discount_amount=floor(($total_price_value/100)*$couponData->value);
 					$sub_total=$sub_total-$coupon_discount_amount;
+					$due_total=$due_total-$coupon_discount_amount;
 				}
 			}
 			
@@ -821,6 +823,7 @@ class SaleController extends Controller
                 'total_amount' => $request->sub_total_amount,
                 'tax_rate_id' => $request->taxes_id,
                 'taxes_value' => $taxes_value,
+				'coupon_discount' => $coupon_discount_amount,
                 'shipping_charge' => $shipping,
                 'sub_total' =>  $sub_total + $shipping,
                 'order_discount' => $order_discount,
@@ -828,7 +831,7 @@ class SaleController extends Controller
                 'grand_total' => $sub_total+$shipping-$order_discount,
 
                 'paid' => $request->paid,
-                'due' => $request->due,
+                'due' => $due_total,
 
                 'order_status' => $request->order_status,
                 'reson_for_cancellation' => $request->reson_for_cancellation ? $request->reson_for_cancellation : NULL,
@@ -884,7 +887,6 @@ class SaleController extends Controller
 
             return redirect()->back()->with('error', 'Plese add minimum one items !!!');
         }
-    
 	}
 
     public function destroy($id)

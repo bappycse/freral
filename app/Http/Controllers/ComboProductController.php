@@ -1,0 +1,587 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Helper\File;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\ComboProduct;
+use App\Models\ManufactureCountry;
+use App\Models\Product;
+use App\Models\ProductAvailability;
+use App\Models\ProductColor;
+use App\Models\ProductPrice;
+use App\Models\ProductSize;
+use App\Models\ProductUnit;
+use App\Models\Warehouse;
+use App\Traits\ImageUpload;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
+
+class ComboProductController extends Controller
+{
+    use ImageUpload;
+    use File;
+
+    function __construct()
+    {
+        $this->middleware('permission:group-products-list|group-products-create|group-products-edit|group-products-delete', ['only' => ['index', 'show']]);
+        $this->middleware('permission:group-products-create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:group-products-edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:group-products-delete', ['only' => ['destroy']]);
+    }
+    public function index(Request $request)
+    {
+        $per_page = \Request::get('per_page') ?: 10;
+        $keyword = $request->keyword;
+
+        $products = Product::with(['brand', 'categories', 'unit', 'productPrices' => function ($query) {
+            $query->with('warehouse');
+        }])
+            ->orderBy('id', 'DESC')
+            ->where('product_type', 3)
+            ->withFilters($keyword)
+            ->paginate($per_page)
+            ->withQueryString();
+        return view('admin.pages.product.combo.combo-products', compact('products', 'per_page', 'keyword'));
+    }
+
+
+    public function create(Request $request)
+    {
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+
+        $singleProducts = Product::with('brand','productColor','productSize')
+        ->orderBy('id', 'DESC')->where('product_type', 1)
+        ->where('group_display_type', 1)->get();
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.combo.create-combo-product', compact(
+            'brands',
+            'catgories',
+            'product',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability',
+            'singleProducts'
+        ));
+    }
+
+    public function receiveData(Request $request)
+    {
+        $sdata = $request->session()->get('product');
+
+        // return $request->all();
+        switch ($request->step) {
+            case ('step_1'):
+                $data = $sdata;
+                $data['product_type'] = $request->product_type;
+                $data['name'] = $request->name;
+                $data['sku'] = $request->sku;
+                $data['slug'] = $request->slug;
+                $data['brand_id'] = $request->brand_id;
+                $data['product_size_id'] = $request->product_size_id;
+                $data['product_color_id'] = $request->product_color_id;
+                $data['top_selling'] = $request->top_selling;
+                $data['stock_aleart'] = $request->stock_aleart;
+                $data['shipping_type'] = $request->shipping_type;
+                $data['flat_rate_value'] = $request->flat_rate_value;
+                $data['product_availability_id'] = $request->product_availability_id;
+                $data['stock_avilability'] = $request->stock_avilability;
+                $data['manufacture_country_id'] = $request->manufacture_country_id;
+
+                if ($request->category_id) {
+
+                    $cc = [];
+                    foreach ($request->category_id as $key => $value) {
+                        $category = [
+                            'category_id' => $request->category_id[$key],
+                        ];
+                        if (!in_array($category, $cc, true)) {
+                            array_push($cc, $category);
+                        }
+                    }
+                    $data['categories'] = $cc;
+                } else {
+                    $data['categories'] = [];
+                }
+                // Log::info($data);
+
+                $request->session()->put('product', $data);
+                break;
+
+            case ('step_2'):
+                $data = $sdata;
+
+                $g_p = [];
+                foreach ($request->product_id as $key => $value) {
+                    $product = [
+                        'product_id' => $request->product_id[$key],
+                    ];
+                    array_push($g_p, $product);
+                }
+                $data['product_id'] = $g_p;
+
+                // Log::info($data);
+
+                $request->session()->put('product', $data);
+                break;
+
+            case ('step_3'):
+                $data = $sdata;
+
+                $g_pp = [];
+                // $warehouses = Warehouse::all();
+                foreach ($request->warehouse_id as $key => $value) {
+                    $price = [
+                        'warehouse_id' => $request->warehouse_id[$key],
+                        'price' => 0,
+                        'offer_price' => 0,
+                        'quantity' => 0,
+                        'offer_start_date' => NULL,
+                        'offer_end_date' => NULL,
+                        'tier_price_one' => $request->tier_price_one[$key],
+                        'tier_quantity_one' => $request->tier_quantity_one[$key],
+                        'tier_price_two' => $request->tier_price_two[$key],
+                        'tier_quantity_two' => $request->tier_quantity_two[$key],
+                        'tier_price_three' => $request->tier_price_three[$key],
+                        'tier_quantity_three' => $request->tier_quantity_three[$key],
+                    ];
+                    array_push($g_pp, $price);
+                }
+                $data['prices'] = $g_pp;
+
+                // Log::info($data);
+                $request->session()->put('product',  $data);
+                break;
+
+            default:
+                $data = NULL;
+        }
+
+        // print_r($data['product_id']);
+
+        // return $sdata;
+
+
+    }
+
+    public function store(Request $request)
+    {
+        $sdata = $request->session()->get('product');
+
+        $data = $sdata;
+        $data['visibility'] = $request->visibility;
+        $data['group_display_type'] = $request->group_display_type;
+        $data['product_created_date'] = $request->product_created_date;
+        $data['product_exp_date'] = $request->product_exp_date;
+        $data['packaging'] = $request->packaging;
+
+        $data['description'] = $request->description;
+        $data['short_description'] = $request->short_description;
+        $data['specifications'] = $request->specifications;
+        $data['warning'] = $request->warning;
+
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
+
+        $data['hide_pos'] = $request->has('hide_pos');
+        $data['hide_shop'] = $request->has('hide_shop');
+
+        $data['created_by'] = Auth::user()->id;
+
+        // file upload //
+        if ($request->hasfile('manual')) {
+            $manual = $request->file('manual');
+            $folder = 'files';
+            $data['manual'] = $this->uploadLocal($manual, null, $folder);
+        }
+
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
+
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, NULL, NULL);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
+                $img = [
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
+                ];
+                array_push($product_img, $img);
+            }
+            $data['images'] = $product_img;
+        }
+
+        $sProductId =  $data['product_id'][0]['product_id'];
+        if ($data['brand_id'] == '' || $data['brand_id'] == NULL) {
+            $singleProduct = Product::find($sProductId);
+            $data['brand_id'] = $singleProduct->brand_id;
+            // Log::info( $data['brand_id']);
+        }
+        if (empty($data['categories'])) {
+            $cc = [];
+            $singleProduct = Product::with('categories')->find($sProductId);
+            foreach ($singleProduct->categories as $key => $value) {
+                $category = [
+                    'category_id' => $value->id,
+                ];
+                array_push($cc, $category);
+            }
+            $data['categories'] = $cc;
+        }
+
+        // Log::info($data);
+
+        $product = Arr::only($data, [
+            'product_type',
+            'name',
+            'sku',
+            'slug',
+            'brand_id',
+            'product_size_id',
+            'product_color_id',
+            'manufacture_country_id',
+            'top_selling',
+            'stock_aleart',
+            'product_availability_id',
+            'stock_avilability',
+            'shipping_type',
+            'flat_rate_value',
+
+            'visibility',
+            'group_display_type',
+            'product_created_date',
+            'product_exp_date',
+            'packaging',
+            'description',
+            'short_description',
+            'specifications',
+            'warning',
+            'manual',
+            'hide_pos',
+            'hide_shop',
+            'created_by',
+
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
+
+        ]);
+
+        // return $data;
+        $brand = Brand::findOrFail($product['brand_id']);
+
+        $saved_product = Product::create($product);
+
+        $brand->categories()->attach($data['categories']);
+        $saved_product->categories()->attach($data['categories']);
+
+        $saved_product->groupProducts()->createMany($data['product_id']);
+        $saved_product->productPrices()->createMany($data['prices']);
+        $saved_product->productImages()->createMany($data['images']);
+
+        // Log::info($data);
+        $request->session()->forget('product');
+        return redirect()->route('admin.group-products.index')->with('success', 'Group Product Insert successfully!');
+    }
+
+
+    public function show($id)
+    {
+        $data['product_details'] = Product::with([
+            'productImages',
+            'categories' => function ($q) {
+                $q->with('parent');
+            },
+            'brand',
+            'productColor',
+            'productSize',
+            'unit',
+            'groupProducts' => function ($q) {
+                $q->with(['product' => function ($q) {
+                    $q->with('brand', 'productPrices');
+                }]);
+            }
+        ])->findOrFail($id);
+
+        $group_product_id = ComboProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->min('price');
+        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->max('price');
+
+
+        return view('admin.pages.product.group-product-details', compact('data'));
+    }
+
+
+    public function edit(Request $request, $id)
+    {
+        if ($request->session()->has('product')) {
+            $product = $request->session()->get('product');
+        } else {
+            $product = NULL;
+        }
+
+        $product = Product::with(['categories', 'productPrices', 'groupProducts'])->findOrFail($id);
+
+        $catgories = Category::with(['subcategories' => function ($query) {
+            $query->with('subcategories');
+        }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
+
+        $singleProducts = Product::with('brand','productColor','productSize')
+        ->orderBy('id', 'DESC')->where('product_type', 1)
+        ->where('group_display_type', 1)->get();
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+        $colors = ProductColor::orderBy('name', 'ASC')->get();
+        $sizes = ProductSize::orderBy('name', 'ASC')->get();
+        $m_countries = ManufactureCountry::all();
+        $warehouses = Warehouse::orderBy('id', 'ASC')->get();
+        $product_units = ProductUnit::orderBy('name', 'ASC')->get();
+        $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
+
+        return view('admin.pages.product.edit-group-product', compact(
+            'product',
+            'catgories',
+            'brands',
+            'singleProducts',
+            'colors',
+            'sizes',
+            'm_countries',
+            'warehouses',
+            'product_units',
+            'product_availability'
+        ));
+    }
+
+
+    public function update(Request $request, $id)
+    {
+        $sdata = $request->session()->get('product');
+        $product_model = Product::find($id);
+
+        $data = $sdata;
+        $data['visibility'] = $request->visibility;
+        $data['group_display_type'] = $request->group_display_type;
+        $data['product_created_date'] = $request->product_created_date;
+        $data['product_exp_date'] = $request->product_exp_date;
+        $data['packaging'] = $request->packaging;
+
+        $data['description'] = $request->description;
+        $data['short_description'] = $request->short_description;
+        $data['specifications'] = $request->specifications;
+        $data['warning'] = $request->warning;
+
+        $data['meta_title'] = $request->meta_title;
+        $data['meta_keyword'] = $request->meta_keyword;
+        $data['meta_description'] = $request->meta_description;
+
+        $data['hide_pos'] = $request->has('hide_pos');
+        $data['hide_shop'] = $request->has('hide_shop');
+
+        $data['created_by'] = Auth::user()->id;
+
+        // file upload //
+        if ($request->hasfile('manual')) {
+            $manual = $request->file('manual');
+            $folder = 'files';
+            $data['manual'] = $this->uploadLocal($manual, null, $folder);
+        }
+
+        // multiple image upload using File trait//
+        if ($file['img'] = $request->file('image')) {
+            $path1 = 'product/normal-';
+            $path2 = 'product/large-';
+            $path3 = 'product/thumb-';
+            $path4 = 'product/thumb2-';
+
+            if ($product_model->productImages) {
+                foreach ($product_model->productImages as $olditem) {
+
+                    Storage::delete('public' . $olditem->image);
+                    Storage::delete('public' . $olditem->large_image);
+                    Storage::delete('public' . $olditem->image_thumb);
+                    Storage::delete('public' . $olditem->image_thumb2);
+                }
+            }
+
+            $product_img = [];
+            foreach ($file['img'] as $key => $value) {
+                $url_n = $this->file($value, $path1, 470, 470);
+                $url_l = $this->file($value, $path2, NULL, NULL);
+                $url_th = $this->file($value, $path3, 150, 150);
+                $url_th2 = $this->file($value, $path4, 150, 150);
+
+                $img = [
+                    'image' => $url_n,
+                    'large_image' => $url_l,
+                    'image_thumb' => $url_th,
+                    'image_thumb2' => $url_th2,
+                ];
+                array_push($product_img, $img);
+            }
+            $data['images'] = $product_img;
+        } else {
+            $data['images'] = [];
+        }
+        // Log::info($data);
+
+        $product = Arr::only($data, [
+            'product_type',
+            'name',
+            'sku',
+            'slug',
+            'brand_id',
+            'product_size_id',
+            'product_color_id',
+            'manufacture_country_id',
+            'top_selling',
+            'stock_aleart',
+            'product_availability_id',
+            'stock_avilability',
+            'shipping_type',
+            'flat_rate_value',
+
+            'visibility',
+            'group_display_type',
+            'product_created_date',
+            'product_exp_date',
+            'packaging',
+            'description',
+            'short_description',
+            'specifications',
+            'warning',
+            'manual',
+            'hide_pos',
+            'hide_shop',
+            'created_by',
+
+            'meta_title',
+            'meta_keyword',
+            'meta_description',
+
+        ]);
+
+        // return $data;
+        $brand = Brand::findOrFail($product['brand_id']);
+        $product_model = Product::findOrFail($id);
+        $product_model->update($product);
+
+        if ($data['categories'] != []) {
+
+            $brand->categories()->detach();
+            $brand->categories()->attach($data['categories']);
+
+            $product_model->categories()->detach();
+            $product_model->categories()->attach($data['categories']);
+        }
+
+        $product_model->groupProducts()->delete();
+        $product_model->groupProducts()->createMany($data['product_id']);
+
+        $product_model->productPrices()->delete();
+        $product_model->productPrices()->createMany($data['prices']);
+
+        if ($data['images'] != []) {
+
+            $product_model->productImages()->delete();
+            $product_model->productImages()->createMany($data['images']);
+        }
+
+        // Log::info($data);
+        $request->session()->forget('product');
+        return redirect()->route('admin.group-products.index')->with('info', 'Product Updated successfully!');
+    }
+
+
+    public function destroy($id)
+    {
+        $product_model = Product::findOrFail($id);
+        if ($product_model->productImages) {
+
+            foreach ($product_model->productImages as $olditem) {
+
+                Storage::delete('public' . $olditem->image);
+                Storage::delete('public' . $olditem->large_image);
+                Storage::delete('public' . $olditem->image_thumb);
+                Storage::delete('public' . $olditem->image_thumb2);
+            }
+        }
+
+        $product_model->delete();
+        $product_model->categories()->detach();
+        $product_model->productPrices()->delete();
+        $product_model->productImages()->delete();
+        $product_model->groupProducts()->delete();
+
+        return redirect()->back()->with('error', 'Product Deleted successfully!');
+    }
+
+
+    public function getSingleProducts(Request $request)
+    {
+        $singleProducts = Product::with('brand','productColor','productSize')
+            ->orderBy('name', 'ASC')
+            ->withFilters($request->keyword)
+            ->where('product_type', 1)->get();
+        $view = view('admin.pages.product.single-products-for-group', compact('singleProducts'))->render();
+        return response()->json(['html' => $view]);
+    }
+    public function group_products_modal(Request $request, $id){
+
+        $data['product_details'] = Product::with([
+            'productImages',
+            'categories' => function ($q) {
+                $q->with('parent');
+            },
+            'brand',
+            'productColor',
+            'productSize',
+            'unit',
+            'groupProducts' => function ($q) {
+                $q->with(['product' => function ($q) {
+                    $q->with('brand', 'productPrices');
+                }]);
+            }
+        ])->findOrFail($request->id);
+        $group_product_id = ComboProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->min('price');
+        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+            ->max('price');
+        $view = view('admin.pages.product.group-product-modal', compact('data'))->render();
+        return response()->json(['html' => $view]);
+    }
+}

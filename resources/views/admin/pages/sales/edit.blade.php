@@ -25,9 +25,9 @@
                 <div class="col-lg-12">
                     <p class="introtext">Please fill in the information below. The field labels marked with * are
                         required input fields.</p>
-                    <form action="{{ route('admin.sales.update', $product_orders->id) }}" enctype="multipart/form-data"
-                        method="POST" onSubmit="return checkValue()">
+                    <form action="{{ route('admin.sales.update', $product_orders->id) }}" method="POST" onSubmit="return checkValue()">
                         @csrf
+						@method('PATCH')
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="col-md-4">
@@ -486,11 +486,10 @@
 
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="fprom-group"><input type="submit" name="add_sale" value="Update"
-                                            id="" class="btn btn-primary"
-                                            style="padding: 6px 15px; margin:15px 0;">
-                                        <a href="{{ route('admin.update_sale_session_destroy') }}"
-                                            class="btn btn-danger">Reset</a>
+                                    <div class="fprom-group">
+										<input type="submit" name="add_sale" value="Update"
+                                            id="" class="btn btn-primary" style="padding: 6px 15px; margin:15px 0;">
+                                        <a href="{{ route('admin.update_sale_session_destroy') }}" class="btn btn-danger">Reset</a>
                                     </div>
                                 </div>
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductSearchController;
 use App\Http\Controllers\ProductStockNotifyController;
 use App\Http\Controllers\StockCountController;
 use App\Http\Controllers\QuantityAdjustmentController;
+use App\Http\Controllers\SaleController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], function () {
@@ -16,6 +17,10 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     ->name('product.create_csv');
     Route::post('/product/save/csv', [ProductController::class, 'importProduct'])
     ->name('product.store_csv');
+	
+	Route::post('/product/saleupdate/{id}', [SaleController::class, 'updateorder'])
+    ->name('product.updateorder');
+	
     Route::get('/product/download/csv', [ProductController::class, 'downloadCsv'])
     ->name('product.download_csv');
 

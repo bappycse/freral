@@ -23,7 +23,7 @@ Route::group(['prefix' => 'admin/sales', 'as' => 'admin.', 'middleware' => ['aut
         ->name('sales.store');
     Route::get('edit/{id}', [SaleController::class, 'edit'])
         ->name('sales.edit');
-    Route::post('update/{id}', [SaleController::class, 'update'])
+    Route::patch('update/{id}', [SaleController::class, 'update'])
         ->name('sales.update');
 		
 	Route::get('sales-orderaddressmodal/{id}', [SaleController::class, 'sales_orderaddressmodal'])
