@@ -971,6 +971,7 @@
                         filesLength = files.length,
                         image_url = e.target.result;
                     for (var i = 0; i < this.files.length; i++) {
+						var totalImage = $("#total_image").val();
                         var f = files[i]
                         let fileBloc = $('<span/>', {
                                 class: 'file-block'
@@ -990,7 +991,7 @@
                             $("#filesList > #files-names").append(fileBloc);
                         });
                         fileReader.readAsDataURL(f);
-
+						$("#total_image").val(parseInt(totalImage) + 1);
 
                     };
                     // Ajout des fichiers dans l'objet DataTransfer

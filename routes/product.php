@@ -43,6 +43,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('single.products');
     Route::post('/remove-product-image', [ProductController::class, 'remove_product_image'])
         ->name('remove.product.image');
+		
+	Route::resource('combo-products', ComboProductController::class);
+	Route::get('combo-products-modal/{id}', [ComboProductController::class, 'group_products_modal'])
+        ->name('combo.modal');
+	Route::post('/combo-product/receive', [ComboProductController::class, 'receiveData'])
+        ->name('combo-product.receive');
 
     Route::get('/product/all-details/{id}', [ProductController::class, 'all_details'])
         ->name('product.all_details');
