@@ -50,7 +50,7 @@
 @endpush
 @section('content')
     <div class="box-header">
-        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Group Product</h2>
+        <h2 class="blue"><i class="fa-fw fa fa-plus"></i>Add Combo Product</h2>
         <div class="box-icon">
         </div>
 
@@ -65,12 +65,12 @@
 
             <li>
                 <a class="nav-link" href="#step-2">
-                    Group Products Information
+                    Combo Products Information
                 </a>
             </li>
             <li>
                 <a class="nav-link" href="#step-3">
-                    Group products Price & Quantity
+                    Combo products Price & Quantity
                 </a>
             </li>
             <li>
@@ -89,7 +89,7 @@
                         <div class="col-md-6">
                             <label for="product_type">Product Type</label>
                             <select class="form-control" name="product_type" id="product_type" required>
-                                <option value="2">Group</option>
+                                <option value="3">Combo</option>
                             </select>
                             <label for="name">Product Name </label>
                             <input class="form-control" type="text" name="name" id="name" required>
@@ -340,7 +340,7 @@
 
 
         <div id="step-4" class="tab-pane" role="tabpanel">
-            <form action="{{ route('admin.group-products.store') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.combo-products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="step" value="step_4">
                 <div class="row">
@@ -365,7 +365,7 @@
                                     id="product_exp_date">
                                 <span id="product_exp_date_error"></span>
 
-                                <label for="group_display_type">Group Display Type</label>
+                                <label for="group_display_type">Combo Display Type</label>
                                 <select class="form-control" name="group_display_type" id="group_display_type">
                                     <option value="0">Single</option>
                                     <option value="1">Group</option>

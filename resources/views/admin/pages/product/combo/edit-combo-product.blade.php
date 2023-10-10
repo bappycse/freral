@@ -894,6 +894,7 @@
                         filesLength = files.length,
                         image_url = e.target.result;
                     for (var i = 0; i < this.files.length; i++) {
+						var totalImage = $("#total_image").val();
                         var f = files[i]
                         let fileBloc = $('<span/>', {
                                 class: 'file-block'
@@ -914,7 +915,7 @@
                         });
                         fileReader.readAsDataURL(f);
 
-
+						$("#total_image").val(parseInt(totalImage) + 1);
                     };
                     // Ajout des fichiers dans l'objet DataTransfer
                     for (let file of this.files) {
@@ -949,24 +950,25 @@
         // Delete old Image from database
         function deleteOldImage(Id) {
             var totalImage = $("#total_image").val();
-            // alert(totalImage);
-            if (totalImage > 1) {
-                $.ajax({
-                    type: "POST",
-                    url: "{{ route('admin.remove.product.image') }}",
-                    data: {
-                        id: Id,
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    },
-                    success: function(response) {
-                        alert("Image delete successfull");
-                        // console.log(response);
-                        $("#total_image").val(totalImage - 1);
-                    }
-                });
-                $("#oldImage_" + Id).remove();
+            //alert(totalImage);
+            if(totalImage > 1) {
+				alert('here');
+                // $.ajax({
+                    // type: "POST",
+                    // url: "{{ route('admin.remove.product.image') }}",
+                    // data: {
+                        // id: Id,
+                    // },
+                    // headers: {
+                        // 'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
+                    // },
+                    // success: function(response) {
+                        // alert("Image delete successfull");
+                        ////console.log(response);
+                        // $("#total_image").val(totalImage - 1);
+                    // }
+                // });
+                //$("#oldImage_" + Id).remove();
             }
         }
     </script>

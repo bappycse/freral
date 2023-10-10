@@ -303,9 +303,9 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="">
+                                                            <a href="{{ route('admin.purchase.printInvoice', $purchase->id) }}">
                                                                 <i class="fa fa-print">
-                                                                </i> Print Barcodes
+                                                                </i> Print Purchase Invoice
                                                             </a>
                                                         </li>
 

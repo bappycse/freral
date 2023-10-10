@@ -40,5 +40,8 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
     Route::get('/purchase/warehouse/{id}', [PurchaseController::class, 'getDataByWarehouse'])
     ->name('purchase.by_warehouse');
+	
+	Route::get('print-purchase/{id}', [PurchaseController::class, 'printPurchase'])
+        ->name('purchase.printInvoice');
 
 });

@@ -862,7 +862,25 @@ class PurchaseController extends Controller
         }
     }
 
-    public function generatePDF($id)
+    public function printPurchase($id)
+    {
+        $result =  Purchase::with(['supplier', 'warehouse', 'purchase_items' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->findOrFail($id);
+
+        $purchase_return = PurchaseReturn::with(['supplier', 'warehouse', 'purchase_return_item' => function ($q) {
+            $q->with(['product' => function ($q) {
+                $q->with('brand');
+            }]);
+        }])->where('purchase_id', $id)->get();
+
+        //$view = view('admin.pages.purchases.show-modal', compact('result', 'purchase_return'))->render();
+       // return response()->json(['html' => $view]);
+		return view('admin.pages.purchases.printpurchase', compact('result','purchase_return'));
+    }
+	public function generatePDF($id)
     {
         $purchase_details = Purchase::with(['warehouse', 'purchase_items' => function ($query) {
             $query->with('product');

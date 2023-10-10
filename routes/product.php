@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\GroupProductController;
+use App\Http\Controllers\ComboProductController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductSearchController;
 use App\Http\Controllers\ProductStockNotifyController;
@@ -45,7 +46,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('remove.product.image');
 		
 	Route::resource('combo-products', ComboProductController::class);
-	Route::get('combo-products-modal/{id}', [ComboProductController::class, 'group_products_modal'])
+	Route::get('combo-products-modal/{id}', [ComboProductController::class, 'combo_products_modal'])
         ->name('combo.modal');
 	Route::post('/combo-product/receive', [ComboProductController::class, 'receiveData'])
         ->name('combo-product.receive');

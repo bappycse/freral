@@ -314,7 +314,7 @@ class ComboProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return redirect()->route('admin.group-products.index')->with('success', 'Group Product Insert successfully!');
+        return redirect()->route('admin.combo-products.index')->with('success', 'Combo Product Insert successfully!');
     }
 
 
@@ -343,7 +343,7 @@ class ComboProductController extends Controller
             ->max('price');
 
 
-        return view('admin.pages.product.group-product-details', compact('data'));
+        return view('admin.pages.product.combo.combo-product-details', compact('data'));
     }
 
 
@@ -372,7 +372,7 @@ class ComboProductController extends Controller
         $product_units = ProductUnit::orderBy('name', 'ASC')->get();
         $product_availability = ProductAvailability::orderBy('title', 'ASC')->get();
 
-        return view('admin.pages.product.edit-group-product', compact(
+        return view('admin.pages.product.combo.edit-combo-product', compact(
             'product',
             'catgories',
             'brands',
@@ -522,7 +522,7 @@ class ComboProductController extends Controller
 
         // Log::info($data);
         $request->session()->forget('product');
-        return redirect()->route('admin.group-products.index')->with('info', 'Product Updated successfully!');
+        return redirect()->route('admin.combo-products.index')->with('info', 'Product Updated successfully!');
     }
 
 
@@ -556,10 +556,10 @@ class ComboProductController extends Controller
             ->orderBy('name', 'ASC')
             ->withFilters($request->keyword)
             ->where('product_type', 1)->get();
-        $view = view('admin.pages.product.single-products-for-group', compact('singleProducts'))->render();
+        $view = view('admin.pages.product.combo.single-products-for-combo', compact('singleProducts'))->render();
         return response()->json(['html' => $view]);
     }
-    public function group_products_modal(Request $request, $id){
+    public function combo_products_modal(Request $request, $id){
 
         $data['product_details'] = Product::with([
             'productImages',
@@ -576,12 +576,12 @@ class ComboProductController extends Controller
                 }]);
             }
         ])->findOrFail($request->id);
-        $group_product_id = ComboProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
+        $group_product_id = ComboProduct::where('combo_product_id', $id)->pluck('product_id')->toArray();
         $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
             ->min('price');
         $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
             ->max('price');
-        $view = view('admin.pages.product.group-product-modal', compact('data'))->render();
+        $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }
 }

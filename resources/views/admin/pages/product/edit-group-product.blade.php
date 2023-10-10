@@ -950,7 +950,7 @@
         // Delete old Image from database
         function deleteOldImage(Id) {
             var totalImage = $("#total_image").val();
-            alert(totalImage);
+            //alert(totalImage);
             if(totalImage > 1) {
 				alert('here');
                 // $.ajax({
