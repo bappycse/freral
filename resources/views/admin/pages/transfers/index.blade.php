@@ -364,7 +364,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                     <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-                        onclick="window.print();">
+                        onclick="printDiv('printableArea')">
                         <i class="fa fa-print"></i> Print </button>
                     <h4 class="modal-title" id="myModalLabel">Transfer Details</h4>
                 </div>

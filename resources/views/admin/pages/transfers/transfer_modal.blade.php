@@ -1,3 +1,4 @@
+<div id="printableArea">
 <div class="text-center" style="margin-bottom:20px;">
     <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
         alt="{{ $result->warehouse->name . ' Photo' }}">
@@ -142,3 +143,15 @@
         @endif
     </div>
 </div>
+<script>
+function printDiv(divName) {
+	 var printContents = document.getElementById(divName).innerHTML;
+	 var originalContents = document.body.innerHTML;
+
+	 document.body.innerHTML = printContents;
+
+	 window.print();
+
+	 document.body.innerHTML = originalContents;
+}
+</script>
