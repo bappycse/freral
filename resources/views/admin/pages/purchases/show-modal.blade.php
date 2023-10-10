@@ -1,11 +1,14 @@
-<div class="modal-header">
+<div class="modal-header" style="min-height:50px;">
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
     </button>
     <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
-        onclick="window.print();">
+        onclick="printDiv('printableArea')">
         <i class="fa fa-print"></i> Print </button>
-    <h4 class="modal-title" id="myModalLabel">
+</div>
+<div class="modal-body" id="printableArea">
+
+	<h4 class="modal-title" id="myModalLabel">
         @php
             $extrastr = $result->id;
             if (strlen($result->id) < 6) {
@@ -14,10 +17,6 @@
         @endphp
         PRS-{{ date('Ymd', strtotime($result->purchase_date)) . '-' . $extrastr . $result->id }}
     </h4>
-</div>
-<div class="modal-body">
-
-
     <div class="text-center" style="margin-bottom:20px;">
         <img src="{{ @App::make('url')->to('/') . $result->warehouse->photo }}"
             alt="{{ $result->warehouse->name }}">
@@ -277,5 +276,16 @@
         $(document).ready(function() {
             $('.tip').tooltip();
         });
+		
+		function printDiv(divName) {
+			 var printContents = document.getElementById(divName).innerHTML;
+			 var originalContents = document.body.innerHTML;
+
+			 document.body.innerHTML = printContents;
+
+			 window.print();
+
+			 document.body.innerHTML = originalContents;
+		}
     </script>
 </div>
