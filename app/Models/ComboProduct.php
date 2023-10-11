@@ -10,11 +10,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class ComboProduct extends Model
 {
     use SoftDeletes, HasFactory;
-    protected $guarded = [];
-
-    public function product(): BelongsTo
+	
+	public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class,'product_id');
     }
-    
 }

@@ -85,6 +85,11 @@ class Product extends Model
   {
     return $this->hasMany(GroupProduct::class, 'group_product_id');
   }
+  
+  public function comboProducts(): HasMany
+  {
+    return $this->hasMany(ComboProduct::class, 'combo_product_id');
+  }
 
   public function wishlistProduct(): HasMany
   {

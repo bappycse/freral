@@ -799,6 +799,49 @@ class ProductController extends Controller
             return response()->json($results);
         }
     }
+	
+	public function search_combo_product(Request $request)
+    {
+        $products = [];
+        $search_result = $request->term;
+
+        $product = Product::select("id", "name")
+            ->where('status', 1)
+            ->where('product_type', 3)
+            ->where('sku', $search_result)
+            ->first();
+
+        if ($product == '' || $product == null) {
+            $products = Product::select("id", "name")
+                ->where('status', 1)
+                ->where('product_type', 3)
+                ->where('name', 'LIKE', "%$search_result%")
+                ->get();
+
+            if ($products->isEmpty()) {
+                $products = Product::select("id", "name")
+                    ->where('status', 1)
+                    ->where('product_type', 3)
+                    ->where('sku', 'LIKE', "%$search_result%")
+                    ->get();
+            }
+        }
+        // return ($products);
+        if ($product) {
+            $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => 1);
+            return  response()->json($results);
+        } elseif (!$products->isEmpty()) {
+            $total_items = count($products);
+            foreach ($products as $product) {
+                $results[] = array('value' => $product->name, 'data' => $product->id, 'total_item' => $total_items);
+            }
+            return  response()->json($results);
+        } else {
+            $msg = "Product Not Found!";
+            $results[] = array('value' =>  $msg, 'data' => 0, 'total_item' => 0);
+            return response()->json($results);
+        }
+    }
 
     /* product search result by product sku or name for purchase or like that.. */
     public function search_product_for_purchase(Request $request)

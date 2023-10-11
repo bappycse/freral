@@ -156,17 +156,21 @@ class ComboProductController extends Controller
                 foreach ($request->warehouse_id as $key => $value) {
                     $price = [
                         'warehouse_id' => $request->warehouse_id[$key],
-                        'price' => 0,
-                        'offer_price' => 0,
-                        'quantity' => 0,
-                        'offer_start_date' => NULL,
-                        'offer_end_date' => NULL,
-                        'tier_price_one' => $request->tier_price_one[$key],
-                        'tier_quantity_one' => $request->tier_quantity_one[$key],
-                        'tier_price_two' => $request->tier_price_two[$key],
-                        'tier_quantity_two' => $request->tier_quantity_two[$key],
-                        'tier_price_three' => $request->tier_price_three[$key],
-                        'tier_quantity_three' => $request->tier_quantity_three[$key],
+						'price' => $request->price[$key],
+						'price_2' => $request->price_2[$key],
+						'offer_price' => $request->offer_price[$key],
+						'offer_price_2' => $request->offer_price_2[$key],
+						'quantity' => $request->quantity[$key],
+						'offer_start_date' => $request->offer_start_date[$key],
+						'offer_start_date_2' => $request->offer_start_date_2[$key],
+						'offer_end_date' => $request->offer_end_date[$key],
+						'offer_end_date_2' => $request->offer_end_date_2[$key],
+                        'tier_price_one' => 0,
+                        'tier_quantity_one' => 0,
+                        'tier_price_two' => 0,
+                        'tier_quantity_two' => 0,
+                        'tier_price_three' => 0,
+                        'tier_quantity_three' => 0,
                     ];
                     array_push($g_pp, $price);
                 }
@@ -308,7 +312,7 @@ class ComboProductController extends Controller
         $brand->categories()->attach($data['categories']);
         $saved_product->categories()->attach($data['categories']);
 
-        $saved_product->groupProducts()->createMany($data['product_id']);
+        $saved_product->comboProducts()->createMany($data['product_id']);
         $saved_product->productPrices()->createMany($data['prices']);
         $saved_product->productImages()->createMany($data['images']);
 

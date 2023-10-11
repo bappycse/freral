@@ -1374,7 +1374,7 @@
                         </li>
                         <li id="" class="{{ request()->is('admin/frontend/eutube') ? 'active' : '' }}">
                             <a href="{{ route('admin.eutube.index') }}"> <i class="fa fa-video-camera"></i>
-                                <span class="text">EuTube</span> </a>
+                                <span class="text">SuTube</span> </a>
                         </li>
                         <li id="shop_settings_index"
                             class="{{ request()->is('admin/frontend/social_events') ? 'active' : '' }}">

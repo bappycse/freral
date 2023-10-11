@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('title')
-    Add Products
+    Add Combo Products
 @endsection
 @push('styles')
     <link href="image.css" rel="stylesheet" type="text/css" />
@@ -265,78 +265,96 @@
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_3">
+                    <input type="hidden" name="step" value="step_2">
                     @forelse ($warehouses as $item)
-                        @if ($item->id == 1)
-                            <div class="row">
-                            @else
-                                <div class="row" style="display: none">
-                        @endif
-                        <div class="col-md-6">
+                    @if ($item->id == 1)
+                        <div class="row">
+                        @else
+                        <div class="row" style="display: none">
+                    @endif
+							<div class="col-md-12">
+								<div class="row">
+									<div class="col-md-6">
+										<label for="warehouse_{{ $item->id }}">Warehouse</label>
+										<select class="form-control" name="warehouse_id[]"
+											id="warehouse_{{ $item->id }}" required>
+											<option value="{{ $item->id }}">
+												{{ $item->name }} ({{ $item->type }})
+											</option>
+										</select>
+									</div>
+									<div class="col-md-6">
+										<label for="quantity_{{ $item->id }}">Quantity</label>
+										<input class="form-control" type="number" min="1" name="quantity[]"
+											id="quantity_{{ $item->id }}" value="0" readonly>
+										<div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-12">
+								<div class="row">
+									<div class="col-md-6">
+										<label for="price_{{ $item->id }}">SH Price</label>
+										<input class="form-control set_null" type="number" min="1" value="0"
+											name="price[]" id="price_{{ $item->id }}" required>
+										<div class="error-msg" id="price_{{ $item->id }}_error"></div>
+									</div>
+									<div class="col-md-6">
+										<label for="price_2_{{ $item->id }}">EU Price</label>
+										<input class="form-control set_null" type="number" min="1" value="0"
+											name="price_2[]" id="price_2_{{ $item->id }}" required>
+										<div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6">
+										<label for="offer_price_{{ $item->id }}">SH Offer Price</label>
+										<input class="form-control set_null" type="number" min="1"
+											name="offer_price[]" value="0" id="offer_price_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+									<div class="col-md-6">
+										<label for="offer_price_2_{{ $item->id }}">EU Offer Price</label>
+										<input class="form-control set_null" type="number" min="1"
+											name="offer_price_2[]" value="0" id="offer_price_2_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6">
+										<label for="offer_start_date_{{ $item->id }}">Offer Start Date SH</label>
+										<input class="form-control" type="date" name="offer_start_date[]"
+											value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+									<div class="col-md-6">
+										<label for="offer_start_date_2_{{ $item->id }}">Offer Start Date EU</label>
+										<input class="form-control" type="date" name="offer_start_date_2[]"
+											value="{{ date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+								</div>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="warehouse_{{ $item->id }}">Warehouse</label>
-                                    <select class="form-control" name="warehouse_id[]"
-                                        id="warehouse_{{ $item->id }}" required>
-                                        {{-- @forelse ($warehouses as $item) --}}
-                                        <option value="{{ $item->id }}">{{ $item->name }}
-                                            ({{ $item->type }})
-                                        </option>
-
-                                        {{-- @empty
-
-                                            @endforelse --}}
-                                    </select>
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_one_{{ $item->id }}">Tier Quantity One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_one[]" value="0"
-                                        id="tier_quantity_one_{{ $item->id }}">
-
-                                    <label for="tier_price_one_{{ $item->id }}">Tier Price One</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_one[]" value="0" id="tier_price_one_{{ $item->id }}">
-                                </div>
-
-                            </div>
-
+								<div class="row">
+									<div class="col-md-6">
+										<label for="offer_end_date_{{ $item->id }}">Offer End Date SH</label>
+										<input class="form-control" type="date" name="offer_end_date[]"
+											value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+									<div class="col-md-6">
+										<label for="offer_end_date_2_{{ $item->id }}">Offer End Date EU</label>
+										<input class="form-control" type="date" name="offer_end_date_2[]"
+											value="{{ date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
+										<div class="error-msg" id=""></div>
+									</div>
+								</div>
+							</div>
                         </div>
-                        <div class="col-md-6">
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_two_{{ $item->id }}">Tier Quantity Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_two[]" value="0"
-                                        id="tier_quantity_two_{{ $item->id }}">
-
-                                    <label for="tier_price_two_{{ $item->id }}">Tier Price Two</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_two[]" value="0" id="tier_price_two_{{ $item->id }}">
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="tier_quantity_three_{{ $item->id }}">Tier Quantity Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_quantity_three[]" value="0"
-                                        id="tier_quantity_three_{{ $item->id }}">
-
-                                    <label for="tier_price_three_{{ $item->id }}">Tier Price Three</label>
-                                    <input class="form-control set_null" type="number" min="1"
-                                        name="tier_price_three[]" value="0"
-                                        id="tier_price_three_{{ $item->id }}">
-                                </div>
-                            </div>
-
-                        </div>
-            </div>
-
-            {{-- <hr style="border: solid 1px black;"> --}}
-        @empty
-            @endforelse
-            </form>
-        </div>
+                    @empty
+                    @endforelse
+                </form>
+			</div>
 
 
         <div id="step-4" class="tab-pane" role="tabpanel">

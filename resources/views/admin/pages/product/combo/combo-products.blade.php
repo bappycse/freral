@@ -1,6 +1,6 @@
 @extends('admin.layouts.master')
 @section('title')
-    Group Product List
+    Combo Product List
 @endsection
 @section('content')
     <div class="row">
@@ -8,7 +8,7 @@
             <ul class="breadcrumb">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Products</a></li>
-                <li class="active">Group Products List</li>
+                <li class="active">Combo Products List</li>
                 <li class="right_log hidden-xs">
                     Your IP Address ::1 <span class="hidden-sm">( Last login at: 04/11/2021 15:11 )</span> </li>
             </ul>
@@ -27,8 +27,8 @@
                         <ul class="dropdown-menu pull-right tasks-menus" role="menu" aria-labelledby="dLabel">
 
                             <li>
-                                <a href="{{ route('admin.group-products.create') }}">
-                                    <i class="fa fa-plus"></i> Add Products </a>
+                                <a href="{{ route('admin.combo-products.create') }}">
+                                    <i class="fa fa-plus"></i> Add Combo Products </a>
                             </li>
                             <li>
                                 <a href="#" id="excel" data-action="export_excel">
@@ -56,7 +56,7 @@
                     </p>
                     @include('admin.alert_message')
                     <div class="">
-                        <form id="filter-form" action="{{ route('admin.group-products.index') }}" method="GET">
+                        <form id="filter-form" action="{{ route('admin.combo-products.index') }}" method="GET">
 
                             <table class="table">
                                 <tr>
