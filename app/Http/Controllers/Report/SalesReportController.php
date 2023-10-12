@@ -27,8 +27,8 @@ class SalesReportController extends Controller
     public function saleProfit(Request $request)
     {
 		if($request->start_date==''){
-			$start_date=date('d-m-Y');
-			$end_date=date('d-m-Y');
+			$start_date=date('Y-m-d');
+			$end_date=date('Y-m-d');
 		}else{
 			$start_date=$request->start_date;
 			$end_date=$request->end_date;
