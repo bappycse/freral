@@ -26,13 +26,19 @@ class SalesReportController extends Controller
     }
     public function saleProfit(Request $request)
     {
-
+		if($request->start_date==''){
+			$start_date=date('d-m-Y');
+			$end_date=date('d-m-Y');
+		}else{
+			$start_date=$request->start_date;
+			$end_date=$request->end_date;
+		}
         if($request->order_status==''){
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
 				->withFilters(
-					$request->start_date,
-					$request->end_date,
+					$start_date,
+					$end_date,
 					$request->warehouse_id,
 					$request->order_status
 				)->whereNotIn('order_status',[0,1,3])
@@ -42,8 +48,8 @@ class SalesReportController extends Controller
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
 				->withFilters(
-					$request->start_date,
-					$request->end_date,
+					$start_date,
+					$end_date,
 					$request->warehouse_id,
 					$request->order_status
 				)->where('order_status',$request->order_status)
