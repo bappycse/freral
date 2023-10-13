@@ -333,17 +333,17 @@ class ComboProductController extends Controller
             'productColor',
             'productSize',
             'unit',
-            'groupProducts' => function ($q) {
+            'comboProducts' => function ($q) {
                 $q->with(['product' => function ($q) {
                     $q->with('brand', 'productPrices');
                 }]);
             }
         ])->findOrFail($id);
 
-        $group_product_id = ComboProduct::where('group_product_id', $id)->pluck('product_id')->toArray();
-        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+        $combo_product_id = ComboProduct::where('combo_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
             ->min('price');
-        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+        $data['max_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
             ->max('price');
 
 
@@ -359,7 +359,7 @@ class ComboProductController extends Controller
             $product = NULL;
         }
 
-        $product = Product::with(['categories', 'productPrices', 'groupProducts'])->findOrFail($id);
+        $product = Product::with(['categories', 'productPrices', 'comboProducts'])->findOrFail($id);
 
         $catgories = Category::with(['subcategories' => function ($query) {
             $query->with('subcategories');
@@ -512,8 +512,8 @@ class ComboProductController extends Controller
             $product_model->categories()->attach($data['categories']);
         }
 
-        $product_model->groupProducts()->delete();
-        $product_model->groupProducts()->createMany($data['product_id']);
+        $product_model->comboProducts()->delete();
+        $product_model->comboProducts()->createMany($data['product_id']);
 
         $product_model->productPrices()->delete();
         $product_model->productPrices()->createMany($data['prices']);
@@ -548,7 +548,7 @@ class ComboProductController extends Controller
         $product_model->categories()->detach();
         $product_model->productPrices()->delete();
         $product_model->productImages()->delete();
-        $product_model->groupProducts()->delete();
+        $product_model->comboProducts()->delete();
 
         return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
@@ -574,16 +574,16 @@ class ComboProductController extends Controller
             'productColor',
             'productSize',
             'unit',
-            'groupProducts' => function ($q) {
+            'comboProducts' => function ($q) {
                 $q->with(['product' => function ($q) {
                     $q->with('brand', 'productPrices');
                 }]);
             }
         ])->findOrFail($request->id);
-        $group_product_id = ComboProduct::where('combo_product_id', $id)->pluck('product_id')->toArray();
-        $data['min_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+        $combo_product_id = ComboProduct::where('combo_product_id', $id)->pluck('product_id')->toArray();
+        $data['min_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
             ->min('price');
-        $data['max_price'] = ProductPrice::whereIn('product_id', $group_product_id)
+        $data['max_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
             ->max('price');
         $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);

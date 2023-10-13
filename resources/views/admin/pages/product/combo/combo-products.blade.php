@@ -159,12 +159,12 @@
                                                 <ul class="dropdown-menu pull-right" role="menu">
                                                     <li>
                                                         <a
-                                                            href="{{ route('admin.group-products.show', $product->id) }}"><i
+                                                            href="{{ route('admin.combo-products.show', $product->id) }}"><i
                                                                 class="fa fa-file-text"></i>Product Details
                                                         </a>
                                                     </li>
                                                     <li>
-                                                        <a href="{{ route('admin.group-products.edit', $product->id) }}"
+                                                        <a href="{{ route('admin.combo-products.edit', $product->id) }}"
                                                             class="tip" data-original-title="Edit Product"><i
                                                                 class="fa fa-edit"></i>Edit Product
                                                         </a>
