@@ -265,7 +265,7 @@
             <div id="step-3" class="tab-pane" role="tabpanel">
                 <form action="" enctype="multipart/form-data">
                     {{-- @csrf --}}
-                    <input type="hidden" name="step" value="step_2">
+                    <input type="hidden" name="step" value="step_3">
                     @forelse ($warehouses as $item)
                     @if ($item->id == 1)
                         <div class="row">
@@ -635,7 +635,7 @@
                 // Ajax call to fetch your content
                 $.ajax({
                     type: "POST",
-                    url: "{{ route('admin.group-product.receive') }}",
+                    url: "{{ route('admin.combo-product.receive') }}",
                     data: result,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')

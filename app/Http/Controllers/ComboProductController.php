@@ -152,19 +152,21 @@ class ComboProductController extends Controller
                 $data = $sdata;
 
                 $g_pp = [];
-                // $warehouses = Warehouse::all();
-                foreach ($request->warehouse_id as $key => $value) {
+				
+                $warehouses = Warehouse::where('status',1)->get();
+                foreach ($warehouses as $key => $value) {
+
                     $price = [
-                        'warehouse_id' => $request->warehouse_id[$key],
-						'price' => $request->price[$key],
-						'price_2' => $request->price_2[$key],
-						'offer_price' => $request->offer_price[$key],
-						'offer_price_2' => $request->offer_price_2[$key],
-						'quantity' => $request->quantity[$key],
-						'offer_start_date' => $request->offer_start_date[$key],
-						'offer_start_date_2' => $request->offer_start_date_2[$key],
-						'offer_end_date' => $request->offer_end_date[$key],
-						'offer_end_date_2' => $request->offer_end_date_2[$key],
+                        'warehouse_id' => $value->id,
+                        'price' => $request->price[$key],
+                        'price_2' => $request->price_2[$key],
+                        'offer_price' => $request->offer_price[$key],
+                        'offer_price_2' => $request->offer_price_2[$key],
+                        'quantity' => $request->quantity[$key],
+                        'offer_start_date' => $request->offer_start_date[$key],
+                        'offer_start_date_2' => $request->offer_start_date_2[$key],
+                        'offer_end_date' => $request->offer_end_date[$key],
+                        'offer_end_date_2' => $request->offer_end_date_2[$key],
                         'tier_price_one' => 0,
                         'tier_quantity_one' => 0,
                         'tier_price_two' => 0,
@@ -175,7 +177,7 @@ class ComboProductController extends Controller
                     array_push($g_pp, $price);
                 }
                 $data['prices'] = $g_pp;
-
+				//print_r($data);exit;
                 // Log::info($data);
                 $request->session()->put('product',  $data);
                 break;
@@ -194,7 +196,7 @@ class ComboProductController extends Controller
     public function store(Request $request)
     {
         $sdata = $request->session()->get('product');
-
+		//echo 'teting<pre>';print_r($sdata);echo '</pre>';exit;
         $data = $sdata;
         $data['visibility'] = $request->visibility;
         $data['group_display_type'] = $request->group_display_type;
