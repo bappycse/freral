@@ -79,18 +79,15 @@
                                 </tr>
 
                                 <tr>
-                                    <td>Price</td>
+                                    <td>Savers Hall Price</td>
                                     <td>
-                                        @php
-                                            $group_product_id = \App\Models\GroupProduct::where('group_product_id', $data['product_details']->id)
-                                                ->pluck('product_id')
-                                                ->toArray();
-                                            $data['min_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->min('price');
-                                            $data['max_price'] = \App\Models\ProductPrice::whereIn('product_id', $group_product_id)->max('price');
-                                            
-                                        @endphp
-                                        <strong> {{ $data['min_price'] }} </strong> -
-                                        <strong>{{ $data['max_price'] }}</strong>
+                                        <strong> {{ $data['product_details']->productPrice->price}} </strong>
+                                    </td>
+                                </tr>
+								<tr>
+                                    <td>Eurasiasupplies Price</td>
+                                    <td>
+                                        <strong> {{ $data['product_details']->productPrice->price_2}} </strong>
                                     </td>
                                 </tr>
 
@@ -103,7 +100,7 @@
                     <div class="row">
                         <div class="col-xs-12">
 
-                            <h3 class="bold">Under Group Product list</h3>
+                            <h3 class="bold">Under Combo Product list</h3>
                             <div class="table-responsive">
                                 <table class="table table-bordered table-striped table-condensed">
                                     <thead>
@@ -115,7 +112,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse ($data['product_details']->groupProducts as $item)
+                                        @forelse ($data['product_details']->comboProducts as $item)
                                             <tr>
                                                 <td class="text-center">{{ $loop->iteration }}</td>
                                                 <td class="text-center" onclick="productDetails({{ $item->product->id }})"

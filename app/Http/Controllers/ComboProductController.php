@@ -64,8 +64,7 @@ class ComboProductController extends Controller
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
         $singleProducts = Product::with('brand','productColor','productSize')
-        ->orderBy('id', 'DESC')->where('product_type', 1)
-        ->where('group_display_type', 1)->get();
+        ->orderBy('id', 'DESC')->where('product_type', 1)->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
@@ -565,28 +564,22 @@ class ComboProductController extends Controller
         $view = view('admin.pages.product.combo.single-products-for-combo', compact('singleProducts'))->render();
         return response()->json(['html' => $view]);
     }
-    public function combo_products_modal(Request $request, $id){
-
+    public function combo_products_modal(Request $request){
+		//echo $request->id;
         $data['product_details'] = Product::with([
             'productImages',
             'categories' => function ($q) {
                 $q->with('parent');
             },
             'brand',
-            'productColor',
-            'productSize',
-            'unit',
+			'productPrice',
             'comboProducts' => function ($q) {
                 $q->with(['product' => function ($q) {
-                    $q->with('brand', 'productPrices');
+                    $q->with('brand');
                 }]);
             }
         ])->findOrFail($request->id);
-        $combo_product_id = ComboProduct::where('combo_product_id', $id)->pluck('product_id')->toArray();
-        $data['min_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
-            ->min('price');
-        $data['max_price'] = ProductPrice::whereIn('product_id', $combo_product_id)
-            ->max('price');
+		//echo '<pre>';print_r($data);echo '</pre>';exit;
         $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }

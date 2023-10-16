@@ -60,6 +60,7 @@ class Product extends Model
   {
     return $this->hasMany(ProductPrice::class);
   }
+  
   public function productPrice(): HasOne
   {
     return $this->hasOne(ProductPrice::class);

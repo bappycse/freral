@@ -236,7 +236,7 @@
     function comboProductDetails(gProductId) {
         console.log(gProductId);
         $.ajax({
-                url: '{{ URL::route('admin.combo.modal', 'gProductId') }}',
+                url: '{{ URL::route('admin.combo.modal',) }}',
                 type: 'GET',
                 data: {
                     id: gProductId
