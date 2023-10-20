@@ -11,6 +11,7 @@ class ComboProduct extends Model
 {
     use SoftDeletes, HasFactory;
 	protected $guarded = [];
+	protected $table = 'combo_products';
 	
 	public function product(): BelongsTo
     {
