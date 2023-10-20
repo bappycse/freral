@@ -91,6 +91,7 @@ class PurchaseReportController extends Controller
         }])->orderBy('purchase_id', 'DESC')
 			->paginate($per_page)
             ->withQueryString();
+		//return $data;
         $request->session()->put('purchase_data_by_product',  $data);
         return view('admin.pages.reports.purchase.purchase-report-by-product', compact('data','per_page'));
     }

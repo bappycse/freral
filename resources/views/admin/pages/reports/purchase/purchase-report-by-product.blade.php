@@ -133,6 +133,7 @@
                             </table>
 
                         </form-->
+						
                         <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
@@ -167,11 +168,11 @@
                                         <td>
                                             @if ($item->purchase_date)
                                                 @php
-                                                    $extrastr = $item->id;
-                                                    if (strlen($item->id) < 6) {
-                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->id)));
+                                                    $extrastr = $item->purchase_id;
+                                                    if (strlen($item->purchase_id) < 6) {
+                                                        $extrastr = substr('000000', 0, floor(6 - strlen($item->purchase_id)));
                                                 } @endphp
-                                                PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->id }}
+                                                PRS-{{ date('Ymd', strtotime($item->purchase_date)) . '-' . $extrastr . $item->purchase_id }}
                                             @endif
                                         </td>
                                         <td>{!! $item->product ? '<strong>' . $item->product->sku . '</strong>' . '--' . ucfirst($item->product->name) : '' !!}</td>
@@ -184,11 +185,11 @@
                                             {{ $item->supplier ? ucfirst($item->supplier->name) : '' }}
                                         </td>
                                         <td class="text-center">
-                                            @if ($item->payment_status == 2)
+                                            @if ($item->purchase->payment_status == 2)
                                                 <span class="label label-warning">{{ 'Partial' }}</span>
-                                            @elseif($item->payment_status == 0)
+                                            @elseif($item->purchase->payment_status == 0)
                                                 <span class="label label-danger">{{ 'Due' }}</span>
-                                            @elseif($item->payment_status == 1)
+                                            @elseif($item->purchase->payment_status == 1)
                                                 <span class="label label-success">{{ 'Paid' }}</span>
                                             @endif
                                         </td>
