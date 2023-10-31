@@ -74,7 +74,7 @@
                     <hr>
                     <div class="row">
 
-                        <table class="table table-bordered table-hover table-striped reports-table">
+                        <table id="example" class="table table-bordered table-hover table-striped reports-table">
                             <thead>
                                 <tr>
                                     <th>SL</th>
@@ -138,6 +138,16 @@
     </div>
     @push('scripts')
         <script>
+		$(document).ready(function() {
+                var table = $('#example').DataTable({
+                    responsive: true,
+					buttons: [
+						'copy', 'excel', 'pdf'
+					]
+                });
+
+
+            });
         </script>
     @endpush
 @endsection

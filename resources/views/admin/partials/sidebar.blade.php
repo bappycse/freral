@@ -110,6 +110,16 @@
                                     class="fa fa-plus-circle"></i> <span class="text">Add Group Product</span>
                             </a>
                         </li>
+						<li id="" class="{{ request()->is('admin/combo-products') ? 'active' : '' }}">
+                            <a class="submenu " href="{{ route('admin.combo-products.index') }}"> <i class="fa fa-list"></i>
+                                <span class="text">List Combo Products</span>
+                            </a>
+                        </li>
+                        <li id="" class="{{ request()->is('admin/combo-products/create') ? 'active' : '' }}">
+                            <a class="submenu" href="{{ route('admin.combo-products.create') }}"> <i
+                                    class="fa fa-plus-circle"></i> <span class="text">Add Combo Product</span>
+                            </a>
+                        </li>
                         <li id=""
                             class="{{ request()->is('admin/product/quantity_adjustments') ? 'active' : '' }}">
                             <a class="submenu" href="{{ route('admin.quantity_adjustments.index') }}"> <i

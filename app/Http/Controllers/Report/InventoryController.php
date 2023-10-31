@@ -31,7 +31,7 @@ class InventoryController extends Controller
 		->where('products.publish',1)
 		->where('product_prices.quantity','>','0')
 		->get();
-       // $request->session()->put('products',  $products);
+		$request->session()->put('products',  $products);
 		//return $products;
         return view('admin.pages.reports.inventory.inventory', compact('warehouse', 'products'));
     }
