@@ -9,6 +9,7 @@ use App\Exports\SalesExport;
 use App\Exports\SalesItemExport;
 use App\Exports\SalesReportProductExport;
 use App\Http\Controllers\Controller;
+use App\Models\Brand;
 use App\Models\Product;
 use App\Models\ProductOrder;
 use App\Models\ProductOrderItem;
@@ -150,19 +151,22 @@ class SalesReportController extends Controller
     public function getItem(Request $request)
     {
         $warehouses = Warehouse::orderBy('id', 'ASC')->get();
-		$per_page = \Request::get('per_page') ?: 100;
+        $brands = Brand::orderBy('brand_name', 'ASC')->get();
+		$per_page = \Request::get('per_page') ?: 100000;
 		$keyword = $request->keyword;
         $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
             $q->with('brand', 'productColor', 'productSize');
-        }])->withFilters(
+        }])->orderBy('id', 'DESC')
+			->withFilters(
             $request->start_date,
             $request->end_date,
             $request->warehouse_id,
+            $request->brand_id,
             $request->status,
         )->paginate($per_page)
             ->withQueryString();
         $request->session()->put('sales_item_data', $data);
-        return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data'));
+        return view('admin.pages.reports.sales.item-create', compact('warehouses', 'data','brands'));
     }
 
     public function itemExcel(Request $request)

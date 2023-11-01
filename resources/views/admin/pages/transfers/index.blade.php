@@ -360,7 +360,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" onclick="closeprint();" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                     <button type="button" class="btn btn-xs btn-default no-print pull-right" style="margin-right:15px;"
@@ -385,6 +385,11 @@
 @endsection
 @push('scripts')
     <script>
+		function closeprint(){
+			$("#modalDetails").css("display", "none");
+			$("#modal-loading").css("display", "none");
+			$(".modal-backdrop").css("display", "none");
+		}
         function transferDetails(transferId) {
             // console.log(transferId);
             $.ajax({
@@ -405,13 +410,16 @@
                 .fail(function(jqXHR, ajaxOptions, thrownError) {
                     alert("server not responding....");
                 })
-        };
+        }
+		
         $(document).ready(function() {
             var table = $('#example').DataTable({
                 responsive: true
             });
 
         });
+		
+		
     </script>
     <script type="text/javascript" src="{{ asset('admin') }}/js/select2.min.js"></script>
 @endpush

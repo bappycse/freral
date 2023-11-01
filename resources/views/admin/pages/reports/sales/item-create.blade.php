@@ -78,6 +78,31 @@
                                         </select>
                                     </div>
                                 </div>
+								<div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="order_status">Brand </label>
+                                        <select name="brand_id" id="brand_id" class="form-control select">
+                                            <option value="">Select Brand</option>
+											 @foreach ($brands as $brands_data)
+                                                <option value="{{ $brands_data->id }}">{{ ucfirst($brands_data->brand_name) }}</option>
+                                            @endforeach
+                                            
+                                        </select>
+                                    </div>
+                                </div>
+								<div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
+                                        <select name="status" id="order_status" class="form-control select">
+                                            <option value="">All</option>
+                                            <option class="text-info" value="1">Order
+                                            <option class="text-warning" value="2">Partial-Returned
+                                            </option>
+                                            <option class="text-danger" value="0">Returned
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label data-error="wrong" data-success="right" for="start_date">Start Date </label>
@@ -92,19 +117,7 @@
                                             value="{{ date('Y-m-d') }}">
                                     </div>
                                 </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label data-error="wrong" data-success="right" for="order_status">Sale Type </label>
-                                        <select name="status" id="order_status" class="form-control select">
-                                            <option value="">All</option>
-                                            <option class="text-info" value="1">Order
-                                            <option class="text-warning" value="2">Partial-Returned
-                                            </option>
-                                            <option class="text-danger" value="0">Returned
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
+                                
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label for="sub">&nbsp;</label>
@@ -223,10 +236,7 @@
                                 </tr>
                             </tfoot>
                         </table>
-						<div class="row">
-							<div class="col-sm-6 col-md-6"></div>
-							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
-						</div>
+						
                     </div>
                 </div>
             </div>
@@ -270,12 +280,16 @@
             });
         });
 
-        // $(document).ready(function() {
-            // var table = $('#example').DataTable({
-                // responsive: true
-            // });
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                responsive: true,
+				dom: 'Bfrtip',
+				buttons: [
+					'copy', 'csv', 'excel', 'pdf', 'print'
+				]
+            });
 
 
-        // });
+        });
     </script>
 @endpush

@@ -31,7 +31,7 @@ class ProductOrderItem extends Model
         return $this->belongsTo(Brand::class, 'brand_id');
     }
 
-    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $status)
+    public function scopeWithFilters($query, $start_date, $end_date, $warehouse_id, $brand_id, $status)
     {
         // \Log::info($price);
         /*
@@ -54,6 +54,10 @@ class ProductOrderItem extends Model
             ->when($warehouse_id, function ($query) use ($warehouse_id) {
 
                 $query->where('warehouse_id', $warehouse_id);
+            })
+			->when($brand_id, function ($query) use ($brand_id) {
+
+                $query->where('brand_id', $brand_id);
             })
             ->when($status, function ($query) use ($status) {
                 if ($status == -1) {
