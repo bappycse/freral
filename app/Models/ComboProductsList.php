@@ -7,14 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ComboProduct extends Model
+class ComboProductsList extends Model
 {
     use SoftDeletes, HasFactory;
-    protected $guarded = [];
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class,'product_id');
-    }
-    
+	protected $guarded = [];
+	protected $table = 'products';
+	
 }

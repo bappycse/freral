@@ -101,6 +101,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.publish.eurasia');
     Route::get('/product/unpublish-for-eurasia/{id}', [ProductController::class, 'productUnPublishForEurasia'])
         ->name('product.unpublish.eurasia');
+		
+		
+	Route::get('/product/publishcombo/{id}', [ComboProductController::class, 'productPublish'])
+        ->name('product.publishcombo');
+    Route::get('/product/unpublishcombo/{id}', [ComboProductController::class, 'productUnPublish'])
+        ->name('product.unpublishcombo');
+    Route::get('/product/publishcombo-for-eurasia/{id}', [ComboProductController::class, 'productPublishForEurasia'])
+        ->name('product.publishcombo.eurasia');
+    Route::get('/product/unpublishcombo-for-eurasia/{id}', [ComboProductController::class, 'productUnPublishForEurasia'])
+        ->name('product.unpublishcombo.eurasia');
 
 
     Route::group(['prefix' => 'product'], function () {

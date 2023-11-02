@@ -6,6 +6,7 @@ use App\Helper\File;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\ComboProduct;
+use App\Models\ComboProductsList;
 use App\Models\ManufactureCountry;
 use App\Models\Product;
 use App\Models\ProductAvailability;
@@ -63,8 +64,7 @@ class ComboProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = Product::with('brand','productColor','productSize')
-        ->orderBy('id', 'DESC')->where('product_type', 1)->get();
+        $singleProducts = ComboProductsList::orderBy('id', 'DESC')->where('product_type', 1)->get();
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
@@ -553,7 +553,27 @@ class ComboProductController extends Controller
 
         return redirect()->back()->with('error', 'Product Deleted successfully!');
     }
-
+	    
+	public function productPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 1));
+        return back();
+    }
+    public function productUnPublish($id)
+    {
+        Product::where('id', $id)->update(array('status' => 0));
+        return back();
+    }
+    public function productPublishForEurasia($id)
+    {
+        Product::where('id', $id)->update(array('status_2' => 1));
+        return back();
+    }
+    public function productUnPublishForEurasia($id)
+    {
+        Product::where('id', $id)->update(array('status_2' => 0));
+        return back();
+    }
 
     public function getSingleProducts(Request $request)
     {

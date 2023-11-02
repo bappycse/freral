@@ -66,7 +66,6 @@ class Product extends Model
     return $this->hasOne(ProductPrice::class);
   }
 
-
   public function productColor(): BelongsTo
   {
     return $this->belongsTo(ProductColor::class, 'product_color_id');
@@ -147,6 +146,7 @@ class Product extends Model
         ->orWhere('name', 'LIKE', "%$keyword%");
     });
   }
+  
   public function scopeWithProductFilters($query,$product_id,$brand_id)
   {
       // \Log::info($price);
