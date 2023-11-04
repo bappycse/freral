@@ -25,7 +25,7 @@
 @endforelse
 	<tr>
         <th colspan="7" class="text-right">Total:</td>
-        <th colspan="7" class="text-right">
+        <th colspan="7" class="text-left">
             <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
         </th>
 
