@@ -292,7 +292,7 @@
     <script>
         $("#add_item").autocomplete({
 
-            minLength: 2,
+            minLength: 4,
             source: function(request, response) {
                 var warehouse_id = $('#warehouse_id').val();
                 var to_warehouse_id = $('#to_warehouse_id').val();

@@ -1,3 +1,6 @@
+@php 
+		$total_expense=0;
+	@endphp
 @forelse ($data as $item)
     <tr>
         <td>{{ $loop->iteration }}</td>
@@ -9,6 +12,9 @@
         <td>{{ $item->expense_des }}</td>
         <td>{{ $item->expense_amount }}</td>
     </tr>
+	@php 
+		$total_expense=$total_expense+$item->expense_amount;
+	@endphp
 @empty
     <tr>
         <th colspan="8" class="text-center">
@@ -17,3 +23,11 @@
 
     </tr>
 @endforelse
+	<tr>
+        <th colspan="7" class="text-right">Total:</td>
+        <th colspan="7" class="text-right">
+            <span class="text-danger"><strong><b>{{ $total_expense }}</b></strong></span>
+        </th>
+
+    </tr>
+	
