@@ -18,6 +18,7 @@ class PurchaseReportController extends Controller
 {
     public function getPurchaseReport(Request $request)
     {
+		$per_page = \Request::get('per_page') ?: 100;
         $warehouse = Warehouse::orderBy('name', 'ASC')->get();
         $data = Purchase::with('purchase_items', 'warehouse', 'supplier', 'user')
             ->withPurchaseFilters(
@@ -25,8 +26,7 @@ class PurchaseReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->status
-            )
-            ->get();
+            )->paginate($per_page)->get();
         $request->session()->put('purchase_data',  $data);
 
         return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));

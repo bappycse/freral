@@ -154,9 +154,7 @@ class SalesReportController extends Controller
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
 		$per_page = \Request::get('per_page') ?: 100000;
 		$keyword = $request->keyword;
-        $data = ProductOrderItem::with(['order', 'warehouse', 'product' => function ($q) {
-            $q->with('brand', 'productColor', 'productSize');
-        }])->orderBy('id', 'DESC')
+        $data = ProductOrderItem::with(['order', 'warehouse', 'product'])->orderBy('id', 'DESC')
 			->withFilters(
             $request->start_date,
             $request->end_date,
