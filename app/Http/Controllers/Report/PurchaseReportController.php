@@ -26,7 +26,7 @@ class PurchaseReportController extends Controller
                 $request->end_date,
                 $request->warehouse_id,
                 $request->status
-            )->paginate($per_page)->get();
+            )->paginate($per_page)->withQueryString();
         $request->session()->put('purchase_data',  $data);
 
         return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
