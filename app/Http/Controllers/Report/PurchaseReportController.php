@@ -12,8 +12,7 @@ use App\Models\PurchaseItem;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
-//use PDF;
-use barryvdh\laravel-dompdf\src\Facade\Pdf;
+use PDF;
 
 class PurchaseReportController extends Controller
 {
@@ -39,7 +38,7 @@ class PurchaseReportController extends Controller
         $data = $request->session()->get('purchase_data');
 		//return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
         view()->share('data', $data);
-        $pdf = Pdf::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
+        $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
         return $pdf->download('Purchase Report.pdf');
         // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
     }
