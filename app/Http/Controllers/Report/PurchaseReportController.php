@@ -29,15 +29,8 @@ class PurchaseReportController extends Controller
             )->get();
         $request->session()->put('purchase_data',  $data);
 		
-		
-		$all_data = Purchase::withPurchaseFilters(
-                $request->start_date,
-                $request->end_date,
-                $request->warehouse_id,
-                $request->status
-            )->get();
        
-        return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse','all_data'));
+        return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
     }
 
     public function purchasePdf(Request $request)
