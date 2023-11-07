@@ -13,7 +13,7 @@ use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 //use PDF;
-use Barryvdh\DomPDF\Facade\Pdf;
+use barryvdh\laravel-dompdf\src\Facade\Pdf;
 
 class PurchaseReportController extends Controller
 {
