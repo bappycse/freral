@@ -43,7 +43,7 @@ class PurchaseReportController extends Controller
     public function purchasePdf(Request $request)
     {
         $data = $request->session()->get('purchase_data');
-        view()->share('data', $data);
+        //view()->share('data', $data);
         $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
         return $pdf->download('Purchase Report.pdf');
         // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
