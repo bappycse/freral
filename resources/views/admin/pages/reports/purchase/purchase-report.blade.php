@@ -173,17 +173,13 @@
                                         <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $item->total_qty }}
-                                            @php
-                                                $quantity += $item->total_qty;
-                                            @endphp
+                                            
                                         </td>
 
                                         <td class="text-right" onClick="purchaseDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ number_format($item->total_amount, 2) }}
-                                            @php
-                                                $total_amount += $item->total_amount;
-                                            @endphp
+                                            
                                         </td>
                                     </tr>
                                 @empty
@@ -192,6 +188,14 @@
                                     </tr>
                                 @endforelse
                             </tbody>
+						@foreach($all_data as $total_data)
+							@php
+								$quantity += $total_data->total_qty;
+							@endphp
+							@php
+								$total_amount += $total_data->total_amount;
+							@endphp
+						@endforeach
                             <tfoot>
                                 <tr>
                                     <th colspan="7">TOTAL</th>
@@ -259,13 +263,13 @@
             });
         });
 
-        $(document).ready(function() {
-            var table = $('#example').DataTable({
-                responsive: true
-            });
+        // $(document).ready(function() {
+            // var table = $('#example').DataTable({
+                // responsive: true
+            // });
 
 
-        });
+        // });
     </script>
     <script>
         function purchaseDetails(prsId) {
