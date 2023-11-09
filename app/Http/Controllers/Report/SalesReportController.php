@@ -53,7 +53,7 @@ class SalesReportController extends Controller
 				
 			$total_data = ProductOrder::with(['order_items' => function($query) {
 					$query->with('product');
-				}])->withFilters(
+				},'warehouse'])->withFilters(
 					$start_date,
 					$end_date,
 					$request->warehouse_id,
@@ -76,7 +76,7 @@ class SalesReportController extends Controller
 				
 			$total_data = ProductOrder::with(['order_items' => function($query) {
 					$query->with('product');
-				}])->withFilters(
+				},'warehouse'])->withFilters(
 					$start_date,
 					$end_date,
 					$request->warehouse_id,

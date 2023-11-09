@@ -190,7 +190,9 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ $item->total_qty }}
-                                            
+                                            @php
+                                                $quantity += $item->total_qty;
+                                            @endphp
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
@@ -210,12 +212,15 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ number_format($item->grand_total, 2) }}
-                                            
+                                            @php
+                                                $grand_total += $item->grand_total;
+                                            @endphp
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $profit = $item->grand_total-$total_cost;
+                                                $total_profit=$total_profit+$profit;
                                             @endphp
                                             {{$profit}}
                                         </td>
@@ -223,30 +228,9 @@
 
                                 @endforeach
                             </tbody>
-							@php
-								$grand_total = 0;
-								$total_profit=0;
-								$quantity = 0;
-								$total_cost=0;
-								$total_sale_cost=0;
-							@endphp
-							@foreach($total_data as $total_amount)
-								@foreach ($total_amount->order_items as $total_amount_sales_item)
-									@php
-										$total_cost = $total_cost+($total_amount_sales_item['sale_quantity'] * $total_amount_sales_item->product->cost_price);
-									@endphp
-								@endforeach
-								@php
-									$quantity += $total_amount->total_qty;
-									$total_sale_cost=$total_sale_cost+$total_cost;
-									$grand_total += $total_amount->grand_total;
-									$profit = $total_amount->grand_total-$total_cost;
-									$total_profit=$total_profit+$profit;
-								@endphp
-							@endforeach
                             <tfoot>
                                 <tr>
-                                    <th colspan="7">TOTAL</th>
+                                    <th colspan="7">TOTAL per page</th>
                                     <th class="text-right">{{ $quantity }}</th>
                                     <th class="text-right">{{ $total_sale_cost }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
@@ -261,6 +245,53 @@
                     </div>
                 </div>
             </div>
+			<div>
+						<table class="table table-bordered table-hover table-striped reports-table">	
+							<thead>
+								<tr>
+									<th>#</th>
+									<th class="text-center">Quantity</th>
+									<th class="text-center">Total sale cost</th>
+									<th class="text-center">Grand Total</th>
+									<th class="text-center">Total Profit</th>
+								</tr>
+							</thead>
+							@php
+								$report_grand_total = 0;
+								$report_total_profit=0;
+								$report_quantity = 0;
+								$report_total_cost=0;
+								$report_total_sale_cost=0;
+								$report_profit=0;
+							@endphp
+							@foreach($total_data as $report_data)
+								@php
+									$report_total_cost=0;
+								@endphp
+								@foreach ($report_data->order_items as $report_sales_item)
+									@php
+										$report_total_cost = $report_total_cost+($report_sales_item['sale_quantity'] * $report_sales_item->product->cost_price);
+									@endphp
+								@endforeach
+								@php
+									$report_quantity = $report_quantity+$report_data->total_qty;
+									$report_total_sale_cost = $report_total_sale_cost+$report_total_cost;
+									$report_grand_total = $report_grand_total+$report_data->grand_total;
+									$report_profit = $report_data->grand_total-$report_total_cost;
+									$report_total_profit = $report_total_profit+$report_profit;
+								@endphp
+							@endforeach
+							<tbody>
+                                <tr>
+                                    <th>TOTAL</th>
+                                    <th class="text-center">{{ $report_quantity }}</th>
+                                    <th class="text-center">{{ $report_total_sale_cost }}</th>
+                                    <th class="text-center">{{ number_format($report_grand_total, 2) }}</th>
+                                    <th class="text-center">{{ number_format($report_total_profit, 2) }}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+			</div>
         </div>
         <div class="modal fade" id="modalDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
             aria-hidden="true">
