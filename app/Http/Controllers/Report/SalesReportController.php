@@ -35,8 +35,9 @@ class SalesReportController extends Controller
 			$end_date=$request->end_date;
 		}
 		$per_page = \Request::get('per_page') ?: 100;
+		$warehouse = Warehouse::orderBy('name', 'ASC')->get();
         if($request->order_status==''){
-			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
+			
 			$data = ProductOrder::with(['order_items' => function($query) {
                 $query->with('product');
             }, 'warehouse', 'customer', 'user'])
@@ -46,6 +47,7 @@ class SalesReportController extends Controller
 					$request->warehouse_id,
 					$request->order_status
 				)->whereNotIn('order_status',[0,1,3])
+				->orderBy('id','DESC')
 				->paginate($per_page)
 				->withQueryString();
 				
@@ -57,7 +59,6 @@ class SalesReportController extends Controller
 				)->whereNotIn('order_status',[0,1,3])
 				->get();
 		}else{
-			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with(['order_items' => function($query) {
                 $query->with('product');
             }, 'warehouse', 'customer', 'user'])
@@ -76,7 +77,7 @@ class SalesReportController extends Controller
 					$end_date,
 					$request->warehouse_id,
 					$request->order_status
-				)->whereNotIn('order_status',[0,1,3])
+				)->where('order_status',$request->order_status)
 				->get();
 		}
 		//return $data;
