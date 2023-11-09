@@ -34,6 +34,7 @@ class SalesReportController extends Controller
 			$start_date=$request->start_date;
 			$end_date=$request->end_date;
 		}
+		$per_page = \Request::get('per_page') ?: 100;
         if($request->order_status==''){
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
 			$data = ProductOrder::with(['order_items' => function($query) {
@@ -45,7 +46,15 @@ class SalesReportController extends Controller
 					$request->warehouse_id,
 					$request->order_status
 				)->whereNotIn('order_status',[0,1,3])
-				->orderBy('id','DESC')
+				->paginate($per_page)
+				->withQueryString();
+				
+			$total_data = ProductOrder::withFilters(
+					$start_date,
+					$end_date,
+					$request->warehouse_id,
+					$request->order_status
+				)->whereNotIn('order_status',[0,1,3])
 				->get();
 		}else{
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
@@ -59,11 +68,20 @@ class SalesReportController extends Controller
 					$request->order_status
 				)->where('order_status',$request->order_status)
 				->orderBy('id','DESC')
+				->paginate($per_page)
+				->withQueryString();
+				
+			$total_data = ProductOrder::withFilters(
+					$start_date,
+					$end_date,
+					$request->warehouse_id,
+					$request->order_status
+				)->whereNotIn('order_status',[0,1,3])
 				->get();
 		}
 		//return $data;
         //$request->session()->put('sale_data',  $data);
-        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data'));
+        return view('admin.pages.reports.sales.sales-profit', compact('warehouse', 'data','total_data'));
     }
 	public function saleReport(Request $request)
     {

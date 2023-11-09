@@ -212,15 +212,12 @@
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             {{ number_format($item->grand_total, 2) }}
-                                            @php
-                                                $grand_total += $item->grand_total;
-                                            @endphp
+                                            
                                         </td>
                                         <td class="text-right" onClick="saleDetails({{ $item->id }})"
                                             data-toggle="modal" data-target="#modalDetails">
                                             @php
                                                 $profit = $item->grand_total-$total_cost;
-                                                $total_profit=$total_profit+$profit;
                                             @endphp
                                             {{$profit}}
                                         </td>
@@ -228,6 +225,17 @@
 
                                 @endforeach
                             </tbody>
+							@php
+								$grand_total = 0;
+								$total_profit=0;
+							@endphp
+							@foreach($total_data as $total_amount)
+								@php
+									$grand_total += $total_amount->grand_total;
+									$profit = $total_amount->grand_total-$total_cost;
+									$total_profit=$total_profit+$profit;
+								@endphp
+							@endforeach
                             <tfoot>
                                 <tr>
                                     <th colspan="7">TOTAL</th>
@@ -238,6 +246,10 @@
                                 </tr>
                             </tfoot>
                         </table>
+						<div class="row">
+							<div class="col-sm-6 col-md-6"></div>
+							<div class="text-right col-sm-6 col-md-6"> {{ $data->links() }}</div>
+						</div>
                     </div>
                 </div>
             </div>
@@ -290,13 +302,13 @@
                 });
             });
 
-            $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    responsive: true
-                });
+            // $(document).ready(function() {
+                // var table = $('#example').DataTable({
+                    // responsive: true
+                // });
 
 
-            });
+            // });
         </script>
         <script>
             function saleDetails(saletId) {
