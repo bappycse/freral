@@ -230,7 +230,7 @@
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <th colspan="7">TOTAL per page</th>
+                                    <th colspan="7">TOTAL Per Page</th>
                                     <th class="text-right">{{ $quantity }}</th>
                                     <th class="text-right">{{ $total_sale_cost }}</th>
                                     <th class="text-right">{{ number_format($grand_total, 2) }}</th>
