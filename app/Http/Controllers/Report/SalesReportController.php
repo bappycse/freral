@@ -51,7 +51,9 @@ class SalesReportController extends Controller
 				->paginate($per_page)
 				->withQueryString();
 				
-			$total_data = ProductOrder::withFilters(
+			$total_data = ProductOrder::with(['order_items' => function($query) {
+					$query->with('product');
+				}])->withFilters(
 					$start_date,
 					$end_date,
 					$request->warehouse_id,
@@ -72,7 +74,9 @@ class SalesReportController extends Controller
 				->paginate($per_page)
 				->withQueryString();
 				
-			$total_data = ProductOrder::withFilters(
+			$total_data = ProductOrder::with(['order_items' => function($query) {
+					$query->with('product');
+				}])->withFilters(
 					$start_date,
 					$end_date,
 					$request->warehouse_id,
