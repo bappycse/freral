@@ -79,6 +79,11 @@ class User extends Authenticatable
         return $permissions;
     }
 
+    public function getProfilePhotoUrlAttribute()
+    {
+        // Add your logic here to generate the profile photo URL
+        return 'path/to/profile/photo.jpg';
+    }
     public static function roleHasPermissions($role, $permissions)
     {
         $hasPermission = true;

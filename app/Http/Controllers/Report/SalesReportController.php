@@ -36,7 +36,9 @@ class SalesReportController extends Controller
 		}
         if($request->order_status==''){
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
-			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+			$data = ProductOrder::with(['order_items' => function($query) {
+                $query->with('product');
+            }, 'warehouse', 'customer', 'user'])
 				->withFilters(
 					$start_date,
 					$end_date,
@@ -47,7 +49,9 @@ class SalesReportController extends Controller
 				->get();
 		}else{
 			$warehouse = Warehouse::orderBy('name', 'ASC')->get();
-			$data = ProductOrder::with('order_items', 'warehouse', 'customer', 'user')
+			$data = ProductOrder::with(['order_items' => function($query) {
+                $query->with('product');
+            }, 'warehouse', 'customer', 'user'])
 				->withFilters(
 					$start_date,
 					$end_date,
@@ -80,8 +84,9 @@ class SalesReportController extends Controller
     }
     public function salesPdf(Request $request)
     {
-        $data = $request->session()->get('sale_data');
+        return $data = $request->session()->get('sale_data');
         view()->share('data', $data);
+		$data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.sales.sales-pdf', $data);
         return $pdf->download('All Sale Report.pdf');
         // return Excel::download(new SalesExport($data), 'Sale Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);

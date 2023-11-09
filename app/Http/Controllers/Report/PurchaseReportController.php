@@ -28,8 +28,8 @@ class PurchaseReportController extends Controller
                 $request->status
             )->get();
         $request->session()->put('purchase_data',  $data);
-		
-       
+
+
         return view('admin.pages.reports.purchase.purchase-report', compact('data', 'warehouse'));
     }
 
@@ -38,6 +38,7 @@ class PurchaseReportController extends Controller
         $data = $request->session()->get('purchase_data');
 		//return view('admin.pages.reports.purchase.purchaseReportPdf', compact('data'));
         view()->share('data', $data);
+       $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseReportPdf', $data);
         return $pdf->download('Purchase Report.pdf');
         // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
@@ -71,6 +72,9 @@ class PurchaseReportController extends Controller
     {
         $data = $request->session()->get('purchase_item_data');
         view()->share('data', $data);
+        $data = $data->toArray();
+        //return $data;
+        //return view('admin.pages.reports.purchase.purchaseItemReportPdf', compact('data'));
         $pdf = PDF::loadView('admin.pages.reports.purchase.purchaseItemReportPdf', $data);
         return $pdf->download('Purchase Items Report.pdf');
         // return Excel::download(new purchaseExport($data), 'Purchase Report.pdf', \Maatwebsite\Excel\Excel::DOMPDF);
@@ -110,6 +114,7 @@ class PurchaseReportController extends Controller
     {
         $data = $request->session()->get('purchase_data_by_product');
         view()->share('data', $data);
+        $data = $data->toArray();
         $pdf = PDF::loadView('admin.pages.reports.purchase.allPurchaseReportPdf', $data);
         return $pdf->download('Products Purchase Report.pdf');
     }
