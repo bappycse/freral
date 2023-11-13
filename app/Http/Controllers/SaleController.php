@@ -784,7 +784,7 @@ class SaleController extends Controller
 		
 			$sub_total=$request->sub_total_amount + $taxes_value;
 			$due_total=$request->due;
-			if($old_order_data->coupon_code!='' || $old_order_data->coupon_code!=0.00){
+			if($old_order_data->coupon_code!='' && $old_order_data->coupon_code!=0.00){
 				$couponData = Coupon::where('coupon_code', $old_order_data->coupon_code)->first();
 				if ($couponData->coupon_type == 'percentage'){
 					$coupon_discount_amount=floor(($total_price_value/100)*$couponData->value);
