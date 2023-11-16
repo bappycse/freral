@@ -136,8 +136,15 @@
                                                 <select name="transection_type[]" id="transection_type_1"
                                                     onChange="getCheckNumber(1)" class="form-control">
                                                     <option value="">Select One</option>
-                                                    <option value="Check">Check</option>
                                                     <option value="Cash">Cash</option>
+													<option value="Bkash">Bkash</option>
+													<option value="Nagad">Nagad</option>
+													<option value="Rocket">Rocket</option>
+													<option value="gift_card">Gift Card</option>
+													<option value="Bank">Bank</option>
+													<option value="Cheque">Cheque</option>
+													<option value="CC">Credit Card</option>
+													<option value="DC">Debit Card</option>
                                                 </select>
                                                 <input style="display: none; margin-top:5px" type="text"
                                                     class="form-control" name="check_number[]" id="check_number_1"
@@ -281,8 +288,15 @@
                         <select name="transection_type[]" id="transection_type_${i}" onChange="getCheckNumber(${i})"
                             class="form-control">
                             <option value="">Select One</option>
-                            <option value="Check">Check</option>
-                            <option value="Cash">Cash</option>
+							<option value="Cash">Cash</option>
+							<option value="Bkash">Bkash</option>
+							<option value="Nagad">Nagad</option>
+							<option value="Rocket">Rocket</option>
+							<option value="gift_card">Gift Card</option>
+							<option value="Bank">Bank</option>
+							<option value="Cheque">Cheque</option>
+							<option value="CC">Credit Card</option>
+							<option value="DC">Debit Card</option>
                         </select>
                         <input style="display: none; margin-top:5px" type="text" class="form-control" name="check_number[]" id="check_number_${i}" placeholder="Enter Check Number">
                     </td>
@@ -428,7 +442,7 @@
 
         function getCheckNumber(inc) {
             var transection_type = $('#transection_type_' + inc + '').val();
-            if (transection_type == 'Check') {
+            if (transection_type == 'Cheque') {
                 $('#check_number_' + inc + '').show();
             } else {
                 $('#check_number_' + inc + '').hide();
