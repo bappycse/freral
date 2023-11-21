@@ -201,7 +201,7 @@
                                             @endphp
 											@foreach ($item->order_items as $sales_item)
 												@php
-													if($item->order_status==5){
+													if($item->total_qty==0){
 														$total_cost = 0;
 													}else{
 														$total_cost = $total_cost+($sales_item['sale_quantity'] * $sales_item->product->cost_price);
