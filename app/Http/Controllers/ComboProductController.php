@@ -64,7 +64,8 @@ class ComboProductController extends Controller
             $query->with('subcategories');
         }, 'parent'])->orderBy('name', 'ASC')->whereNull('parent_id')->get();
 
-        $singleProducts = ComboProductsList::orderBy('id', 'DESC')->where('product_type', 1)->get();
+        //$singleProducts = ComboProductsList::orderBy('id', 'DESC')->where('product_type', 1)->get();
+        $singleProducts = [];
         $brands = Brand::orderBy('brand_name', 'ASC')->get();
         $colors = ProductColor::orderBy('name', 'ASC')->get();
         $sizes = ProductSize::orderBy('name', 'ASC')->get();
@@ -603,4 +604,190 @@ class ComboProductController extends Controller
         $view = view('admin.pages.product.combo.combo-product-modal', compact('data'))->render();
         return response()->json(['html' => $view]);
     }
+
+
+     /* this method is retured product details for sale or return sale or like that */
+     public function search_product_details(Request $request)
+     {
+ 
+         $product_id = $request->id;
+         $warehouse_id = $request->warehouse_id;
+         $sale_quantity = $request->sale_quantity;
+         $customer_id = $request->customer_id;
+         $sale_price = $request->sale_price;
+         $type = $request->type;
+ 
+         $product_details = Product::join('product_prices', 'product_prices.product_id', '=', 'products.id')
+             ->where('products.id', $product_id)
+            //  ->where('product_prices.warehouse_id', $warehouse_id)
+            //  ->where('product_prices.quantity', '>', 0)
+             ->where('product_prices.deleted_at', NULL)
+             ->first();
+ 
+         if ($product_details) {
+             $order_warehouse_customer = $request->session()->get('order_warehouse_customer');
+             if (!$order_warehouse_customer) {
+                 $order_warehouse_customers = array(
+ 
+                     "warehouse_id" => $warehouse_id,
+                     "customer_id" => $customer_id,
+ 
+                 );
+                 $request->session()->put('order_warehouse_customer', $order_warehouse_customers);
+             }
+             $cart_list = $request->session()->get('cart_product_list');
+             if (!$cart_list) {
+                 // return strtotime($product_details->offer_end_date);
+                 if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                     $offer_price = $product_details->offer_price;
+                     $sale_price = $product_details->offer_price;
+                 } else {
+                     $sale_price = $product_details->price;
+                     $offer_price = 0;
+                 }
+                 $cart_product_list[] = array(
+                     "product_id" => $product_details->product_id,
+                     "warehouse_id" => $product_details->warehouse_id,
+                     "brand_id" => $product_details->brand_id,
+                     "product_size_id" => $product_details->product_size_id,
+                     "product_color_id" => $product_details->product_color_id,
+                     "name" => $product_details->name,
+                     "sku" => $product_details->sku,
+                     "product_type" => $product_details->product_type,
+                     "cost_price" => $product_details->cost_price,
+                     "price" => $product_details->price,
+                     "sale_price" => $sale_price,
+                     "offer_price" => $offer_price,
+                     "quantity" => $product_details->quantity,
+                     "sale_quantity" => $sale_quantity,
+                     "tax_rate" => $product_details->tax_rate,
+                     "offer_start_date" => $product_details->offer_start_date,
+                     "offer_end_date" => $product_details->offer_end_date,
+                     "customer_id" => $customer_id,
+                 );
+                 $request->session()->put('cart_product_list', $cart_product_list);
+             } else {
+ 
+                 $product_has = 0;
+                 $cart_product_list_pp = Session::get('cart_product_list');
+                 foreach ($cart_list as $key => $value) {
+ 
+                     if ($value['product_id'] == $product_id && $value['warehouse_id'] == $warehouse_id) {
+                         if ($type == 1) {
+                             $sale_quantity = $value['sale_quantity'] + $sale_quantity;
+                         } else {
+                             $sale_quantity = $sale_quantity;
+                         }
+                         if ($type != 3) {
+ 
+                             if ($product_details->tier_quantity_three <= $sale_quantity && $product_details->tier_quantity_three != 0) {
+                                 $sale_price = $product_details->tier_price_three;
+                             } elseif ($product_details->tier_quantity_two <= $sale_quantity && $product_details->tier_quantity_two != 0) {
+                                 $sale_price = $product_details->tier_price_two;
+                             } elseif ($product_details->tier_quantity_one <= $sale_quantity && $product_details->tier_quantity_one != 0) {
+                                 $sale_price = $product_details->tier_price_one;
+                             } elseif ($product_details->offer_price > 0) {
+                                 if ($type == 2) {
+                                     $sale_price = $sale_price;
+                                 } else {
+                                     if (strtotime($product_details->offer_start_date)  <= strtotime(date('Y-m-d')) && strtotime($product_details->offer_end_date) >= strtotime(date('Y-m-d'))) {
+                                         $offer_price = $product_details->offer_price;
+                                     } else {
+                                         $offer_price = $product_details->price;
+                                     }
+                                     $sale_price = $offer_price;
+                                 }
+                             } else {
+                                 $sale_price = $product_details->price;
+                             }
+                         }
+ 
+                         $cart_product_list_ar = array(
+                             "product_id" => $product_details->product_id,
+                             "warehouse_id" => $product_details->warehouse_id,
+                             "brand_id" => $product_details->brand_id,
+                             "sku" => $product_details->sku,
+                             "product_type" => $product_details->product_type,
+                             "product_size_id" => $product_details->product_size_id,
+                             "product_color_id" => $product_details->product_color_id,
+                             "cost_price" => $product_details->cost_price,
+                             "name" => $product_details->name,
+                             "price" => $product_details->price,
+                             "sale_price" => $sale_price,
+                             "offer_price" => $sale_price,
+                             "quantity" => $product_details->quantity,
+                             "sale_quantity" => $sale_quantity,
+                             "tax_rate" => $product_details->tax_rate,
+                             "offer_start_date" => $product_details->offer_start_date,
+                             "offer_end_date" => $product_details->offer_end_date,
+                             "customer_id" => $customer_id,
+                         );
+ 
+                         $product_has = 1;
+                     } else {
+ 
+                         $cart_product_list_ar = array(
+                             "product_id" => $value['product_id'],
+                             "warehouse_id" => $value['warehouse_id'],
+                             "brand_id" => $value['brand_id'],
+                             "sku" => $value['sku'],
+                             "product_type" => $value['product_type'],
+                             "product_size_id" => $value['product_size_id'],
+                             "product_color_id" => $value['product_color_id'],
+                             "cost_price" => $value['cost_price'],
+                             "name" => $value['name'],
+                             "price" => $value['price'],
+                             "sale_price" => $value['sale_price'],
+                             "offer_price" => $value['offer_price'],
+                             "quantity" => $value['quantity'],
+                             "sale_quantity" => $value['sale_quantity'],
+                             "tax_rate" => $value['tax_rate'],
+                             "offer_start_date" => $value['offer_start_date'],
+                             "offer_end_date" => $value['offer_end_date'],
+                             "customer_id" => $customer_id,
+                         );
+                     }
+                     $cart_product_list[] = $cart_product_list_ar;
+                 }
+ 
+                 $request->session()->forget('cart_product_list');
+ 
+                 $request->session()->put('cart_product_list', $cart_product_list);
+ 
+                 if ($product_has == 0) {
+                     $cart_product_list = array(
+                         "product_id" => $product_details->product_id,
+                         "warehouse_id" => $product_details->warehouse_id,
+                         "name" => $product_details->name,
+                         "brand_id" => $product_details->brand_id,
+                         "sku" => $product_details->sku,
+                         "product_type" => $product_details->product_type,
+                         "product_size_id" => $product_details->product_size_id,
+                         "product_color_id" => $product_details->product_color_id,
+                         "cost_price" => $product_details->cost_price,
+                         "price" => $product_details->price,
+                         "sale_price" => $product_details->price,
+                         "offer_price" => $product_details->offer_price,
+                         "quantity" => $product_details->quantity,
+                         "sale_quantity" => $sale_quantity,
+                         "tax_rate" => $product_details->tax_rate,
+                         "offer_start_date" => $product_details->offer_start_date,
+                         "offer_end_date" => $product_details->offer_end_date,
+                         "customer_id" => $customer_id,
+                     );
+                     $request->session()->push('cart_product_list', $cart_product_list);
+                 }
+             }
+             //$request->session()->forget('cart_product_list');
+             //return $cart_product_list;
+ 
+             return response()->json($product_details);
+         } else {
+             // $request->session()->forget('order_warehouse_customer');
+             // $request->session()->forget('cart_product_list');
+ 
+             $msg = ['msg' => "Quantity not found!", 'data' => 0];
+             return response()->json($msg);
+         }
+     }
 }

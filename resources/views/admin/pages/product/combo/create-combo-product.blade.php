@@ -81,6 +81,8 @@
         </ul>
 
         <div class="tab-content" style="height: 690px">
+
+
             <div id="step-1" class="tab-pane" role="tabpanel">
                 <form action="">
                     {{-- @csrf --}}
@@ -214,38 +216,66 @@
                 <form action="">
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_2">
-                    <div class="row">
+
+                    <div class="row mb-3">
+                        <div class="col-md-12 mb-3">
+
+                            <div class="input-group wide-tip">
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <i class="fa fa-barcode addIcon fa-2x"></i>
+                                </div>
+                                <input type="text" name="add_item" value="" onclick="set_null();"
+                                    id="add_item" class="form-control ui-autocomplete-input input-lg"
+                                    placeholder="Please add products to Combo list" autocomplete="on">
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <a href="#" id="addManually" class="tip" title=""
+                                        data-original-title="Add Product Manually" tabindex="-1"> <i
+                                            class="fa fa-plus-circle addIcon fa-2x" id="addIcon"></i>
+                                    </a>
+                                </div>
+                                <div class="input-group-addon" style="padding-left: 10px; padding-right: 10px;">
+                                    <a href="#" id="sellGiftCard" class="tip" title=""
+                                        data-original-title="Sell Gift Card" tabindex="-1"> <i
+                                            class="fa fa-credit-card addIcon fa-2x" id="addIcon"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
                         <div class="col-md-12">
-                            <table id="example" class="table table-bordered table-hover table-striped reports-table">
-                                <thead>
-                                    <tr>
-                                        <th></th>
-                                        <th>SKU</th>
-                                        <th>
-                                            Name
-                                            {{-- <input type="text" name="product_id" id="keyword"
-                                                onKeyup="getProductList()" class="form-control"
-                                                placeholder="Search products by SKU or Name"> --}}
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody id="single_products">
-                                    @forelse ($singleProducts as $product)
-                                        <tr>
-                                            <td>
-                                                <input type="checkbox" name="product_id[]" id="product"
-                                                    value="{{ $product->id }}">
-                                            </td>
-                                            <td>{{ $product->sku }}</td>
-                                            <td>{{ $product->name }}</td>
-                                        </tr>
+                            <div class="control-group table-group">
+                                <label class="table-label">Combo Items </label>
+                                <div class="controls table-controls">
+                                    <table id="slTable"
+                                        class="table items table-striped table-bordered table-condensed table-hover">
+                                        <thead>
+                                            {{-- <tr>
+                                                <th style="width: 50%">Product (Code - Name)</th>
+                                                <th style="width: 100px">Unit&nbsp;Price</th>
+                                                <th>Sale Price</th>
+                                                <th>Quantity</th>
+                                                <th>Subtotal (<span class="currency">BDT</span>) </th>
+                                                <th>Action</th>
+                                            </tr> --}}
+                                            <tr>
+                                                {{-- <th style="width: 50%">Product (Code - Name)</th> --}}
+                                                {{-- <th style="width: 100px">Unit&nbsp;Price</th> --}}
+                                                <th>sku</th>
+                                                <th>Product</th>
+                                                {{-- <th>Subtotal (<span class="currency">BDT</span>) </th> --}}
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="ui-sortable">
 
-                                    @empty
-                                        <span>Data not Fund!</span>
-                                    @endforelse
 
-                                </tbody>
-                            </table>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -256,94 +286,94 @@
                     {{-- @csrf --}}
                     <input type="hidden" name="step" value="step_3">
                     @forelse ($warehouses as $item)
-                    @if ($item->id == 1)
-                        <div class="row">
-                        @else
-                        <div class="row" style="display: none">
-                    @endif
-							<div class="col-md-12">
-								<div class="row">
-									<div class="col-md-6">
-										<label for="warehouse_{{ $item->id }}">Warehouse</label>
-										<select class="form-control" name="warehouse_id[]"
-											id="warehouse_{{ $item->id }}" required>
-											<option value="{{ $item->id }}">
-												{{ $item->name }} ({{ $item->type }})
-											</option>
-										</select>
-									</div>
-									<div class="col-md-6">
-										<label for="quantity_{{ $item->id }}">Quantity</label>
-										<input class="form-control" type="number" min="1" name="quantity[]"
-											id="quantity_{{ $item->id }}" value="0" readonly>
-										<div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
-									</div>
-								</div>
-							</div>
-							<div class="col-md-12">
-								<div class="row">
-									<div class="col-md-6">
-										<label for="price_{{ $item->id }}">SH Price</label>
-										<input class="form-control set_null" type="number" min="1" value="0"
-											name="price[]" id="price_{{ $item->id }}" required>
-										<div class="error-msg" id="price_{{ $item->id }}_error"></div>
-									</div>
-									<div class="col-md-6">
-										<label for="price_2_{{ $item->id }}">EU Price</label>
-										<input class="form-control set_null" type="number" min="1" value="0"
-											name="price_2[]" id="price_2_{{ $item->id }}" required>
-										<div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-md-6">
-										<label for="offer_price_{{ $item->id }}">SH Offer Price</label>
-										<input class="form-control set_null" type="number" min="1"
-											name="offer_price[]" value="0" id="offer_price_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-									<div class="col-md-6">
-										<label for="offer_price_2_{{ $item->id }}">EU Offer Price</label>
-										<input class="form-control set_null" type="number" min="1"
-											name="offer_price_2[]" value="0" id="offer_price_2_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-md-6">
-										<label for="offer_start_date_{{ $item->id }}">Offer Start Date SH</label>
-										<input class="form-control" type="date" name="offer_start_date[]"
-											value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-									<div class="col-md-6">
-										<label for="offer_start_date_2_{{ $item->id }}">Offer Start Date EU</label>
-										<input class="form-control" type="date" name="offer_start_date_2[]"
-											value="{{ date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-md-6">
-										<label for="offer_end_date_{{ $item->id }}">Offer End Date SH</label>
-										<input class="form-control" type="date" name="offer_end_date[]"
-											value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-									<div class="col-md-6">
-										<label for="offer_end_date_2_{{ $item->id }}">Offer End Date EU</label>
-										<input class="form-control" type="date" name="offer_end_date_2[]"
-											value="{{ date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
-										<div class="error-msg" id=""></div>
-									</div>
-								</div>
-							</div>
+                        @if ($item->id == 1)
+                            <div class="row">
+                            @else
+                                <div class="row" style="display: none">
+                        @endif
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="warehouse_{{ $item->id }}">Warehouse</label>
+                                    <select class="form-control" name="warehouse_id[]"
+                                        id="warehouse_{{ $item->id }}" required>
+                                        <option value="{{ $item->id }}">
+                                            {{ $item->name }} ({{ $item->type }})
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="quantity_{{ $item->id }}">Quantity</label>
+                                    <input class="form-control" type="number" min="1" name="quantity[]"
+                                        id="quantity_{{ $item->id }}" value="0" readonly>
+                                    <div class="error-msg" id="quantity_{{ $item->id }}_error"></div>
+                                </div>
+                            </div>
                         </div>
-                    @empty
-                    @endforelse
-                </form>
-			</div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="price_{{ $item->id }}">SH Price</label>
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="price[]" id="price_{{ $item->id }}" required>
+                                    <div class="error-msg" id="price_{{ $item->id }}_error"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="price_2_{{ $item->id }}">EU Price</label>
+                                    <input class="form-control set_null" type="number" min="1" value="0"
+                                        name="price_2[]" id="price_2_{{ $item->id }}" required>
+                                    <div class="error-msg" id="price_2_{{ $item->id }}_error"></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_price_{{ $item->id }}">SH Offer Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="offer_price[]" value="0" id="offer_price_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_price_2_{{ $item->id }}">EU Offer Price</label>
+                                    <input class="form-control set_null" type="number" min="1"
+                                        name="offer_price_2[]" value="0" id="offer_price_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_{{ $item->id }}">Offer Start Date SH</label>
+                                    <input class="form-control" type="date" name="offer_start_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_start_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_start_date_2_{{ $item->id }}">Offer Start Date EU</label>
+                                    <input class="form-control" type="date" name="offer_start_date_2[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_start_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="offer_end_date_{{ $item->id }}">Offer End Date SH</label>
+                                    <input class="form-control" type="date" name="offer_end_date[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_end_date_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="offer_end_date_2_{{ $item->id }}">Offer End Date EU</label>
+                                    <input class="form-control" type="date" name="offer_end_date_2[]"
+                                        value="{{ date('Y-m-d') }}" id="offer_end_date_2_{{ $item->id }}">
+                                    <div class="error-msg" id=""></div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        @empty
+            @endforelse
+            </form>
+        </div>
 
 
         <div id="step-4" class="tab-pane" role="tabpanel">
@@ -533,8 +563,8 @@
                         break;
 
                     case (1):
-                        if ($('#product:checked').length == 0) {
-                            alert("Product checked is required");
+                        if ($('input[name^="product_id\\[\\]"]').length == 0) {
+                            alert("Product Select is required");
                             return false;
                         } else {
                             return true;
@@ -802,8 +832,10 @@
             var table = $('#example').DataTable({
                 responsive: true,
                 paging: false,
-				"bPaginate": false,
-                order: [[2, 'desc']],
+                "bPaginate": false,
+                order: [
+                    [2, 'desc']
+                ],
             });
 
 
@@ -869,5 +901,234 @@
                 alert("Your browser doesn't support to File API")
             }
         });
+    </script>
+
+
+
+
+
+
+
+
+
+    {{-- add new --}}
+
+    <script>
+        $("#add_item").autocomplete({
+
+            minLength: 4,
+            source: function(request, response) {
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                if (warehouse_id == '') {
+
+                    alert('Please Select Warehouse');
+
+                } else if (customer_id == '') {
+
+                    alert('Please Select Customer');
+                } else {
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_product') }}',
+                        data: {
+                            term: request.term
+                        },
+                        success: response,
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+
+            // response: function(event, ui){
+            // ui.content.push({value: 'Near Me',data: 'Near Me',lat: '',lng: ''});
+            // },
+            //minLength: 2,
+            autoFocus: true,
+            open: function(event) {},
+            close: function() {},
+            focus: function(event, ui) {
+                if (ui.item.total_item == 1) {
+                    var product_id = ui.item.data;
+                    var warehouse_id = $('#warehouse_id').val();
+                    var customer_id = $('#customer_id').val();
+                    var titems = parseInt($('#titem').val());
+                    // console.log(titems);
+                    $.ajax({
+                        type: "get",
+                        url: '{{ URL::route('admin.product.search_combo_product_details') }}',
+                        data: {
+                            id: product_id,
+                            warehouse_id: warehouse_id,
+                            sale_quantity: 1,
+                            customer_id: customer_id,
+                            type: 1
+                        },
+                        success: function(response) {
+                            // console.log(response);
+                            $("#add_item").val('');
+                            if (response.data == 0) {
+                                alert(response.msg);
+                            } else {
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${response.sku} 
+                                    <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                </td>
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                     ${response.name}
+                                </td>
+                                <td style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                </td>
+                            </tr>`);
+                                var ntitems = titems + 1;
+                                $('#titems').html(ntitems);
+                                $('#titem').val(ntitems);
+                            }
+                       
+                            // $(event.target).autocomplete("close");
+                        },
+                        dataType: 'json',
+                        maxResults: 10,
+                        delay: 100
+                    });
+                }
+            },
+            open: function() {
+                //$('.ui-autocomplete').prepend('<li class="ui-menu-item"><div id="ui-id-45644" tabindex="-1" style="color:#2eaae1;" class="ui-menu-item-wrapper" onclick="getLocation();"><i class="fas fa-location-arrow" style="margin-top:3px"></i> Near Me</div></li>');
+            },
+            select: function(event, ui) {
+                var product_id = ui.item.data;
+                var warehouse_id = $('#warehouse_id').val();
+                var customer_id = $('#customer_id').val();
+                var titems = parseInt($('#titem').val());
+                // console.log(titems);
+                $.ajax({
+                    type: "get",
+                    url: '{{ URL::route('admin.product.search_combo_product_details') }}',
+                    data: {
+                        id: product_id,
+                        warehouse_id: warehouse_id,
+                        sale_quantity: 1,
+                        customer_id: customer_id,
+                        type: 1
+                    },
+                    success: function(response) {
+                        // console.log(response);
+                        $("#add_item").val('');
+                        if (response.data == 0) {
+                            alert(response.msg);
+                        } else {
+
+                            $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                    ${response.sku} 
+                                    <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
+                                </td>
+                                <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
+                                     ${response.name}
+                                </td>
+                                <td style="width: 30px !important; text-align: center; color: red; cursor: pointer">
+                                    <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
+                                </td>
+                            </tr>`);
+                            var ntitems = titems + 1;
+                            $('#titems').html(ntitems);
+                            $('#titem').val(ntitems);
+
+
+
+                        }
+
+                    },
+                    dataType: 'json',
+                    maxResults: 10,
+                    delay: 100
+                });
+
+            }
+        });
+
+        function removeRow(id) {
+            // console.log(id);
+            // var titems = parseInt(0);
+            var row = $(`#rowId_${id}`);
+            row.remove();
+            
+            // $.ajax({
+            //     type: "get",
+            //     url: '{{ URL::route('admin.sales_cart_product_delete') }}',
+            //     data: {
+            //         product_id: id,
+            //     },
+            //     success: function(response) {
+            //         $('.ui-sortable').html('');
+            //         var total_qty = 0;
+            //         var total_sales_price = 0;
+            //         if (response == 0) {
+            //             // alert('ok');
+            //         } else {
+
+            //             // console.log(response);
+            //             $.each(response, function(key, value) {
+            //                 $('#cart_quantity').val(1);
+            //                 var unit_price = value.price;
+            //                 var offer_price = value.offer_price;
+            //                 var quantity = value.quantity;
+            //                 var tax_rate = value.tax_rate;
+
+            //                 var offer_start_date = Date.parse(value.offer_start_date);
+            //                 var offer_end_date = Date.parse(value.offer_end_date);
+
+            //                 if (offer_price > 0 && offer_start_date <= Date.now() &&
+            //                     offer_end_date >=
+            //                     Date.now()) {
+            //                     var discount = unit_price - offer_price;
+            //                     var sale_price = offer_price;
+            //                     var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+            //                     var sub_total = sale_price;
+            //                 } else {
+            //                     var sale_price = unit_price;
+            //                     var discount = 0;
+            //                     var tax_value = Math.ceil((sale_price / 100) * tax_rate);
+            //                     var sub_total = sale_price;
+            //                 }
+            //                 // console.log(value.id);
+            //                 // $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
+            //             //     <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+            //             //         ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+            //             //     <td class="text-center">${unit_price}</td>
+            //             //     <td>
+            //             //         <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+            //             //     </td>
+            //             //     <td>
+            //             //         <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
+            //             //         onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
+            //             //     </td>
+            //             //     <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
+            //             //     <td style="width: 30px !important; text-align: center;">
+            //             //         <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
+            //             //     </td>
+            //             // </tr>`);
+            //                 var ntitems = titems + 1;
+            //                 $('#titems').html(ntitems);
+            //                 $('#titem').val(ntitems);
+            //                 // alert(value.sale_price);
+            //                 total_qty = parseInt(total_qty) + parseInt(value.sale_quantity);
+            //                 total_sales_price = parseInt(total_sales_price) + parseInt(value.price);
+            //             });
+            //             $("#total_sales_qty").html(total_qty);
+            //             $("#total_sales_price").html(total_sales_price);
+            //             sales_get_total_amount_quantity();
+            //         }
+            //     },
+            //     dataType: 'json',
+            //     maxResults: 10,
+            //     delay: 100
+            // });
+        }
     </script>
 @endpush
