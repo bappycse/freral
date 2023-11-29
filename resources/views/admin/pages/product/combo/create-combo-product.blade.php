@@ -972,7 +972,12 @@
                             if (response.data == 0) {
                                 alert(response.msg);
                             } else {
-                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+
+                                var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                                if (ckdup) {
+                                    alert('Alrady add this item');
+                                } else {
+                                    $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
                                 <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${response.sku} 
                                     <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -984,12 +989,13 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                 </td>
                             </tr>`);
-                                var ntitems = titems + 1;
-                                $('#titems').html(ntitems);
-                                $('#titem').val(ntitems);
+                                    var ntitems = titems + 1;
+                                    $('#titems').html(ntitems);
+                                    $('#titem').val(ntitems);
+                                }
                             }
-                       
-                            // $(event.target).autocomplete("close");
+
+                            $(event.target).autocomplete("close");
                         },
                         dataType: 'json',
                         maxResults: 10,
@@ -1023,7 +1029,12 @@
                             alert(response.msg);
                         } else {
 
-                            $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
+                            var ckdup = $('#checkDuplicate_' + response.product_id + '').val();
+                            if (ckdup) {
+                                alert('Alrady add this item');
+                            } else {
+
+                                $('.ui-sortable').prepend(`<tr id="rowId_${response.product_id}">
                                 <td onClick="productDetails(${response.product_id})" data-toggle="modal" data-target="#modalDetails">
                                     ${response.sku} 
                                     <input type="hidden" name="product_id[]" id="checkDuplicate_${response.product_id}" value="${response.product_id}">
@@ -1035,12 +1046,13 @@
                                     <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${response.product_id})"><i>
                                 </td>
                             </tr>`);
-                            var ntitems = titems + 1;
-                            $('#titems').html(ntitems);
-                            $('#titem').val(ntitems);
+                                var ntitems = titems + 1;
+                                $('#titems').html(ntitems);
+                                $('#titem').val(ntitems);
 
 
 
+                            }
                         }
 
                     },
@@ -1057,7 +1069,7 @@
             // var titems = parseInt(0);
             var row = $(`#rowId_${id}`);
             row.remove();
-            
+
             // $.ajax({
             //     type: "get",
             //     url: '{{ URL::route('admin.sales_cart_product_delete') }}',
@@ -1098,21 +1110,21 @@
             //                 }
             //                 // console.log(value.id);
             //                 // $('.ui-sortable').prepend(`<tr id="rowId_${value.product_id}">
-            //             //     <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
-            //             //         ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
-            //             //     <td class="text-center">${unit_price}</td>
-            //             //     <td>
-            //             //         <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
-            //             //     </td>
-            //             //     <td>
-            //             //         <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
-            //             //         onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
-            //             //     </td>
-            //             //     <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
-            //             //     <td style="width: 30px !important; text-align: center;">
-            //             //         <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
-            //             //     </td>
-            //             // </tr>`);
+        //             //     <td onClick="productDetails(${value.product_id})" data-toggle="modal" data-target="#modalDetails">
+        //             //         ${value.sku} - ${value.name}<input type="hidden" name="checkDuplicate" id="checkDuplicate_${value.product_id}" value="${value.product_id}"></td>
+        //             //     <td class="text-center">${unit_price}</td>
+        //             //     <td>
+        //             //         <input type="number" id="net_price_${value.product_id}" name="net_price" value="${sale_price}" class="form-control">
+        //             //     </td>
+        //             //     <td>
+        //             //         <input type="number" name="quantity" id="quantity_${value.product_id}" value="${value.sale_quantity}" min="1" max="${value.quantity}" class="form-control" 
+        //             //         onKeyup="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})" onChange="maxMumQuentityCheck(${value.product_id},${value.warehouse_id})">
+        //             //     </td>
+        //             //     <td class="text-right" id="subTotal_${value.product_id}">${sub_total}</td>
+        //             //     <td style="width: 30px !important; text-align: center;">
+        //             //         <i class="fa fa-trash-o" style="opacity:0.5; filter:alpha(opacity=50);" onClick="removeRow(${value.product_id})"><i>
+        //             //     </td>
+        //             // </tr>`);
             //                 var ntitems = titems + 1;
             //                 $('#titems').html(ntitems);
             //                 $('#titem').val(ntitems);
