@@ -245,6 +245,7 @@ class ComboProductController extends Controller
                     'large_image' => $url_l,
                     'image_thumb' => $url_th,
                     'image_thumb2' => $url_th2,
+					'web_id' => 1,
                 ];
                 array_push($product_img, $img);
             }
@@ -462,6 +463,7 @@ class ComboProductController extends Controller
                     'large_image' => $url_l,
                     'image_thumb' => $url_th,
                     'image_thumb2' => $url_th2,
+					'web_id' => 1,
                 ];
                 array_push($product_img, $img);
             }
